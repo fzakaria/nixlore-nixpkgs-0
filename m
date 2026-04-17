@@ -1,12 +1,12 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/prometheus-node-exporter: add listenStream option
-Date: Fri, 17 Apr 2026 14:15:24 +0000
-Message-ID: <510919.patch.eddbb28f5281@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/prometheus-postfix-exporter: add listenStream option
+Date: Fri, 17 Apr 2026 14:15:25 +0000
+Message-ID: <510919.patch.36107bfa79ef@nixpkgs.nixlore.dev>
 In-Reply-To: <510919@nixpkgs.nixlore.dev>
 References: <510919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510919/commits/eddbb28f52810bffdef15f1656cbdbf838f20e34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510919/commits/36107bfa79ef1149f1c0a8fc971a565edf99b002
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,62 +16,55 @@ Allows configuring the exporter's socket unit to listen on a Unix domain
 socket (or any other `ListenStream=` value accepted by systemd) instead
 of the default `listenAddress:port` TCP combination.
 ---
- .../services/monitoring/prometheus/exporters.nix   | 13 +++++++++++++
- .../monitoring/prometheus/exporters/node.nix       | 14 +++++++++++++-
- 2 files changed, 26 insertions(+), 1 deletion(-)
+ .../services/monitoring/prometheus/exporters.nix    | 13 +++++++++++++
+ .../monitoring/prometheus/exporters/postfix.nix     | 13 +++++++++++++
+ 2 files changed, 26 insertions(+)
 
 diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index a6317a032235..d4e3986ed122 100644
+index d4e3986ed122..28f3830702b4 100644
 --- a/nixos/modules/services/monitoring/prometheus/exporters.nix
 +++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -575,6 +575,19 @@ in
-               `services.prometheus.exporters.pgbouncer.connectionString` are mutually exclusive!
+@@ -588,6 +588,19 @@ in
+               to a non-default value.
              '';
            }
 +          {
 +            assertion =
-+              cfg.node.enable
++              cfg.postfix.enable
 +              ->
-+                cfg.node.listenStream == "${cfg.node.listenAddress}:${toString cfg.node.port}"
-+                || (cfg.node.listenAddress == "0.0.0.0" && cfg.node.port == 9100);
++                cfg.postfix.listenStream == "${cfg.postfix.listenAddress}:${toString cfg.postfix.port}"
++                || (cfg.postfix.listenAddress == "0.0.0.0" && cfg.postfix.port == 9154);
 +            message = ''
-+              `services.prometheus.exporters.node.listenAddress` and
-+              `services.prometheus.exporters.node.port` have no effect
-+              when `services.prometheus.exporters.node.listenStream` is set
++              `services.prometheus.exporters.postfix.listenAddress` and
++              `services.prometheus.exporters.postfix.port` have no effect
++              when `services.prometheus.exporters.postfix.listenStream` is set
 +              to a non-default value.
 +            '';
 +          }
          ]
          ++ (flip map (attrNames exporterOpts) (exporter: {
            assertion = cfg.${exporter}.firewallFilter != null -> cfg.${exporter}.openFirewall;
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/node.nix b/nixos/modules/services/monitoring/prometheus/exporters/node.nix
-index 82bb7c804294..db89cee068ff 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/node.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/node.nix
-@@ -2,13 +2,13 @@
-   config,
-   lib,
-   pkgs,
--  options,
-   ...
- }:
- 
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
+index e0abda068b2f..805fd2431903 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
+@@ -8,6 +8,7 @@
  let
-   cfg = config.services.prometheus.exporters.node;
+   cfg = config.services.prometheus.exporters.postfix;
    inherit (lib)
 +    literalExpression
      mkOption
      types
-     concatStringsSep
-@@ -22,6 +22,18 @@ in
+     mkIf
+@@ -19,6 +20,18 @@ in
  {
-   port = 9100;
+   port = 9154;
    extraOpts = {
 +    listenStream = mkOption {
 +      type = types.str;
 +      default = "${cfg.listenAddress}:${toString cfg.port}";
-+      defaultText = literalExpression ''"''${config.services.prometheus.exporters.node.listenAddress}:''${toString config.services.prometheus.exporters.node.port}"'';
-+      example = "/run/prometheus-node-exporter.sock";
++      defaultText = literalExpression ''"''${config.services.prometheus.exporters.postfix.listenAddress}:''${toString config.services.prometheus.exporters.postfix.port}"'';
++      example = "/run/prometheus-postfix-exporter.sock";
 +      description = ''
 +        The value of `ListenStream=` in the exporter's socket unit.
 +        Accepts any value supported by systemd, e.g. an IPv4/IPv6 address
@@ -79,6 +72,6 @@ index 82bb7c804294..db89cee068ff 100644
 +        namespace socket prefixed with `@`.
 +      '';
 +    };
-     enabledCollectors = mkOption {
-       type = types.listOf types.str;
-       default = [ ];
+     package = lib.mkPackageOption pkgs "prometheus-postfix-exporter" { };
+     group = mkOption {
+       type = types.str;
