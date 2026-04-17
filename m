@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: maximise mmap ASLR entropy
-Date: Fri, 17 Apr 2026 18:12:11 +0000
-Message-ID: <510943.closed.1776449531@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2026 18:12:13 +0000
+Message-ID: <510943.reopened.1776449533@nixpkgs.nixlore.dev>
 In-Reply-To: <510943@nixpkgs.nixlore.dev>
 References: <510943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
