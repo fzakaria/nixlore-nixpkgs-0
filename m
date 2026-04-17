@@ -1,34 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] {zig, zls}: add 0.16.0 versions; default to v0.16.0
-Date: Fri, 17 Apr 2026 01:08:00 +0000
-Message-ID: <509719.c4264544564@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2026 01:42:18 +0000
+Message-ID: <509719.r4125559192@nixpkgs.nixlore.dev>
 In-Reply-To: <509719@nixpkgs.nixlore.dev>
 References: <509719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509719#issuecomment-4264544564
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509719#pullrequestreview-4125559192
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 509719`
-Commit: `03dab953629bca8c5773fda1bd2bb023754d3bd1`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- cargo-zigbuild
-- odiff
-- zig (zig_0_16)
-- zig.doc (zig_0_16.doc)
-- zigStdenv
-- zls (zls_0_16)
-- zls_0_14
-- zls_0_15
+Reviewed-by: jcollie <jcollie@users.noreply.github.com>
