@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave-search-cli: 1.2.0 -> 1.5.0
-Date: Fri, 17 Apr 2026 02:15:12 +0000
-Message-ID: <510766.patch.828ff1f8d6af@nixpkgs.nixlore.dev>
-In-Reply-To: <510766@nixpkgs.nixlore.dev>
-References: <510766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/{kanboard, roundcube, baikal, grocy, icingaweb2, selfoss, tt-rss}: don't hard-code nginx user in service
+Date: Fri, 17 Apr 2026 02:28:37 +0000
+Message-ID: <510765.r4125689964@nixpkgs.nixlore.dev>
+In-Reply-To: <510765@nixpkgs.nixlore.dev>
+References: <510765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510766/commits/828ff1f8d6afcc9f35d9bf3b65520209c274f607
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510765#pullrequestreview-4125689964
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brave-search-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/br/brave-search-cli/package.nix b/pkgs/by-name/br/brave-search-cli/package.nix
-index 01036e4d57c4..8e5b0c5e575b 100644
---- a/pkgs/by-name/br/brave-search-cli/package.nix
-+++ b/pkgs/by-name/br/brave-search-cli/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "brave-search-cli";
--  version = "1.2.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "brave";
-     repo = "brave-search-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wcZwgCPqIy+AVxpqcCI8rOyUOWXb7aYSsHJDS2pfpnE=";
-+    hash = "sha256-9be8CdS92src2f56sIfYe8UaN3LWxtMGbrTvqzFw08U=";
-   };
- 
--  cargoHash = "sha256-qIBepW7I5meLX9V3yEq6zoIRaZWD3CVjyrN8zpTAbR0=";
-+  cargoHash = "sha256-GA9qKuFh1YOaUPuAQ//VJqScLJaqxHIyLl/TDnOTsdY=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Good catch! With a [quick search](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20%22listen.owner%22%20%3D%20%22nginx%22%3B&type=code), I found that many other modules have similar issues.
+
+Reviewed-by: yzx9 <yzx9@users.noreply.github.com>
