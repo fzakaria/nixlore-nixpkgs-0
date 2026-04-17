@@ -1,62 +1,231 @@
-From: "taylorhoward92" <taylorhoward92@users.noreply.github.com>
+From: "Taylor Howard" <taylorhoward@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sdformat: rename to sdformatlinux
-Date: Fri, 17 Apr 2026 11:43:43 +0000
-Message-ID: <510862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdformat: rename to sdformatlinux
+Date: Fri, 17 Apr 2026 11:43:44 +0000
+Message-ID: <510862.patch.ca79b45947b5@nixpkgs.nixlore.dev>
+In-Reply-To: <510862@nixpkgs.nixlore.dev>
+References: <510862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510862/commits/ca79b45947b5a20baeed529f515f9c91c285c4cc
 X-GitHub-Login: taylorhoward92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rename the `profi200/sdFormatLinux` CLI tool (added 5 days ago in #509234 as `sdformat`) to `sdformatlinux`, freeing the `sdformat` attribute for the `gazebosim/sdformat` library — the SDF parser at the core of Gazebo / ROS.
+Rename the profi200/sdFormatLinux CLI tool (currently packaged as
+`sdformat`) to `sdformatlinux` to free the `sdformat` attribute for the
+more widely-known gazebosim/sdformat library (SDF parser used by Gazebo
+and ROS).
 
-## Why
-
-The name `sdformat` has long-established prior art in the robotics/simulation ecosystem (`gazebosim/sdformat` has existed since ~2012 as *the* SDF parser, used by ROS and Gazebo). The upstream profi200 repo is named `sdFormatLinux`, so `sdformatlinux` is also a more faithful reflection of its actual name.
-
-I have a draft PR (#505237, open ~2.5 weeks) which inits the full Gazebo ecosystem (`gz-sim`, `gz-common`, `gz-math`, etc.) and depends on packaging `gazebosim/sdformat` as `sdformat`. Currently that draft conflicts with the package added by #509234. Resolving this cleanly is what motivated the rename.
-
-## Notes
-
-- **Binary name:** I kept `TARGET=${finalAttrs.pname}` / `mainProgram = finalAttrs.pname`, so the installed binary is renamed from `sdformat` to `sdformatlinux` alongside the attribute. **Alternative:** hold `TARGET="sdformat"` / `mainProgram = "sdformat"` to preserve the upstream binary name (Thiago originally set `TARGET=sdformat` explicitly, since the repo default is `sdFormatLinux`). Happy to switch if reviewers prefer.
-- **No alias added.** Normally we'd add a `sdformat = sdformatlinux;` alias in `pkgs/top-level/aliases.nix`, but that would collide with the `gazebosim/sdformat` package this rename is meant to unblock. Given the package is only 5 days old and hasn't reached a stable release, I think skipping the alias is defensible — but open to other views.
-- No other packages in nixpkgs depend on `sdformat`, confirmed by `git grep`.
-
-cc @thiagokokada (original packager) — apologies for the churn on a fresh package!
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510862
-base-commit: 10b307a37e34addcdb288835b2ba4e70a84d77e4
+ pkgs/by-name/sd/sdformat/package.nix          | 49 -------------------
+ .../sdformat/remove-hardcoded-lsblk-path.diff | 39 ---------------
+ pkgs/by-name/sd/sdformatlinux/package.nix     | 49 +++++++++++++++++++
+ .../remove-hardcoded-lsblk-path.diff          | 39 +++++++++++++++
+ 4 files changed, 88 insertions(+), 88 deletions(-)
+ delete mode 100644 pkgs/by-name/sd/sdformat/package.nix
+ delete mode 100644 pkgs/by-name/sd/sdformat/remove-hardcoded-lsblk-path.diff
+ create mode 100644 pkgs/by-name/sd/sdformatlinux/package.nix
+ create mode 100644 pkgs/by-name/sd/sdformatlinux/remove-hardcoded-lsblk-path.diff
+
+diff --git a/pkgs/by-name/sd/sdformat/package.nix b/pkgs/by-name/sd/sdformat/package.nix
+deleted file mode 100644
+index 1c84dcf5950a..000000000000
+--- a/pkgs/by-name/sd/sdformat/package.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  util-linuxMinimal,
+-  installShellFiles,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "sdformat";
+-  version = "0.2.0";
+-
+-  __structuredAttrs = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "profi200";
+-    repo = "sdFormatLinux";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-AoAhP1dr+hQSnOpZC0oHt0j3fUVNVhD+3jWm6iMfskk=";
+-  };
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  patches = [ ./remove-hardcoded-lsblk-path.diff ];
+-
+-  strictDeps = true;
+-
+-  makeFlags = [
+-    "TARGET=${finalAttrs.pname}"
+-    "LSBLK_PATH=${lib.getExe' util-linuxMinimal "lsblk"}"
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    installBin ${finalAttrs.pname}
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "Format your SD card the way the SD Association intended";
+-    homepage = "https://github.com/profi200/sdFormatLinux";
+-    license = lib.licenses.mit;
+-    mainProgram = finalAttrs.pname;
+-    maintainers = with lib.maintainers; [ thiagokokada ];
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/by-name/sd/sdformat/remove-hardcoded-lsblk-path.diff b/pkgs/by-name/sd/sdformat/remove-hardcoded-lsblk-path.diff
+deleted file mode 100644
+index 22d786ae9fb7..000000000000
+--- a/pkgs/by-name/sd/sdformat/remove-hardcoded-lsblk-path.diff
++++ /dev/null
+@@ -1,39 +0,0 @@
+-diff --git i/Makefile w/Makefile
+-index c45b32b..258189c 100644
+---- i/Makefile
+-+++ w/Makefile
+-@@ -5,7 +5,8 @@ TARGET   := $(notdir $(CURDIR))
+- BUILD    := build
+- INCLUDES := include
+- SOURCES  := source
+--DEFINES  := -D_FORTIFY_SOURCE=2
+-+LSBLK_PATH ?= /usr/bin/lsblk
+-+DEFINES  := -D_FORTIFY_SOURCE=2 -DLSBLK_PATH=\"$(LSBLK_PATH)\"
+- 
+- 
+- # Compiler settings
+-diff --git i/source/blockdev.cpp w/source/blockdev.cpp
+-index a179604..b4de5ef 100644
+---- i/source/blockdev.cpp
+-+++ w/source/blockdev.cpp
+-@@ -7,6 +7,7 @@
+- #include <errno.h>
+- #include <fcntl.h>     // open()...
+- #include <linux/fs.h>  // BLKGETSIZE64...
+-+#include <limits.h>    // PATH_MAX
+- #include <sys/ioctl.h> // ioctl()...
+- #include <sys/stat.h>  // S_IRUSR, S_IWUSR...
+- #include <unistd.h>    // write(), close()...
+-@@ -21,8 +22,10 @@
+- static int checkDevice(const char *const path)
+- {
+- 	int res = EINVAL; // By default assume the given path is not a suitable device.
+--	char cmd[64] = "/usr/bin/lsblk -dnr -oTYPE,HOTPLUG,PHY-SEC ";
+--	strncpy(&cmd[43], path, sizeof(cmd) - 43);
+-+	const char cmdPrefix[] = LSBLK_PATH " -dnr -oTYPE,HOTPLUG,PHY-SEC ";
+-+	char cmd[sizeof(cmdPrefix) + PATH_MAX];
+-+	memcpy(cmd, cmdPrefix, sizeof(cmdPrefix) - 1);
+-+	strncpy(&cmd[sizeof(cmdPrefix) - 1], path, sizeof(cmd) - sizeof(cmdPrefix));
+- 	cmd[sizeof(cmd) - 1] = '\0';
+- 	FILE *const p = ::popen(cmd, "r");
+- 	if(p == nullptr)
+diff --git a/pkgs/by-name/sd/sdformatlinux/package.nix b/pkgs/by-name/sd/sdformatlinux/package.nix
+new file mode 100644
+index 000000000000..86353965dd49
+--- /dev/null
++++ b/pkgs/by-name/sd/sdformatlinux/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  util-linuxMinimal,
++  installShellFiles,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sdformatlinux";
++  version = "0.2.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "profi200";
++    repo = "sdFormatLinux";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-AoAhP1dr+hQSnOpZC0oHt0j3fUVNVhD+3jWm6iMfskk=";
++  };
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  patches = [ ./remove-hardcoded-lsblk-path.diff ];
++
++  strictDeps = true;
++
++  makeFlags = [
++    "TARGET=${finalAttrs.pname}"
++    "LSBLK_PATH=${lib.getExe' util-linuxMinimal "lsblk"}"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    installBin ${finalAttrs.pname}
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Format your SD card the way the SD Association intended";
++    homepage = "https://github.com/profi200/sdFormatLinux";
++    license = lib.licenses.mit;
++    mainProgram = finalAttrs.pname;
++    maintainers = with lib.maintainers; [ thiagokokada ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/by-name/sd/sdformatlinux/remove-hardcoded-lsblk-path.diff b/pkgs/by-name/sd/sdformatlinux/remove-hardcoded-lsblk-path.diff
+new file mode 100644
+index 000000000000..22d786ae9fb7
+--- /dev/null
++++ b/pkgs/by-name/sd/sdformatlinux/remove-hardcoded-lsblk-path.diff
+@@ -0,0 +1,39 @@
++diff --git i/Makefile w/Makefile
++index c45b32b..258189c 100644
++--- i/Makefile
+++++ w/Makefile
++@@ -5,7 +5,8 @@ TARGET   := $(notdir $(CURDIR))
++ BUILD    := build
++ INCLUDES := include
++ SOURCES  := source
++-DEFINES  := -D_FORTIFY_SOURCE=2
+++LSBLK_PATH ?= /usr/bin/lsblk
+++DEFINES  := -D_FORTIFY_SOURCE=2 -DLSBLK_PATH=\"$(LSBLK_PATH)\"
++ 
++ 
++ # Compiler settings
++diff --git i/source/blockdev.cpp w/source/blockdev.cpp
++index a179604..b4de5ef 100644
++--- i/source/blockdev.cpp
+++++ w/source/blockdev.cpp
++@@ -7,6 +7,7 @@
++ #include <errno.h>
++ #include <fcntl.h>     // open()...
++ #include <linux/fs.h>  // BLKGETSIZE64...
+++#include <limits.h>    // PATH_MAX
++ #include <sys/ioctl.h> // ioctl()...
++ #include <sys/stat.h>  // S_IRUSR, S_IWUSR...
++ #include <unistd.h>    // write(), close()...
++@@ -21,8 +22,10 @@
++ static int checkDevice(const char *const path)
++ {
++ 	int res = EINVAL; // By default assume the given path is not a suitable device.
++-	char cmd[64] = "/usr/bin/lsblk -dnr -oTYPE,HOTPLUG,PHY-SEC ";
++-	strncpy(&cmd[43], path, sizeof(cmd) - 43);
+++	const char cmdPrefix[] = LSBLK_PATH " -dnr -oTYPE,HOTPLUG,PHY-SEC ";
+++	char cmd[sizeof(cmdPrefix) + PATH_MAX];
+++	memcpy(cmd, cmdPrefix, sizeof(cmdPrefix) - 1);
+++	strncpy(&cmd[sizeof(cmdPrefix) - 1], path, sizeof(cmd) - sizeof(cmdPrefix));
++ 	cmd[sizeof(cmd) - 1] = '\0';
++ 	FILE *const p = ::popen(cmd, "r");
++ 	if(p == nullptr)
