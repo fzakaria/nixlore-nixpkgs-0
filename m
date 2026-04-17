@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] python3Packages.mypy-boto3-autoscaling: 1.42.79 -> 1.42.90
-Date: Fri, 17 Apr 2026 07:09:53 +0000
-Message-ID: <510802.patch.b74c6e30ed30@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] python3Packages.mypy-boto3-cloudwatch: 1.42.82 -> 1.42.90
+Date: Fri, 17 Apr 2026 07:09:54 +0000
+Message-ID: <510802.patch.20c26814b7a6@nixpkgs.nixlore.dev>
 In-Reply-To: <510802@nixpkgs.nixlore.dev>
 References: <510802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510802/commits/b74c6e30ed30c2190a2c15bea0648a6201b8877e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510802/commits/20c26814b7a61f87d042e7464550a131e59350bd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index ec802cff1800..b75760240f12 100644
+index b75760240f12..710e3e8c93a8 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -147,8 +147,8 @@ in
-       "sha256-jW+LgaUpdeCSJLnpNE13DSio9nFmp0icoLEMwxX44KU=";
+@@ -255,8 +255,8 @@ in
+       "sha256-S2NgrjralqxjjGo39TwaUSStqspnhI/E2/BLXUGP0Hc=";
  
-   mypy-boto3-autoscaling =
--    buildMypyBoto3Package "autoscaling" "1.42.79"
--      "sha256-izdIT33QiFDXbe+VUes3ErQphuiCL+Q/c32qBjJzyDw=";
-+    buildMypyBoto3Package "autoscaling" "1.42.90"
-+      "sha256-1XOMMOYTNH/wss2fFh7d21dXFa4/anppb/+I5dHSBQI=";
+   mypy-boto3-cloudwatch =
+-    buildMypyBoto3Package "cloudwatch" "1.42.82"
+-      "sha256-tdiMpHrllPI131hNYD4kPI6TD/XhbKMElNovOF5BryA=";
++    buildMypyBoto3Package "cloudwatch" "1.42.90"
++      "sha256-JJOtHOlHDMYwjk4zEPArq7rmrlSINUxfd4etVVWGItw=";
  
-   mypy-boto3-autoscaling-plans =
-     buildMypyBoto3Package "autoscaling-plans" "1.42.3"
+   mypy-boto3-codeartifact =
+     buildMypyBoto3Package "codeartifact" "1.42.3"
