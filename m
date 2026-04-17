@@ -1,44 +1,125 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rainfrog: 0.3.17 -> 0.3.18
-Date: Fri, 17 Apr 2026 04:16:36 +0000
-Message-ID: <510779.patch.d23959c5827f@nixpkgs.nixlore.dev>
-In-Reply-To: <510779@nixpkgs.nixlore.dev>
-References: <510779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tree-sitter-c-sharp: 0.23.1 -> 0.23.5
+Date: Fri, 17 Apr 2026 04:19:41 +0000
+Message-ID: <510778.c4265284618@nixpkgs.nixlore.dev>
+In-Reply-To: <510778@nixpkgs.nixlore.dev>
+References: <510778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510779/commits/d23959c5827f35c61f2fb41b4e25c11f039439e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510778#issuecomment-4265284618
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rainfrog/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/rainfrog/package.nix b/pkgs/by-name/ra/rainfrog/package.nix
-index b9e3bdda7624..16efd1892f08 100644
---- a/pkgs/by-name/ra/rainfrog/package.nix
-+++ b/pkgs/by-name/ra/rainfrog/package.nix
-@@ -7,7 +7,7 @@
-   rainfrog,
- }:
- let
--  version = "0.3.17";
-+  version = "0.3.18";
- in
- rustPlatform.buildRustPackage {
-   inherit version;
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage {
-     owner = "achristmascarl";
-     repo = "rainfrog";
-     tag = "v${version}";
--    hash = "sha256-26pB4A1RR2d++Bh9u6IkNrJ552y6KALTxv1NwRzQ+UE=";
-+    hash = "sha256-MraqApmj0FFGBbzG+XXjoDHPgJPG8yAMdXyoCZTMpFk=";
-   };
- 
--  cargoHash = "sha256-AeRh4xozRZs7IK7ez63DuglE+WUm3F3Gl4ohq1W/ZSg=";
-+  cargoHash = "sha256-pPVJgemV7Esg1vYGxCPv8gv0I5DQwA1VtWhcgm5VLFE=";
- 
-   passthru = {
-     tests.version = testers.testVersion {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 510778`
+Commit: [`64fc246e66aaf5e2f6afce653cb5576deb21e938`](https://github.com/NixOS/nixpkgs/commit/64fc246e66aaf5e2f6afce653cb5576deb21e938) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64fc246e66aaf5e2f6afce653cb5576deb21e938..pull/510778/head))
+Merge: [`761a6cadd915c2653bdf0a171601e4963692ea18`](https://github.com/NixOS/nixpkgs/commit/761a6cadd915c2653bdf0a171601e4963692ea18)
+
+Logs: https://github.com/yzx9/nixpkgs-review-gha/actions/runs/24547217820
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- harlequin
+- harlequin.dist
+- jiratui
+- jiratui.dist
+- posting
+- posting.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.tree-sitter-c-sharp
+- python313Packages.tree-sitter-c-sharp.dist
+- python314Packages.textual-fastdatatable
+- python314Packages.textual-fastdatatable.dist
+- python314Packages.textual-textarea
+- python314Packages.textual-textarea.dist
+- python314Packages.tree-sitter-c-sharp
+- python314Packages.tree-sitter-c-sharp.dist
+- sqlit-tui
+- sqlit-tui.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- harlequin
+- harlequin.dist
+- jiratui
+- jiratui.dist
+- posting
+- posting.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.tree-sitter-c-sharp
+- python313Packages.tree-sitter-c-sharp.dist
+- python314Packages.textual-fastdatatable
+- python314Packages.textual-fastdatatable.dist
+- python314Packages.textual-textarea
+- python314Packages.textual-textarea.dist
+- python314Packages.tree-sitter-c-sharp
+- python314Packages.tree-sitter-c-sharp.dist
+- sqlit-tui
+- sqlit-tui.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- jiratui
+- jiratui.dist
+
+  :white_check_mark: 10 packages built:
+
+- posting
+- posting.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.tree-sitter-c-sharp
+- python313Packages.tree-sitter-c-sharp.dist
+- python314Packages.textual-textarea
+- python314Packages.textual-textarea.dist
+- python314Packages.tree-sitter-c-sharp
+- python314Packages.tree-sitter-c-sharp.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- jiratui
+- jiratui.dist
+
+  :white_check_mark: 18 packages built:
+
+- harlequin
+- harlequin.dist
+- posting
+- posting.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.tree-sitter-c-sharp
+- python313Packages.tree-sitter-c-sharp.dist
+- python314Packages.textual-fastdatatable
+- python314Packages.textual-fastdatatable.dist
+- python314Packages.textual-textarea
+- python314Packages.textual-textarea.dist
+- python314Packages.tree-sitter-c-sharp
+- python314Packages.tree-sitter-c-sharp.dist
+- sqlit-tui
+- sqlit-tui.dist
