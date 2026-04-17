@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped: 149.0-1 -> 149.0.2-2
-Date: Fri, 17 Apr 2026 20:11:13 +0000
-Message-ID: <510904.c4270951874@nixpkgs.nixlore.dev>
-In-Reply-To: <510904@nixpkgs.nixlore.dev>
-References: <510904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-login: 0-unstable-2026-04-07 -> 0-unstable-2026-04-16
+Date: Fri, 17 Apr 2026 20:12:10 +0000
+Message-ID: <510986.merged.1776456730@nixpkgs.nixlore.dev>
+In-Reply-To: <510986@nixpkgs.nixlore.dev>
+References: <510986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510904#issuecomment-4270951874
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510986
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 0c9c3a58198a7a019bbd1afcc4435dd61a27db8c.
