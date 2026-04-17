@@ -1,15 +1,19 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "onatustun" <onatustun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/vlagent: fix typo in command line
-Date: Fri, 17 Apr 2026 07:31:11 +0000
-Message-ID: <510808.merged.1776411071@nixpkgs.nixlore.dev>
-In-Reply-To: <510808@nixpkgs.nixlore.dev>
-References: <510808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprmon: 0.0.13 -> 0.0.14
+Date: Fri, 17 Apr 2026 07:33:55 +0000
+Message-ID: <510799.r4126933506@nixpkgs.nixlore.dev>
+In-Reply-To: <510799@nixpkgs.nixlore.dev>
+References: <510799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510808
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510799#pullrequestreview-4126933506
+X-GitHub-Login: onatustun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 479cb353535db89385e2d6087812fc4ded6ca707.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: onatustun <onatustun@users.noreply.github.com>
