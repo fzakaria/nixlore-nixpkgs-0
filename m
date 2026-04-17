@@ -1,38 +1,15 @@
-From: "Ai-Ya-Ya" <spg2500@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/73] haskellPackages.beam-duckdb: disable Apache Iceberg tests
-Date: Fri, 17 Apr 2026 12:29:35 +0000
-Message-ID: <510883.patch.09a8cc955c5f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_73/73]_haskellPackages:_clean_up_overrides_for_failing_/?= =?utf-8?q?_broken_packages_(#5=E2=80=A6?=
+Date: Fri, 17 Apr 2026 12:29:36 +0000
+Message-ID: <510883.patch.e9138ee161ef@nixpkgs.nixlore.dev>
 In-Reply-To: <510883@nixpkgs.nixlore.dev>
 References: <510883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510883/commits/09a8cc955c5f28311bed5022dc12ec8e25a7e991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510883/commits/e9138ee161ef6bc344d9b27f298d3b54501041d8
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apache Iceberg is not packaged and not part of pkgs.duckdb
----
- pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index c4c0a8ac03ee..86b5978177e6 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2083,6 +2083,14 @@ with haskellLib;
-     jailbreak = true;
-   } super.feed;
- 
-+  # 2026-04-14: Apache Iceberg not included in pkgs.duckdb and not packaged
-+  beam-duckdb = overrideCabal (drv: {
-+    testFlags = (drv.testFlags or [ ]) ++ [
-+      "--pattern"
-+      "!/Iceberg/"
-+    ];
-+  }) super.beam-duckdb;
-+
-   # 2026-03-25: one test fails
-   # https://github.com/Tritlo/duckdb-haskell/issues/8
-   # TODO: remove after PR https://github.com/Tritlo/duckdb-haskell/pull/9 is merged
+[nixlore: commit e9138ee161ef6bc344d9b27f298d3b54501041d8 is a merge and has no patch of its own.]
