@@ -1,16 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunar-client: move icon to spec-compliant location
-Date: Fri, 17 Apr 2026 10:39:28 +0000
-Message-ID: <495778.c4267303634@nixpkgs.nixlore.dev>
-In-Reply-To: <495778@nixpkgs.nixlore.dev>
-References: <495778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.js-debug: 1.105.0 -> 1.112.0
+Date: Fri, 17 Apr 2026 12:25:03 +0000
+Message-ID: <495682.merged.1776428703@nixpkgs.nixlore.dev>
+In-Reply-To: <495682@nixpkgs.nixlore.dev>
+References: <495682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495778#issuecomment-4267303634
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495682
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems fine, so we can use `icons/` parent directory without any resolution specific subdirectory, right?
-I went with pixmaps because I wanted to avoid having to make any fixes manually if eg. r-ryantm made an update in which the icon in appimage changed resolution and I would need to move it to a different resolution directory afterwards. So I assumed pixmaps would be the right place for icons with mixed resolutions.
+Merged into master as 1d92ba56868e9af6896ce15d56c0017bfc93f5da.
