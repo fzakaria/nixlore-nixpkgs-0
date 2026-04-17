@@ -1,28 +1,29 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bird: start bird after network.target
-Date: Fri, 17 Apr 2026 23:46:06 +0000
-Message-ID: <510865.c4272001502@nixpkgs.nixlore.dev>
-In-Reply-To: <510865@nixpkgs.nixlore.dev>
-References: <510865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libation: 13.3.3 -> 13.3.4
+Date: Fri, 17 Apr 2026 23:47:10 +0000
+Message-ID: <510818.c4272008076@nixpkgs.nixlore.dev>
+In-Reply-To: <510818@nixpkgs.nixlore.dev>
+References: <510818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510865#issuecomment-4272001502
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510818#issuecomment-4272008076
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`network.target` is also what is used in the bird2.service file within the repo of the project:
+@tebriel wants to merge this PR.
 
-https://gitlab.nic.cz/labs/bird/-/blob/f0f859c26cf9670d5859e92b77772de22eebff68/distro/pkg/deb/bird2.bird.service#L3
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tebriel is a maintainer of all touched packages.
 
-So i think that sounds reasonable to add or even desired because it could help avoid situations where during shutdown where network interfaces are deconfigured before bird is shutdown.
-
-Btw. there is some explanation regarding the different targets on https://systemd.io/NETWORK_ONLINE/
-Including the following general recommendation:
-
-> It is strongly recommended not to make use of this target too liberally
-
-So yeah, i'm not convinced that network-online would be a good fit.
-
-With `nss-lookup.target` i also see the problem that i don't think it can't be assumed that dns would be working at the point where bird should start. If no local resolver is beeing used there might just be no route to the dns server until bird is started and working.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
