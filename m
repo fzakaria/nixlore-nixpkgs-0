@@ -1,46 +1,45 @@
-From: "Defelo" <mail@defelo.de>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ketesa: 1.1.0 -> 1.2.0
-Date: Fri, 17 Apr 2026 10:45:15 +0000
-Message-ID: <510850.patch.b1e8f7cc5ddb@nixpkgs.nixlore.dev>
-In-Reply-To: <510850@nixpkgs.nixlore.dev>
-References: <510850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electricsheep: fix build with boost 1.89
+Date: Fri, 17 Apr 2026 10:46:05 +0000
+Message-ID: <510846.c4267354661@nixpkgs.nixlore.dev>
+In-Reply-To: <510846@nixpkgs.nixlore.dev>
+References: <510846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510850/commits/b1e8f7cc5ddb43c184c87dcc14fced85f344ae0e
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510846#issuecomment-4267354661
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/etkecc/ketesa/releases/tag/v1.2.0
-Diff: https://github.com/etkecc/ketesa/compare/v1.1.0...v1.2.0
----
- pkgs/by-name/ke/ketesa/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ke/ketesa/package.nix b/pkgs/by-name/ke/ketesa/package.nix
-index 247a7f21c244..7d3d2cf92c66 100644
---- a/pkgs/by-name/ke/ketesa/package.nix
-+++ b/pkgs/by-name/ke/ketesa/package.nix
-@@ -17,18 +17,18 @@ assert lib.asserts.assertMsg (
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ketesa";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "etkecc";
-     repo = "ketesa";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+MzoYREPLKEHT5fXAddYBVELDmmP7+aXQlm4s04kWy0=";
-+    hash = "sha256-Z9qtCvpyFkBhqKWn9+dre9alBJ0nwyEvE0m9X8xWbRo=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-+q4Y0BNK1BggNyRw2gJ3swAe+ZK6A3N+oceBrx0a2uE=";
-+    hash = "sha256-nlyofNcvnANXHv26BZ7bNqpfnTQj7jw0lk0yhBGXsnc=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 510846`
+Commit: [`35047196974f201ffdfa4ffeb8baa22b3cf2f071`](https://github.com/NixOS/nixpkgs/commit/35047196974f201ffdfa4ffeb8baa22b3cf2f071) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35047196974f201ffdfa4ffeb8baa22b3cf2f071..pull/510846/head))
+Merge: [`31ff43e80f2b86f349084c0bfff7ea04b21abef6`](https://github.com/NixOS/nixpkgs/commit/31ff43e80f2b86f349084c0bfff7ea04b21abef6)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24560584170
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- electricsheep
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- electricsheep
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
