@@ -1,52 +1,40 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] json-sort: init at 0.1.1
-Date: Fri, 17 Apr 2026 12:28:19 +0000
-Message-ID: <510842.c4267973309@nixpkgs.nixlore.dev>
-In-Reply-To: <510842@nixpkgs.nixlore.dev>
-References: <510842@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/73] haskellPackages: stackage LTS 24.36 -> LTS 24.38
+Date: Fri, 17 Apr 2026 12:28:23 +0000
+Message-ID: <510883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510842#issuecomment-4267973309
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510883
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### This Merge
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This PR is the regular merge of the `haskell-updates` branch into `staging`.
 
-Command: `nixpkgs-review pr 510842`
-Commit: `0d788422bd35969ecdcefd4f4da8aa9b6a81d05c`
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
 
----
-### `x86_64-linux`
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
 
-  :white_check_mark: 2 packages built:
+### haskellPackages Workflow Summary
 
-- json-sort
-- vimPlugins.vim2nix
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
 
----
-### `aarch64-linux`
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `staging` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
 
-  :white_check_mark: 2 packages built:
-
-- json-sort
-- vimPlugins.vim2nix
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 2 packages built:
-
-- json-sort
-- vimPlugins.vim2nix
+This is the follow-up to #504509. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- json-sort
-- vimPlugins.vim2nix
+GitHub: https://github.com/NixOS/nixpkgs/pull/510883
+base-commit: 6c662418d9b334d564f428ea7665e70692078b04
