@@ -1,31 +1,29 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caido-desktop: fix exec in desktop file
-Date: Fri, 17 Apr 2026 00:59:39 +0000
-Message-ID: <510748.patch.6d328b2c60a3@nixpkgs.nixlore.dev>
-In-Reply-To: <510748@nixpkgs.nixlore.dev>
-References: <510748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.74 -> 3.16.75
+Date: Fri, 17 Apr 2026 01:01:20 +0000
+Message-ID: <510609.c4264507578@nixpkgs.nixlore.dev>
+In-Reply-To: <510609@nixpkgs.nixlore.dev>
+References: <510609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510748/commits/6d328b2c60a3c9c2778a50e6a856fbdc7dc68012
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510609#issuecomment-4264507578
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/caido-desktop/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@Frontear wants to merge this PR.
 
-diff --git a/pkgs/by-name/ca/caido-desktop/package.nix b/pkgs/by-name/ca/caido-desktop/package.nix
-index e554e26f0fe9..2702da1b469c 100644
---- a/pkgs/by-name/ca/caido-desktop/package.nix
-+++ b/pkgs/by-name/ca/caido-desktop/package.nix
-@@ -71,6 +71,8 @@ let
-     extraInstallCommands = ''
-       install -m 444 -D ${appimageContents}/caido.desktop \
-         -t $out/share/applications
-+      substituteInPlace $out/share/applications/caido.desktop \
-+        --replace-fail "Exec=AppRun --no-sandbox %U" "Exec=caido-desktop %U"
-       install -m 444 -D ${appimageContents}/caido.png \
-         $out/share/icons/hicolor/512x512/apps/caido.png
-       wrapProgram $out/bin/${pname} \
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Frontear is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Frontear is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
