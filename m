@@ -1,48 +1,66 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/haskell/eval-pkg-sets.sh: add script for checking eval
-Date: Fri, 17 Apr 2026 13:22:08 +0000
-Message-ID: <510902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/haskell/eval-pkg-sets.sh: add script for checking eval
+Date: Fri, 17 Apr 2026 13:22:09 +0000
+Message-ID: <510902.patch.fe8e3efa4fd4@nixpkgs.nixlore.dev>
+In-Reply-To: <510902@nixpkgs.nixlore.dev>
+References: <510902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510902/commits/fe8e3efa4fd49dde8bc8b9b555b3ff92365d646a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This checks the eval of all package sets, even those neither CI nor Hydra will evaluate (completely).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This checks the eval of all package sets, even those neither CI nor
+Hydra will evaluate (completely).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510902
-base-commit: 4fee1a3b230a0664c165b7407afd9408f9724362
+ maintainers/scripts/haskell/eval-pkg-sets.sh | 39 ++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100755 maintainers/scripts/haskell/eval-pkg-sets.sh
+
+diff --git a/maintainers/scripts/haskell/eval-pkg-sets.sh b/maintainers/scripts/haskell/eval-pkg-sets.sh
+new file mode 100755
+index 000000000000..066397c57b10
+--- /dev/null
++++ b/maintainers/scripts/haskell/eval-pkg-sets.sh
+@@ -0,0 +1,39 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash
++#!nix-shell -p jq git
++# shellcheck shell=bash
++#
++# Usage: eval-pkg-sets.sh [extra flags for nix-* commands ...]
++#
++# Must be executed in a git checkout of Nixpkgs.
++
++set -euo pipefail
++
++NIXPKGS="$(git rev-parse --show-toplevel)"
++PKGSETS="$(nix-env --readonly-mode --json --drv-path -f "$NIXPKGS" -qaP -A haskell.compiler "$@" \
++  | jq -r 'to_entries | unique_by(.value.drvPath) .[] .key | sub("^haskell.compiler";"haskell.packages")')"
++
++trap 'exit 1' SIGINT SIGTERM
++
++set +e
++
++badsets=""
++for set in $PKGSETS; do
++  # Confirm an equivalent package set to haskell.compiler.$entry exists and is usable
++  if ! nix-instantiate --readonly-mode -A "$set.ghc" "$@" > /dev/null 2>&1; then
++    echo "Skipping $set... ($set.ghc does not evaluate)"
++  else
++    echo "Evaluating $set..."
++
++    if ! nix-env --readonly-mode -f "$NIXPKGS" -qaP --drv-path -A "$set" "$@" > /dev/null; then
++      badsets+="$set "
++    fi
++  fi
++done
++
++if [ -n "$badsets" ]; then
++  echo "Found potential eval issues in the following sets:" >&2
++  # shellcheck disable=SC2086
++  printf '%s\n' $badsets
++  exit 1
++fi
