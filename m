@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] lix-diff: 1.4.1 -> 1.5.0
-Date: Fri, 17 Apr 2026 09:43:03 +0000
-Message-ID: <510837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lix-diff: 1.4.1 -> 1.5.0
+Date: Fri, 17 Apr 2026 09:43:04 +0000
+Message-ID: <510837.patch.0f7fd9bc68ed@nixpkgs.nixlore.dev>
+In-Reply-To: <510837@nixpkgs.nixlore.dev>
+References: <510837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510837/commits/0f7fd9bc68ed4965f937f3690b60704361818ea3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #510541.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://github.com/tgirlcloud/lix-diff/compare/v1.4.1...v1.5.0
+(cherry picked from commit f37c0d1d23d2fc53d7e1127f0eb92eaaaf54bf6f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510837
-base-commit: 6d5dbbcbe04cd526475f5eecacb6db533d6eb87e
+ pkgs/by-name/li/lix-diff/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/lix-diff/package.nix b/pkgs/by-name/li/lix-diff/package.nix
+index 215b952f39ac..19ad58b5f7a1 100644
+--- a/pkgs/by-name/li/lix-diff/package.nix
++++ b/pkgs/by-name/li/lix-diff/package.nix
+@@ -6,16 +6,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lix-diff";
+-  version = "1.4.1";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tgirlcloud";
+     repo = "lix-diff";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-aLmCS+Q6B/DU6DZ0U/FfCOovwZTSTAG5vrCGHZ1Xsrk=";
++    hash = "sha256-x2Ec3Pm80IvTzl3gw0mwWRbW1nLZ2V70KegahSDNwH0=";
+   };
+ 
+-  cargoHash = "sha256-g50St9tX2IYaPmnjSE8AeSKqUF5Ou87Y5F0zVBK3Xxo=";
++  cargoHash = "sha256-1HjmS5wvlX4gGf6AZQnN+37Y3Nf8HVSOHWG2kZCVg1Y=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
