@@ -1,51 +1,51 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: disable model fetching when building
-Date: Fri, 17 Apr 2026 20:56:43 +0000
-Message-ID: <511005.c4271195814@nixpkgs.nixlore.dev>
-In-Reply-To: <511005@nixpkgs.nixlore.dev>
-References: <511005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ngtcp2: 1.22.0 -> 1.22.1
+Date: Fri, 17 Apr 2026 20:58:13 +0000
+Message-ID: <511009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511005#issuecomment-4271195814
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511009
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+changelog: https://github.com/ngtcp2/ngtcp2/releases/tag/v1.22.1
+diff: https://github.com/ngtcp2/ngtcp2/compare/v1.22.0...v1.22.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Closes #510879
 
-Command: `nixpkgs-review pr 511005`
-Commit: [`89db0abcca54d4c0ef532ab21b3aac310c879198`](https://github.com/NixOS/nixpkgs/commit/89db0abcca54d4c0ef532ab21b3aac310c879198) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/89db0abcca54d4c0ef532ab21b3aac310c879198..pull/511005/head))
-Merge: [`c781166a1a2d00c3b73e612a58913c69328050bb`](https://github.com/NixOS/nixpkgs/commit/c781166a1a2d00c3b73e612a58913c69328050bb)
+## Things done
 
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/24585583356
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/511009
+base-commit: 5eabbdb5f5cb2ef53cad6271fd3220f6b2a7487b
