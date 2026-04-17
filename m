@@ -1,60 +1,51 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python314Packages.bitcoinrpc: modernize
-Date: Fri, 17 Apr 2026 21:40:52 +0000
-Message-ID: <511017.patch.fd9559e08fa4@nixpkgs.nixlore.dev>
-In-Reply-To: <511017@nixpkgs.nixlore.dev>
-References: <511017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.4.6 -> 1.4.10
+Date: Fri, 17 Apr 2026 21:41:21 +0000
+Message-ID: <510746.c4271474391@nixpkgs.nixlore.dev>
+In-Reply-To: <510746@nixpkgs.nixlore.dev>
+References: <510746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511017/commits/fd9559e08fa450edb01b366240f49490012e03ef
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510746#issuecomment-4271474391
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bitcoinrpc/default.nix           | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/bitcoinrpc/default.nix b/pkgs/development/python-modules/bitcoinrpc/default.nix
-index b6c91ee1dc88..5d94e8edf36c 100644
---- a/pkgs/development/python-modules/bitcoinrpc/default.nix
-+++ b/pkgs/development/python-modules/bitcoinrpc/default.nix
-@@ -4,24 +4,27 @@
-   buildPythonPackage,
-   orjson,
-   httpx,
-+  setuptools,
-   typing-extensions,
-   pytestCheckHook,
-   pytest-asyncio,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "bitcoinrpc";
-   version = "0.7.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bibajz";
-     repo = "bitcoin-python-async-rpc";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-QrLAhX2OZNP6k6TZ7OkD9phQidsExbep8MxWxQpqAU8=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     orjson
-     httpx
-     typing-extensions
-@@ -42,4 +45,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 510746`
+Commit: [`78b5496f42710d9561842b7dcb6d472b87251f54`](https://github.com/NixOS/nixpkgs/commit/78b5496f42710d9561842b7dcb6d472b87251f54) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78b5496f42710d9561842b7dcb6d472b87251f54..pull/510746/head))
+Merge: [`2e62168f0a679b04b5f6bb0eb2575ace87c02063`](https://github.com/NixOS/nixpkgs/commit/2e62168f0a679b04b5f6bb0eb2575ace87c02063)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/24587361049
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
