@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-slack: 26.03 -> 26.04
-Date: Fri, 17 Apr 2026 19:35:00 +0000
-Message-ID: <510673.merged.1776454500@nixpkgs.nixlore.dev>
-In-Reply-To: <510673@nixpkgs.nixlore.dev>
-References: <510673@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zed-editor
+Date: Fri, 17 Apr 2026 19:35:46 +0000
+Message-ID: <510586.closed.1776454546@nixpkgs.nixlore.dev>
+In-Reply-To: <510586@nixpkgs.nixlore.dev>
+References: <510586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510673
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510586
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6009d3f97ca6b3c0dd4cf93614b60ed813b33657.
+Closed.
