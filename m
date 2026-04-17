@@ -1,29 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insomnia: move icon to spec-compliant location
-Date: Fri, 17 Apr 2026 10:01:26 +0000
-Message-ID: <495966.c4267053980@nixpkgs.nixlore.dev>
-In-Reply-To: <495966@nixpkgs.nixlore.dev>
-References: <495966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: move icon to spec-compliant location
+Date: Fri, 17 Apr 2026 10:39:28 +0000
+Message-ID: <495778.c4267303634@nixpkgs.nixlore.dev>
+In-Reply-To: <495778@nixpkgs.nixlore.dev>
+References: <495778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495966#issuecomment-4267053980
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495778#issuecomment-4267303634
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markus1189 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: markus1189 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: markus1189 is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Seems fine, so we can use `icons/` parent directory without any resolution specific subdirectory, right?
+I went with pixmaps because I wanted to avoid having to make any fixes manually if eg. r-ryantm made an update in which the icon in appimage changed resolution and I would need to move it to a different resolution directory afterwards. So I assumed pixmaps would be the right place for icons with mixed resolutions.
