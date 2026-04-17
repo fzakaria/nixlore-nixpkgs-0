@@ -1,52 +1,46 @@
-From: "a4blue" <a4blue@users.noreply.github.com>
+From: "Alexander Ratajczak" <a4blue@hotmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seerr: 3.1.1 -> 3.2.0
-Date: Fri, 17 Apr 2026 13:12:27 +0000
-Message-ID: <510896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seerr: 3.1.1 -> 3.2.0
+Date: Fri, 17 Apr 2026 13:12:28 +0000
+Message-ID: <510896.patch.39ec37eeb468@nixpkgs.nixlore.dev>
+In-Reply-To: <510896@nixpkgs.nixlore.dev>
+References: <510896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510896/commits/39ec37eeb46813cec6849d9e5e42b51cdf34c468
 X-GitHub-Login: a4blue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/510834
-AFAIK no breaking changes are introduced
-
-## Changelog
-
-https://github.com/seerr-team/seerr/releases/tag/v3.2.0
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510896
-base-commit: fa5745839129d38f44a6c62ea6f4e227f91025c3
+ pkgs/by-name/se/seerr/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/se/seerr/package.nix b/pkgs/by-name/se/seerr/package.nix
+index c2c4aca0308d..97faaafc3287 100644
+--- a/pkgs/by-name/se/seerr/package.nix
++++ b/pkgs/by-name/se/seerr/package.nix
+@@ -20,20 +20,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "seerr";
+-  version = "3.1.1";
++  version = "3.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "seerr-team";
+     repo = "seerr";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-D9rkOG2a9k/Rq4fwXiCYvcecTDf5Yn3+hEmcY1XDZpk=";
++    hash = "sha256-rZ4o0ccfQjZBzWItEEFfxVi/cNO3HWnoDeNGpQ94H6E=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 3;
+-    hash = "sha256-i6yWJ6iFIdfTKUkMsHEtoii0WkieTLBn5EG8dGdIyDM=";
++    hash = "sha256-j/qMS792IFr0Cn/cFUargHSOTw4vz79kr58XhJVikBQ=";
+   };
+ 
+   buildInputs = [ sqlite ];
