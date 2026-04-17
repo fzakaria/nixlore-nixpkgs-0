@@ -1,31 +1,25 @@
-From: "Ralph367" <110833744+r3lphi@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Fix githubId type for maintainer r3lphi
-Date: Fri, 17 Apr 2026 19:05:58 +0000
-Message-ID: <510985.patch.3e9d6817b895@nixpkgs.nixlore.dev>
-In-Reply-To: <510985@nixpkgs.nixlore.dev>
-References: <510985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electricsheep: fix build with boost 1.89
+Date: Fri, 17 Apr 2026 19:08:25 +0000
+Message-ID: <510846.rc3102666751@nixpkgs.nixlore.dev>
+In-Reply-To: <510846.patch.35047196974f@nixpkgs.nixlore.dev>
+References: <510846@nixpkgs.nixlore.dev> <510846.patch.35047196974f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510985/commits/3e9d6817b8953044cce296109235ea95b2a42052
-X-GitHub-Login: r3lphi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510846#discussion_r3102666751
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/el/electricsheep/package.nix b/pkgs/by-name/el/electricsheep/package.nix
+> @@ -34,6 +35,11 @@ stdenv.mkDerivation {
+>    patches = [
+>      # <https://github.com/scottdraves/electricsheep/pull/126>
+>      ./boost-1.85.patch
+> +    (fetchpatch {
+> +      url = "https://gitweb.gentoo.org/repo/proj/guru.git/plain/app-misc/electricsheep/files/electricsheep-boost-system-r1.patch?id=b9f2c3c92d29ed57491a88e45dc8a99bbc73fc15";
+> +      hash = "sha256-wCRT0pSC9w+XXAbeCTukvPMu5mVeGdfwnkBieMmBIwA=";
+> +      extraPrefix = "";
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e816f66d4210..8b8c447974ec 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22393,7 +22393,7 @@
-     name = "Ralph El Massih";
-     email = "ralphelmassih@gmail.com";
-     github = "Ralph367";
--    githubId = "110833744";
-+    githubId = 110833744;
-   };
-   r3n3gad3p3arl = {
-     github = "r3n3gad3p3arl";
+Is there a reason to pass `extraPrefix = ""`? I was able to build just fine without this argument.
