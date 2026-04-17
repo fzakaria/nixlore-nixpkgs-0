@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lianad: 13.1 -> 14.0
-Date: Fri, 17 Apr 2026 19:56:38 +0000
-Message-ID: <510996.patch.b751a26a4a6c@nixpkgs.nixlore.dev>
-In-Reply-To: <510996@nixpkgs.nixlore.dev>
-References: <510996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakatime-cli: 2.3.0 -> 2.3.1
+Date: Fri, 17 Apr 2026 19:56:54 +0000
+Message-ID: <510788.merged.1776455814@nixpkgs.nixlore.dev>
+In-Reply-To: <510788@nixpkgs.nixlore.dev>
+References: <510788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510996/commits/b751a26a4a6c823ddf9d82413c901a89e326692f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510788
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lianad/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/li/lianad/package.nix b/pkgs/by-name/li/lianad/package.nix
-index 14a62f6a0d88..9930dde43f7a 100644
---- a/pkgs/by-name/li/lianad/package.nix
-+++ b/pkgs/by-name/li/lianad/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lianad";
--  version = "13.1"; # keep in sync with liana
-+  version = "14.0"; # keep in sync with liana
- 
-   src = fetchFromGitHub {
-     owner = "wizardsardine";
-     repo = "liana";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-WrVvirqcseUZbuDHlABw6sFgdohbv/JQ/RB4j2hO+QQ=";
-+    hash = "sha256-1d+icjk1NamlvEx4Xb1Ao4d1hb/t5aBwho+yCtHF9y4=";
-   };
- 
--  cargoHash = "sha256-AkDMLgRuSYmi4IvCSNM4ow6K8KvtJWaD2SOoNqyh774=";
-+  cargoHash = "sha256-9CWJIRby6QWJmkYSHj2lFfEj0plX5iWxsdQs5sYww7Q=";
- 
-   buildInputs = [ udev ];
- 
+Merged into master as 0980c1808766f18ba31fe95fb813626d68d32d91.
