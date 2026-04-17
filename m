@@ -1,42 +1,18 @@
-From: "Perchun Pak" <git@perchun.it>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.nvim-treesitter-legacy: don't warn on allowAliases == false
-Date: Fri, 17 Apr 2026 13:41:38 +0000
-Message-ID: <510907.patch.223b891d8769@nixpkgs.nixlore.dev>
-In-Reply-To: <510907@nixpkgs.nixlore.dev>
-References: <510907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-legacy: deprecate
+Date: Fri, 17 Apr 2026 13:42:35 +0000
+Message-ID: <510623.c4268480543@nixpkgs.nixlore.dev>
+In-Reply-To: <510623@nixpkgs.nixlore.dev>
+References: <510623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510907/commits/223b891d876911833badee4283fc8d90aa69a6a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510623#issuecomment-4268480543
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> I believe this is blocking channels via [hydra.nixos.org/build/326597514/nixlog/1](https://hydra.nixos.org/build/326597514/nixlog/1)
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 6bdddbf9ab53..21a1386079c9 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  config,
-   # nixpkgs functions
-   buildGoModule,
-   callPackage,
-@@ -2805,7 +2806,10 @@ assertNoAdditions {
-         callPackage ./nvim-treesitter-legacy/overrides.nix { } self super
-       );
-     in
--    lib.warnOnInstantiate "nvim-treesitter-legacy is deprecated, please migrate to the new version. This will become an error in 26.11" drv;
-+    if config.allowAliases then
-+      lib.warnOnInstantiate "nvim-treesitter-legacy is deprecated, please migrate to the new version. This will become an error in 26.11" drv
-+    else
-+      drv;
- 
-   nvim-treesitter-pairs = super.nvim-treesitter-pairs.overrideAttrs {
-     dependencies = [ self.nvim-treesitter-legacy ];
+I am sorry, I thought CI would catch this kind of bugs (it did before for me)
+https://github.com/NixOS/nixpkgs/pull/510907 should fix the issue
