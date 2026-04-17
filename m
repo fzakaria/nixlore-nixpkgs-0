@@ -1,15 +1,15 @@
-From: "cowingtonpost1" <cowingtonpost1@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_electrum-ltc_4.2.2.1_=E2=86=92_4.6.2-3?=
-Date: Thu, 16 Apr 2026 17:40:18 +0000
-Message-ID: <466516.c4262198158@nixpkgs.nixlore.dev>
-In-Reply-To: <466516@nixpkgs.nixlore.dev>
-References: <466516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.hashicorp.terraform: 2.37.5 -> 2.39.2
+Date: Fri, 17 Apr 2026 12:57:39 +0000
+Message-ID: <466109.merged.1776430659@nixpkgs.nixlore.dev>
+In-Reply-To: <466109@nixpkgs.nixlore.dev>
+References: <466109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466516#issuecomment-4262198158
-X-GitHub-Login: cowingtonpost1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466109
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will add that the one in nixpkgs right now needs NIXPKGS_ALLOW_INSECURE=1 to build.
+Merged into master as 8611acfd8dfa108cf2b1133b71f46af7bf33660f.
