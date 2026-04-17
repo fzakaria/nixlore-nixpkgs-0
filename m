@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libation: 13.3.3 -> 13.3.4
-Date: Fri, 17 Apr 2026 23:47:10 +0000
-Message-ID: <510818.c4272008076@nixpkgs.nixlore.dev>
-In-Reply-To: <510818@nixpkgs.nixlore.dev>
-References: <510818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-continuwuity: 0.5.6 -> 0.5.7
+Date: Fri, 17 Apr 2026 23:48:02 +0000
+Message-ID: <510990.rc3103943782@nixpkgs.nixlore.dev>
+In-Reply-To: <510990.patch.2551cbd83adf@nixpkgs.nixlore.dev>
+References: <510990@nixpkgs.nixlore.dev> <510990.patch.2551cbd83adf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510818#issuecomment-4272008076
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510990#discussion_r3103943782
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tebriel wants to merge this PR.
+> diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+> @@ -23,47 +23,22 @@ let
+> [...]
+> -              (lib.cmakeBool "WITH_CORE_TOOLS" false)
+> -              # we dont need to build rocksdb tests
+> -              (lib.cmakeBool "WITH_TESTS" false)
+> -              # we use rust-rocksdb via C interface and dont need C++ RTTI
+> -              (lib.cmakeBool "USE_RTTI" false)
+> -              (lib.cmakeBool "WITH_TRACE_TOOLS" false)
+> -            ];
+>            outputs = [ "out" ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: tebriel is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Nor this.
