@@ -1,21 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] huion-switcher: 0.5.0 -> 0.6.0
-Date: Fri, 17 Apr 2026 01:27:31 +0000
-Message-ID: <510676.r4125523750@nixpkgs.nixlore.dev>
-In-Reply-To: <510676@nixpkgs.nixlore.dev>
-References: <510676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss_latest: 3.122.1 -> 3.123
+Date: Fri, 17 Apr 2026 01:29:03 +0000
+Message-ID: <510731.merged.1776389343@nixpkgs.nixlore.dev>
+In-Reply-To: <510731@nixpkgs.nixlore.dev>
+References: <510731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510676#pullrequestreview-4125523750
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510731
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Mostly just Cargo.lock updates. Code changes are mostly refactoring and touches no significant functionality.
-
-I will merge this soon if no objection arises.
-
-Reviewed-by: dramforever <dramforever@users.noreply.github.com>
+Merged into master as fa5048c1e4d32d96e02e0c3220c2689663a459c7.
