@@ -1,29 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "toelke" <toelke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-04-08 -> 0-unstable-2026-04-16
-Date: Fri, 17 Apr 2026 09:32:07 +0000
-Message-ID: <510830.c4266862828@nixpkgs.nixlore.dev>
-In-Reply-To: <510830@nixpkgs.nixlore.dev>
-References: <510830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okapi-ed: 0.4.1 -> 0.5.0
+Date: Fri, 17 Apr 2026 09:35:56 +0000
+Message-ID: <510817.c4266886494@nixpkgs.nixlore.dev>
+In-Reply-To: <510817@nixpkgs.nixlore.dev>
+References: <510817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510830#issuecomment-4266862828
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510817#issuecomment-4266886494
+X-GitHub-Login: toelke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kachick is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 510817`
+Commit: `e9791717e3f2a4bcd7040acc95476ec88ac7d970`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- okapi-ed
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- okapi-ed
