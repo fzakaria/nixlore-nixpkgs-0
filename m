@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-slack: 26.03 -> 26.04
-Date: Fri, 17 Apr 2026 19:29:53 +0000
-Message-ID: <510673.r4131571795@nixpkgs.nixlore.dev>
-In-Reply-To: <510673@nixpkgs.nixlore.dev>
-References: <510673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 3.20.1 -> 3.20.2
+Date: Fri, 17 Apr 2026 19:32:50 +0000
+Message-ID: <510604.r4131591546@nixpkgs.nixlore.dev>
+In-Reply-To: <510604@nixpkgs.nixlore.dev>
+References: <510604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510673#pullrequestreview-4131571795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510604#pullrequestreview-4131591546
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
