@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "m1-s" <m1-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtcat: init at 0.1.3
-Date: Fri, 17 Apr 2026 07:23:24 +0000
-Message-ID: <510235.c4266161546@nixpkgs.nixlore.dev>
-In-Reply-To: <510235@nixpkgs.nixlore.dev>
-References: <510235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: use configuration file instead of scattered env vars
+Date: Fri, 17 Apr 2026 07:26:38 +0000
+Message-ID: <510385.r4126892688@nixpkgs.nixlore.dev>
+In-Reply-To: <510385@nixpkgs.nixlore.dev>
+References: <510385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510235#issuecomment-4266161546
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510385#pullrequestreview-4126892688
+X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 510235`
-Commit: `b624be342e7a355183b3448e8068704d27828a47`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wtcat
+Reviewed-by: m1-s <m1-s@users.noreply.github.com>
