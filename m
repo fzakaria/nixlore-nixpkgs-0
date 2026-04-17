@@ -1,38 +1,49 @@
 From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] binaryen: 126 -> 129
-Date: Fri, 17 Apr 2026 23:24:38 +0000
-Message-ID: <511035.patch.b95222f26f6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] emscripten: 5.0.0 -> 5.0.6
+Date: Fri, 17 Apr 2026 23:24:39 +0000
+Message-ID: <511035.patch.baea8fde7d26@nixpkgs.nixlore.dev>
 In-Reply-To: <511035@nixpkgs.nixlore.dev>
 References: <511035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511035/commits/b95222f26f6a9456452d788d9ed2d74880b4dbb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511035/commits/baea8fde7d26d111caf9a28854eb3c5114890255
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/binaryen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/emscripten/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/binaryen/default.nix b/pkgs/development/compilers/binaryen/default.nix
-index f5277b2d0e33..d521ff984c1c 100644
---- a/pkgs/development/compilers/binaryen/default.nix
-+++ b/pkgs/development/compilers/binaryen/default.nix
-@@ -20,13 +20,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "binaryen";
--  version = "126";
-+  version = "129";
+diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
+index 3d25093fdd07..997b5c29ab33 100644
+--- a/pkgs/development/compilers/emscripten/default.nix
++++ b/pkgs/development/compilers/emscripten/default.nix
+@@ -22,7 +22,7 @@ in
  
+ stdenv.mkDerivation rec {
+   pname = "emscripten";
+-  version = "5.0.0";
++  version = "5.0.6";
+ 
+   llvmEnv = symlinkJoin {
+     name = "emscripten-llvm-${version}";
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     name = "emscripten-node-modules-${version}";
+     inherit pname version src;
+ 
+-    npmDepsHash = "sha256-0erImaY5NixdzgazKI6JQ3mofGU+ZwMxMWh0zIcWdhY=";
++    npmDepsHash = "sha256-QW8wnNBBJs8nHsNuczZZevm6ELqtljsDdL21qtFo6pM=";
+ 
+     dontBuild = true;
+ 
+@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
-     owner = "WebAssembly";
-     repo = "binaryen";
-     rev = "version_${version}";
--    hash = "sha256-6KnPVIEtguuMHopm2vf6s+KZ3Ymf2rjFE/aXy1Kbn5E=";
-+    hash = "sha256-rmCNBrKHVozjzyWPAD4pZw0uViMMRRQsZALm4jbYIJk=";
+     owner = "emscripten-core";
+     repo = "emscripten";
+-    hash = "sha256-Ff1SJ+zaKb77Qa2D9Yn0f1KGKNNF8DpslfNF2fFlrXw=";
++    hash = "sha256-1lsM/qyNS1rRj0D45mSTtTz7ba+OZggdE0t9N4SHLBU=";
+     rev = version;
    };
  
-   nativeBuildInputs = [
