@@ -1,29 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] weblate: 5.16.2 -> 5.17
-Date: Fri, 17 Apr 2026 07:29:01 +0000
-Message-ID: <510728.rc3098577657@nixpkgs.nixlore.dev>
-In-Reply-To: <510728.patch.6e1ada0d38e0@nixpkgs.nixlore.dev>
-References: <510728@nixpkgs.nixlore.dev> <510728.patch.6e1ada0d38e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lely-core: fix build with gcc15
+Date: Fri, 17 Apr 2026 07:29:04 +0000
+Message-ID: <510807.c4266190435@nixpkgs.nixlore.dev>
+In-Reply-To: <510807@nixpkgs.nixlore.dev>
+References: <510807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510728#discussion_r3098577657
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510807#issuecomment-4266190435
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
-> @@ -47,36 +47,43 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> +    pytest-xdist
-> +    gettext
-> +  ]
-> +  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-> +
-> +  preCheck = ''
-> +    export PATH=$out/bin:$PATH
-> +  '';
+@wishstudio Thanks for your input!
 
-```suggestion
-```
-You can remove this and add `addBinToPathHook` to `nativeCheckInputs` instead.
+Original commit:
+https://gitlab.com/lely_industries/lely-core/-/commit/6ed995fa86d828957b636a11470f150830d877ec
+
+I'll ask upstream, whether they'd publish a new version containing this and the other gcc15 related fixes.
