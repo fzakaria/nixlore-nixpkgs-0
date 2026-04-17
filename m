@@ -1,49 +1,56 @@
-From: "a4blue" <a4blue@users.noreply.github.com>
+From: "Alexander Ratajczak" <a4blue@hotmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.composer: 2.8.12 -> 2.9.7
-Date: Fri, 17 Apr 2026 13:42:52 +0000
-Message-ID: <510908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.composer: 2.8.12 -> 2.9.7 Not-cherry-picked-because: New PHP Builder functionality was introduced in master and is not yet Backported
+Date: Fri, 17 Apr 2026 13:42:53 +0000
+Message-ID: <510908.patch.15cfbe8a7e4a@nixpkgs.nixlore.dev>
+In-Reply-To: <510908@nixpkgs.nixlore.dev>
+References: <510908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510908/commits/15cfbe8a7e4a7f8218db9c5806931bc9ba5c6e38
 X-GitHub-Login: a4blue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the Backport of https://github.com/NixOS/nixpkgs/pull/510388
-In 25.11 the new way of Packaging Composer Projects is not yet introduced, so i changed the hashes "the old way"
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510908
-base-commit: c7f47036d3df2add644c46d712d14262b7d86c0c
+ pkgs/development/php-packages/composer/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index c36e401e3b15..0c435d0197ea 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -23,13 +23,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "composer";
+-  version = "2.8.12";
++  version = "2.9.7";
+ 
+   # Hash used by ../../../build-support/php/pkgs/composer-phar.nix to
+   # use together with the version from this package to keep the
+   # bootstrap phar file up-to-date together with the end user composer
+   # package.
+-  passthru.pharHash = "sha256-9EbqcZcIu4X8v07xje9dBRXx+bTXA/bYIMnBZW4QovI=";
++  passthru.pharHash = "sha256-08aAHqbl3SkdDxSSlaTQ8VOadNUjGVj+j9qoiaSX5s8=";
+ 
+   composer = callPackage ../../../build-support/php/pkgs/composer-phar.nix {
+     inherit (finalAttrs) version;
+@@ -40,7 +40,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "composer";
+     repo = "composer";
+     tag = finalAttrs.version;
+-    hash = "sha256-UHCsdJmoE7X2ZiiBAWfC004FUMqHyd0URt+v8R3hn70=";
++    hash = "sha256-cmz5YaxfykkUlF7Ai0Yu8L6sfNePmx3v24g6131+/RM=";
+   };
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+@@ -94,7 +94,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "sha256-gnCPcp+c2dFL+9MJf0JRCQ5E95/dET1F0ZZAYj/rWq4=";
++    outputHash = "sha256-Ijw84Nn+GBuZr9++tMV5898pOVlZtMSn3snycTLIiks=";
+   };
+ 
+   installPhase = ''
