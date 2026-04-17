@@ -1,77 +1,60 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "billksun" <billksun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/prometheus-postfix-exporter: add listenStream option
-Date: Fri, 17 Apr 2026 14:15:25 +0000
-Message-ID: <510919.patch.36107bfa79ef@nixpkgs.nixlore.dev>
-In-Reply-To: <510919@nixpkgs.nixlore.dev>
-References: <510919@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_firefoxpwa_2.18.0_=E2=86=92_2.18.2?=
+Date: Fri, 17 Apr 2026 14:16:35 +0000
+Message-ID: <510920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510919/commits/36107bfa79ef1149f1c0a8fc971a565edf99b002
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510920
+X-GitHub-Login: billksun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows configuring the exporter's socket unit to listen on a Unix domain
-socket (or any other `ListenStream=` value accepted by systemd) instead
-of the default `listenAddress:port` TCP combination.
----
- .../services/monitoring/prometheus/exporters.nix    | 13 +++++++++++++
- .../monitoring/prometheus/exporters/postfix.nix     | 13 +++++++++++++
- 2 files changed, 26 insertions(+)
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index d4e3986ed122..28f3830702b4 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -588,6 +588,19 @@ in
-               to a non-default value.
-             '';
-           }
-+          {
-+            assertion =
-+              cfg.postfix.enable
-+              ->
-+                cfg.postfix.listenStream == "${cfg.postfix.listenAddress}:${toString cfg.postfix.port}"
-+                || (cfg.postfix.listenAddress == "0.0.0.0" && cfg.postfix.port == 9154);
-+            message = ''
-+              `services.prometheus.exporters.postfix.listenAddress` and
-+              `services.prometheus.exporters.postfix.port` have no effect
-+              when `services.prometheus.exporters.postfix.listenStream` is set
-+              to a non-default value.
-+            '';
-+          }
-         ]
-         ++ (flip map (attrNames exporterOpts) (exporter: {
-           assertion = cfg.${exporter}.firewallFilter != null -> cfg.${exporter}.openFirewall;
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
-index e0abda068b2f..805fd2431903 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
-@@ -8,6 +8,7 @@
- let
-   cfg = config.services.prometheus.exporters.postfix;
-   inherit (lib)
-+    literalExpression
-     mkOption
-     types
-     mkIf
-@@ -19,6 +20,18 @@ in
- {
-   port = 9154;
-   extraOpts = {
-+    listenStream = mkOption {
-+      type = types.str;
-+      default = "${cfg.listenAddress}:${toString cfg.port}";
-+      defaultText = literalExpression ''"''${config.services.prometheus.exporters.postfix.listenAddress}:''${toString config.services.prometheus.exporters.postfix.port}"'';
-+      example = "/run/prometheus-postfix-exporter.sock";
-+      description = ''
-+        The value of `ListenStream=` in the exporter's socket unit.
-+        Accepts any value supported by systemd, e.g. an IPv4/IPv6 address
-+        with port, a Unix domain socket path (absolute), or an abstract
-+        namespace socket prefixed with `@`.
-+      '';
-+    };
-     package = lib.mkPackageOption pkgs "prometheus-postfix-exporter" { };
-     group = mkOption {
-       type = types.str;
+- Unstable (26.05)
+
+### Package name
+
+firefoxpwa
+
+### Upstream version
+
+2.18.2
+
+### Nixpkgs version
+
+2.18.0
+
+### Changelog
+
+https://github.com/filips123/PWAsForFirefox/releases/tag/v2.18.2
+
+### Additional context
+
+The `2.18.2` Firefox PWA extension gets stuck on the "Runtime Installation" page after detecting version mismatch. This prevents using the extension to add/remove and manage PWA apps.
+
+### Notify maintainers
+
+@camillemndn @pasqui23
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/510920
