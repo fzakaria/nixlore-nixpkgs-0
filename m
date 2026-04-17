@@ -1,69 +1,54 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/73] haskellPackages.tmp-postgres: move override to configuration-nix
-Date: Fri, 17 Apr 2026 12:29:01 +0000
-Message-ID: <510883.patch.a5dcb10639c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/73] haskellPackages.inline-java: move override to configuration-nix
+Date: Fri, 17 Apr 2026 12:29:02 +0000
+Message-ID: <510883.patch.d4d7a06796c2@nixpkgs.nixlore.dev>
 In-Reply-To: <510883@nixpkgs.nixlore.dev>
 References: <510883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510883/commits/a5dcb10639c873026b94576520998289eb04a515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510883/commits/d4d7a06796c2be32eefe9d325a815bd5b875b230
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supposedly, Mercury are going to release a new version of this package
-soon™ after they have been granted maintainership, so there is probably
-some value in keeping this around despite the package being broken at
-the moment.
+I attempted fixing the build of its dependency, jni, but there is
+another build problem after correcting the path to libjvm.so.
 ---
- .../haskell-modules/configuration-common.nix       | 14 ++------------
- .../haskell-modules/configuration-nix.nix          | 10 ++++++++++
- 2 files changed, 12 insertions(+), 12 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 --
+ pkgs/development/haskell-modules/configuration-nix.nix    | 6 ++++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 807ef298bf7c..067a861eb2a7 100644
+index 067a861eb2a7..2c07385cb49a 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1502,18 +1502,8 @@ with haskellLib;
-   # Work around https://github.com/haskell/c2hs/issues/192.
-   c2hs = dontCheck super.c2hs;
+@@ -865,8 +865,6 @@ with haskellLib;
+     '';
+   }) super.inline-c-cpp;
  
--  # Needs pginit to function and pgrep to verify.
--  tmp-postgres = overrideCabal (drv: {
--    # Flaky tests: https://github.com/jfischoff/tmp-postgres/issues/274
--    doCheck = false;
+-  inline-java = addBuildDepend pkgs.jdk super.inline-java;
 -
--    preCheck = ''
--      export HOME="$TMPDIR"
--    ''
--    + (drv.preCheck or "");
--    libraryToolDepends = drv.libraryToolDepends or [ ] ++ [ pkgs.buildPackages.postgresql ];
--    testToolDepends = drv.testToolDepends or [ ] ++ [ pkgs.procps ];
--  }) super.tmp-postgres;
-+  # Flaky tests: https://github.com/jfischoff/tmp-postgres/issues/274
-+  tmp-postgres = dontCheck super.tmp-postgres;
- 
-   # Needs QuickCheck <2.10, which we don't have.
-   edit-distance = doJailbreak super.edit-distance;
+   # Too strict upper bound on unicode-transforms
+   # <https://gitlab.com/ngua/ipa-hs/-/issues/1>
+   ipa = doJailbreak super.ipa;
 diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index f88ad83dd957..e033f037b99c 100644
+index e033f037b99c..82574796ebc6 100644
 --- a/pkgs/development/haskell-modules/configuration-nix.nix
 +++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -188,6 +188,16 @@ builtins.intersectAttrs super {
-   # Binary may be used separately for e.g. editor integrations
-   cabal-cargs = enableSeparateBinOutput super.cabal-cargs;
+@@ -275,11 +275,13 @@ builtins.intersectAttrs super {
+   # jni needs help finding libjvm.so because it's in a weird location.
+   jni = overrideCabal (drv: {
+     preConfigure = ''
+-      local libdir=( "${pkgs.jdk}/lib/openjdk/jre/lib/"*"/server" )
+-      appendToVar configureFlags "--extra-lib-dir=''${libdir[0]}"
++      local libdir=( "${lib.getLib pkgs.jdk}/lib/openjdk/lib/server" )
++      appendToVar configureFlags "--extra-lib-dirs=''${libdir[0]}"
+     '';
+   }) super.jni;
  
-+  # Needs pginit to function and pgrep to verify.
-+  tmp-postgres = overrideCabal (drv: {
-+    preCheck = ''
-+      export HOME="$TMPDIR"
-+    ''
-+    + (drv.preCheck or "");
-+    libraryToolDepends = drv.libraryToolDepends or [ ] ++ [ pkgs.buildPackages.postgresql ];
-+    testToolDepends = drv.testToolDepends or [ ] ++ [ pkgs.procps ];
-+  }) super.tmp-postgres;
++  inline-java = addBuildDepend pkgs.jdk super.inline-java;
 +
-   # Use the default version of mysql to build this package (which is actually mariadb).
-   # test phase requires networking
-   mysql = dontCheck super.mysql;
+   # Won't find it's header files without help.
+   sfml-audio = appendConfigureFlag "--extra-include-dirs=${pkgs.openal}/include/AL" super.sfml-audio;
+ 
