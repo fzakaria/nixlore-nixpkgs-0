@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acpica-tools: Add changelog link
-Date: Fri, 17 Apr 2026 17:06:36 +0000
-Message-ID: <510961.c4269886290@nixpkgs.nixlore.dev>
-In-Reply-To: <510961@nixpkgs.nixlore.dev>
-References: <510961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tux-manager: init at 1.0.8
+Date: Fri, 17 Apr 2026 17:07:15 +0000
+Message-ID: <510611.c4269889692@nixpkgs.nixlore.dev>
+In-Reply-To: <510611@nixpkgs.nixlore.dev>
+References: <510611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510961#issuecomment-4269886290
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510611#issuecomment-4269889692
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felixsinger wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: felixsinger is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 510611`
+Commit: `ba5cbec64428753702c8b7955153759bba8f7738`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tux-manager
