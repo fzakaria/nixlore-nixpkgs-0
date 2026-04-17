@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.js-debug: 1.105.0 -> 1.112.0
-Date: Fri, 17 Apr 2026 12:25:03 +0000
-Message-ID: <495682.merged.1776428703@nixpkgs.nixlore.dev>
-In-Reply-To: <495682@nixpkgs.nixlore.dev>
-References: <495682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: move icon to spec-compliant location
+Date: Fri, 17 Apr 2026 18:50:25 +0000
+Message-ID: <495778.c4270518622@nixpkgs.nixlore.dev>
+In-Reply-To: <495778@nixpkgs.nixlore.dev>
+References: <495778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495682
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495778#issuecomment-4270518622
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d92ba56868e9af6896ce15d56c0017bfc93f5da.
+correct, $out/share/icons doesn't take size directories.
+
+ The issue with $out/share/pixmaps is that the xdg icon theme spec only defines specifically /usr/share/pixmaps as a search path for pixmaps, and only some launchers support the incorrect path we were using before, since it's not official.
