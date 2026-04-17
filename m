@@ -1,79 +1,167 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/73] haskellPackages.dom-parser: prevent revision from breaking the build
-Date: Fri, 17 Apr 2026 12:29:05 +0000
-Message-ID: <510883.patch.89a53c5e8f39@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/73] haskellPackages.http2-tls: pin to 0.4.5 to match crypton/tls
+Date: Fri, 17 Apr 2026 12:29:06 +0000
+Message-ID: <510883.patch.f9e7c251b9f6@nixpkgs.nixlore.dev>
 In-Reply-To: <510883@nixpkgs.nixlore.dev>
 References: <510883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510883/commits/89a53c5e8f398bbc4e170e82a64166801a7ce289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510883/commits/f9e7c251b9f6fc0f653a19be54fbb7c261902af1
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hackage revisions have introduced an upper bound on text <2.1.2 which we
-have a patch for.
+…from Stackage LTS 24.
 ---
- .../haskell-modules/configuration-common.nix  | 22 +++++++++++++------
  .../configuration-hackage2nix/broken.yaml     |  1 -
- .../haskell-modules/hackage-packages.nix      |  2 --
- 3 files changed, 15 insertions(+), 10 deletions(-)
+ .../configuration-hackage2nix/main.yaml       |  2 +
+ .../transitive-broken.yaml                    |  4 --
+ .../haskell-modules/hackage-packages.nix      | 46 +++++++++++++++++--
+ 4 files changed, 43 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index a3f71864447d..35a11a3ed120 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1722,13 +1722,21 @@ with haskellLib;
-   ];
- 
-   # Unreleased patch fixing compilation with text >= 2.1.2
--  dom-parser = appendPatches [
--    (pkgs.fetchpatch {
--      name = "dom-parser-text-2.1.2.patch";
--      url = "https://github.com/typeable/dom-parser/commit/b8d9af75595072026a1706e94750dba55e65326b.patch";
--      hash = "sha256-c7ea0YCtXhv4u+pTuxcWoISa+yV2oEtxS/RmC6Bbx1M=";
--    })
--  ] super.dom-parser;
-+  dom-parser =
-+    appendPatches
-+      [
-+        (pkgs.fetchpatch {
-+          name = "dom-parser-text-2.1.2.patch";
-+          url = "https://github.com/typeable/dom-parser/commit/b8d9af75595072026a1706e94750dba55e65326b.patch";
-+          hash = "sha256-c7ea0YCtXhv4u+pTuxcWoISa+yV2oEtxS/RmC6Bbx1M=";
-+        })
-+      ]
-+      (
-+        overrideCabal {
-+          revision = null;
-+          editedCabalFile = null;
-+        } super.dom-parser
-+      );
- 
-   # Requires jsaddle-webkit2gtk to build outside of pkgsCross.ghcjs
-   # which requires a version of libsoup that's marked as insecure
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index d3a55ec09527..b3a363ca4759 100644
+index b3a363ca4759..ba313e332f29 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -1467,7 +1467,6 @@ broken-packages:
-   - DOH # failure in job https://hydra.nixos.org/build/233231913 at 2023-09-02
-   - doi # failure in job https://hydra.nixos.org/build/295092999 at 2025-04-22
-   - dom-events # failure in job https://hydra.nixos.org/build/233231199 at 2023-09-02
--  - dom-parser # failure in job https://hydra.nixos.org/build/315095926 at 2025-11-29
-   - dom-selector # failure in job https://hydra.nixos.org/build/233212663 at 2023-09-02
-   - domaindriven-core # failure in job https://hydra.nixos.org/build/233234739 at 2023-09-02
-   - dominion # failure in job https://hydra.nixos.org/build/252714022 at 2024-03-16
+@@ -3185,7 +3185,6 @@ broken-packages:
+   - http-wget # failure in job https://hydra.nixos.org/build/233236793 at 2023-09-02
+   - http2-client-exe # failure in job https://hydra.nixos.org/build/260189666 at 2024-05-19
+   - http2-grpc-types # failure in job https://hydra.nixos.org/build/233197769 at 2023-09-02
+-  - http2-tls # failure in job https://hydra.nixos.org/build/316190912 at 2025-12-19
+   - httpstan # failure in job https://hydra.nixos.org/build/233202072 at 2023-09-02
+   - htune # failure in job https://hydra.nixos.org/build/234447885 at 2023-09-13
+   - htvm # failure in job https://hydra.nixos.org/build/233218993 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 7a7ae4225004..80b4fc3bd1a1 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -43,6 +43,8 @@ default-package-overrides:
+   - hnix-store-remote < 0.7
+   # 2025-08-03: need to match stackage version of hosc
+   - hsc3 >= 0.21 && < 0.22
++  # 2026-04-19: needs to match tls and crypton-x509-store from Stackage LTS 24
++  - http2-tls < 0.4.6
+   # liquidhaskell-boot 0.9.10.1.2 requires this specific version of liquid-fixpoint
+   - liquid-fixpoint == 0.9.6.3.2
+   # liquidhaskell(-boot) support one GHC at a time, so we choose the one matching the current GHC (9.10)
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index 2a31d388fb59..6852ce279ff9 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -215,7 +215,6 @@ dont-distribute-packages:
+  - bbi
+  - bdcs
+  - bdcs-api
+- - beam-duckdb
+  - beam-th
+  - beautifHOL
+  - bech32-th
+@@ -879,7 +878,6 @@ dont-distribute-packages:
+  - eventium-memory
+  - eventium-postgresql
+  - eventium-sqlite
+- - eventlog-live-otelcol
+  - EventSocket
+  - eventsource-geteventstore-store
+  - eventsource-store-specs
+@@ -1189,8 +1187,6 @@ dont-distribute-packages:
+  - grapefruit-records
+  - grapefruit-ui
+  - grapefruit-ui-gtk
+- - grapesy
+- - grapesy-etcd
+  - graph-rewriting-cl
+  - graph-rewriting-gl
+  - graph-rewriting-lambdascope
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 57b4a1fa6e87..1f75199d32c1 100644
+index 1f75199d32c1..9f835ec4cbe7 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -205981,8 +205981,6 @@ self: {
+@@ -101909,7 +101909,6 @@ self: {
        ];
-       description = "Simple monadic DOM parser";
-       license = lib.licenses.mit;
+       description = "DuckDB backend for Beam";
+       license = lib.meta.getLicenseFromSpdxId "MIT";
 -      hydraPlatforms = lib.platforms.none;
+       maintainers = [ lib.maintainers.Ai-Ya-Ya ];
+     }
+   ) { };
+@@ -226828,7 +226827,6 @@ self: {
+       ];
+       description = "Stream eventlog data to the OpenTelemetry Collector";
+       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+-      hydraPlatforms = lib.platforms.none;
+       mainProgram = "eventlog-live-otelcol";
+     }
+   ) { };
+@@ -288419,7 +288417,6 @@ self: {
+       ];
+       description = "Native Haskell implementation of the gRPC framework";
+       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+-      hydraPlatforms = lib.platforms.none;
+     }
+   ) { };
+ 
+@@ -288443,7 +288440,6 @@ self: {
+       ];
+       description = "grapesy-etcd - GRPC interface to etcd";
+       license = lib.meta.getLicenseFromSpdxId "Apache-2.0";
+-      hydraPlatforms = lib.platforms.none;
+     }
+   ) { };
+ 
+@@ -373006,6 +373002,47 @@ self: {
+   ) { };
+ 
+   http2-tls = callPackage (
++    {
++      mkDerivation,
++      base,
++      bytestring,
++      crypton-x509-store,
++      crypton-x509-validation,
++      http2,
++      network,
++      network-control,
++      network-run,
++      recv,
++      time-manager,
++      tls,
++      utf8-string,
++    }:
++    mkDerivation {
++      pname = "http2-tls";
++      version = "0.4.5";
++      sha256 = "0kc7g8ldgm40fsh73r881pxjb87x0m00xnjd0zsl0baaa85f7r4y";
++      isLibrary = true;
++      isExecutable = true;
++      libraryHaskellDepends = [
++        base
++        bytestring
++        crypton-x509-store
++        crypton-x509-validation
++        http2
++        network
++        network-control
++        network-run
++        recv
++        time-manager
++        tls
++        utf8-string
++      ];
++      description = "Library for HTTP/2 over TLS";
++      license = lib.licenses.bsd3;
++    }
++  ) { };
++
++  http2-tls_0_5_3 = callPackage (
+     {
+       mkDerivation,
+       base,
+@@ -373048,7 +373085,6 @@ self: {
+       description = "Library for HTTP/2 over TLS";
+       license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
 -      broken = true;
      }
    ) { };
