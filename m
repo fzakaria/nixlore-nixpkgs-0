@@ -1,15 +1,37 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: link to fstab(5) for common fsType values
-Date: Fri, 17 Apr 2026 00:43:15 +0000
-Message-ID: <509776.closed.1776386595@nixpkgs.nixlore.dev>
-In-Reply-To: <509776@nixpkgs.nixlore.dev>
-References: <509776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] {zig, zls}: add 0.16.0 versions; default to v0.16.0
+Date: Fri, 17 Apr 2026 01:05:08 +0000
+Message-ID: <509719.c4264529829@nixpkgs.nixlore.dev>
+In-Reply-To: <509719@nixpkgs.nixlore.dev>
+References: <509719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509776
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509719#issuecomment-4264529829
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509719`
+Commit: `03dab953629bca8c5773fda1bd2bb023754d3bd1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- cargo-zigbuild
+- odiff
+- owi
+- pkgsZig.stdenv
+- river-ultitile
+- zig (zig_0_16)
+- zig.doc (zig_0_16.doc)
+- zigStdenv
+- zls (zls_0_16)
+- zls_0_14
+- zls_0_15
