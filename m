@@ -1,85 +1,52 @@
-From: "Swaggeroo" <swaggerooo@pm.me>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deej: init at 0.9.10
-Date: Fri, 17 Apr 2026 21:28:02 +0000
-Message-ID: <511013.patch.e19c192b142b@nixpkgs.nixlore.dev>
-In-Reply-To: <511013@nixpkgs.nixlore.dev>
-References: <511013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] radare2: 6.1.2 -> 6.1.4 , add updateScript, versionCheckHook
+Date: Fri, 17 Apr 2026 21:29:12 +0000
+Message-ID: <511014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511013/commits/e19c192b142b5e541450f5ff41dcc754262b802c
-X-GitHub-Login: Swaggeroo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511014
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deej/package.nix | 60 ++++++++++++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/de/deej/package.nix
+PR updates radare2 to latest version, fixing #510500 . additionally add an updateScript and test with versionCheckHook
+also updates iaito to 6.1.4 because of build errors, adds updateScript as well as versionCheckHook
 
-diff --git a/pkgs/by-name/de/deej/package.nix b/pkgs/by-name/de/deej/package.nix
-new file mode 100644
-index 000000000000..ba3080dfa39c
---- /dev/null
-+++ b/pkgs/by-name/de/deej/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  pkg-config,
-+  gtk3,
-+  libappindicator-gtk3,
-+  webkitgtk_4_1,
-+}:
-+
-+buildGoModule {
-+  pname = "deej";
-+  version = "0.9.10";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "omriharel";
-+    repo = "deej";
-+    rev = "v0.9.10";
-+    hash = "sha256-T6S3FQ9vxl4R3D+uiJ83z1ueK+3pfASEjpRI+HjIV0M=";
-+  };
-+
-+  vendorHash = "sha256-1gjFPD7YV2MTp+kyC+hsj+NThmYG3hlt6AlOzXmEKyA=";
-+
-+  subPackages = [ "cmd" ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    gtk3
-+    libappindicator-gtk3
-+    webkitgtk_4_1
-+  ];
-+
-+  preBuild = ''
-+    # getlantern/systray hardcodes webkit2gtk-4.0
-+    for file in $(grep -rl "webkit2gtk-4.0" .); do
-+      substituteInPlace "$file" --replace-fail "webkit2gtk-4.0" "webkit2gtk-4.1"
-+    done
-+  '';
-+
-+  postInstall = ''
-+    mv $out/bin/cmd $out/bin/deej
-+  '';
-+
-+  meta = with lib; {
-+    description = "Open-source hardware volume mixer for Windows and Linux";
-+    longDescription = ''
-+      deej is an open-source hardware volume mixer for Windows and Linux.
-+      It lets you use real-world sliders (potentiometers) to control the
-+      volume of individual apps (like Discord, Spotify and Games) independently.
-+    '';
-+    homepage = "https://github.com/omriharel/deej";
-+    license = lib.licenses.mit;
-+    maintainers = with maintainers; [ swaggeroo ];
-+    platforms = platforms.linux;
-+    mainProgram = "deej";
-+  };
-+}
+Question:
+How to handle updates for iaito and radare2 in the future? Both packages should ideally always be updated together (see build error of iaito 6.1.0 with radare2 6.1.4), what is the general way forward? should update.sh for radare2 also call update.sh for iaito ?
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511014
+base-commit: 0412aed99878f3a08a163c52b432fbe463b5152d
