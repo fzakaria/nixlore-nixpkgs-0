@@ -1,13 +1,13 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] utils: init genSecretsReplacement
-Date: Fri, 17 Apr 2026 18:47:29 +0000
-Message-ID: <503858.rc3102559361@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2026 20:15:59 +0000
+Message-ID: <503858.rc3103026833@nixpkgs.nixlore.dev>
 In-Reply-To: <503858.rc3101144331@nixpkgs.nixlore.dev>
 References: <503858@nixpkgs.nixlore.dev> <503858.rc3101144331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503858#discussion_r3102559361
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503858#discussion_r3103026833
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -        } "_secret" -> { ".example[1].relevant.secret" = { _secret = "/path/to/secret"; quote = true; }; }
 > +        } "_secret" -> { ".example.1.relevant.secret" = { _secret = "/path/to/secret"; quote = true; }; }
 
-That’s true but notice this placeholder string is not used as a json path. It just needs to be unique. The python script doing the replacement doesn’t care if it’s valid json it just searches for the string.
-
-In this context, is it worth having the string be valid json?
-
-I’ll add a test and documention for this unlikely edge case of having the placeholder string already existing in the configuration file. Actually better, I’ll make the evaluation throw an error.
+Aah true I forgot that this doesn't use `jq` anymore...
+EDIT: or does it? This PR does _not_ seem to touch `genJqSecretsReplacement`.
