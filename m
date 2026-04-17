@@ -1,52 +1,54 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/all-hardware.nix: conditionally enable module aliases removed in linux v7.0
-Date: Fri, 17 Apr 2026 12:43:20 +0000
-Message-ID: <510886.patch.a2061607a477@nixpkgs.nixlore.dev>
-In-Reply-To: <510886@nixpkgs.nixlore.dev>
-References: <510886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blender: fix build on aarch64-linux (missing sse2neon dep)
+Date: Fri, 17 Apr 2026 12:44:29 +0000
+Message-ID: <510887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510886/commits/a2061607a477b3f8308404022d996dd6882c6f48
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510887
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 612f7343621ec7ee7441d088e5080b43da948030)
----
- nixos/modules/hardware/all-hardware.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+resolves https://github.com/NixOS/nixpkgs/issues/503387
 
-diff --git a/nixos/modules/hardware/all-hardware.nix b/nixos/modules/hardware/all-hardware.nix
-index 7e67cd7d43fe..b8e364e430d1 100644
---- a/nixos/modules/hardware/all-hardware.nix
-+++ b/nixos/modules/hardware/all-hardware.nix
-@@ -60,7 +60,6 @@ in
-       "pata_oldpiix"
-       "pata_pcmcia"
-       "pata_pdc2027x"
--      "pata_qdi"
-       "pata_rz1000"
-       "pata_serverworks"
-       "pata_sil680"
-@@ -68,7 +67,6 @@ in
-       "pata_sl82c105"
-       "pata_triflex"
-       "pata_via"
--      "pata_winbond"
- 
-       # SCSI support (incomplete).
-       "3w-9xxx"
-@@ -106,7 +104,11 @@ in
-       "vmxnet3"
-       "vsock"
-     ]
--    ++ lib.optional platform.isx86 "vmw_balloon"
-+    ++ lib.optionals (lib.versionOlder config.boot.kernelPackages.kernel.version "7.0") [
-+      "pata_qdi"
-+      "pata_winbond"
-+    ]
-+    ++ lib.optionals platform.isx86 [ "vmw_balloon" ]
-     ++ lib.optionals (pkgs.stdenv.hostPlatform.isi686 || pkgs.stdenv.hostPlatform.isx86_64) [
-       "vmw_vmci"
-       "vmwgfx"
+this compiles and seems to run fine on my machine
+
+@amitmaish, @0xda157, @trueNAHO, @Mxm40b, @kuruczgy please verify if this works for you
+
+none of these changes should break blender on darwin, I'd love for someone to build it there too though
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/510887
+base-commit: 10a45bbc9991d402671d78720336d33c51016029
