@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homebox: 0.24.0 -> 0.25.0
-Date: Fri, 17 Apr 2026 15:26:13 +0000
-Message-ID: <510431.merged.1776439573@nixpkgs.nixlore.dev>
-In-Reply-To: <510431@nixpkgs.nixlore.dev>
-References: <510431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixpkgs-plugin-update: prefer release tags by default
+Date: Fri, 17 Apr 2026 15:29:20 +0000
+Message-ID: <510468.rc3101443230@nixpkgs.nixlore.dev>
+In-Reply-To: <510468.rc3095950788@nixpkgs.nixlore.dev>
+References: <510468@nixpkgs.nixlore.dev> <510468.rc3095950788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510431
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468#discussion_r3101443230
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b74f118033eb49d2781a7b3350820411e540aee9.
+> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+
+> In other formats, the line just jumps in various directions and doesn't tell much.
+
+That's why I suggested a histogram.
