@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixpkgs-plugin-update: prefer release tags by default
-Date: Fri, 17 Apr 2026 15:38:35 +0000
-Message-ID: <510468.c4269361991@nixpkgs.nixlore.dev>
-In-Reply-To: <510468@nixpkgs.nixlore.dev>
-References: <510468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deltachat-desktop: 2.48.0 -> 2.49.0
+Date: Fri, 17 Apr 2026 16:16:17 +0000
+Message-ID: <510458.r4130379780@nixpkgs.nixlore.dev>
+In-Reply-To: <510458@nixpkgs.nixlore.dev>
+References: <510458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468#issuecomment-4269361991
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510458#pullrequestreview-4130379780
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split some of the fixes into separate PRs so they don't get held up on the tag version by default change.
+Approved.
+
+Reviewed-by: michaelgrahamevans <michaelgrahamevans@users.noreply.github.com>
