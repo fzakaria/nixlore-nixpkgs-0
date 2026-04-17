@@ -1,25 +1,31 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electricsheep: fix build with boost 1.89
-Date: Fri, 17 Apr 2026 20:33:09 +0000
-Message-ID: <510846.rc3103104933@nixpkgs.nixlore.dev>
-In-Reply-To: <510846.rc3102666751@nixpkgs.nixlore.dev>
-References: <510846@nixpkgs.nixlore.dev> <510846.rc3102666751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odiff: 4.3.3 -> 4.3.8
+Date: Fri, 17 Apr 2026 20:33:36 +0000
+Message-ID: <510968.r4131936929@nixpkgs.nixlore.dev>
+In-Reply-To: <510968@nixpkgs.nixlore.dev>
+References: <510968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510846#discussion_r3103104933
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510968#pullrequestreview-4131936929
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/el/electricsheep/package.nix b/pkgs/by-name/el/electricsheep/package.nix
-> @@ -34,6 +35,11 @@ stdenv.mkDerivation {
->    patches = [
->      # <https://github.com/scottdraves/electricsheep/pull/126>
->      ./boost-1.85.patch
-> +    (fetchpatch {
-> +      url = "https://gitweb.gentoo.org/repo/proj/guru.git/plain/app-misc/electricsheep/files/electricsheep-boost-system-r1.patch?id=b9f2c3c92d29ed57491a88e45dc8a99bbc73fc15";
-> +      hash = "sha256-wCRT0pSC9w+XXAbeCTukvPMu5mVeGdfwnkBieMmBIwA=";
-> +      extraPrefix = "";
+Approved.
 
-You were using cached file. Try resetting hash and you will see the problem (missing `a/` and `b/` prefix).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510968`
+Commit: `86c5e37e7eec679b4d78c387a7f27c575b1c3955`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- odiff
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
