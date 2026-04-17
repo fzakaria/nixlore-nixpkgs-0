@@ -1,49 +1,45 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] gnome-calculator: fix build
-Date: Fri, 17 Apr 2026 16:54:58 +0000
-Message-ID: <510966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-calculator: fix build
+Date: Fri, 17 Apr 2026 16:54:59 +0000
+Message-ID: <510966.patch.0b838137df46@nixpkgs.nixlore.dev>
+In-Reply-To: <510966@nixpkgs.nixlore.dev>
+References: <510966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510966/commits/0b838137df46d4d0b88e368190e54ea50d458c37
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #510911.
-
-## Things done
-
-- Built on platform:
-  - [x] loongarch64-linux
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/510966
-base-commit: 6dd3c7dbf71e31f0d45575f4df79586e6d0197c8
+ pkgs/by-name/gn/gnome-calculator/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/gn/gnome-calculator/package.nix b/pkgs/by-name/gn/gnome-calculator/package.nix
+index 67500d02803a..16bfbe636829 100644
+--- a/pkgs/by-name/gn/gnome-calculator/package.nix
++++ b/pkgs/by-name/gn/gnome-calculator/package.nix
+@@ -9,6 +9,7 @@
+   gettext,
+   itstool,
+   fetchurl,
++  fetchpatch,
+   pkg-config,
+   libxml2,
+   gtk4,
+@@ -34,6 +35,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-3fTNLt2hNcQcivaPnAzc2dmpFjy59/jijKLI6B/Ydlc=";
+   };
+ 
++  patches = [
++    # Fix tests with GNU MPC 1.4.0
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gnome-calculator/-/commit/c9bf69ce3688390a584ca7571ea5fcda5aea8863.patch";
++      hash = "sha256-FoV6SUprVdNcRORpoi+bNMTjzMM8bmXuze+6C9lqF8E=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     appstream
+     blueprint-compiler
