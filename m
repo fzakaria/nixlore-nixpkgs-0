@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.datadog_datadog: 4.4.0 -> 4.5.0
-Date: Fri, 17 Apr 2026 20:19:34 +0000
-Message-ID: <510923.merged.1776457174@nixpkgs.nixlore.dev>
-In-Reply-To: <510923@nixpkgs.nixlore.dev>
-References: <510923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-continuwuity: 0.5.6 -> 0.5.7
+Date: Fri, 17 Apr 2026 20:21:59 +0000
+Message-ID: <510990.c4271006539@nixpkgs.nixlore.dev>
+In-Reply-To: <510990@nixpkgs.nixlore.dev>
+References: <510990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510923
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510990#issuecomment-4271006539
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 433d321a3cdd3289cde4a43c7848fa46125334b1.
+Added myself as a maintainer as well. cc @Henry-Hiles
