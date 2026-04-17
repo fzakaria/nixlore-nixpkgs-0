@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] weblate: 5.16.2 -> 5.17
-Date: Fri, 17 Apr 2026 13:56:47 +0000
-Message-ID: <510728.r4129389814@nixpkgs.nixlore.dev>
-In-Reply-To: <510728@nixpkgs.nixlore.dev>
-References: <510728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] hedgedoc: 1.10.7 -> 1.10.8
+Date: Fri, 17 Apr 2026 13:57:22 +0000
+Message-ID: <510914.r4129403575@nixpkgs.nixlore.dev>
+In-Reply-To: <510914@nixpkgs.nixlore.dev>
+References: <510914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510728#pullrequestreview-4129389814
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510914#pullrequestreview-4129403575
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: drupol <drupol@users.noreply.github.com>
