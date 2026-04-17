@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linkding: init at v1.45.0
-Date: Fri, 17 Apr 2026 14:09:44 +0000
-Message-ID: <509346.r4129384456@nixpkgs.nixlore.dev>
-In-Reply-To: <509346@nixpkgs.nixlore.dev>
-References: <509346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: remove 'banner' option, in favour of settings.Banner
+Date: Fri, 17 Apr 2026 14:28:16 +0000
+Message-ID: <509507.r4129637435@nixpkgs.nixlore.dev>
+In-Reply-To: <509507@nixpkgs.nixlore.dev>
+References: <509507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509346#pullrequestreview-4129384456
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509507#pullrequestreview-4129637435
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-have a few more things I'll poke at once I'm on a computer, but this is going great!
+Approved.
+
+Reviewed-by: teto <teto@users.noreply.github.com>
