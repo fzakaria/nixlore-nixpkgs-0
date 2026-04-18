@@ -1,49 +1,57 @@
-From: "mihem" <mihem@users.noreply.github.com>
+From: "mhem" <mhem@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jarl: 0.4.0 -> 0.5.0
-Date: Sat, 18 Apr 2026 19:48:34 +0000
-Message-ID: <511219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jarl: 0.4.0 -> 0.5.0
+Date: Sat, 18 Apr 2026 19:48:35 +0000
+Message-ID: <511219.patch.52f9ed1028ea@nixpkgs.nixlore.dev>
+In-Reply-To: <511219@nixpkgs.nixlore.dev>
+References: <511219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511219/commits/52f9ed1028ea83bd8006b8c61df8ab6ea6e72dc5
 X-GitHub-Login: mihem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated jarl to 0.5.0
-A few integrations tests failed, Claude suggested to add git to nativeBuildInput, this fixed it.
-
-## Things done
-
-- Built on platform:
-  - [x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511219
-base-commit: f5bf55e10b0886db20782d98f4a06d725ce0d0c3
+ pkgs/by-name/ja/jarl/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jarl/package.nix b/pkgs/by-name/ja/jarl/package.nix
+index 918c701766c5..d5ea61807399 100644
+--- a/pkgs/by-name/ja/jarl/package.nix
++++ b/pkgs/by-name/ja/jarl/package.nix
+@@ -2,19 +2,20 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  git,
+   versionCheckHook,
+   nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "jarl";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "etiennebacher";
+     repo = "jarl";
+     tag = finalAttrs.version;
+-    hash = "sha256-96ekjR0lcNhcmkEILYZd/QpeJl1pXJ2OBP4WyJ3AX90=";
++    hash = "sha256-MFP1xMNnJ9mfHuUu6hqE9B7nRgI2HfXBpblo3sFnAwo=";
+   };
+ 
+   postPatch = ''
+@@ -24,7 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+                    '(?:/nix)?/(?:build)/(?:nix[\-0-9]+/)?'
+   '';
+ 
+-  cargoHash = "sha256-FfoYed147pR8fa2176vvFJmAiXMTGE/UVtT57rKuj9s=";
++  cargoHash = "sha256-Rhv9Wku/bRl28nrXYof+6VAgl2K4ysILRQa1v19r0pU=";
++
++  # integrations test require git at build time (jarl >= 0.5.0)
++  nativeBuildInputs = [ git ];
+ 
+   # Don't run integration_tests for jarl-lsp, because it doesn't see
+   # the CARGO_BIN_EXE_jarl env var even if exported in preCheck
