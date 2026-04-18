@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scantree: init at 0.0.4
-Date: Tue, 31 Mar 2026 13:28:32 +0000
-Message-ID: <451157.merged.1774963712@nixpkgs.nixlore.dev>
-In-Reply-To: <451157@nixpkgs.nixlore.dev>
-References: <451157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ttkbootstrap: 1.20.0 -> 1.20.2
+Date: Sat, 18 Apr 2026 17:29:00 +0000
+Message-ID: <451237.r4134820368@nixpkgs.nixlore.dev>
+In-Reply-To: <451237@nixpkgs.nixlore.dev>
+References: <451237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451157
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451237#pullrequestreview-4134820368
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07fd35aedc7021a82de4dc9dafad8e117fc6910c.
+dummy comment to trigger merge
