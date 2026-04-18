@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpxsee: 16.2 -> 16.3
-Date: Sat, 18 Apr 2026 00:16:06 +0000
-Message-ID: <511042.patch.dd5a1dd6d048@nixpkgs.nixlore.dev>
-In-Reply-To: <511042@nixpkgs.nixlore.dev>
-References: <511042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgdog: 0.1.36 -> 0.1.37
+Date: Sat, 18 Apr 2026 00:20:22 +0000
+Message-ID: <511040.c4272122881@nixpkgs.nixlore.dev>
+In-Reply-To: <511040@nixpkgs.nixlore.dev>
+References: <511040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511042/commits/dd5a1dd6d048d34a3d2af22b635dac05c98a0bcf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511040#issuecomment-4272122881
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpxsee/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@NixOS/nixpkgs-merge-bot merge
 
-diff --git a/pkgs/by-name/gp/gpxsee/package.nix b/pkgs/by-name/gp/gpxsee/package.nix
-index df2115272e86..579f0b279f6b 100644
---- a/pkgs/by-name/gp/gpxsee/package.nix
-+++ b/pkgs/by-name/gp/gpxsee/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpxsee";
--  version = "16.2";
-+  version = "16.3";
- 
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
-     tag = finalAttrs.version;
--    hash = "sha256-7zEk8cFYgDNlRpXkgGVBj9XMmvOWDS++C8vCSP4DL1Q=";
-+    hash = "sha256-24kfNtjD4zV2eTufDErPDt2O9ON1hvhWOPRaPBCxxEI=";
-   };
- 
-   buildInputs = [
+Runs fine for me.
