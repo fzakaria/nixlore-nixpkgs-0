@@ -1,48 +1,54 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate-panel-with-applets: Disable man output
-Date: Sat, 18 Apr 2026 14:31:57 +0000
-Message-ID: <511162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate-panel-with-applets: Disable man output
+Date: Sat, 18 Apr 2026 14:31:58 +0000
+Message-ID: <511162.patch.72a37f984c04@nixpkgs.nixlore.dev>
+In-Reply-To: <511162@nixpkgs.nixlore.dev>
+References: <511162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511162/commits/72a37f984c0417d8a741e50decd9f44aeca58c74
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unbreaks nixosTests.mate.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes nixosTests.mate, see PR 502698.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511162
-base-commit: d36ca78e4e3b3aec151b3a3c0a9a885fcc8e5cfb
+ .../ma/mate-panel-with-applets/package.nix        | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mate-panel-with-applets/package.nix b/pkgs/by-name/ma/mate-panel-with-applets/package.nix
+index b782364e3a79..438e55635153 100644
+--- a/pkgs/by-name/ma/mate-panel-with-applets/package.nix
++++ b/pkgs/by-name/ma/mate-panel-with-applets/package.nix
+@@ -34,13 +34,12 @@ let
+ in
+ stdenv.mkDerivation {
+   pname = "${mate-panel.pname}-with-applets";
+-  inherit (mate-panel) version outputs;
++  inherit (mate-panel) version;
+ 
+   src = null;
+ 
+   paths = [
+-    mate-panel.out
+-    mate-panel.man
++    mate-panel
+   ]
+   ++ selectedApplets;
+ 
+@@ -85,5 +84,13 @@ stdenv.mkDerivation {
+ 
+   __structuredAttrs = true;
+ 
+-  inherit (mate-panel) meta;
++  meta = {
++    inherit (mate-panel.meta)
++      description
++      homepage
++      license
++      teams
++      platforms
++      ;
++  };
+ }
