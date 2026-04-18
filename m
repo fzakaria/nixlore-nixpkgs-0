@@ -1,17 +1,17 @@
-From: "Myzel394" <Myzel394@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] quien: init at 0.12.0
-Date: Sat, 18 Apr 2026 07:45:02 +0000
-Message-ID: <509321.c4273159586@nixpkgs.nixlore.dev>
-In-Reply-To: <509321@nixpkgs.nixlore.dev>
-References: <509321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3-shadercross: 0-unstable-2026-03-01 -> 0-unstable-2026-04-11
+Date: Sat, 18 Apr 2026 07:53:23 +0000
+Message-ID: <509175.c4273174415@nixpkgs.nixlore.dev>
+In-Reply-To: <509175@nixpkgs.nixlore.dev>
+References: <509175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509321#issuecomment-4273159586
-X-GitHub-Login: Myzel394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509175#issuecomment-4273174415
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like quien also supports completions via quien completion command:
+> seems `-DBUILD_SHARED_LIBS` was removed? I do not know enough cmake to understand how to pivot to `TARGET SDL3::SDL3-shared`
 
-Good catch! I added them and added the update script as well
+This would be picked up automatically from the SDL cmake files. I switched to specifying build types explicitly.
