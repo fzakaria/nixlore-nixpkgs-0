@@ -1,46 +1,38 @@
-From: "emily-lavender" <emily-lavender@users.noreply.github.com>
+From: "emily-lavender" <emily@foggy.city>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deps-fnl: 0.2.5 -> 0.2.6
-Date: Sat, 18 Apr 2026 21:56:16 +0000
-Message-ID: <511243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deps-fnl: 0.2.5 -> 0.2.6
+Date: Sat, 18 Apr 2026 21:56:17 +0000
+Message-ID: <511243.patch.f423bdd8d376@nixpkgs.nixlore.dev>
+In-Reply-To: <511243@nixpkgs.nixlore.dev>
+References: <511243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511243/commits/f423bdd8d3768de255354f887ba41e416cd280e9
 X-GitHub-Login: emily-lavender
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No changelog for this version but it looks minor
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511243
-base-commit: b4aad002cb5faac21e6bda5cc114966cd5c72e8b
+ pkgs/by-name/de/deps-fnl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/de/deps-fnl/package.nix b/pkgs/by-name/de/deps-fnl/package.nix
+index 3bb25de12b6a..82aeae7a2a6a 100644
+--- a/pkgs/by-name/de/deps-fnl/package.nix
++++ b/pkgs/by-name/de/deps-fnl/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "deps.fnl";
+-  version = "0.2.5";
++  version = "0.2.6";
+ 
+   src = fetchFromGitLab {
+     owner = "andreyorst";
+     repo = "deps.fnl";
+     tag = version;
+-    hash = "sha256-gUqi0g7myWTbjILN4RQqbeeaSYcg0oVJYNO0Gv9XzNY=";
++    hash = "sha256-FrFeRbfK4sHd3pjiVDMrE8IpDKptZuwkTLMQ9hppVRY=";
+   };
+ 
+   dontBuild = true;
