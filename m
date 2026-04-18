@@ -1,17 +1,51 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.36 -> 0.1.37
-Date: Sat, 18 Apr 2026 00:20:22 +0000
-Message-ID: <511040.c4272122881@nixpkgs.nixlore.dev>
-In-Reply-To: <511040@nixpkgs.nixlore.dev>
-References: <511040@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] pretalx: 2025.2.2 -> 2026.1.0
+Date: Sat, 18 Apr 2026 00:22:27 +0000
+Message-ID: <511043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511040#issuecomment-4272122881
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511043
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+https://pretalx.com/p/news/releasing-pretalx-2026-1-0/
+https://docs.pretalx.org/changelog/v2026.1.0/
 
-Runs fine for me.
+Fixes: [GHSA-jm8c-9f3j-4378](https://github.com/pretalx/pretalx/security/advisories/GHSA-jm8c-9f3j-4378), [GHSA-jm8c-9f3j-4378](https://github.com/pretalx/pretalx/security/advisories/GHSA-jm8c-9f3j-4378)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511043
+base-commit: 025c852a89be820b3117f604c8ace42e9b4caa08
