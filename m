@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siyuan: 3.6.2 -> 3.6.3
-Date: Sat, 18 Apr 2026 20:14:11 +0000
-Message-ID: <506304.c4274485630@nixpkgs.nixlore.dev>
-In-Reply-To: <506304@nixpkgs.nixlore.dev>
-References: <506304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.dataspell: 2025.3.2 -> 2026.1
+Date: Sat, 18 Apr 2026 22:31:15 +0000
+Message-ID: <506160.c4274686165@nixpkgs.nixlore.dev>
+In-Reply-To: <506160@nixpkgs.nixlore.dev>
+References: <506160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506304#issuecomment-4274485630
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506160#issuecomment-4274686165
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #511224
+> Untested.
+
+Someone needs to test this, I do not use jetbrains
