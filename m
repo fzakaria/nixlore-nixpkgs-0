@@ -1,25 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libiconvReal: make default on Darwin
-Date: Sat, 18 Apr 2026 17:34:33 +0000
-Message-ID: <511070.c4274228471@nixpkgs.nixlore.dev>
-In-Reply-To: <511070@nixpkgs.nixlore.dev>
-References: <511070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] starship: 1.24.2 -> 1.25.0
+Date: Sat, 18 Apr 2026 17:35:52 +0000
+Message-ID: <511147.c4274230568@nixpkgs.nixlore.dev>
+In-Reply-To: <511147@nixpkgs.nixlore.dev>
+References: <511147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511070#issuecomment-4274228471
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511147#issuecomment-4274230568
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linking Homebrew and MacPorts discussions here. There are more links in the discussions as well.
+Not sure, why the test fails for fish. Didn't find anything wrong with it.
+`starship init fish` still returns the same function as it did in in 1.24.2
 
-* Homebrew: 
-https://github.com/orgs/Homebrew/discussions/4884 and https://github.com/Homebrew/homebrew-core/pull/142490#issuecomment-1752444627
-* MacPorts: https://trac.macports.org/ticket/68026#comment:13
-
-These issues don’t affect us for a few reasons:
-
-1. Our build of GNU libiconv takes steps to present a compatible ABI with the system one;
-2. We delete all libiconv headers and stubs from the SDK. There is no way to mix them accidentally; and
-3. The libiconv issue with GHC/stack has a fix applied because we want to use libiconv from Nixpkgs regardless.
+Anyone has another idea?
+Is this a blocker?
