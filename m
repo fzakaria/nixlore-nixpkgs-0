@@ -1,19 +1,55 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] goupile: 3.12.4 -> 3.12.5
-Date: Sat, 18 Apr 2026 14:44:52 +0000
-Message-ID: <511160.c4273927211@nixpkgs.nixlore.dev>
-In-Reply-To: <511160@nixpkgs.nixlore.dev>
-References: <511160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emmylua_{check,ls}: 0.21.0 -> 0.22.0
+Date: Sat, 18 Apr 2026 14:47:14 +0000
+Message-ID: <511154.c4273931114@nixpkgs.nixlore.dev>
+In-Reply-To: <511154@nixpkgs.nixlore.dev>
+References: <511154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511160#issuecomment-4273927211
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511154#issuecomment-4273931114
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For this merge commit with master.
-- liunx is rebuilding for aarch64-linux https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/24606809323/job/71954326254#step:6:18550
-- something in the nixos test driver is broken as well https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/24606809323/job/71954326250#step:6:3119.
+## `nixpkgs-review` result
 
-But tests pass locally.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511154`
+Commit: [`d9e0579ece0d149131e2c28a7cc061f8a3c1d1b2`](https://github.com/NixOS/nixpkgs/commit/d9e0579ece0d149131e2c28a7cc061f8a3c1d1b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9e0579ece0d149131e2c28a7cc061f8a3c1d1b2..pull/511154/head))
+Merge: [`8ae168502ee3a2382a614926a881c51061ce2007`](https://github.com/NixOS/nixpkgs/commit/8ae168502ee3a2382a614926a881c51061ce2007)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/24606736062
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- emmylua-check
+- emmylua-ls
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- emmylua-check
+- emmylua-ls
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- emmylua-check
+- emmylua-ls
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- emmylua-check
+- emmylua-ls
