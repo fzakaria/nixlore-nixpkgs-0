@@ -1,48 +1,71 @@
-From: "shaunren" <shaunren@users.noreply.github.com>
+From: "Shaun Ren" <shaun@sren.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinyauth: 5.0.6 -> 5.0.7
-Date: Sat, 18 Apr 2026 22:24:46 +0000
-Message-ID: <511251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinyauth: 5.0.6 -> 5.0.7
+Date: Sat, 18 Apr 2026 22:24:47 +0000
+Message-ID: <511251.patch.4d31c3a58d30@nixpkgs.nixlore.dev>
+In-Reply-To: <511251@nixpkgs.nixlore.dev>
+References: <511251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511251/commits/4d31c3a58d303a91c5285ae1c9ae95d2869e2ed9
 X-GitHub-Login: shaunren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/steveiliop56/tinyauth/releases/tag/v5.0.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511251
-base-commit: 6e25042c0e73b568d6f76b67399e6437762be98c
+ pkgs/by-name/ti/tinyauth/package.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tinyauth/package.nix b/pkgs/by-name/ti/tinyauth/package.nix
+index 25da0d6f6354..b70cf0f74a1c 100644
+--- a/pkgs/by-name/ti/tinyauth/package.nix
++++ b/pkgs/by-name/ti/tinyauth/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  git,
+   stdenvNoCC,
+   bun,
+   nixosTests,
+@@ -11,17 +10,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "tinyauth";
+-  version = "5.0.6";
++  version = "5.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "steveiliop56";
+     repo = "tinyauth";
+     tag = "v${finalAttrs.version}";
+-    fetchSubmodules = true;
+-    hash = "sha256-V75kjO34b1DBBI5aJMfn9finHSbVbWqQ34CH68gzrig=";
++    hash = "sha256-VeII5jSNUJpGZgqons1o1fp6KXxDOBhSMciSqtQfaC4=";
+   };
+ 
+-  vendorHash = "sha256-iyduJgKt9OAkOY6J8J1GztCkYEssr/TcB43L6/Qdzmc=";
++  vendorHash = "sha256-XP+kVfcDKWAvBdrvGjiTdWh7jNe6qiDsgVjPrFFPoDU=";
+ 
+   subPackages = [ "cmd/tinyauth" ];
+ 
+@@ -37,10 +35,6 @@ buildGoModule (finalAttrs: {
+     cp -r ${finalAttrs.frontend}/dist internal/assets/dist
+   '';
+ 
+-  postPatch = ''
+-    ${lib.getExe git} apply --directory paerser/ patches/nested_maps.diff
+-  '';
+-
+   frontend = stdenvNoCC.mkDerivation {
+     pname = "tinyauth-frontend";
+     inherit (finalAttrs) version src;
+@@ -83,7 +77,7 @@ buildGoModule (finalAttrs: {
+     '';
+ 
+     outputHashMode = "recursive";
+-    outputHash = "sha256-pd5v5lD8Lyhf21OQvzjDTh63EcAe7E1OAoQuFGhAOX8=";
++    outputHash = "sha256-FRACDa1akm+JnYIRwNXRcomzDIMCIAlJDbjMyS77sNA=";
+   };
+ 
+   passthru = {
