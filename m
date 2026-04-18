@@ -1,28 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydo: 0.27.0 -> 0.30.0
-Date: Sat, 18 Apr 2026 15:17:35 +0000
-Message-ID: <497519.c4273982638@nixpkgs.nixlore.dev>
-In-Reply-To: <497519@nixpkgs.nixlore.dev>
-References: <497519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: allow local networking when using iserv-proxy
+Date: Sat, 18 Apr 2026 16:11:05 +0000
+Message-ID: <497113.rc3105456342@nixpkgs.nixlore.dev>
+In-Reply-To: <497113.patch.26f809bd670b@nixpkgs.nixlore.dev>
+References: <497113@nixpkgs.nixlore.dev> <497113.patch.26f809bd670b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497519#issuecomment-4273982638
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497113#discussion_r3105456342
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 wants to merge this PR.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -1138,5 +1156,8 @@ lib.fix (
+>      // optionalAttrs (disallowedRequisites != [ ] || disallowGhcReference) {
+>        disallowedRequisites = disallowedRequisites ++ (if disallowGhcReference then [ ghc ] else [ ]);
+>      }
+> +    // optionalAttrs (__darwinAllowLocalNetworking || args ? __darwinLocalNetworking) {
+> +      __darwinAllowLocalNetworking = true;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+Huh, shouldn't this have been `inherit __darwinAllowLocalNetworking` ?
