@@ -1,23 +1,461 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.kernel.configfile: use writeText instead of passAsFile
-Date: Sat, 18 Apr 2026 10:25:18 +0000
-Message-ID: <498931.rc3105002896@nixpkgs.nixlore.dev>
-In-Reply-To: <498931.rc2930350279@nixpkgs.nixlore.dev>
-References: <498931@nixpkgs.nixlore.dev> <498931.rc2930350279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/nvidia, linuxPackages.nvidia-x11: split proprietary kernel modules, use source-built ICDs, write params via modprobe
+Date: Sat, 18 Apr 2026 10:40:42 +0000
+Message-ID: <498612.c4273467258@nixpkgs.nixlore.dev>
+In-Reply-To: <498612@nixpkgs.nixlore.dev>
+References: <498612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498931#discussion_r3105002896
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612#issuecomment-4273467258
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -219,11 +218,13 @@ lib.makeOverridable (
->              ARCH=$kernelArch CROSS_COMPILE=${stdenv.cc.targetPrefix} \
->              $makeFlags
->  
-> +        kernelConfigPath="$buildRoot/kernel-config"
-> +        echo -n "$kernelConfig" > "$kernelConfigPath"
+## `nixpkgs-review` result
 
-I think we should just go for it. We're as confident as we can be.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498612 --extra-nixpkgs-config '{ nvidia.acceptLicense = true; }' --checkout commit`
+Commit: `a61c848c9347708917a738ed61217e3b15bf0e93`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 71 packages marked as broken and skipped:
+
+- bumblebee
+- haskellPackages.Obsidian
+- haskellPackages.Obsidian.doc
+- haskellPackages.accelerate-bignum
+- haskellPackages.accelerate-bignum.doc
+- haskellPackages.accelerate-blas
+- haskellPackages.accelerate-blas.doc
+- haskellPackages.accelerate-cublas
+- haskellPackages.accelerate-cublas.doc
+- haskellPackages.accelerate-cuda
+- haskellPackages.accelerate-cuda.data
+- haskellPackages.accelerate-cuda.doc
+- haskellPackages.accelerate-cufft
+- haskellPackages.accelerate-cufft.doc
+- haskellPackages.accelerate-examples
+- haskellPackages.accelerate-examples.doc
+- haskellPackages.accelerate-fft
+- haskellPackages.accelerate-fft.doc
+- haskellPackages.accelerate-fourier-benchmark
+- haskellPackages.accelerate-fourier-benchmark.doc
+- haskellPackages.accelerate-kullback-liebler
+- haskellPackages.accelerate-llvm-ptx
+- haskellPackages.accelerate-llvm-ptx.doc
+- haskellPackages.wigner-ville-accelerate
+- haskellPackages.wigner-ville-accelerate.doc
+- linuxKernel.packages.linux_6_12.nvidia_x11_legacy340
+- linuxKernel.packages.linux_6_12.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_6_12.nvidia_x11_legacy340.modsrc
+- linuxKernel.packages.linux_6_18.nvidia_x11_legacy340
+- linuxKernel.packages.linux_6_18.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_6_18.nvidia_x11_legacy340.modsrc
+- linuxKernel.packages.linux_6_18.nvidia_x11_legacy390
+- linuxKernel.packages.linux_6_18.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_6_18.nvidia_x11_legacy390.modsrc
+- linuxKernel.packages.linux_6_19.nvidia_x11_legacy340
+- linuxKernel.packages.linux_6_19.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_6_19.nvidia_x11_legacy340.modsrc
+- linuxKernel.packages.linux_6_19.nvidia_x11_legacy390
+- linuxKernel.packages.linux_6_19.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_6_19.nvidia_x11_legacy390.modsrc
+- linuxKernel.packages.linux_7_0.nvidia_x11_legacy340
+- linuxKernel.packages.linux_7_0.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_7_0.nvidia_x11_legacy340.modsrc
+- linuxKernel.packages.linux_7_0.nvidia_x11_legacy390
+- linuxKernel.packages.linux_7_0.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_7_0.nvidia_x11_legacy390.modsrc
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy340
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy340.modsrc
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy390
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy390.modsrc
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy340
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy340.modsrc
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy390
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy390.modsrc
+- linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy340
+- linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy340.modsrc
+- linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy390
+- linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy390.modsrc
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy340
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy340.modsrc
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy390
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy390.modsrc
+- primus
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :x: 49 packages failed to build:
+
+- haskellPackages.cublas
+- haskellPackages.cublas.doc
+- haskellPackages.cuda
+- haskellPackages.cuda.doc
+- haskellPackages.cufft
+- haskellPackages.cufft.doc
+- haskellPackages.cusolver
+- haskellPackages.cusolver.doc
+- haskellPackages.cusparse
+- haskellPackages.cusparse.doc
+- haskellPackages.libnvvm
+- haskellPackages.libnvvm.doc
+- haskellPackages.nvvm
+- haskellPackages.nvvm.doc
+- houdini
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprfocus
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprscrolling
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprlandPlugins.xtra-dispatchers
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_10.nvidia_x11_latest_open
+- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_5_15.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_15.nvidia_x11_latest_open
+- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta_open
+- python313Packages.qtile
+- python313Packages.qtile-bonsai
+- python313Packages.qtile-bonsai.dist
+- python313Packages.qtile-extras
+- python313Packages.qtile-extras.dist
+- python313Packages.qtile.dist
+- python314Packages.qtile
+- python314Packages.qtile-bonsai
+- python314Packages.qtile-bonsai.dist
+- python314Packages.qtile-extras
+- python314Packages.qtile-extras.dist
+- python314Packages.qtile.dist
+- tuxclocker
+- tuxclocker-nvidia-plugin
+- tuxclocker-plugins-with-unfree
+- xpraWithNvenc
+- xpraWithNvenc.dist
+
+  :white_check_mark: 301 packages built:
+
+- adapta-gtk-theme
+- bottles
+- bottles-unwrapped
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-systemmonitor-applet
+- budgie-user-indicator-redux
+- cage
+- cagebreak
+- cambalache
+- casilda
+- casilda.dev
+- cinnamon
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- dwl
+- dwl.man
+- edopro
+- egl-gbm
+- egl-wayland
+- egl-wayland.dev
+- egl-wayland2
+- egl-x11
+- eglexternalplatform
+- gamescope
+- gnome-browser-connector
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- grimblast
+- gwe
+- hdrop
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-darkwindow
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.imgborders
+- hyprpanel
+- hyprshade
+- hyprshade.dist
+- hyprshell
+- hyprshot
+- kara
+- kde-rounded-corners
+- kdePackages.dynamic-workspaces
+- kdePackages.karousel
+- kdePackages.kdeplasma-addons
+- kdePackages.kdeplasma-addons.debug
+- kdePackages.kdeplasma-addons.dev
+- kdePackages.kdeplasma-addons.devtools
+- kdePackages.kinfocenter
+- kdePackages.kinfocenter.debug
+- kdePackages.kinfocenter.dev
+- kdePackages.kinfocenter.devtools
+- kdePackages.koi
+- kdePackages.krohnkite
+- kdePackages.kwin
+- kdePackages.kwin-x11
+- kdePackages.kwin-x11.debug
+- kdePackages.kwin-x11.dev
+- kdePackages.kwin-x11.devtools
+- kdePackages.kwin.debug
+- kdePackages.kwin.dev
+- kdePackages.kwin.devtools
+- kdePackages.kzones
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-browser-integration.debug
+- kdePackages.plasma-browser-integration.dev
+- kdePackages.plasma-browser-integration.devtools
+- kdePackages.plasma-desktop
+- kdePackages.plasma-desktop.debug
+- kdePackages.plasma-desktop.dev
+- kdePackages.plasma-desktop.devtools
+- kdePackages.plasma-login-manager
+- kdePackages.plasma-login-manager.debug
+- kdePackages.plasma-login-manager.dev
+- kdePackages.plasma-login-manager.devtools
+- kdePackages.plasma-mobile
+- kdePackages.plasma-mobile.debug
+- kdePackages.plasma-mobile.dev
+- kdePackages.plasma-mobile.devtools
+- kdePackages.plasma-pa
+- kdePackages.plasma-pa.debug
+- kdePackages.plasma-pa.dev
+- kdePackages.plasma-pa.devtools
+- kdePackages.plasma-setup
+- kdePackages.plasma-setup.debug
+- kdePackages.plasma-setup.dev
+- kdePackages.plasma-setup.devtools
+- kdePackages.plasma-workspace
+- kdePackages.plasma-workspace.debug
+- kdePackages.plasma-workspace.dev
+- kdePackages.plasma-workspace.devtools
+- kdePackages.plasma-workspace.sessions
+- kdePackages.powerdevil
+- kdePackages.powerdevil.debug
+- kdePackages.powerdevil.dev
+- kdePackages.powerdevil.devtools
+- kdePackages.sierra-breeze-enhanced
+- kdePackages.xdg-desktop-portal-kde
+- kdePackages.xdg-desktop-portal-kde.debug
+- kdePackages.xdg-desktop-portal-kde.dev
+- kdePackages.xdg-desktop-portal-kde.devtools
+- labwc
+- labwc.doc
+- labwc.man
+- linux-wallpaperengine
+- linuxKernel.packages.linux_6_1.nvidia_dc (linuxKernel.packages.linux_5_10.nvidia_dc, linuxKernel.packages.linux_6_12.nvidia_dc, linuxKernel.packages.linux_6_18.nvidia_dc, linuxKernel.packages.linux_6_19.nvidia_dc, linuxKernel.packages.linux_6_6.nvidia_dc, linuxKernel.packages.linux_7_0.nvidia_dc, linuxKernel.packages.linux_xanmod.nvidia_dc, linuxKernel.packages.linux_xanmod_latest.nvidia_dc, linuxKernel.packages.linux_xanmod_stable.nvidia_dc, linuxKernel.packages.linux_zen.nvidia_dc)
+- linuxKernel.packages.linux_6_1.nvidia_dc.bin (linuxKernel.packages.linux_5_10.nvidia_dc.bin, linuxKernel.packages.linux_6_12.nvidia_dc.bin, linuxKernel.packages.linux_6_18.nvidia_dc.bin, linuxKernel.packages.linux_6_19.nvidia_dc.bin, linuxKernel.packages.linux_6_6.nvidia_dc.bin, linuxKernel.packages.linux_7_0.nvidia_dc.bin, linuxKernel.packages.linux_xanmod.nvidia_dc.bin, linuxKernel.packages.linux_xanmod_latest.nvidia_dc.bin, linuxKernel.packages.linux_xanmod_stable.nvidia_dc.bin, linuxKernel.packages.linux_zen.nvidia_dc.bin)
+- linuxKernel.packages.linux_6_1.nvidia_dc.firmware (linuxKernel.packages.linux_5_10.nvidia_dc.firmware, linuxKernel.packages.linux_6_12.nvidia_dc.firmware, linuxKernel.packages.linux_6_18.nvidia_dc.firmware, linuxKernel.packages.linux_6_19.nvidia_dc.firmware, linuxKernel.packages.linux_6_6.nvidia_dc.firmware, linuxKernel.packages.linux_7_0.nvidia_dc.firmware, linuxKernel.packages.linux_xanmod.nvidia_dc.firmware, linuxKernel.packages.linux_xanmod_latest.nvidia_dc.firmware, linuxKernel.packages.linux_xanmod_stable.nvidia_dc.firmware, linuxKernel.packages.linux_zen.nvidia_dc.firmware)
+- linuxKernel.packages.linux_6_1.nvidia_dc.lib32 (linuxKernel.packages.linux_5_10.nvidia_dc.lib32, linuxKernel.packages.linux_6_12.nvidia_dc.lib32, linuxKernel.packages.linux_6_18.nvidia_dc.lib32, linuxKernel.packages.linux_6_19.nvidia_dc.lib32, linuxKernel.packages.linux_6_6.nvidia_dc.lib32, linuxKernel.packages.linux_7_0.nvidia_dc.lib32, linuxKernel.packages.linux_xanmod.nvidia_dc.lib32, linuxKernel.packages.linux_xanmod_latest.nvidia_dc.lib32, linuxKernel.packages.linux_xanmod_stable.nvidia_dc.lib32, linuxKernel.packages.linux_zen.nvidia_dc.lib32)
+- linuxKernel.packages.linux_6_1.nvidia_dc.modsrc (linuxKernel.packages.linux_5_10.nvidia_dc.modsrc, linuxKernel.packages.linux_6_12.nvidia_dc.modsrc, linuxKernel.packages.linux_6_18.nvidia_dc.modsrc, linuxKernel.packages.linux_6_19.nvidia_dc.modsrc, linuxKernel.packages.linux_6_6.nvidia_dc.modsrc, linuxKernel.packages.linux_7_0.nvidia_dc.modsrc, linuxKernel.packages.linux_xanmod.nvidia_dc.modsrc, linuxKernel.packages.linux_xanmod_latest.nvidia_dc.modsrc, linuxKernel.packages.linux_xanmod_stable.nvidia_dc.modsrc, linuxKernel.packages.linux_zen.nvidia_dc.modsrc)
+- linuxKernel.packages.linux_6_1.nvidia_x11 (linuxKernel.packages.linux_5_10.nvidia_x11, linuxKernel.packages.linux_6_12.nvidia_x11, linuxKernel.packages.linux_6_18.nvidia_x11, linuxKernel.packages.linux_6_19.nvidia_x11, linuxKernel.packages.linux_6_6.nvidia_x11, linuxKernel.packages.linux_7_0.nvidia_x11, linuxKernel.packages.linux_xanmod.nvidia_x11, linuxKernel.packages.linux_xanmod_latest.nvidia_x11, linuxKernel.packages.linux_xanmod_stable.nvidia_x11, linuxKernel.packages.linux_zen.nvidia_x11)
+- linuxKernel.packages.linux_6_1.nvidia_x11.bin (linuxKernel.packages.linux_5_10.nvidia_x11.bin, linuxKernel.packages.linux_6_12.nvidia_x11.bin, linuxKernel.packages.linux_6_18.nvidia_x11.bin, linuxKernel.packages.linux_6_19.nvidia_x11.bin, linuxKernel.packages.linux_6_6.nvidia_x11.bin, linuxKernel.packages.linux_7_0.nvidia_x11.bin, linuxKernel.packages.linux_xanmod.nvidia_x11.bin, linuxKernel.packages.linux_xanmod_latest.nvidia_x11.bin, linuxKernel.packages.linux_xanmod_stable.nvidia_x11.bin, linuxKernel.packages.linux_zen.nvidia_x11.bin)
+- linuxKernel.packages.linux_6_1.nvidia_x11.firmware (linuxKernel.packages.linux_5_10.nvidia_x11.firmware, linuxKernel.packages.linux_6_12.nvidia_x11.firmware, linuxKernel.packages.linux_6_18.nvidia_x11.firmware, linuxKernel.packages.linux_6_19.nvidia_x11.firmware, linuxKernel.packages.linux_6_6.nvidia_x11.firmware, linuxKernel.packages.linux_7_0.nvidia_x11.firmware, linuxKernel.packages.linux_xanmod.nvidia_x11.firmware, linuxKernel.packages.linux_xanmod_latest.nvidia_x11.firmware, linuxKernel.packages.linux_xanmod_stable.nvidia_x11.firmware, linuxKernel.packages.linux_zen.nvidia_x11.firmware)
+- linuxKernel.packages.linux_6_1.nvidia_x11.lib32 (linuxKernel.packages.linux_5_10.nvidia_x11.lib32, linuxKernel.packages.linux_6_12.nvidia_x11.lib32, linuxKernel.packages.linux_6_18.nvidia_x11.lib32, linuxKernel.packages.linux_6_19.nvidia_x11.lib32, linuxKernel.packages.linux_6_6.nvidia_x11.lib32, linuxKernel.packages.linux_7_0.nvidia_x11.lib32, linuxKernel.packages.linux_xanmod.nvidia_x11.lib32, linuxKernel.packages.linux_xanmod_latest.nvidia_x11.lib32, linuxKernel.packages.linux_xanmod_stable.nvidia_x11.lib32, linuxKernel.packages.linux_zen.nvidia_x11.lib32)
+- linuxKernel.packages.linux_6_1.nvidia_x11.modsrc (linuxKernel.packages.linux_5_10.nvidia_x11.modsrc, linuxKernel.packages.linux_6_12.nvidia_x11.modsrc, linuxKernel.packages.linux_6_18.nvidia_x11.modsrc, linuxKernel.packages.linux_6_19.nvidia_x11.modsrc, linuxKernel.packages.linux_6_6.nvidia_x11.modsrc, linuxKernel.packages.linux_7_0.nvidia_x11.modsrc, linuxKernel.packages.linux_xanmod.nvidia_x11.modsrc, linuxKernel.packages.linux_xanmod_latest.nvidia_x11.modsrc, linuxKernel.packages.linux_xanmod_stable.nvidia_x11.modsrc, linuxKernel.packages.linux_zen.nvidia_x11.modsrc)
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta (linuxKernel.packages.linux_5_10.nvidia_x11_beta, linuxKernel.packages.linux_6_12.nvidia_x11_beta, linuxKernel.packages.linux_6_18.nvidia_x11_beta, linuxKernel.packages.linux_6_19.nvidia_x11_beta, linuxKernel.packages.linux_6_6.nvidia_x11_beta, linuxKernel.packages.linux_7_0.nvidia_x11_beta, linuxKernel.packages.linux_xanmod.nvidia_x11_beta, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta, linuxKernel.packages.linux_zen.nvidia_x11_beta)
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta.bin (linuxKernel.packages.linux_5_10.nvidia_x11_beta.bin, linuxKernel.packages.linux_6_12.nvidia_x11_beta.bin, linuxKernel.packages.linux_6_18.nvidia_x11_beta.bin, linuxKernel.packages.linux_6_19.nvidia_x11_beta.bin, linuxKernel.packages.linux_6_6.nvidia_x11_beta.bin, linuxKernel.packages.linux_7_0.nvidia_x11_beta.bin, linuxKernel.packages.linux_xanmod.nvidia_x11_beta.bin, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta.bin, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta.bin, linuxKernel.packages.linux_zen.nvidia_x11_beta.bin)
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta.firmware (linuxKernel.packages.linux_5_10.nvidia_x11_beta.firmware, linuxKernel.packages.linux_6_12.nvidia_x11_beta.firmware, linuxKernel.packages.linux_6_18.nvidia_x11_beta.firmware, linuxKernel.packages.linux_6_19.nvidia_x11_beta.firmware, linuxKernel.packages.linux_6_6.nvidia_x11_beta.firmware, linuxKernel.packages.linux_7_0.nvidia_x11_beta.firmware, linuxKernel.packages.linux_xanmod.nvidia_x11_beta.firmware, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta.firmware, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta.firmware, linuxKernel.packages.linux_zen.nvidia_x11_beta.firmware)
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta.lib32 (linuxKernel.packages.linux_5_10.nvidia_x11_beta.lib32, linuxKernel.packages.linux_6_12.nvidia_x11_beta.lib32, linuxKernel.packages.linux_6_18.nvidia_x11_beta.lib32, linuxKernel.packages.linux_6_19.nvidia_x11_beta.lib32, linuxKernel.packages.linux_6_6.nvidia_x11_beta.lib32, linuxKernel.packages.linux_7_0.nvidia_x11_beta.lib32, linuxKernel.packages.linux_xanmod.nvidia_x11_beta.lib32, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta.lib32, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta.lib32, linuxKernel.packages.linux_zen.nvidia_x11_beta.lib32)
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta.modsrc (linuxKernel.packages.linux_5_10.nvidia_x11_beta.modsrc, linuxKernel.packages.linux_6_12.nvidia_x11_beta.modsrc, linuxKernel.packages.linux_6_18.nvidia_x11_beta.modsrc, linuxKernel.packages.linux_6_19.nvidia_x11_beta.modsrc, linuxKernel.packages.linux_6_6.nvidia_x11_beta.modsrc, linuxKernel.packages.linux_7_0.nvidia_x11_beta.modsrc, linuxKernel.packages.linux_xanmod.nvidia_x11_beta.modsrc, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta.modsrc, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta.modsrc, linuxKernel.packages.linux_zen.nvidia_x11_beta.modsrc)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy340 (linuxKernel.packages.linux_5_10.nvidia_x11_legacy340, linuxKernel.packages.linux_6_6.nvidia_x11_legacy340)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy340.bin (linuxKernel.packages.linux_5_10.nvidia_x11_legacy340.bin, linuxKernel.packages.linux_6_6.nvidia_x11_legacy340.bin)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy340.modsrc (linuxKernel.packages.linux_5_10.nvidia_x11_legacy340.modsrc, linuxKernel.packages.linux_6_6.nvidia_x11_legacy340.modsrc)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy390 (linuxKernel.packages.linux_5_10.nvidia_x11_legacy390, linuxKernel.packages.linux_6_12.nvidia_x11_legacy390, linuxKernel.packages.linux_6_6.nvidia_x11_legacy390)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy390.bin (linuxKernel.packages.linux_5_10.nvidia_x11_legacy390.bin, linuxKernel.packages.linux_6_12.nvidia_x11_legacy390.bin, linuxKernel.packages.linux_6_6.nvidia_x11_legacy390.bin)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy390.modsrc (linuxKernel.packages.linux_5_10.nvidia_x11_legacy390.modsrc, linuxKernel.packages.linux_6_12.nvidia_x11_legacy390.modsrc, linuxKernel.packages.linux_6_6.nvidia_x11_legacy390.modsrc)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470 (linuxKernel.packages.linux_5_10.nvidia_x11_legacy470, linuxKernel.packages.linux_6_12.nvidia_x11_legacy470, linuxKernel.packages.linux_6_18.nvidia_x11_legacy470, linuxKernel.packages.linux_6_19.nvidia_x11_legacy470, linuxKernel.packages.linux_6_6.nvidia_x11_legacy470, linuxKernel.packages.linux_7_0.nvidia_x11_legacy470, linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470, linuxKernel.packages.linux_zen.nvidia_x11_legacy470)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470.bin (linuxKernel.packages.linux_5_10.nvidia_x11_legacy470.bin, linuxKernel.packages.linux_6_12.nvidia_x11_legacy470.bin, linuxKernel.packages.linux_6_18.nvidia_x11_legacy470.bin, linuxKernel.packages.linux_6_19.nvidia_x11_legacy470.bin, linuxKernel.packages.linux_6_6.nvidia_x11_legacy470.bin, linuxKernel.packages.linux_7_0.nvidia_x11_legacy470.bin, linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470.bin, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470.bin, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470.bin, linuxKernel.packages.linux_zen.nvidia_x11_legacy470.bin)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470.lib32 (linuxKernel.packages.linux_5_10.nvidia_x11_legacy470.lib32, linuxKernel.packages.linux_6_12.nvidia_x11_legacy470.lib32, linuxKernel.packages.linux_6_18.nvidia_x11_legacy470.lib32, linuxKernel.packages.linux_6_19.nvidia_x11_legacy470.lib32, linuxKernel.packages.linux_6_6.nvidia_x11_legacy470.lib32, linuxKernel.packages.linux_7_0.nvidia_x11_legacy470.lib32, linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470.lib32, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470.lib32, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470.lib32, linuxKernel.packages.linux_zen.nvidia_x11_legacy470.lib32)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470.modsrc (linuxKernel.packages.linux_5_10.nvidia_x11_legacy470.modsrc, linuxKernel.packages.linux_6_12.nvidia_x11_legacy470.modsrc, linuxKernel.packages.linux_6_18.nvidia_x11_legacy470.modsrc, linuxKernel.packages.linux_6_19.nvidia_x11_legacy470.modsrc, linuxKernel.packages.linux_6_6.nvidia_x11_legacy470.modsrc, linuxKernel.packages.linux_7_0.nvidia_x11_legacy470.modsrc, linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470.modsrc, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470.modsrc, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470.modsrc, linuxKernel.packages.linux_zen.nvidia_x11_legacy470.modsrc)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy535 (linuxKernel.packages.linux_5_10.nvidia_x11_legacy535, linuxKernel.packages.linux_6_12.nvidia_x11_legacy535, linuxKernel.packages.linux_6_18.nvidia_x11_legacy535, linuxKernel.packages.linux_6_19.nvidia_x11_legacy535, linuxKernel.packages.linux_6_6.nvidia_x11_legacy535, linuxKernel.packages.linux_7_0.nvidia_x11_legacy535, linuxKernel.packages.linux_xanmod.nvidia_x11_legacy535, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy535, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy535, linuxKernel.packages.linux_zen.nvidia_x11_legacy535)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy535.bin (linuxKernel.packages.linux_5_10.nvidia_x11_legacy535.bin, linuxKernel.packages.linux_6_12.nvidia_x11_legacy535.bin, linuxKernel.packages.linux_6_18.nvidia_x11_legacy535.bin, linuxKernel.packages.linux_6_19.nvidia_x11_legacy535.bin, linuxKernel.packages.linux_6_6.nvidia_x11_legacy535.bin, linuxKernel.packages.linux_7_0.nvidia_x11_legacy535.bin, linuxKernel.packages.linux_xanmod.nvidia_x11_legacy535.bin, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy535.bin, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy535.bin, linuxKernel.packages.linux_zen.nvidia_x11_legacy535.bin)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy535.firmware (linuxKernel.packages.linux_5_10.nvidia_x11_legacy535.firmware, linuxKernel.packages.linux_6_12.nvidia_x11_legacy535.firmware, linuxKernel.packages.linux_6_18.nvidia_x11_legacy535.firmware, linuxKernel.packages.linux_6_19.nvidia_x11_legacy535.firmware, linuxKernel.packages.linux_6_6.nvidia_x11_legacy535.firmware, linuxKernel.packages.linux_7_0.nvidia_x11_legacy535.firmware, linuxKernel.packages.linux_xanmod.nvidia_x11_legacy535.firmware, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy535.firmware, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy535.firmware, linuxKernel.packages.linux_zen.nvidia_x11_legacy535.firmware)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy535.lib32 (linuxKernel.packages.linux_5_10.nvidia_x11_legacy535.lib32, linuxKernel.packages.linux_6_12.nvidia_x11_legacy535.lib32, linuxKernel.packages.linux_6_18.nvidia_x11_legacy535.lib32, linuxKernel.packages.linux_6_19.nvidia_x11_legacy535.lib32, linuxKernel.packages.linux_6_6.nvidia_x11_legacy535.lib32, linuxKernel.packages.linux_7_0.nvidia_x11_legacy535.lib32, linuxKernel.packages.linux_xanmod.nvidia_x11_legacy535.lib32, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy535.lib32, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy535.lib32, linuxKernel.packages.linux_zen.nvidia_x11_legacy535.lib32)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy535.modsrc (linuxKernel.packages.linux_5_10.nvidia_x11_legacy535.modsrc, linuxKernel.packages.linux_6_12.nvidia_x11_legacy535.modsrc, linuxKernel.packages.linux_6_18.nvidia_x11_legacy535.modsrc, linuxKernel.packages.linux_6_19.nvidia_x11_legacy535.modsrc, linuxKernel.packages.linux_6_6.nvidia_x11_legacy535.modsrc, linuxKernel.packages.linux_7_0.nvidia_x11_legacy535.modsrc, linuxKernel.packages.linux_xanmod.nvidia_x11_legacy535.modsrc, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy535.modsrc, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy535.modsrc, linuxKernel.packages.linux_zen.nvidia_x11_legacy535.modsrc)
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta, linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta, linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta, linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta, linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta, linuxKernel.packages.linux_7_0.nvidia_x11_vulkan_beta, linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta, linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta)
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.bin, linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.bin, linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta.bin, linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta.bin, linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.bin, linuxKernel.packages.linux_7_0.nvidia_x11_vulkan_beta.bin, linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.bin, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.bin, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.bin, linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.bin)
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.firmware, linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.firmware, linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta.firmware, linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta.firmware, linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.firmware, linuxKernel.packages.linux_7_0.nvidia_x11_vulkan_beta.firmware, linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.firmware, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.firmware, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.firmware, linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.firmware)
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.lib32, linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.lib32, linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta.lib32, linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta.lib32, linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.lib32, linuxKernel.packages.linux_7_0.nvidia_x11_vulkan_beta.lib32, linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.lib32, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.lib32, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.lib32, linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.lib32)
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.modsrc (linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.modsrc, linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.modsrc, linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta.modsrc, linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta.modsrc, linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.modsrc, linuxKernel.packages.linux_7_0.nvidia_x11_vulkan_beta.modsrc, linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.modsrc, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.modsrc, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.modsrc, linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.modsrc)
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_1.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_6_12.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_12.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_6_18.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_18.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_6_19.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_19.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_19.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_6_6.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_6.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_7_0.nvidia_x11_beta_open
+- linuxKernel.packages.linux_7_0.nvidia_x11_latest_open
+- linuxKernel.packages.linux_7_0.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11_latest_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_latest_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_latest_open)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta_open)
+- linuxKernel.packages.linux_zen.nvidia_x11_beta_open
+- linuxKernel.packages.linux_zen.nvidia_x11_latest_open
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta_open
+- lomiri.lomiri
+- lomiri.lomiri-session
+- lomiri.qtmir
+- lomiri.qtmir.dev
+- mangowc
+- marble-shell-theme
+- matrix-gtk-theme
+- mir
+- mir.dev
+- mir_2_15
+- mir_2_15.dev
+- miracle-wm
+- miriway
+- mojave-gtk-theme
+- mpvpaper
+- muffin
+- muffin.dev
+- muffin.man
+- mutter
+- mutter.debug
+- mutter.dev
+- mutter.devdoc
+- mutter.man
+- mutter48
+- mutter48.debug
+- mutter48.dev
+- mutter48.devdoc
+- mutter48.man
+- nero-umu
+- nixpkgs-manual
+- nordic
+- nordic.sddm
+- nwg-panel
+- nwg-panel.dist
+- opengamepadui
+- pantheon-tweaks
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-monitor
+- pantheon.elementary-session-settings
+- pantheon.elementary-shortcut-overlay
+- pantheon.gala
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+- phoc
+- phosh
+- phosh-mobile-settings
+- plasma-panel-colorizer
+- plasma-panel-spacer-extended
+- river
+- river-classic
+- river-classic.man
+- river.man
+- rivercarro
+- scenefx
+- selinux-sandbox
+- sway
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- sway-unwrapped
+- swayfx
+- swayfx-unwrapped
+- swayfx-unwrapped.debug
+- themechanger
+- tinywl
+- tokyonight-gtk-theme
+- utterly-nord-plasma
+- vimix-gtk-themes
+- wayback-x11
+- waybox
+- wayfire
+- wayfire-with-plugins
+- wayfire.man
+- wayfirePlugins.wayfire-plugins-extra
+- wayfirePlugins.wcm
+- wayfirePlugins.wf-shell
+- wayfirePlugins.wf-shell.man
+- waywall
+- weston
+- wiliwili
+- wingpanel-indicator-namarupa
+- wio
+- wlprop
+- wlroots_0_18
+- wlroots_0_18.examples
+- wlroots_0_19
+- wlroots_0_19.examples
+- wlroots_0_20
+- wlroots_0_20.examples
+- x11docker
+- xdg-desktop-portal-hyprland
+- xwayland
+- xwayland-run
+- xwayland-run.man
+- xwayland-satellite
+- xwayland-satellite.man
+
+---
+WARNING: Some logs were not included in this report: there were too many.
