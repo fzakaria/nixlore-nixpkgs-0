@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitcs: 1.2.1 -> 1.2.2
-Date: Sat, 18 Apr 2026 14:20:08 +0000
-Message-ID: <511157.patch.25e899aa9f61@nixpkgs.nixlore.dev>
-In-Reply-To: <511157@nixpkgs.nixlore.dev>
-References: <511157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.apache_datasketches: fix build with gcc15; update
+Date: Sat, 18 Apr 2026 14:20:49 +0000
+Message-ID: <511077.rc3105305784@nixpkgs.nixlore.dev>
+In-Reply-To: <511077.patch.51be85b9f9a4@nixpkgs.nixlore.dev>
+References: <511077@nixpkgs.nixlore.dev> <511077.patch.51be85b9f9a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511157/commits/25e899aa9f61d022812f5ba681ec2ace8b4515cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511077#discussion_r3105305784
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitcs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/sql/postgresql/ext/apache_datasketches.nix b/pkgs/servers/sql/postgresql/ext/apache_datasketches.nix
+> @@ -41,10 +42,19 @@ postgresqlBuildExtension (finalAttrs: {
+> [...]
+> +      extraPrefix = "datasketches-cpp/";
+> +    })
+> +  ];
+> +
+> +  prePatch = ''
+>      cp -r ../${cpp_src.name} .
+> -    runHook postPatch
+> +    chmod -R +w ${cpp_src.name}
 
-diff --git a/pkgs/by-name/gi/gitcs/package.nix b/pkgs/by-name/gi/gitcs/package.nix
-index fae3107e06a4..40a697730849 100644
---- a/pkgs/by-name/gi/gitcs/package.nix
-+++ b/pkgs/by-name/gi/gitcs/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gitcs";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "hrtsegv";
-     repo = "gitcs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eAza/ni8MYrve0YCTkleOyOXPWmH4CEh8j5L+78wzsQ=";
-+    hash = "sha256-mRQfW0sY6la8SyO+zDr/HcakDugRShW/Aea9uj6G/gA=";
-   };
- 
-   vendorHash = "sha256-bG0BaH8yYp8TUiK/7xvghB4T48LcBEvmF1uvY5eYkww=";
+`cp --no-preserve=mode -r ../${cpp_src.name} .` would be easier I think?
