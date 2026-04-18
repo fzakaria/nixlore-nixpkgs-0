@@ -1,31 +1,41 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radioboat: 0.3.0 -> 0.6.0
-Date: Sat, 18 Apr 2026 22:11:43 +0000
-Message-ID: <511128.rc3105916500@nixpkgs.nixlore.dev>
-In-Reply-To: <511128.patch.487431d6b075@nixpkgs.nixlore.dev>
-References: <511128@nixpkgs.nixlore.dev> <511128.patch.487431d6b075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arftracksat: 1.0-unstable-2025-09-15 -> 1.0-unstable-2026-02-19
+Date: Sat, 18 Apr 2026 22:11:59 +0000
+Message-ID: <511240.c4274658724@nixpkgs.nixlore.dev>
+In-Reply-To: <511240@nixpkgs.nixlore.dev>
+References: <511240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511128#discussion_r3105916500
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511240#issuecomment-4274658724
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/radioboat/package.nix b/pkgs/by-name/ra/radioboat/package.nix
-> @@ -2,39 +2,43 @@
-> [...]
-> -    "-s"
-> -    "-w"
-> -    "-X github.com/slashformotion/radioboat/internal/buildinfo.Version=${finalAttrs.version}"
-> -  ];
-> +  __structuredAttrs = true;
-> +
-> +  strictDeps = true;
-> +
+## `nixpkgs-review` result
 
-This is already [enabled by default for buildRustPackage](https://github.com/NixOS/nixpkgs/blob/b4aad002cb5faac21e6bda5cc114966cd5c72e8b/pkgs/build-support/rust/build-rust-package/default.nix#L176).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 511240`
+Commit: `59a32630ed732b4dc03f6f485edbe567669a0959`
 
-```suggestion
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- arftracksat
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- arftracksat
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- arftracksat
