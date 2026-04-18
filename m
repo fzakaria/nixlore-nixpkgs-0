@@ -1,15 +1,15 @@
-From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] emissary: include necessary dynamic library guis, and 0.3.1 -> 0.4.0
-Date: Sat, 18 Apr 2026 10:02:57 +0000
-Message-ID: <510027.r4134138361@nixpkgs.nixlore.dev>
-In-Reply-To: <510027@nixpkgs.nixlore.dev>
-References: <510027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_4_0: init at 4.0.0
+Date: Sat, 18 Apr 2026 11:21:01 +0000
+Message-ID: <509987.c4273526775@nixpkgs.nixlore.dev>
+In-Reply-To: <509987@nixpkgs.nixlore.dev>
+References: <509987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510027#pullrequestreview-4134138361
-X-GitHub-Login: N4CH723HR3R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509987#issuecomment-4273526775
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@vcunat This shouldn't become the default for some time, as e.g. ENGINE support was removed.
