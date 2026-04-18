@@ -1,57 +1,154 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phonetisaurus: migrate to by-name, fix GCC errors
-Date: Sat, 18 Apr 2026 14:30:32 +0000
-Message-ID: <511161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phonetisaurus: migrate to by-name, fix GCC errors, modernize
+Date: Sat, 18 Apr 2026 14:30:33 +0000
+Message-ID: <511161.patch.ff0d874f9b18@nixpkgs.nixlore.dev>
+In-Reply-To: <511161@nixpkgs.nixlore.dev>
+References: <511161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511161/commits/ff0d874f9b18ec7fb47c2e9d48e3b08ad04bac68
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request refactors the packaging of `phonetisaurus` to improve maintainability and address compatibility issues with its dependency on `openfst`. The main changes involve moving the package definition to a new location, updating how the required `openfst` version is handled, and removing redundant code.
-
-**Phonetisaurus package refactor and dependency handling:**
-
-* Moved the `phonetisaurus` package definition from `pkgs/development/libraries/phonetisaurus/default.nix` to `pkgs/by-name/ph/phonetisaurus/package.nix` for better organization and maintainability.
-
-* Updated the `phonetisaurus` package to explicitly build against `openfst` version 1.7.9, including patches to fix compatibility issues with modern GCC and C++ standards. The custom `openfst_1_7_9` is now defined inline in the package expression.
-* Removed the old `phonetisaurus` package entry from `all-packages.nix` that manually overrode `openfst`, as this logic is now encapsulated in the new package definition.
-
-These changes ensure that `phonetisaurus` builds reliably with the correct version of `openfst` and that the package definition is easier to maintain.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511161
-base-commit: 38352561a0b868ad8f31c8125de3c6395c70ff42
+ pkgs/by-name/ph/phonetisaurus/package.nix     | 61 +++++++++++++++++++
+ .../libraries/phonetisaurus/default.nix       | 37 -----------
+ pkgs/top-level/all-packages.nix               | 11 ----
+ 3 files changed, 61 insertions(+), 48 deletions(-)
+ create mode 100644 pkgs/by-name/ph/phonetisaurus/package.nix
+ delete mode 100644 pkgs/development/libraries/phonetisaurus/default.nix
+
+diff --git a/pkgs/by-name/ph/phonetisaurus/package.nix b/pkgs/by-name/ph/phonetisaurus/package.nix
+new file mode 100644
+index 000000000000..bfe27b8a6428
+--- /dev/null
++++ b/pkgs/by-name/ph/phonetisaurus/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchurl,
++  pkg-config,
++  python3,
++  openfst,
++}:
++
++let
++  openfst' = openfst.overrideAttrs (old: rec {
++    version = "1.7.9";
++    src = fetchurl {
++      url = "http://www.openfst.org/twiki/pub/FST/FstDownload/openfst-${version}.tar.gz";
++      hash = "sha256-kxmusx0eKVCuJUSYhOJVzCvJ36+Yf2AVkHY+YaEPvd4=";
++    };
++
++    postPatch = (old.postPatch or "") + ''
++      # Fix the 's_' typo that breaks modern GCC
++      substituteInPlace src/include/fst/bi-table.h \
++        --replace-fail "selector_(table.s_)" "selector_(table.selector_)"
++
++      # Fix invalid unique_ptr assignments for modern C++ standards
++      substituteInPlace src/include/fst/fst.h \
++        --replace-fail "isymbols_ = impl.isymbols_ ? impl.isymbols_->Copy() : nullptr;" "isymbols_.reset(impl.isymbols_ ? impl.isymbols_->Copy() : nullptr);" \
++        --replace-fail "osymbols_ = impl.osymbols_ ? impl.osymbols_->Copy() : nullptr;" "osymbols_.reset(impl.osymbols_ ? impl.osymbols_->Copy() : nullptr);"
++    '';
++  });
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "phonetisaurus";
++  version = "0.9.1";
++
++  src = fetchFromGitHub {
++    owner = "AdolfVonKleist";
++    repo = "phonetisaurus";
++    tag = finalAttrs.version;
++    hash = "sha256-Lt7xKLrpcLw8ouLfCJZdWDb0XfrmW+LM+fe8st3B8ow=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  enableParallelBuilding = true;
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    python3
++    openfst'
++  ];
++
++  meta = {
++    description = "Framework for Grapheme-to-phoneme models for speech recognition using the OpenFst framework";
++    inherit (finalAttrs.src.meta) homepage;
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ mic92 ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/development/libraries/phonetisaurus/default.nix b/pkgs/development/libraries/phonetisaurus/default.nix
+deleted file mode 100644
+index 88ceae922233..000000000000
+--- a/pkgs/development/libraries/phonetisaurus/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  openfst,
+-  pkg-config,
+-  python3,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "phonetisaurus";
+-  version = "0.9.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "AdolfVonKleist";
+-    repo = "phonetisaurus";
+-    rev = version;
+-    sha256 = "1b18s5zz0l0fhqh9n9jnmgjz2hzprwzf6hx5a12zibmmam3qyriv";
+-  };
+-
+-  enableParallelBuilding = true;
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = [
+-    python3
+-    openfst
+-  ];
+-
+-  meta = {
+-    description = "Framework for Grapheme-to-phoneme models for speech recognition using the OpenFst framework";
+-    inherit (src.meta) homepage;
+-    license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ mic92 ];
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79f255ec1773..7f10934e5deb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11022,17 +11022,6 @@ with pkgs;
+   vdrPlugins = recurseIntoAttrs (callPackage ../applications/video/vdr/plugins.nix { });
+   wrapVdr = callPackage ../applications/video/vdr/wrapper.nix { };
+ 
+-  phonetisaurus = callPackage ../development/libraries/phonetisaurus {
+-    # https://github.com/AdolfVonKleist/Phonetisaurus/issues/70
+-    openfst = openfst.overrideAttrs rec {
+-      version = "1.7.9";
+-      src = fetchurl {
+-        url = "http://www.openfst.org/twiki/pub/FST/FstDownload/openfst-${version}.tar.gz";
+-        hash = "sha256-kxmusx0eKVCuJUSYhOJVzCvJ36+Yf2AVkHY+YaEPvd4=";
+-      };
+-    };
+-  };
+-
+   compressDrv = callPackage ../build-support/compress-drv { };
+ 
+   compressDrvWeb = callPackage ../build-support/compress-drv/web.nix { };
