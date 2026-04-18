@@ -1,45 +1,30 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yasr: fix build with gcc15
-Date: Sat, 18 Apr 2026 17:16:52 +0000
-Message-ID: <511186.c4274201055@nixpkgs.nixlore.dev>
-In-Reply-To: <511186@nixpkgs.nixlore.dev>
-References: <511186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] langgraph-cli: 0.4.21 -> 0.4.23
+Date: Sat, 18 Apr 2026 17:21:04 +0000
+Message-ID: <511110.c4274207718@nixpkgs.nixlore.dev>
+In-Reply-To: <511110@nixpkgs.nixlore.dev>
+References: <511110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511186#issuecomment-4274201055
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511110#issuecomment-4274207718
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 511186`
-Commit: [`a5789507f570e33977d0df2bfccd975db2133339`](https://github.com/NixOS/nixpkgs/commit/a5789507f570e33977d0df2bfccd975db2133339) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5789507f570e33977d0df2bfccd975db2133339..pull/511186/head))
-Merge: [`e6cc15692cdb308500fb2e8abe17cfa83fd50e19`](https://github.com/NixOS/nixpkgs/commit/e6cc15692cdb308500fb2e8abe17cfa83fd50e19)
-
-Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24609665844
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yasr
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yasr
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+Command: `nixpkgs-review pr 511110`
+Commit: `1b82b11be59ddb45b8e2974267cb1947a6c73e0c`
 
 ---
 ### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 4 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-cli.dist
