@@ -1,27 +1,20 @@
 From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] quien: init at 0.12.0
-Date: Sat, 18 Apr 2026 11:16:03 +0000
-Message-ID: <509321.c4273518174@nixpkgs.nixlore.dev>
+Date: Sat, 18 Apr 2026 11:18:05 +0000
+Message-ID: <509321.r4134238201@nixpkgs.nixlore.dev>
 In-Reply-To: <509321@nixpkgs.nixlore.dev>
 References: <509321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509321#issuecomment-4273518174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509321#pullrequestreview-4134238201
 X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Worked for me.
+Thanks!
 
-Command: `nixpkgs-review pr 509321`
-Commit: `0dcdcb5518b155d40b858e761406229d7809f7c6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- quien
+Reviewed-by: pedorich-n <pedorich-n@users.noreply.github.com>
