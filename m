@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/firefox: make variant librewolf
-Date: Sat, 18 Apr 2026 14:42:07 +0000
-Message-ID: <467398.c4273922492@nixpkgs.nixlore.dev>
-In-Reply-To: <467398@nixpkgs.nixlore.dev>
-References: <467398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-ext-alternative-startup: init at 0-unstable-2024-11-24; cosmic-ext-extra-sessions: init at 0-unstable-2025-04-02
+Date: Sat, 18 Apr 2026 21:17:12 +0000
+Message-ID: <467290.c4274579904@nixpkgs.nixlore.dev>
+In-Reply-To: <467290@nixpkgs.nixlore.dev>
+References: <467290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467398#issuecomment-4273922492
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467290#issuecomment-4274579904
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6761
+Planning to pickup this PR again Soon™️
