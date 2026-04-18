@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] home-assistant-custom-components.solax_modbus: 2026.04.2 -> 2026.04.3
-Date: Sat, 18 Apr 2026 02:01:22 +0000
-Message-ID: <511063.patch.9782cdf9c1fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] home-assistant-custom-components.yoto_ha: 3.1.0 -> 3.1.1
+Date: Sat, 18 Apr 2026 02:01:23 +0000
+Message-ID: <511063.patch.84b6f71d4739@nixpkgs.nixlore.dev>
 In-Reply-To: <511063@nixpkgs.nixlore.dev>
 References: <511063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511063/commits/9782cdf9c1fcec0695dca9092fcd3440d3572f12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511063/commits/84b6f71d4739fa1df8cd8f6df7c2b49cc7f140c5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wills106/homeassistant-solax-modbus/compare/2026.04.2...2026.04.3
+Diff: https://github.com/cdnninja/yoto_ha/compare/v3.1.0...v3.1.1
 
-Changelog: https://github.com/wills106/homeassistant-solax-modbus/releases/tag/2026.04.3
+Changelog: https://github.com/cdnninja/yoto_ha/releases/tag/v3.1.1
 ---
- .../home-assistant/custom-components/solax_modbus/package.nix | 4 ++--
+ .../home-assistant/custom-components/yoto_ha/package.nix      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix b/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
-index 4e9106835dd7..3cda3a88a9ca 100644
---- a/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix b/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
+index 307a9bc1eb08..40b65071c3a8 100644
+--- a/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
 @@ -8,13 +8,13 @@
  buildHomeAssistantComponent rec {
-   owner = "wills106";
-   domain = "solax_modbus";
--  version = "2026.04.2";
-+  version = "2026.04.3";
+   owner = "cdnninja";
+   domain = "yoto";
+-  version = "3.1.0";
++  version = "3.1.1";
  
    src = fetchFromGitHub {
-     owner = "wills106";
-     repo = "homeassistant-solax-modbus";
-     tag = version;
--    hash = "sha256-9T7rfFyNehd6dGNYJdXSXOcvUp87WEyvJQwr6yyeBRo=";
-+    hash = "sha256-hcalMQWkZmve/iuv9jgriEgLhhNVU94ETIbQOZ5aDd4=";
+     owner = "cdnninja";
+     repo = "yoto_ha";
+     tag = "v${version}";
+-    hash = "sha256-b2V2nHH3E0z1AE9C3m5/fXITmWusoyx0rcTIF1nD57U=";
++    hash = "sha256-187rLCHKYS8w7i+q99K1vP3ry8Z7Tbg8F3c95QPKTq8=";
    };
  
-   dependencies = [ pymodbus ];
+   dependencies = [
