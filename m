@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqruff: 0.37.3 -> 0.38.0
-Date: Sat, 18 Apr 2026 05:18:30 +0000
-Message-ID: <511081.patch.de46d8b30b36@nixpkgs.nixlore.dev>
-In-Reply-To: <511081@nixpkgs.nixlore.dev>
-References: <511081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.swcgeom: 0.21.2 -> 0.21.5
+Date: Sat, 18 Apr 2026 05:29:06 +0000
+Message-ID: <511078.c4272861110@nixpkgs.nixlore.dev>
+In-Reply-To: <511078@nixpkgs.nixlore.dev>
+References: <511078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511081/commits/de46d8b30b36ff8c4ec7558280d132dde117219a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511078#issuecomment-4272861110
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@yzx9 wants to merge this PR.
 
-diff --git a/pkgs/by-name/sq/sqruff/package.nix b/pkgs/by-name/sq/sqruff/package.nix
-index 25bd1817ee4f..ec57b60a3b6f 100644
---- a/pkgs/by-name/sq/sqruff/package.nix
-+++ b/pkgs/by-name/sq/sqruff/package.nix
-@@ -8,16 +8,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sqruff";
--  version = "0.37.3";
-+  version = "0.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "quarylabs";
-     repo = "sqruff";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cqPbDMZICXMO4qZ6FEy07uy92mUD53VR6yKG+oitzcg=";
-+    hash = "sha256-khIP3CtrWcMWIuLcKwDOhwfnJ2FfpffQNqphNpWtzOs=";
-   };
- 
--  cargoHash = "sha256-L7u544Sapu0W2UnQhER820EY2LfJvOHzy7bIMZUOQiQ=";
-+  cargoHash = "sha256-9u8U7rWm6jOlxky8+y4ptPRnBBEBWWcg4QO0jbLAk5E=";
- 
-   # Disable the `python` feature which doesn't work on Nix yet
-   buildNoDefaultFeatures = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: yzx9 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
