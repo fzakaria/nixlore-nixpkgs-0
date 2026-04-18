@@ -1,60 +1,38 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vtzero: init at 1.2.0
-Date: Sat, 18 Apr 2026 14:41:50 +0000
-Message-ID: <511163.patch.9130eaa9acfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Revert "sol2: 3.3.1 -> 3.5.0"
+Date: Sat, 18 Apr 2026 14:41:51 +0000
+Message-ID: <511163.patch.d08ce3494d70@nixpkgs.nixlore.dev>
 In-Reply-To: <511163@nixpkgs.nixlore.dev>
 References: <511163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511163/commits/9130eaa9acfc6a97d2baaf1cb2e7967f0f9c9b51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511163/commits/d08ce3494d701ab98895dcedf470de6a03aea0ed
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit a873732c1064cf05627faf7a06529e7e96bc12c8.
 ---
- pkgs/by-name/vt/vtzero/package.nix | 35 ++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/vt/vtzero/package.nix
+ pkgs/by-name/so/sol2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vt/vtzero/package.nix b/pkgs/by-name/vt/vtzero/package.nix
-new file mode 100644
-index 000000000000..811c334a15e5
---- /dev/null
-+++ b/pkgs/by-name/vt/vtzero/package.nix
-@@ -0,0 +1,35 @@
-+{ lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  protozero,
-+  ctestCheckHook
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "vtzero";
-+  version = "1.2.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mapbox";
-+    repo = "vtzero";
-+    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-lT9H2dlFPT12CcSj9DzZLKvqX4tu8DsZxLEhms0c3g8=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [ protozero ];
-+
-+  doCheck = true;
-+  nativeCheckInputs = [ ctestCheckHook ];
-+
-+  meta = {
-+    homepage = "https://github.com/mapbox/vtzero";
-+    changelog = "https://github.com/mapbox/vtzero/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.bsd2;
-+    maintainers = [ lib.maintainers.erictapen ];
-+  };
-+})
+diff --git a/pkgs/by-name/so/sol2/package.nix b/pkgs/by-name/so/sol2/package.nix
+index bcee5009a4e8..77e8337fa621 100644
+--- a/pkgs/by-name/so/sol2/package.nix
++++ b/pkgs/by-name/so/sol2/package.nix
+@@ -10,12 +10,12 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sol2";
+-  version = "3.5.0";
++  version = "3.3.1";
+   src = fetchFromGitHub {
+     owner = "ThePhD";
+     repo = "sol2";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-bW6HD9WLOWizli6LnrkFZKxiT8IdN0QESlok+xCFz1w=";
++    hash = "sha256-7QHZRudxq3hdsfEAYKKJydc4rv6lyN6UIt/2Zmaejx8=";
+   };
+ 
+   nativeBuildInputs = [
