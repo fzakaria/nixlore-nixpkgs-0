@@ -1,33 +1,59 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/44] darwin.dyld: fix install name of dsc_extractor.bundle
-Date: Sat, 18 Apr 2026 19:01:49 +0000
-Message-ID: <511211.patch.d8c22782d200@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/44] darwin.file_cmds: remove source release bootstrap workaround
+Date: Sat, 18 Apr 2026 19:01:50 +0000
+Message-ID: <511211.patch.170f6443e4be@nixpkgs.nixlore.dev>
 In-Reply-To: <511211@nixpkgs.nixlore.dev>
 References: <511211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/d8c22782d2008dbdbca39c9d2337bdf5e9a60f59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/170f6443e4be3e0162145951cf5c911575d2cdf9
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/by-name/dy/dyld/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../darwin/by-name/fi/file_cmds/package.nix   | 24 +++++--------------
+ 1 file changed, 6 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/by-name/dy/dyld/package.nix b/pkgs/os-specific/darwin/by-name/dy/dyld/package.nix
-index 2b36d104d7a2..dc20987a78fc 100644
---- a/pkgs/os-specific/darwin/by-name/dy/dyld/package.nix
-+++ b/pkgs/os-specific/darwin/by-name/dy/dyld/package.nix
-@@ -175,5 +175,10 @@ mkAppleDerivation {
+diff --git a/pkgs/os-specific/darwin/by-name/fi/file_cmds/package.nix b/pkgs/os-specific/darwin/by-name/fi/file_cmds/package.nix
+index 08498f2786a0..ee65018d6c6f 100644
+--- a/pkgs/os-specific/darwin/by-name/fi/file_cmds/package.nix
++++ b/pkgs/os-specific/darwin/by-name/fi/file_cmds/package.nix
+@@ -10,30 +10,18 @@
+   pkg-config,
+   removefile,
+   shell_cmds,
+-  pkgs,
++  sourceRelease,
+   stdenvNoCC,
+   xz,
+   zlib,
+ }:
  
-   dontUseCmakeConfigure = true;
+ let
+-  f =
+-    pkgs: prev:
+-    if
+-      !pkgs.stdenv.hostPlatform.isDarwin
+-      || pkgs.stdenv.name == "bootstrap-stage0-stdenv-darwin"
+-      || !(pkgs.stdenv ? __bootPackages)
+-    then
+-      prev.darwin.sourceRelease
+-    else
+-      f pkgs.stdenv.__bootPackages pkgs;
+-  bootstrapSourceRelease = f pkgs pkgs;
+-  # TODO(reckenrode): Use `sourceRelease` after migration has been merged and all releases updated to the same version.
+-  Libc = bootstrapSourceRelease "Libc";
+-  Libinfo = bootstrapSourceRelease "Libinfo";
+-  CommonCrypto = bootstrapSourceRelease "CommonCrypto";
+-  libplatform = bootstrapSourceRelease "libplatform";
+-  xnu = bootstrapSourceRelease "xnu";
++  Libc = sourceRelease "Libc";
++  Libinfo = sourceRelease "Libinfo";
++  CommonCrypto = sourceRelease "CommonCrypto";
++  libplatform = sourceRelease "libplatform";
++  xnu = sourceRelease "xnu";
  
-+  postInstall = ''
-+    install_name_tool "''${!outputBin}/bin/dsc_extractor" \
-+      -change @rpath/dsc_extractor.bundle "''${!outputLib}/lib/dsc_extractor.bundle"
-+  '';
-+
-   meta.description = "Dyld-related commands for Darwin";
- }
+   privateHeaders = stdenvNoCC.mkDerivation {
+     name = "file_cmds-deps-private-headers";
