@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] pretalx.plugins.public-voting: 1.9.0 -> 1.10.0
-Date: Sat, 18 Apr 2026 18:20:26 +0000
-Message-ID: <511199.patch.2865c4249f4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] pretalx.plugins.venueless: 1.7.0 -> 1.8.0
+Date: Sat, 18 Apr 2026 18:20:27 +0000
+Message-ID: <511199.patch.37908d0e3b91@nixpkgs.nixlore.dev>
 In-Reply-To: <511199@nixpkgs.nixlore.dev>
 References: <511199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511199/commits/2865c4249f4a684f8c686d55c386eaff99492178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511199/commits/37908d0e3b9155b4f7bb0c8fee88fa273127b3a5
 X-GitHub-Login: svenpol08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pretalx/pretalx-public-voting/compare/v1.9.0...v1.10.0
+https://github.com/pretalx/pretalx-venueless/compare/v1.7.0...v1.8.0
 ---
- pkgs/by-name/pr/pretalx/plugins/public-voting.nix | 4 ++--
+ pkgs/by-name/pr/pretalx/plugins/venueless.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretalx/plugins/public-voting.nix b/pkgs/by-name/pr/pretalx/plugins/public-voting.nix
-index eed5f89b46f0..8583c672e462 100644
---- a/pkgs/by-name/pr/pretalx/plugins/public-voting.nix
-+++ b/pkgs/by-name/pr/pretalx/plugins/public-voting.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/by-name/pr/pretalx/plugins/venueless.nix b/pkgs/by-name/pr/pretalx/plugins/venueless.nix
+index 65e8ab7d00b6..f1deca7b8ac1 100644
+--- a/pkgs/by-name/pr/pretalx/plugins/venueless.nix
++++ b/pkgs/by-name/pr/pretalx/plugins/venueless.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "pretalx-public-voting";
--  version = "1.9.0";
-+  version = "1.10.0";
+   pname = "pretalx-venueless";
+-  version = "1.7.0";
++  version = "1.8.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pretalx";
-     repo = "pretalx-public-voting";
+     repo = "pretalx-venueless";
      rev = "v${version}";
--    hash = "sha256-VslvZkmRy7f+rBd9re46WlmASyk01//N9+jajaSfKG4=";
-+    hash = "sha256-nvMDOvxVJ97JBAQFi4BuMkdtWLODnopfFCoPzExbu00=";
+-    hash = "sha256-oV7J5ndhrhrI5UXTDexLMRo7Gud4SyppCKhoUtom54E=";
++    hash = "sha256-DgS10Pc08CVzbNUSwJpNee+/2THgt3zQsBlBk+mla6M=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [ gettext ];
