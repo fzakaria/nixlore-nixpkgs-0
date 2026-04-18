@@ -1,10 +1,12 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_webkitgtk=5F6=5F0:_2.52.2_=E2=86=92_2.52.3?=
-Date: Sat, 18 Apr 2026 15:39:27 +0000
-Message-ID: <511174@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk=5F6=5F0:_2.52.2_=E2=86=92_2.52.3?=
+Date: Sat, 18 Apr 2026 15:39:28 +0000
+Message-ID: <511174.patch.154a7450a924@nixpkgs.nixlore.dev>
+In-Reply-To: <511174@nixpkgs.nixlore.dev>
+References: <511174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511174/commits/154a7450a924810ae0310a6f8eababe1f6aa886e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 https://webkitgtk.org/2026/04/16/webkitgtk2.52.3-released.html
 https://github.com/WebKit/WebKit/compare/webkitgtk-2.52.2...webkitgtk-2.52.3
-
-"Fix JavaScriptCore crashes on architectures other than x86_64."
-
-Started a build on build-box.nix-community.org.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511174
-base-commit: 232434a1124d7c2c061bb3381f833cd85329caf9
+ pkgs/development/libraries/webkitgtk/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index 50cbdebc87d0..e0bc6063b033 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -85,7 +85,7 @@ in
+ # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "webkitgtk";
+-  version = "2.52.2";
++  version = "2.52.3";
+   name = "webkitgtk-${finalAttrs.version}+abi=${abiVersion}";
+ 
+   outputs = [
+@@ -100,7 +100,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Bd4rRIdLotraV1X4mM+1N4PDFz+RtGNo+i3MxYSXKrs=";
++    hash = "sha256-Wz4NF05j3MKISLEZTg50SNWUjDwkJ+zZMcLFvlJhrrs=";
+   };
+ 
+   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
+@@ -117,13 +117,6 @@ clangStdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-MgaSpXq9l6KCLQdQyel6bQFHG53l3GY277WePpYXdjA=";
+       name = "fix_ftbfs_riscv64.patch";
+     })
+-
+-    # Fix FTBFS on platforms that don't use Skia
+-    # https://bugs.webkit.org/show_bug.cgi?id=312160
+-    (fetchpatch {
+-      url = "https://github.com/WebKit/WebKit/commit/36df921c686c07f2b20e3eed20afad5471b96897.patch";
+-      hash = "sha256-iYOs1V/p02XHtytw+r1+TyW08pk6PgUH76U1fXG8w34=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
