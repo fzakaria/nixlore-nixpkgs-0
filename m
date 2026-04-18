@@ -1,25 +1,15 @@
-From: "brhoades" <brhoades@users.noreply.github.com>
+From: "danhab99" <danhab99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ngrok:_Update_download_refs_for_ngrok,_no_longe?= =?utf-8?q?r_use_equinox.io_and_i=E2=80=A6?=
-Date: Fri, 17 Apr 2026 17:55:26 +0000
-Message-ID: <486782.r4130978211@nixpkgs.nixlore.dev>
-In-Reply-To: <486782@nixpkgs.nixlore.dev>
-References: <486782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ev-cmd: init at 1.0.1
+Date: Sat, 18 Apr 2026 00:36:03 +0000
+Message-ID: <486822.c4272165066@nixpkgs.nixlore.dev>
+In-Reply-To: <486822@nixpkgs.nixlore.dev>
+References: <486822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486782#pullrequestreview-4130978211
-X-GitHub-Login: brhoades
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486822#issuecomment-4272165066
+X-GitHub-Login: danhab99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Links are fixed. Though there's a newer ver available now.
-
-Builds fine local and runs as expected.
-
-LGTM.
-
-RIP Equinox... finally? It's been years.
-
-Reviewed-by: brhoades <brhoades@users.noreply.github.com>
+@EpicEric It looks like this job never ran, is this something you need to approve? https://github.com/NixOS/nixpkgs/pull/486822/checks?check_run_id=63648280980
