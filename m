@@ -1,21 +1,19 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leela-zero: fix build with boost 1.89
-Date: Sat, 18 Apr 2026 20:56:08 +0000
-Message-ID: <510821.r4135078411@nixpkgs.nixlore.dev>
-In-Reply-To: <510821@nixpkgs.nixlore.dev>
-References: <510821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pretalx: mark vulnerable
+Date: Sat, 18 Apr 2026 21:01:36 +0000
+Message-ID: <511054.c4274557143@nixpkgs.nixlore.dev>
+In-Reply-To: <511054@nixpkgs.nixlore.dev>
+References: <511054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510821#pullrequestreview-4135078411
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511054#issuecomment-4274557143
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Why not just update it instead? I've done that on a fork with previous updates with very little cherry-picks other than changes in the pretalx directory.
 
-Patch looks good to me (it just sets compiler language version to C++17)
+Edit: hmmm, with the django 6 update we kinda have a problem as that does not exist on 25.11 at all. shame.
 
-Changes also look good to me.  Thanks.
-
-Reviewed-by: OmnipotentEntity <OmnipotentEntity@users.noreply.github.com>
+Edit2: Does backporting the previous updates and then applying the patches help?
