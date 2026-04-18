@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.19.1 -> 0.19.4
-Date: Sat, 18 Apr 2026 11:04:06 +0000
-Message-ID: <511130.c4273500353@nixpkgs.nixlore.dev>
-In-Reply-To: <511130@nixpkgs.nixlore.dev>
-References: <511130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] google-fonts: split into individual font packages
+Date: Sat, 18 Apr 2026 11:08:47 +0000
+Message-ID: <511127.c4273507685@nixpkgs.nixlore.dev>
+In-Reply-To: <511127@nixpkgs.nixlore.dev>
+References: <511127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511130#issuecomment-4273500353
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511127#issuecomment-4273507685
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+> My thought about the `google-fonts` package always was that it is a collection which you install to get a large base set of fonts to work with, and that if you want the individual fonts you use the upstream package where `google-fonts` aggregated them from, eg. `ubuntu-sans` for the ubuntu font.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Hmm, I always thought it was unpractical to install all fonts due to the huge size of this collection. Looking through https://github.com/search?q=lang%3Anix+google-fonts&type=code and our in-tree usages, I'm definitely seeing instances of both usage patterns. Also it looks like we only have upstream packages for a small-ish subset of the fonts provided by google-fonts.
