@@ -1,56 +1,105 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.jupyterlab-server: use fetchFromGitHub instead of fetchPypi
-Date: Sat, 18 Apr 2026 07:40:13 +0000
-Message-ID: <511097.patch.0d132573a114@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.jupyterlab-server: cleanup
+Date: Sat, 18 Apr 2026 07:40:14 +0000
+Message-ID: <511097.patch.d2ef1f35100f@nixpkgs.nixlore.dev>
 In-Reply-To: <511097@nixpkgs.nixlore.dev>
 References: <511097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511097/commits/0d132573a11441a6b6f3d1cc00075c30233343da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511097/commits/d2ef1f35100fa579d6dd7eb368818d96390b29ac
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jupyterlab-server/default.nix    | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ .../jupyterlab-server/default.nix             | 36 +++++++++----------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/development/python-modules/jupyterlab-server/default.nix b/pkgs/development/python-modules/jupyterlab-server/default.nix
-index 953272407217..ea4c2b9146b6 100644
+index ea4c2b9146b6..b091c9a92abf 100644
 --- a/pkgs/development/python-modules/jupyterlab-server/default.nix
 +++ b/pkgs/development/python-modules/jupyterlab-server/default.nix
-@@ -1,7 +1,7 @@
- {
+@@ -2,7 +2,11 @@
    lib,
    buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
+   fetchFromGitHub,
++
++  # build-system
    hatchling,
++
++  # dependencies
    babel,
    jinja2,
-@@ -23,10 +23,11 @@ buildPythonPackage (finalAttrs: {
-   version = "2.28.0";
-   pyproject = true;
+   json5,
+@@ -10,12 +14,18 @@
+   jupyter-server,
+   packaging,
+   requests,
++
++  # optional-dependencies
+   openapi-core,
++  ruamel-yaml,
++
++  # tests
+   pytest-jupyter,
++  pytest-timeout,
+   pytestCheckHook,
+   requests-mock,
+-  ruamel-yaml,
+   strict-rfc3339,
++  writableTmpDirAsHomeHook,
+ }:
  
--  src = fetchPypi {
--    pname = "jupyterlab_server";
--    inherit (finalAttrs) version;
--    hash = "sha256-NbqoGJixX5NXPi3spQ0RrArkB+u2iCmdOlITJlAzcSw=";
-+  src = fetchFromGitHub {
-+    owner = "jupyterlab";
-+    repo = "jupyterlab_server";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-/h25HBKt6maaxuZRK+VMVA0AqTZhQkDnGVDgBisQcCw=";
+ buildPythonPackage (finalAttrs: {
+@@ -35,11 +45,9 @@ buildPythonPackage (finalAttrs: {
+     ./fix-openapi-core-compat.patch
+   ];
+ 
+-  postPatch = ''
+-    sed -i "/timeout/d" pyproject.toml
+-  '';
+-
+-  build-system = [ hatchling ];
++  build-system = [
++    hatchling
++  ];
+ 
+   dependencies = [
+     babel
+@@ -58,31 +66,23 @@ buildPythonPackage (finalAttrs: {
+     ];
    };
  
-   patches = [
-@@ -87,7 +88,7 @@ buildPythonPackage (finalAttrs: {
++  pythonImportsCheck = [ "jupyterlab_server" ];
++
+   nativeCheckInputs = [
+     pytest-jupyter
++    pytest-timeout
+     pytestCheckHook
+     requests-mock
+     strict-rfc3339
++    writableTmpDirAsHomeHook
+   ]
+   ++ finalAttrs.passthru.optional-dependencies.openapi;
+ 
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
+-
+-  pytestFlags = [
+-    "-Wignore::DeprecationWarning"
+-  ];
+-
+   disabledTestPaths = [
+     # require optional language pack packages for tests
+     "tests/test_translation_api.py"
+   ];
+ 
+-  pythonImportsCheck = [
+-    "jupyterlab_server"
+-  ];
+-
+   __darwinAllowLocalNetworking = true;
+ 
    meta = {
-     description = "Set of server components for JupyterLab and JupyterLab like applications";
-     homepage = "https://github.com/jupyterlab/jupyterlab_server";
--    changelog = "https://github.com/jupyterlab/jupyterlab_server/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    changelog = "https://github.com/jupyterlab/jupyterlab_server/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.bsd3;
-     teams = [ lib.teams.jupyter ];
-   };
