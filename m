@@ -1,495 +1,933 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/44] darwin.network_cmds: switch to using xnuHeaders
-Date: Sat, 18 Apr 2026 19:02:18 +0000
-Message-ID: <511211.patch.b6a4b2a1fbbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/44] darwin.network_cmds: 705.100.5 -> 730.80.3
+Date: Sat, 18 Apr 2026 19:02:19 +0000
+Message-ID: <511211.patch.380938484b4b@nixpkgs.nixlore.dev>
 In-Reply-To: <511211@nixpkgs.nixlore.dev>
 References: <511211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/b6a4b2a1fbbbc5082c1ab235452d83e0c02c995d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/380938484b4bb6781e10982641965bb34f7ac400
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/apple-oss-distributions/network_cmds/compare/network_cmds-705.100.5...network_cmds-730.80.3
 ---
- .../by-name/ne/network_cmds/package.nix       | 419 ++++--------------
- 1 file changed, 89 insertions(+), 330 deletions(-)
+ .../by-name/ne/network_cmds/meson.build.in    | 113 +------
+ .../by-name/ne/network_cmds/package.nix       |  21 +-
+ ...SL-based-CoreCrypto-digest-functions.patch | 311 ++++++++++++++++++
+ .../0002-Add-missing-sys-types_h.patch        |  25 ++
+ ...SL-based-CoreCrypto-digest-functions.patch | 311 ------------------
+ .../darwin/sourceRelease/versions.json        |   4 +-
+ 6 files changed, 353 insertions(+), 432 deletions(-)
+ create mode 100644 pkgs/os-specific/darwin/by-name/ne/network_cmds/patches/0001-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
+ create mode 100644 pkgs/os-specific/darwin/by-name/ne/network_cmds/patches/0002-Add-missing-sys-types_h.patch
+ delete mode 100644 pkgs/os-specific/darwin/by-name/ne/network_cmds/patches/0007-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
 
+diff --git a/pkgs/os-specific/darwin/by-name/ne/network_cmds/meson.build.in b/pkgs/os-specific/darwin/by-name/ne/network_cmds/meson.build.in
+index 926175715775..07420798eb3f 100644
+--- a/pkgs/os-specific/darwin/by-name/ne/network_cmds/meson.build.in
++++ b/pkgs/os-specific/darwin/by-name/ne/network_cmds/meson.build.in
+@@ -74,17 +74,6 @@ install_man(
+     'arp.tproj/arp4.4',
+ )
+ 
+-executable(
+-    'cfilutil',
+-    dependencies : [ corecrypto ],
+-    install : true,
+-    sources : [
+-        'cfilutil/cfilstat.c',
+-        'cfilutil/cfilutil.c',
+-    ],
+-)
+-install_man('cfilutil/cfilutil.1')
+-
+ executable(
+     'dnctl',
+     install : true,
+@@ -92,30 +81,6 @@ executable(
+ )
+ install_man('dnctl/dnctl.8')
+ 
+-executable(
+-    'ecnprobe',
+-    dependencies : [ libnetwork_cmds, libpcap ],
+-    install : true,
+-    sources : [
+-        'ecnprobe/capture.c',
+-        'ecnprobe/ecn.c',
+-        'ecnprobe/ecn_probe.c',
+-        'ecnprobe/gmt2local.c',
+-        'ecnprobe/history.c',
+-        'ecnprobe/inet.c',
+-        'ecnprobe/session.c',
+-        'ecnprobe/support.c',
+-    ],
+-)
+-install_man('ecnprobe/ecnprobe.1')
+-
+-executable(
+-    'frame_delay',
+-    install : true,
+-    sources : [ 'frame_delay/frame_delay.c' ],
+-)
+-install_man('frame_delay/frame_delay.8')
+-
+ executable(
+     'ifconfig',
+     c_args : [
+@@ -139,13 +104,6 @@ executable(
+ )
+ install_man('ifconfig.tproj/ifconfig.8')
+ 
+-executable(
+-    'ip6addrctl',
+-    install : true,
+-    sources : [ 'ip6addrctl.tproj/ip6addrctl.c' ],
+-)
+-install_man('ip6addrctl.tproj/ip6addrctl.8')
+-
+ executable(
+     'kdumpd',
+     dependencies : [ libnetwork_cmds ],
+@@ -157,34 +115,6 @@ executable(
+ )
+ install_man('kdumpd.tproj/kdumpd.8')
+ 
+-executable(
+-    'mnc',
+-    install : true,
+-    sources : [
+-        'mnc.tproj/mnc_main.c',
+-        'mnc.tproj/mnc_multicast.c',
+-        'mnc.tproj/mnc_opts.c',
+-    ],
+-)
+-install_man('mnc.tproj/mnc.1')
+-
+-executable(
+-    'mptcp_client',
+-    install : true,
+-    sources : [
+-        'mptcp_client/conn_lib.c',
+-        'mptcp_client/mptcp_client.c',
+-    ],
+-)
+-install_man('mptcp_client/mptcp_client.1')
+-
+-executable(
+-    'mtest',
+-    install : true,
+-    sources : [ 'mtest.tproj/mtest.c' ],
+-)
+-install_man('mtest.tproj/mtest.8')
+-
+ executable(
+     'ndp',
+     c_args : [
+@@ -231,7 +161,7 @@ executable(
+     dependencies : [ libnetwork_cmds ],
+     install : true,
+     sources : [
+-        'ecnprobe/gmt2local.c',
++        'network_cmds_lib/gmt2local.c',
+         'ping.tproj/ping.c'
+     ],
+ )
+@@ -242,26 +172,13 @@ executable(
+     dependencies : [ libnetwork_cmds, libresolv ],
+     install : true,
+     sources : [
+-        'ecnprobe/gmt2local.c',
++        'network_cmds_lib/gmt2local.c',
+         'ping6.tproj/md5.c',
+         'ping6.tproj/ping6.c',
+     ],
+ )
+ install_man('ping6.tproj/ping6.8')
+ 
+-executable(
+-    'pktapctl',
+-    install : true,
+-    sources : [ 'pktapctl/pktapctl.c' ],
+-)
+-install_man('pktapctl/pktapctl.8')
+-
+-executable(
+-    'pktmnglr',
+-    install : true,
+-    sources : [ 'pktmnglr/packet_mangler.c' ],
+-)
+-
+ executable(
+     'rarpd',
+     c_args : [ '-DTFTP_DIR="tftpboot"' ],
+@@ -282,32 +199,6 @@ executable(
+ )
+ install_man('route.tproj/route.8')
+ 
+-executable(
+-    'rtadvd',
+-    c_args : [
+-       '-DINET6',
+-       '-DHAVE_GETIFADDRS',
+-        # Required for `_COMM_PAGE_CPU_CAPABILITIES` in <machine/cpu_capabilities.h>
+-       '-DPRIVATE',
+-    ],
+-    dependencies : libutil,
+-    install : true,
+-    sources : [
+-        'rtadvd.tproj/advcap.c',
+-        'rtadvd.tproj/config.c',
+-        'rtadvd.tproj/dump.c',
+-        'rtadvd.tproj/if.c',
+-        'rtadvd.tproj/rrenum.c',
+-        'rtadvd.tproj/rtadvd.c',
+-        'rtadvd.tproj/rtadvd_logging.c',
+-        'rtadvd.tproj/timer.c',
+-    ],
+-)
+-install_man(
+-  'rtadvd.tproj/rtadvd.8',
+-  'rtadvd.tproj/rtadvd.conf.5',
+-)
+-
+ executable(
+     'rtsol',
+     c_args : [
 diff --git a/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix b/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix
-index 0c0f908b5af0..3421a7a3e901 100644
+index 3421a7a3e901..1504ebf59590 100644
 --- a/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix
 +++ b/pkgs/os-specific/darwin/by-name/ne/network_cmds/package.nix
-@@ -8,6 +8,7 @@
+@@ -5,6 +5,7 @@
+   mkAppleDerivation,
+   openssl,
+   pkg-config,
++  file_cmds,
    sourceRelease,
    stdenvNoCC,
    unifdef,
-+  xnuHeaders,
- }:
+@@ -21,11 +22,8 @@ let
  
- let
-@@ -27,355 +28,127 @@ let
-       #   the required headers can conflict with system-related headers and require many, many more headers be copied.
+     buildCommand = ''
+       # Different strategies are needed to make private headers available to network_cmds:
+-      # - If the headers can be used as-is, copy them;
+-      # - If the required symbols are hidden behind a 'PRIVATE' define, `unifdef` is used to expose only those symbols
+-      #   for that header. Processing the header avoids exposing unwanted private symbols and requiring more headers;
+-      # - If the symbol is hidden behind a kernel-related define, grep them out of the header. Otherwise,
+-      #   the required headers can conflict with system-related headers and require many, many more headers be copied.
++      # - If the headers are available in xnuHeaders, copy them; or
++      # - If the headers are not included in the private headers build, copy them from the source.
  
        install -D -t "$out/include" \
--        '${xnu}/osfmk/kern/cs_blobs.h'
-+        '${xnuHeaders}/include/kern/cs_blobs.h'
+         '${xnuHeaders}/include/kern/cs_blobs.h'
+@@ -160,17 +158,24 @@ mkAppleDerivation {
+     "man"
+   ];
  
-       install -D -t "$out/include/firehose" \
-         '${xnu}/libkern/firehose/firehose_types_private.h' \
-         '${xnu}/libkern/firehose/tracepoint_private.h'
+-  xcodeHash = "sha256-1RJ/s9vnfCGY2Vc2XH8dg8rB+0lwK2IBC7zIx4PuXWQ=";
++  xcodeHash = "sha256-OIYpa71CvCOL8Ln7s8wUqWj9yD9lEeRifkj5gPvD78Y=";
  
--      for dir in arm i386 machine; do
-+      for dir in arm i386 kern machine; do
-         mkdir -p "$out/include/$dir"
--        for file in '${xnu}/osfmk/'$dir/*; do
-+        for file in '${xnuHeaders}/include/'$dir/*; do
-           name=$(basename "$file")
-           # Skip copying `endian.h` because it conflicts with the SDK, breaking the build on x86_64-darwin.
-           test "$name" != endian.h && cp -r "$file" "$out/include/$dir/$name"
-         done
-       done
+   patches = [
+     # Some private headers depend on corecrypto, which we can’t use.
+     # Use the headers from the ld64 port, which delegates to OpenSSL.
+-    ./patches/0007-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
++    ./patches/0001-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
++    # Fix unknown type name 'pid_t' error
++    ./patches/0002-Add-missing-sys-types_h.patch
+   ];
  
--      install -D -t "$out/include/net" \
--        '${xnu}/bsd/net/droptap.h' \
--        '${xnu}/bsd/net/if_bond_internal.h' \
--        '${xnu}/bsd/net/if_bond_var.h' \
--        '${xnu}/bsd/net/if_fake_var.h' \
--        '${xnu}/bsd/net/if_mib_private.h' \
--        '${xnu}/bsd/net/if_var_private.h' \
--        '${xnu}/bsd/net/if_vlan_var.h' \
--        '${xnu}/bsd/net/lacp.h' \
--        '${xnu}/bsd/net/net_perf.h'
--      mkdir -p "$out/include/net/classq" "$out/include/net/pktsched"
--
--      cat <<EOF > "$out/include/net/bpf.h"
--      #pragma once
--      #include_next <net/bpf.h>
--      #include <net/if.h>
--      $(sed -n \
--        -e '/^#define BPF_D_/p' \
--        -e '/^struct xbpf_d\s*{/,/^};/p' \
--        '${xnu}/bsd/net/bpf.h')
--      EOF
--
--      # IFNET constants are defined as enums, so they have to be pre-processed and grepped from the file.
--      cat <<EOF > "$out/include/net/if.h"
--      #pragma once
--      #include <uuid/uuid.h>
--      $(sed \
--        -e 's/^\s*\(IFNET_[^=]*\)=\s*\([^,]*\),*/#define \1\2/' \
--        '${xnu}/bsd/net/if_private.h' | grep '^#define IFNET_')
--      #include_next <net/if.h>
--      #include <netinet/in.h>
--      typedef void* ifnet_t;
--      #define ifreq ifreq_private
--      $(sed -n \
--        -e '/^#define IFEF_TXSTART/p' \
--        -e '/^#define IFLPRF/p' \
--        -e '/^#define IFNAMSIZ\s/p' \
--        -e '/^#define IFRLOGF/p' \
--        -e '/^#define IFRTYPE/p' \
--        -e '/^#define IF_DESCSIZE\s/p' \
--        -e '/^#define IF_NAMESIZE\s/p' \
--        -e '/^#define NAT64_MAX_NUM_PREFIXES\s/p' \
--        -e '/^#define ifr_fastlane_capable\s/p' \
--        -e '/^#define ifr_fastlane_enabled\s/p' \
--        -e '/^#define ifr_qosmarking_enabled\s/p' \
--        -e '/^#define ifr_qosmarking_mode\s/p' \
--        -e '/^struct if_agentidsreq\s*{/,/^};/p' \
--        -e '/^struct if_clat46req\s*{/,/^};/p' \
--        -e '/^struct if_descreq\s*{/,/^};/p' \
--        -e '/^struct if_ipv6_address\s*{/,/^};/p' \
--        -e '/^struct if_linkparamsreq\s*{/,/^};/p' \
--        -e '/^struct if_qstatsreq\s*{/,/^};/p' \
--        -e '/^struct if_nat64req\s*{/,/^};/p' \
--        -e '/^struct if_nexusreq\s*{/,/^};/p' \
--        -e '/^struct if_throttlereq\s*{/,/^};/p' \
--        -e '/^struct ipv6_prefix\s*{/,/^};/p' \
--        -e '/^struct  ifreq\s*{/,/^};/p' \
--        '${xnu}/bsd/net/if_private.h')
--      #undef ifreq
--      EOF
-+      unifdef -x 1 -DKERNEL_PRIVATE -o "$out/include/arm/locks.h" '${xnu}/osfmk/arm/locks.h'
-+      unifdef -x 1 -DKERNEL_PRIVATE -o "$out/include/i386/locks.h" '${xnu}/osfmk/i386/locks.h'
- 
--      cat <<EOF > "$out/include/net/content_filter.h"
--      #pragma once
--      #include <uuid/uuid.h>
--      #include <net/content_filter_impl.h>
--      EOF
-+      install -D -t "$out/include/net" \
-+        '${xnuHeaders}/include/net/bpf.h' \
-+        '${xnuHeaders}/include/net/bpf_private.h' \
-+        '${xnuHeaders}/include/net/content_filter.h' \
-+        '${xnuHeaders}/include/net/droptap.h' \
-+        '${xnuHeaders}/include/net/if.h' \
-+        '${xnuHeaders}/include/net/if_bond_internal.h' \
-+        '${xnuHeaders}/include/net/if_bond_var.h' \
-+        '${xnuHeaders}/include/net/if_bridgevar.h' \
-+        '${xnuHeaders}/include/net/if_fake_var.h' \
-+        '${xnuHeaders}/include/net/if_llreach.h' \
-+        '${xnuHeaders}/include/net/if_mib.h' \
-+        '${xnuHeaders}/include/net/if_mib_private.h' \
-+        '${xnuHeaders}/include/net/if_ports_used.h' \
-+        '${xnuHeaders}/include/net/if_private.h' \
-+        '${xnuHeaders}/include/net/if_var_private.h' \
-+        '${xnuHeaders}/include/net/if_vlan_var.h' \
-+        '${xnuHeaders}/include/net/lacp.h' \
-+        '${xnuHeaders}/include/net/net_api_stats.h' \
-+        '${xnuHeaders}/include/net/net_perf.h' \
-+        '${xnuHeaders}/include/net/network_agent.h' \
-+        '${xnuHeaders}/include/net/ntstat.h' \
-+        '${xnuHeaders}/include/net/packet_mangler.h' \
-+        '${xnuHeaders}/include/net/pktap.h' \
-+        '${xnuHeaders}/include/net/radix.h' \
-+        '${xnuHeaders}/include/net/route.h' \
-+        '${xnuHeaders}/include/net/route_private.h'
-+
-+      install -D -t "$out/include/net/classq" \
-+        '${xnuHeaders}/include/net/classq/classq.h' \
-+        '${xnuHeaders}/include/net/classq/if_classq.h'
-+
-+      install -D -t "$out/include/net/pktsched" \
-+        '${xnuHeaders}/include/net/pktsched/pktsched.h' \
-+        '${xnuHeaders}/include/net/pktsched/pktsched_fq_codel.h'
- 
-       cat <<EOF > "$out/include/net/if_var.h"
-       #pragma once
-       #include <net/if_var_private.h>
-+      /* These aren’t defined in the headers in the XNU source */
-       #define IF_NETEM_MODEL_IOD 2
-       #define IF_NETEM_MODEL_FPD 3
--      #include_next <net/if_var.h>
-+      #include <${xnuHeaders}/include/net/if_var.h>
-       EOF
- 
--      cat <<EOF > "$out/include/net/route.h"
--      #pragma once
--      #include_next <net/route.h>
--      $(sed -n \
--        -e '/^#define RTM_/p' \
--        -e '/^struct rt_msghdr_ext\s*{/,/^};/p' \
--        -e '/^struct rt_reach_info\s*{/,/^};/p' \
--        -e '/^struct rtstat_64\s*{/,/^};/p' \
--        '${xnu}/bsd/net/route_private.h')
--      EOF
--      ln -s "$out/include/net/route.h" "$out/include/net/route_private.h"
--
-       install -D -t "$out/include/netinet" \
--        '${xnu}/bsd/netinet/icmp6.h' \
--        '${xnu}/bsd/netinet/ip_flowid.h'
--
--      cat <<EOF > "$out/include/netinet/in.h"
--      #pragma once
--      #include_next <netinet/in.h>
--      $(sed -n \
--        -e '/^#define _DSCP/p' \
--        -e '/^#define IP_NO/p' \
--        -e '/^union sockaddr_in_4_6\s*{/,/^};/p' \
--        '${xnu}/bsd/netinet/in_private.h')
--      #include <uuid/uuid.h>
--      EOF
--
--      cat <<EOF > "$out/include/netinet/tcp.h"
--      #pragma once
--      $(sed -n \
--        -e '/^struct tcp_info\s*{/,/^};/p' \
--        -e '/^struct tcp_conn_status\s*{/,/^};/p' \
--        -e '/^typedef struct conninfo_tcp\s*{/,/} conninfo_tcp_t;/p' \
--        '${xnu}/bsd/netinet/tcp_private.h')
--      #include_next <netinet/tcp.h>
--      EOF
-+        '${xnuHeaders}/include/netinet/icmp6.h' \
-+        '${xnuHeaders}/include/netinet/igmp_var.h' \
-+        '${xnuHeaders}/include/netinet/in.h' \
-+        '${xnuHeaders}/include/netinet/in_pcb.h' \
-+        '${xnuHeaders}/include/netinet/in_private.h' \
-+        '${xnuHeaders}/include/netinet/in_stat.h' \
-+        '${xnuHeaders}/include/netinet/ip_dummynet.h' \
-+        '${xnuHeaders}/include/netinet/ip_flowid.h' \
-+        '${xnuHeaders}/include/netinet/mptcp_var.h' \
-+        '${xnuHeaders}/include/netinet/tcp.h' \
-+        '${xnuHeaders}/include/netinet/tcp_private.h' \
-+        '${xnuHeaders}/include/netinet/tcp_var.h' \
-+        '${xnuHeaders}/include/netinet/udp_var.h'
- 
-       install -D -t "$out/include/netinet6" \
--        '${xnu}/bsd/netinet6/in6_pcb.h' \
--        '${xnu}/bsd/netinet6/ip6_var.h'
--
--      cat <<EOF > "$out/include/netinet6/in6.h"
--      #pragma once
--      $(sed -n \
--        -e '/^#define IPV6_/p' \
--        '${xnu}/bsd/netinet6/in6_private.h')
--      #include_next <netinet6/in6.h>
--      EOF
--
--      cat <<EOF > "$out/include/netinet6/in6_var.h"
--      #pragma once
--      $(sed -n \
--        -e '/^#define IN6_CGA/p' \
--        -e '/^#define SIOCSETROUTERMODE_IN6\s/p' \
--        -e '/^struct in6_cga_modifier\s*{/,/^};/p' \
--        -e '/^struct in6_cga_nodecfg\s*{/,/^};/p' \
--        -e '/^struct in6_cga_prepare\s*{/,/^};/p' \
--        '${xnu}/bsd/netinet6/in6_var.h')
--      #include_next <netinet6/in6_var.h>
--      EOF
-+        '${xnuHeaders}/include/netinet6/in6.h' \
-+        '${xnuHeaders}/include/netinet6/in6_private.h' \
-+        '${xnuHeaders}/include/netinet6/in6_var.h' \
-+        '${xnuHeaders}/include/netinet6/in6_pcb.h' \
-+        '${xnuHeaders}/include/netinet6/ip6_var.h' \
-+        '${xnuHeaders}/include/netinet6/mld6_var.h'
- 
-       mkdir -p "$out/include/netinet6"
-       cat <<EOF > "$out/include/netinet6/nd6.h"
-       #pragma once
--      $(sed -n \
--        -e '/^#define ND6_IFF/p' \
--        '${xnu}/bsd/netinet6/nd6.h')
--      #include_next <netinet6/nd6.h>
-+      #include <net/if_dl.h> /* The private nd6.h depends on sockaddr_dl but fails to include if_dl.h. */
-+      #include <${xnuHeaders}/include/netinet6/nd6.h>
-       EOF
- 
-       install -D -t "$out/include/os" \
--        '${xnu}/libkern/os/atomic_private.h' \
--        '${xnu}/libkern/os/atomic_private_arch.h' \
--        '${xnu}/libkern/os/atomic_private_impl.h' \
-+        '${xnuHeaders}/Library/Frameworks/Kernel.framework/PrivateHeaders/os/atomic_private.h' \
-+        '${xnuHeaders}/Library/Frameworks/Kernel.framework/PrivateHeaders/os/atomic_private_arch.h' \
-+        '${xnuHeaders}/Library/Frameworks/Kernel.framework/PrivateHeaders/os/atomic_private_impl.h' \
-         '${xnu}/libkern/os/log_private.h'
- 
--      declare -a privateHeaders=(
--        net/classq/classq.h
--        net/classq/if_classq.h
--        net/if_bridgevar.h
--        net/if_llreach.h
--        net/if_mib.h
--        net/if_ports_used.h
--        net/net_api_stats.h
--        net/network_agent.h
--        net/ntstat.h
--        net/packet_mangler.h
--        net/pktap.h
--        net/pktsched/pktsched.h
--        net/pktsched/pktsched_fq_codel.h
--        net/radix.h
--        netinet/igmp_var.h
--        netinet/in_pcb.h
--        netinet/in_stat.h
--        netinet/ip_dummynet.h
--        netinet/mptcp_var.h
--        netinet/tcp_var.h
--        netinet6/mld6_var.h
--        sys/mbuf.h
--      )
--
--      mkdir -p "$out/include/sys"
--
--      for header in "''${privateHeaders[@]}"; do
--        unifdef -x 1 -DPRIVATE -o "$out/include/$header" '${xnu}/bsd/'$header
--      done
--      unifdef -x 1 -DPRIVATE -o "$out/include/net/content_filter_impl.h" '${xnu}/bsd/net/content_filter.h'
--
--      cat <<EOF > "$out/include/sys/kern_control.h"
--      #pragma once
--      $(sed -n \
--        -e '/^#define MAX_KCTL_NAME\s/p' \
--        -e '/^struct kctlstat\s*{/,/^};/p' \
--        -e '/^struct xkctl_reg\s*{/,/^};/p' \
--        -e '/^struct xkctlpcb\s*{/,/^};/p' \
--        '${xnu}/bsd/sys/kern_control.h')
--      #include_next <sys/kern_control.h>
--      EOF
--
--      cat <<EOF > "$out/include/sys/kern_event.h"
--      #pragma once
--      $(sed -n \
--        -e '/^struct kevtstat\s*{/,/^};/p' \
--        -e '/^struct xkevtpcb\s*{/,/^};/p' \
--        '${xnu}/bsd/sys/kern_event.h')
--      #include_next <sys/kern_event.h>
--      EOF
--
--      cat <<EOF > "$out/include/sys/socket.h"
--      #pragma once
--      #include <sys/param.h>
--      #include <sys/_types/_socklen_t.h>
--      $(sed -n \
--        -e '/^typedef.*sae_associd_t/p' \
--        -e '/^typedef.*sae_connid_t/p' \
--        '${xnu}/bsd/sys/socket.h')
--      $(sed -n \
--        -e '/^#define AF_MULTIPATH\s/p' \
--        -e '/^#define CIAUX_TCP\s/p' \
--        -e '/^#define NET_RT_/p' \
--        -e '/^#define SO_RECV/p' \
--        -e '/^#define SO_TRAFFIC_CLASS\s/,/^#define SO_TC_MAX/p' \
--        -e '/^struct so_aidreq\s*{/,/^};/p' \
--        -e '/^struct so_cidreq\s*{/,/^};/p' \
--        -e '/^struct so_cinforeq\s*{/,/^};/p' \
--        -e '/^struct so_cordreq\s*{/,/^};/p' \
--        '${xnu}/bsd/sys/socket_private.h')
--      #include_next <sys/socket.h>
--      EOF
--
--      cat <<EOF > "$out/include/sys/socketvar.h"
--      #pragma once
--      $(sed -n \
--        -e '/^#define SO_STATS_/p' \
--        -e '/^#define SO_TC_STATS_MAX\s/p' \
--        -e '/^#define XSO_/p' \
--        -e '/^struct data_stats\s*{/,/^};/p' \
--        -e '/^struct soextbkidlestat\s*{/,/^};/p' \
--        -e '/^struct  xsocket_n\s*{/,/^};/p' \
--        -e '/^struct xsockbuf_n\s*{/,/^};/p' \
--        -e '/^struct xsockstat_n\s*{/,/^};/p' \
--        -e '/^typedef.*so_gen_t;/p' \
--        '${xnu}/bsd/sys/socketvar.h')
--      #include_next <sys/socketvar.h>
--      EOF
--
--      cat <<EOF > "$out/include/sys/sockio.h"
--      #pragma once
--      #define ifreq ifreq_private
--      $(sed -n \
--        -e '/^#define SIOCGASSOCIDS\s/p' \
--        -e '/^#define SIOCGCONNIDS\s/p' \
--        -e '/^#define SIOCGCONNINFO\s/p' \
--        -e '/^#define SIOCGIFAGENTDATA\s/p' \
--        -e '/^#define SIOCGIFAGENTIDS\s/p' \
--        -e '/^#define SIOCGIFCLAT46ADDR\s/p' \
--        -e '/^#define SIOCGIFCONSTRAINED\s/p' \
--        -e '/^#define SIOCGIFDELEGATE\s/p' \
--        -e '/^#define SIOCGIFDESC\s/p' \
--        -e '/^#define SIOCGIFEFLAGS\s/p' \
--        -e '/^#define SIOCGIFGENERATIONID\s/p' \
--        -e '/^#define SIOCGIFGETRTREFCNT\s/p' \
--        -e '/^#define SIOCGIFINTERFACESTATE\s/p' \
--        -e '/^#define SIOCGIFLINKPARAMS\s/p' \
--        -e '/^#define SIOCGIFLINKQUALITYMETRIC\s/p' \
--        -e '/^#define SIOCGIFLOG\s/p' \
--        -e '/^#define SIOCGIFLOWPOWER\s/p' \
--        -e '/^#define SIOCGIFMPKLOG\s/p' \
--        -e '/^#define SIOCGIFNAT64PREFIX\s/p' \
--        -e '/^#define SIOCGIFNEXUS\s/p' \
--        -e '/^#define SIOCGIFQUEUESTATS\s/p' \
--        -e '/^#define SIOCGIFTHROTTLE\s/p' \
--        -e '/^#define SIOCGIFTIMESTAMPENABLED\s/p' \
--        -e '/^#define SIOCGIFTYPE\s/p' \
--        -e '/^#define SIOCGIFXFLAGS\s/p' \
--        -e '/^#define SIOCGQOSMARKINGENABLED\s/p' \
--        -e '/^#define SIOCGQOSMARKINGMODE\s/p' \
--        -e '/^#define SIOCGSTARTDELAY\s/p' \
--        -e '/^#define SIOCSECNMODE\s/p' \
--        -e '/^#define SIOCSETROUTERMODE\s/p' \
--        -e '/^#define SIOCSFASTLANECAPABLE\s/p' \
--        -e '/^#define SIOCSFASTLEENABLED\s/p' \
--        -e '/^#define SIOCSIF2KCL\s/p' \
--        -e '/^#define SIOCSIFCONSTRAINED\s/p' \
--        -e '/^#define SIOCSIFDESC\s/p' \
--        -e '/^#define SIOCSIFDISABLEINPUT\s/p' \
--        -e '/^#define SIOCSIFDISABLEOUTPUT\s/p' \
--        -e '/^#define SIOCSIFEXPENSIVE\s/p' \
--        -e '/^#define SIOCSIFINTERFACESTATE\s/p' \
--        -e '/^#define SIOCSIFLINKPARAMS\s/p' \
--        -e '/^#define SIOCSIFLOG\s/p' \
--        -e '/^#define SIOCSIFLOWPOWER\s/p' \
--        -e '/^#define SIOCSIFMARKWAKEPKT\s/p' \
--        -e '/^#define SIOCSIFMPKLOG\s/p' \
--        -e '/^#define SIOCSIFNOACKPRIO\s/p' \
--        -e '/^#define SIOCSIFNOTRAFFICSHAPING\s/p' \
--        -e '/^#define SIOCSIFPROBECONNECTIVITY\s/p' \
--        -e '/^#define SIOCSIFSUBFAMILY\s/p' \
--        -e '/^#define SIOCSIFTHROTTLE\s/p' \
--        -e '/^#define SIOCSIFTIMESTAMPDISABLE\s/p' \
--        -e '/^#define SIOCSIFTIMESTAMPENABLE\s/p' \
--        -e '/^#define SIOCSQOSMARKINGENABLED\s/p' \
--        -e '/^#define SIOCSQOSMARKINGMODE\s/p' \
--        '${xnu}/bsd/sys/sockio_private.h')
--      #undef ifreq
--      #include_next <sys/sockio.h>
--      EOF
--      ln -s "$out/include/sys/sockio.h" "$out/include/sys/sockio_private.h"
--
--      cat <<EOF > "$out/include/sys/sys_domain.h"
--      #pragma once
--      $(sed -n \
--        -e '/^#define AF_SYS/p' \
--        -e '/^#define SYSPROTO/p' \
--        -e '/^struct  xsystmgen\s*{/,/^};/p' \
--        '${xnu}/bsd/sys/sys_domain.h')
--      #include_next <sys/sys_domain.h>
--      EOF
--
--      cat <<EOF > "$out/include/sys/syslimits.h"
--      #pragma once
--      $(grep '^#define LINE_MAX\s' '${xnu}/bsd/sys/syslimits.h')
--      #include_next <sys/syslimits.h>
--      EOF
--
--      cat <<EOF > "$out/include/sys/unpcb.h"
--      #pragma once
--      #include_next <sys/unpcb.h>
--      #define KERNEL
--      #ifdef KERNEL
--      $(sed -n \
--        -e '/^struct  unpcb_compat\s*{/,/^};/p' \
--        '${xnu}/bsd/sys/unpcb.h')
--      #undef KERNEL
--      $(sed -n \
--        -e '/^#define xu_addr/p' \
--        -e '/^struct  *xunpcb\(64\|_n\)_list_entry\s*{/,/^};/p' \
--        -e '/^struct  *xunpcb\(64\|_n\)\s*{/,/^};/p' \
--        '${xnu}/bsd/sys/unpcb.h')
-+      install -D -t "$out/include/skywalk" \
-+        '${xnuHeaders}/include/skywalk/os_channel.h' \
-+        '${xnuHeaders}/include/skywalk/os_channel_event.h' \
-+        '${xnuHeaders}/include/skywalk/os_nexus.h' \
-+        '${xnuHeaders}/include/skywalk/os_packet.h'
-+
-+      install -D -t "$out/include/sys" \
-+        '${xnuHeaders}/include/sys/kern_control.h' \
-+        '${xnuHeaders}/include/sys/kern_control_private.h' \
-+        '${xnuHeaders}/include/sys/kern_event.h' \
-+        '${xnuHeaders}/include/sys/kern_event_private.h' \
-+        '${xnuHeaders}/include/sys/mbuf.h' \
-+        '${xnuHeaders}/include/sys/socket.h' \
-+        '${xnuHeaders}/include/sys/socket_private.h' \
-+        '${xnuHeaders}/include/sys/socketvar.h' \
-+        '${xnuHeaders}/include/sys/sockio.h' \
-+        '${xnuHeaders}/include/sys/sockio_private.h' \
-+        '${xnuHeaders}/include/sys/sys_domain.h' \
-+        '${xnuHeaders}/include/sys/sys_domain_private.h' \
-+        '${xnuHeaders}/include/sys/syslimits.h' \
-+        '${xnuHeaders}/include/sys/unpcb.h' \
-+        '${xnuHeaders}/include/sys/vsock_private.h'
-     '';
-   };
- in
-@@ -398,20 +171,6 @@ mkAppleDerivation {
    postPatch = ''
      # Fix invalid pointer conversion error from trying to pass `NULL` to a `size_t`.
-     substituteInPlace ndp.tproj/ndp.c --replace-fail 'NULL, NULL);' 'NULL, 0);'
--
--    # Use private struct ifreq instead of the one defined in the system header.
--    substituteInPlace ifconfig.tproj/ifconfig.c \
--      --replace-fail $'struct\tifreq' 'struct ifreq' \
--      --replace-fail 'struct ifreq' 'struct ifreq_private'
--
--    substituteInPlace ifconfig.tproj/ifvlan.c \
--      --replace-fail 'struct ifreq' 'struct ifreq_private'
--
--    substituteInPlace ifconfig.tproj/ifconfig.h \
--      --replace-fail 'struct ifreq' 'struct ifreq_private'
--
--    substituteInPlace netstat.tproj/if.c \
--      --replace-fail 'struct ifreq' 'struct ifreq_private'
+-    substituteInPlace ndp.tproj/ndp.c --replace-fail 'NULL, NULL);' 'NULL, 0);'
++    substituteInPlace ndp.tproj/ndp.c \
++      --replace-fail 'NULL, NULL);' 'NULL, 0);'
++
++    # Fix invalid pointer conversion error. These parameters seem to be in the wrong order …
++    substituteInPlace netstat.tproj/main.c \
++      --replace-fail 'tp->pr_name, tp->pr_protocol' 'tp->pr_protocol, tp->pr_name'
    '';
  
    env.NIX_CFLAGS_COMPILE = "-I${privateHeaders}/include";
+diff --git a/pkgs/os-specific/darwin/by-name/ne/network_cmds/patches/0001-Add-OpenSSL-based-CoreCrypto-digest-functions.patch b/pkgs/os-specific/darwin/by-name/ne/network_cmds/patches/0001-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
+new file mode 100644
+index 000000000000..baae5d4e72aa
+--- /dev/null
++++ b/pkgs/os-specific/darwin/by-name/ne/network_cmds/patches/0001-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
+@@ -0,0 +1,311 @@
++From dc917b5729184398268cdfdc4ac180fb0306c1cc Mon Sep 17 00:00:00 2001
++From: Randy Eckenrode <randy@largeandhighquality.com>
++Date: Fri, 10 Apr 2026 23:08:32 -0400
++Subject: [PATCH] Add-OpenSSL-based-CoreCrypto-digest-functions
++
++---
++ compat/CommonCrypto/CommonDigest.h    |  5 +++
++ compat/CommonCrypto/CommonDigestSPI.c | 21 +++++++++++
++ compat/CommonCrypto/CommonDigestSPI.h | 14 +++++++
++ compat/corecrypto/api_defines.h       | 10 +++++
++ compat/corecrypto/ccdigest.c          | 53 +++++++++++++++++++++++++++
++ compat/corecrypto/ccdigest.h          | 27 ++++++++++++++
++ compat/corecrypto/ccdigest_private.h  | 19 ++++++++++
++ compat/corecrypto/ccsha1.c            | 22 +++++++++++
++ compat/corecrypto/ccsha1.h            |  9 +++++
++ compat/corecrypto/ccsha2.c            | 22 +++++++++++
++ compat/corecrypto/ccsha2.h            | 10 +++++
++ 11 files changed, 212 insertions(+)
++ create mode 100644 compat/CommonCrypto/CommonDigest.h
++ create mode 100644 compat/CommonCrypto/CommonDigestSPI.c
++ create mode 100644 compat/CommonCrypto/CommonDigestSPI.h
++ create mode 100644 compat/corecrypto/api_defines.h
++ create mode 100644 compat/corecrypto/ccdigest.c
++ create mode 100644 compat/corecrypto/ccdigest.h
++ create mode 100644 compat/corecrypto/ccdigest_private.h
++ create mode 100644 compat/corecrypto/ccsha1.c
++ create mode 100644 compat/corecrypto/ccsha1.h
++ create mode 100644 compat/corecrypto/ccsha2.c
++ create mode 100644 compat/corecrypto/ccsha2.h
++
++diff --git a/compat/CommonCrypto/CommonDigest.h b/compat/CommonCrypto/CommonDigest.h
++new file mode 100644
++index 0000000..531bb05
++--- /dev/null
+++++ b/compat/CommonCrypto/CommonDigest.h
++@@ -0,0 +1,5 @@
+++// SPDX-License-Identifier: APSL-2.0
+++// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+++
+++#pragma once
+++
++diff --git a/compat/CommonCrypto/CommonDigestSPI.c b/compat/CommonCrypto/CommonDigestSPI.c
++new file mode 100644
++index 0000000..41269fc
++--- /dev/null
+++++ b/compat/CommonCrypto/CommonDigestSPI.c
++@@ -0,0 +1,21 @@
+++// SPDX-License-Identifier: APSL-2.0
+++// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+++
+++#include "CommonDigestSPI.h"
+++
+++#include <stdlib.h>
+++#include <string.h>
+++
+++#include <corecrypto/ccsha2.h>
+++
+++void CCDigest(int type, const uint8_t* bytes, size_t count, uint8_t* digest) {
+++    if (type != kCCDigestSHA256) {
+++        abort();
+++    }
+++    const struct ccdigest_info* di = ccsha256_di();
+++
+++    ccdigest_di_decl(_di, ctx);
+++    ccdigest_init(di, ctx);
+++    ccdigest_update(di, ctx, count, bytes);
+++    ccdigest_final(di, ctx, digest);
+++}
++diff --git a/compat/CommonCrypto/CommonDigestSPI.h b/compat/CommonCrypto/CommonDigestSPI.h
++new file mode 100644
++index 0000000..172742a
++--- /dev/null
+++++ b/compat/CommonCrypto/CommonDigestSPI.h
++@@ -0,0 +1,14 @@
+++// SPDX-License-Identifier: APSL-2.0
+++// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+++
+++#pragma once
+++
+++#include <stdint.h>
+++
+++#include <corecrypto/ccdigest.h>
+++#include <cs_blobs.h>
+++
+++
+++#define kCCDigestSHA256 10
+++
+++EXTERN_C void CCDigest(int type, const uint8_t* bytes, size_t count, uint8_t* digest);
++diff --git a/compat/corecrypto/api_defines.h b/compat/corecrypto/api_defines.h
++new file mode 100644
++index 0000000..13d1e7a
++--- /dev/null
+++++ b/compat/corecrypto/api_defines.h
++@@ -0,0 +1,10 @@
+++// SPDX-License-Identifier: APSL-2.0
+++// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+++
+++#pragma once
+++
+++#ifdef __cplusplus
+++#define EXTERN_C extern "C"
+++#else
+++#define EXTERN_C
+++#endif
++diff --git a/compat/corecrypto/ccdigest.c b/compat/corecrypto/ccdigest.c
++new file mode 100644
++index 0000000..e29dcb8
++--- /dev/null
+++++ b/compat/corecrypto/ccdigest.c
++@@ -0,0 +1,53 @@
+++// SPDX-License-Identifier: APSL-2.0
+++// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+++
+++#include "ccdigest.h"
+++#include "ccdigest_private.h"
+++
+++#include <stdlib.h>
+++
+++#include <openssl/err.h>
+++
+++
+++struct ccdigest_context* _ccdigest_context_new(void)
+++{
+++    struct ccdigest_context* ctx = malloc(sizeof(struct ccdigest_context));
+++    ctx->context = EVP_MD_CTX_new();
+++    return ctx;
+++}
+++
+++struct ccdigest_info* _ccdigest_newprovider(const char* name)
+++{
+++    struct ccdigest_info* di = malloc(sizeof(struct ccdigest_info));
+++    di->provider = EVP_MD_fetch(NULL, name, NULL);
+++    return di;
+++}
+++
+++void ccdigest_init(const struct ccdigest_info* di, struct ccdigest_context* ctx)
+++{
+++    if (!EVP_DigestInit_ex2(ctx->context, di->provider, NULL)) {
+++        ERR_print_errors_fp(stderr);
+++        abort();
+++    }
+++}
+++
+++void ccdigest_update(
+++    const struct ccdigest_info* _di,
+++    struct ccdigest_context* ctx,
+++    size_t count,
+++    const void* bytes
+++)
+++{
+++    if (!EVP_DigestUpdate(ctx->context, bytes, count)) {
+++        ERR_print_errors_fp(stderr);
+++        abort();
+++    }
+++}
+++
+++void ccdigest_final(const struct ccdigest_info* _di, struct ccdigest_context* ctx, uint8_t* digest)
+++{
+++    if (!EVP_DigestFinal_ex(ctx->context, digest, NULL)) {
+++        ERR_print_errors_fp(stderr);
+++        abort();
+++    }
+++}
++diff --git a/compat/corecrypto/ccdigest.h b/compat/corecrypto/ccdigest.h
++new file mode 100644
++index 0000000..9af2394
++--- /dev/null
+++++ b/compat/corecrypto/ccdigest.h
++@@ -0,0 +1,27 @@
+++// SPDX-License-Identifier: APSL-2.0
+++// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+++
+++#pragma once
+++
+++#include <stddef.h>
+++#include <stdint.h>
+++
+++#include "api_defines.h"
+++
+++
+++struct ccdigest_info;
+++struct ccdigest_context;
+++
+++EXTERN_C struct ccdigest_context* _ccdigest_context_new(void);
+++
+++#define ccdigest_di_decl(_di, ctxvar) \
+++    struct ccdigest_context* (ctxvar) = _ccdigest_context_new()
+++
+++EXTERN_C void ccdigest_init(const struct ccdigest_info* di, struct ccdigest_context* ctx);
+++EXTERN_C void ccdigest_update(
+++    const struct ccdigest_info* _di,
+++    struct ccdigest_context* ctx,
+++    size_t count,
+++    const void* bytes
+++);
+++EXTERN_C void ccdigest_final(const struct ccdigest_info* _di, struct ccdigest_context* ctx, uint8_t* digest);
++diff --git a/compat/corecrypto/ccdigest_private.h b/compat/corecrypto/ccdigest_private.h
++new file mode 100644
++index 0000000..0ea9759
++--- /dev/null
+++++ b/compat/corecrypto/ccdigest_private.h
++@@ -0,0 +1,19 @@
+++// SPDX-License-Identifier: APSL-2.0
+++// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+++
+++#pragma once
+++
+++#include "api_defines.h"
+++
+++#include <openssl/evp.h>
+++
+++
+++struct ccdigest_info {
+++    EVP_MD* provider;
+++};
+++
+++struct ccdigest_context {
+++    EVP_MD_CTX* context;
+++};
+++
+++EXTERN_C struct ccdigest_info* _ccdigest_newprovider(const char* name);
++diff --git a/compat/corecrypto/ccsha1.c b/compat/corecrypto/ccsha1.c
++new file mode 100644
++index 0000000..e02b2b6
++--- /dev/null
+++++ b/compat/corecrypto/ccsha1.c
++@@ -0,0 +1,22 @@
+++// SPDX-License-Identifier: APSL-2.0
+++// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+++
+++#include "ccsha1.h"
+++
+++#include <assert.h>
+++
+++#include <cs_blobs.h>
+++
+++#include "ccdigest_private.h"
+++
+++
+++static struct ccdigest_info* di = NULL;
+++
+++const struct ccdigest_info* ccsha1_di(void)
+++{
+++    if (!di) {
+++        di = _ccdigest_newprovider("SHA-1");
+++        assert(EVP_MD_get_size(di->provider) == CS_SHA1_LEN);
+++    }
+++    return di;
+++}
++diff --git a/compat/corecrypto/ccsha1.h b/compat/corecrypto/ccsha1.h
++new file mode 100644
++index 0000000..8e3f85f
++--- /dev/null
+++++ b/compat/corecrypto/ccsha1.h
++@@ -0,0 +1,9 @@
+++// SPDX-License-Identifier: APSL-2.0
+++// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+++
+++#pragma once
+++
+++#include <corecrypto/ccdigest.h>
+++
+++
+++EXTERN_C const struct ccdigest_info* ccsha1_di(void);
++diff --git a/compat/corecrypto/ccsha2.c b/compat/corecrypto/ccsha2.c
++new file mode 100644
++index 0000000..6504503
++--- /dev/null
+++++ b/compat/corecrypto/ccsha2.c
++@@ -0,0 +1,22 @@
+++// SPDX-License-Identifier: APSL-2.0
+++// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+++
+++#include "ccsha2.h"
+++
+++#include <assert.h>
+++
+++#include <cs_blobs.h>
+++
+++#include "ccdigest_private.h"
+++
+++
+++static struct ccdigest_info* di = NULL;
+++
+++const struct ccdigest_info* ccsha256_di(void)
+++{
+++    if (!di) {
+++        di = _ccdigest_newprovider("SHA-256");
+++        assert(EVP_MD_get_size(di->provider) == CS_SHA256_LEN);
+++    }
+++    return di;
+++}
++diff --git a/compat/corecrypto/ccsha2.h b/compat/corecrypto/ccsha2.h
++new file mode 100644
++index 0000000..7e889b7
++--- /dev/null
+++++ b/compat/corecrypto/ccsha2.h
++@@ -0,0 +1,10 @@
+++// SPDX-License-Identifier: APSL-2.0
+++// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+++
+++#pragma once
+++
+++#include <corecrypto/ccdigest.h>
+++
+++#define CCSHA256_OUTPUT_SIZE 32
+++
+++EXTERN_C const struct ccdigest_info* ccsha256_di(void);
++-- 
++2.51.2
++
+diff --git a/pkgs/os-specific/darwin/by-name/ne/network_cmds/patches/0002-Add-missing-sys-types_h.patch b/pkgs/os-specific/darwin/by-name/ne/network_cmds/patches/0002-Add-missing-sys-types_h.patch
+new file mode 100644
+index 000000000000..dd72df4ddbea
+--- /dev/null
++++ b/pkgs/os-specific/darwin/by-name/ne/network_cmds/patches/0002-Add-missing-sys-types_h.patch
+@@ -0,0 +1,25 @@
++From 0135015e24a2f52e225be84f47c2c910b51774b7 Mon Sep 17 00:00:00 2001
++From: Randy Eckenrode <randy@largeandhighquality.com>
++Date: Fri, 10 Apr 2026 23:07:35 -0400
++Subject: [PATCH] Add-missing-sys-types_h
++
++---
++ network_cmds_lib/network_cmds_lib.h | 2 ++
++ 1 file changed, 2 insertions(+)
++
++diff --git a/network_cmds_lib/network_cmds_lib.h b/network_cmds_lib/network_cmds_lib.h
++index d04e8fd..aee4c64 100644
++--- a/network_cmds_lib/network_cmds_lib.h
+++++ b/network_cmds_lib/network_cmds_lib.h
++@@ -29,6 +29,8 @@
++ #ifndef network_cmds_lib_h
++ #define network_cmds_lib_h
++ 
+++#include <sys/types.h>
+++
++ /*
++  * @function   clean_non_printable
++  * @discussion Modifies a string to replace the non-printable ASCII characters
++-- 
++2.51.2
++
+diff --git a/pkgs/os-specific/darwin/by-name/ne/network_cmds/patches/0007-Add-OpenSSL-based-CoreCrypto-digest-functions.patch b/pkgs/os-specific/darwin/by-name/ne/network_cmds/patches/0007-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
+deleted file mode 100644
+index 011d0f816ff0..000000000000
+--- a/pkgs/os-specific/darwin/by-name/ne/network_cmds/patches/0007-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
++++ /dev/null
+@@ -1,311 +0,0 @@
+-From 36767c7345161baf0ab125f95c8557f8e24f25db Mon Sep 17 00:00:00 2001
+-From: Randy Eckenrode <randy@largeandhighquality.com>
+-Date: Tue, 9 Apr 2024 19:28:17 -0400
+-Subject: [PATCH 7/8] Add OpenSSL-based CoreCrypto digest functions
+-
+----
+- compat/CommonCrypto/CommonDigest.h    |  6 +++
+- compat/CommonCrypto/CommonDigestSPI.c | 21 +++++++++++
+- compat/CommonCrypto/CommonDigestSPI.h | 14 +++++++
+- compat/corecrypto/api_defines.h       | 10 +++++
+- compat/corecrypto/ccdigest.c          | 53 +++++++++++++++++++++++++++
+- compat/corecrypto/ccdigest.h          | 27 ++++++++++++++
+- compat/corecrypto/ccdigest_private.h  | 19 ++++++++++
+- compat/corecrypto/ccsha1.c            | 22 +++++++++++
+- compat/corecrypto/ccsha1.h            |  9 +++++
+- compat/corecrypto/ccsha2.c            | 22 +++++++++++
+- compat/corecrypto/ccsha2.h            |  9 +++++
+- 11 files changed, 212 insertions(+)
+- create mode 100644 compat/CommonCrypto/CommonDigest.h
+- create mode 100644 compat/CommonCrypto/CommonDigestSPI.c
+- create mode 100644 compat/CommonCrypto/CommonDigestSPI.h
+- create mode 100644 compat/corecrypto/api_defines.h
+- create mode 100644 compat/corecrypto/ccdigest.c
+- create mode 100644 compat/corecrypto/ccdigest.h
+- create mode 100644 compat/corecrypto/ccdigest_private.h
+- create mode 100644 compat/corecrypto/ccsha1.c
+- create mode 100644 compat/corecrypto/ccsha1.h
+- create mode 100644 compat/corecrypto/ccsha2.c
+- create mode 100644 compat/corecrypto/ccsha2.h
+-
+-diff --git a/compat/CommonCrypto/CommonDigest.h b/compat/CommonCrypto/CommonDigest.h
+-new file mode 100644
+-index 0000000..a60eba7
+---- /dev/null
+-+++ b/compat/CommonCrypto/CommonDigest.h
+-@@ -0,0 +1,5 @@
+-+// SPDX-License-Identifier: APSL-2.0
+-+// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+-+
+-+#pragma once
+-+
+-diff --git a/compat/CommonCrypto/CommonDigestSPI.c b/compat/CommonCrypto/CommonDigestSPI.c
+-new file mode 100644
+-index 0000000..41269fc
+---- /dev/null
+-+++ b/compat/CommonCrypto/CommonDigestSPI.c
+-@@ -0,0 +1,21 @@
+-+// SPDX-License-Identifier: APSL-2.0
+-+// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+-+
+-+#include "CommonDigestSPI.h"
+-+
+-+#include <stdlib.h>
+-+#include <string.h>
+-+
+-+#include <corecrypto/ccsha2.h>
+-+
+-+void CCDigest(int type, const uint8_t* bytes, size_t count, uint8_t* digest) {
+-+    if (type != kCCDigestSHA256) {
+-+        abort();
+-+    }
+-+    const struct ccdigest_info* di = ccsha256_di();
+-+
+-+    ccdigest_di_decl(_di, ctx);
+-+    ccdigest_init(di, ctx);
+-+    ccdigest_update(di, ctx, count, bytes);
+-+    ccdigest_final(di, ctx, digest);
+-+}
+-diff --git a/compat/CommonCrypto/CommonDigestSPI.h b/compat/CommonCrypto/CommonDigestSPI.h
+-new file mode 100644
+-index 0000000..172742a
+---- /dev/null
+-+++ b/compat/CommonCrypto/CommonDigestSPI.h
+-@@ -0,0 +1,14 @@
+-+// SPDX-License-Identifier: APSL-2.0
+-+// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+-+
+-+#pragma once
+-+
+-+#include <stdint.h>
+-+
+-+#include <corecrypto/ccdigest.h>
+-+#include <cs_blobs.h>
+-+
+-+
+-+#define kCCDigestSHA256 10
+-+
+-+EXTERN_C void CCDigest(int type, const uint8_t* bytes, size_t count, uint8_t* digest);
+-diff --git a/compat/corecrypto/api_defines.h b/compat/corecrypto/api_defines.h
+-new file mode 100644
+-index 0000000..13d1e7a
+---- /dev/null
+-+++ b/compat/corecrypto/api_defines.h
+-@@ -0,0 +1,10 @@
+-+// SPDX-License-Identifier: APSL-2.0
+-+// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+-+
+-+#pragma once
+-+
+-+#ifdef __cplusplus
+-+#define EXTERN_C extern "C"
+-+#else
+-+#define EXTERN_C
+-+#endif
+-diff --git a/compat/corecrypto/ccdigest.c b/compat/corecrypto/ccdigest.c
+-new file mode 100644
+-index 0000000..e29dcb8
+---- /dev/null
+-+++ b/compat/corecrypto/ccdigest.c
+-@@ -0,0 +1,53 @@
+-+// SPDX-License-Identifier: APSL-2.0
+-+// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+-+
+-+#include "ccdigest.h"
+-+#include "ccdigest_private.h"
+-+
+-+#include <stdlib.h>
+-+
+-+#include <openssl/err.h>
+-+
+-+
+-+struct ccdigest_context* _ccdigest_context_new(void)
+-+{
+-+    struct ccdigest_context* ctx = malloc(sizeof(struct ccdigest_context));
+-+    ctx->context = EVP_MD_CTX_new();
+-+    return ctx;
+-+}
+-+
+-+struct ccdigest_info* _ccdigest_newprovider(const char* name)
+-+{
+-+    struct ccdigest_info* di = malloc(sizeof(struct ccdigest_info));
+-+    di->provider = EVP_MD_fetch(NULL, name, NULL);
+-+    return di;
+-+}
+-+
+-+void ccdigest_init(const struct ccdigest_info* di, struct ccdigest_context* ctx)
+-+{
+-+    if (!EVP_DigestInit_ex2(ctx->context, di->provider, NULL)) {
+-+        ERR_print_errors_fp(stderr);
+-+        abort();
+-+    }
+-+}
+-+
+-+void ccdigest_update(
+-+    const struct ccdigest_info* _di,
+-+    struct ccdigest_context* ctx,
+-+    size_t count,
+-+    const void* bytes
+-+)
+-+{
+-+    if (!EVP_DigestUpdate(ctx->context, bytes, count)) {
+-+        ERR_print_errors_fp(stderr);
+-+        abort();
+-+    }
+-+}
+-+
+-+void ccdigest_final(const struct ccdigest_info* _di, struct ccdigest_context* ctx, uint8_t* digest)
+-+{
+-+    if (!EVP_DigestFinal_ex(ctx->context, digest, NULL)) {
+-+        ERR_print_errors_fp(stderr);
+-+        abort();
+-+    }
+-+}
+-diff --git a/compat/corecrypto/ccdigest.h b/compat/corecrypto/ccdigest.h
+-new file mode 100644
+-index 0000000..9af2394
+---- /dev/null
+-+++ b/compat/corecrypto/ccdigest.h
+-@@ -0,0 +1,27 @@
+-+// SPDX-License-Identifier: APSL-2.0
+-+// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+-+
+-+#pragma once
+-+
+-+#include <stddef.h>
+-+#include <stdint.h>
+-+
+-+#include "api_defines.h"
+-+
+-+
+-+struct ccdigest_info;
+-+struct ccdigest_context;
+-+
+-+EXTERN_C struct ccdigest_context* _ccdigest_context_new(void);
+-+
+-+#define ccdigest_di_decl(_di, ctxvar) \
+-+    struct ccdigest_context* (ctxvar) = _ccdigest_context_new()
+-+
+-+EXTERN_C void ccdigest_init(const struct ccdigest_info* di, struct ccdigest_context* ctx);
+-+EXTERN_C void ccdigest_update(
+-+    const struct ccdigest_info* _di,
+-+    struct ccdigest_context* ctx,
+-+    size_t count,
+-+    const void* bytes
+-+);
+-+EXTERN_C void ccdigest_final(const struct ccdigest_info* _di, struct ccdigest_context* ctx, uint8_t* digest);
+-diff --git a/compat/corecrypto/ccdigest_private.h b/compat/corecrypto/ccdigest_private.h
+-new file mode 100644
+-index 0000000..0ea9759
+---- /dev/null
+-+++ b/compat/corecrypto/ccdigest_private.h
+-@@ -0,0 +1,19 @@
+-+// SPDX-License-Identifier: APSL-2.0
+-+// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+-+
+-+#pragma once
+-+
+-+#include "api_defines.h"
+-+
+-+#include <openssl/evp.h>
+-+
+-+
+-+struct ccdigest_info {
+-+    EVP_MD* provider;
+-+};
+-+
+-+struct ccdigest_context {
+-+    EVP_MD_CTX* context;
+-+};
+-+
+-+EXTERN_C struct ccdigest_info* _ccdigest_newprovider(const char* name);
+-diff --git a/compat/corecrypto/ccsha1.c b/compat/corecrypto/ccsha1.c
+-new file mode 100644
+-index 0000000..e02b2b6
+---- /dev/null
+-+++ b/compat/corecrypto/ccsha1.c
+-@@ -0,0 +1,22 @@
+-+// SPDX-License-Identifier: APSL-2.0
+-+// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+-+
+-+#include "ccsha1.h"
+-+
+-+#include <assert.h>
+-+
+-+#include <cs_blobs.h>
+-+
+-+#include "ccdigest_private.h"
+-+
+-+
+-+static struct ccdigest_info* di = NULL;
+-+
+-+const struct ccdigest_info* ccsha1_di(void)
+-+{
+-+    if (!di) {
+-+        di = _ccdigest_newprovider("SHA-1");
+-+        assert(EVP_MD_get_size(di->provider) == CS_SHA1_LEN);
+-+    }
+-+    return di;
+-+}
+-diff --git a/compat/corecrypto/ccsha1.h b/compat/corecrypto/ccsha1.h
+-new file mode 100644
+-index 0000000..8e3f85f
+---- /dev/null
+-+++ b/compat/corecrypto/ccsha1.h
+-@@ -0,0 +1,9 @@
+-+// SPDX-License-Identifier: APSL-2.0
+-+// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+-+
+-+#pragma once
+-+
+-+#include <corecrypto/ccdigest.h>
+-+
+-+
+-+EXTERN_C const struct ccdigest_info* ccsha1_di(void);
+-diff --git a/compat/corecrypto/ccsha2.c b/compat/corecrypto/ccsha2.c
+-new file mode 100644
+-index 0000000..6504503
+---- /dev/null
+-+++ b/compat/corecrypto/ccsha2.c
+-@@ -0,0 +1,22 @@
+-+// SPDX-License-Identifier: APSL-2.0
+-+// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+-+
+-+#include "ccsha2.h"
+-+
+-+#include <assert.h>
+-+
+-+#include <cs_blobs.h>
+-+
+-+#include "ccdigest_private.h"
+-+
+-+
+-+static struct ccdigest_info* di = NULL;
+-+
+-+const struct ccdigest_info* ccsha256_di(void)
+-+{
+-+    if (!di) {
+-+        di = _ccdigest_newprovider("SHA-256");
+-+        assert(EVP_MD_get_size(di->provider) == CS_SHA256_LEN);
+-+    }
+-+    return di;
+-+}
+-diff --git a/compat/corecrypto/ccsha2.h b/compat/corecrypto/ccsha2.h
+-new file mode 100644
+-index 0000000..9f30e03
+---- /dev/null
+-+++ b/compat/corecrypto/ccsha2.h
+-@@ -0,0 +1,10 @@
+-+// SPDX-License-Identifier: APSL-2.0
+-+// CoreCrypto compatibility shims written by Randy Eckenrode © 2024
+-+
+-+#pragma once
+-+
+-+#include <corecrypto/ccdigest.h>
+-+
+-+#define CCSHA256_OUTPUT_SIZE 32
+-+
+-+EXTERN_C const struct ccdigest_info* ccsha256_di(void);
+--- 
+-2.44.1
+-
+diff --git a/pkgs/os-specific/darwin/sourceRelease/versions.json b/pkgs/os-specific/darwin/sourceRelease/versions.json
+index 49cca7794899..aabc1867e6fc 100644
+--- a/pkgs/os-specific/darwin/sourceRelease/versions.json
++++ b/pkgs/os-specific/darwin/sourceRelease/versions.json
+@@ -236,8 +236,8 @@
+     "version": "45"
+   },
+   "network_cmds": {
+-    "hash": "sha256-sfZX6aA8mspfRKARIYFXX+bmlLHDoi485HQOvbRNP1Y=",
+-    "version": "705.100.5"
++    "hash": "sha256-WlO668xfWOJk9QkTDJBqBVfXK52yg2Ofdjcdk6pQvIo=",
++    "version": "730.80.3"
+   },
+   "objc4": {
+     "hash": "sha256-imgOe9mr5HnvTAupIEj1UwS7tbmk3coqNf5BQgI32lE=",
