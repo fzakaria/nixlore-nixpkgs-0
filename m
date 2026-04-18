@@ -1,39 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] home-assistant-custom-components.bodymiscale: 2024.6.0 -> 2026.4.2
-Date: Sat, 18 Apr 2026 02:01:20 +0000
-Message-ID: <511063.patch.a75e12744b5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] home-assistant-custom-components.oref_alert: 6.17.1 -> 6.18.0
+Date: Sat, 18 Apr 2026 02:01:21 +0000
+Message-ID: <511063.patch.2dc3e2b29531@nixpkgs.nixlore.dev>
 In-Reply-To: <511063@nixpkgs.nixlore.dev>
 References: <511063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511063/commits/a75e12744b5e729516868a9ab10f485e30a644dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511063/commits/2dc3e2b29531743ef837cde1d717d6e25bb4d61e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dckiller51/bodymiscale/compare/2024.6.0...2026.4.2
+Diff: https://github.com/amitfin/oref_alert/compare/v6.17.1...v6.18.0
+
+Changelog: https://github.com/amitfin/oref_alert/releases/tag/v6.18.0
 ---
- .../home-assistant/custom-components/bodymiscale/package.nix  | 4 ++--
+ .../home-assistant/custom-components/oref_alert/package.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix b/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
-index ba19b714ae4c..96e16216ee6f 100644
---- a/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
+index 28227d17e7bb..8acda13ede88 100644
+--- a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
+@@ -15,13 +15,13 @@
  buildHomeAssistantComponent rec {
-   owner = "dckiller51";
-   domain = "bodymiscale";
--  version = "2024.6.0";
-+  version = "2026.4.2";
+   owner = "amitfin";
+   domain = "oref_alert";
+-  version = "6.17.1";
++  version = "6.18.0";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = domain;
-     rev = version;
--    hash = "sha256-6bYKqU9yucISjTrmCUx1bNn9kqvT9jW1OBrqAa4ayEQ=";
-+    hash = "sha256-4U3e6PCzr1zS/2y7RjYMSHDVeOuN+l+gp4EhKMXjzyA=";
+     owner = "amitfin";
+     repo = "oref_alert";
+     tag = "v${version}";
+-    hash = "sha256-vpRVTxstuNL29C8cl+B4U/jTDfIOLYepGmr1uYjylYQ=";
++    hash = "sha256-apdtHRJEAKtDPsun9QfXTkO1iASmx8ip1uvB4aXxzbE=";
    };
  
-   dependencies = [
+   # Do not publish cards, currently broken, attempting to write to nix store.
