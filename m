@@ -1,13 +1,13 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] goupile: 3.12.4 -> 3.12.5
-Date: Sat, 18 Apr 2026 16:29:37 +0000
-Message-ID: <511160.c4274107659@nixpkgs.nixlore.dev>
-In-Reply-To: <511160@nixpkgs.nixlore.dev>
-References: <511160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yersinia: fix build with gcc15
+Date: Sat, 18 Apr 2026 16:33:25 +0000
+Message-ID: <511182.c4274113921@nixpkgs.nixlore.dev>
+In-Reply-To: <511182@nixpkgs.nixlore.dev>
+References: <511182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511160#issuecomment-4274107659
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511182#issuecomment-4274113921
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,30 +16,30 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 511160 -a goupile.passthru.tests`
-Commit: [`7b6d2104d0d60fbdd40e4f6cb58a4e1f3947da04`](https://github.com/NixOS/nixpkgs/commit/7b6d2104d0d60fbdd40e4f6cb58a4e1f3947da04) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b6d2104d0d60fbdd40e4f6cb58a4e1f3947da04..pull/511160/head))
-Merge: [`2a6a5b080d183944156a00744b58181db4b31d4b`](https://github.com/NixOS/nixpkgs/commit/2a6a5b080d183944156a00744b58181db4b31d4b)
+Command: `nixpkgs-review pr 511182`
+Commit: [`81b61ada960b8fe244c8ec8219b418a5626b108c`](https://github.com/NixOS/nixpkgs/commit/81b61ada960b8fe244c8ec8219b418a5626b108c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81b61ada960b8fe244c8ec8219b418a5626b108c..pull/511182/head))
+Merge: [`fca6654c9399b652e24944c13ad2dea77d8790f5`](https://github.com/NixOS/nixpkgs/commit/fca6654c9399b652e24944c13ad2dea77d8790f5)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/24606809323
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24608829308
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
-
-- goupile.passthru.tests.goupile
-
   :white_check_mark: 1 package built:
 
-- goupile
+- yersinia
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
-
-- goupile.passthru.tests.goupile
-
   :white_check_mark: 1 package built:
 
-- goupile
+- yersinia
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
