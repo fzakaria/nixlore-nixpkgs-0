@@ -1,34 +1,34 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/44] darwin.text_cmds: 195 -> 197
-Date: Sat, 18 Apr 2026 19:02:23 +0000
-Message-ID: <511211.patch.a53b49a266e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/44] darwin.top: 139.40.2 -> 144
+Date: Sat, 18 Apr 2026 19:02:24 +0000
+Message-ID: <511211.patch.844f0b84b245@nixpkgs.nixlore.dev>
 In-Reply-To: <511211@nixpkgs.nixlore.dev>
 References: <511211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/a53b49a266e5c302cb7488eeb8a8b914f96226ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/844f0b84b245a4a9a4883540e590ee57b12cf64c
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/apple-oss-distributions/text_cmds/compare/text_cmds-195...text_cmds-197
+https://github.com/apple-oss-distributions/top/compare/top-139.40.2...top-144
 ---
  pkgs/os-specific/darwin/sourceRelease/versions.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/darwin/sourceRelease/versions.json b/pkgs/os-specific/darwin/sourceRelease/versions.json
-index 25ff4f6c47bb..432a2e4b3686 100644
+index 432a2e4b3686..352df185452c 100644
 --- a/pkgs/os-specific/darwin/sourceRelease/versions.json
 +++ b/pkgs/os-specific/darwin/sourceRelease/versions.json
-@@ -268,8 +268,8 @@
-     "version": "1039"
-   },
-   "text_cmds": {
--    "hash": "sha256-5BBH/v1mJpExz65VDX6oh3dFCz49E+JMqJxkO96Y/xo=",
--    "version": "195"
-+    "hash": "sha256-SDH74Pwy/kPiApisuUFBrDVQ7swCsinMK7zkpm82rnw=",
-+    "version": "197"
+@@ -272,8 +272,8 @@
+     "version": "197"
    },
    "top": {
-     "hash": "sha256-e+k/jE49BMZZ24ge9JCa2ct5f1og6ewWb6U5ZMWdIEc=",
+-    "hash": "sha256-e+k/jE49BMZZ24ge9JCa2ct5f1og6ewWb6U5ZMWdIEc=",
+-    "version": "139.40.2"
++    "hash": "sha256-F+P7yRQw4qa73JmQrMVgy3lVQRDBrFDy9kkOUJ135ys=",
++    "version": "144"
+   },
+   "xnu": {
+     "hash": "sha256-ci4Rsa1nRpS9qYBUxnaQokrtBzApGF/kQXugGusb9ok=",
