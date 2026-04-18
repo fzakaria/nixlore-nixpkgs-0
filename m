@@ -1,21 +1,18 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stats: refactor build to data-driven Nix functions
-Date: Sat, 18 Apr 2026 20:32:04 +0000
-Message-ID: <509597.r4135049821@nixpkgs.nixlore.dev>
-In-Reply-To: <509597@nixpkgs.nixlore.dev>
-References: <509597@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_prometheus:_3.10.0_=E2=86=92_3.11.2?=
+Date: Sat, 18 Apr 2026 20:41:19 +0000
+Message-ID: <510020.c4274528312@nixpkgs.nixlore.dev>
+In-Reply-To: <510020@nixpkgs.nixlore.dev>
+References: <510020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509597#pullrequestreview-4135049821
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510020#issuecomment-4274528312
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Tests seem to fail on darwin for me (Linux failure is unrelated, it seems to be an issue with GitHub actions). Setting `__darwinAllowLocalNetworking = true;` might resolve the issue.
 
-LGTM
 
-Will ask for an additional reviewer who can merge this
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24613103128
