@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <sergiomarcelo@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] home-assistant-custom-lovelace-modules.sankey-chart: 3.11.0 -> 4.0.2
-Date: Sat, 18 Apr 2026 18:19:21 +0000
-Message-ID: <511199.patch.5903e00478dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] opencode: 1.4.6 -> 1.4.10
+Date: Sat, 18 Apr 2026 18:19:22 +0000
+Message-ID: <511199.patch.78b5496f4271@nixpkgs.nixlore.dev>
 In-Reply-To: <511199@nixpkgs.nixlore.dev>
 References: <511199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511199/commits/5903e00478dc95c6d8d15980ceda7de15fbc828c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511199/commits/78b5496f42710d9561842b7dcb6d472b87251f54
 X-GitHub-Login: svenpol08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release: https://github.com/anomalyco/opencode/releases/tag/v1.4.10
 ---
- .../custom-lovelace-modules/sankey-chart/package.nix        | 6 +++---
+ pkgs/by-name/op/opencode/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix
-index 1e75753333df..5312d416b07d 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index 91501c1f3934..7a70fb63e1cf 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -16,13 +16,13 @@
  
- buildNpmPackage rec {
-   pname = "sankey-chart";
--  version = "3.11.0";
-+  version = "4.0.2";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "1.4.6";
++  version = "1.4.10";
  
    src = fetchFromGitHub {
-     owner = "MindFreeze";
-     repo = "ha-sankey-chart";
-     rev = "v${version}";
--    hash = "sha256-P6D/Inm9vFRF9Ozel8W1iKbd+H3ZR6Eoyk5Gm7tKv2s=";
-+    hash = "sha256-JZ2FtJkkF80ic7Dd9MTwOQKJ2hCfxN3IOQFcaJcXapE=";
+     owner = "anomalyco";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rVbWlVY4ujNVaE1o3SJmD0NrfWDtAfH+8MhOzmGgnhM=";
++    hash = "sha256-L2oiB7YwAaB07ZSEjxOUobX3fZW4noluUbo/FFPDYl4=";
    };
  
--  npmDepsHash = "sha256-dHix97fuLEM2FySzJ0DZStx+ZExWwCKPakOGJbTI1rw=";
-+  npmDepsHash = "sha256-AN/u8VHDY8FXzqS8bSK//DJnqSj1ML//5q7b5hhNVjw=";
+   node_modules = stdenvNoCC.mkDerivation {
+@@ -72,7 +72,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     # NOTE: Required else we get errors that our fixed-output derivation references store paths
+     dontFixup = true;
  
-   installPhase = ''
-     runHook preInstall
+-    outputHash = "sha256-0vIkCiVnyy3FwXWI3ZooskJGMhEI75BP9Xc/ZLWaTbk=";
++    outputHash = "sha256-rF+l0Hho0QEvMS5jaImhMlhKjjf1R66X20R6lEZcZeg=";
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+   };
