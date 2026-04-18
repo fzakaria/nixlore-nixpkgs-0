@@ -1,27 +1,19 @@
 From: "andreashgk" <andreashgk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ida-pro: init at `9.2.250908`
-Date: Sat, 18 Apr 2026 20:33:40 +0000
-Message-ID: <504229.c4274516692@nixpkgs.nixlore.dev>
+Date: Sat, 18 Apr 2026 20:34:21 +0000
+Message-ID: <504229.r4135051367@nixpkgs.nixlore.dev>
 In-Reply-To: <504229@nixpkgs.nixlore.dev>
 References: <504229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504229#issuecomment-4274516692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504229#pullrequestreview-4135051367
 X-GitHub-Login: andreashgk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+appears to work
 
-Command: `nixpkgs-review pr 504229`
-Commit: `00bbbaeebe4faed693ef157aa95c135b774a2357`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ida-pro
+Reviewed-by: andreashgk <andreashgk@users.noreply.github.com>
