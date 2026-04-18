@@ -1,40 +1,30 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] daed: 1.0.0 -> 1.27.0, add nixos module and test
-Date: Sat, 18 Apr 2026 16:22:39 +0000
-Message-ID: <510895.rc3105469625@nixpkgs.nixlore.dev>
-In-Reply-To: <510895.patch.f6fd2c8bfaf5@nixpkgs.nixlore.dev>
-References: <510895@nixpkgs.nixlore.dev> <510895.patch.f6fd2c8bfaf5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacecookie: 1.0.0.3 -> 1.1.0.1
+Date: Sat, 18 Apr 2026 16:23:24 +0000
+Message-ID: <510897.c4274097109@nixpkgs.nixlore.dev>
+In-Reply-To: <510897@nixpkgs.nixlore.dev>
+References: <510897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510895#discussion_r3105469625
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510897#issuecomment-4274097109
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/daed.nix b/nixos/modules/services/networking/daed.nix
-> @@ -0,0 +1,159 @@
-> [...]
-> +        defaultText = literalExpression ''
-> +          {
-> +            enable = true;
-> +            port = 12345;
-> +          }
-> +        '';
-> +        description = "Open the firewall port.";
-> +      };
+## `nixpkgs-review` result
 
-```suggestion
-      openFirewall = {
-        enable = mkEnableOption "opening `port` in the firewall." // {
-          default = true;
-        };
-        port = mkOption {
-          type = types.port;
-          default = 12345;
-          description = ''
-            Port to be opened. Consist with field `tproxy_port` in config file.
-          '';
-        };
-      };
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510897`
+Commit: `42ac7e8197944b09542689bae812e75967bc3974`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- haskell.package-list
+- haskellPackages.spacecookie
+- haskellPackages.spacecookie.doc
+- spacecookie
