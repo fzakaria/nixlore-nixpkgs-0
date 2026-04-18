@@ -1,35 +1,41 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handy: init at 0.8.2
-Date: Sat, 18 Apr 2026 20:00:32 +0000
-Message-ID: <511221.r4135000828@nixpkgs.nixlore.dev>
-In-Reply-To: <511221@nixpkgs.nixlore.dev>
-References: <511221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencryptoki: 3.25.0 -> 3.26.0-unstable-2026-04-09
+Date: Sat, 18 Apr 2026 20:04:56 +0000
+Message-ID: <511222.c4274471607@nixpkgs.nixlore.dev>
+In-Reply-To: <511222@nixpkgs.nixlore.dev>
+References: <511222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511221#pullrequestreview-4135000828
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511222#issuecomment-4274471607
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+## `nixpkgs-review` result
 
-Adds a new Nixpkgs package for **handy** (handy.computer), distributing the upstream Tauri-based offline speech-to-text desktop app by repackaging the released Debian archive.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-**Changes:**
-- Introduce `pkgs/by-name/ha/handy/package.nix` to fetch and install the upstream `.deb`, with `autoPatchelfHook` + `wrapGAppsHook3` integration.
-- Apply small downstream fixes during install (desktop Categories field; icon directory rename).
-- Add a new maintainer entry (`wondermr`) and set the package maintainer accordingly.
+Command: `nixpkgs-review pr 511222`
+Commit: [`e390b6c148abde9014a92d8da245efc956c3cfbc`](https://github.com/NixOS/nixpkgs/commit/e390b6c148abde9014a92d8da245efc956c3cfbc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e390b6c148abde9014a92d8da245efc956c3cfbc..pull/511222/head))
+Merge: [`f7b549938763bdc110bdd3ad8cacbe93dd083591`](https://github.com/NixOS/nixpkgs/commit/f7b549938763bdc110bdd3ad8cacbe93dd083591)
 
-### Reviewed changes
-
-Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
-
-| File | Description |
-| ---- | ----------- |
-| pkgs/by-name/ha/handy/package.nix | New derivation for the Handy `.deb` release, including patchelf/wrapping and desktop/icon adjustments. |
-| maintainers/maintainer-list.nix | Adds `wondermr` maintainer record used by the new package. |
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24612703419
 
 ---
+### `x86_64-linux`
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+  :white_check_mark: 3 packages built:
+
+- opencryptoki
+- simple-tpm-pk11
+- tpm-tools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- opencryptoki
+- simple-tpm-pk11
+- tpm-tools
