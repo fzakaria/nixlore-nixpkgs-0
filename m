@@ -1,27 +1,24 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonar: init at 0.2.9
-Date: Fri, 17 Apr 2026 07:06:55 +0000
-Message-ID: <501774.c4266081473@nixpkgs.nixlore.dev>
-In-Reply-To: <501774@nixpkgs.nixlore.dev>
-References: <501774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: 1.24.0 -> 1.25.0
+Date: Sat, 18 Apr 2026 08:04:45 +0000
+Message-ID: <501905.rc3104839597@nixpkgs.nixlore.dev>
+In-Reply-To: <501905.rc3008189087@nixpkgs.nixlore.dev>
+References: <501905@nixpkgs.nixlore.dev> <501905.rc3008189087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501774#issuecomment-4266081473
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501905#discussion_r3104839597
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+> @@ -68,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      libxslt
+>      xmlto
+>      python3
+> +    mdbook
+>      docbook_xml_dtd_45
+>      docbook_xsl
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 501774`
-Commit: `9432b63d9e4e5abfe23954e5503f9f86f1007c59`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sonar
+I see. The XSL is required because the man pages still use it.  It builds for me without either of the DTDs though.
