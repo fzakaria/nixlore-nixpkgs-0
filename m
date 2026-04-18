@@ -1,23 +1,48 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: allow local networking when using iserv-proxy
-Date: Sat, 18 Apr 2026 16:33:20 +0000
-Message-ID: <497113.rc3105481337@nixpkgs.nixlore.dev>
-In-Reply-To: <497113.rc3105456342@nixpkgs.nixlore.dev>
-References: <497113@nixpkgs.nixlore.dev> <497113.rc3105456342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uutils-tar: 0-unstable-2026-02-24 -> 0-unstable-2026-04-16
+Date: Sat, 18 Apr 2026 16:44:48 +0000
+Message-ID: <497454.c4274131995@nixpkgs.nixlore.dev>
+In-Reply-To: <497454@nixpkgs.nixlore.dev>
+References: <497454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497113#discussion_r3105481337
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497454#issuecomment-4274131995
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -1138,5 +1156,8 @@ lib.fix (
->      // optionalAttrs (disallowedRequisites != [ ] || disallowGhcReference) {
->        disallowedRequisites = disallowedRequisites ++ (if disallowGhcReference then [ ghc ] else [ ]);
->      }
-> +    // optionalAttrs (__darwinAllowLocalNetworking || args ? __darwinLocalNetworking) {
-> +      __darwinAllowLocalNetworking = true;
+## `nixpkgs-review` result
 
-Yikes, I'll fix all that in a bit.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 497454`
+Commit: `c894ecca74606ca96e860b84b743a623d8bbd251`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uutils-tar
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uutils-tar
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uutils-tar
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uutils-tar
