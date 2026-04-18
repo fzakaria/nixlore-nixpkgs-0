@@ -1,13 +1,13 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/murmur: Rework TLS settings and simplify use of ACME certificates
-Date: Wed, 15 Apr 2026 23:22:24 +0000
-Message-ID: <445715.rc3089960018@nixpkgs.nixlore.dev>
-In-Reply-To: <445715.patch.309bf1db8096@nixpkgs.nixlore.dev>
-References: <445715@nixpkgs.nixlore.dev> <445715.patch.309bf1db8096@nixpkgs.nixlore.dev>
+Date: Sat, 18 Apr 2026 01:43:50 +0000
+Message-ID: <445715.rc3104239167@nixpkgs.nixlore.dev>
+In-Reply-To: <445715.rc3089960018@nixpkgs.nixlore.dev>
+References: <445715@nixpkgs.nixlore.dev> <445715.rc3089960018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445715#discussion_r3089960018
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445715#discussion_r3104239167
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +            Make sure that the certificate directory is readable by the
 > +            `murmur` user or group. *Note that this option does not
 
-What is the recommended way to do that? This should probably include instructions, if it can't be done automatically.
+Well, since this is just reusing the infrastructure of `security.acme`, which is mentioned in the part "Note that ...", you will have to get familiar with how this one works. I don't think there's more documentation within the Murmur module needed, because `security.acme` does all of it. This change just hooks up the Murmur module to it.
+
+In case of permissions, I suggest to have a look at `security.acme.certs.<name>.group`.
