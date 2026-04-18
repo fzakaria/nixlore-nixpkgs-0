@@ -1,15 +1,15 @@
 From: "svenpol08" <svenpol08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] vex-tui: 2.0.2 -> 2.1.0 (#510981)
-Date: Sat, 18 Apr 2026 18:19:11 +0000
-Message-ID: <511199.patch.28d3abe49a5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] terraform-providers.cloudamqp_cloudamqp: 1.44.0 -> 1.44.4 (#510983)
+Date: Sat, 18 Apr 2026 18:19:12 +0000
+Message-ID: <511199.patch.c03689118738@nixpkgs.nixlore.dev>
 In-Reply-To: <511199@nixpkgs.nixlore.dev>
 References: <511199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511199/commits/28d3abe49a5efbb3424dda7824f93fce9ebe1c28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511199/commits/c036891187382f8af8f1791d975382ba3e2a1442
 X-GitHub-Login: svenpol08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 28d3abe49a5efbb3424dda7824f93fce9ebe1c28 is a merge and has no patch of its own.]
+[nixlore: commit c036891187382f8af8f1791d975382ba3e2a1442 is a merge and has no patch of its own.]
