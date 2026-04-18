@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "signal-desktop: deprecate commandLineArgs override"
-Date: Sat, 18 Apr 2026 22:31:23 +0000
-Message-ID: <510420.c4274686373@nixpkgs.nixlore.dev>
-In-Reply-To: <510420@nixpkgs.nixlore.dev>
-References: <510420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixpkgs-plugin-update: prefer release tags by default
+Date: Sat, 18 Apr 2026 22:48:02 +0000
+Message-ID: <510468.c4274708765@nixpkgs.nixlore.dev>
+In-Reply-To: <510468@nixpkgs.nixlore.dev>
+References: <510468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510420#issuecomment-4274686373
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468#issuecomment-4274708765
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see (on Matrix) that this is on the core team's radar. Let's leave it be for now.
+Alright tried working on this on and off throughout the day in between house projects and playing with the kids. See what you all think
