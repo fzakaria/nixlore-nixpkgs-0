@@ -1,29 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asak: 0.3.7 -> 0.4.0
-Date: Sat, 18 Apr 2026 08:58:11 +0000
-Message-ID: <510987.c4273283932@nixpkgs.nixlore.dev>
-In-Reply-To: <510987@nixpkgs.nixlore.dev>
-References: <510987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hickory-dns: 0.25.2 -> 0.26.0, enable features and tests
+Date: Sat, 18 Apr 2026 09:01:43 +0000
+Message-ID: <510644.rc3104905846@nixpkgs.nixlore.dev>
+In-Reply-To: <510644.patch.d3d5e171aaa9@nixpkgs.nixlore.dev>
+References: <510644@nixpkgs.nixlore.dev> <510644.patch.d3d5e171aaa9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510987#issuecomment-4273283932
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510644#discussion_r3104905846
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0x61nas wants to merge this PR.
+> diff --git a/pkgs/by-name/hi/hickory-dns/package.nix b/pkgs/by-name/hi/hickory-dns/package.nix
+> @@ -1,44 +1,95 @@
+> [...]
+> +  buildFeatures = [
+> +    "blocklist"
+> +    "dnssec-ring"
+> +    "h3-ring"
+> +    "https-ring"
+> +    "quic-ring"
+> +    "recursor"
+> +    "rustls-platform-verifier"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: 0x61nas is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: 0x61nas is a maintainer of all touched packages.
+You should add `systemd` here and enable the integration in the systemd unit: https://github.com/hickory-dns/hickory-dns/pull/3576
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+And `prometheus-metrics`.
