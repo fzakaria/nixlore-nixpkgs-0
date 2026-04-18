@@ -1,41 +1,27 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] tectonic{-unwrapped,}: 0.15.0 -> 0.16.9
-Date: Sat, 18 Apr 2026 10:01:22 +0000
-Message-ID: <509216.r4134103811@nixpkgs.nixlore.dev>
-In-Reply-To: <509216@nixpkgs.nixlore.dev>
-References: <509216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] quien: init at 0.12.0
+Date: Sat, 18 Apr 2026 11:16:03 +0000
+Message-ID: <509321.c4273518174@nixpkgs.nixlore.dev>
+In-Reply-To: <509321@nixpkgs.nixlore.dev>
+References: <509321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509216#pullrequestreview-4134103811
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509321#issuecomment-4273518174
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-I find the following overlay to work with texpresso, which builds the new target texpresso-xetex and adds some extra dependencies. I have tested with the [testing instructions](https://github.com/let-def/texpresso/blob/main/INSTALL.md#testing-texpresso) as well as my own LaTeX files.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```nix
-final: prev:
+Command: `nixpkgs-review pr 509321`
+Commit: `0dcdcb5518b155d40b858e761406229d7809f7c6`
 
-{
-  texpresso = prev.texpresso.overrideAttrs (previousAttrs: {
-    src = final.fetchFromGitHub {
-      owner = "let-def";
-      repo = "texpresso";
-      rev = "a7c8050116ce5e61dbc684df127dfe2875bdbd4d";
-      hash = "sha256-eGrk8PU3/+f8YRj7eLS8im/EOagLISpuc5LGTHfzwA0=";
-    };
-    nativeBuildInputs = previousAttrs.nativeBuildInputs ++ [
-      final.fontconfig
-      final.icu
-      final.pkg-config
-    ];
-    buildFlags = [ "texpresso" "texpresso-xetex" ];
-    postInstall = ''
-      install -Dm0755 -t "$out/bin/" "build/texpresso-xetex"
-    '';
-  });
-}
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- quien
