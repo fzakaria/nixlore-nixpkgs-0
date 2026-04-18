@@ -1,46 +1,49 @@
-From: "e1618033" <e1618033@users.noreply.github.com>
+From: "Emiliano Panaro" <dev@ronapa.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Internxt drive
-Date: Sat, 18 Apr 2026 22:17:01 +0000
-Message-ID: <511247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] revpdf-editor: init at 1.0
+Date: Sat, 18 Apr 2026 22:17:02 +0000
+Message-ID: <511247.patch.d77b587472e0@nixpkgs.nixlore.dev>
+In-Reply-To: <511247@nixpkgs.nixlore.dev>
+References: <511247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511247/commits/d77b587472e034c672979ca233e92634680c4295
 X-GitHub-Login: e1618033
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511247
-base-commit: de5e654f3df00a5d15da4c4909c049fa4da99be6
+ pkgs/by-name/re/revpdf-editor/package.nix | 24 +++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 pkgs/by-name/re/revpdf-editor/package.nix
+
+diff --git a/pkgs/by-name/re/revpdf-editor/package.nix b/pkgs/by-name/re/revpdf-editor/package.nix
+new file mode 100644
+index 000000000000..bb901b240c25
+--- /dev/null
++++ b/pkgs/by-name/re/revpdf-editor/package.nix
+@@ -0,0 +1,24 @@
++# /etc/nixos/pkgs/revpdf-editor/default.nix
++{ lib, appimageTools, fetchurl }:
++
++appimageTools.wrapType2 rec {
++  pname   = "revpdf-editor";
++  version = "1.0";
++
++  src = fetchurl {
++    url    = "https://github.com/Pawandeep-prog/revpdf-release/raw/refs/heads/main/linux/revpdf_editor-x86_64.AppImage";
++    sha256 = "sha256-s9po8Ml2guA3e70aTvT/A2wlCTKyB8lkxGOVfFjSh/s=";
++  };
++
++  extraPkgs = pkgs: with pkgs; [
++    libepoxy gtk3 glib gdk-pixbuf libGL
++  ];
++
++  meta = with lib; {
++    description = "PDF editor";
++    homepage    = "https://example.com";
++    license     = licenses.unfree; # o la licenza corretta
++    platforms   = [ "x86_64-linux" ];
++    maintainers = [ maintainers.B1os1618]; # solo se contribuisci a nixpkgs
++  };
++}
