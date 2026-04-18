@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "2tefan" <2tefan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.powercalc: 1.20.12 -> 1.20.13
-Date: Sat, 18 Apr 2026 18:49:24 +0000
-Message-ID: <511206.patch.ba3049717595@nixpkgs.nixlore.dev>
-In-Reply-To: <511206@nixpkgs.nixlore.dev>
-References: <511206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mosquitto: 2.0.22 -> 2.1.2
+Date: Sat, 18 Apr 2026 18:49:46 +0000
+Message-ID: <511207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511206/commits/ba30497175955cefca9b122baa030a3cbbd0548d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511207
+X-GitHub-Login: 2tefan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/powercalc/package.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi :) I updated mosquitto from 2.0.22 to 2.1.2. It now supports the `persist-sqlite` plugin and allows users to use `argon2id` additionally to `sha512-pbkdf2`. See [changelog](https://github.com/eclipse-mosquitto/mosquitto/blob/v2.1.2/ChangeLog.txt) for more details. Please let me know, if you want any changes :)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/powercalc/package.nix b/pkgs/servers/home-assistant/custom-components/powercalc/package.nix
-index ada41c9cb67f..3707134c4914 100644
---- a/pkgs/servers/home-assistant/custom-components/powercalc/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/powercalc/package.nix
-@@ -17,13 +17,13 @@
- buildHomeAssistantComponent rec {
-   owner = "bramstroker";
-   domain = "powercalc";
--  version = "1.20.12";
-+  version = "1.20.13";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "homeassistant-powercalc";
-     tag = "v${version}";
--    hash = "sha256-kOxY/7JjDHbQC7adfcRDgDJnvU2TRyaKYXxfmo/cXPQ=";
-+    hash = "sha256-Vg/hqDo0dW88VUKEXZcaRMwOAzm8EmbKGwV/xIfB5lQ=";
-   };
- 
-   dependencies = [ numpy ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511207
+base-commit: 8c8c8dc85ede4126aee1ae7b727bf1576860fcf9
