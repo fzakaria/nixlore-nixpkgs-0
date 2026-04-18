@@ -1,38 +1,32 @@
 From: "Elec3137" <elec3137+git@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/72] nixos-rebuild-ng: add warning on no updated channels
-Date: Sat, 18 Apr 2026 10:51:38 +0000
-Message-ID: <511133.patch.2cec6a0f4ef9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/72] nixos-rebuild-ng: add warning on upgrading channels on flake system
+Date: Sat, 18 Apr 2026 10:51:39 +0000
+Message-ID: <511133.patch.a8367a7971f5@nixpkgs.nixlore.dev>
 In-Reply-To: <511133@nixpkgs.nixlore.dev>
 References: <511133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511133/commits/2cec6a0f4ef9a84963d3aba95c9b24b74e970a67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511133/commits/a8367a7971f53507a5dfc3975f623a635c001557
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-index 0e89656ec7aa..c825320eae74 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-@@ -738,6 +738,7 @@ def upgrade_channels(all_channels: bool = False, sudo: bool = False) -> None:
-             "also pass '--sudo' or run the command as root (e.g., with sudo)"
-         )
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+index b5d927c51a3c..71480548fb50 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+@@ -342,6 +342,9 @@ def execute(argv: list[str]) -> None:
+     build_attr = BuildAttr.from_arg(args.attr, args.file)
+     flake = Flake.from_arg(args.flake, target_host)
  
-+    channel_updated = False
-     for channel_path in Path("/nix/var/nix/profiles/per-user/root/channels/").glob("*"):
-         if channel_path.is_dir() and (
-             all_channels
-@@ -749,3 +750,7 @@ def upgrade_channels(all_channels: bool = False, sudo: bool = False) -> None:
-                 check=False,
-                 sudo=sudo,
-             )
-+            channel_updated = True
++    if flake and (args.upgrade or args.upgrade_all):
++        logger.warning("'--upgrade(-all)' flag has no effect for flake-based systems")
 +
-+    if not channel_updated:
-+        logger.warning("'--upgrade(-all)' flag passed but no channels to update")
+     if can_run and not flake and not args.store_path:
+         services.write_version_suffix(grouped_nix_args)
+ 
