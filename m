@@ -1,164 +1,53 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "svenpol08" <svenpol08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.celery: remove pytest-xdist due to hangs w/o sandbox
-Date: Sat, 18 Apr 2026 19:24:28 +0000
-Message-ID: <511212.c4274409751@nixpkgs.nixlore.dev>
-In-Reply-To: <511212@nixpkgs.nixlore.dev>
-References: <511212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] shadps4: 0.13.0 -> 0.15.0
+Date: Sat, 18 Apr 2026 19:26:55 +0000
+Message-ID: <511214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511212#issuecomment-4274409751
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511214
+X-GitHub-Login: svenpol08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+shadps4: 0.13.0 -> 0.15.0
+ - https://shadps4.net/blog/shadps4-v0150-codename-re6prig-released/
+ - binary tested with Bloodborne v1.09 CUSA03173
+ - maintainers: add svenpol08
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+maintainer-list.nix
+- maintainers: add svenpol08
+## Things done
 
-Command: `nixpkgs-review pr 511212`
-Commit: `aea5a220e79949d97899cd5411de2639f6f91e83`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `aarch64-darwin`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :x: 2 packages failed to build:
-
-- lasuite-docs
-- lasuite-docs.dist
-
-  :white_check_mark: 107 packages built:
-
-- dvc (python313Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python313Packages.dvc.dist)
-- froide-govplan
-- froide-govplan.dist
-- lasuite-meet
-- lasuite-meet.dist
-- mediagoblin
-- mediagoblin.dist
-- paperless-ngx
-- paperless-ngx.dist
-- python313Packages.celery
-- python313Packages.celery-batches
-- python313Packages.celery-batches.dist
-- python313Packages.celery-redbeat
-- python313Packages.celery-redbeat.dist
-- python313Packages.celery-singleton
-- python313Packages.celery-singleton.dist
-- python313Packages.celery.dist
-- python313Packages.django-celery-beat
-- python313Packages.django-celery-beat.dist
-- python313Packages.django-celery-email
-- python313Packages.django-celery-email.dist
-- python313Packages.django-celery-results
-- python313Packages.django-celery-results.dist
-- python313Packages.django-filingcabinet
-- python313Packages.django-filingcabinet.dist
-- python313Packages.django-google-analytics-app
-- python313Packages.django-google-analytics-app.dist
-- python313Packages.django-health-check
-- python313Packages.django-health-check.dist
-- python313Packages.django-lasuite
-- python313Packages.django-lasuite.dist
-- python313Packages.django-raster
-- python313Packages.django-raster.dist
-- python313Packages.django-structlog
-- python313Packages.django-structlog.dist
-- python313Packages.djmail
-- python313Packages.djmail.dist
-- python313Packages.dvc-hdfs
-- python313Packages.dvc-hdfs.dist
-- python313Packages.dvc-task
-- python313Packages.dvc-task.dist
-- python313Packages.dvclive
-- python313Packages.dvclive.dist
-- python313Packages.flower
-- python313Packages.flower.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.opentelemetry-instrumentation-celery
-- python313Packages.opentelemetry-instrumentation-celery.dist
-- python313Packages.swh-scheduler
-- python313Packages.swh-scheduler.dist
-- python313Packages.tenant-schemas-celery
-- python313Packages.tenant-schemas-celery.dist
-- python314Packages.celery
-- python314Packages.celery-batches
-- python314Packages.celery-batches.dist
-- python314Packages.celery-redbeat
-- python314Packages.celery-redbeat.dist
-- python314Packages.celery-singleton
-- python314Packages.celery-singleton.dist
-- python314Packages.celery.dist
-- python314Packages.django-celery-beat
-- python314Packages.django-celery-beat.dist
-- python314Packages.django-celery-email
-- python314Packages.django-celery-email.dist
-- python314Packages.django-celery-results
-- python314Packages.django-celery-results.dist
-- python314Packages.django-filingcabinet
-- python314Packages.django-filingcabinet.dist
-- python314Packages.django-google-analytics-app
-- python314Packages.django-google-analytics-app.dist
-- python314Packages.django-health-check
-- python314Packages.django-health-check.dist
-- python314Packages.django-lasuite
-- python314Packages.django-lasuite.dist
-- python314Packages.django-raster
-- python314Packages.django-raster.dist
-- python314Packages.django-structlog
-- python314Packages.django-structlog.dist
-- python314Packages.djmail
-- python314Packages.djmail.dist
-- python314Packages.dvc
-- python314Packages.dvc-hdfs
-- python314Packages.dvc-hdfs.dist
-- python314Packages.dvc-task
-- python314Packages.dvc-task.dist
-- python314Packages.dvc.dist
-- python314Packages.dvclive
-- python314Packages.dvclive.dist
-- python314Packages.flower
-- python314Packages.flower.dist
-- python314Packages.mmcv
-- python314Packages.mmcv.dist
-- python314Packages.mmengine
-- python314Packages.mmengine.dist
-- python314Packages.opentelemetry-instrumentation-celery
-- python314Packages.opentelemetry-instrumentation-celery.dist
-- python314Packages.swh-scheduler
-- python314Packages.swh-scheduler.dist
-- python314Packages.tenant-schemas-celery
-- python314Packages.tenant-schemas-celery.dist
-- swh
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-Error logs: `aarch64-darwin`
-
-lasuite-docs
-<pre>    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1387, in _gcd_import
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1360, in _find_and_load
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1331, in _find_and_load_unlocked
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 919, in _load_unlocked
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 879, in _load_backward_compatible
-  File &quot;/nix/store/knj0jsbgjcs03f4x4s041iqhvb7dc2m9-python3.13-django-configurations-2.5.1/lib/python3.13/site-packages/configurations/importer.py&quot;, line 152, in load_module
-    self.spec.loader.exec_module(mod)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
-  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 1023, in exec_module
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 488, in _call_with_frames_removed
-  File &quot;/nix/var/nix/b/2yvrikzfz7j77gxm1nwc5ibn93/source/src/backend/impress/settings.py&quot;, line 1226, in &lt;module&gt;
-    class Production(Base):
-    ...&lt;95 lines&gt;...
-        }
-  File &quot;/nix/var/nix/b/2yvrikzfz7j77gxm1nwc5ibn93/source/src/backend/impress/settings.py&quot;, line 1241, in Production
-    gethostbyname(gethostname() + &#x27;.local&#x27;),
-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-socket.gaierror: [Errno 8] nodename nor servname provided, or not known</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/511214
+base-commit: 8c8c8dc85ede4126aee1ae7b727bf1576860fcf9
