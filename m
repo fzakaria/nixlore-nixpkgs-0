@@ -1,17 +1,29 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv-unwrapped: set `dontVersionCheck = true;` for darwin
-Date: Sat, 18 Apr 2026 17:07:49 +0000
-Message-ID: <508606.c4274185744@nixpkgs.nixlore.dev>
-In-Reply-To: <508606@nixpkgs.nixlore.dev>
-References: <508606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kmscon: 9.3.3 -> 9.3.4, nixos/kmscon: remove dependency on agetty
+Date: Sat, 18 Apr 2026 17:23:28 +0000
+Message-ID: <508807.rc3105547403@nixpkgs.nixlore.dev>
+In-Reply-To: <508807.patch.54f2c962004d@nixpkgs.nixlore.dev>
+References: <508807@nixpkgs.nixlore.dev> <508807.patch.54f2c962004d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508606#issuecomment-4274185744
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508807#discussion_r3105547403
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [hydra](https://hydra.nixos.org/build/326562749) seems to build mpv for aarch64-darwin without issue. is this a new issue, or some impurity (IIRC the nix build sandbox is weaker on darwin than on linux)?
+> diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
+> @@ -177,32 +186,28 @@ in
+> [...]
+> -        ];
+> -        fonts =
+> -          optional (cfg.fonts != null)
+> -            "font-name=${lib.concatMapStringsSep ", " (f: f.name) cfg.fonts}";
+> -        term = optional (cfg.term != null) "term=${cfg.term}";
+> -      in
+> -      lib.concatLines (xkb ++ render ++ fonts ++ term);
+> +    services.kmscon.extraConfig = lib.mkMerge (
 
-The sandbox is disabled for Darwin on Hydra.
+```suggestion
+    services.kmscon.extraConfig = lib.concatLines (
+```
