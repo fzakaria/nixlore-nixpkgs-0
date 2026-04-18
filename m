@@ -1,8 +1,8 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wasm-pack: 0.13.1 -> 0.14.0, adopt
-Date: Sat, 18 Apr 2026 19:04:33 +0000
-Message-ID: <511209.closed.1776539073@nixpkgs.nixlore.dev>
+Date: Sat, 18 Apr 2026 19:04:37 +0000
+Message-ID: <511209.reopened.1776539077@nixpkgs.nixlore.dev>
 In-Reply-To: <511209@nixpkgs.nixlore.dev>
 References: <511209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
