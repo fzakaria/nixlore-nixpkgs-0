@@ -1,31 +1,53 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "layzyoldman" <layzyoldman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghc914.hie-bios: fix eval
-Date: Sat, 18 Apr 2026 23:50:27 +0000
-Message-ID: <511269.patch.4d14bd2cfe7e@nixpkgs.nixlore.dev>
-In-Reply-To: <511269@nixpkgs.nixlore.dev>
-References: <511269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vesta-viewer: fix crash on File > Save/Export
+Date: Sat, 18 Apr 2026 23:55:39 +0000
+Message-ID: <511270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511269/commits/4d14bd2cfe7e9df62fc1fd10f762342e446ed447
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511270
+X-GitHub-Login: layzyoldman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## The Problem
+Running `journalctl -f` and VESTA yields
+```console
+nixos systemd[1532]: Started VESTA - VESTA.
+```
+When pressing `File > Save/Export` buttons, 
+```console
+nixos VESTA-gui[6483]: No GSettings schemas are installed on the system
+nixos kernel: traps: VESTA-gui[6483] trap int3 ip:7f8cc3fc116f sp:7ffdd0022150 error:0 in libglib-2.0.so.0.8600.3[6f16f,7f8cc3f75000+aa000] 
+nixos systemd-coredump[6649]: Process 6483 (VESTA gui) of user 1000 terminated abnormally with signal 5/TRAP, processing...
+```
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-index 833f7091c3de..1946ceb26a0c 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-@@ -82,7 +82,7 @@ with haskellLib;
- 
-   ghc-exactprint = doDistribute self.ghc-exactprint_1_14_0_0;
-   hedgehog = doDistribute self.hedgehog_1_7;
--  hie-bios = doDistribute (dontCheck self.hie-bios_0_18_0); # Tests access homeless-shelter.
-+  hie-bios = doDistribute (dontCheck self.hie-bios_0_19_0); # Tests access homeless-shelter.
-   lifted-async = doDistribute self.lifted-async_0_11_0;
-   parallel = doDistribute self.parallel_3_3_0_0;
-   tagged = doDistribute self.tagged_0_8_10;
+### The Cause
+When clicking any of the buttons, VESTA calls `GtkFileChooserDialog`, which instantiates a `GSettings` object (`org.gtk.Settings.FileChooser`). On NixOS, schemas are not at standard FHS paths, causing GLib to call `g_error()`, which invokes `G_BREAKPOINT()` and crashes.
+
+### The Fix
+Fixed by adding `wrapGAppsHook3` and `gsettings-desktop-schemas` to `buildInputs` so `XDG_DATA_DIRS` is correctly set to include the schema paths at runtime. Since `wrapGAppsHook3` changes `argv[0]`, resource files (`img/`, `*.ini`, `*.dat`) that VESTA resolves relative to `argv[0]` are additionally symlinked into `$out/bin/`.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511270
+base-commit: bf046f400f32ac7cea8de2b4d0e3f1e52b56d5d6
