@@ -1,28 +1,67 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.swcgeom: 0.21.2 -> 0.21.5
-Date: Sat, 18 Apr 2026 05:29:06 +0000
-Message-ID: <511078.c4272861110@nixpkgs.nixlore.dev>
-In-Reply-To: <511078@nixpkgs.nixlore.dev>
-References: <511078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.apache_datasketches: fix build with gcc15; update
+Date: Sat, 18 Apr 2026 05:30:12 +0000
+Message-ID: <511077.c4272865253@nixpkgs.nixlore.dev>
+In-Reply-To: <511077@nixpkgs.nixlore.dev>
+References: <511077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511078#issuecomment-4272861110
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511077#issuecomment-4272865253
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzx9 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: yzx9 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 511077`
+Commit: [`7ff1070b3d276762bc2c5dd848410b36a266d252`](https://github.com/NixOS/nixpkgs/commit/7ff1070b3d276762bc2c5dd848410b36a266d252) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ff1070b3d276762bc2c5dd848410b36a266d252..pull/511077/head))
+Merge: [`af85324508bcd9e22e4fbceb0aa9a0486e434735`](https://github.com/NixOS/nixpkgs/commit/af85324508bcd9e22e4fbceb0aa9a0486e434735)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24597470243
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.apache_datasketches
+- postgresql15Packages.apache_datasketches
+- postgresql16Packages.apache_datasketches
+- postgresqlPackages.apache_datasketches (postgresql17Packages.apache_datasketches)
+- postgresql18Packages.apache_datasketches
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.apache_datasketches
+- postgresql15Packages.apache_datasketches
+- postgresql16Packages.apache_datasketches
+- postgresqlPackages.apache_datasketches (postgresql17Packages.apache_datasketches)
+- postgresql18Packages.apache_datasketches
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.apache_datasketches
+- postgresql15Packages.apache_datasketches
+- postgresql16Packages.apache_datasketches
+- postgresqlPackages.apache_datasketches (postgresql17Packages.apache_datasketches)
+- postgresql18Packages.apache_datasketches
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.apache_datasketches
+- postgresql15Packages.apache_datasketches
+- postgresql16Packages.apache_datasketches
+- postgresqlPackages.apache_datasketches (postgresql17Packages.apache_datasketches)
+- postgresql18Packages.apache_datasketches
