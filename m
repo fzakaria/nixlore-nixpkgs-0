@@ -1,17 +1,25 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb-surrealkv: init at 2.6.1
-Date: Sat, 18 Apr 2026 19:47:33 +0000
-Message-ID: <510806.r4134976648@nixpkgs.nixlore.dev>
-In-Reply-To: <510806@nixpkgs.nixlore.dev>
-References: <510806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] types.attrList: init
+Date: Sat, 18 Apr 2026 19:55:18 +0000
+Message-ID: <510698.rc3105742349@nixpkgs.nixlore.dev>
+In-Reply-To: <510698.rc3105535788@nixpkgs.nixlore.dev>
+References: <510698@nixpkgs.nixlore.dev> <510698.rc3105535788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510806#pullrequestreview-4134976648
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510698#discussion_r3105742349
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good thank you.
+> diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+> @@ -494,6 +494,23 @@ Composed types are types that take a type as parameter. `listOf
+> 
+>        Displays the option as `foo.<id>` in the manual.
+> 
+> +`types.attrList` *`t`*
+> +
+> +:   An ordered list of single-attribute attribute sets, where each value is of *`t`* type.
+> +    The output is always `[ { name1 = value1; } { name2 = value2; } ... ]`.
 
-I just have some requests for comments.
+probably lossy attrs by default and exfiltrate list through valueMeta sounds like the nicest tradeoff?
