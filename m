@@ -1,84 +1,76 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] test/dotnet: add cross-target test
-Date: Sat, 18 Apr 2026 16:21:54 +0000
-Message-ID: <511181.patch.2a890f7d8f06@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] dotnet-sdk_{10,11}: provide $out/bin/dnx
+Date: Sat, 18 Apr 2026 16:21:55 +0000
+Message-ID: <511181.patch.128f8c2eb9cb@nixpkgs.nixlore.dev>
 In-Reply-To: <511181@nixpkgs.nixlore.dev>
 References: <511181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511181/commits/2a890f7d8f060f21f4ec59f9113851751bb3b468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511181/commits/128f8c2eb9cbfc0266d7693869f7e3e4355a63ed
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 37b5be744fee04976801cb0cf98ca05f88186bf2)
+Fixes: #477657
+(cherry picked from commit f2f375833c5dccefbbe5412180da75d4d48450de)
 ---
- pkgs/test/dotnet/cross-target/default.nix | 47 +++++++++++++++++++++++
- pkgs/test/dotnet/default.nix              |  1 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/test/dotnet/cross-target/default.nix
+ .../development/compilers/dotnet/binary/build-dotnet.nix | 5 +++++
+ pkgs/development/compilers/dotnet/combine-packages.nix   | 9 ++++++---
+ pkgs/development/compilers/dotnet/source/packages.nix    | 5 +++++
+ 3 files changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/test/dotnet/cross-target/default.nix b/pkgs/test/dotnet/cross-target/default.nix
-new file mode 100644
-index 000000000000..be1595d27216
---- /dev/null
-+++ b/pkgs/test/dotnet/cross-target/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  dotnet-sdk,
-+  dotnetCorePackages,
-+  stdenv,
-+}:
-+
-+let
-+  sdks = {
-+    inherit (dotnetCorePackages)
-+      sdk_10_0
-+      sdk_9_0
-+      sdk_8_0
-+      ;
-+  };
-+
-+  mkTest =
-+    dotnet-sdk_target:
-+
-+    stdenv.mkDerivation {
-+      name = "dotnet-cross-target-${dotnet-sdk_target.version}-test";
-+
-+      nativeBuildInputs = [
-+        (dotnetCorePackages.combinePackages [
-+          dotnet-sdk
-+          dotnet-sdk_target
-+        ])
-+      ]
-+      ++ dotnet-sdk_target.packages;
-+
-+      unpackPhase = ''
-+        runHook preUnpack
-+        mkdir test
-+        cd test
-+        ${dotnet-sdk_target}/bin/dotnet new console --no-restore
-+        runHook postUnpack
-+      '';
-+
-+      installPhase = ''
-+        runHook preInstall
-+        dotnet run > $out
-+        runHook postInstall
-+      '';
-+    };
-+
-+in
-+lib.recurseIntoAttrs (lib.mapAttrs (_: mkTest) sdks)
-diff --git a/pkgs/test/dotnet/default.nix b/pkgs/test/dotnet/default.nix
-index 601cf5c15e4e..6191ea5c5c3d 100644
---- a/pkgs/test/dotnet/default.nix
-+++ b/pkgs/test/dotnet/default.nix
-@@ -6,4 +6,5 @@
-   structured-attrs = lib.recurseIntoAttrs (callPackage ./structured-attrs { });
-   final-attrs = lib.recurseIntoAttrs (callPackage ./final-attrs { });
-   nuget-deps = lib.recurseIntoAttrs (callPackage ./nuget-deps { });
-+  cross-target = callPackage ./cross-target { };
- }
+diff --git a/pkgs/development/compilers/dotnet/binary/build-dotnet.nix b/pkgs/development/compilers/dotnet/binary/build-dotnet.nix
+index 3f023ff70757..b6c9165ae996 100644
+--- a/pkgs/development/compilers/dotnet/binary/build-dotnet.nix
++++ b/pkgs/development/compilers/dotnet/binary/build-dotnet.nix
+@@ -159,6 +159,11 @@ mkWrapper type (
+ 
+       mkdir -p $out/bin
+       ln -s $out/share/dotnet/dotnet $out/bin/dotnet
++    ''
++    + lib.optionalString (type == "sdk" && lib.versionAtLeast version "10") ''
++      ln -s "$out"/share/dotnet/dnx "$out"/bin/dnx
++    ''
++    + ''
+ 
+       runHook postInstall
+     '';
+diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
+index 1b08615b56e8..ef57378cda57 100644
+--- a/pkgs/development/compilers/dotnet/combine-packages.nix
++++ b/pkgs/development/compilers/dotnet/combine-packages.nix
+@@ -36,11 +36,14 @@ mkWrapper "sdk" (
+     ignoreCollisions = true;
+     nativeBuildInputs = [ makeWrapper ];
+     postBuild = ''
+-      mkdir -p "$out"/share/dotnet
+-      cp "${cli}"/share/dotnet/dotnet $out/share/dotnet
++      mkdir -p "$out"/bin "$out"/share/dotnet
+       cp -R "${cli}"/nix-support "$out"/
+-      mkdir "$out"/bin
++      cp "${cli}"/share/dotnet/dotnet $out/share/dotnet
+       ln -s "$out"/share/dotnet/dotnet "$out"/bin/dotnet
++      if [[ -e "${cli}"/share/dotnet/dnx ]]; then
++        cp "${cli}"/share/dotnet/dnx $out/share/dotnet
++        ln -s "$out"/share/dotnet/dnx "$out"/bin/dnx
++      fi
+     ''
+     + lib.optionalString (cli ? man) ''
+       ln -s ${cli.man} $man
+diff --git a/pkgs/development/compilers/dotnet/source/packages.nix b/pkgs/development/compilers/dotnet/source/packages.nix
+index 151391b0b29c..be0b7751e28a 100644
+--- a/pkgs/development/compilers/dotnet/source/packages.nix
++++ b/pkgs/development/compilers/dotnet/source/packages.nix
+@@ -148,6 +148,11 @@ let
+       chmod +w "$out"/share/dotnet
+       mkdir "$out"/bin
+       ln -s "$out"/share/dotnet/dotnet "$out"/bin/dotnet
++    ''
++    + lib.optionalString (lib.versionAtLeast sdkVersion "10") ''
++      ln -s "$out"/share/dotnet/dnx "$out"/bin/dnx
++    ''
++    + ''
+ 
+       mkdir -p "$artifacts"
+       cp -r "$src"/lib/Private.SourceBuilt.Artifacts.*.${targetRid}/* "$artifacts"/
