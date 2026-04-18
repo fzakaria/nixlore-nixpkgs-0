@@ -1,12 +1,12 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atasm: 1.29 -> 1.30
-Date: Sat, 18 Apr 2026 16:22:05 +0000
-Message-ID: <503351.c4274095068@nixpkgs.nixlore.dev>
-In-Reply-To: <503351@nixpkgs.nixlore.dev>
-References: <503351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdo: 2.5.1 -> 2.6.0
+Date: Sat, 18 Apr 2026 16:23:23 +0000
+Message-ID: <503418.c4274097070@nixpkgs.nixlore.dev>
+In-Reply-To: <503418@nixpkgs.nixlore.dev>
+References: <503418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503351#issuecomment-4274095068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503418#issuecomment-4274097070
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 503351`
-Commit: `4e2b28433ab3f9e3c20870f0251fd1c55b4c3ea0`
+Command: `nixpkgs-review pr 503418`
+Commit: `510109d2b32f0c01a9545a52dcbd7f2f322f05db`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- atasm
+- cdo
