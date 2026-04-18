@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victorialogs: 1.49.0 -> 1.50.0
-Date: Sat, 18 Apr 2026 17:39:19 +0000
-Message-ID: <511192.patch.11d6f4f0fc43@nixpkgs.nixlore.dev>
-In-Reply-To: <511192@nixpkgs.nixlore.dev>
-References: <511192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libiconvReal: make default on Darwin
+Date: Sat, 18 Apr 2026 17:40:35 +0000
+Message-ID: <511070.c4274237932@nixpkgs.nixlore.dev>
+In-Reply-To: <511070@nixpkgs.nixlore.dev>
+References: <511070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511192/commits/11d6f4f0fc43930f0d6a4549b63e0cb73df8cd62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511070#issuecomment-4274237932
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/victorialogs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In terms of testing, I’m using the following command. The only failure I have is nodejs-slim, which appears to be unrelated. It’s having issues with OpenSSL 3.6 and some other things. Previously known problematic builds like Git and libarchive, which failed due to requiring the UTF-8-MAC codec, build fine.
 
-diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
-index 2be5a759e54a..38882d5b46b1 100644
---- a/pkgs/by-name/vi/victorialogs/package.nix
-+++ b/pkgs/by-name/vi/victorialogs/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "VictoriaLogs";
--  version = "1.49.0";
-+  version = "1.50.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaLogs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7qpI9EjHh5XddXXx4QuGt+h5Rwcj6Me+mpZDbnCGbio=";
-+    hash = "sha256-hlRHTTwGPXAMVscIeHxac7KCNWEdBy7WS/KbxwMTl7w=";
-   };
- 
-   vendorHash = null;
+```shell
+$ nix build -f . darwin.{AvailabilityVersions,DarwinTools,ICU,IOKitTools,adv_cmds,basic_cmds,binutils,binutils-unwrapped,binutilsDualAs,binutilsDualAs-unwrapped,binutilsNoLibc,bootstrap_cmds,copyfile,developer_cmds,diskdev_cmds,doc_cmds,dyld,file_cmds,libcxx,libffi,libiconv,libpcap,libresolv,libsbuf,libunwind,libutil,locale,lsusb,mail_cmds,misc_cmds,network_cmds,patch_cmds,ps,remote_cmds,removefile,shell_cmds,signingUtils,sigtool,system_cmds,text_cmds,top,trash,xattr} libunistring man-db dotnet-sdk_10 vulkan-caps-viewer mpv
+```
