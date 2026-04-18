@@ -1,17 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] weblate: 5.16.2 -> 5.17
-Date: Sat, 18 Apr 2026 21:02:26 +0000
-Message-ID: <510728.r4135083270@nixpkgs.nixlore.dev>
-In-Reply-To: <510728@nixpkgs.nixlore.dev>
-References: <510728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage_2: 2.2.0 -> 2.3.0
+Date: Sat, 18 Apr 2026 21:07:00 +0000
+Message-ID: <510680.rc3105835176@nixpkgs.nixlore.dev>
+In-Reply-To: <510680.patch.1339fb9d7de2@nixpkgs.nixlore.dev>
+References: <510680@nixpkgs.nixlore.dev> <510680.patch.1339fb9d7de2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510728#pullrequestreview-4135083270
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510680#discussion_r3105835176
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
+> @@ -64,6 +67,13 @@ let
+>          "telemetry-otlp"
+>        ];
+>  
+> +      postInstall = lib.optionalString (lib.versionAtLeast version "2.3.0") ''
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+      postInstall = lib.optionalString ((lib.versionAtLeast version "2.3.0") and (stdenv.buildPlatform.canExecute stdenv.hostPlatform)) ''
+```
+
+So cross builds won't fail.
