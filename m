@@ -1,34 +1,48 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/44] darwin.ICU: 76104.4 -> 76142.3.1.1
-Date: Sat, 18 Apr 2026 19:02:12 +0000
-Message-ID: <511211.patch.d92e10712536@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/44] darwin.libiconv: 109.100.2 -> 113
+Date: Sat, 18 Apr 2026 19:02:13 +0000
+Message-ID: <511211.patch.23bc365e6114@nixpkgs.nixlore.dev>
 In-Reply-To: <511211@nixpkgs.nixlore.dev>
 References: <511211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/d92e10712536f0c7cf653c65056da2c2c13a1d4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/23bc365e6114e32f59fbcdc13d09e864655870ba
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/apple-oss-distributions/ICU/compare/ICU-76104.4...ICU-76142.3.1.1
+https://github.com/apple-oss-distributions/libiconv/compare/libiconv-109.100.2...libiconv-113
 ---
- pkgs/os-specific/darwin/sourceRelease/versions.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/darwin/by-name/li/libiconv/package.nix | 2 +-
+ pkgs/os-specific/darwin/sourceRelease/versions.json     | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
+diff --git a/pkgs/os-specific/darwin/by-name/li/libiconv/package.nix b/pkgs/os-specific/darwin/by-name/li/libiconv/package.nix
+index be9b1e32d6d3..2a7a43b65662 100644
+--- a/pkgs/os-specific/darwin/by-name/li/libiconv/package.nix
++++ b/pkgs/os-specific/darwin/by-name/li/libiconv/package.nix
+@@ -18,7 +18,7 @@ mkAppleDerivation (finalAttrs: {
+     "dev"
+   ];
+ 
+-  xcodeHash = "sha256-IiTqhEJIZ8JYjlpBS7ITwYlp8ndU6cehus9TIr+5LYM=";
++  xcodeHash = "sha256-fg5N+TcpyRnAf2ZKFEL0iJRy+QGs++Jmt6M3SV3oyfU=";
+ 
+   patches = [
+     # Use gperf to implement module loading statically by looking up the module functions in the static binary.
 diff --git a/pkgs/os-specific/darwin/sourceRelease/versions.json b/pkgs/os-specific/darwin/sourceRelease/versions.json
-index d5193de49a34..f6da22c54d6f 100644
+index f6da22c54d6f..44d9d9ccd4ca 100644
 --- a/pkgs/os-specific/darwin/sourceRelease/versions.json
 +++ b/pkgs/os-specific/darwin/sourceRelease/versions.json
-@@ -16,8 +16,8 @@
-     "version": "88"
+@@ -196,8 +196,8 @@
+     "version": "40"
    },
-   "ICU": {
--    "hash": "sha256-dIgrTjHcQm8dy2Ku5wNIHuPjHfoV+48TM0PNDDn6ZPk=",
--    "version": "76104.4"
-+    "hash": "sha256-qtv+IUEjdY5I87wDEIO9cWFAh1WmnIDVIzIyyL9NTd8=",
-+    "version": "76142.3.1.1"
+   "libiconv": {
+-    "hash": "sha256-50DC6LePtvdAh9FLa/esiwCUmYDxKofN6hCiv9+dmgQ=",
+-    "version": "109.100.2"
++    "hash": "sha256-MboAwJvpO0ix7XsAuKUUxipv8ecxD2OjDgD5bQbygr8=",
++    "version": "113"
    },
-   "IOAudioFamily": {
-     "hash": "sha256-A3iiAjjP29VdjMj40tLS5Q/ni4qeh9bBpnmNzeG2pIY=",
+   "libmalloc": {
+     "hash": "sha256-FYWPf6UwDfmWtde2xW1EuBfygv43bvzGncKEMUHY3Qc=",
