@@ -1,76 +1,48 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] dotnet: remove unused deps
-Date: Sat, 18 Apr 2026 16:21:48 +0000
-Message-ID: <511181.patch.7f6f0da13e8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] dotnetCorePackages.sdk_10_0-source: use 2xx sdk
+Date: Sat, 18 Apr 2026 16:21:49 +0000
+Message-ID: <511181.patch.887f54875e63@nixpkgs.nixlore.dev>
 In-Reply-To: <511181@nixpkgs.nixlore.dev>
 References: <511181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511181/commits/7f6f0da13e8a1176495d7573f1d22506d13cbeec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511181/commits/887f54875e63abe05378ab910b7623796db9469e
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3676eaa626fdc813216563efa40d67b75407da3e)
----
- .../compilers/dotnet/10.0.2xx/deps.json       | 50 -------------------
- 1 file changed, 50 deletions(-)
- delete mode 100644 pkgs/development/compilers/dotnet/10.0.2xx/deps.json
+A source-built 2xx sdk was added, but this alias wasn't using it.
 
-diff --git a/pkgs/development/compilers/dotnet/10.0.2xx/deps.json b/pkgs/development/compilers/dotnet/10.0.2xx/deps.json
-deleted file mode 100644
-index 47edd6704841..000000000000
---- a/pkgs/development/compilers/dotnet/10.0.2xx/deps.json
-+++ /dev/null
-@@ -1,50 +0,0 @@
--[
--  {
--    "pname": "runtime.linux-arm64.Microsoft.NETCore.ILAsm",
--    "sha256": "2d05f263c9d00515353512119bbf9214bb96c49152a1876bf6b6cf301430cc10",
--    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/45bacae2-5efb-47c8-91e5-8ec20c22b4f8/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ilasm/10.0.2/runtime.linux-arm64.microsoft.netcore.ilasm.10.0.2.nupkg",
--    "version": "10.0.2"
--  },
--  {
--    "pname": "runtime.linux-arm64.Microsoft.NETCore.ILDAsm",
--    "sha256": "c37d0c06eb8c38ef8a79077fbe7d681c6c5eb5229675442350ce6b0a7808ffbb",
--    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/45bacae2-5efb-47c8-91e5-8ec20c22b4f8/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ildasm/10.0.2/runtime.linux-arm64.microsoft.netcore.ildasm.10.0.2.nupkg",
--    "version": "10.0.2"
--  },
--  {
--    "hash": "sha256-8dFRfjOwAAws++tGYgK+XdRW4X/C9n6P7TOKQ3yDPqI=",
--    "pname": "runtime.linux-x64.Microsoft.NETCore.ILAsm",
--    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/45bacae2-5efb-47c8-91e5-8ec20c22b4f8/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ilasm/10.0.2/runtime.linux-x64.microsoft.netcore.ilasm.10.0.2.nupkg",
--    "version": "10.0.2"
--  },
--  {
--    "hash": "sha256-k/8nXEKjeNkO/VrYUXha1n6iX6arVvQiFAOkMje0Lr4=",
--    "pname": "runtime.linux-x64.Microsoft.NETCore.ILDAsm",
--    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/45bacae2-5efb-47c8-91e5-8ec20c22b4f8/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ildasm/10.0.2/runtime.linux-x64.microsoft.netcore.ildasm.10.0.2.nupkg",
--    "version": "10.0.2"
--  },
--  {
--    "pname": "runtime.osx-arm64.Microsoft.NETCore.ILAsm",
--    "sha256": "af02db81c6de5d7f880d95e49837eca2ca8d1d1b760dc55cf6634152fd74b790",
--    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/45bacae2-5efb-47c8-91e5-8ec20c22b4f8/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ilasm/10.0.2/runtime.osx-arm64.microsoft.netcore.ilasm.10.0.2.nupkg",
--    "version": "10.0.2"
--  },
--  {
--    "pname": "runtime.osx-arm64.Microsoft.NETCore.ILDAsm",
--    "sha256": "5802fdb7301f4275890338111e3e829bf6fc5b52116c11490d20292bcecade7f",
--    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/45bacae2-5efb-47c8-91e5-8ec20c22b4f8/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ildasm/10.0.2/runtime.osx-arm64.microsoft.netcore.ildasm.10.0.2.nupkg",
--    "version": "10.0.2"
--  },
--  {
--    "pname": "runtime.osx-x64.Microsoft.NETCore.ILAsm",
--    "sha256": "50adf08fcd63413d5d49cd9263f0259d591091c8eca058a6e0633a79a40e47bb",
--    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/45bacae2-5efb-47c8-91e5-8ec20c22b4f8/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ilasm/10.0.2/runtime.osx-x64.microsoft.netcore.ilasm.10.0.2.nupkg",
--    "version": "10.0.2"
--  },
--  {
--    "pname": "runtime.osx-x64.Microsoft.NETCore.ILDAsm",
--    "sha256": "cf31dd5d9293de4c83cea8821d7dc2ea514a8a24a3d6b5c1fdd25d1e4b41aff3",
--    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/45bacae2-5efb-47c8-91e5-8ec20c22b4f8/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ildasm/10.0.2/runtime.osx-x64.microsoft.netcore.ildasm.10.0.2.nupkg",
--    "version": "10.0.2"
--  }
--]
+(cherry picked from commit 3a881b7301f668e4d2970261271cf79e23208207)
+---
+ pkgs/development/compilers/dotnet/10.0.2xx/default.nix | 2 +-
+ pkgs/development/compilers/dotnet/default.nix          | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/dotnet/10.0.2xx/default.nix b/pkgs/development/compilers/dotnet/10.0.2xx/default.nix
+index 1cb184e6f305..a47eb409fccb 100644
+--- a/pkgs/development/compilers/dotnet/10.0.2xx/default.nix
++++ b/pkgs/development/compilers/dotnet/10.0.2xx/default.nix
+@@ -5,7 +5,7 @@
+ callPackage ../dotnet.nix {
+   releaseManifestFile = ./release.json;
+   releaseInfoFile = ./release-info.json;
+-  bootstrapSdk = dotnetCorePackages.sdk_10_0_1xx;
++  bootstrapSdk = dotnetCorePackages.dotnet_10.sdk;
+   depsFile = ./deps.json;
+   fallbackTargetPackages = dotnetCorePackages.sdk_10_0_2xx-bin.targetPackages;
+ }
+diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+index b700c3bb1ad8..ab80554a81ca 100644
+--- a/pkgs/development/compilers/dotnet/default.nix
++++ b/pkgs/development/compilers/dotnet/default.nix
+@@ -187,7 +187,7 @@ pkgs
+   sdk_8_0-source = if !pkgs.dotnet_8.vmr.meta.broken then pkgs.dotnet_8.sdk else pkgs.sdk_8_0_1xx-bin;
+   sdk_9_0-source = if !pkgs.dotnet_9.vmr.meta.broken then pkgs.dotnet_9.sdk else pkgs.sdk_9_0_1xx-bin;
+   sdk_10_0-source =
+-    if !pkgs.dotnet_10.vmr.meta.broken then pkgs.dotnet_10.sdk else pkgs.sdk_10_0_1xx-bin;
++    if !pkgs.dotnet_10.vmr.meta.broken then pkgs.dotnet_10_0_2xx.sdk else pkgs.sdk_10_0_2xx-bin;
+   sdk_11_0-source =
+     if !pkgs.dotnet_11.vmr.meta.broken then pkgs.dotnet_11.sdk else pkgs.sdk_11_0_1xx-bin;
+   runtime_8_0 = sdk_8_0.runtime;
