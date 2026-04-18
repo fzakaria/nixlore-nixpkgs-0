@@ -1,109 +1,175 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] quadprogpp: set __structuredAttrs and strictDeps
-Date: Sat, 18 Apr 2026 15:26:11 +0000
-Message-ID: <511169.c4273997247@nixpkgs.nixlore.dev>
-In-Reply-To: <511169@nixpkgs.nixlore.dev>
-References: <511169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: use `desktopItems` (plural) instead of `desktopItem`
+Date: Sat, 18 Apr 2026 15:32:56 +0000
+Message-ID: <511149.c4274008073@nixpkgs.nixlore.dev>
+In-Reply-To: <511149@nixpkgs.nixlore.dev>
+References: <511149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511169#issuecomment-4273997247
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511149#issuecomment-4274008073
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 511169`
-Commit: [`ed69ea457f411856748b95bd84b321f88696398a`](https://github.com/NixOS/nixpkgs/commit/ed69ea457f411856748b95bd84b321f88696398a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed69ea457f411856748b95bd84b321f88696398a..pull/511169/head))
-Merge: [`cc35fbf95856e4ab99a88b5fafec55ee6131f0cc`](https://github.com/NixOS/nixpkgs/commit/cc35fbf95856e4ab99a88b5fafec55ee6131f0cc)
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/24607696159
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-511169-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/yv48jz5055g90drvmdiijhqqnawj5vcf-hmatrix-quadprogpp-0.4.0.0 \
-  /nix/store/7v6jh6abw168zgspc51qwnli72ayglv4-hmatrix-quadprogpp-0.4.0.0-doc \
-  /nix/store/jwz5nygnkl5r0lp8nx0ms5yhzmb5sa4z-quadprogpp-1.2.2-unstable-2025-12-03
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-511169-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/lsns4vvm5lz3ls1cdadiwrlfk3mqa4c6-hmatrix-quadprogpp-0.4.0.0 \
-  /nix/store/ijqrhr8jpijbxdnyjanfmgv6mlbg10jc-hmatrix-quadprogpp-0.4.0.0-doc \
-  /nix/store/wbzvi71b69dzi6x1ax2g1yzzsbcjarw3-quadprogpp-1.2.2-unstable-2025-12-03
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-511169-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/icksxrgwdr2bm989v37ngzsliqq9dw5p-hmatrix-quadprogpp-0.4.0.0 \
-  /nix/store/h9c2523cxkkdi18n2anyhjl70098vwrb-hmatrix-quadprogpp-0.4.0.0-doc \
-  /nix/store/n08dd8s4vm4c824z71dbsk966vdd6l6x-quadprogpp-1.2.2-unstable-2025-12-03
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-511169-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/xzphnyppj6q7cv3dycqkz426vs5j57gv-hmatrix-quadprogpp-0.4.0.0 \
-  /nix/store/0krqvckpcp63dq75bpfh1fv3qc6ahw1c-hmatrix-quadprogpp-0.4.0.0-doc \
-  /nix/store/n07yzz3g5fkzpjxxhd3qhp8vc6q5h0ls-quadprogpp-1.2.2-unstable-2025-12-03
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- haskellPackages.hmatrix-quadprogpp
-- haskellPackages.hmatrix-quadprogpp.doc
-- quadprogpp
+Command: `nixpkgs-review pr 511149`
+Commit: `89fa32a87e6dc29267379fe18fb207ab7930ff53`
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :fast_forward: 1 package marked as broken and skipped:
 
-- haskellPackages.hmatrix-quadprogpp
-- haskellPackages.hmatrix-quadprogpp.doc
-- quadprogpp
+- hdfview
+
+  :x: 1 package failed to build:
+
+- tome2 (fails on master too)
+
+  :white_check_mark: 114 packages built:
+
+- ahk_x11
+- alephone-apotheosis-x
+- alephone-durandal
+- alephone-eternal
+- alephone-evil
+- alephone-infinity
+- alephone-marathon
+- alephone-pathways-into-darkness
+- alephone-pheonix
+- alephone-red
+- alephone-rubicon-x
+- alephone-yuge
+- apotris
+- avocode
+- beneath-a-steel-sky
+- blackvoxel
+- broken-sword-25
+- ccemux
+- charles
+- charles3
+- charles4
+- cyberchef
+- deadlock-mod-manager
+- drascula-the-vampire-strikes-back
+- dreamweb
+- duckmarines
+- fastqc
+- filen-desktop
+- flight-of-the-amazon-queen
+- freenukum
+- ganttproject-bin
+- geogebra
+- geogebra6
+- ghidra-bin
+- go-hass-agent
+- golden-cheetah
+- groove
+- hottext
+- isabelle
+- isabelle-components.isabelle-linter
+- jameica
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea
+- jetbrains.idea-oss
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm
+- jetbrains.pycharm-oss
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+- jmol
+- jpexs
+- keepass
+- leo-editor
+- linyaps
+- lure-of-the-temptress
+- lyrebird
+- maelstrom
+- michabo
+- minion
+- mission-planner
+- mlterm
+- mlterm-wayland
+- monero-gui
+- mrrescue
+- netron
+- nixpkgs-manual
+- obsidian
+- onyx
+- onyx.debug
+- onyx.pubcache
+- open-ecard
+- outfly
+- psst
+- pymol
+- pymol.dist
+- qpaeq
+- roomeqwizard
+- rxvt-unicode
+- rxvt-unicode-emoji
+- rxvt-unicode-unwrapped
+- rxvt-unicode-unwrapped-emoji
+- rxvt-unicode-unwrapped-emoji.terminfo
+- rxvt-unicode-unwrapped.terminfo
+- samplebrain
+- scid-vs-pc
+- smartgit
+- smartsynchronize
+- snowemu
+- speed-dreams
+- squirrel-sql
+- stretchly
+- styluslabs-write-bin
+- super-slicer (super-slicer-latest)
+- super-slicer-beta
+- super-slicer-beta.debug
+- super-slicer.debug (super-slicer-latest.debug)
+- swingsane
+- techmino
+- tensor
+- tlaps
+- vikunja-desktop
+- visualvm
+- wayst
+- wheelwizard
+- wivrn
+- xnviewmp
+- zepp-simulator
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 3 packages built:
+Error logs: `aarch64-linux`
 
-- haskellPackages.hmatrix-quadprogpp
-- haskellPackages.hmatrix-quadprogpp.doc
-- quadprogpp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- haskellPackages.hmatrix-quadprogpp
-- haskellPackages.hmatrix-quadprogpp.doc
-- quadprogpp
+tome2
+<pre>/build/source/src/spells2.cc:4441:17: note: here
+ 4441 |                 case 24:
+      |                 ^~~~
+/build/source/src/files.cc: In function &#x27;errr file_character(const char*)&#x27;:
+/build/source/src/files.cc:2534:57: warning: &#x27;%s&#x27; directive writing up to 1023 bytes into a region of size 138 [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wformat-overflow-Wformat-overflow=8;;]
+ 2534 |                 sprintf(out_val, &quot;Replace existing file %s? &quot;, buf);
+      |                                                         ^~     ~~~
+make[2]: *** [src/CMakeFiles/game.dir/build.make:1381: src/CMakeFiles/game.dir/squeltch.cc.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+In function &#x27;int sprintf(char*, const char*, ...)&#x27;,
+    inlined from &#x27;errr file_character(const char*)&#x27; at /build/source/src/files.cc:2534:10:
+/nix/store/af6wnwc917nc0625cswwrx490nqp6q6l-glibc-2.42-51-dev/include/bits/stdio2.h:30:34: note: &#x27;__builtin___sprintf_chk&#x27; output between 25 and 1048 bytes into a destination of size 160
+   30 |   return __builtin___sprintf_chk (__s, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   31 |                                   __glibc_objsize (__s), __fmt,
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   32 |                                   __va_arg_pack ());
+      |                                   ~~~~~~~~~~~~~~~~~
+make[1]: *** [CMakeFiles/Makefile2:201: src/CMakeFiles/game.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2</pre>
