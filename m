@@ -1,48 +1,52 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evcc: 0.304.3 -> 0.305.0
-Date: Sat, 18 Apr 2026 13:18:59 +0000
-Message-ID: <511151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evcc: 0.304.3 -> 0.305.0
+Date: Sat, 18 Apr 2026 13:19:00 +0000
+Message-ID: <511151.patch.5c9b038ead41@nixpkgs.nixlore.dev>
+In-Reply-To: <511151@nixpkgs.nixlore.dev>
+References: <511151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511151/commits/5c9b038ead41eac176854c48c2daaa48a7b6a783
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/evcc-io/evcc/releases/tag/0.305.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511151
-base-commit: 9ba1b4e7b2d39ae6bd2a318f7214cca9fef9d94e
+ pkgs/by-name/ev/evcc/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
+index e771251c934d..bb545b65795a 100644
+--- a/pkgs/by-name/ev/evcc/package.nix
++++ b/pkgs/by-name/ev/evcc/package.nix
+@@ -17,16 +17,16 @@
+ }:
+ 
+ let
+-  version = "0.304.3";
++  version = "0.305.0";
+ 
+   src = fetchFromGitHub {
+     owner = "evcc-io";
+     repo = "evcc";
+     tag = version;
+-    hash = "sha256-JS9zRWuRx1Qaipw3XRh1nr4TnH44isEWWa4NwifNPgY=";
++    hash = "sha256-dkBYIgOEN0n8B4tluiOau436tXgZ1II6vIL61QfUyBg=";
+   };
+ 
+-  vendorHash = "sha256-mrfrF97wp6cPnvqLTBN+nJ2yOfsJ0e8GSH+uebxvOFk=";
++  vendorHash = "sha256-dQwbg1gTpDVnNGAN3scvohfsy2LCe4v9eGtNBVdZ1Hs=";
+ 
+   commonMeta = {
+     license = lib.licenses.mit;
+@@ -52,7 +52,7 @@ buildGo126Module rec {
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;
+-    hash = "sha256-5xphgrFXY7aTVMDTzmf9vKBBMuEHv7a0tV4yf7IfcZg=";
++    hash = "sha256-9txp8CgwWRDiNt9ulIpvaWg41N4lsvJ05AyVBT15ESM=";
+   };
+ 
+   nativeBuildInputs = [
