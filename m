@@ -1,17 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: reduce attrset merges in type constructors
-Date: Sat, 18 Apr 2026 10:35:38 +0000
-Message-ID: <510111.rc3105013188@nixpkgs.nixlore.dev>
-In-Reply-To: <510111@nixpkgs.nixlore.dev>
-References: <510111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: use configuration file instead of scattered env vars
+Date: Sat, 18 Apr 2026 10:41:52 +0000
+Message-ID: <510385.r4134199896@nixpkgs.nixlore.dev>
+In-Reply-To: <510385@nixpkgs.nixlore.dev>
+References: <510385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510111#discussion_r3105013188
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510385#pullrequestreview-4134199896
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
+Approved.
 
-This seems good. Could be a seperate PR, until we decide on the functor interface
+Reviewed-by: roberth <roberth@users.noreply.github.com>
