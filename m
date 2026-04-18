@@ -1,17 +1,27 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] xdg-user-dirs: re-enable xdg autostart
-Date: Sat, 18 Apr 2026 07:47:41 +0000
-Message-ID: <509635.r4133946025@nixpkgs.nixlore.dev>
-In-Reply-To: <509635@nixpkgs.nixlore.dev>
-References: <509635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems: fix incorrect CPU compatibility claims in isCompatible
+Date: Sat, 18 Apr 2026 07:54:11 +0000
+Message-ID: <509796.rc3104824217@nixpkgs.nixlore.dev>
+In-Reply-To: <509796.patch.34109687c785@nixpkgs.nixlore.dev>
+References: <509796@nixpkgs.nixlore.dev> <509796.patch.34109687c785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509635#pullrequestreview-4133946025
-X-GitHub-Login: iFreilicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509796#discussion_r3104824217
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+> @@ -449,19 +449,17 @@ rec {
+> [...]
+> +      (b == armv6l && isCompatible a armv7l)
+>  
+>        # ARMv7
+>        (b == armv7l && isCompatible a armv7a)
+>        (b == armv7l && isCompatible a armv7r)
+> -      (b == armv7l && isCompatible a armv7m)
+> +      (b == armv7m && isCompatible a armv7a)
+> +      (b == armv7m && isCompatible a armv7r)
 
-Reviewed-by: iFreilicht <iFreilicht@users.noreply.github.com>
+Is it correct that armv7l can't execute armv7m?
