@@ -1,15 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-checkpoint: 4.0.1 -> 4.0.2
-Date: Sat, 18 Apr 2026 17:54:33 +0000
-Message-ID: <508674.c4274260173@nixpkgs.nixlore.dev>
-In-Reply-To: <508674@nixpkgs.nixlore.dev>
-References: <508674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildUBOOT: allow overriding defconfig with extraConfig
+Date: Sat, 18 Apr 2026 18:11:09 +0000
+Message-ID: <508662.r4134870923@nixpkgs.nixlore.dev>
+In-Reply-To: <508662@nixpkgs.nixlore.dev>
+References: <508662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508674#issuecomment-4274260173
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508662#pullrequestreview-4134870923
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao this is good to be merged now.
+Approved.
+
+This aligns well with my thoughts on what the `extraConfig` parameter should do: allow the end user to add or override contents of the defconfig, and reap all the benefits of the potentially multiple other config options that would enable down the line. This makes the end-user side more terse
+
+Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
