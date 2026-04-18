@@ -1,48 +1,40 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] canfigger: update license
-Date: Sat, 18 Apr 2026 00:52:38 +0000
-Message-ID: <511051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] canfigger: update license
+Date: Sat, 18 Apr 2026 00:52:39 +0000
+Message-ID: <511051.patch.eed6d71f194a@nixpkgs.nixlore.dev>
+In-Reply-To: <511051@nixpkgs.nixlore.dev>
+References: <511051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511051/commits/eed6d71f194a1738fc145f1b651cbaa24023bdbd
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated the license to MIT and removed the meson build flags as per the author's comments here: https://github.com/NixOS/nixpkgs/pull/510935#issuecomment-4269998251
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511051
-base-commit: 025c852a89be820b3117f604c8ace42e9b4caa08
+ pkgs/by-name/ca/canfigger/package.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ca/canfigger/package.nix b/pkgs/by-name/ca/canfigger/package.nix
+index d297e907d70f..f7f6ad629a23 100644
+--- a/pkgs/by-name/ca/canfigger/package.nix
++++ b/pkgs/by-name/ca/canfigger/package.nix
+@@ -22,16 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+   ];
+ 
+-  # canfigger has asan and ubsan enabled by default, disable it here
+-  mesonFlags = [
+-    "-Dcanfigger:b_sanitize=none"
+-  ];
+-
+   meta = {
+     description = "Lightweight library designed to parse configuration files";
+     homepage = "https://github.com/andy5995/canfigger";
+     changelog = "https://github.com/andy5995/canfigger/blob/${finalAttrs.src.rev}/ChangeLog.txt";
+-    license = lib.licenses.gpl3Only;
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ iynaix ];
+     mainProgram = "canfigger";
+     platforms = lib.platforms.all;
