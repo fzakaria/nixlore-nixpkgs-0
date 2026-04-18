@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] rgx: 0.10.1 -> 0.10.2
-Date: Sat, 18 Apr 2026 17:50:50 +0000
-Message-ID: <508981.merged.1776534650@nixpkgs.nixlore.dev>
-In-Reply-To: <508981@nixpkgs.nixlore.dev>
-References: <508981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-checkpoint: 4.0.1 -> 4.0.2
+Date: Sat, 18 Apr 2026 17:54:11 +0000
+Message-ID: <508674.r4134849020@nixpkgs.nixlore.dev>
+In-Reply-To: <508674@nixpkgs.nixlore.dev>
+References: <508674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508981
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508674#pullrequestreview-4134849020
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 9da422d54e47f0b183614b11cf8241f9d4472100.
+Approved.
+
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
