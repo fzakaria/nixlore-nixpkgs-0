@@ -1,34 +1,32 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/44] darwin.PowerManagement: 1754.140.4 -> 1846.81.1
-Date: Sat, 18 Apr 2026 19:02:20 +0000
-Message-ID: <511211.patch.0c52d1c9c7ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/44] darwin.removefile: 81 -> 84
+Date: Sat, 18 Apr 2026 19:02:21 +0000
+Message-ID: <511211.patch.d055bafaafaf@nixpkgs.nixlore.dev>
 In-Reply-To: <511211@nixpkgs.nixlore.dev>
 References: <511211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/0c52d1c9c7ff0a5aacf1e0f343c41f7b64ffa7eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/d055bafaafaf5af18d7ceab68ea600e886848961
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/apple-oss-distributions/PowerManagement/compare/PowerManagement-1754.140.4...PowerManagement-1846.81.1
+https://github.com/apple-oss-distributions/removefile/compare/removefile-81...removefile-84
 ---
- pkgs/os-specific/darwin/sourceRelease/versions.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/darwin/sourceRelease/versions.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/darwin/sourceRelease/versions.json b/pkgs/os-specific/darwin/sourceRelease/versions.json
-index aabc1867e6fc..790a915f033b 100644
+index 790a915f033b..f1ddc4f78246 100644
 --- a/pkgs/os-specific/darwin/sourceRelease/versions.json
 +++ b/pkgs/os-specific/darwin/sourceRelease/versions.json
-@@ -116,8 +116,8 @@
-     "version": "146"
+@@ -257,7 +257,7 @@
    },
-   "PowerManagement": {
--    "hash": "sha256-ssg655SPT7gWnJWDaxambMKCopr+vLPYERW0IMKT0T8=",
--    "version": "1754.140.4"
-+    "hash": "sha256-KqpAUjwqENbx3qPxhkK6OFARjBGSMEpaGz5ozo9vtSY=",
-+    "version": "1846.81.1"
+   "removefile": {
+     "hash": "sha256-Z5UD0mk/s80CQB0PZWDzSl2JWXmnVmwUvlNb28+hR3k=",
+-    "version": "81"
++    "version": "84"
    },
-   "Security": {
-     "hash": "sha256-+Rt3+bwj7++u8Pm5V6QgIQUpugwcY2gjqkCWZ2xqGqw=",
+   "shell_cmds": {
+     "hash": "sha256-hoMssbZCrmzyJTgEAzOS4L7DhY9z/yXIcvHRhL6W5qc=",
