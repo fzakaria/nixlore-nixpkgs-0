@@ -1,22 +1,17 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gbenchmark: 1.9.4 -> 1.9.5; adopt
-Date: Sat, 18 Apr 2026 05:57:21 +0000
-Message-ID: <506375.r4133750367@nixpkgs.nixlore.dev>
-In-Reply-To: <506375@nixpkgs.nixlore.dev>
-References: <506375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mpm: init at 2026.3
+Date: Sat, 18 Apr 2026 09:35:35 +0000
+Message-ID: <506150.c4273345822@nixpkgs.nixlore.dev>
+In-Reply-To: <506150@nixpkgs.nixlore.dev>
+References: <506150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506375#pullrequestreview-4133750367
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#issuecomment-4273345822
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff lgtm and builds fine.
-I also checked that it remove the need for the postPatch in #511037, so ~300 rebuild without issues
-
-Thanks !
-
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6758
