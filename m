@@ -1,80 +1,164 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jetbrains.*: Wayland is not automatically detected
-Date: Sat, 18 Apr 2026 19:24:19 +0000
-Message-ID: <511213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.celery: remove pytest-xdist due to hangs w/o sandbox
+Date: Sat, 18 Apr 2026 19:24:28 +0000
+Message-ID: <511212.c4274409751@nixpkgs.nixlore.dev>
+In-Reply-To: <511212@nixpkgs.nixlore.dev>
+References: <511212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511213
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511212#issuecomment-4274409751
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-unstable
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
+Command: `nixpkgs-review pr 511212`
+Commit: `aea5a220e79949d97899cd5411de2639f6f91e83`
 
- JetBrains IDEs in versions 2026.1+ are supposed to auto-detect Wayland and use it if detected.
-On NixOS this fails - Wayland is not detected even if the session is running a Wayland compositor and the IDE falls back to Xorg (XWayland).
+---
+### `aarch64-darwin`
 
-See: https://github.com/NixOS/nixpkgs/pull/506162#issuecomment-4205043391
+  :x: 2 packages failed to build:
 
-### Steps to reproduce
+- lasuite-docs
+- lasuite-docs.dist
 
-Start any of the IDEs and check if they are running via XWayland.
+  :white_check_mark: 107 packages built:
 
-### Expected behaviour
-
-The IDEs run "natively" when Wayland is running.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.19.7, NixOS, 25.11 (Xantusia), 25.11.20260320.812b398`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `"nixos-25.11, nixos-unstable"`
- - nixpkgs: `/nix/store/8ggk1060asqg0dl17gbysd9zknlzhjca-source`
-
-
-### Notify maintainers
-
-myself :)
+- dvc (python313Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python313Packages.dvc.dist)
+- froide-govplan
+- froide-govplan.dist
+- lasuite-meet
+- lasuite-meet.dist
+- mediagoblin
+- mediagoblin.dist
+- paperless-ngx
+- paperless-ngx.dist
+- python313Packages.celery
+- python313Packages.celery-batches
+- python313Packages.celery-batches.dist
+- python313Packages.celery-redbeat
+- python313Packages.celery-redbeat.dist
+- python313Packages.celery-singleton
+- python313Packages.celery-singleton.dist
+- python313Packages.celery.dist
+- python313Packages.django-celery-beat
+- python313Packages.django-celery-beat.dist
+- python313Packages.django-celery-email
+- python313Packages.django-celery-email.dist
+- python313Packages.django-celery-results
+- python313Packages.django-celery-results.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.django-google-analytics-app
+- python313Packages.django-google-analytics-app.dist
+- python313Packages.django-health-check
+- python313Packages.django-health-check.dist
+- python313Packages.django-lasuite
+- python313Packages.django-lasuite.dist
+- python313Packages.django-raster
+- python313Packages.django-raster.dist
+- python313Packages.django-structlog
+- python313Packages.django-structlog.dist
+- python313Packages.djmail
+- python313Packages.djmail.dist
+- python313Packages.dvc-hdfs
+- python313Packages.dvc-hdfs.dist
+- python313Packages.dvc-task
+- python313Packages.dvc-task.dist
+- python313Packages.dvclive
+- python313Packages.dvclive.dist
+- python313Packages.flower
+- python313Packages.flower.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.opentelemetry-instrumentation-celery
+- python313Packages.opentelemetry-instrumentation-celery.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
+- python313Packages.tenant-schemas-celery
+- python313Packages.tenant-schemas-celery.dist
+- python314Packages.celery
+- python314Packages.celery-batches
+- python314Packages.celery-batches.dist
+- python314Packages.celery-redbeat
+- python314Packages.celery-redbeat.dist
+- python314Packages.celery-singleton
+- python314Packages.celery-singleton.dist
+- python314Packages.celery.dist
+- python314Packages.django-celery-beat
+- python314Packages.django-celery-beat.dist
+- python314Packages.django-celery-email
+- python314Packages.django-celery-email.dist
+- python314Packages.django-celery-results
+- python314Packages.django-celery-results.dist
+- python314Packages.django-filingcabinet
+- python314Packages.django-filingcabinet.dist
+- python314Packages.django-google-analytics-app
+- python314Packages.django-google-analytics-app.dist
+- python314Packages.django-health-check
+- python314Packages.django-health-check.dist
+- python314Packages.django-lasuite
+- python314Packages.django-lasuite.dist
+- python314Packages.django-raster
+- python314Packages.django-raster.dist
+- python314Packages.django-structlog
+- python314Packages.django-structlog.dist
+- python314Packages.djmail
+- python314Packages.djmail.dist
+- python314Packages.dvc
+- python314Packages.dvc-hdfs
+- python314Packages.dvc-hdfs.dist
+- python314Packages.dvc-task
+- python314Packages.dvc-task.dist
+- python314Packages.dvc.dist
+- python314Packages.dvclive
+- python314Packages.dvclive.dist
+- python314Packages.flower
+- python314Packages.flower.dist
+- python314Packages.mmcv
+- python314Packages.mmcv.dist
+- python314Packages.mmengine
+- python314Packages.mmengine.dist
+- python314Packages.opentelemetry-instrumentation-celery
+- python314Packages.opentelemetry-instrumentation-celery.dist
+- python314Packages.swh-scheduler
+- python314Packages.swh-scheduler.dist
+- python314Packages.tenant-schemas-celery
+- python314Packages.tenant-schemas-celery.dist
+- swh
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `aarch64-darwin`
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/511213
+lasuite-docs
+<pre>    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1387, in _gcd_import
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1360, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1331, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 919, in _load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 879, in _load_backward_compatible
+  File &quot;/nix/store/knj0jsbgjcs03f4x4s041iqhvb7dc2m9-python3.13-django-configurations-2.5.1/lib/python3.13/site-packages/configurations/importer.py&quot;, line 152, in load_module
+    self.spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File &quot;&lt;frozen importlib._bootstrap_external&gt;&quot;, line 1023, in exec_module
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 488, in _call_with_frames_removed
+  File &quot;/nix/var/nix/b/2yvrikzfz7j77gxm1nwc5ibn93/source/src/backend/impress/settings.py&quot;, line 1226, in &lt;module&gt;
+    class Production(Base):
+    ...&lt;95 lines&gt;...
+        }
+  File &quot;/nix/var/nix/b/2yvrikzfz7j77gxm1nwc5ibn93/source/src/backend/impress/settings.py&quot;, line 1241, in Production
+    gethostbyname(gethostname() + &#x27;.local&#x27;),
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known</pre>
