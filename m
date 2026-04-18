@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init of AnkiPA addon for Anki as nixpkg + added self as maintainer.
-Date: Sat, 18 Apr 2026 16:30:50 +0000
-Message-ID: <510985.rc3105478548@nixpkgs.nixlore.dev>
-In-Reply-To: <510985.rc3105026115@nixpkgs.nixlore.dev>
-References: <510985@nixpkgs.nixlore.dev> <510985.rc3105026115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacecookie: 1.0.0.3 -> 1.1.0.1
+Date: Sat, 18 Apr 2026 16:34:05 +0000
+Message-ID: <510897.merged.1776530045@nixpkgs.nixlore.dev>
+In-Reply-To: <510897@nixpkgs.nixlore.dev>
+References: <510897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510985#discussion_r3105478548
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510897
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anki/addons/ankipa/default.nix b/pkgs/by-name/an/anki/addons/ankipa/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  patches = [ ./remove-new-languages-check.patch ];
-> +  passthru.updateScript = nix-update-script { };
-> +  meta = {
-> +    description = ''
-> +      Lets you record your own pronounciation of a word or phrase and get it rated by Azure Pronounciation Assessment.
-> +    '';
-> +    homepage = "https://github.com/warleysr/ankipa";
-> +    license = lib.licenses.gpl3Plus;
-
-also note that AGPL and GPL are different licenses
+Merged into haskell-updates as 2a4e64d8f6ec571ddf4d208174813057031d84d7.
