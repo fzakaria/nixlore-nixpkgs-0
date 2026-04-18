@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.soco: 0.30.15 -> 0.31.0
-Date: Sat, 18 Apr 2026 01:46:24 +0000
-Message-ID: <508328.merged.1776476784@nixpkgs.nixlore.dev>
-In-Reply-To: <508328@nixpkgs.nixlore.dev>
-References: <508328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dashy-ui: 3.1.1-unstable-2025-09-12 -> 3.3.0
+Date: Sat, 18 Apr 2026 03:47:01 +0000
+Message-ID: <508296.c4272620780@nixpkgs.nixlore.dev>
+In-Reply-To: <508296@nixpkgs.nixlore.dev>
+References: <508296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508328
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508296#issuecomment-4272620780
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 643387d9c15abf5e0840abe5e19e8f71ce5661fd.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2955
