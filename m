@@ -1,12 +1,12 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] ricty: use `google-fonts.inconsolata` subpackage
-Date: Sat, 18 Apr 2026 10:27:21 +0000
-Message-ID: <511127.patch.4500bda7bf4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] linkwarden: use `google-fonts.{bentham,caveat}` subpackages
+Date: Sat, 18 Apr 2026 10:27:22 +0000
+Message-ID: <511127.patch.c966f8a30fa8@nixpkgs.nixlore.dev>
 In-Reply-To: <511127@nixpkgs.nixlore.dev>
 References: <511127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511127/commits/4500bda7bf4a80e66ffb6a8be55d915b2428436e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511127/commits/c966f8a30fa83419557b40c06017e27151944b92
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,27 +15,35 @@ Content-Transfer-Encoding: 8bit
 `google-fonts` has been split into individual font packages under the
 `google-fonts` namespace.
 ---
- pkgs/by-name/ri/ricty/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/linkwarden/package.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ri/ricty/package.nix b/pkgs/by-name/ri/ricty/package.nix
-index 92e68970b69c..9bc478545fcf 100644
---- a/pkgs/by-name/ri/ricty/package.nix
-+++ b/pkgs/by-name/ri/ricty/package.nix
-@@ -26,14 +26,14 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/by-name/li/linkwarden/package.nix b/pkgs/by-name/li/linkwarden/package.nix
+index b1041ab8a87c..fc5eba529a06 100644
+--- a/pkgs/by-name/li/linkwarden/package.nix
++++ b/pkgs/by-name/li/linkwarden/package.nix
+@@ -42,13 +42,6 @@ let
+     '';
+   };
  
-   buildInputs = [
--    google-fonts
-+    google-fonts.inconsolata
-     migu
-     fontforge
-     which
-   ];
- 
+-  google-fonts' = google-fonts.override {
+-    fonts = [
+-      "Caveat"
+-      "Bentham"
+-    ];
+-  };
+-
+   # Playwright's upstream chromium-headless-shell zips use different directory
+   # names per architecture (chrome-headless-shell-linux64 vs chrome-linux).
+   chrome =
+@@ -149,8 +142,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
    buildPhase = ''
--    inconsolata=${google-fonts} migu=${migu} ./ricty_generator.sh auto
-+    inconsolata=${google-fonts.inconsolata} migu=${migu} ./ricty_generator.sh auto
-   '';
+     runHook preBuild
  
-   installPhase = ''
+-    cp ${google-fonts'}/share/fonts/truetype/Bentham-* ./apps/web/public/bentham.ttf
+-    cp ${google-fonts'}/share/fonts/truetype/Caveat* ./apps/web/public/caveat.ttf
++    cp ${google-fonts.bentham}/share/fonts/truetype/google-fonts/bentham/Bentham* ./apps/web/public/bentham.ttf
++    cp ${google-fonts.caveat}/share/fonts/truetype/google-fonts/caveat/Caveat* ./apps/web/public/caveat.ttf
+ 
+     yarn prisma:generate
+     yarn web:build
