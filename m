@@ -1,15 +1,19 @@
-From: "arthuraa" <arthuraa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages_8_20.coq-elpi: 2.6.0 -> 2.2.0
-Date: Sat, 18 Apr 2026 00:26:40 +0000
-Message-ID: <510373.closed.1776472000@nixpkgs.nixlore.dev>
-In-Reply-To: <510373@nixpkgs.nixlore.dev>
-References: <510373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyswitchbot: 2.0.0 -> 2.0.1
+Date: Sat, 18 Apr 2026 01:40:16 +0000
+Message-ID: <510278.r4133181871@nixpkgs.nixlore.dev>
+In-Reply-To: <510278@nixpkgs.nixlore.dev>
+References: <510278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510373
-X-GitHub-Login: arthuraa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510278#pullrequestreview-4133181871
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+`tests.home-assistant-components.shelly` is also broken on master
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
