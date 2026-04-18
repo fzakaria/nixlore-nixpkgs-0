@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.prboom: 0-unstable-2026-04-10 -> 0-unstable-2026-04-11
-Date: Sat, 18 Apr 2026 17:58:38 +0000
-Message-ID: <511195.patch.57ea9d40d235@nixpkgs.nixlore.dev>
-In-Reply-To: <511195@nixpkgs.nixlore.dev>
-References: <511195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] python3Packages.py-netgear-plus: 0.4.7 -> 0.6.4
+Date: Sat, 18 Apr 2026 18:02:45 +0000
+Message-ID: <511196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511195/commits/57ea9d40d23553ac75456f5528dadbc8e16d129a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511196
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/prboom.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+(cherry picked from commit c7140456d184f88c8ffb66846e49c2909d8b23f7)
 
-diff --git a/pkgs/applications/emulators/libretro/cores/prboom.nix b/pkgs/applications/emulators/libretro/cores/prboom.nix
-index 6e9cc00e4c9a..de7f4875efd4 100644
---- a/pkgs/applications/emulators/libretro/cores/prboom.nix
-+++ b/pkgs/applications/emulators/libretro/cores/prboom.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "prboom";
--  version = "0-unstable-2026-04-10";
-+  version = "0-unstable-2026-04-11";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-prboom";
--    rev = "79d35037b742532e273b82088efad9c5c0af8a6d";
--    hash = "sha256-BR1orEzjT8NQF59uPfHt6WlXwb23bDRnUV8F2itc/HM=";
-+    rev = "c834221f61e4efa43525392cf778b6475467f236";
-+    hash = "sha256-mESKZiiCIbbAzn7tFeofWARHSZ+MyEYTIa04FGxOMlA=";
-   };
- 
-   makefile = "Makefile";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - ~Package update: when the change is major or breaking.~
+- NixOS Release Notes
+  - ~Module addition: when adding a new NixOS module.~
+  - ~Module update: when the change is significant.~
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511196
+base-commit: 63896ab50cab9a829db6a29b222cbbadcd32ab68
