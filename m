@@ -1,17 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "mohitmishra786" <mohitmishra786@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3-shadercross: 0-unstable-2026-03-01 -> 0-unstable-2026-04-11
-Date: Sat, 18 Apr 2026 07:53:29 +0000
-Message-ID: <509175.r4133955839@nixpkgs.nixlore.dev>
-In-Reply-To: <509175@nixpkgs.nixlore.dev>
-References: <509175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agentop: init at 0.1.2
+Date: Sat, 18 Apr 2026 07:54:13 +0000
+Message-ID: <509351.c4273175579@nixpkgs.nixlore.dev>
+In-Reply-To: <509351@nixpkgs.nixlore.dev>
+References: <509351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509175#pullrequestreview-4133955839
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509351#issuecomment-4273175579
+X-GitHub-Login: mohitmishra786
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Thanks for the feedback — totally fair. I'll add a `flake.nix` to the repo so Nix users can still easily install it, and revisit this once the project has more traction. Closing for now.
