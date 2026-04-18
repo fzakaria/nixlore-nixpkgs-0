@@ -1,52 +1,35 @@
-From: "mohitmishra786" <mohitmishra786@users.noreply.github.com>
+From: "Mohit Mishra" <mohitmishra786687@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add mohitmishra786
-Date: Sat, 18 Apr 2026 00:46:21 +0000
-Message-ID: <511049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add mohitmishra786
+Date: Sat, 18 Apr 2026 00:46:22 +0000
+Message-ID: <511049.patch.922e803f8ab2@nixpkgs.nixlore.dev>
+In-Reply-To: <511049@nixpkgs.nixlore.dev>
+References: <511049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511049/commits/922e803f8ab2ac32be702c82e11284ac0596d0f2
 X-GitHub-Login: mohitmishra786
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding myself as a nixpkgs maintainer. Currently maintaining `agentop` — a terminal dashboard for AI coding assistant sessions (see NixOS/nixpkgs#509351).
-
-- **Name**: Mohit Mishra
-- **GitHub**: [@mohitmishra786](https://github.com/mohitmishra786)
-- **Email**: mohitmishra786687@gmail.com
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511049
-base-commit: 025c852a89be820b3117f604c8ace42e9b4caa08
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a4806d70c6c3..a41ab4cd9021 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18215,6 +18215,12 @@
+     github = "mohe2015";
+     githubId = 13287984;
+   };
++  mohitmishra786 = {
++    name = "Mohit Mishra";
++    email = "mohitmishra786687@gmail.com";
++    github = "mohitmishra786";
++    githubId = 71754779;
++  };
+   momeemt = {
+     name = "Mutsuha Asada";
+     email = "me@momee.mt";
