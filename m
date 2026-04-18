@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-test-driver: fix handling of type-check-disabled case
-Date: Sat, 18 Apr 2026 20:24:01 +0000
-Message-ID: <511225.r4135044022@nixpkgs.nixlore.dev>
+Date: Sat, 18 Apr 2026 20:24:44 +0000
+Message-ID: <511225.c4274502681@nixpkgs.nixlore.dev>
 In-Reply-To: <511225@nixpkgs.nixlore.dev>
 References: <511225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511225#pullrequestreview-4135044022
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511225#issuecomment-4274502681
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Because master is broken, this should go to master, and the CI should be bypassed in this case.
