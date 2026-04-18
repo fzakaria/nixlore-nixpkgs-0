@@ -1,20 +1,17 @@
-From: "stasjok" <stasjok@users.noreply.github.com>
+From: "Haennetz" <Haennetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-04-07
-Date: Sat, 18 Apr 2026 07:08:39 +0000
-Message-ID: <507470.c4273090627@nixpkgs.nixlore.dev>
-In-Reply-To: <507470@nixpkgs.nixlore.dev>
-References: <507470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudlog: 2.8.10 -> 2.8.12
+Date: Sat, 18 Apr 2026 07:18:27 +0000
+Message-ID: <507492.r4133908302@nixpkgs.nixlore.dev>
+In-Reply-To: <507492@nixpkgs.nixlore.dev>
+References: <507492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507470#issuecomment-4273090627
-X-GitHub-Login: stasjok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507492#pullrequestreview-4133908302
+X-GitHub-Login: Haennetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * [ ]  `luaPackages.luv` fails  (all Lua variants, all platforms)
->       https://hydra.nixos.org/build/325970438/nixlog/2
->       .meta.maintainers: @stasjok
->       This blocks more than a thousand jobs.
+Approved.
 
-#510964
+Reviewed-by: Haennetz <Haennetz@users.noreply.github.com>
