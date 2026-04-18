@@ -1,115 +1,67 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xvfb: fix darwin build
-Date: Sat, 18 Apr 2026 23:16:34 +0000
-Message-ID: <511235.c4274752064@nixpkgs.nixlore.dev>
-In-Reply-To: <511235@nixpkgs.nixlore.dev>
-References: <511235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii,gancio,redisinsight: fix missing npm
+Date: Sat, 18 Apr 2026 23:24:36 +0000
+Message-ID: <511233.c4274762807@nixpkgs.nixlore.dev>
+In-Reply-To: <511233@nixpkgs.nixlore.dev>
+References: <511233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511235#issuecomment-4274752064
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511233#issuecomment-4274762807
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 511235 --include-pr 413053`
-Commit: `d901d0dbf2ed52470154cda951c5aef242c8f70f`
+Command: `nixpkgs-review pr 511233`
+Commit: [`5fcf3ad7e06f71362dfd8a8c5bfaf208dd12e04f`](https://github.com/NixOS/nixpkgs/commit/5fcf3ad7e06f71362dfd8a8c5bfaf208dd12e04f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5fcf3ad7e06f71362dfd8a8c5bfaf208dd12e04f..pull/511233/head))
+Merge: [`a0e5485cd4ebcc46cac208cc57abddddfb7cffc4`](https://github.com/NixOS/nixpkgs/commit/a0e5485cd4ebcc46cac208cc57abddddfb7cffc4)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/24616087410
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-511233-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/9cbr9ih2ihghksnzqqvj96qrpnmlfayr-firefly-iii-6.4.22 \
+  /nix/store/8sfpvxnxzk0g812mm469ljra2hc9hkdw-gancio-1.28.2 \
+  /nix/store/88fdz6xfp2n6g6xjh643mkykhwp8hyg1-redisinsight-2.70.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-511233-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/vha30rzyis7z1lw36rs3qk93a8l1li8n-firefly-iii-6.4.22 \
+  /nix/store/aybmmgwm61gsawc2lx9ciy0dj3vdlp1c-gancio-1.28.2 \
+  /nix/store/qxhldifv7m655lcxi0whdv199fvb0x5k-redisinsight-2.70.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- firefly-iii
+- gancio
+- redisinsight
 
 ---
-### `aarch64-darwin`
+### `aarch64-linux`
 
-  :x: 7 packages failed to build:
+  :white_check_mark: 3 packages built:
 
-- alttab
-- i3-balance-workspace
-- i3a
-- kitti3
-- python313Packages.i3ipc
-- python314Packages.i3ipc
-- sway-contrib.inactive-windows-transparency
-
-  :white_check_mark: 9 packages built:
-
-- python313Packages.sphinxcontrib-wavedrom
-- python313Packages.xcffib
-- python313Packages.xpybutil
-- python313Packages.xvfbwrapper
-- python314Packages.sphinxcontrib-wavedrom
-- python314Packages.xcffib
-- python314Packages.xpybutil
-- python314Packages.xvfbwrapper
-- xvfb
-
----
-
-Error logs: `aarch64-darwin`
-
-alttab
-<pre>============================================================================
-Testsuite summary for alttab 1.7.1
-============================================================================
-# TOTAL: 3
-# PASS:  0
-# SKIP:  0
-# XFAIL: 0
-# FAIL:  1
-# XPASS: 0
-# ERROR: 2
-============================================================================
-See test/test-suite.log for debugging.
-============================================================================
-make[3]: *** [Makefile:494: test-suite.log] Error 1
-make[3]: Leaving directory &#x27;/nix/var/nix/builds/nix-87136-654533483/source/test&#x27;
-make[2]: *** [Makefile:629: check-TESTS] Error 2
-make[2]: Leaving directory &#x27;/nix/var/nix/builds/nix-87136-654533483/source/test&#x27;
-make[1]: *** [Makefile:694: check-am] Error 2
-make[1]: Leaving directory &#x27;/nix/var/nix/builds/nix-87136-654533483/source/test&#x27;
-make: *** [Makefile:374: check-recursive] Error 1</pre>
-
-python313Packages.i3ipc
-<pre>  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED test/aio/test_get_config.py::TestGetConfig::test_get_config - json.decoder.JSONDecodeError: Unterminated string starting at: line 1 colum...
-FAILED test/aio/test_leaves.py::TestLeaves::test_workspace_leaves - json.decoder.JSONDecodeError: Expecting value: line 1 column 8179 (char 8178)
-FAILED test/aio/test_requests.py::TestResquests::test_requests - json.decoder.JSONDecodeError: Unterminated string starting at: line 1 colum...
-FAILED test/aio/test_restart.py::TestRestart::test_auto_reconnect - FileNotFoundError: [Errno 2] No such file or directory
-FAILED test/aio/test_scratchpad.py::TestScratchpad::test_scratchpad - json.decoder.JSONDecodeError: Unterminated string starting at: line 1 colum...
-FAILED test/aio/test_window.py::TestWindow::test_marks - json.decoder.JSONDecodeError: Expecting value: line 1 column 8179 (char 8178)
-ERROR test/aio/test_get_config.py::TestGetConfig::test_get_config - AssertionError
-ERROR test/aio/test_leaves.py::TestLeaves::test_workspace_leaves - AssertionError
-ERROR test/aio/test_output.py::TestOutput::test_output - json.decoder.JSONDecodeError: Unterminated string starting at: line 1 colum...
-ERROR test/aio/test_requests.py::TestResquests::test_requests - AssertionError
-ERROR test/aio/test_scratchpad.py::TestScratchpad::test_scratchpad - AssertionError
-ERROR test/aio/test_ticks.py::TestTicks::test_tick_event - json.decoder.JSONDecodeError: Unterminated string starting at: line 1 colum...
-ERROR test/aio/test_window.py::TestWindow::test_marks - AssertionError
-======= 6 failed, 16 passed, 4 deselected, 1 warning, 7 errors in 3.16s ========</pre>
-
-python314Packages.i3ipc
-<pre>  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED test/aio/test_get_config.py::TestGetConfig::test_get_config - json.decoder.JSONDecodeError: Unterminated string starting at: line 1 colum...
-FAILED test/aio/test_leaves.py::TestLeaves::test_workspace_leaves - json.decoder.JSONDecodeError: Unterminated string starting at: line 1 colum...
-FAILED test/aio/test_requests.py::TestResquests::test_requests - json.decoder.JSONDecodeError: Unterminated string starting at: line 1 colum...
-FAILED test/aio/test_restart.py::TestRestart::test_auto_reconnect - FileNotFoundError: [Errno 2] No such file or directory
-FAILED test/aio/test_scratchpad.py::TestScratchpad::test_scratchpad - json.decoder.JSONDecodeError: Expecting &#x27;:&#x27; delimiter: line 1 column 8179 (...
-FAILED test/aio/test_window.py::TestWindow::test_marks - json.decoder.JSONDecodeError: Expecting value: line 1 column 8179 (char 8178)
-ERROR test/aio/test_get_config.py::TestGetConfig::test_get_config - AssertionError
-ERROR test/aio/test_leaves.py::TestLeaves::test_workspace_leaves - AssertionError
-ERROR test/aio/test_output.py::TestOutput::test_output - json.decoder.JSONDecodeError: Unterminated string starting at: line 1 colum...
-ERROR test/aio/test_requests.py::TestResquests::test_requests - AssertionError
-ERROR test/aio/test_scratchpad.py::TestScratchpad::test_scratchpad - AssertionError
-ERROR test/aio/test_ticks.py::TestTicks::test_tick_event - json.decoder.JSONDecodeError: Expecting &#x27;:&#x27; delimiter: line 1 column 8179 (...
-ERROR test/aio/test_window.py::TestWindow::test_marks - AssertionError
-====== 6 failed, 16 passed, 4 deselected, 15 warnings, 7 errors in 2.57s =======</pre>
+- firefly-iii
+- gancio
+- redisinsight
