@@ -1,52 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] home-assistant: 2026.4.2 -> 2026.4.3
-Date: Sat, 18 Apr 2026 02:01:13 +0000
-Message-ID: <511063@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] python3Packages.aioamazondevices: 13.3.2 -> 13.4.2
+Date: Sat, 18 Apr 2026 02:01:14 +0000
+Message-ID: <511063.patch.7ea07aab4cb1@nixpkgs.nixlore.dev>
+In-Reply-To: <511063@nixpkgs.nixlore.dev>
+References: <511063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511063/commits/7ea07aab4cb183cc2ab0222d9a9913ab4bcd519a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant/core/compare/2026.4.2...2026.4.3
+Diff: https://github.com/chemelli74/aioamazondevices/compare/v13.3.2...v13.4.2
 
-Changelog: https://github.com/home-assistant/core/releases/tag/2026.4.3
-
-closes https://github.com/NixOS/nixpkgs/pull/509004
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/chemelli74/aioamazondevices/blob/v13.4.2/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511063
-base-commit: 663f0b499b6742fef9ee8552943705073088f083
+ pkgs/development/python-modules/aioamazondevices/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioamazondevices/default.nix b/pkgs/development/python-modules/aioamazondevices/default.nix
+index a5402907cce8..6ad913beca89 100644
+--- a/pkgs/development/python-modules/aioamazondevices/default.nix
++++ b/pkgs/development/python-modules/aioamazondevices/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioamazondevices";
+-  version = "13.3.2";
++  version = "13.4.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "chemelli74";
+     repo = "aioamazondevices";
+     tag = "v${version}";
+-    hash = "sha256-DaQbcWnE/Ij8NpBJ7d0YjWQwKn+mxNw4P4RPT0Lmfs8=";
++    hash = "sha256-df5f6meoMvrvS1d0U9M1XRXYC6t4e0AEmxfHOGD58CM=";
+   };
+ 
+   build-system = [ poetry-core ];
