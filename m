@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202604171 -> 0.1.202604181
-Date: Sat, 18 Apr 2026 09:29:04 +0000
-Message-ID: <511112.c4273334613@nixpkgs.nixlore.dev>
-In-Reply-To: <511112@nixpkgs.nixlore.dev>
-References: <511112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iocx: init at 0.6.0
+Date: Sat, 18 Apr 2026 09:29:08 +0000
+Message-ID: <511113.c4273334731@nixpkgs.nixlore.dev>
+In-Reply-To: <511113@nixpkgs.nixlore.dev>
+References: <511113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511112#issuecomment-4273334613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511113#issuecomment-4273334731
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,21 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 511112`
-Commit: `2054cfc0eecd56e0c1098b2f917bf44c8de11788`
+Command: `nixpkgs-review pr 511113`
+Commit: `632c8f566b4bcc8a3aa7d558287666e3e24c2a61`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 4 packages built:
 
-- prowler
-- prowler.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
-- python314Packages.iamdata
-- python314Packages.iamdata.dist
-- python314Packages.py-iam-expand
-- python314Packages.py-iam-expand.dist
+- python313Packages.iocx
+- python313Packages.iocx.dist
+- python314Packages.iocx
+- python314Packages.iocx.dist
