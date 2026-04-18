@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.mypy-boto3-groundstation: 1.42.35 -> 1.42.91
-Date: Sat, 18 Apr 2026 09:14:59 +0000
-Message-ID: <511114.patch.e466c9f20b94@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.mypy-boto3-imagebuilder: 1.42.88 -> 1.42.91
+Date: Sat, 18 Apr 2026 09:15:00 +0000
+Message-ID: <511114.patch.d1e59005fa96@nixpkgs.nixlore.dev>
 In-Reply-To: <511114@nixpkgs.nixlore.dev>
 References: <511114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511114/commits/e466c9f20b944954442071bcb78063f9975fa566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511114/commits/d1e59005fa969c84a23a8008989764247461e070
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 77daeb80167d..2d9f0ba9211e 100644
+index 2d9f0ba9211e..f39e201a4b1c 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -586,8 +586,8 @@ in
-       "sha256-w3vOm8K/2rToF1CFWtAobCzswkv2d/gm1bzy6XiOFVA=";
+@@ -610,8 +610,8 @@ in
+       "sha256-rb8qotqFW+ZcesRS0TUl+NMsrOS7CTQosZ633jSE38k=";
  
-   mypy-boto3-groundstation =
--    buildMypyBoto3Package "groundstation" "1.42.35"
--      "sha256-UIxD9R+oQjVmR90OfD8Dp7GW3E73zny6LFTkxrSdmNU=";
-+    buildMypyBoto3Package "groundstation" "1.42.91"
-+      "sha256-mzSkLSIQyrcPyU+LhrlRJtjWbkpLXM8/iOpAH0lA6zA=";
+   mypy-boto3-imagebuilder =
+-    buildMypyBoto3Package "imagebuilder" "1.42.88"
+-      "sha256-DJeab+CYHHX6ATvYo/u9zaR6ftrh8Tc8fq/vQ0Sc9lI=";
++    buildMypyBoto3Package "imagebuilder" "1.42.91"
++      "sha256-+e/fx5ApGKHgCOcwwzbf8uFtnwN5RgN5/hSEBmmS9rA=";
  
-   mypy-boto3-guardduty =
-     buildMypyBoto3Package "guardduty" "1.42.84"
+   mypy-boto3-importexport =
+     buildMypyBoto3Package "importexport" "1.42.3"
