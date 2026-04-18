@@ -1,38 +1,48 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] quien: init at 0.12.0
-Date: Sat, 18 Apr 2026 03:35:40 +0000
-Message-ID: <509321.r4133419388@nixpkgs.nixlore.dev>
-In-Reply-To: <509321@nixpkgs.nixlore.dev>
-References: <509321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.118.0 -> 0.121.0
+Date: Sat, 18 Apr 2026 05:05:57 +0000
+Message-ID: <509068.c4272788994@nixpkgs.nixlore.dev>
+In-Reply-To: <509068@nixpkgs.nixlore.dev>
+References: <509068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509321#pullrequestreview-4133419388
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509068#issuecomment-4272788994
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for adding the package!
-Could you please also include the update script?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509068`
+Commit: `25433dd55cb5da74688ef8896e1be0295a3a8b12`
 
 ---
+### `x86_64-linux`
 
-Looks like `quien` also supports completions via `quien completion` command:
-```
-❯ results/quien-x86_64-linux/bin/quien completion --help
-Generate the autocompletion script for quien for the specified shell.
-See each sub-command's help for details on how to use the generated script.
+  :white_check_mark: 1 package built:
 
-Usage:
-  quien completion [command]
+- codex
 
-Available Commands:
-  bash        Generate the autocompletion script for bash
-  fish        Generate the autocompletion script for fish
-  powershell  Generate the autocompletion script for powershell
-  zsh         Generate the autocompletion script for zsh
+---
+### `aarch64-linux`
 
-```
+  :white_check_mark: 1 package built:
 
-Could you add them to the build using `installShellCompletion`? 
-For example like:  https://github.com/NixOS/nixpkgs/blob/5f007b7bd0c122a28aefb4ed80a3737a0b65afec/pkgs/development/tools/kustomize/4.nix#L39-L44
+- codex
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codex
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codex
