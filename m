@@ -1,27 +1,19 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate buildPythonPackage to `finalAttrs`
-Date: Sat, 18 Apr 2026 08:50:30 +0000
-Message-ID: <510587.rc3104890003@nixpkgs.nixlore.dev>
-In-Reply-To: <510587.patch.ccf5538a8791@nixpkgs.nixlore.dev>
-References: <510587@nixpkgs.nixlore.dev> <510587.patch.ccf5538a8791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asak: 0.3.7 -> 0.4.0
+Date: Sat, 18 Apr 2026 08:51:02 +0000
+Message-ID: <510987.r4134039319@nixpkgs.nixlore.dev>
+In-Reply-To: <510987@nixpkgs.nixlore.dev>
+References: <510987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510587#discussion_r3104890003
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510987#pullrequestreview-4134039319
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ir/irrd/package.nix b/pkgs/by-name/ir/irrd/package.nix
-> @@ -50,11 +50,15 @@ let
-> [...]
-> +          fetchPypi {
-> +            inherit (oldAttrs) pname;
-> +            inherit version;
-> +            hash = "sha256-gW66L7djPo4nHjd/UN18IPYFo956wzSqM+p1AZF/qnw=";
-> +          }
-> +          // {
-> +            tag = version;
-> +          };
+Approved.
 
-this feels wrong, but i need it to build. @dotlambda any suggestions?
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>
