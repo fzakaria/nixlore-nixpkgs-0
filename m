@@ -1,35 +1,27 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "andreashgk" <andreashgk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ejabberd:_26.02_=E2=86=92_26.04?=
-Date: Sat, 18 Apr 2026 13:32:53 +0000
-Message-ID: <504293.rc3105232401@nixpkgs.nixlore.dev>
-In-Reply-To: <504293.rc3040853517@nixpkgs.nixlore.dev>
-References: <504293@nixpkgs.nixlore.dev> <504293.rc3040853517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ida-pro: init at `9.2.250908`
+Date: Sat, 18 Apr 2026 20:33:40 +0000
+Message-ID: <504229.c4274516692@nixpkgs.nixlore.dev>
+In-Reply-To: <504229@nixpkgs.nixlore.dev>
+References: <504229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504293#discussion_r3105232401
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504229#issuecomment-4274516692
+X-GitHub-Login: andreashgk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ej/ejabberd/package.nix b/pkgs/by-name/ej/ejabberd/package.nix
-> @@ -166,13 +176,41 @@ stdenv.mkDerivation (finalAttrs: {
->    ++ lib.optional withLua allBeamDeps.luerl
->    ++ lib.optional withRedis allBeamDeps.eredis;
->  
-> +  npmDeps =
-> +    if npmToolingUsed then
+## `nixpkgs-review` result
 
-I don’t agree with that style since `withBootstrap` might not be the only long-term flag for if npm tooling is used & this boolean needs to be in 3 locations. I prefer descriptive names that think about the future when XXX & YYY feature is added that also needs npm added than
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```nix
-{
-  preBuild = lib.optionalString (withBootstrap || withXXX || withYYY) "…";
-  
-  nativeBuildInputs = lib.optionals (withBootstrap || withXXX || withYYY) [ ];
-  
-  npmDeps = lib.optionalDrvAttr (withBootstrap || withXXX || withYYY) [ ];
-}
-```
+Command: `nixpkgs-review pr 504229`
+Commit: `00bbbaeebe4faed693ef157aa95c135b774a2357`
 
-`npmToolingUsed` is easy to extend in the future while being a self-documenting name.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ida-pro
