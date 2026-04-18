@@ -1,27 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agent-browser: 0.25.4 -> 0.27.0
-Date: Sat, 18 Apr 2026 02:05:09 +0000
-Message-ID: <511044.rc3104271068@nixpkgs.nixlore.dev>
-In-Reply-To: <511044.patch.a188eba4c634@nixpkgs.nixlore.dev>
-References: <511044@nixpkgs.nixlore.dev> <511044.patch.a188eba4c634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgdog: 0.1.36 -> 0.1.37
+Date: Sat, 18 Apr 2026 02:47:33 +0000
+Message-ID: <511040.c4272483006@nixpkgs.nixlore.dev>
+In-Reply-To: <511040@nixpkgs.nixlore.dev>
+References: <511040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511044#discussion_r3104271068
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511040#issuecomment-4272483006
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ag/agent-browser/package.nix b/pkgs/by-name/ag/agent-browser/package.nix
-> @@ -80,15 +81,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
->      chmod u+w source/packages/dashboard
->      cp -r ${dashboard} source/packages/dashboard/out
->    '';
->  
-> -  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-> +  nativeCheckInputs = [
-> +    # doctor::helpers::which_exists spawns the external `which` binary
-> +    which
+@EpicEric wants to merge this PR.
 
-This is also required at runtime, so we should straight substituteInPlace "which" with the full path.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: EpicEric is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: EpicEric is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
