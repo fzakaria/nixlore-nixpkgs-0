@@ -1,34 +1,16 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/44] darwin.top: 139.40.2 -> 144
-Date: Sat, 18 Apr 2026 19:02:24 +0000
-Message-ID: <511211.patch.844f0b84b245@nixpkgs.nixlore.dev>
-In-Reply-To: <511211@nixpkgs.nixlore.dev>
-References: <511211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] xxhash: set __structuredAttrs and strictDeps
+Date: Sat, 18 Apr 2026 19:02:30 +0000
+Message-ID: <511168.c4274374081@nixpkgs.nixlore.dev>
+In-Reply-To: <511168@nixpkgs.nixlore.dev>
+References: <511168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/844f0b84b245a4a9a4883540e590ee57b12cf64c
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511168#issuecomment-4274374081
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/apple-oss-distributions/top/compare/top-139.40.2...top-144
----
- pkgs/os-specific/darwin/sourceRelease/versions.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/darwin/sourceRelease/versions.json b/pkgs/os-specific/darwin/sourceRelease/versions.json
-index 432a2e4b3686..352df185452c 100644
---- a/pkgs/os-specific/darwin/sourceRelease/versions.json
-+++ b/pkgs/os-specific/darwin/sourceRelease/versions.json
-@@ -272,8 +272,8 @@
-     "version": "197"
-   },
-   "top": {
--    "hash": "sha256-e+k/jE49BMZZ24ge9JCa2ct5f1og6ewWb6U5ZMWdIEc=",
--    "version": "139.40.2"
-+    "hash": "sha256-F+P7yRQw4qa73JmQrMVgy3lVQRDBrFDy9kkOUJ135ys=",
-+    "version": "144"
-   },
-   "xnu": {
-     "hash": "sha256-ci4Rsa1nRpS9qYBUxnaQokrtBzApGF/kQXugGusb9ok=",
+This would be quite a big rebuild, though.
+> Rebuild: linux 23442, darwin 12036
