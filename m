@@ -1,21 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sentry-sdk: 2.54.0 -> 2.58.0
-Date: Sat, 18 Apr 2026 09:23:53 +0000
-Message-ID: <510437.c4273325167@nixpkgs.nixlore.dev>
-In-Reply-To: <510437@nixpkgs.nixlore.dev>
-References: <510437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtcat: init at 0.1.3
+Date: Sat, 18 Apr 2026 09:30:37 +0000
+Message-ID: <510235.merged.1776504637@nixpkgs.nixlore.dev>
+In-Reply-To: <510235@nixpkgs.nixlore.dev>
+References: <510235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510437#issuecomment-4273325167
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510235
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the build flaky?  Hydra says
-```
-=========================== short test summary info ============================
-FAILED tests/test_sessions.py::test_aggregates_deprecated - sentry_init = <function sentry_init.<locals>.inner at 0x7fffece849a0>
-========= 1 failed, 2111 passed, 114 skipped, 2188 warnings in 21.87s ==========
-```
-but the same-hashed derivation succeeds for me locally.  (it's a nixos-unstable blocker, BTW)
+Merged into master as 029dfe1011c0ad64706c9d5f9b0ee453c93dc24f.
