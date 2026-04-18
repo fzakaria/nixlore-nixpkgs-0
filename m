@@ -1,15 +1,19 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emscripten: 5.0.0 -> 5.0.6; binaryen: 126 -> 129
-Date: Sat, 18 Apr 2026 11:32:18 +0000
-Message-ID: <511035.c4273544852@nixpkgs.nixlore.dev>
-In-Reply-To: <511035@nixpkgs.nixlore.dev>
-References: <511035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hickory-dns: 0.25.2 -> 0.26.0, enable features and tests
+Date: Sat, 18 Apr 2026 11:35:50 +0000
+Message-ID: <510644.r4134271594@nixpkgs.nixlore.dev>
+In-Reply-To: <510644@nixpkgs.nixlore.dev>
+References: <510644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511035#issuecomment-4273544852
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510644#pullrequestreview-4134271594
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ofborg hanging on darwin but nixpkgs-review looks good.
+Approved.
+
+deployed the server component to my machine & all seems well
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
