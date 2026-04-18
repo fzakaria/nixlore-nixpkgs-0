@@ -1,15 +1,15 @@
-From: "zorrobert" <zorrobert@users.noreply.github.com>
+From: "xorrvin" <xorrvin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/Syncthing: ignorePatterns breaks if folder id has space in it
-Date: Sat, 18 Apr 2026 08:55:28 +0000
-Message-ID: <496052.c4273279322@nixpkgs.nixlore.dev>
-In-Reply-To: <496052@nixpkgs.nixlore.dev>
-References: <496052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tvheadend: re-add package and NixOS module
+Date: Sat, 18 Apr 2026 21:08:24 +0000
+Message-ID: <495752.c4274567353@nixpkgs.nixlore.dev>
+In-Reply-To: <495752@nixpkgs.nixlore.dev>
+References: <495752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496052#issuecomment-4273279322
-X-GitHub-Login: zorrobert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495752#issuecomment-4274567353
+X-GitHub-Login: xorrvin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Cal-Nine This should be resolved with https://github.com/NixOS/nixpkgs/pull/496885, can you please check and close the issue if that is the case?
+@oneingan ping (I'm also interested in the package)
