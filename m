@@ -1,15 +1,15 @@
-From: "benhiemer" <benhiemer@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.42crunch.vscode-openapi: 4.40.0 -> 5.6.0
-Date: Sat, 18 Apr 2026 07:16:17 +0000
-Message-ID: <480151.c4273103448@nixpkgs.nixlore.dev>
-In-Reply-To: <480151@nixpkgs.nixlore.dev>
-References: <480151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/starship add package to systemPackages
+Date: Sat, 18 Apr 2026 12:49:28 +0000
+Message-ID: <480326.merged.1776516568@nixpkgs.nixlore.dev>
+In-Reply-To: <480326@nixpkgs.nixlore.dev>
+References: <480326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480151#issuecomment-4273103448
-X-GitHub-Login: benhiemer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480326
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Merged into master as 9b33a78eed68d5ef15a7b4d492e7df8c45e2a1ec.
