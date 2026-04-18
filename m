@@ -1,48 +1,56 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefly-iii,gancio,redisinsight: fix missing npm
-Date: Sat, 18 Apr 2026 20:59:18 +0000
-Message-ID: <511233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefly-iii,gancio,redisinsight: fix missing npm
+Date: Sat, 18 Apr 2026 20:59:19 +0000
+Message-ID: <511233.patch.5fcf3ad7e06f@nixpkgs.nixlore.dev>
+In-Reply-To: <511233@nixpkgs.nixlore.dev>
+References: <511233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511233/commits/5fcf3ad7e06f71362dfd8a8c5bfaf208dd12e04f
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://github.com/NixOS/nixpkgs/pull/505334#issuecomment-4274514313
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511233
-base-commit: f731538cdf1410a3c53d3a75a6a1142afc08e3af
+ pkgs/by-name/fi/firefly-iii/package.nix  | 1 +
+ pkgs/by-name/ga/gancio/package.nix       | 1 +
+ pkgs/by-name/re/redisinsight/package.nix | 1 +
+ 3 files changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
+index af4d2d9866d3..83ca27712175 100644
+--- a/pkgs/by-name/fi/firefly-iii/package.nix
++++ b/pkgs/by-name/fi/firefly-iii/package.nix
+@@ -26,6 +26,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     nodejs-slim
++    nodejs-slim.npm
+     nodejs-slim.python
+     buildPackages.npmHooks.npmConfigHook
+     php84.packages.composer
+diff --git a/pkgs/by-name/ga/gancio/package.nix b/pkgs/by-name/ga/gancio/package.nix
+index f8b625dfb52a..29c2fa4aaa5d 100644
+--- a/pkgs/by-name/ga/gancio/package.nix
++++ b/pkgs/by-name/ga/gancio/package.nix
+@@ -49,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+     yarnBuildHook
+     yarnInstallHook
+     nodejs
++    nodejs.npm
+     (nodejs.python.withPackages (ps: [ ps.setuptools ]))
+     pkg-config
+   ];
+diff --git a/pkgs/by-name/re/redisinsight/package.nix b/pkgs/by-name/re/redisinsight/package.nix
+index 88cba1ea6928..289b440cd865 100644
+--- a/pkgs/by-name/re/redisinsight/package.nix
++++ b/pkgs/by-name/re/redisinsight/package.nix
+@@ -63,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+     copyDesktopItems
+     makeWrapper
+     nodejs
++    nodejs.npm
+     (nodejs.python.withPackages (ps: [ ps.setuptools ]))
+     pkg-config
+     yarnConfigHook
