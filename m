@@ -1,17 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.apache_datasketches: fix build with gcc15; update
-Date: Sat, 18 Apr 2026 15:44:05 +0000
-Message-ID: <511077.r4134630946@nixpkgs.nixlore.dev>
-In-Reply-To: <511077@nixpkgs.nixlore.dev>
-References: <511077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/amazon-image: default to raw format instead of vpc"
+Date: Sat, 18 Apr 2026 15:45:07 +0000
+Message-ID: <511177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511077#pullrequestreview-4134630946
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511177
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#510086
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+We need to revert this due to hydra size limits :(
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511177
+base-commit: 232434a1124d7c2c061bb3381f833cd85329caf9
