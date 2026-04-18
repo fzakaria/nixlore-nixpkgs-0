@@ -1,19 +1,19 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/scanservjs: settings (host/port) ignored in v3.0.4
-Date: Mon, 13 Apr 2026 21:33:07 +0000
-Message-ID: <475043.c4239776630@nixpkgs.nixlore.dev>
-In-Reply-To: <475043@nixpkgs.nixlore.dev>
-References: <475043@nixpkgs.nixlore.dev>
+Subject: Re: texlivePackages.tree-dvips:broken derivation, missing 'out' directory structure for texlive.combine
+Date: Sat, 18 Apr 2026 11:57:50 +0000
+Message-ID: <474987.c4273587409@nixpkgs.nixlore.dev>
+In-Reply-To: <474987@nixpkgs.nixlore.dev>
+References: <474987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475043#issuecomment-4239776630
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474987#issuecomment-4273587409
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There seem to be no `package` parameter for `services.scanservjs`, could that be added to the PR?
-> 
-> Also, how would I test this PR without rebuilding lots of packages? The [Mesa example](https://wiki.nixos.org/wiki/Nixpkgs/Reviewing_changes#:~:text=mesa%20updates%2Fchanges) doesn't work due to the aforementioned issue.
-
-I test it like this https://github.com/rhoriguchi/nixos-setup/blob/eb5c864851fef607370dcf765eeb7f4089a1b18c/modules/default/scanservjs-overlay.nix
+(Cleaning up open '6.topic: TeX' issues and PRs.) The lack of 'out' output is intentional, as the content of those derivations has a special folder structure that can only be used with `texlive.withPackages` and `texlive.combine`. tree-dvips seems to work fine with both `texlive.withPackages` and `texlive.combine`:
+```nix
+texlive.combine { inherit (texlive.pkgs) scheme-minimal tree-dvips; }
+```
+so I'll close this issue.
