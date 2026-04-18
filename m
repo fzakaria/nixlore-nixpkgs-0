@@ -1,27 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: fix incorrect CPU compatibility claims in isCompatible
-Date: Sat, 18 Apr 2026 07:54:11 +0000
-Message-ID: <509796.rc3104824217@nixpkgs.nixlore.dev>
-In-Reply-To: <509796.patch.34109687c785@nixpkgs.nixlore.dev>
-References: <509796@nixpkgs.nixlore.dev> <509796.patch.34109687c785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] emissary: include necessary dynamic library guis, and 0.3.1 -> 0.4.0
+Date: Sat, 18 Apr 2026 09:26:13 +0000
+Message-ID: <510027.rc3104932212@nixpkgs.nixlore.dev>
+In-Reply-To: <510027.patch.e375f3d7edd3@nixpkgs.nixlore.dev>
+References: <510027@nixpkgs.nixlore.dev> <510027.patch.e375f3d7edd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509796#discussion_r3104824217
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510027#discussion_r3104932212
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-> @@ -449,19 +449,17 @@ rec {
+> diff --git a/pkgs/by-name/em/emissary/package.nix b/pkgs/by-name/em/emissary/package.nix
+> @@ -2,38 +2,62 @@
 > [...]
-> +      (b == armv6l && isCompatible a armv7l)
+> +    wayland
+>    ];
 >  
->        # ARMv7
->        (b == armv7l && isCompatible a armv7a)
->        (b == armv7l && isCompatible a armv7r)
-> -      (b == armv7l && isCompatible a armv7m)
-> +      (b == armv7m && isCompatible a armv7a)
-> +      (b == armv7m && isCompatible a armv7r)
+>    __darwinAllowLocalNetworking = true;
+>  
+> +  postInstall = lib.optionalString stdenv.targetPlatform.isLinux ''
+> +    wrapProgram $out/bin/emissary-cli \
+> +      --prefix LD_LIBRARY_PATH : ${
 
-Is it correct that armv7l can't execute armv7m?
+You probably want to use patchelf here instead of messing with LD_LIBRARY_PATH.
