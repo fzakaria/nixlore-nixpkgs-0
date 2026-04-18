@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.36 -> 0.1.37
-Date: Sat, 18 Apr 2026 02:52:40 +0000
-Message-ID: <511040.merged.1776480760@nixpkgs.nixlore.dev>
-In-Reply-To: <511040@nixpkgs.nixlore.dev>
-References: <511040@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-x11
+Date: Sat, 18 Apr 2026 02:56:51 +0000
+Message-ID: <510962.c4272496185@nixpkgs.nixlore.dev>
+In-Reply-To: <510962@nixpkgs.nixlore.dev>
+References: <510962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511040
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510962#issuecomment-4272496185
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84076ff0ecbc6dd252f716c64a47cc957166d105.
+The module handles the open driver automatically with `hardware.nvidia.open`.
+Better to use `config.boot.kernelPackages.nvidiaPackages.stable`
+
+I also can't reproduce the issue using the latest NVIDIA driver + latest kernel.
