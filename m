@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2026-04-10 -> 0-unstable-2026-04-15
-Date: Sat, 18 Apr 2026 21:29:23 +0000
-Message-ID: <511197.c4274596765@nixpkgs.nixlore.dev>
-In-Reply-To: <511197@nixpkgs.nixlore.dev>
-References: <511197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wasm-pack: 0.13.1 -> 0.14.0, adopt
+Date: Sat, 18 Apr 2026 21:30:27 +0000
+Message-ID: <511209.c4274598297@nixpkgs.nixlore.dev>
+In-Reply-To: <511209@nixpkgs.nixlore.dev>
+References: <511209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511197#issuecomment-4274596765
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511209#issuecomment-4274598297
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qubitnano wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: qubitnano is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: qubitnano is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Fluffychat-web already fails on hydra:
+- https://hydra.nixos.org/job/nixpkgs/unstable/fluffychat-web.x86_64-linux
+- https://hydra.nixos.org/job/nixpkgs/unstable/fluffychat-web.aarch64-linux
