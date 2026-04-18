@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imgw-pib: 2.0.1 -> 2.0.2
-Date: Sat, 18 Apr 2026 01:45:26 +0000
-Message-ID: <498039.closed.1776476726@nixpkgs.nixlore.dev>
-In-Reply-To: <498039@nixpkgs.nixlore.dev>
-References: <498039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vllm: 0.16.0 -> 0.24.0
+Date: Sat, 18 Apr 2026 03:57:16 +0000
+Message-ID: <498040.c4272639208@nixpkgs.nixlore.dev>
+In-Reply-To: <498040@nixpkgs.nixlore.dev>
+References: <498040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498039
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498040#issuecomment-4272639208
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> I've been running this PR locally just fine since last weekend.
+
+Why are you overriding mistral-common? Should its update be included in this PR, or it is something specific to your setup/models you use?
