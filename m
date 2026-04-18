@@ -1,17 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] google-fonts: split into individual font packages
-Date: Sat, 18 Apr 2026 10:32:39 +0000
-Message-ID: <511127.r4134188213@nixpkgs.nixlore.dev>
-In-Reply-To: <511127@nixpkgs.nixlore.dev>
-References: <511127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radioboat: 0.3.0 -> 0.6.0
+Date: Sat, 18 Apr 2026 10:32:48 +0000
+Message-ID: <511128.c4273453055@nixpkgs.nixlore.dev>
+In-Reply-To: <511128@nixpkgs.nixlore.dev>
+References: <511128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511127#pullrequestreview-4134188213
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511128#issuecomment-4273453055
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 2009 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511128`
+Commit: `5690fbf1fd63e3b2778d449462fa4544ecb6bac5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- radioboat
