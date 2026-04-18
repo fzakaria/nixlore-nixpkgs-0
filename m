@@ -1,61 +1,51 @@
-From: "Renna Z." <is@renna.dev>
+From: "Renna42" <Renna42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] truehdd: init at 0.4.0
-Date: Sat, 18 Apr 2026 02:49:13 +0000
-Message-ID: <511067.patch.ae863db967eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] truehdd: init at 0.4.0
+Date: Sat, 18 Apr 2026 03:12:36 +0000
+Message-ID: <511067.c4272526425@nixpkgs.nixlore.dev>
 In-Reply-To: <511067@nixpkgs.nixlore.dev>
 References: <511067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511067/commits/ae863db967eb87b1a4816f54ec7763eb7b5c60e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511067#issuecomment-4272526425
 X-GitHub-Login: Renna42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/truehdd/package.nix | 36 +++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/tr/truehdd/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/truehdd/package.nix b/pkgs/by-name/tr/truehdd/package.nix
-new file mode 100644
-index 000000000000..2497cb17ad87
---- /dev/null
-+++ b/pkgs/by-name/tr/truehdd/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "truehdd";
-+  version = "0.4.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "truehdd";
-+    repo = "truehdd";
-+    tag = finalAttrs.version;
-+    hash = "sha256-PhJWtiYtELNkpnhI9e6tv3zFsSJnIYhu2eSy7RyReUE=";
-+  };
-+
-+  cargoHash = "sha256-UvHdFtdkQPySEpCZ31n25jfvCsf7ETA7SVSR+/WfEM8=";
-+
-+  env.VERGEN_GIT_DESCRIBE = finalAttrs.version;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Tools for inspecting and decoding Dolby TrueHD bitstreams";
-+    homepage = "https://github.com/truehdd/truehdd";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      Renna42
-+    ];
-+    mainProgram = "truehdd";
-+    platforms = lib.platforms.all;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511067`
+Commit: [`ae863db967eb87b1a4816f54ec7763eb7b5c60e0`](https://github.com/NixOS/nixpkgs/commit/ae863db967eb87b1a4816f54ec7763eb7b5c60e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ae863db967eb87b1a4816f54ec7763eb7b5c60e0..pull/511067/head))
+Merge: [`fe5fd436343f10972ecb67b8bca7b0a6deb29c09`](https://github.com/NixOS/nixpkgs/commit/fe5fd436343f10972ecb67b8bca7b0a6deb29c09)
+
+Logs: https://github.com/Renna42/nixpkgs-review-gha/actions/runs/24595487972
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- truehdd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- truehdd
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- truehdd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- truehdd
