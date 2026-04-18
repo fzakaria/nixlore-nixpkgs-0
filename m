@@ -1,12 +1,12 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] linkwarden: use `google-fonts.{bentham,caveat}` subpackages
-Date: Sat, 18 Apr 2026 10:27:22 +0000
-Message-ID: <511127.patch.c966f8a30fa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] bulwark: use `google-fonts` subpackages
+Date: Sat, 18 Apr 2026 10:27:23 +0000
+Message-ID: <511127.patch.c073461ccd93@nixpkgs.nixlore.dev>
 In-Reply-To: <511127@nixpkgs.nixlore.dev>
 References: <511127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511127/commits/c966f8a30fa83419557b40c06017e27151944b92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511127/commits/c073461ccd931b15c5f26b6d3b95608157385117
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,35 +15,29 @@ Content-Transfer-Encoding: 8bit
 `google-fonts` has been split into individual font packages under the
 `google-fonts` namespace.
 ---
- pkgs/by-name/li/linkwarden/package.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/by-name/bu/bulwark/package.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/li/linkwarden/package.nix b/pkgs/by-name/li/linkwarden/package.nix
-index b1041ab8a87c..fc5eba529a06 100644
---- a/pkgs/by-name/li/linkwarden/package.nix
-+++ b/pkgs/by-name/li/linkwarden/package.nix
-@@ -42,13 +42,6 @@ let
-     '';
-   };
+diff --git a/pkgs/by-name/bu/bulwark/package.nix b/pkgs/by-name/bu/bulwark/package.nix
+index 3fbf044c8122..cb6b485b39ac 100644
+--- a/pkgs/by-name/bu/bulwark/package.nix
++++ b/pkgs/by-name/bu/bulwark/package.nix
+@@ -34,15 +34,9 @@ buildNpmPackage (finalAttrs: {
+     runHook preConfigure
  
--  google-fonts' = google-fonts.override {
--    fonts = [
--      "Caveat"
--      "Bentham"
--    ];
--  };
--
-   # Playwright's upstream chromium-headless-shell zips use different directory
-   # names per architecture (chrome-headless-shell-linux64 vs chrome-linux).
-   chrome =
-@@ -149,8 +142,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   buildPhase = ''
-     runHook preBuild
+     mkdir -p app/fonts
+-    cp "${
+-      google-fonts.override { fonts = [ "Geist" ]; }
+-    }/share/fonts/truetype/Geist[wght].ttf" app/fonts/Geist.ttf
+-    cp "${
+-      google-fonts.override { fonts = [ "GeistMono" ]; }
+-    }/share/fonts/truetype/GeistMono[wght].ttf" app/fonts/GeistMono.ttf
+-    cp "${
+-      google-fonts.override { fonts = [ "HankenGrotesk" ]; }
+-    }/share/fonts/truetype/HankenGrotesk[wght].ttf" app/fonts/HankenGrotesk.ttf
++    cp "${google-fonts.geist}/share/fonts/truetype/google-fonts/geist/Geist[wght].ttf" app/fonts/Geist.ttf
++    cp "${google-fonts.geist-mono}/share/fonts/truetype/google-fonts/geist-mono/GeistMono[wght].ttf" app/fonts/GeistMono.ttf
++    cp "${google-fonts.hanken-grotesk}/share/fonts/truetype/google-fonts/hanken-grotesk/HankenGrotesk[wght].ttf" app/fonts/HankenGrotesk.ttf
  
--    cp ${google-fonts'}/share/fonts/truetype/Bentham-* ./apps/web/public/bentham.ttf
--    cp ${google-fonts'}/share/fonts/truetype/Caveat* ./apps/web/public/caveat.ttf
-+    cp ${google-fonts.bentham}/share/fonts/truetype/google-fonts/bentham/Bentham* ./apps/web/public/bentham.ttf
-+    cp ${google-fonts.caveat}/share/fonts/truetype/google-fonts/caveat/Caveat* ./apps/web/public/caveat.ttf
- 
-     yarn prisma:generate
-     yarn web:build
+     runHook postConfigure
+   '';
