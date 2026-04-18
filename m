@@ -1,58 +1,58 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/44] darwin.system_cmds: use public libdispatch headers
-Date: Sat, 18 Apr 2026 19:01:58 +0000
-Message-ID: <511211.patch.8c87fae2a712@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/44] darwin.text_cmds: remove source release bootstrap workaround
+Date: Sat, 18 Apr 2026 19:01:59 +0000
+Message-ID: <511211.patch.576a1b9c858c@nixpkgs.nixlore.dev>
 In-Reply-To: <511211@nixpkgs.nixlore.dev>
 References: <511211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/8c87fae2a71228bc4c1fc561df876dd3d157d9d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/576a1b9c858c6769e28a624c1b65a452c32c8d32
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-memory_pressure requires a handful of constants from libdispatch that
-are actually available in the public headers, so just use those.
 ---
- .../darwin/by-name/sy/system_cmds/package.nix       | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ .../darwin/by-name/te/text_cmds/package.nix   | 22 +++++--------------
+ 1 file changed, 5 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/by-name/sy/system_cmds/package.nix b/pkgs/os-specific/darwin/by-name/sy/system_cmds/package.nix
-index 783b2159ffb9..c58fbcc65d90 100644
---- a/pkgs/os-specific/darwin/by-name/sy/system_cmds/package.nix
-+++ b/pkgs/os-specific/darwin/by-name/sy/system_cmds/package.nix
-@@ -12,10 +12,6 @@
+diff --git a/pkgs/os-specific/darwin/by-name/te/text_cmds/package.nix b/pkgs/os-specific/darwin/by-name/te/text_cmds/package.nix
+index 7a911463152d..8a757030dd9b 100644
+--- a/pkgs/os-specific/darwin/by-name/te/text_cmds/package.nix
++++ b/pkgs/os-specific/darwin/by-name/te/text_cmds/package.nix
+@@ -9,30 +9,18 @@
+   ncurses,
+   pkg-config,
+   shell_cmds,
+-  pkgs,
++  sourceRelease,
+   stdenvNoCC,
+   xz,
+   zlib,
  }:
  
  let
--  # TODO(reckenrode): Remove on after the `sourceRelease` migration has been merged.
--  # system_cmds does not actually require private libdispatch APIs.
--  libdispatch = sourceRelease "libdispatch"; # Has to match the version of the SDK
--
-   Libc = sourceRelease "Libc";
-   libmalloc = sourceRelease "libmalloc";
-   OpenDirectory = sourceRelease "OpenDirectory";
-@@ -54,11 +50,6 @@ let
-         '${xnu}/libsyscall/wrappers/spawn/spawn_private.h'
-       touch "$out/include/btm.h"
+-  f =
+-    pkgs: prev:
+-    if
+-      !pkgs.stdenv.hostPlatform.isDarwin
+-      || pkgs.stdenv.name == "bootstrap-stage0-stdenv-darwin"
+-      || !(pkgs.stdenv ? __bootPackages)
+-    then
+-      prev.darwin.sourceRelease
+-    else
+-      f pkgs.stdenv.__bootPackages pkgs;
+-  bootstrapSourceRelease = f pkgs pkgs;
+-  # TODO(reckenrode): Use `sourceRelease` after migration has been merged and all releases updated to the same version.
+-  Libc = bootstrapSourceRelease "Libc";
++  Libc = sourceRelease "Libc";
  
--      cp -r '${libdispatch}/private' "$out/include/dispatch"
--      # Work around availability headers compatibility issue when building with an unprocessed SDK.
--      chmod -R u+w "$out/include/dispatch"
--      find "$out/include/dispatch" -name '*.h' -exec sed -i {} -e 's/, bridgeos([^)]*)//g' \;
--
-       install -D -t "$out/include/System/i386" \
-         '${xnu}/osfmk/i386/cpu_capabilities.h'
+-  CommonCrypto = bootstrapSourceRelease "CommonCrypto";
+-  libplatform = bootstrapSourceRelease "libplatform";
+-  xnu = bootstrapSourceRelease "xnu";
++  CommonCrypto = sourceRelease "CommonCrypto";
++  libplatform = sourceRelease "libplatform";
++  xnu = sourceRelease "xnu";
  
-@@ -130,6 +121,10 @@ mkAppleDerivation {
-       substituteInPlace $src \
-         --replace-fail 'printw(tbuf)' 'printw("%s", tbuf);'
-     done
-+
-+    # The libdispatch APIs it uses aren’t actually private. They’re available in the public headers.
-+    substituteInPlace memory_pressure/memory_pressure.c \
-+      --replace-fail '<dispatch/private.h>' '<dispatch/dispatch.h>'
-   '';
- 
-   preConfigure = ''
+   privateHeaders = stdenvNoCC.mkDerivation {
+     name = "text_cmds-deps-private-headers";
