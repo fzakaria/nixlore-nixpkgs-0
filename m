@@ -1,77 +1,51 @@
-From: "Klemen Tusar" <techouse@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] envq: init at 0.1.3
-Date: Sat, 18 Apr 2026 14:47:41 +0000
-Message-ID: <511164.patch.c4d6a884b12d@nixpkgs.nixlore.dev>
-In-Reply-To: <511164@nixpkgs.nixlore.dev>
-References: <511164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phonetisaurus: migrate to by-name, fix GCC errors
+Date: Sat, 18 Apr 2026 14:48:48 +0000
+Message-ID: <511161.c4273933510@nixpkgs.nixlore.dev>
+In-Reply-To: <511161@nixpkgs.nixlore.dev>
+References: <511161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511164/commits/c4d6a884b12dcd724c674a2e260268abc3a8f7fc
-X-GitHub-Login: techouse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511161#issuecomment-4273933510
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/envq/package.nix | 52 ++++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/en/envq/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/en/envq/package.nix b/pkgs/by-name/en/envq/package.nix
-new file mode 100644
-index 000000000000..4d7df9d1a842
---- /dev/null
-+++ b/pkgs/by-name/en/envq/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "envq";
-+  version = "0.1.3";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "techouse";
-+    repo = "envq";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-yVzyzJDlrQ/X2vWrItYnJ+4s/oFpFPWdIDPG4JBdfD0=";
-+  };
-+
-+  cargoHash = "sha256-6mwR05TKP7wVwHk8XULbcOSneUgE0lPrA6+xRR8tIaE=";
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd envq \
-+      --bash <($out/bin/envq completion bash) \
-+      --zsh <($out/bin/envq completion zsh) \
-+      --fish <($out/bin/envq completion fish)
-+  '';
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Byte-preserving .env query and editing tool";
-+    homepage = "https://techouse.github.io/envq/";
-+    changelog = "https://github.com/techouse/envq/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ techouse ];
-+    mainProgram = "envq";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511161`
+Commit: [`ac335034c33c28c105c7f0330be7fe36cf606cb7`](https://github.com/NixOS/nixpkgs/commit/ac335034c33c28c105c7f0330be7fe36cf606cb7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac335034c33c28c105c7f0330be7fe36cf606cb7..pull/511161/head))
+Merge: [`1327f1ac5c1e7e99aa18f0f2b61f0908ff2c1daf`](https://github.com/NixOS/nixpkgs/commit/1327f1ac5c1e7e99aa18f0f2b61f0908ff2c1daf)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24606811123
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- phonetisaurus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- phonetisaurus
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- phonetisaurus
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- phonetisaurus
