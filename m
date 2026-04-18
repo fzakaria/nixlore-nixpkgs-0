@@ -1,19 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "svenpol08" <svenpol08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] shadps4: 0.13.0 -> 0.15.0
-Date: Sat, 18 Apr 2026 18:19:13 +0000
-Message-ID: <511199.r4134879814@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.python-arango: 8.3.1 -> 8.3.2 (#510940)
+Date: Sat, 18 Apr 2026 18:19:14 +0000
+Message-ID: <511199.patch.0f5a431ad59f@nixpkgs.nixlore.dev>
 In-Reply-To: <511199@nixpkgs.nixlore.dev>
 References: <511199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511199#pullrequestreview-4134879814
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511199/commits/0f5a431ad59f21f208e2bd4379eb822d29be01a1
+X-GitHub-Login: svenpol08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
-
-Please target `master` instead.
+[nixlore: commit 0f5a431ad59f21f208e2bd4379eb822d29be01a1 is a merge and has no patch of its own.]
