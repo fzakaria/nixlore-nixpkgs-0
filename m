@@ -1,76 +1,48 @@
-From: "Stanislav Asunkin" <1353637+stasjok@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lua51Packages.libluv: cross-test with lua51Packages.luv
-Date: Sat, 18 Apr 2026 08:26:39 +0000
-Message-ID: <511103.patch.642a04a66907@nixpkgs.nixlore.dev>
-In-Reply-To: <511103@nixpkgs.nixlore.dev>
-References: <511103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jjui: 0.10.2 -> 0.10.3
+Date: Sat, 18 Apr 2026 08:30:23 +0000
+Message-ID: <511104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511103/commits/642a04a669070e066c3f2cd583f3af1758c82ec9
-X-GitHub-Login: stasjok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511104
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot creates PRs for `lua51Packages.libluv` even though the main
-package is luv. This commit adds luv to libluv's tests to ensure that
-both are tested during automatic updates.
----
- pkgs/development/lua-modules/luv/default.nix | 29 ++++++++++++--------
- pkgs/development/lua-modules/luv/lib.nix     |  5 ++++
- 2 files changed, 22 insertions(+), 12 deletions(-)
+Changelog: https://github.com/idursun/jjui/releases/tag/v0.10.3
+Diff: https://github.com/idursun/jjui/compare/v0.10.2...v0.10.3
 
-diff --git a/pkgs/development/lua-modules/luv/default.nix b/pkgs/development/lua-modules/luv/default.nix
-index 301ecc936a78..674380893251 100644
---- a/pkgs/development/lua-modules/luv/default.nix
-+++ b/pkgs/development/lua-modules/luv/default.nix
-@@ -68,18 +68,23 @@ buildLuarocksPackage rec {
-   disabled = luaOlder "5.1";
- 
-   passthru = {
--    tests.test =
--      runCommand "luv-${version}-test"
--        {
--          nativeBuildInputs = [ (lua.withPackages (ps: [ ps.luv ])) ];
--        }
--        ''
--          lua <<EOF
--          local uv = require("luv")
--          assert(uv.fs_mkdir(assert(uv.os_getenv("out")), 493))
--          print(uv.version_string())
--          EOF
--        '';
-+    tests = {
-+      test =
-+        runCommand "luv-${version}-test"
-+          {
-+            nativeBuildInputs = [ (lua.withPackages (ps: [ ps.luv ])) ];
-+          }
-+          ''
-+            lua <<EOF
-+            local uv = require("luv")
-+            assert(uv.fs_mkdir(assert(uv.os_getenv("out")), 493))
-+            print(uv.version_string())
-+            EOF
-+          '';
-+
-+      # Test libluv too
-+      inherit (lua.pkgs) libluv;
-+    };
- 
-     updateScript = nix-update-script { };
-   };
-diff --git a/pkgs/development/lua-modules/luv/lib.nix b/pkgs/development/lua-modules/luv/lib.nix
-index e1d0791ffe7c..d13961b8259e 100644
---- a/pkgs/development/lua-modules/luv/lib.nix
-+++ b/pkgs/development/lua-modules/luv/lib.nix
-@@ -34,4 +34,9 @@ stdenv.mkDerivation {
-     cmake
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
-+
-+  passthru.tests = {
-+    # Test luv too
-+    luv = lua.pkgs.luv.passthru.tests.test;
-+  };
- }
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511104
+base-commit: ec9a189b46ab91b00e19c8e4abe55d6af792e43d
