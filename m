@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nadja-y" <nadja-y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngtcp2: 1.22.0 -> 1.22.1
-Date: Sat, 18 Apr 2026 15:42:06 +0000
-Message-ID: <511009.c4274022598@nixpkgs.nixlore.dev>
-In-Reply-To: <511009@nixpkgs.nixlore.dev>
-References: <511009@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: leanPackages.mathlib
+Date: Sat, 18 Apr 2026 15:44:15 +0000
+Message-ID: <510957.c4274025769@nixpkgs.nixlore.dev>
+In-Reply-To: <510957@nixpkgs.nixlore.dev>
+References: <510957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511009#issuecomment-4274022598
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510957#issuecomment-4274025769
+X-GitHub-Login: nadja-y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we safely fully backport `1.17 -> 1.22`? I can't find any breaking changes in the changelogs.
+Stripping the IR directory (generated `.c` files) saves a few gigabytes but mathlib still exceeds the 4 GiB Hydra limit. I'll disable Hydra builds for mathlib on the next bump.
