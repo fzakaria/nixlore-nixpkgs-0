@@ -1,17 +1,19 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-switch: init at 3.8.3
-Date: Sat, 18 Apr 2026 08:48:47 +0000
-Message-ID: <474728.r4134035937@nixpkgs.nixlore.dev>
-In-Reply-To: <474728@nixpkgs.nixlore.dev>
-References: <474728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shadps4: 0.13.0 -> 0.15.0, shadps4-qtlauncher: init at 224
+Date: Sat, 18 Apr 2026 14:43:43 +0000
+Message-ID: <474696.c4273925448@nixpkgs.nixlore.dev>
+In-Reply-To: <474696@nixpkgs.nixlore.dev>
+References: <474696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474728#pullrequestreview-4134035937
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474696#issuecomment-4273925448
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Weird, I can't reproduce that segfault, both run fine for me on Wayland
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Oh that's most curious. I use this [nixpkgs code](https://github.com/greydot/nixpkgs/tree/nixos-unstable-shadps4), the most recent `nixos-unstable` at the moment plus the two of your commits cherry-picked on top.
+
+KDE+Wayland setup.
