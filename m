@@ -1,37 +1,32 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xinit: include launchd files when sandboxed
-Date: Sat, 18 Apr 2026 22:08:22 +0000
-Message-ID: <511245.patch.1b93fe7d792d@nixpkgs.nixlore.dev>
-In-Reply-To: <511245@nixpkgs.nixlore.dev>
-References: <511245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-04-18
+Date: Sat, 18 Apr 2026 22:09:11 +0000
+Message-ID: <511226.c4274654453@nixpkgs.nixlore.dev>
+In-Reply-To: <511226@nixpkgs.nixlore.dev>
+References: <511226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511245/commits/1b93fe7d792dd8cdc24605820f6eb81059a6847d
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511226#issuecomment-4274654453
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In sandbox, `autoconf` can't detect presence of `/sbin/launchd`, which
-makes the derivation not include `launchd` specific files. Later,
-`xquartz` fails because it relies on these files being present in
-`xinit` output.
+## `nixpkgs-review` result
 
-This patch forces installation of these files regardless of whether the
-`launchd` binary is seen in the build environment.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511226 --package linux_xanmod --package linux_xanmod_latest`
+Commit: `e7e6a50a958c2f23057e02452eb8b33710a81d53`
+
 ---
- pkgs/by-name/xi/xinit/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/xi/xinit/package.nix b/pkgs/by-name/xi/xinit/package.nix
-index cd1b7eb26009..af3c4a7ccdb3 100644
---- a/pkgs/by-name/xi/xinit/package.nix
-+++ b/pkgs/by-name/xi/xinit/package.nix
-@@ -56,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--with-xserver=${xorg-server.out}/bin/X"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    "--with-launchd=yes"
-     "--with-bundle-id-prefix=org.nixos.xquartz"
-     "--with-launchdaemons-dir=${placeholder "out"}/LaunchDaemons"
-     "--with-launchagents-dir=${placeholder "out"}/LaunchAgents"
+  :white_check_mark: 6 packages built:
+
+- linux_xanmod
+- linux_xanmod.dev (linux_xanmod.dev.dev, linux_xanmod.dev.modules)
+- linux_xanmod.modules (linux_xanmod.modules.dev, linux_xanmod.modules.modules)
+- linux_xanmod_latest
+- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev, linux_xanmod_latest.dev.modules)
+- linux_xanmod_latest.modules (linux_xanmod_latest.modules.dev, linux_xanmod_latest.modules.modules)
