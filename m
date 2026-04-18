@@ -1,15 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_emmylua-ls,_emmylua-check_0.21.0_=E2=86=92_?= =?utf-8?q?0.22.0?=
-Date: Sat, 18 Apr 2026 22:30:57 +0000
-Message-ID: <510547.closed.1776551457@nixpkgs.nixlore.dev>
-In-Reply-To: <510547@nixpkgs.nixlore.dev>
-References: <510547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "signal-desktop: deprecate commandLineArgs override"
+Date: Sat, 18 Apr 2026 22:31:23 +0000
+Message-ID: <510420.c4274686373@nixpkgs.nixlore.dev>
+In-Reply-To: <510420@nixpkgs.nixlore.dev>
+References: <510420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510547
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510420#issuecomment-4274686373
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I see (on Matrix) that this is on the core team's radar. Let's leave it be for now.
