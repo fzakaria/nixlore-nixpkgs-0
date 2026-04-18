@@ -1,15 +1,17 @@
-From: "cachebag" <cachebag@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nmrs-gui: init at 1.5.1
-Date: Thu, 16 Apr 2026 18:16:20 +0000
-Message-ID: <467311.c4262406944@nixpkgs.nixlore.dev>
-In-Reply-To: <467311@nixpkgs.nixlore.dev>
-References: <467311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/firefox: make variant librewolf
+Date: Sat, 18 Apr 2026 14:42:07 +0000
+Message-ID: <467398.c4273922492@nixpkgs.nixlore.dev>
+In-Reply-To: <467398@nixpkgs.nixlore.dev>
+References: <467398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467311#issuecomment-4262406944
-X-GitHub-Login: cachebag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467398#issuecomment-4273922492
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pretty please, with a cherry on top
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6761
