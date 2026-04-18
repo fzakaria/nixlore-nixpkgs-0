@@ -1,25 +1,21 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] types.attrList: init
-Date: Sat, 18 Apr 2026 19:55:18 +0000
-Message-ID: <510698.rc3105742349@nixpkgs.nixlore.dev>
-In-Reply-To: <510698.rc3105535788@nixpkgs.nixlore.dev>
-References: <510698@nixpkgs.nixlore.dev> <510698.rc3105535788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leela-zero: fix build with boost 1.89
+Date: Sat, 18 Apr 2026 20:56:08 +0000
+Message-ID: <510821.r4135078411@nixpkgs.nixlore.dev>
+In-Reply-To: <510821@nixpkgs.nixlore.dev>
+References: <510821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510698#discussion_r3105742349
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510821#pullrequestreview-4135078411
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
-> @@ -494,6 +494,23 @@ Composed types are types that take a type as parameter. `listOf
-> 
->        Displays the option as `foo.<id>` in the manual.
-> 
-> +`types.attrList` *`t`*
-> +
-> +:   An ordered list of single-attribute attribute sets, where each value is of *`t`* type.
-> +    The output is always `[ { name1 = value1; } { name2 = value2; } ... ]`.
+Approved.
 
-probably lossy attrs by default and exfiltrate list through valueMeta sounds like the nicest tradeoff?
+Patch looks good to me (it just sets compiler language version to C++17)
+
+Changes also look good to me.  Thanks.
+
+Reviewed-by: OmnipotentEntity <OmnipotentEntity@users.noreply.github.com>
