@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_4_0: init at 4.0.0
-Date: Sat, 18 Apr 2026 13:58:59 +0000
-Message-ID: <509987.c4273831335@nixpkgs.nixlore.dev>
-In-Reply-To: <509987@nixpkgs.nixlore.dev>
-References: <509987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfce4-settings: enable strictDeps
+Date: Sat, 18 Apr 2026 14:23:44 +0000
+Message-ID: <509698.merged.1776522224@nixpkgs.nixlore.dev>
+In-Reply-To: <509698@nixpkgs.nixlore.dev>
+References: <509698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509987#issuecomment-4273831335
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509698
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We now default to 3.6 which has EOL in about half a year.   So for 26.05 it's OK-ish, but we'll need to do something during 26.11. There will still be 3.5 as an option at least.
+Merged into master as 47f0bfeb3b2a4bb10f8f7ade2ad6181ee753de3c.
