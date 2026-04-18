@@ -1,51 +1,22 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revive: 1.11.0 -> 1.15.0
-Date: Sat, 18 Apr 2026 10:08:09 +0000
-Message-ID: <510296.c4273409698@nixpkgs.nixlore.dev>
-In-Reply-To: <510296@nixpkgs.nixlore.dev>
-References: <510296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cross-compilation support for SuperH (sh4)
+Date: Sat, 18 Apr 2026 10:19:21 +0000
+Message-ID: <510065.rc3104996973@nixpkgs.nixlore.dev>
+In-Reply-To: <510065.r4134172322@nixpkgs.nixlore.dev>
+References: <510065@nixpkgs.nixlore.dev> <510065.r4134172322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510296#issuecomment-4273409698
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510065#discussion_r3104996973
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+> @@ -251,6 +251,7 @@ in
+>  
+>    m68k = mapTestOnCross systems.examples.m68k linuxCommon;
+>    arc = mapTestOnCross systems.examples.arc linuxCommon;
+> +  sh4 = mapTestOnCross systems.examples.sh4 linuxCommon;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 510296`
-Commit: [`bdab3a7f1827a20e4f9a9db566d1f339c42478b5`](https://github.com/NixOS/nixpkgs/commit/bdab3a7f1827a20e4f9a9db566d1f339c42478b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bdab3a7f1827a20e4f9a9db566d1f339c42478b5..pull/510296/head))
-Merge: [`b12b97126a2dd87f09d58a5acb342a51a50b82bb`](https://github.com/NixOS/nixpkgs/commit/b12b97126a2dd87f09d58a5acb342a51a50b82bb)
-
-Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/24602311115
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- revive
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- revive
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- revive
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- revive
+Do we really need to build this on Hydra? What's the use case for this?
