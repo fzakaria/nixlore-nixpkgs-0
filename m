@@ -1,42 +1,64 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] python3Packages.satel-integra: 1.1.0 -> 1.2.1
-Date: Sat, 18 Apr 2026 02:01:18 +0000
-Message-ID: <511063.patch.105ab0dcbfd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] home-assistant: 2026.4.2 -> 2026.4.3
+Date: Sat, 18 Apr 2026 02:01:19 +0000
+Message-ID: <511063.patch.3164460a3b1a@nixpkgs.nixlore.dev>
 In-Reply-To: <511063@nixpkgs.nixlore.dev>
 References: <511063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511063/commits/105ab0dcbfd9f5fd313544d449d5f849f67acccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511063/commits/3164460a3b1a8660aa20082a6cf96ac518b2d2ad
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/c-soft/satel_integra/compare/1.1.0...1.2.1
+Diff: https://github.com/home-assistant/core/compare/2026.4.2...2026.4.3
 
-Changelog: https://github.com/c-soft/satel_integra/releases/tag/1.2.1
+Changelog: https://github.com/home-assistant/core/releases/tag/2026.4.3
 ---
- pkgs/development/python-modules/satel-integra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/satel-integra/default.nix b/pkgs/development/python-modules/satel-integra/default.nix
-index 0f267f90fab9..0c0eeec32372 100644
---- a/pkgs/development/python-modules/satel-integra/default.nix
-+++ b/pkgs/development/python-modules/satel-integra/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 7847526ecc91..74ddad17b9f2 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "satel-integra";
--  version = "1.1.0";
-+  version = "1.2.1";
-   pyproject = true;
+ {
+-  version = "2026.4.2";
++  version = "2026.4.3";
+   components = {
+     "3_day_blinds" =
+       ps: with ps; [
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 5a37be2ca071..3c5b3d7e2a29 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -253,7 +253,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
  
-   src = fetchFromGitHub {
-     owner = "c-soft";
-     repo = "satel_integra";
+   # Don't forget to run update-component-packages.py after updating
+-  hassVersion = "2026.4.2";
++  hassVersion = "2026.4.3";
+ 
+ in
+ python.pkgs.buildPythonApplication rec {
+@@ -274,13 +274,13 @@ python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
      tag = version;
--    hash = "sha256-fuSkLJDxrTgOWYwde1mAwFebYuTA3gsZmxONxgd4bhc=";
-+    hash = "sha256-haSCSWLHEvd4AUXMvopYjFdEXQ2u6IGrT7q3sY711PQ=";
+-    hash = "sha256-dMkTuFEWlWAVptNEiYbBbqUM4ymXMfBAAyRsvzkcWls=";
++    hash = "sha256-65LZU4OpvVeV70xujI3kd/8VIzZh723l9F5xe8qEvX4=";
    };
  
-   build-system = [
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-eRdwYU/D4AjGbIfNbumBUBfbsr/P0i1k0KRaC5+1jfg=";
++    hash = "sha256-P76HVL5NW8TOpic1kRUXxeMeAtsy+UxkmTvsc0J+6nY=";
+   };
+ 
+   build-system = with python.pkgs; [
