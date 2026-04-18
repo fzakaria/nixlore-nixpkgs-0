@@ -1,33 +1,31 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/44] darwin.bootstrap_cmds: remove source release bootstrap workaround
-Date: Sat, 18 Apr 2026 19:01:43 +0000
-Message-ID: <511211.patch.209b0e39ab94@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/44] darwin.diskdev_cmds: remove source release bootstrap workaround
+Date: Sat, 18 Apr 2026 19:01:44 +0000
+Message-ID: <511211.patch.2586fb25a2bc@nixpkgs.nixlore.dev>
 In-Reply-To: <511211@nixpkgs.nixlore.dev>
 References: <511211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/209b0e39ab944be4fa3d73184be0f9af27a71d8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/2586fb25a2bc85e28565c5c33ee46a24c8e2bfd1
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/bo/bootstrap_cmds/package.nix      | 18 +++---------------
+ .../darwin/by-name/di/diskdev_cmds/package.nix | 18 +++---------------
  1 file changed, 3 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix b/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix
-index 17b4b9f62118..ea9c4ec12273 100644
---- a/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix
-+++ b/pkgs/os-specific/darwin/by-name/bo/bootstrap_cmds/package.nix
-@@ -5,27 +5,15 @@
-   flex,
-   meson,
+diff --git a/pkgs/os-specific/darwin/by-name/di/diskdev_cmds/package.nix b/pkgs/os-specific/darwin/by-name/di/diskdev_cmds/package.nix
+index 462bfcce9706..08c7bfc85598 100644
+--- a/pkgs/os-specific/darwin/by-name/di/diskdev_cmds/package.nix
++++ b/pkgs/os-specific/darwin/by-name/di/diskdev_cmds/package.nix
+@@ -3,25 +3,13 @@
+   libutil,
    mkAppleDerivation,
+   removefile,
 -  pkgs,
 +  sourceRelease,
-   replaceVars,
-   stdenv,
    stdenvNoCC,
  }:
  
@@ -50,4 +48,4 @@ index 17b4b9f62118..ea9c4ec12273 100644
 +  xnu = sourceRelease "xnu";
  
    privateHeaders = stdenvNoCC.mkDerivation {
-     name = "adv_cmds-deps-private-headers";
+     name = "diskdev_cmds-deps-private-headers";
