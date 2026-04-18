@@ -1,79 +1,51 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knope: init at 0.22.4
-Date: Sat, 18 Apr 2026 23:26:16 +0000
-Message-ID: <511260.patch.969326438257@nixpkgs.nixlore.dev>
-In-Reply-To: <511260@nixpkgs.nixlore.dev>
-References: <511260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean4: 4.29.0 -> 4.29.1
+Date: Sat, 18 Apr 2026 23:27:09 +0000
+Message-ID: <511129.c4274766098@nixpkgs.nixlore.dev>
+In-Reply-To: <511129@nixpkgs.nixlore.dev>
+References: <511129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511260/commits/96932643825740355adbff5f5b729ebdfde05aa9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511129#issuecomment-4274766098
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 782e108715d99f9191ed8bf7b71e20b81a166f53)
----
- pkgs/by-name/kn/knope/package.nix | 53 +++++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/kn/knope/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kn/knope/package.nix b/pkgs/by-name/kn/knope/package.nix
-new file mode 100644
-index 000000000000..8bbfe376e23a
---- /dev/null
-+++ b/pkgs/by-name/kn/knope/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  fetchFromGitHub,
-+  git,
-+  lib,
-+  libgit2,
-+  nix-update-script,
-+  pkg-config,
-+  rustPlatform,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "knope";
-+  version = "0.22.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "knope-dev";
-+    repo = "knope";
-+    tag = "knope/v${finalAttrs.version}";
-+    hash = "sha256-2lZhetmctKSfLXd7jvepm1+Vc0db1teryx6tehEHCJM=";
-+  };
-+
-+  cargoHash = "sha256-L7IT7nWinyWiuIwlBmGmHDyKB+o3LJBanHVFRQpWB+c=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ libgit2 ];
-+
-+  env.LIBGIT2_NO_VENDOR = 1;
-+
-+  nativeCheckInputs = [ git ];
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  __structuredAttrs = true;
-+  doInstallCheck = true;
-+  strictDeps = true;
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "knope/v(.*)"
-+    ];
-+  };
-+
-+  meta = {
-+    changelog = "https://github.com/knope-dev/knope/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    description = "Automation for changelogs and releases using conventional commits and/or changesets";
-+    homepage = "https://knope.tech/";
-+    mainProgram = "knope";
-+    maintainers = with lib.maintainers; [ mdaniels5757 ];
-+    license = lib.licenses.mit;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511129`
+Commit: [`062cd7aa95f9fbb1485aa9924fc76b7bef50df29`](https://github.com/NixOS/nixpkgs/commit/062cd7aa95f9fbb1485aa9924fc76b7bef50df29) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/062cd7aa95f9fbb1485aa9924fc76b7bef50df29..pull/511129/head))
+Merge: [`d292cbc38219334256650fe483a2505261bca10c`](https://github.com/NixOS/nixpkgs/commit/d292cbc38219334256650fe483a2505261bca10c)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/24614351270
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lean4
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lean4
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lean4
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lean4
