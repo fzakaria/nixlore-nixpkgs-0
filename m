@@ -1,53 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mirrord: 3.201.0 -> 3.203.1
-Date: Sat, 18 Apr 2026 18:20:02 +0000
-Message-ID: <511201.patch.b3d29677f094@nixpkgs.nixlore.dev>
-In-Reply-To: <511201@nixpkgs.nixlore.dev>
-References: <511201@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] binaryen: 126 -> 129
+Date: Sat, 18 Apr 2026 18:20:03 +0000
+Message-ID: <511199.patch.b95222f26f6a@nixpkgs.nixlore.dev>
+In-Reply-To: <511199@nixpkgs.nixlore.dev>
+References: <511199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511201/commits/b3d29677f094427bb929ad895828eea5c64dfef7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511199/commits/b95222f26f6a9456452d788d9ed2d74880b4dbb3
+X-GitHub-Login: svenpol08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/mirrord/manifest.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/development/compilers/binaryen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mirrord/manifest.json b/pkgs/by-name/mi/mirrord/manifest.json
-index d672715115f8..58ce253f0c5f 100644
---- a/pkgs/by-name/mi/mirrord/manifest.json
-+++ b/pkgs/by-name/mi/mirrord/manifest.json
-@@ -1,21 +1,21 @@
- {
--  "version": "3.201.0",
-+  "version": "3.203.1",
-   "assets": {
-     "x86_64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.201.0/mirrord_linux_x86_64",
--      "hash": "sha256-R5wiIpOA/9mkYjDmAYKOfDjpffV1Wm/GOLfzyi8dNVE="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.203.1/mirrord_linux_x86_64",
-+      "hash": "sha256-R4ub6Lh33YNzCa1t6aBTzGf/9EaK2wfTWBk4oal4CuI="
-     },
-     "aarch64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.201.0/mirrord_linux_aarch64",
--      "hash": "sha256-U8DTLhl/LfC7xf9yx4iHQx0WF1xI/d36ikiqWX+pFkk="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.203.1/mirrord_linux_aarch64",
-+      "hash": "sha256-2H8O3xL50c31fyVMI5wi6eC3RsZCKV1o4rL4C6e3SoY="
-     },
-     "aarch64-darwin": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.201.0/mirrord_mac_universal",
--      "hash": "sha256-n98D4F6XamC1BkB8VDGW/xEgVlejW/HLhcxrk+pkAHQ="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.203.1/mirrord_mac_universal",
-+      "hash": "sha256-uI3Zgc42d4shPKiy0lVcS7NmYE6W10zMrRuG08JaSAw="
-     },
-     "x86_64-darwin": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.201.0/mirrord_mac_universal",
--      "hash": "sha256-n98D4F6XamC1BkB8VDGW/xEgVlejW/HLhcxrk+pkAHQ="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.203.1/mirrord_mac_universal",
-+      "hash": "sha256-uI3Zgc42d4shPKiy0lVcS7NmYE6W10zMrRuG08JaSAw="
-     }
-   }
- }
+diff --git a/pkgs/development/compilers/binaryen/default.nix b/pkgs/development/compilers/binaryen/default.nix
+index f5277b2d0e33..d521ff984c1c 100644
+--- a/pkgs/development/compilers/binaryen/default.nix
++++ b/pkgs/development/compilers/binaryen/default.nix
+@@ -20,13 +20,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "binaryen";
+-  version = "126";
++  version = "129";
+ 
+   src = fetchFromGitHub {
+     owner = "WebAssembly";
+     repo = "binaryen";
+     rev = "version_${version}";
+-    hash = "sha256-6KnPVIEtguuMHopm2vf6s+KZ3Ymf2rjFE/aXy1Kbn5E=";
++    hash = "sha256-rmCNBrKHVozjzyWPAD4pZw0uViMMRRQsZALm4jbYIJk=";
+   };
+ 
+   nativeBuildInputs = [
