@@ -1,27 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] emissary: include necessary dynamic library guis, and 0.3.1 -> 0.4.0
-Date: Sat, 18 Apr 2026 09:26:13 +0000
-Message-ID: <510027.rc3104932212@nixpkgs.nixlore.dev>
-In-Reply-To: <510027.patch.e375f3d7edd3@nixpkgs.nixlore.dev>
-References: <510027@nixpkgs.nixlore.dev> <510027.patch.e375f3d7edd3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.25.1 -> 0.26.0
+Date: Sat, 18 Apr 2026 09:42:00 +0000
+Message-ID: <509750.closed.1776505320@nixpkgs.nixlore.dev>
+In-Reply-To: <509750@nixpkgs.nixlore.dev>
+References: <509750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510027#discussion_r3104932212
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509750
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/emissary/package.nix b/pkgs/by-name/em/emissary/package.nix
-> @@ -2,38 +2,62 @@
-> [...]
-> +    wayland
->    ];
->  
->    __darwinAllowLocalNetworking = true;
->  
-> +  postInstall = lib.optionalString stdenv.targetPlatform.isLinux ''
-> +    wrapProgram $out/bin/emissary-cli \
-> +      --prefix LD_LIBRARY_PATH : ${
-
-You probably want to use patchelf here instead of messing with LD_LIBRARY_PATH.
+Closed without merging.
