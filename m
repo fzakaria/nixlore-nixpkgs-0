@@ -1,8 +1,8 @@
 From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] daed: 1.0.0 -> 1.27.0, add nixos module and test
-Date: Sat, 18 Apr 2026 07:25:47 +0000
-Message-ID: <510895.closed.1776497147@nixpkgs.nixlore.dev>
+Date: Sat, 18 Apr 2026 07:25:50 +0000
+Message-ID: <510895.reopened.1776497150@nixpkgs.nixlore.dev>
 In-Reply-To: <510895@nixpkgs.nixlore.dev>
 References: <510895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
