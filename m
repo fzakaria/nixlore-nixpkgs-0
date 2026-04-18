@@ -1,95 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: 3.6.2 -> 3.6.3
-Date: Sat, 18 Apr 2026 07:41:28 +0000
-Message-ID: <511082.c4273153418@nixpkgs.nixlore.dev>
-In-Reply-To: <511082@nixpkgs.nixlore.dev>
-References: <511082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotenberg: 8.30.1 -> 8.31.0
+Date: Sat, 18 Apr 2026 07:42:58 +0000
+Message-ID: <511090.c4273155646@nixpkgs.nixlore.dev>
+In-Reply-To: <511090@nixpkgs.nixlore.dev>
+References: <511090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511082#issuecomment-4273153418
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511090#issuecomment-4273155646
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@MiniHarinn wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MiniHarinn is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 511082`
-Commit: [`46dc938d4fd5ef0d6d850257d2817fa7bf298730`](https://github.com/NixOS/nixpkgs/commit/46dc938d4fd5ef0d6d850257d2817fa7bf298730) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46dc938d4fd5ef0d6d850257d2817fa7bf298730..pull/511082/head))
-Merge: [`c46fb4f9895d1628c0c51d8fe0a5d2ba137531be`](https://github.com/NixOS/nixpkgs/commit/c46fb4f9895d1628c0c51d8fe0a5d2ba137531be)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/24599412648
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- froide
-- froide.dist
-- postgresql14Packages.postgis
-- postgresql14Packages.postgis.doc
-- postgresql15Packages.postgis
-- postgresql15Packages.postgis.doc
-- postgresql16Packages.postgis
-- postgresql16Packages.postgis.doc
-- postgresqlPackages.postgis (postgresql17Packages.postgis)
-- postgresqlPackages.postgis.doc (postgresql17Packages.postgis.doc)
-- postgresql18Packages.postgis
-- postgresql18Packages.postgis.doc
-- umap
-- umap.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- froide
-- froide.dist
-- postgresql14Packages.postgis
-- postgresql14Packages.postgis.doc
-- postgresql15Packages.postgis
-- postgresql15Packages.postgis.doc
-- postgresql16Packages.postgis
-- postgresql16Packages.postgis.doc
-- postgresqlPackages.postgis (postgresql17Packages.postgis)
-- postgresqlPackages.postgis.doc (postgresql17Packages.postgis.doc)
-- postgresql18Packages.postgis
-- postgresql18Packages.postgis.doc
-- umap
-- umap.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 10 packages built:
-
-- postgresql14Packages.postgis
-- postgresql14Packages.postgis.doc
-- postgresql15Packages.postgis
-- postgresql15Packages.postgis.doc
-- postgresql16Packages.postgis
-- postgresql16Packages.postgis.doc
-- postgresqlPackages.postgis (postgresql17Packages.postgis)
-- postgresqlPackages.postgis.doc (postgresql17Packages.postgis.doc)
-- postgresql18Packages.postgis
-- postgresql18Packages.postgis.doc
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 10 packages built:
-
-- postgresql14Packages.postgis
-- postgresql14Packages.postgis.doc
-- postgresql15Packages.postgis
-- postgresql15Packages.postgis.doc
-- postgresql16Packages.postgis
-- postgresql16Packages.postgis.doc
-- postgresqlPackages.postgis (postgresql17Packages.postgis)
-- postgresqlPackages.postgis.doc (postgresql17Packages.postgis.doc)
-- postgresql18Packages.postgis
-- postgresql18Packages.postgis.doc
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
