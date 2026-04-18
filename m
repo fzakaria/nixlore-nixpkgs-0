@@ -1,105 +1,95 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.jupyterlab-server: cleanup
-Date: Sat, 18 Apr 2026 07:40:14 +0000
-Message-ID: <511097.patch.d2ef1f35100f@nixpkgs.nixlore.dev>
-In-Reply-To: <511097@nixpkgs.nixlore.dev>
-References: <511097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: 3.6.2 -> 3.6.3
+Date: Sat, 18 Apr 2026 07:41:28 +0000
+Message-ID: <511082.c4273153418@nixpkgs.nixlore.dev>
+In-Reply-To: <511082@nixpkgs.nixlore.dev>
+References: <511082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511097/commits/d2ef1f35100fa579d6dd7eb368818d96390b29ac
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511082#issuecomment-4273153418
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../jupyterlab-server/default.nix             | 36 +++++++++----------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/jupyterlab-server/default.nix b/pkgs/development/python-modules/jupyterlab-server/default.nix
-index ea4c2b9146b6..b091c9a92abf 100644
---- a/pkgs/development/python-modules/jupyterlab-server/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-server/default.nix
-@@ -2,7 +2,11 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # build-system
-   hatchling,
-+
-+  # dependencies
-   babel,
-   jinja2,
-   json5,
-@@ -10,12 +14,18 @@
-   jupyter-server,
-   packaging,
-   requests,
-+
-+  # optional-dependencies
-   openapi-core,
-+  ruamel-yaml,
-+
-+  # tests
-   pytest-jupyter,
-+  pytest-timeout,
-   pytestCheckHook,
-   requests-mock,
--  ruamel-yaml,
-   strict-rfc3339,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -35,11 +45,9 @@ buildPythonPackage (finalAttrs: {
-     ./fix-openapi-core-compat.patch
-   ];
- 
--  postPatch = ''
--    sed -i "/timeout/d" pyproject.toml
--  '';
--
--  build-system = [ hatchling ];
-+  build-system = [
-+    hatchling
-+  ];
- 
-   dependencies = [
-     babel
-@@ -58,31 +66,23 @@ buildPythonPackage (finalAttrs: {
-     ];
-   };
- 
-+  pythonImportsCheck = [ "jupyterlab_server" ];
-+
-   nativeCheckInputs = [
-     pytest-jupyter
-+    pytest-timeout
-     pytestCheckHook
-     requests-mock
-     strict-rfc3339
-+    writableTmpDirAsHomeHook
-   ]
-   ++ finalAttrs.passthru.optional-dependencies.openapi;
- 
--  preCheck = ''
--    export HOME=$(mktemp -d)
--  '';
--
--  pytestFlags = [
--    "-Wignore::DeprecationWarning"
--  ];
--
-   disabledTestPaths = [
-     # require optional language pack packages for tests
-     "tests/test_translation_api.py"
-   ];
- 
--  pythonImportsCheck = [
--    "jupyterlab_server"
--  ];
--
-   __darwinAllowLocalNetworking = true;
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511082`
+Commit: [`46dc938d4fd5ef0d6d850257d2817fa7bf298730`](https://github.com/NixOS/nixpkgs/commit/46dc938d4fd5ef0d6d850257d2817fa7bf298730) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46dc938d4fd5ef0d6d850257d2817fa7bf298730..pull/511082/head))
+Merge: [`c46fb4f9895d1628c0c51d8fe0a5d2ba137531be`](https://github.com/NixOS/nixpkgs/commit/c46fb4f9895d1628c0c51d8fe0a5d2ba137531be)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/24599412648
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- froide
+- froide.dist
+- postgresql14Packages.postgis
+- postgresql14Packages.postgis.doc
+- postgresql15Packages.postgis
+- postgresql15Packages.postgis.doc
+- postgresql16Packages.postgis
+- postgresql16Packages.postgis.doc
+- postgresqlPackages.postgis (postgresql17Packages.postgis)
+- postgresqlPackages.postgis.doc (postgresql17Packages.postgis.doc)
+- postgresql18Packages.postgis
+- postgresql18Packages.postgis.doc
+- umap
+- umap.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- froide
+- froide.dist
+- postgresql14Packages.postgis
+- postgresql14Packages.postgis.doc
+- postgresql15Packages.postgis
+- postgresql15Packages.postgis.doc
+- postgresql16Packages.postgis
+- postgresql16Packages.postgis.doc
+- postgresqlPackages.postgis (postgresql17Packages.postgis)
+- postgresqlPackages.postgis.doc (postgresql17Packages.postgis.doc)
+- postgresql18Packages.postgis
+- postgresql18Packages.postgis.doc
+- umap
+- umap.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 10 packages built:
+
+- postgresql14Packages.postgis
+- postgresql14Packages.postgis.doc
+- postgresql15Packages.postgis
+- postgresql15Packages.postgis.doc
+- postgresql16Packages.postgis
+- postgresql16Packages.postgis.doc
+- postgresqlPackages.postgis (postgresql17Packages.postgis)
+- postgresqlPackages.postgis.doc (postgresql17Packages.postgis.doc)
+- postgresql18Packages.postgis
+- postgresql18Packages.postgis.doc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 10 packages built:
+
+- postgresql14Packages.postgis
+- postgresql14Packages.postgis.doc
+- postgresql15Packages.postgis
+- postgresql15Packages.postgis.doc
+- postgresql16Packages.postgis
+- postgresql16Packages.postgis.doc
+- postgresqlPackages.postgis (postgresql17Packages.postgis)
+- postgresqlPackages.postgis.doc (postgresql17Packages.postgis.doc)
+- postgresql18Packages.postgis
+- postgresql18Packages.postgis.doc
