@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngtcp2-gnutls: 1.22.0 -> 1.22.1
-Date: Sat, 18 Apr 2026 07:39:44 +0000
-Message-ID: <510597.c4273150655@nixpkgs.nixlore.dev>
-In-Reply-To: <510597@nixpkgs.nixlore.dev>
-References: <510597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.octopus_energy: 18.1.2 -> 18.2.1
+Date: Sat, 18 Apr 2026 07:40:21 +0000
+Message-ID: <511052.merged.1776498021@nixpkgs.nixlore.dev>
+In-Reply-To: <511052@nixpkgs.nixlore.dev>
+References: <511052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510597#issuecomment-4273150655
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511052
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's not delay:
-- those failures are unrelated to this tiny update; I'm quite certain
-- a CVE gets fixed here &ndash; even though it probably only affects a very small fraction out of all people using QUIC with ngtcp2-gnutls
+Merged into master as 38ab4851d7e36823c0fa866b0608b7316aaf91ad.
