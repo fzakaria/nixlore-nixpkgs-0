@@ -1,17 +1,25 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos: maximise mmap ASLR entropy
-Date: Sat, 18 Apr 2026 21:42:21 +0000
-Message-ID: <511239.r4135120104@nixpkgs.nixlore.dev>
-In-Reply-To: <511239@nixpkgs.nixlore.dev>
-References: <511239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.celery: remove pytest-xdist due to hangs w/o sandbox
+Date: Sat, 18 Apr 2026 21:50:14 +0000
+Message-ID: <511212.c4274626297@nixpkgs.nixlore.dev>
+In-Reply-To: <511212@nixpkgs.nixlore.dev>
+References: <511212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511239#pullrequestreview-4135120104
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511212#issuecomment-4274626297
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+With this change:
 
-Reviewed-by: edef1c <edef1c@users.noreply.github.com>
+```
+celery> = 3234 passed, 34 skipped, 350 deselected, 3 xfailed, 65 warnings in 153.45s (0:02:33) =
+```
+
+On master:
+
+```
+celery> ===== 3234 passed, 34 skipped, 3 xfailed, 116 warnings in 78.13s (0:01:18) =====
+```
