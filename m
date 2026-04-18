@@ -1,51 +1,56 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-test-driver: fix handling of type-check-disabled case
-Date: Sat, 18 Apr 2026 20:19:20 +0000
-Message-ID: <511225.patch.ece6acc1e38c@nixpkgs.nixlore.dev>
-In-Reply-To: <511225@nixpkgs.nixlore.dev>
-References: <511225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-04-18
+Date: Sat, 18 Apr 2026 20:21:16 +0000
+Message-ID: <511226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511225/commits/ece6acc1e38c944b4bedad2bfc175b0d16e3506d
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511226
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-f1bcb61731224bd8440510fc620d3c51f3e51c85 did not handle this correctly,
-causing failures (e.g. https://hydra.nixos.org/build/326659503/nixlog/2/tail)
----
- nixos/lib/test-driver/src/test_driver/__init__.py | 6 +++++-
- nixos/lib/testing/driver.nix                      | 2 ++
- 2 files changed, 7 insertions(+), 1 deletion(-)
+## Changes
 
-diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
-index 20f668867da6..1e5a062b18c8 100644
---- a/nixos/lib/test-driver/src/test_driver/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/__init__.py
-@@ -174,7 +174,11 @@ def generate_driver_symbols() -> None:
-             vlans=[],
-             global_timeout=0,
-             enable_ssh_backdoor=False,
--            test_script=Path("testScriptWithTypes"),
-+            test_script=(
-+                Path("testScriptWithTypes")
-+                if (Path("testScriptWithTypes").is_file())
-+                else Path("testScriptFile")
-+            ),
-         ),
-         out_dir=Path(),
-         logger=CompositeLogger([]),
-diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
-index f49f1fe199b1..c6802d61dd43 100644
---- a/nixos/lib/testing/driver.nix
-+++ b/nixos/lib/testing/driver.nix
-@@ -85,6 +85,8 @@ let
-                 testScriptWithTypes
-         ''}
- 
-+        echo -n "$testScript" > testScriptFile
-+
-         cp "${config.driverConfiguration.test_script}" $out/test-script
- 
-         ln -s ${testDriver}/bin/nixos-test-driver $out/bin/nixos-test-driver
+- **linux_xanmod (lts):** 6.18.22 -> 6.18.23
+  - Changelog: https://dl.xanmod.org/changelog/6.18/ChangeLog-6.18.23-xanmod1.gz
+  - Diff: https://gitlab.com/xanmod/linux/-/compare/6.18.22-xanmod1..6.18.23-xanmod1?from_project_id=51590166
+
+- **linux_xanmod_latest (main):** 6.19.12 -> 6.19.13
+  - Changelog: https://dl.xanmod.org/changelog/6.19/ChangeLog-6.19.13-xanmod1.gz
+  - Diff: https://gitlab.com/xanmod/linux/-/compare/6.19.12-xanmod1..6.19.13-xanmod1?from_project_id=51590166
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511226
+base-commit: 98f92e9c002b492ead64703d6097bc17de4b779a
