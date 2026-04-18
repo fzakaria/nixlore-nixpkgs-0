@@ -1,52 +1,20 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: init at 0.0.21
-Date: Sat, 18 Apr 2026 12:55:01 +0000
-Message-ID: <510466.r4134380085@nixpkgs.nixlore.dev>
-In-Reply-To: <510466@nixpkgs.nixlore.dev>
-References: <510466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixpkgs-plugin-update: prefer release tags by default
+Date: Sat, 18 Apr 2026 13:36:52 +0000
+Message-ID: <510468.rc3105237093@nixpkgs.nixlore.dev>
+In-Reply-To: <510468.rc3095950788@nixpkgs.nixlore.dev>
+References: <510468@nixpkgs.nixlore.dev> <510468.rc3095950788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510466#pullrequestreview-4134380085
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468#discussion_r3105237093
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
 
-## `nixpkgs-review` result
+> On every Vim plugin update, we check if the current nixpkgs version is newer than what we will update to, and if it is - don't update.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 510466`
-Commit: `580c52e4c5f6bfe32f6c4ea78e8922446ce03af2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- t3code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- t3code
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- t3code
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- t3code
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+That sounds like a good approach to me.
+But we will still need to figure out which plugins have stopped publishing releases, so we don't stop updating them.
