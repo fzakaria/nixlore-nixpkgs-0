@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xinit: include launchd files when sandboxed
-Date: Sat, 18 Apr 2026 22:08:21 +0000
-Message-ID: <511245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xinit: include launchd files when sandboxed
+Date: Sat, 18 Apr 2026 22:08:22 +0000
+Message-ID: <511245.patch.1b93fe7d792d@nixpkgs.nixlore.dev>
+In-Reply-To: <511245@nixpkgs.nixlore.dev>
+References: <511245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511245/commits/1b93fe7d792dd8cdc24605820f6eb81059a6847d
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,38 +19,19 @@ makes the derivation not include `launchd` specific files. Later,
 
 This patch forces installation of these files regardless of whether the
 `launchd` binary is seen in the build environment.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511245
-base-commit: b4aad002cb5faac21e6bda5cc114966cd5c72e8b
+ pkgs/by-name/xi/xinit/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/xi/xinit/package.nix b/pkgs/by-name/xi/xinit/package.nix
+index cd1b7eb26009..af3c4a7ccdb3 100644
+--- a/pkgs/by-name/xi/xinit/package.nix
++++ b/pkgs/by-name/xi/xinit/package.nix
+@@ -56,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "--with-xserver=${xorg-server.out}/bin/X"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    "--with-launchd=yes"
+     "--with-bundle-id-prefix=org.nixos.xquartz"
+     "--with-launchdaemons-dir=${placeholder "out"}/LaunchDaemons"
+     "--with-launchagents-dir=${placeholder "out"}/LaunchAgents"
