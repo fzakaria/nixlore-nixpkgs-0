@@ -1,40 +1,47 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] terraform-providers: fix quoting in update script
-Date: Sat, 18 Apr 2026 18:19:36 +0000
-Message-ID: <511199.patch.9606246af0b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] az-pim-cli: 1.13.0 -> 1.14.0
+Date: Sat, 18 Apr 2026 18:19:37 +0000
+Message-ID: <511199.patch.9dfe8d16dcb9@nixpkgs.nixlore.dev>
 In-Reply-To: <511199@nixpkgs.nixlore.dev>
 References: <511199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511199/commits/9606246af0b73dcc5a48f903d22921686b99856a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511199/commits/9dfe8d16dcb9fc27f0b1189b040841bb72597516
 X-GitHub-Login: svenpol08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/update-provider    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/az/az-pim-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/update-provider b/pkgs/applications/networking/cluster/terraform-providers/update-provider
-index b54b1cdccc7a..82d2d15c78b0 100755
---- a/pkgs/applications/networking/cluster/terraform-providers/update-provider
-+++ b/pkgs/applications/networking/cluster/terraform-providers/update-provider
-@@ -86,7 +86,7 @@ update_attr() {
- repo_root=$(git rev-parse --show-toplevel)
+diff --git a/pkgs/by-name/az/az-pim-cli/package.nix b/pkgs/by-name/az/az-pim-cli/package.nix
+index 34a6fe2faf0b..50255d4328c3 100644
+--- a/pkgs/by-name/az/az-pim-cli/package.nix
++++ b/pkgs/by-name/az/az-pim-cli/package.nix
+@@ -10,13 +10,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "az-pim-cli";
+-  version = "1.13.0";
++  version = "1.14.0";
  
- generate_hash() {
--  nurl --expr "(import ${repo_root} {}).terraform-providers.${provider}.$1"
-+  nurl --expr "(import ${repo_root} {}).terraform-providers.\"${provider}\".$1"
- }
+   src = fetchFromGitHub {
+     owner = "netr0m";
+     repo = "az-pim-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3SC3iYW5TN5ljUr1g7aBXJsdAD03C4M+99Wtue8Sm7Y=";
++    hash = "sha256-2WhinTxFCNLgw2TejoulhGXJwnUHP/CyC/Gwedv/8Xw=";
+   };
  
- echo_provider() {
-@@ -167,7 +167,7 @@ fi
- # Check that the provider builds
- if [[ ${build} == 1 ]]; then
-   echo_provider "building"
--  nix-build --no-out-link "${repo_root}" -A "terraform-providers.${provider}"
-+  nix-build --no-out-link "${repo_root}" -A "terraform-providers.\"${provider}\""
- fi
+   patches = [
+@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
+     ./version-build-info.patch
+   ];
  
- popd >/dev/null
+-  vendorHash = "sha256-ucsTrouw0/MAVzrXb2mot9ccD5v6scu8SJMJR51R48E=";
++  vendorHash = "sha256-K4tv3IlVygV/aDR9twh60FX8pe4f0sXxoGNIsIV2oUA=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
