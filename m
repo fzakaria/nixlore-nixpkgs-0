@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goupile: 3.12.4 -> 3.12.5
-Date: Sat, 18 Apr 2026 10:49:56 +0000
-Message-ID: <511085.c4273481181@nixpkgs.nixlore.dev>
-In-Reply-To: <511085@nixpkgs.nixlore.dev>
-References: <511085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kernel updates for 2026-04-18
+Date: Sat, 18 Apr 2026 10:50:49 +0000
+Message-ID: <511115.merged.1776509449@nixpkgs.nixlore.dev>
+In-Reply-To: <511115@nixpkgs.nixlore.dev>
+References: <511115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511085#issuecomment-4273481181
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511115
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Tests are failing](https://logs.ofborg.org/?key=nixos/nixpkgs.511085&attempt_id=62ed1d28-0d13-4f71-b0bf-748e6f05a0f1).
+Merged into staging-nixos as 7fadce2f9e7abbd5e2acc6d0fdd0a83313f4ec79.
