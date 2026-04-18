@@ -1,49 +1,22 @@
-From: "coder0x6675" <coder0x6675@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vital: OpenGL UI issue on NixOS, wayland, amdgpu on x86_64-linux
-Date: Sat, 18 Apr 2026 00:54:59 +0000
-Message-ID: <506284.c4272217000@nixpkgs.nixlore.dev>
-In-Reply-To: <506284@nixpkgs.nixlore.dev>
-References: <506284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gbenchmark: 1.9.4 -> 1.9.5; adopt
+Date: Sat, 18 Apr 2026 05:57:21 +0000
+Message-ID: <506375.r4133750367@nixpkgs.nixlore.dev>
+In-Reply-To: <506375@nixpkgs.nixlore.dev>
+References: <506375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506284#issuecomment-4272217000
-X-GitHub-Login: coder0x6675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506375#pullrequestreview-4133750367
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is an update on the issue.
+Approved.
 
-Another potential solution is to run Vital with `LIBGL_ALWAYS_SOFTWARE=1 Vital`, which will run graphics on the CPU instead of the GPU.
+diff lgtm and builds fine.
+I also checked that it remove the need for the postPatch in #511037, so ~300 rebuild without issues
 
-For a more declarative approach, run `nix run --impure github:nix-community/nixGL -- Vital` *once* (and make sure not to garbage collect), to let NixGL download the necessary Mesa version. Then add the following snippet to the nix configuration:
+Thanks !
 
-``` nix
-nixpkgs.overlays = [(final: prev: {
-
-  # For the standalone
-  vital = prev.vital.overrideAttrs (old: {
-    postFixup = (old.postFixup or "") + ''
-      wrapProgram $out/bin/Vital \
-        --prefix LD_LIBRARY_PATH : "/nix/store/zm9vsqqz6y4ss2kws9j6caj52wav2v49-mesa-25.0.5/lib:/nix/store/32z9wfjbi4ybp3g9vblafgz92731bqp3-mesa-25.0.5/lib:/nix/store/kxfp8jh8xyd8f24hr0l21ssbikwn0qan-mesa_glxindirect/lib:/nix/store/sq50878z0rdxwdyjw3fvbgf6wkpcnpcp-libglvnd-1.7.0/lib"
-    '';
-  });
-
-  # For running in a DAW (in this example, Bitwig)
-  bitwig-studio = prev.bitwig-studio.overrideAttrs (old: {
-    postFixup = (old.postFixup or "") + ''
-      wrapProgram $out/bin/bitwig-studio \
-        --prefix LD_LIBRARY_PATH : "/nix/store/zm9vsqqz6y4ss2kws9j6caj52wav2v49-mesa-25.0.5/lib:/nix/store/32z9wfjbi4ybp3g9vblafgz92731bqp3-mesa-25.0.5/lib:/nix/store/kxfp8jh8xyd8f24hr0l21ssbikwn0qan-mesa_glxindirect/lib:/nix/store/sq50878z0rdxwdyjw3fvbgf6wkpcnpcp-libglvnd-1.7.0/lib"
-    '';
-  });
-
-})];
-```
-
-After lots of shameless consulting with Claude it seems like a regression of Mesa, and not an issue of Vital:
-
-> The real fix is a Mesa bug report. You have extremely precise information: Mesa 25.0.5 works, Mesa 26.0.4 crashes, GPU is Navi 48 (gfx1201), the crash is SEGV_ACCERR immediately after DRM_IOCTL_SYNCOBJ_DESTROY in a GL thread. That's enough for Mesa developers to bisect it. Filing at https://gitlab.freedesktop.org/mesa/mesa/-/issues would be the right move — this is their bug, not Vital's and not nixpkgs.
-
-Honestly, this is above my level of competence. I don't want to be the guy who uploads vibecoded bugs and wastes everyones time. Perhaps someone more experienced could verify this and help me by filing a proper bugreport for Mesa?
-
-On a sidenote that may or may not be related, trying to start Vital with `AMD_USERQ=1` makes it crash immediately on startup. Solve it by clearing the variable before launching: `AMD_USERQ= Vital`.
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
