@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.pycharm: 2025.3.3 -> 2026.1
-Date: Sat, 18 Apr 2026 16:47:43 +0000
-Message-ID: <506162.merged.1776530863@nixpkgs.nixlore.dev>
-In-Reply-To: <506162@nixpkgs.nixlore.dev>
-References: <506162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.6.2 -> 3.6.3
+Date: Sat, 18 Apr 2026 20:14:11 +0000
+Message-ID: <506304.c4274485630@nixpkgs.nixlore.dev>
+In-Reply-To: <506304@nixpkgs.nixlore.dev>
+References: <506304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506162
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506304#issuecomment-4274485630
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d4185a8764160890e0ba11c052a2aa913c1e073.
+Successfully created backport PR for `release-25.11`:
+- #511224
