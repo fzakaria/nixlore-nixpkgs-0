@@ -1,37 +1,67 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siyuan: 3.6.3 -> 3.6.4
-Date: Sat, 18 Apr 2026 20:21:37 +0000
-Message-ID: <511223.c4274498046@nixpkgs.nixlore.dev>
-In-Reply-To: <511223@nixpkgs.nixlore.dev>
-References: <511223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.FinanceQuote: 1.68 -> 1.69
+Date: Sat, 18 Apr 2026 20:23:12 +0000
+Message-ID: <511227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511223#issuecomment-4274498046
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511227
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/finance-quote/finance-quote/releases/tag/v1.69
+
+Functionality tested w/ gnucash-cli.
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 511223`
-Commit: [`76e6acc5f10dfd3800a74113ae7518136323084d`](https://github.com/NixOS/nixpkgs/commit/76e6acc5f10dfd3800a74113ae7518136323084d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/76e6acc5f10dfd3800a74113ae7518136323084d..pull/511223/head))
-Merge: [`6ffe953517695d72bcbf737c704182cb9e0c662c`](https://github.com/NixOS/nixpkgs/commit/6ffe953517695d72bcbf737c704182cb9e0c662c)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24612895158
+Command: `nixpkgs-review`
+Commit: `31b0b50875b34130e7398513e26da3ae24d7781b`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- siyuan
+- gnucash (python313Packages.gnucash)
+- perl5Packages.FinanceQuote
+- perl5Packages.FinanceQuote.devdoc
+- python314Packages.gnucash
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- siyuan
+GitHub: https://github.com/NixOS/nixpkgs/pull/511227
+base-commit: 98f92e9c002b492ead64703d6097bc17de4b779a
