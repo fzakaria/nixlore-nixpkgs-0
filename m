@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exa-py: init at 2.12.0-unstable-2026-04-15
-Date: Sat, 18 Apr 2026 19:01:23 +0000
-Message-ID: <511210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exa-py: init at 2.12.0-unstable-2026-04-15
+Date: Sat, 18 Apr 2026 19:01:24 +0000
+Message-ID: <511210.patch.63be4e56ff35@nixpkgs.nixlore.dev>
+In-Reply-To: <511210@nixpkgs.nixlore.dev>
+References: <511210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511210/commits/63be4e56ff35edf41fa1cc55883b43e3ea042e75
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,114 @@ Content-Transfer-Encoding: 8bit
 
 Homepage: https://github.com/exa-labs/exa-py
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511210
-base-commit: 6f0747c233f8208c634f61e7d05eac46f71b9540
+ .../python-modules/exa-py/default.nix         | 85 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 87 insertions(+)
+ create mode 100644 pkgs/development/python-modules/exa-py/default.nix
+
+diff --git a/pkgs/development/python-modules/exa-py/default.nix b/pkgs/development/python-modules/exa-py/default.nix
+new file mode 100644
+index 000000000000..0dbe5c755d83
+--- /dev/null
++++ b/pkgs/development/python-modules/exa-py/default.nix
+@@ -0,0 +1,85 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build
++  poetry-core,
++
++  # deps
++  httpcore,
++  httpx,
++  openai,
++  pydantic,
++  python-dotenv,
++  requests,
++  typing-extensions,
++
++  # tests
++  pytest-asyncio,
++  pytest-cov-stub,
++  pytest-mock,
++  pytestCheckHook,
++
++  # passthru
++  unstableGitUpdater,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "exa-py";
++  version = "2.12.0-unstable-2026-04-15";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  # pypi doesn't include tests but there aren't any upstream git tags
++  src = fetchFromGitHub {
++    owner = "exa-labs";
++    repo = "exa-py";
++    rev = "af7f88999763f1cb7e3c4a67f4aa24cef5f6eb11";
++    hash = "sha256-7rLEvjngSRObFdT1DcrZfqWBCsvWVxdNIgxBNhNNk+4=";
++  };
++
++  # https://github.com/pytest-dev/pytest-asyncio/issues/658
++  # default behaviour changes with new python version.
++  # planning on trying to vendor upstream
++  postPatch = ''
++    substituteInPlace tests/unit/test_search_monitors.py --replace-fail \
++      'get_event_loop().run_until_complete' 'run'
++  '';
++
++  build-system = [
++    poetry-core
++  ];
++
++  dependencies = [
++    httpcore
++    httpx
++    openai
++    pydantic
++    python-dotenv
++    requests
++    typing-extensions
++  ];
++
++  pythonImportsCheck = [
++    "exa_py"
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-cov-stub
++    pytest-mock
++    pytestCheckHook
++  ];
++
++  pytestFlags = [ "tests/" ];
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Official Python SDK for Exa, the web search API for AI";
++    homepage = "https://github.com/exa-labs/exa-py/";
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++    license = lib.licenses.mit;
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b5873e2d0343..281fecf40bab 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5190,6 +5190,8 @@ self: super: with self; {
+ 
+   ewmhlib = callPackage ../development/python-modules/ewmhlib { };
+ 
++  exa-py = callPackage ../development/python-modules/exa-py { };
++
+   example-robot-data = callPackage ../development/python-modules/example-robot-data {
+     inherit (pkgs) example-robot-data;
+   };
