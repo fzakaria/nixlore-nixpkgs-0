@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/72] kernel updates for 2026-04-18 (#511115)
-Date: Sat, 18 Apr 2026 10:52:40 +0000
-Message-ID: <511133.patch.7fadce2f9e7a@nixpkgs.nixlore.dev>
-In-Reply-To: <511133@nixpkgs.nixlore.dev>
-References: <511133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] google-fonts: split into individual font packages
+Date: Sat, 18 Apr 2026 10:53:58 +0000
+Message-ID: <511127.c4273486856@nixpkgs.nixlore.dev>
+In-Reply-To: <511127@nixpkgs.nixlore.dev>
+References: <511127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511133/commits/7fadce2f9e7abbd5e2acc6d0fdd0a83313f4ec79
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511127#issuecomment-4273486856
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7fadce2f9e7abbd5e2acc6d0fdd0a83313f4ec79 is a merge and has no patch of its own.]
+This _could_ probably also go to `master`. Rebuilding all of `google-fonts.*` only takes a few minutes on a reasonably fast machine.
