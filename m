@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xlights: 2026.05 -> 2026.06
-Date: Sat, 18 Apr 2026 09:53:35 +0000
-Message-ID: <511125.patch.1ea6ab58ee48@nixpkgs.nixlore.dev>
-In-Reply-To: <511125@nixpkgs.nixlore.dev>
-References: <511125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easylpac: init at 0.8.0.2
+Date: Sat, 18 Apr 2026 10:16:08 +0000
+Message-ID: <511079.rc3104993914@nixpkgs.nixlore.dev>
+In-Reply-To: <511079.patch.76ac4c0d624c@nixpkgs.nixlore.dev>
+References: <511079@nixpkgs.nixlore.dev> <511079.patch.76ac4c0d624c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511125/commits/1ea6ab58ee481d0488b044b30796a89e8b28d99b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511079#discussion_r3104993914
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xl/xlights/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ea/easylpac/package.nix b/pkgs/by-name/ea/easylpac/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "GUI frontend for lpac, a C-based eUICC LPA";
+> +    homepage = "https://github.com/creamlike1024/EasyLPAC";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ stargate01 ];
+> +    mainProgram = "EasyLPAC";
+> +    platforms = lib.platforms.linux;
 
-diff --git a/pkgs/by-name/xl/xlights/package.nix b/pkgs/by-name/xl/xlights/package.nix
-index 7f1003f6fc2a..be1aa4b5702c 100644
---- a/pkgs/by-name/xl/xlights/package.nix
-+++ b/pkgs/by-name/xl/xlights/package.nix
-@@ -6,11 +6,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "xlights";
--  version = "2026.05";
-+  version = "2026.06";
- 
-   src = fetchurl {
-     url = "https://github.com/smeighan/xLights/releases/download/${version}/xLights-${version}-x86_64.AppImage";
--    hash = "sha256-W1Il2dIDFUtkwPsPptdD2s/5eluGAeH7tw/ZmArN8dY=";
-+    hash = "sha256-qRMICQVQEUOWMXrhbCHQSwKSur0WMZDLN4gz1fBhNQM=";
-   };
- 
-   meta = {
+the devs distribute Darwin builds too, so let's remove this line (in `buildGoModule` it default to "whatever platforms Go is available on"), so it can be tested on a Darwin machine
