@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kloak: init at 0.7.8-1
-Date: Sat, 18 Apr 2026 05:56:05 +0000
-Message-ID: <507060.c4272940552@nixpkgs.nixlore.dev>
-In-Reply-To: <507060@nixpkgs.nixlore.dev>
-References: <507060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-04-07
+Date: Sat, 18 Apr 2026 06:25:41 +0000
+Message-ID: <507470.c4273018756@nixpkgs.nixlore.dev>
+In-Reply-To: <507470@nixpkgs.nixlore.dev>
+References: <507470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507060#issuecomment-4272940552
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507470#issuecomment-4273018756
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6757
+- [x] `python3Packages.jupyterlab-server` fails some tests
+  https://hydra.nixos.org/build/326351070/nixlog/2/tail
+  .meta.maintainers: @GaetanLepage @natsukium @thomasjm
+  It's one of the biggest *-linux regressions in terms of job count (a couple hundred); retrying doesn't seem to help.
+  https://github.com/NixOS/nixpkgs/pull/511097
