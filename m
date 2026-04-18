@@ -1,15 +1,17 @@
-From: "tiferrei" <tiferrei@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport: colima: 0.9.1 -> 0.10.1
-Date: Fri, 17 Apr 2026 11:40:31 +0000
-Message-ID: <495312.c4267670828@nixpkgs.nixlore.dev>
-In-Reply-To: <495312@nixpkgs.nixlore.dev>
-References: <495312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuple: init at 3.2.0
+Date: Sat, 18 Apr 2026 13:41:07 +0000
+Message-ID: <495506.c4273797158@nixpkgs.nixlore.dev>
+In-Reply-To: <495506@nixpkgs.nixlore.dev>
+References: <495506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495312#issuecomment-4267670828
-X-GitHub-Login: tiferrei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495506#issuecomment-4273797158
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am on macOS so unfortunately I don't use the lima VM provider for Colima, but I believe so. This update is from many months after lima v2, and the backend is still supported by Colima.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6759
