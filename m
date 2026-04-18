@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llama-cpp-turboquant-amesianx: init at 1.6.0
-Date: Sat, 18 Apr 2026 22:05:39 +0000
-Message-ID: <510288.c4274648988@nixpkgs.nixlore.dev>
-In-Reply-To: <510288@nixpkgs.nixlore.dev>
-References: <510288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "signal-desktop: deprecate commandLineArgs override"
+Date: Sat, 18 Apr 2026 22:30:33 +0000
+Message-ID: <510420.reopened.1776551433@nixpkgs.nixlore.dev>
+In-Reply-To: <510420@nixpkgs.nixlore.dev>
+References: <510420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510288#issuecomment-4274648988
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510420
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@booxter Thanks for your feedback. And real review.
-
-This PR is a bit too much problematic for me to tackle at the moment. That's why I am closing it.
+Reopened.
