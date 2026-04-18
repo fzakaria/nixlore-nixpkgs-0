@@ -1,31 +1,50 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/44] darwin.diskdev_cmds: fix build with updated source release headers
-Date: Sat, 18 Apr 2026 19:01:45 +0000
-Message-ID: <511211.patch.61896b19c397@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/44] darwin.doc_cmds: remove source release bootstrap workaround
+Date: Sat, 18 Apr 2026 19:01:46 +0000
+Message-ID: <511211.patch.c31a9b491256@nixpkgs.nixlore.dev>
 In-Reply-To: <511211@nixpkgs.nixlore.dev>
 References: <511211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/61896b19c397d6e3ce659a584a3eb80bd8a61c0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/c31a9b491256bbb5c608965ea5fd97fe01808f2a
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/by-name/di/diskdev_cmds/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../darwin/by-name/do/doc_cmds/package.nix       | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/by-name/di/diskdev_cmds/package.nix b/pkgs/os-specific/darwin/by-name/di/diskdev_cmds/package.nix
-index 08c7bfc85598..f015d54e8ded 100644
---- a/pkgs/os-specific/darwin/by-name/di/diskdev_cmds/package.nix
-+++ b/pkgs/os-specific/darwin/by-name/di/diskdev_cmds/package.nix
-@@ -15,6 +15,8 @@ let
-     name = "diskdev_cmds-deps-private-headers";
+diff --git a/pkgs/os-specific/darwin/by-name/do/doc_cmds/package.nix b/pkgs/os-specific/darwin/by-name/do/doc_cmds/package.nix
+index 614f670b10f9..48cc8aca13cf 100644
+--- a/pkgs/os-specific/darwin/by-name/do/doc_cmds/package.nix
++++ b/pkgs/os-specific/darwin/by-name/do/doc_cmds/package.nix
+@@ -3,25 +3,13 @@
+   mkAppleDerivation,
+   pkg-config,
+   shell_cmds,
+-  pkgs,
++  sourceRelease,
+   stdenvNoCC,
+   zlib,
+ }:
  
-     buildCommand = ''
-+      install -D -t "$out/include" \
-+        '${Libc}/include/_bounds.h'
-       for dir in arm i386 machine sys; do
-         install -D -t "$out/include/$dir" '${xnu}'"/bsd/$dir/disklabel.h"
-       done
+ let
+-  f =
+-    pkgs: prev:
+-    if
+-      !pkgs.stdenv.hostPlatform.isDarwin
+-      || pkgs.stdenv.name == "bootstrap-stage0-stdenv-darwin"
+-      || !(pkgs.stdenv ? __bootPackages)
+-    then
+-      prev.darwin.sourceRelease
+-    else
+-      f pkgs.stdenv.__bootPackages pkgs;
+-  # TODO(reckenrode): Use `sourceRelease` after migration has been merged and all releases updated to the same version.
+-  bootstrapSourceRelease = f pkgs pkgs;
+-  xnu = bootstrapSourceRelease "xnu";
++  xnu = sourceRelease "xnu";
+ 
+   privateHeaders = stdenvNoCC.mkDerivation {
+     name = "doc_cmds-deps-private-headers";
