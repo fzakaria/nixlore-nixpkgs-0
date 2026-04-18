@@ -1,17 +1,17 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "pkieltyka" <pkieltyka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] vllm: 0.16.0 -> 0.24.0
-Date: Fri, 17 Apr 2026 16:16:25 +0000
-Message-ID: <498040.c4269608935@nixpkgs.nixlore.dev>
+Date: Sat, 18 Apr 2026 00:10:48 +0000
+Message-ID: <498040.c4272097002@nixpkgs.nixlore.dev>
 In-Reply-To: <498040@nixpkgs.nixlore.dev>
 References: <498040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498040#issuecomment-4269608935
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498040#issuecomment-4272097002
+X-GitHub-Login: pkieltyka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unfortunately, we cannot really test as is, as the PR includes the change to OT.
+I've been running this PR locally just fine since last weekend.
 
-I only saw this after the fact and did kinda get it to run. We should still re-test after, but at least I now know which small fixes are needed to the deps. Will clean up a bit and make a PR against @CertainLach's repo again.
+here is my flake https://gist.github.com/pkieltyka/b1b60b689b1a5f2452c5c901ed3018ed
