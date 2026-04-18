@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.octopus_energy: 18.1.2 -> 18.2.1
-Date: Sat, 18 Apr 2026 00:52:59 +0000
-Message-ID: <511052.patch.289b1c6c0632@nixpkgs.nixlore.dev>
-In-Reply-To: <511052@nixpkgs.nixlore.dev>
-References: <511052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add mohitmishra786
+Date: Sat, 18 Apr 2026 00:54:10 +0000
+Message-ID: <511049.c4272215031@nixpkgs.nixlore.dev>
+In-Reply-To: <511049@nixpkgs.nixlore.dev>
+References: <511049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511052/commits/289b1c6c0632fdcdfee6bb2c7aa1e6c0edb77195
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511049#issuecomment-4272215031
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/octopus_energy/package.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix b/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix
-index 95c960f07d5d..8b26b86637a2 100644
---- a/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/octopus_energy/package.nix
-@@ -11,13 +11,13 @@
- buildHomeAssistantComponent rec {
-   owner = "BottlecapDave";
-   domain = "octopus_energy";
--  version = "18.1.2";
-+  version = "18.2.1";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "HomeAssistant-OctopusEnergy";
-     tag = "v${version}";
--    hash = "sha256-+aMMloqNsDMHt5zSfv9EA9QoGG8VCJv5Aw0ctoWcs5Q=";
-+    hash = "sha256-wEVD1Ixriv4C6TbG+IrQoEl9f+tIfV/OysXRytVQ8FE=";
-   };
- 
-   dependencies = [ pydantic ];
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6756
