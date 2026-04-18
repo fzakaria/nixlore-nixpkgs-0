@@ -1,38 +1,41 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Revert "sol2: 3.3.1 -> 3.5.0"
-Date: Sat, 18 Apr 2026 14:41:51 +0000
-Message-ID: <511163.patch.d08ce3494d70@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] osrm-backend: 26.4.0 -> 26.4.1
+Date: Sat, 18 Apr 2026 14:41:52 +0000
+Message-ID: <511163.patch.92da7d3a9dd1@nixpkgs.nixlore.dev>
 In-Reply-To: <511163@nixpkgs.nixlore.dev>
 References: <511163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511163/commits/d08ce3494d701ab98895dcedf470de6a03aea0ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511163/commits/92da7d3a9dd1d85743f2a8c23a7c4c9b454cc9dd
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit a873732c1064cf05627faf7a06529e7e96bc12c8.
+Diff: https://github.com/Project-OSRM/osrm-backend/compare/v26.4.0...v26.4.1
+
+Changelog: https://github.com/Project-OSRM/osrm-backend/releases/tag/v26.4.1
 ---
- pkgs/by-name/so/sol2/package.nix | 4 ++--
+ pkgs/by-name/os/osrm-backend/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/so/sol2/package.nix b/pkgs/by-name/so/sol2/package.nix
-index bcee5009a4e8..77e8337fa621 100644
---- a/pkgs/by-name/so/sol2/package.nix
-+++ b/pkgs/by-name/so/sol2/package.nix
-@@ -10,12 +10,12 @@ let
- in
+diff --git a/pkgs/by-name/os/osrm-backend/package.nix b/pkgs/by-name/os/osrm-backend/package.nix
+index cc49ba975216..1fb7911daf5c 100644
+--- a/pkgs/by-name/os/osrm-backend/package.nix
++++ b/pkgs/by-name/os/osrm-backend/package.nix
+@@ -20,13 +20,13 @@ in
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "sol2";
--  version = "3.5.0";
-+  version = "3.3.1";
+   pname = "osrm-backend";
+-  version = "26.4.0";
++  version = "26.4.1";
+ 
    src = fetchFromGitHub {
-     owner = "ThePhD";
-     repo = "sol2";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-bW6HD9WLOWizli6LnrkFZKxiT8IdN0QESlok+xCFz1w=";
-+    hash = "sha256-7QHZRudxq3hdsfEAYKKJydc4rv6lyN6UIt/2Zmaejx8=";
+     owner = "Project-OSRM";
+     repo = "osrm-backend";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DV0oy++PrOwbybFEFRWnNxGfYshgsqDaHrHuVoTlIXE=";
++    hash = "sha256-/oJ+vhx1nQ0YVxOzQ9hMDVcXTPraCQ6q0KVjUYtpCLw=";
    };
  
    nativeBuildInputs = [
