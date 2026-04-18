@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sipvicious: 0.3.5 -> 0.3.7
-Date: Sat, 18 Apr 2026 11:12:22 +0000
-Message-ID: <511136.patch.7f7a4e3f4027@nixpkgs.nixlore.dev>
-In-Reply-To: <511136@nixpkgs.nixlore.dev>
-References: <511136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radioboat: 0.3.0 -> 0.6.0
+Date: Sat, 18 Apr 2026 11:28:00 +0000
+Message-ID: <511128.rc3105068324@nixpkgs.nixlore.dev>
+In-Reply-To: <511128.patch.487431d6b075@nixpkgs.nixlore.dev>
+References: <511128@nixpkgs.nixlore.dev> <511128.patch.487431d6b075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511136/commits/7f7a4e3f402723e19a33e428f6e45bb252803933
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511128#discussion_r3105068324
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sipvicious/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ra/radioboat/package.nix b/pkgs/by-name/ra/radioboat/package.nix
+> @@ -46,20 +52,15 @@ buildGoModule (finalAttrs: {
+>        --zsh <($out/bin/radioboat completion zsh)
+>    '';
+> 
+> -  passthru = {
 
-diff --git a/pkgs/by-name/si/sipvicious/package.nix b/pkgs/by-name/si/sipvicious/package.nix
-index 0371690eb668..9be9e0a2d240 100644
---- a/pkgs/by-name/si/sipvicious/package.nix
-+++ b/pkgs/by-name/si/sipvicious/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "sipvicious";
--  version = "0.3.5";
-+  version = "0.3.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "EnableSecurity";
-     repo = "sipvicious";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jH5/rNGFbiPdSX52UuJCAq5M7Kco7tCAhtcCyZl5wEc=";
-+    hash = "sha256-OQq1PP0qoETu+0qs2vhkgVU5FVZA5wnWMKU+lKJrvv4=";
-   };
- 
-   build-system = [
+Why remove the update script?
