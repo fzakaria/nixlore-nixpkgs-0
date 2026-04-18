@@ -1,48 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-directory-connector: 2026.3.0 -> 2026.4.0
-Date: Sat, 18 Apr 2026 17:24:22 +0000
-Message-ID: <511187.patch.66fc30dff545@nixpkgs.nixlore.dev>
-In-Reply-To: <511187@nixpkgs.nixlore.dev>
-References: <511187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easylpac: init at 0.8.0.2
+Date: Sat, 18 Apr 2026 17:25:11 +0000
+Message-ID: <511079.c4274213946@nixpkgs.nixlore.dev>
+In-Reply-To: <511079@nixpkgs.nixlore.dev>
+References: <511079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511187/commits/66fc30dff5459c984870e3f904cba5bb3e61a16b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511079#issuecomment-4274213946
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../security/bitwarden-directory-connector/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/bitwarden-directory-connector/default.nix b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-index 8b081f53525c..695fcd2cedec 100644
---- a/pkgs/tools/security/bitwarden-directory-connector/default.nix
-+++ b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-@@ -19,14 +19,14 @@ let
-     }:
-     buildNpmPackage rec {
-       pname = name;
--      version = "2026.3.0";
-+      version = "2026.4.0";
-       nodejs = nodejs_22;
- 
-       src = fetchFromGitHub {
-         owner = "bitwarden";
-         repo = "directory-connector";
-         rev = "v${version}";
--        hash = "sha256-MfYFxcK0pqwIGBJFMVbmSUaGyrwLhMzdSoO6q46F9l8=";
-+        hash = "sha256-FcT+rZkSqlDjSXjmNTHWoNXzW8WPo8LTED8Do5sDvwE=";
-       };
- 
-       postPatch = ''
-@@ -38,7 +38,7 @@ let
-           --replace-fail "AppImage" "dir"
-       '';
- 
--      npmDepsHash = "sha256-c3Q+b+ZS6nXPuSPq8CZliDYfpN/HIH49tIcGj3bVmLg=";
-+      npmDepsHash = "sha256-kFuSCcIWAEJ0KNVqEabjqqSZ8CVBbPyxkAxhrbRBqVc=";
- 
-       env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
+Do note, for the application (or rather the core lapc tool) to work properly via MBIM, ModemManager needs to be temporarily stopped to release control of the modem.
