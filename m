@@ -1,15 +1,15 @@
-From: "boustanihani" <boustanihani@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GSmartControl: error on launch
-Date: Wed, 15 Apr 2026 21:38:33 +0000
-Message-ID: <477289.c4255723164@nixpkgs.nixlore.dev>
-In-Reply-To: <477289@nixpkgs.nixlore.dev>
-References: <477289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nordvpn: init at 5.2.0, maintainers: add different-error
+Date: Sat, 18 Apr 2026 19:10:53 +0000
+Message-ID: <477174.c4274388800@nixpkgs.nixlore.dev>
+In-Reply-To: <477174@nixpkgs.nixlore.dev>
+References: <477174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477289#issuecomment-4255723164
-X-GitHub-Login: boustanihani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477174#issuecomment-4274388800
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is still an issue on the latest 25.11, just asked if the fix will be backported.
+How to use this package for connecting with nordvpn?
