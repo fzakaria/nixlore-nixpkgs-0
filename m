@@ -1,43 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-procps: 0.0.1-unstable-2026-04-10 -> 0.0.1-unstable-2026-04-16
-Date: Sat, 18 Apr 2026 14:53:14 +0000
-Message-ID: <511167.patch.8c5848cea3b9@nixpkgs.nixlore.dev>
-In-Reply-To: <511167@nixpkgs.nixlore.dev>
-References: <511167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.apache_datasketches: fix build with gcc15; update
+Date: Sat, 18 Apr 2026 14:57:11 +0000
+Message-ID: <511077.c4273947837@nixpkgs.nixlore.dev>
+In-Reply-To: <511077@nixpkgs.nixlore.dev>
+References: <511077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511167/commits/8c5848cea3b903012ccab9859bac64ae7105369a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511077#issuecomment-4273947837
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uutils-procps/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/uu/uutils-procps/package.nix b/pkgs/by-name/uu/uutils-procps/package.nix
-index b6fe22006c83..37f738d5887c 100644
---- a/pkgs/by-name/uu/uutils-procps/package.nix
-+++ b/pkgs/by-name/uu/uutils-procps/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-procps";
--  version = "0.0.1-unstable-2026-04-10";
-+  version = "0.0.1-unstable-2026-04-16";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "procps";
--    rev = "a6321bdbcb3c1810581cba24a2e7329c7781dd87";
--    hash = "sha256-QYeb7Kw2UzJTpKFv+5vnUjq+QpSkQa2Ch6AITXh1qXs=";
-+    rev = "0ef16701f37b6ad3e7b1bbe8398aae29f3844de0";
-+    hash = "sha256-WR8z2dTee4tn3xQA6/2C+E3e0z36kI7hk8Q3Hr4+BAQ=";
-   };
- 
--  cargoHash = "sha256-tYeUQxFkTQdQ9aOeEi77FoQIpxY1OiLZIMZTK/dxf7o=";
-+  cargoHash = "sha256-EkRPd0QCTaV090QdLnCCt2BnwPuPEFjnlkcDQtF99c4=";
- 
-   cargoBuildFlags = [ "--workspace" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511077`
+Commit: [`51be85b9f9a4cf7034ff6a6e190d10c6752b962f`](https://github.com/NixOS/nixpkgs/commit/51be85b9f9a4cf7034ff6a6e190d10c6752b962f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/51be85b9f9a4cf7034ff6a6e190d10c6752b962f..pull/511077/head))
+Merge: [`de7539a98c93bd2136c177a33353d7c2c233c5de`](https://github.com/NixOS/nixpkgs/commit/de7539a98c93bd2136c177a33353d7c2c233c5de)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24607123321
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.apache_datasketches
+- postgresql15Packages.apache_datasketches
+- postgresql16Packages.apache_datasketches
+- postgresqlPackages.apache_datasketches (postgresql17Packages.apache_datasketches)
+- postgresql18Packages.apache_datasketches
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.apache_datasketches
+- postgresql15Packages.apache_datasketches
+- postgresql16Packages.apache_datasketches
+- postgresqlPackages.apache_datasketches (postgresql17Packages.apache_datasketches)
+- postgresql18Packages.apache_datasketches
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.apache_datasketches
+- postgresql15Packages.apache_datasketches
+- postgresql16Packages.apache_datasketches
+- postgresqlPackages.apache_datasketches (postgresql17Packages.apache_datasketches)
+- postgresql18Packages.apache_datasketches
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.apache_datasketches
+- postgresql15Packages.apache_datasketches
+- postgresql16Packages.apache_datasketches
+- postgresqlPackages.apache_datasketches (postgresql17Packages.apache_datasketches)
+- postgresql18Packages.apache_datasketches
