@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_9: fix linux-sandbox
-Date: Sat, 18 Apr 2026 16:03:14 +0000
-Message-ID: <507450.merged.1776528194@nixpkgs.nixlore.dev>
-In-Reply-To: <507450@nixpkgs.nixlore.dev>
-References: <507450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flameshot: 13.3.0 -> 14.0rc1
+Date: Sat, 18 Apr 2026 16:40:22 +0000
+Message-ID: <507424.c4274124999@nixpkgs.nixlore.dev>
+In-Reply-To: <507424@nixpkgs.nixlore.dev>
+References: <507424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507450
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507424#issuecomment-4274124999
+X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a412ee07a1af4b03947947a88e8217b098e0dfa.
+@NixOS/nixpkgs-merge-bot merge
