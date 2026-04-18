@@ -1,312 +1,206 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] dotnet/update.nix: fix update of sdk without bootstrap
-Date: Sat, 18 Apr 2026 16:21:46 +0000
-Message-ID: <511181.patch.6ab80ecaabc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] dotnet: combine binary and source release directories
+Date: Sat, 18 Apr 2026 16:21:47 +0000
+Message-ID: <511181.patch.2f03127f8219@nixpkgs.nixlore.dev>
 In-Reply-To: <511181@nixpkgs.nixlore.dev>
 References: <511181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511181/commits/6ab80ecaabc89384c6666fe9569900626bf5f599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511181/commits/2f03127f821990dc38c54c092bd67d4200dc6b7d
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4daf4c7ad0dd79e8d9a619e07df9ec8026eeb945)
+(cherry picked from commit 4eee53690d3e6759d999426ee3de983ae462e4d9)
 ---
- pkgs/development/compilers/dotnet/update.nix | 284 ++++++++++---------
- 1 file changed, 144 insertions(+), 140 deletions(-)
+ .../compilers/dotnet/10.0.2xx/default.nix     |  11 +
+ .../compilers/dotnet/10.0.2xx/deps.json       |  50 ++
+ .../dotnet/10.0.2xx/release-info.json         |   5 +
+ .../compilers/dotnet/10.0.2xx/release.json    |  11 +
+ .../compilers/dotnet/10.0/bootstrap-sdk.nix   | 588 +++++++++++++
+ .../compilers/dotnet/10.0/default.nix         |  11 +
+ .../compilers/dotnet/10.0/deps.json           |  50 ++
+ .../compilers/dotnet/10.0/release-info.json   |   5 +
+ .../compilers/dotnet/10.0/release.json        |  11 +
+ .../compilers/dotnet/10.0/releases.nix        | 627 ++++++++++++++
+ .../compilers/dotnet/10/bootstrap-sdk.nix     | 588 -------------
+ .../compilers/dotnet/10/default.nix           |  11 -
+ .../development/compilers/dotnet/10/deps.json |  50 --
+ .../compilers/dotnet/10/release-info.json     |   5 -
+ .../compilers/dotnet/10/release.json          |  11 -
+ .../compilers/dotnet/10_0_2xx/default.nix     |  11 -
+ .../compilers/dotnet/10_0_2xx/deps.json       |  50 --
+ .../dotnet/10_0_2xx/release-info.json         |   5 -
+ .../compilers/dotnet/10_0_2xx/release.json    |  11 -
+ .../compilers/dotnet/11.0/bootstrap-sdk.nix   | 588 +++++++++++++
+ .../compilers/dotnet/11.0/default.nix         |  12 +
+ .../compilers/dotnet/11.0/deps.json           |  50 ++
+ .../compilers/dotnet/11.0/release-info.json   |   5 +
+ .../compilers/dotnet/11.0/release.json        |  11 +
+ .../compilers/dotnet/11.0/releases.nix        | 586 +++++++++++++
+ .../compilers/dotnet/11/bootstrap-sdk.nix     | 588 -------------
+ .../compilers/dotnet/11/default.nix           |  12 -
+ .../development/compilers/dotnet/11/deps.json |  50 --
+ .../compilers/dotnet/11/release-info.json     |   5 -
+ .../compilers/dotnet/11/release.json          |  11 -
+ .../compilers/dotnet/6.0/releases.nix         | 737 ++++++++++++++++
+ .../compilers/dotnet/7.0/releases.nix         | 818 ++++++++++++++++++
+ .../compilers/dotnet/8.0/bootstrap-sdk.nix    | 748 ++++++++++++++++
+ .../compilers/dotnet/8.0/default.nix          |  11 +
+ .../compilers/dotnet/8.0/deps.json            | 110 +++
+ .../compilers/dotnet/8.0/release-info.json    |   5 +
+ .../compilers/dotnet/8.0/release.json         |  10 +
+ .../compilers/dotnet/8.0/releases.nix         | 787 +++++++++++++++++
+ .../compilers/dotnet/8/bootstrap-sdk.nix      | 748 ----------------
+ .../compilers/dotnet/8/default.nix            |  11 -
+ pkgs/development/compilers/dotnet/8/deps.json | 110 ---
+ .../compilers/dotnet/8/release-info.json      |   5 -
+ .../compilers/dotnet/8/release.json           |  10 -
+ .../compilers/dotnet/9.0/bootstrap-sdk.nix    | 528 +++++++++++
+ .../compilers/dotnet/9.0/default.nix          |  11 +
+ .../compilers/dotnet/9.0/deps.json            |  50 ++
+ .../compilers/dotnet/9.0/release-info.json    |   5 +
+ .../compilers/dotnet/9.0/release.json         |  10 +
+ .../compilers/dotnet/9.0/releases.nix         | 567 ++++++++++++
+ .../compilers/dotnet/9/bootstrap-sdk.nix      | 528 -----------
+ .../compilers/dotnet/9/default.nix            |  11 -
+ pkgs/development/compilers/dotnet/9/deps.json |  50 --
+ .../compilers/dotnet/9/release-info.json      |   5 -
+ .../compilers/dotnet/9/release.json           |  10 -
+ pkgs/development/compilers/dotnet/default.nix |  23 +-
+ pkgs/development/compilers/dotnet/update.sh   |   2 +-
+ .../compilers/dotnet/versions/10.0.nix        | 627 --------------
+ .../compilers/dotnet/versions/11.0.nix        | 586 -------------
+ .../compilers/dotnet/versions/6.0.nix         | 737 ----------------
+ .../compilers/dotnet/versions/7.0.nix         | 818 ------------------
+ .../compilers/dotnet/versions/8.0.nix         | 787 -----------------
+ .../compilers/dotnet/versions/9.0.nix         | 567 ------------
+ 62 files changed, 7030 insertions(+), 7031 deletions(-)
+ create mode 100644 pkgs/development/compilers/dotnet/10.0.2xx/default.nix
+ create mode 100644 pkgs/development/compilers/dotnet/10.0.2xx/deps.json
+ create mode 100644 pkgs/development/compilers/dotnet/10.0.2xx/release-info.json
+ create mode 100644 pkgs/development/compilers/dotnet/10.0.2xx/release.json
+ create mode 100644 pkgs/development/compilers/dotnet/10.0/bootstrap-sdk.nix
+ create mode 100644 pkgs/development/compilers/dotnet/10.0/default.nix
+ create mode 100644 pkgs/development/compilers/dotnet/10.0/deps.json
+ create mode 100644 pkgs/development/compilers/dotnet/10.0/release-info.json
+ create mode 100644 pkgs/development/compilers/dotnet/10.0/release.json
+ create mode 100644 pkgs/development/compilers/dotnet/10.0/releases.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/10/default.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/10/deps.json
+ delete mode 100644 pkgs/development/compilers/dotnet/10/release-info.json
+ delete mode 100644 pkgs/development/compilers/dotnet/10/release.json
+ delete mode 100644 pkgs/development/compilers/dotnet/10_0_2xx/default.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/10_0_2xx/deps.json
+ delete mode 100644 pkgs/development/compilers/dotnet/10_0_2xx/release-info.json
+ delete mode 100644 pkgs/development/compilers/dotnet/10_0_2xx/release.json
+ create mode 100644 pkgs/development/compilers/dotnet/11.0/bootstrap-sdk.nix
+ create mode 100644 pkgs/development/compilers/dotnet/11.0/default.nix
+ create mode 100644 pkgs/development/compilers/dotnet/11.0/deps.json
+ create mode 100644 pkgs/development/compilers/dotnet/11.0/release-info.json
+ create mode 100644 pkgs/development/compilers/dotnet/11.0/release.json
+ create mode 100644 pkgs/development/compilers/dotnet/11.0/releases.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/11/bootstrap-sdk.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/11/default.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/11/deps.json
+ delete mode 100644 pkgs/development/compilers/dotnet/11/release-info.json
+ delete mode 100644 pkgs/development/compilers/dotnet/11/release.json
+ create mode 100644 pkgs/development/compilers/dotnet/6.0/releases.nix
+ create mode 100644 pkgs/development/compilers/dotnet/7.0/releases.nix
+ create mode 100644 pkgs/development/compilers/dotnet/8.0/bootstrap-sdk.nix
+ create mode 100644 pkgs/development/compilers/dotnet/8.0/default.nix
+ create mode 100644 pkgs/development/compilers/dotnet/8.0/deps.json
+ create mode 100644 pkgs/development/compilers/dotnet/8.0/release-info.json
+ create mode 100644 pkgs/development/compilers/dotnet/8.0/release.json
+ create mode 100644 pkgs/development/compilers/dotnet/8.0/releases.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/8/bootstrap-sdk.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/8/default.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/8/deps.json
+ delete mode 100644 pkgs/development/compilers/dotnet/8/release-info.json
+ delete mode 100644 pkgs/development/compilers/dotnet/8/release.json
+ create mode 100644 pkgs/development/compilers/dotnet/9.0/bootstrap-sdk.nix
+ create mode 100644 pkgs/development/compilers/dotnet/9.0/default.nix
+ create mode 100644 pkgs/development/compilers/dotnet/9.0/deps.json
+ create mode 100644 pkgs/development/compilers/dotnet/9.0/release-info.json
+ create mode 100644 pkgs/development/compilers/dotnet/9.0/release.json
+ create mode 100644 pkgs/development/compilers/dotnet/9.0/releases.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/9/bootstrap-sdk.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/9/default.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/9/deps.json
+ delete mode 100644 pkgs/development/compilers/dotnet/9/release-info.json
+ delete mode 100644 pkgs/development/compilers/dotnet/9/release.json
+ delete mode 100644 pkgs/development/compilers/dotnet/versions/10.0.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/versions/11.0.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/versions/6.0.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/versions/7.0.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/versions/8.0.nix
+ delete mode 100644 pkgs/development/compilers/dotnet/versions/9.0.nix
 
-diff --git a/pkgs/development/compilers/dotnet/update.nix b/pkgs/development/compilers/dotnet/update.nix
-index aa37f6ea8ee4..405544975f9c 100644
---- a/pkgs/development/compilers/dotnet/update.nix
-+++ b/pkgs/development/compilers/dotnet/update.nix
-@@ -57,144 +57,148 @@ let
-     lib.path.removePrefix root path;
- 
- in
--writeScript "update-dotnet-vmr.sh" ''
--  #! ${nix}/bin/nix-shell
--  #! nix-shell -i ${runtimeShell} --pure ${drv} --keep UPDATE_NIX_ATTR_PATH
--  set -euo pipefail
--
--  tag=''${1-}
--
--  if [[ -n $tag ]]; then
--      query=$(cat <<EOF
--          map(
--              select(
--                  (.tag_name == "$tag"))) |
--          first
--  EOF
--      )
--  else
--      query=$(cat <<EOF
--          map(
--              select(
--                  ${lib.optionalString (!allowPrerelease) ".prerelease == false and"}
--                  .draft == false and
--                  (.tag_name | startswith("v${sdkVersionPrefix}")))) |
--          first
--  EOF
--      )
--  fi
--
--  query="$query "$(cat <<EOF
--      | (
--          .tag_name,
--          (.assets |
--              .[] |
--              select(.name == "release.json") |
--              .browser_download_url),
--          (.assets |
--              .[] |
--              select(.name | endswith(".tar.gz.sig")) |
--              .browser_download_url))
--  EOF
--  )
--
--  (
--      curl -fsSL https://api.github.com/repos/dotnet/dotnet/releases | \
--      jq -er "$query" \
--  ) | (
--      read tagName
--      read releaseUrl
--      read sigUrl
--
--      # TMPDIR might be really long, which breaks gpg
--      tmp="$(TMPDIR=/tmp mktemp -d)"
--      trap 'rm -rf "$tmp"' EXIT
--
--      cd "$tmp"
--
--      curl -fsSL "$releaseUrl" -o release.json
--
--      if [[ -z $tag && "$tagName" == "${tag}" ]]; then
--          >&2 echo "release is already $tagName"
--          exit
--      fi
--
--      tarballUrl=https://github.com/dotnet/dotnet/archive/refs/tags/$tagName.tar.gz
--
--      mapfile -t prefetch < <(nix-prefetch-url --print-path "$tarballUrl")
--      tarballHash=$(nix-hash --to-sri --type sha256 "''${prefetch[0]}")
--      tarball=''${prefetch[1]}
--
--      # recent dotnet 10 releases don't have a signature for the github tarball
--      if [[ ! $sigUrl = */dotnet-source-* ]]; then
--        curl -fssL "$sigUrl" -o release.sig
--
--        (
--            export GNUPGHOME=$PWD/.gnupg
--            mkdir -m 700 -p $GNUPGHOME
--            trap 'gpgconf --kill all' EXIT
--            gpg --no-autostart --batch --import ${releaseKey}
--            gpg --no-autostart --batch --verify release.sig "$tarball"
-+writeScript "update-dotnet-vmr.sh" (
-+  ''
-+    #! ${nix}/bin/nix-shell
-+    #! nix-shell -i ${runtimeShell} --pure ${drv} --keep UPDATE_NIX_ATTR_PATH
-+    set -euo pipefail
-+
-+    tag=''${1-}
-+
-+    if [[ -n $tag ]]; then
-+        query=$(cat <<EOF
-+            map(
-+                select(
-+                    (.tag_name == "$tag"))) |
-+            first
-+    EOF
-         )
--      fi
--
--      tar --strip-components=1 --no-wildcards-match-slash --wildcards -xzf "$tarball" \*/eng/Versions.props \*/global.json \*/prep\*.sh
--      artifactsVersion=$(xq -r '.Project.PropertyGroup |
--          map(select(.PrivateSourceBuiltArtifactsVersion))
--          | .[] | .PrivateSourceBuiltArtifactsVersion' eng/Versions.props)
--
--      if [[ "$artifactsVersion" != "" ]]; then
--          artifactVar=$(grep ^defaultArtifactsRid= prep-source-build.sh)
--          eval "$artifactVar"
--
--          artifactsFile=Private.SourceBuilt.Artifacts.$artifactsVersion.$defaultArtifactsRid.tar.gz
--          artifactsUrl=https://builds.dotnet.microsoft.com/${
--            if lib.versionAtLeast channel "10" then "dotnet/source-build" else "source-built-artifacts/assets"
--          }/$artifactsFile
--
--          curl -fsSL "$artifactsUrl" --head || {
--            [[ $? == 22 ]]
--            artifactsUrl=https://ci.dot.net/public/source-build/$artifactsFile
--          }
--      else
--          artifactsUrl=$(xq -r '.Project.PropertyGroup |
--              map(select(.PrivateSourceBuiltArtifactsUrl))
--              | .[] | .PrivateSourceBuiltArtifactsUrl' eng/Versions.props)
--          artifactsUrl="''${artifactsUrl/dotnetcli.azureedge.net/builds.dotnet.microsoft.com}"
--      fi
--
--      artifactsHash=$(nix-prefetch-url "$artifactsUrl")
--      artifactsHash=$(nix-hash --to-sri --type sha256 "$artifactsHash")
--
--      sdkVersion=$(jq -er .tools.dotnet global.json)
--
--      # below needs to be run in nixpkgs because toOutputPath uses relative paths
--      cd -
--
--      cp "$tmp"/release.json "${toOutputPath releaseManifestFile}"
--
--      jq --null-input \
--          --arg _0 "$tarballHash" \
--          --arg _1 "$artifactsUrl" \
--          --arg _2 "$artifactsHash" \
--          '{
--              "tarballHash": $_0,
--              "artifactsUrl": $_1,
--              "artifactsHash": $_2,
--          }' > "${toOutputPath releaseInfoFile}"
--
--      updateSDK() {
--          ${lib.escapeShellArg (toOutputPath ./update.sh)} \
--              -o ${lib.escapeShellArg (toOutputPath bootstrapSdkFile)} --sdk "$1" >&2
--      }
--
--      updateSDK "$sdkVersion" || if [[ $? == 2 ]]; then
--          >&2 echo "WARNING: bootstrap sdk missing, attempting to bootstrap with self"
--          updateSDK "$(jq -er .sdkVersion "$tmp"/release.json)"
--      else
--          exit 1
--      fi
--
--      $(nix-build -A $UPDATE_NIX_ATTR_PATH.fetch-deps --no-out-link) >&2
--  )
--''
-+    else
-+        query=$(cat <<EOF
-+            map(
-+                select(
-+                    ${lib.optionalString (!allowPrerelease) ".prerelease == false and"}
-+                    .draft == false and
-+                    (.tag_name | startswith("v${sdkVersionPrefix}")))) |
-+            first
-+    EOF
-+        )
-+    fi
-+
-+    query="$query "$(cat <<EOF
-+        | (
-+            .tag_name,
-+            (.assets |
-+                .[] |
-+                select(.name == "release.json") |
-+                .browser_download_url),
-+            (.assets |
-+                .[] |
-+                select(.name | endswith(".tar.gz.sig")) |
-+                .browser_download_url))
-+    EOF
-+    )
-+
-+    (
-+        curl -fsSL https://api.github.com/repos/dotnet/dotnet/releases | \
-+        jq -er "$query" \
-+    ) | (
-+        read tagName
-+        read releaseUrl
-+        read sigUrl
-+
-+        # TMPDIR might be really long, which breaks gpg
-+        tmp="$(TMPDIR=/tmp mktemp -d)"
-+        trap 'rm -rf "$tmp"' EXIT
-+
-+        cd "$tmp"
-+
-+        curl -fsSL "$releaseUrl" -o release.json
-+
-+        if [[ -z $tag && "$tagName" == "${tag}" ]]; then
-+            >&2 echo "release is already $tagName"
-+            exit
-+        fi
-+
-+        tarballUrl=https://github.com/dotnet/dotnet/archive/refs/tags/$tagName.tar.gz
-+
-+        mapfile -t prefetch < <(nix-prefetch-url --print-path "$tarballUrl")
-+        tarballHash=$(nix-hash --to-sri --type sha256 "''${prefetch[0]}")
-+        tarball=''${prefetch[1]}
-+
-+        # recent dotnet 10 releases don't have a signature for the github tarball
-+        if [[ ! $sigUrl = */dotnet-source-* ]]; then
-+          curl -fssL "$sigUrl" -o release.sig
-+
-+          (
-+              export GNUPGHOME=$PWD/.gnupg
-+              mkdir -m 700 -p $GNUPGHOME
-+              trap 'gpgconf --kill all' EXIT
-+              gpg --no-autostart --batch --import ${releaseKey}
-+              gpg --no-autostart --batch --verify release.sig "$tarball"
-+          )
-+        fi
-+
-+        tar --strip-components=1 --no-wildcards-match-slash --wildcards -xzf "$tarball" \*/eng/Versions.props \*/global.json \*/prep\*.sh
-+        artifactsVersion=$(xq -r '.Project.PropertyGroup |
-+            map(select(.PrivateSourceBuiltArtifactsVersion))
-+            | .[] | .PrivateSourceBuiltArtifactsVersion' eng/Versions.props)
-+
-+        if [[ "$artifactsVersion" != "" ]]; then
-+            artifactVar=$(grep ^defaultArtifactsRid= prep-source-build.sh)
-+            eval "$artifactVar"
-+
-+            artifactsFile=Private.SourceBuilt.Artifacts.$artifactsVersion.$defaultArtifactsRid.tar.gz
-+            artifactsUrl=https://builds.dotnet.microsoft.com/${
-+              if lib.versionAtLeast channel "10" then "dotnet/source-build" else "source-built-artifacts/assets"
-+            }/$artifactsFile
-+
-+            curl -fsSL "$artifactsUrl" --head || {
-+              [[ $? == 22 ]]
-+              artifactsUrl=https://ci.dot.net/public/source-build/$artifactsFile
-+            }
-+        else
-+            artifactsUrl=$(xq -r '.Project.PropertyGroup |
-+                map(select(.PrivateSourceBuiltArtifactsUrl))
-+                | .[] | .PrivateSourceBuiltArtifactsUrl' eng/Versions.props)
-+            artifactsUrl="''${artifactsUrl/dotnetcli.azureedge.net/builds.dotnet.microsoft.com}"
-+        fi
-+
-+        artifactsHash=$(nix-prefetch-url "$artifactsUrl")
-+        artifactsHash=$(nix-hash --to-sri --type sha256 "$artifactsHash")
-+
-+        sdkVersion=$(jq -er .tools.dotnet global.json)
-+
-+        # below needs to be run in nixpkgs because toOutputPath uses relative paths
-+        cd -
-+
-+        cp "$tmp"/release.json "${toOutputPath releaseManifestFile}"
-+
-+        jq --null-input \
-+            --arg _0 "$tarballHash" \
-+            --arg _1 "$artifactsUrl" \
-+            --arg _2 "$artifactsHash" \
-+            '{
-+                "tarballHash": $_0,
-+                "artifactsUrl": $_1,
-+                "artifactsHash": $_2,
-+            }' > "${toOutputPath releaseInfoFile}"
-+  ''
-+  + lib.optionalString (bootstrapSdkFile != null) ''
-+    updateSDK() {
-+        ${lib.escapeShellArg (toOutputPath ./update.sh)} \
-+            -o ${lib.escapeShellArg (toOutputPath bootstrapSdkFile)} --sdk "$1" >&2
-+    }
-+
-+    updateSDK "$sdkVersion" || if [[ $? == 2 ]]; then
-+        >&2 echo "WARNING: bootstrap sdk missing, attempting to bootstrap with self"
-+        updateSDK "$(jq -er .sdkVersion "$tmp"/release.json)"
-+    else
-+        exit 1
-+    fi
-+  ''
-+  + ''
-+        $(nix-build -A $UPDATE_NIX_ATTR_PATH.fetch-deps --no-out-link) >&2
-+    )
-+  ''
-+)
+[nixlore: this patch is 708213 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/compilers/dotnet/10.0.2xx/default.nix b/pkgs/development/compilers/dotnet/10.0.2xx/default.nix
+diff --git a/pkgs/development/compilers/dotnet/10.0.2xx/deps.json b/pkgs/development/compilers/dotnet/10.0.2xx/deps.json
+diff --git a/pkgs/development/compilers/dotnet/10.0.2xx/release-info.json b/pkgs/development/compilers/dotnet/10.0.2xx/release-info.json
+diff --git a/pkgs/development/compilers/dotnet/10.0.2xx/release.json b/pkgs/development/compilers/dotnet/10.0.2xx/release.json
+diff --git a/pkgs/development/compilers/dotnet/10.0/bootstrap-sdk.nix b/pkgs/development/compilers/dotnet/10.0/bootstrap-sdk.nix
+diff --git a/pkgs/development/compilers/dotnet/10.0/default.nix b/pkgs/development/compilers/dotnet/10.0/default.nix
+diff --git a/pkgs/development/compilers/dotnet/10.0/deps.json b/pkgs/development/compilers/dotnet/10.0/deps.json
+diff --git a/pkgs/development/compilers/dotnet/10.0/release-info.json b/pkgs/development/compilers/dotnet/10.0/release-info.json
+diff --git a/pkgs/development/compilers/dotnet/10.0/release.json b/pkgs/development/compilers/dotnet/10.0/release.json
+diff --git a/pkgs/development/compilers/dotnet/10.0/releases.nix b/pkgs/development/compilers/dotnet/10.0/releases.nix
+diff --git a/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix b/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix
+diff --git a/pkgs/development/compilers/dotnet/10/default.nix b/pkgs/development/compilers/dotnet/10/default.nix
+diff --git a/pkgs/development/compilers/dotnet/10/deps.json b/pkgs/development/compilers/dotnet/10/deps.json
+diff --git a/pkgs/development/compilers/dotnet/10/release-info.json b/pkgs/development/compilers/dotnet/10/release-info.json
+diff --git a/pkgs/development/compilers/dotnet/10/release.json b/pkgs/development/compilers/dotnet/10/release.json
+diff --git a/pkgs/development/compilers/dotnet/10_0_2xx/default.nix b/pkgs/development/compilers/dotnet/10_0_2xx/default.nix
+diff --git a/pkgs/development/compilers/dotnet/10_0_2xx/deps.json b/pkgs/development/compilers/dotnet/10_0_2xx/deps.json
+diff --git a/pkgs/development/compilers/dotnet/10_0_2xx/release-info.json b/pkgs/development/compilers/dotnet/10_0_2xx/release-info.json
+diff --git a/pkgs/development/compilers/dotnet/10_0_2xx/release.json b/pkgs/development/compilers/dotnet/10_0_2xx/release.json
+diff --git a/pkgs/development/compilers/dotnet/11.0/bootstrap-sdk.nix b/pkgs/development/compilers/dotnet/11.0/bootstrap-sdk.nix
+diff --git a/pkgs/development/compilers/dotnet/11.0/default.nix b/pkgs/development/compilers/dotnet/11.0/default.nix
+diff --git a/pkgs/development/compilers/dotnet/11.0/deps.json b/pkgs/development/compilers/dotnet/11.0/deps.json
+diff --git a/pkgs/development/compilers/dotnet/11.0/release-info.json b/pkgs/development/compilers/dotnet/11.0/release-info.json
+diff --git a/pkgs/development/compilers/dotnet/11.0/release.json b/pkgs/development/compilers/dotnet/11.0/release.json
+diff --git a/pkgs/development/compilers/dotnet/11.0/releases.nix b/pkgs/development/compilers/dotnet/11.0/releases.nix
+diff --git a/pkgs/development/compilers/dotnet/11/bootstrap-sdk.nix b/pkgs/development/compilers/dotnet/11/bootstrap-sdk.nix
+diff --git a/pkgs/development/compilers/dotnet/11/default.nix b/pkgs/development/compilers/dotnet/11/default.nix
+diff --git a/pkgs/development/compilers/dotnet/11/deps.json b/pkgs/development/compilers/dotnet/11/deps.json
+diff --git a/pkgs/development/compilers/dotnet/11/release-info.json b/pkgs/development/compilers/dotnet/11/release-info.json
+diff --git a/pkgs/development/compilers/dotnet/11/release.json b/pkgs/development/compilers/dotnet/11/release.json
+diff --git a/pkgs/development/compilers/dotnet/6.0/releases.nix b/pkgs/development/compilers/dotnet/6.0/releases.nix
+diff --git a/pkgs/development/compilers/dotnet/7.0/releases.nix b/pkgs/development/compilers/dotnet/7.0/releases.nix
+diff --git a/pkgs/development/compilers/dotnet/8.0/bootstrap-sdk.nix b/pkgs/development/compilers/dotnet/8.0/bootstrap-sdk.nix
+diff --git a/pkgs/development/compilers/dotnet/8.0/default.nix b/pkgs/development/compilers/dotnet/8.0/default.nix
+diff --git a/pkgs/development/compilers/dotnet/8.0/deps.json b/pkgs/development/compilers/dotnet/8.0/deps.json
+diff --git a/pkgs/development/compilers/dotnet/8.0/release-info.json b/pkgs/development/compilers/dotnet/8.0/release-info.json
+diff --git a/pkgs/development/compilers/dotnet/8.0/release.json b/pkgs/development/compilers/dotnet/8.0/release.json
+diff --git a/pkgs/development/compilers/dotnet/8.0/releases.nix b/pkgs/development/compilers/dotnet/8.0/releases.nix
+diff --git a/pkgs/development/compilers/dotnet/8/bootstrap-sdk.nix b/pkgs/development/compilers/dotnet/8/bootstrap-sdk.nix
+diff --git a/pkgs/development/compilers/dotnet/8/default.nix b/pkgs/development/compilers/dotnet/8/default.nix
+diff --git a/pkgs/development/compilers/dotnet/8/deps.json b/pkgs/development/compilers/dotnet/8/deps.json
+diff --git a/pkgs/development/compilers/dotnet/8/release-info.json b/pkgs/development/compilers/dotnet/8/release-info.json
+diff --git a/pkgs/development/compilers/dotnet/8/release.json b/pkgs/development/compilers/dotnet/8/release.json
+diff --git a/pkgs/development/compilers/dotnet/9.0/bootstrap-sdk.nix b/pkgs/development/compilers/dotnet/9.0/bootstrap-sdk.nix
+diff --git a/pkgs/development/compilers/dotnet/9.0/default.nix b/pkgs/development/compilers/dotnet/9.0/default.nix
+diff --git a/pkgs/development/compilers/dotnet/9.0/deps.json b/pkgs/development/compilers/dotnet/9.0/deps.json
+diff --git a/pkgs/development/compilers/dotnet/9.0/release-info.json b/pkgs/development/compilers/dotnet/9.0/release-info.json
+diff --git a/pkgs/development/compilers/dotnet/9.0/release.json b/pkgs/development/compilers/dotnet/9.0/release.json
+diff --git a/pkgs/development/compilers/dotnet/9.0/releases.nix b/pkgs/development/compilers/dotnet/9.0/releases.nix
+diff --git a/pkgs/development/compilers/dotnet/9/bootstrap-sdk.nix b/pkgs/development/compilers/dotnet/9/bootstrap-sdk.nix
+diff --git a/pkgs/development/compilers/dotnet/9/default.nix b/pkgs/development/compilers/dotnet/9/default.nix
+diff --git a/pkgs/development/compilers/dotnet/9/deps.json b/pkgs/development/compilers/dotnet/9/deps.json
+diff --git a/pkgs/development/compilers/dotnet/9/release-info.json b/pkgs/development/compilers/dotnet/9/release-info.json
+diff --git a/pkgs/development/compilers/dotnet/9/release.json b/pkgs/development/compilers/dotnet/9/release.json
+diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
+diff --git a/pkgs/development/compilers/dotnet/versions/10.0.nix b/pkgs/development/compilers/dotnet/versions/10.0.nix
+diff --git a/pkgs/development/compilers/dotnet/versions/11.0.nix b/pkgs/development/compilers/dotnet/versions/11.0.nix
+diff --git a/pkgs/development/compilers/dotnet/versions/6.0.nix b/pkgs/development/compilers/dotnet/versions/6.0.nix
+diff --git a/pkgs/development/compilers/dotnet/versions/7.0.nix b/pkgs/development/compilers/dotnet/versions/7.0.nix
+diff --git a/pkgs/development/compilers/dotnet/versions/8.0.nix b/pkgs/development/compilers/dotnet/versions/8.0.nix
+diff --git a/pkgs/development/compilers/dotnet/versions/9.0.nix b/pkgs/development/compilers/dotnet/versions/9.0.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/2f03127f821990dc38c54c092bd67d4200dc6b7d.patch
