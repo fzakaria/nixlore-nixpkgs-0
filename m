@@ -1,36 +1,38 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/44] darwin.doc_cmds: remove source release bootstrap workaround
-Date: Sat, 18 Apr 2026 19:01:46 +0000
-Message-ID: <511211.patch.c31a9b491256@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/44] darwin.dyld: remove source release bootstrap workaround
+Date: Sat, 18 Apr 2026 19:01:47 +0000
+Message-ID: <511211.patch.8e87b5c47fc9@nixpkgs.nixlore.dev>
 In-Reply-To: <511211@nixpkgs.nixlore.dev>
 References: <511211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/c31a9b491256bbb5c608965ea5fd97fe01808f2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211/commits/8e87b5c47fc995a81b1f4d7f27c07742899fe409
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../darwin/by-name/do/doc_cmds/package.nix       | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ .../darwin/by-name/dy/dyld/package.nix        | 24 +++++--------------
+ 1 file changed, 6 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/by-name/do/doc_cmds/package.nix b/pkgs/os-specific/darwin/by-name/do/doc_cmds/package.nix
-index 614f670b10f9..48cc8aca13cf 100644
---- a/pkgs/os-specific/darwin/by-name/do/doc_cmds/package.nix
-+++ b/pkgs/os-specific/darwin/by-name/do/doc_cmds/package.nix
-@@ -3,25 +3,13 @@
-   mkAppleDerivation,
+diff --git a/pkgs/os-specific/darwin/by-name/dy/dyld/package.nix b/pkgs/os-specific/darwin/by-name/dy/dyld/package.nix
+index eda8c5d8df5a..5e6217ddef7d 100644
+--- a/pkgs/os-specific/darwin/by-name/dy/dyld/package.nix
++++ b/pkgs/os-specific/darwin/by-name/dy/dyld/package.nix
+@@ -8,7 +8,7 @@
+   openssl,
    pkg-config,
-   shell_cmds,
+   pkgsBuildHost,
 -  pkgs,
 +  sourceRelease,
    stdenvNoCC,
-   zlib,
  }:
  
- let
+@@ -20,23 +20,11 @@ let
+     hash = "sha256-0ybVcwHuGEdThv0PPjYQc3SW0YVOyrM3/L9zG/l1Vtk=";
+   };
+ 
 -  f =
 -    pkgs: prev:
 -    if
@@ -41,10 +43,18 @@ index 614f670b10f9..48cc8aca13cf 100644
 -      prev.darwin.sourceRelease
 -    else
 -      f pkgs.stdenv.__bootPackages pkgs;
--  # TODO(reckenrode): Use `sourceRelease` after migration has been merged and all releases updated to the same version.
 -  bootstrapSourceRelease = f pkgs pkgs;
+-  # TODO(reckenrode): Use `sourceRelease` after migration has been merged and all releases updated to the same version.
+-  launchd = bootstrapSourceRelease "launchd";
+-  Libc = bootstrapSourceRelease "Libc";
+-  libplatform = bootstrapSourceRelease "libplatform";
+-  libpthread = bootstrapSourceRelease "libpthread";
 -  xnu = bootstrapSourceRelease "xnu";
++  launchd = sourceRelease "launchd";
++  Libc = sourceRelease "Libc";
++  libplatform = sourceRelease "libplatform";
++  libpthread = sourceRelease "libpthread";
 +  xnu = sourceRelease "xnu";
  
    privateHeaders = stdenvNoCC.mkDerivation {
-     name = "doc_cmds-deps-private-headers";
+     name = "dyld-deps-private-headers";
