@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Sat, 18 Apr 2026 09:35:35 +0000
-Message-ID: <506150.c4273345822@nixpkgs.nixlore.dev>
-In-Reply-To: <506150@nixpkgs.nixlore.dev>
-References: <506150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.systems: warn on usage of mingw aliases
+Date: Sat, 18 Apr 2026 10:23:05 +0000
+Message-ID: <506402.c4273434668@nixpkgs.nixlore.dev>
+In-Reply-To: <506402@nixpkgs.nixlore.dev>
+References: <506402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#issuecomment-4273345822
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506402#issuecomment-4273434668
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6758
+Isn't this too early? The comment says "after 26.05", which we are not.
