@@ -1,35 +1,37 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 6.19.12 -> 6.19.13
-Date: Sat, 18 Apr 2026 20:21:18 +0000
-Message-ID: <511226.patch.e7e6a50a958c@nixpkgs.nixlore.dev>
-In-Reply-To: <511226@nixpkgs.nixlore.dev>
-References: <511226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.6.3 -> 3.6.4
+Date: Sat, 18 Apr 2026 20:21:37 +0000
+Message-ID: <511223.c4274498046@nixpkgs.nixlore.dev>
+In-Reply-To: <511223@nixpkgs.nixlore.dev>
+References: <511223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511226/commits/e7e6a50a958c2f23057e02452eb8b33710a81d53
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511223#issuecomment-4274498046
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/6.19/ChangeLog-6.19.13-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/6.19.12-xanmod1..6.19.13-xanmod1?from_project_id=51590166
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index dc5fac441979..4618051f261e 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -21,8 +21,8 @@ let
-     };
-     # ./update-xanmod.sh main
-     main = {
--      version = "6.19.12";
--      hash = "sha256-jv8sJnBzXRV/e9dHJgiUbQneCRINCchAM6aj8Xp6knI=";
-+      version = "6.19.13";
-+      hash = "sha256-r3CXmgMiZtD5ZHmGDsk2O1TwUR01iCX4m06royJMf68=";
-     };
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511223`
+Commit: [`76e6acc5f10dfd3800a74113ae7518136323084d`](https://github.com/NixOS/nixpkgs/commit/76e6acc5f10dfd3800a74113ae7518136323084d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/76e6acc5f10dfd3800a74113ae7518136323084d..pull/511223/head))
+Merge: [`6ffe953517695d72bcbf737c704182cb9e0c662c`](https://github.com/NixOS/nixpkgs/commit/6ffe953517695d72bcbf737c704182cb9e0c662c)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24612895158
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- siyuan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- siyuan
