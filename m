@@ -1,16 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "maartenvanschagen" <maartenvanschagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] editorconfig-core-c: 0.12.9 -> 0.12.11
-Date: Sun, 19 Apr 2026 15:04:26 +0000
-Message-ID: <510786.c4276175943@nixpkgs.nixlore.dev>
-In-Reply-To: <510786@nixpkgs.nixlore.dev>
-References: <510786@nixpkgs.nixlore.dev>
+Subject: Re: nixos/security: assertion 'security parameter in boot.kernelParams cannot be used when security.lsm is used' always fires
+Date: Sun, 19 Apr 2026 15:12:28 +0000
+Message-ID: <510901.c4276190618@nixpkgs.nixlore.dev>
+In-Reply-To: <510901@nixpkgs.nixlore.dev>
+References: <510901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510786#issuecomment-4276175943
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510901#issuecomment-4276190618
+X-GitHub-Login: maartenvanschagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #511415
+Hi eclairevoyant,
+`security.lsm = lib.mkForce [ ];` does seem to work!
+I assume that this is not the intended method though.
+Thank you!
