@@ -1,41 +1,29 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dnsmasq: dnsmasq: denial of service due to out-of-bounds write in dhcp bootreply processing
-Date: Sun, 19 Apr 2026 15:25:13 +0000
-Message-ID: <511439@nixpkgs.nixlore.dev>
+Subject: xrdp: Heap buffer overflow in NeutrinoRDP channel reassembly
+Date: Sun, 19 Apr 2026 15:25:15 +0000
+Message-ID: <511440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511440
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-6507](https://nvd.nist.gov/vuln/detail/CVE-2026-6507)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1170)
-- affected package maintainers: cc @fpletz, @globin
+- [CVE-2026-32623](https://nvd.nist.gov/vuln/detail/CVE-2026-32623)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1171)
+- affected package maintainers: cc @chvp, @lucasew
 
 ## Description
 
-A flaw was found in dnsmasq. A remote attacker could exploit an out-of-bounds write vulnerability by sending a specially crafted BOOTREPLY (Bootstrap Protocol Reply) packet to a dnsmasq server configured with the `--dhcp-split-relay` option. This can lead to memory corruption, causing the dnsmasq daemon to crash and resulting in a denial of service (DoS).
+xrdp is an open source RDP server. Versions through 0.10.5 contain a heap-based buffer overflow vulnerability in the NeutrinoRDP module. When proxying RDP sessions from xrdp to another server, the module fails to properly validate the size of reassembled fragmented virtual channel data against its allocated memory buffer. A malicious downstream RDP server (or an attacker capable of performing a Man-in-the-Middle attack) could exploit this flaw to cause memory corruption, potentially leading to a Denial of Service (DoS) or Remote Code Execution (RCE). The NeutrinoRDP module is not built by default. This vulnerability only affects environments where the module has been explicitly compiled and enabled. Users can verify if the module is built by checking for --enable-neutrinordp in the output of the xrdp -v command. This issue has been fixed in version 0.10.6.
 
 ## References
 
-- https://access.redhat.com/security/cve/CVE-2026-6507 (`x_refsource_REDHAT`, `vdb-entry`)
-- [RHBZ#2459181](https://bugzilla.redhat.com/show_bug.cgi?id=2459181) (`issue-tracking`, `x_refsource_REDHAT`)
-
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+- [https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-phw3-qp59-x2v4](https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-phw3-qp59-x2v4) (`x_refsource_CONFIRM`)
 
 Affected packages
-- `dnsmasq` (2.91@nixos-25.11, 2.92@nixos-unstable)
+- `xrdp` (0.10.4.1@nixos-25.11, 0.10.4.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/511439
+GitHub: https://github.com/NixOS/nixpkgs/issues/511440
