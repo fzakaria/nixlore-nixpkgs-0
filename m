@@ -1,15 +1,20 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ao3downloader: 2026.2.0 -> 2026.4.2, fix build
-Date: Sun, 19 Apr 2026 02:11:32 +0000
-Message-ID: <508916.c4274985414@nixpkgs.nixlore.dev>
-In-Reply-To: <508916@nixpkgs.nixlore.dev>
-References: <508916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildUBOOT: allow overriding defconfig with extraConfig
+Date: Sun, 19 Apr 2026 03:03:33 +0000
+Message-ID: <508662.c4275054273@nixpkgs.nixlore.dev>
+In-Reply-To: <508662@nixpkgs.nixlore.dev>
+References: <508662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508916#issuecomment-4274985414
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508662#issuecomment-4275054273
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you either update to 2026.4.7 or close this PR in favor of #511288?
+> This might break some builds if extraConfig is set without extra trailing new line like
+> extraConfig="CONFIG_OF_SMBIOS=y";
+> 
+> should i add new line silently or just throw an error if `!(lib.strings.hasSuffix "\n" extraConfig)`
+
+I would add a newline!
