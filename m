@@ -1,29 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sampo: 0.17.3 -> 0.17.4
-Date: Sun, 19 Apr 2026 14:11:14 +0000
-Message-ID: <511351.c4276080916@nixpkgs.nixlore.dev>
-In-Reply-To: <511351@nixpkgs.nixlore.dev>
-References: <511351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsync: fix darwin build for C23
+Date: Sun, 19 Apr 2026 14:14:29 +0000
+Message-ID: <511377.c4276087766@nixpkgs.nixlore.dev>
+In-Reply-To: <511377@nixpkgs.nixlore.dev>
+References: <511377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511351#issuecomment-4276080916
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511377#issuecomment-4276087766
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nartsisss wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: nartsisss is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nartsisss is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 511377`
+Commit: [`606ddc034ae0439dc88b6226706aa654f9845fea`](https://github.com/NixOS/nixpkgs/commit/606ddc034ae0439dc88b6226706aa654f9845fea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/606ddc034ae0439dc88b6226706aa654f9845fea..pull/511377/head))
+Merge: [`8d08e69422da3e84e8fabf93116cda57bd4a0e40`](https://github.com/NixOS/nixpkgs/commit/8d08e69422da3e84e8fabf93116cda57bd4a0e40)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/24629909160
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- quickemu
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
+- zsync
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- quickemu
+- zsync
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- zsync
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- zsync
