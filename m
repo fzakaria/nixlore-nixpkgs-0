@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nox: 2026.02.09 -> 2026.04.10
-Date: Sun, 19 Apr 2026 12:12:39 +0000
-Message-ID: <511033.merged.1776600759@nixpkgs.nixlore.dev>
-In-Reply-To: <511033@nixpkgs.nixlore.dev>
-References: <511033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lupa: 2.7 -> 2.8
+Date: Sun, 19 Apr 2026 13:47:18 +0000
+Message-ID: <510989.merged.1776606438@nixpkgs.nixlore.dev>
+In-Reply-To: <510989@nixpkgs.nixlore.dev>
+References: <510989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511033
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510989
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 898b52592a5bb397bc1ceaaa639e5bfd29af14d7.
+Merged into master as b27fde47a0d470e2120fb48be7b25e3dcf2a229e.
