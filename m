@@ -1,39 +1,29 @@
-From: "fuzy112" <fuzy112@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.initrd.luks.cryptoModules: aes_generic not found with Linux 7.0
-Date: Sun, 19 Apr 2026 07:51:09 +0000
-Message-ID: <511100.c4275455986@nixpkgs.nixlore.dev>
-In-Reply-To: <511100@nixpkgs.nixlore.dev>
-References: <511100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yo: 7.0.0 -> 7.0.1
+Date: Sun, 19 Apr 2026 07:59:31 +0000
+Message-ID: <511268.c4275468499@nixpkgs.nixlore.dev>
+In-Reply-To: <511268@nixpkgs.nixlore.dev>
+References: <511268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511100#issuecomment-4275455986
-X-GitHub-Login: fuzy112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511268#issuecomment-4275468499
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix has already been merged. It will be available in nixos-25.11 channel in a few days.
+@chillcicada wants to merge this PR.
 
-In the meantime, you can workaround this issue by adding the following to your configuration:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages.
 
-```nix
-
-boot.initrd.luks.cryptoModules = [
-    "aes"
-    # "aes_generic"
-    "blowfish"
-    "twofish"
-    "serpent"
-    "cbc"
-    "xts"
-    "lrw"
-    "sha1"
-    "sha256"
-    "sha512"
-    "af_alg"
-    "algif_skcipher"
-    "cryptd"
-    "input_leds" # for capslock LED on most keyboards in case decryption requires password
-  ];
-
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
