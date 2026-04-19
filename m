@@ -1,15 +1,15 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "krystianhub" <krystianhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-c-cal: 0.9.2 -> 0.9.13
-Date: Sun, 19 Apr 2026 09:03:07 +0000
-Message-ID: <510998.closed.1776589387@nixpkgs.nixlore.dev>
-In-Reply-To: <510998@nixpkgs.nixlore.dev>
-References: <510998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] memos: 0.25.3 -> 0.26.2
+Date: Sun, 19 Apr 2026 09:38:23 +0000
+Message-ID: <510707.c4275619249@nixpkgs.nixlore.dev>
+In-Reply-To: <510707@nixpkgs.nixlore.dev>
+References: <510707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510998
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510707#issuecomment-4275619249
+X-GitHub-Login: krystianhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Memos [v0.27.1](https://github.com/usememos/memos/releases/tag/v0.27.1) has just been released.
