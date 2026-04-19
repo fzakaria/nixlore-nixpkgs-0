@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FlameFlag" <github@flameflag.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] mpv-unwrapped: set `dontVersionCheck = true;` for darwin
-Date: Sun, 19 Apr 2026 05:07:54 +0000
-Message-ID: <511309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpv-unwrapped: set `dontVersionCheck = true;` for darwin
+Date: Sun, 19 Apr 2026 05:07:55 +0000
+Message-ID: <511309.patch.d4bedb6fc53a@nixpkgs.nixlore.dev>
+In-Reply-To: <511309@nixpkgs.nixlore.dev>
+References: <511309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511309/commits/d4bedb6fc53aa6bdbe16baa8689c353726e79ea2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #508606.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 44bd0f5ce4980dcced82e853126598506bc48612)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511309
-base-commit: e07580dae39738e46609eaab8b154de2488133ce
+ pkgs/applications/video/mpv/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 7c94002a814b..0575faa14f30 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -288,6 +288,10 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+   doInstallCheck = true;
+ 
++  # On macOS, mpv --version initializes the full Cocoa app framework and
++  # connects to the window server, which hangs in a headless build environment
++  dontVersionCheck = stdenv.hostPlatform.isDarwin;
++
+   passthru = {
+     inherit
+       # The wrapper consults luaEnv and lua.version
