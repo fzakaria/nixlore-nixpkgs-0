@@ -1,17 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioamazondevices: 13.4.2 -> 13.4.3
-Date: Sun, 19 Apr 2026 15:37:26 +0000
-Message-ID: <511407.r4136187814@nixpkgs.nixlore.dev>
-In-Reply-To: <511407@nixpkgs.nixlore.dev>
-References: <511407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: prepare for enabling strictDeps
+Date: Sun, 19 Apr 2026 15:37:31 +0000
+Message-ID: <511229.rc3107068352@nixpkgs.nixlore.dev>
+In-Reply-To: <511229.rc3106701454@nixpkgs.nixlore.dev>
+References: <511229@nixpkgs.nixlore.dev> <511229.rc3106701454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511407#pullrequestreview-4136187814
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511229#discussion_r3107068352
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -2247,7 +2260,9 @@ builtins.intersectAttrs super {
+>        );
+>  
+>    # Upper bounds of text and bytestring too strict: https://github.com/zsedem/haskell-cpython/pull/24
+> -  cpython = doJailbreak super.cpython;
+> +  cpython = doJailbreak (addBuildTool pkgs.python3 super.cpython);
+> +
+> +  inline-python = addBuildTool pkgs.python3 super.inline-python;
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Hmm I can't seem to access this from "outside", so I'd need to move the whole thing inside an `overrideCabal` right?
