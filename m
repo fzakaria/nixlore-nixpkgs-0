@@ -1,48 +1,62 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] {lomiri,lomiri-qt6}.lomiri-download-manager: 0.3.0 -> 0.3.1
-Date: Sun, 19 Apr 2026 10:44:01 +0000
-Message-ID: <511359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] {lomiri,lomiri-qt6}.lomiri-download-manager: 0.3.0 -> 0.3.1
+Date: Sun, 19 Apr 2026 10:44:02 +0000
+Message-ID: <511359.patch.17efcd878a97@nixpkgs.nixlore.dev>
+In-Reply-To: <511359@nixpkgs.nixlore.dev>
+References: <511359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511359/commits/17efcd878a97191570de55fb3cf96ed3ef89d9d3
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ubports/development/core/lomiri-download-manager/-/blob/0.3.1/ChangeLog
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511359
-base-commit: 8ace7adfbfc03f1f5b67c9ca3d737afd96415c97
+ .../services/lomiri-download-manager/default.nix   | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix b/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix
+index 7d73afde6502..774f9bf34721 100644
+--- a/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix
++++ b/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitLab,
+-  fetchpatch,
+   gitUpdater,
+   testers,
+   boost,
+@@ -33,13 +32,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lomiri-download-manager";
+-  version = "0.3.0";
++  version = "0.3.1";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/lomiri-download-manager";
+     tag = finalAttrs.version;
+-    hash = "sha256-/rb1Fx0TbBuff2dWAgxpd72opTnLe0itcGwLJ53Wu9U=";
++    hash = "sha256-FqpTEGbSwN+2oG/G2Zf80rSfezJP/ogtIkVdIrX4FMU=";
+   };
+ 
+   outputs = [
+@@ -48,15 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals withDocumentation [ "doc" ];
+ 
+-  patches = [
+-    # Remove when version > 0.3.0
+-    (fetchpatch {
+-      name = "0001-lomiri-download-manager-Properly-include-lomiri-api-includedirs.patch";
+-      url = "https://gitlab.com/ubports/development/core/lomiri-download-manager/-/commit/b847aca92cea6f729b96f7a55f765ae4d9fbf741.patch";
+-      hash = "sha256-hx/b80P5nbonlP3B8ekjZjxUGV3Ofm/lai0RU1ak9Gs=";
+-    })
+-  ];
+-
+   postPatch = ''
+     # Substitute systemd's prefix in pkg-config call
+     substituteInPlace CMakeLists.txt \
