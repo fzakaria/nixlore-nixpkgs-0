@@ -1,17 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "jjacke13" <jjacke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/ghostunnel: Documentation rendering bug
-Date: Wed, 15 Apr 2026 20:07:16 +0000
-Message-ID: <432550.c4255111511@nixpkgs.nixlore.dev>
-In-Reply-To: <432550@nixpkgs.nixlore.dev>
-References: <432550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holesail: init at 1.10.1
+Date: Sun, 19 Apr 2026 21:09:15 +0000
+Message-ID: <432474.c4276825172@nixpkgs.nixlore.dev>
+In-Reply-To: <432474@nixpkgs.nixlore.dev>
+References: <432474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432550#issuecomment-4255111511
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432474#issuecomment-4276825172
+X-GitHub-Login: jjacke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this is a different module class that's not NixOS, and we create a separate page and search.nixos.org tab for it.
+Bumped to 2.4.1 and updated the license to AGPL-3.0.
 
-I feel like it should be a separate section in the nixpkgs manual like Modules, Options or Services (probably Services is the best) then the nixos, nix-darwin, etc manual links back to the nixpkgs manual, [However with search I feel like it's fine to stay where it is.](https://github.com/NixOS/nixos-search/pull/1192) Because it feels like it's in the correct place to define the documentation, because it's not exactly nixos.
+@GraysonTinker I'd be happy to add you as co-maintainer! You'll need to add yourself to `maintainers/maintainer-list.nix` first (via a separate PR). Once that's merged, I can add you here.
