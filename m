@@ -1,17 +1,15 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkYaziPlugin: Allow to specify dependencies
-Date: Sun, 19 Apr 2026 09:52:48 +0000
-Message-ID: <511091.c4275643019@nixpkgs.nixlore.dev>
-In-Reply-To: <511091@nixpkgs.nixlore.dev>
-References: <511091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/yazi: add dependency support to plugins
+Date: Sun, 19 Apr 2026 09:53:11 +0000
+Message-ID: <511332.c4275644101@nixpkgs.nixlore.dev>
+In-Reply-To: <511332@nixpkgs.nixlore.dev>
+References: <511332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511091#issuecomment-4275643019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511332#issuecomment-4275644101
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea as well. For propagating deps to the final closure [something like this](https://github.com/NixOS/nixpkgs/pull/511332) would probably be sufficient. But if we want to make plugins truly self-contained*, we may have to figure out a way to wrap them, as [described before](https://github.com/NixOS/nixpkgs/issues/511091#issuecomment-4274514477).
-
-*: because different plugins may need different versions of the same dependencies
+Tested this on my system and it works.
