@@ -1,47 +1,49 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3Packages.rich-tables: 0.8.0 -> 0.9.0
-Date: Sun, 19 Apr 2026 12:36:06 +0000
-Message-ID: <511378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.rich-tables: use finalAttrs
+Date: Sun, 19 Apr 2026 12:36:07 +0000
+Message-ID: <511378.patch.b1a3472f535d@nixpkgs.nixlore.dev>
+In-Reply-To: <511378@nixpkgs.nixlore.dev>
+References: <511378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511378/commits/b1a3472f535db83dd16e5bf924a047536e919cd0
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511378
-base-commit: 399894fbc01ae0a44cf50137800290e9c2b113b1
+ .../python-modules/rich-tables/default.nix            | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rich-tables/default.nix b/pkgs/development/python-modules/rich-tables/default.nix
+index 2c7d29b51316..966421a7ccf6 100644
+--- a/pkgs/development/python-modules/rich-tables/default.nix
++++ b/pkgs/development/python-modules/rich-tables/default.nix
+@@ -12,17 +12,14 @@
+   typing-extensions,
+   rgbxy ? null,
+ }:
+-let
+-  version = "0.8.0";
+-in
+-buildPythonPackage {
++buildPythonPackage (finalAttrs: {
+   pname = "rich-tables";
+-  inherit version;
++  version = "0.8.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "rich_tables";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-MN8QH6kLyogbcQ0VE9U034cwSFnaFDB2/Rnvy1DYyl4=";
+   };
+ 
+@@ -63,4 +60,4 @@ buildPythonPackage {
+     ];
+     mainProgram = "table";
+   };
+-}
++})
