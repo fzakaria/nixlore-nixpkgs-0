@@ -1,282 +1,131 @@
 From: "Elias Graf" <elias@elias-graf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] azure-vpn-client: init at version 3.0.0
-Date: Sun, 19 Apr 2026 18:56:44 +0000
-Message-ID: <511518.patch.464c43b291f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/azure-vpn-client: init module
+Date: Sun, 19 Apr 2026 18:56:45 +0000
+Message-ID: <511518.patch.f7e8ded6c815@nixpkgs.nixlore.dev>
 In-Reply-To: <511518@nixpkgs.nixlore.dev>
 References: <511518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511518/commits/464c43b291f1c4a809ddf07718ac9aed28c12c73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511518/commits/f7e8ded6c8151d21b7ad62a03906e57eb357df5e
 X-GitHub-Login: Elias-Graf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interactive-auth-shim.c                   |  23 ++
- .../az/azure-vpn-client-unwrapped/package.nix | 226 ++++++++++++++++++
- 2 files changed, 249 insertions(+)
- create mode 100644 pkgs/by-name/az/azure-vpn-client-unwrapped/interactive-auth-shim.c
- create mode 100644 pkgs/by-name/az/azure-vpn-client-unwrapped/package.nix
+ .../manual/release-notes/rl-2605.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/azure-vpn-client.nix   | 79 +++++++++++++++++++
+ 3 files changed, 82 insertions(+)
+ create mode 100644 nixos/modules/programs/azure-vpn-client.nix
 
-diff --git a/pkgs/by-name/az/azure-vpn-client-unwrapped/interactive-auth-shim.c b/pkgs/by-name/az/azure-vpn-client-unwrapped/interactive-auth-shim.c
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index 7166945d0b1e..41303ce73da1 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -121,6 +121,8 @@
+ 
+ - [linux-enable-ir-emitter](https://github.com/EmixamPP/linux-enable-ir-emitter), a tool used to set up IR cameras, used with Howdy.
+ 
++- [Microsoft Azure VPN Client](https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-vpn-client-linux), a Point-to-Site VPN client for Microsoft Azure. Available as [programs.azure-vpn-client](#opt-programs.azure-vpn-client.enable).
++
+ - [udp-over-tcp](https://github.com/mullvad/udp-over-tcp), a tunnel for proxying UDP traffic over a TCP stream. Available as `services.udp-over-tcp`.
+ 
+ - [turborepo-remote-cache](https://ducktors.github.io/turborepo-remote-cache/), an open-source implementation of the [Turborepo custom remote cache server](https://turbo.build/repo/docs/core-concepts/remote-caching#self-hosting). Available as [services.turborepo-remote-cache](options.html#opt-services.turborepo-remote-cache).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 4a9d5b7695bb..49f671aba364 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -171,6 +171,7 @@
+   ./programs/ausweisapp.nix
+   ./programs/autoenv.nix
+   ./programs/autojump.nix
++  ./programs/azure-vpn-client.nix
+   ./programs/bandwhich.nix
+   ./programs/bash-my-aws.nix
+   ./programs/bash/bash-completion.nix
+diff --git a/nixos/modules/programs/azure-vpn-client.nix b/nixos/modules/programs/azure-vpn-client.nix
 new file mode 100644
-index 000000000000..b1e265284461
+index 000000000000..3844f898a722
 --- /dev/null
-+++ b/pkgs/by-name/az/azure-vpn-client-unwrapped/interactive-auth-shim.c
-@@ -0,0 +1,23 @@
-+#define _GNU_SOURCE
-+#include <dlfcn.h>
-+#include <systemd/sd-bus.h>
-+
-+static int (*real_sd_bus_open_system_with_description)(sd_bus **, const char *) = NULL;
-+
-+int sd_bus_open_system_with_description(sd_bus **ret, const char *description) {
-+    if (!real_sd_bus_open_system_with_description) {
-+        real_sd_bus_open_system_with_description = dlsym(
-+            RTLD_NEXT,
-+            "sd_bus_open_system_with_description"
-+        );
-+    }
-+
-+    int r = real_sd_bus_open_system_with_description(ret, description);
-+
-+    if (r >= 0 && ret && *ret) {
-+        sd_bus_set_allow_interactive_authorization(*ret, 1);
-+    }
-+
-+    return r;
-+}
-+
-diff --git a/pkgs/by-name/az/azure-vpn-client-unwrapped/package.nix b/pkgs/by-name/az/azure-vpn-client-unwrapped/package.nix
-new file mode 100644
-index 000000000000..7140f021da16
---- /dev/null
-+++ b/pkgs/by-name/az/azure-vpn-client-unwrapped/package.nix
-@@ -0,0 +1,226 @@
++++ b/nixos/modules/programs/azure-vpn-client.nix
+@@ -0,0 +1,79 @@
 +{
 +  # keep-sorted start
-+  alsa-lib,
-+  at-spi2-core,
-+  atk,
-+  autoPatchelfHook,
-+  cacert,
-+  cairo,
-+  cups,
-+  curl,
-+  dbus,
-+  dpkg,
-+  expat,
-+  fetchurl,
-+  glib,
-+  gtk2,
-+  gtk3,
++  config,
 +  lib,
-+  libcap,
-+  libdrm,
-+  libsecret,
-+  libuuid,
-+  libx11,
-+  libxcb,
-+  libxcomposite,
-+  libxdamage,
-+  libxext,
-+  libxfixes,
-+  libxkbcommon,
-+  libxrandr,
-+  libxshmfence,
-+  makeWrapper,
-+  mesa,
-+  nspr,
-+  nss,
-+  openssl,
-+  openvpn,
-+  pango,
-+  patchelf,
-+  pkg-config,
-+  runCommand,
-+  stdenv,
-+  stdenvNoCC,
-+  systemdLibs,
-+  writeShellScriptBin,
-+  xdg-utils,
-+  zenity,
++  pkgs,
 +  # keep-sorted end
++  ...
 +}:
 +let
-+  # The VPN relies on old behavior of Systemd. The interactive flag was set by
-+  # it in the version the VPN expects.
-+  # This was removed in:
-+  # https://github.com/systemd/systemd/commit/7b36fb9f96fd5c1f63b9f0f9e75194e3e4dd6a8d.
-+  # This shims the DBus open call and sets the interactive flag.
-+  interactiveAuthShim = stdenv.mkDerivation {
-+    name = "auth-shim";
-+    src = ./interactive-auth-shim.c;
-+
-+    dontUnpack = true;
-+
-+    nativeBuildInputs = [ pkg-config ];
-+    buildInputs = [ systemdLibs ];
-+
-+    buildPhase = ''
-+      gcc -shared -fPIC \
-+        $src \
-+        -o libinteractive-auth-shim.so \
-+        -lsystemd
-+    '';
-+
-+    installPhase = ''
-+      mkdir -p $out/lib
-+      cp libinteractive-auth-shim.so $out/lib/
-+    '';
++  cfg = config.programs.azure-vpn-client;
++  desktopItem = pkgs.makeDesktopItem {
++    name = "Azure VPN Client";
++    desktopName = "Azure VPN Client";
++    comment = "Azure VPN client";
++    exec = "azure-vpn-client";
++    tryExec = "azure-vpn-client";
++    icon = "${cfg.package}/share/icons/microsoft-azurevpnclient.png";
++    terminal = false;
++    categories = [ "Utility" ];
++    startupWMClass = "AzureVpnClient";
 +  };
-+
-+  # Drop the ambient caps inherited from the security wrapper.
-+  # This is required so the desktop portal can introspect the process and open the file picker.
-+  zenityDroppedAmbient = writeShellScriptBin "zenity" ''
-+    exec ${libcap.out}/bin/capsh --noamb -- -c '${zenity}/bin/zenity "$@"' zenity-shim "$@"
-+  '';
-+
-+  # Convert the .crt files into a format the VPN is happy with. Other formats fail.
-+  toPem =
-+    source:
-+    runCommand "to-pem" { nativeBuildInputs = [ openssl ]; } ''
-+      openssl x509 -in "${source}" -out $out -outform PEM
-+    '';
-+
-+  # From: https://docs.azure.cn/en-us/vpn-gateway/point-to-site-entra-vpn-client-linux#import-client-profile-configuration-settings
-+  # > View the connection profile information. Change the Certificate Information
-+  # > value to show the default DigiCert_Global_Root G2.pem or
-+  # > DigiCert_Global_Root_CA.pem. Don't leave blank.
-+  certificates = {
-+    # keep-sorted start
-+    "DigiCert_Global_Root_CA.pem" =
-+      toPem "${cacert.unbundled}/etc/ssl/certs/DigiCert_Global_Root_CA:83be056904246b1a1756ac95991c74a.crt";
-+    "DigiCert_Global_Root_G2.pem" =
-+      toPem "${cacert.unbundled}/etc/ssl/certs/DigiCert_Global_Root_G2:33af1e6a711a9a0bb2864b11d09fae5.crt";
-+    # keep-sorted end
-+  };
-+
-+  runtimeLibs = [
-+    # keep-sorted start
-+    alsa-lib
-+    at-spi2-core
-+    atk
-+    cairo
-+    cups
-+    curl
-+    dbus
-+    expat
-+    glib
-+    gtk2
-+    gtk3
-+    libcap
-+    libdrm
-+    libsecret
-+    libuuid
-+    libx11
-+    libxcb
-+    libxcomposite
-+    libxdamage
-+    libxext
-+    libxfixes
-+    libxkbcommon
-+    libxrandr
-+    libxshmfence
-+    mesa
-+    nspr
-+    nss
-+    openssl
-+    pango
-+    stdenv.cc.cc.lib
-+    systemdLibs
-+    # keep-sorted end
-+  ];
 +in
-+stdenvNoCC.mkDerivation rec {
-+  pname = "azure-vpn-client-unwrapped";
-+  version = "3.0.0";
++{
++  options.programs.azure-vpn-client = {
++    enable = lib.mkEnableOption "Microsoft Azure VPN Client";
 +
-+  src = fetchurl {
-+    url = "https://packages.microsoft.com/ubuntu/22.04/prod/pool/main/m/microsoft-azurevpnclient/microsoft-azurevpnclient_${version}_amd64.deb";
-+    hash = "sha256-nl02BDPR03TZoQUbspplED6BynTr6qNRVdHw6fyUV3s=";
++    package = lib.mkPackageOption pkgs "azure-vpn-client-unwrapped" { };
++
++    certificates = lib.mkOption {
++      type = lib.types.attrsOf lib.types.path;
++      default = pkgs.azure-vpn-client-unwrapped.certificates;
++      defaultText = lib.literalExpression "pkgs.azure-vpn-client-unwrapped.certificates";
++      example = lib.literalExpression ''
++        {
++          "corp-root-ca.pem" = pkgs.azure-vpn-client-unwrapped.toPem ./certs/corp-root-ca.crt;
++          "DigiCert_Global_Root_CA.pem" =
++            pkgs.azure-vpn-client-unwrapped.toPem "''${cacert.unbundled}/etc/ssl/certs/DigiCert_Global_Root_CA:83be056904246b1a1756ac95991c74a.crt";
++        }
++      '';
++      description = ''
++        Certificates to install.
++
++        The certificates need to be processed with openssl x509 into the PEM
++        format. Otherwise they will be rejected by the VPN.
++
++        See the example for more information and a helper to convert them.
++      '';
++    };
 +  };
 +
-+  nativeBuildInputs = [
-+    # keep-sorted start
-+    autoPatchelfHook
-+    dpkg
-+    makeWrapper
-+    patchelf
-+    # keep-sorted end
-+  ];
++  config =
++    let
++      makeCertificatesDir =
++        attrs:
++        lib.mapAttrs' (name: source: lib.nameValuePair "ssl/certs/${name}" { inherit source; }) attrs;
++    in
++    lib.mkIf cfg.enable {
++      # The VPN is hardcoded to enumerate the `/etc/ssl/certs` directory and list
++      # every file as individual certificate.
++      environment.etc = makeCertificatesDir cfg.certificates;
 +
-+  buildInputs = runtimeLibs;
-+  runtimeDependencies = runtimeLibs;
++      environment.systemPackages = [ desktopItem ];
 +
-+  strictDeps = true;
-+  __structuredAttrs = true;
++      services.resolved.enable = lib.mkDefault true;
 +
-+  unpackPhase = ''
-+    dpkg-deb -x $src .
-+  '';
++      boot.kernelModules = lib.mkDefault [ "tun" ];
 +
-+  installPhase = ''
-+    runHook preInstall
++      security.polkit.enable = lib.mkDefault true;
 +
-+    mkdir -p $out/opt $out/bin $out/lib $out/share
++      security.wrappers.azure-vpn-client = {
++        source = "${cfg.package}/bin/microsoft-azurevpnclient";
++        capabilities = "cap_net_admin+ep";
++        owner = "root";
++        group = "root";
++      };
++    };
 +
-+    cp -r opt/microsoft $out/opt/
-+    cp -r usr/share/* $out/share/
-+    # remove broken polkit configuration
-+    rm -r $out/share/polkit-1
-+    # remove the desktop item to avoid confusion, it cannot be used since the
-+    # program requires a security wrapper
-+    rm $out/share/applications/microsoft-azurevpnclient.desktop
-+
-+    addAutoPatchelfSearchPath $out/opt/microsoft/microsoft-azurevpnclient/lib
-+
-+    makeWrapper \
-+      $out/opt/microsoft/microsoft-azurevpnclient/microsoft-azurevpnclient \
-+      $out/bin/microsoft-azurevpnclient \
-+      --prefix PATH : "${
-+        lib.makeBinPath [
-+          openvpn
-+          zenityDroppedAmbient
-+          xdg-utils
-+        ]
-+      }" \
-+      --prefix LD_LIBRARY_PATH : "$out/opt/microsoft/microsoft-azurevpnclient/lib"
-+
-+    chmod +x $out/bin/microsoft-azurevpnclient
-+
-+    runHook postInstall
-+  '';
-+
-+  # Use `patchelf` instead of `LD_PRELOAD` because we will need privileges
-+  postInstall = ''
-+    cp ${interactiveAuthShim}/lib/libinteractive-auth-shim.so \
-+      $out/opt/microsoft/microsoft-azurevpnclient/lib/
-+    patchelf --add-needed libinteractive-auth-shim.so \
-+      $out/opt/microsoft/microsoft-azurevpnclient/microsoft-azurevpnclient
-+  '';
-+
-+  passthru = {
-+    inherit certificates toPem;
-+  };
-+
-+  meta = with lib; {
-+    description = "Microsoft Azure VPN Client for Linux";
-+    longDescription = ''
-+      The VPN needs a specific ssl certification structure and a security
-+      wrapper to work. Please see the wrapper and NixOS module for more
-+      information.
-+    '';
-+    homepage = "https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-vpn-client-linux";
-+    license = licenses.unfree;
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    mainProgram = "microsoft-azurevpnclient";
-+    maintainers = [ maintainers.elias-graf ];
-+  };
++  meta.maintainers = with lib.maintainers; [ elias-graf ];
 +}
