@@ -1,27 +1,51 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: fix incorrect CPU compatibility claims in isCompatible
-Date: Sun, 19 Apr 2026 05:38:53 +0000
-Message-ID: <509796.rc3106340118@nixpkgs.nixlore.dev>
-In-Reply-To: <509796.rc3104824217@nixpkgs.nixlore.dev>
-References: <509796@nixpkgs.nixlore.dev> <509796.rc3104824217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-grip: 0.5.6 -> 0.9.0
+Date: Sun, 19 Apr 2026 05:43:18 +0000
+Message-ID: <510032.c4275272909@nixpkgs.nixlore.dev>
+In-Reply-To: <510032@nixpkgs.nixlore.dev>
+References: <510032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509796#discussion_r3106340118
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510032#issuecomment-4275272909
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-> @@ -449,19 +449,17 @@ rec {
-> [...]
-> +      (b == armv6l && isCompatible a armv7l)
->  
->        # ARMv7
->        (b == armv7l && isCompatible a armv7a)
->        (b == armv7l && isCompatible a armv7r)
-> -      (b == armv7l && isCompatible a armv7m)
-> +      (b == armv7m && isCompatible a armv7a)
-> +      (b == armv7m && isCompatible a armv7r)
+## `nixpkgs-review` result
 
-armv7m is not a normal linux target, but for microcontrollers. So in general it's not expected that an armv7m binary can just execute on armv7l. It overlaps for a subset of instructions but in general I think it's not compatible. Not an ARM expert though.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 510032`
+Commit: [`9972704c55b9c05c93ff56e291849b05df3e3287`](https://github.com/NixOS/nixpkgs/commit/9972704c55b9c05c93ff56e291849b05df3e3287) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9972704c55b9c05c93ff56e291849b05df3e3287..pull/510032/head))
+Merge: [`4cee96107ecfa10fa0141bbcefe12c5a3d0f439c`](https://github.com/NixOS/nixpkgs/commit/4cee96107ecfa10fa0141bbcefe12c5a3d0f439c)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/24621998495
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-grip
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-grip
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- go-grip
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- go-grip
