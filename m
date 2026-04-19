@@ -1,17 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: use -std=gnu17
-Date: Sun, 19 Apr 2026 16:44:44 +0000
-Message-ID: <511387.c4276358361@nixpkgs.nixlore.dev>
-In-Reply-To: <511387@nixpkgs.nixlore.dev>
-References: <511387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] static-web-server: 2.39.0 -> 2.42.0, handle files from nix store epoch+1
+Date: Sun, 19 Apr 2026 16:45:57 +0000
+Message-ID: <511468.c4276360879@nixpkgs.nixlore.dev>
+In-Reply-To: <511468@nixpkgs.nixlore.dev>
+References: <511468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511387#issuecomment-4276358361
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511468#issuecomment-4276360879
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, done that via 52cda273a4c5.  I'll revert that on `staging` within hours, as usual.  No need to couple it to that update.
+## `nixpkgs-review` result
 
-_I'm not sure why, but I was unable to push to the branch of this PR, so for simplicity I bypassed the merge queue._
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511468`
+Commit: `15a67b2ce10f4f00f2f725e0cba903388ca9a0fa`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- static-web-server
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- static-web-server
