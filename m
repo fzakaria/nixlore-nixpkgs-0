@@ -1,31 +1,19 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rcu: Drop OPNA2608 from meta.maintainers
-Date: Sun, 19 Apr 2026 10:52:25 +0000
-Message-ID: <511360.patch.bf9fbbc7154d@nixpkgs.nixlore.dev>
-In-Reply-To: <511360@nixpkgs.nixlore.dev>
-References: <511360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: prepare for enabling strictDeps
+Date: Sun, 19 Apr 2026 10:52:54 +0000
+Message-ID: <511229.r4135832756@nixpkgs.nixlore.dev>
+In-Reply-To: <511229@nixpkgs.nixlore.dev>
+References: <511229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511360/commits/bf9fbbc7154dc080245a54756a281b639940a703
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511229#pullrequestreview-4135832756
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My support period expired, so I can't continue updating & maintaining new versions of this software.
----
- pkgs/by-name/rc/rcu/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
-index 7ada33d6bec9..701f9c6c7129 100644
---- a/pkgs/by-name/rc/rcu/package.nix
-+++ b/pkgs/by-name/rc/rcu/package.nix
-@@ -187,7 +187,6 @@ python3Packages.buildPythonApplication rec {
-     homepage = "http://www.davisr.me/projects/rcu/";
-     license = lib.licenses.agpl3Plus;
-     maintainers = with lib.maintainers; [
--      OPNA2608
-       m0streng0
-     ];
-     hydraPlatforms = [ ]; # requireFile used as src
+A lot of `*_config` programs violate our separation of platform. They are usually packaged in a way where the corresponding `*_config` program (executable on the build platform of the package!) is exposed via `dev`. We try to use `pkg-config` instead when possible, but some package rely on these.
+
+I've not tested the suggestions, but assume we need something like that (which e.g. matches what you've already done for `cpython`, `inline-python` which use `python_config` iiuc).
