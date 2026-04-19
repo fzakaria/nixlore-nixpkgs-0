@@ -1,15 +1,27 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mealie: 3.12.0 -> 3.16.0
-Date: Sun, 19 Apr 2026 07:03:53 +0000
-Message-ID: <509274.c4275390038@nixpkgs.nixlore.dev>
-In-Reply-To: <509274@nixpkgs.nixlore.dev>
-References: <509274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] tectonic{-unwrapped,}: 0.15.0 -> 0.16.9
+Date: Sun, 19 Apr 2026 09:11:48 +0000
+Message-ID: <509216.rc3106558477@nixpkgs.nixlore.dev>
+In-Reply-To: <509216.patch.a88b601ea35f@nixpkgs.nixlore.dev>
+References: <509216@nixpkgs.nixlore.dev> <509216.patch.a88b601ea35f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509274#issuecomment-4275390038
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509216#discussion_r3106558477
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wd15 Could you have a look at the fastapi update, as I'm skipping new tests I would like a review from the maintainer.
+> diff --git a/pkgs/by-name/te/tectonic-unwrapped/package.nix b/pkgs/by-name/te/tectonic-unwrapped/package.nix
+> @@ -72,19 +51,65 @@ buildRustPackage (finalAttrs: {
+> [...]
+>    postInstall = ''
+>      # Makes it possible to automatically use the V2 CLI API
+>      ln -s $out/bin/tectonic $out/bin/nextonic
+>    ''
+> -  + lib.optionalString clangStdenv.hostPlatform.isLinux ''
+> +  + lib.optionalString stdenv.hostPlatform.isLinux ''
+>      substituteInPlace dist/appimage/tectonic.desktop \
+>        --replace Exec=tectonic Exec=$out/bin/tectonic
+
+Could you please add a commit to clean this up a bit and use `--replace-fail` instead?
