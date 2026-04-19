@@ -1,72 +1,40 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubberband: fix build with libc++ 21
-Date: Sun, 19 Apr 2026 14:01:49 +0000
-Message-ID: <511400.patch.2eea5c7f73f2@nixpkgs.nixlore.dev>
-In-Reply-To: <511400@nixpkgs.nixlore.dev>
-References: <511400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] okapi-ed: add nadir-ishiguro to maintainers
+Date: Sun, 19 Apr 2026 14:04:36 +0000
+Message-ID: <511389.c4276066628@nixpkgs.nixlore.dev>
+In-Reply-To: <511389@nixpkgs.nixlore.dev>
+References: <511389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511400/commits/2eea5c7f73f2ec6c9cbf8f8997ddfba31d097a0c
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511389#issuecomment-4276066628
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0001-Fix-an-error-with-libcxx-21.patch    | 29 +++++++++++++++++++
- pkgs/by-name/ru/rubberband/package.nix        |  6 ++++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/ru/rubberband/0001-Fix-an-error-with-libcxx-21.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rubberband/0001-Fix-an-error-with-libcxx-21.patch b/pkgs/by-name/ru/rubberband/0001-Fix-an-error-with-libcxx-21.patch
-new file mode 100644
-index 000000000000..e70f5e98ae7d
---- /dev/null
-+++ b/pkgs/by-name/ru/rubberband/0001-Fix-an-error-with-libcxx-21.patch
-@@ -0,0 +1,29 @@
-+From 9cb3e66870ae22d87222ee7636e5b6c85c776673 Mon Sep 17 00:00:00 2001
-+From: Nicolas PARLANT <nicolas.parlant@parhuet.fr>
-+Date: Sun, 27 Jul 2025 15:53:17 +0200
-+Subject: [PATCH] missing include cstdlib
-+
-+Fix an error with libcxx-21
-+
-+>In file included from ../rubberband-4.0.0/src/common/mathmisc.cpp:24:
-+>../rubberband-4.0.0/src/common/mathmisc.h:58:1:
-+>error: unknown type name 'size_t'; did you mean 'std::size_t'?
-+
-+Signed-off-by: Nicolas PARLANT <nicolas.parlant@parhuet.fr>
-+---
-+ src/common/mathmisc.h | 2 ++
-+ 1 file changed, 2 insertions(+)
-+
-+diff --git a/src/common/mathmisc.h b/src/common/mathmisc.h
-+index d8bcc14d..66f3378c 100644
-+--- a/src/common/mathmisc.h
-++++ b/src/common/mathmisc.h
-+@@ -26,6 +26,8 @@
-+ 
-+ #include "sysutils.h"
-+ 
-++#include <cstdlib>
-++
-+ #ifndef M_PI
-+ #define M_PI 3.14159265358979323846
-+ #endif // M_PI
-diff --git a/pkgs/by-name/ru/rubberband/package.nix b/pkgs/by-name/ru/rubberband/package.nix
-index a36259479998..eaae08daf40c 100644
---- a/pkgs/by-name/ru/rubberband/package.nix
-+++ b/pkgs/by-name/ru/rubberband/package.nix
-@@ -23,6 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-rwUDE+5jvBizWy4GTl3OBbJ2qvbRqiuKgs7R/i+AKOk=";
-   };
- 
-+  patches = [
-+    # Fix missing size_t definition when building with libc++ 21.
-+    # Source: https://github.com/breakfastquay/rubberband/pull/126
-+    ./0001-Fix-an-error-with-libcxx-21.patch
-+  ];
-+
-   nativeBuildInputs = [
-     pkg-config
-     meson
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511389`
+Commit: [`c1f8fc71c5eaa3bd0a0dc2c62fbbe5464e43c0a0`](https://github.com/NixOS/nixpkgs/commit/c1f8fc71c5eaa3bd0a0dc2c62fbbe5464e43c0a0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c1f8fc71c5eaa3bd0a0dc2c62fbbe5464e43c0a0..pull/511389/head))
+Merge: [`8ea41d492809e738aa93494492fcb1e2f63089da`](https://github.com/NixOS/nixpkgs/commit/8ea41d492809e738aa93494492fcb1e2f63089da)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/24630836162
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
