@@ -1,15 +1,16 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] Revert "signal-desktop: deprecate commandLineArgs override"
-Date: Sun, 19 Apr 2026 00:48:49 +0000
-Message-ID: <511254.c4274879789@nixpkgs.nixlore.dev>
-In-Reply-To: <511254@nixpkgs.nixlore.dev>
-References: <511254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binaryen: patch lld.py to match '64' on basename
+Date: Sun, 19 Apr 2026 00:51:57 +0000
+Message-ID: <511193.c4274884201@nixpkgs.nixlore.dev>
+In-Reply-To: <511193@nixpkgs.nixlore.dev>
+References: <511193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511254#issuecomment-4274879789
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511193#issuecomment-4274884201
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+@NixOS/darwin-maintainers 
+A nixpkgs-review (or just a regular review) would be lovely on this. To unbreak https://hydra.nixos.org/build/326649073/log
