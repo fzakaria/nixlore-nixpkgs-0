@@ -1,57 +1,80 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] haskellPackages.hgeometry-combinatorial: move test suite override
-Date: Sun, 19 Apr 2026 21:09:51 +0000
-Message-ID: <511554.patch.88ea2396954c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] haskellPackages.dom-parser: prevent revision from breaking the build
+Date: Sun, 19 Apr 2026 21:09:52 +0000
+Message-ID: <511554.patch.89a53c5e8f39@nixpkgs.nixlore.dev>
 In-Reply-To: <511554@nixpkgs.nixlore.dev>
 References: <511554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511554/commits/88ea2396954cd56b4b731c6237bc3d182d2060f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511554/commits/89a53c5e8f398bbc4e170e82a64166801a7ce289
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This override looks to be permanent as upstream does not intend on
-removing the dependency on cabal-install.
+Hackage revisions have introduced an upper bound on text <2.1.2 which we
+have a patch for.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 8 +-------
- pkgs/development/haskell-modules/configuration-nix.nix    | 4 ++++
- 2 files changed, 5 insertions(+), 7 deletions(-)
+ .../haskell-modules/configuration-common.nix  | 22 +++++++++++++------
+ .../configuration-hackage2nix/broken.yaml     |  1 -
+ .../haskell-modules/hackage-packages.nix      |  2 --
+ 3 files changed, 15 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 1cdae8525f4e..a3f71864447d 100644
+index a3f71864447d..35a11a3ed120 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2091,15 +2091,9 @@ with haskellLib;
-   # test suite doesn't compile anymore due to changed hunit/tasty APIs
-   fullstop = dontCheck super.fullstop;
+@@ -1722,13 +1722,21 @@ with haskellLib;
+   ];
  
--  # * doctests don't work without cabal
--  #   https://github.com/noinia/hgeometry/issues/132
-   # * Too strict version bound on vector-builder
-   #   https://github.com/noinia/hgeometry/commit/a6abecb1ce4a7fd96b25cc1a5c65cd4257ecde7a#commitcomment-49282301
--  hgeometry-combinatorial = dontCheck (doJailbreak super.hgeometry-combinatorial);
--
--  # Too strict bounds on containers
--  # https://github.com/jswebtools/language-ecmascript-analysis/issues/1
--  language-ecmascript-analysis = doJailbreak super.language-ecmascript-analysis;
-+  hgeometry-combinatorial = doJailbreak super.hgeometry-combinatorial;
+   # Unreleased patch fixing compilation with text >= 2.1.2
+-  dom-parser = appendPatches [
+-    (pkgs.fetchpatch {
+-      name = "dom-parser-text-2.1.2.patch";
+-      url = "https://github.com/typeable/dom-parser/commit/b8d9af75595072026a1706e94750dba55e65326b.patch";
+-      hash = "sha256-c7ea0YCtXhv4u+pTuxcWoISa+yV2oEtxS/RmC6Bbx1M=";
+-    })
+-  ] super.dom-parser;
++  dom-parser =
++    appendPatches
++      [
++        (pkgs.fetchpatch {
++          name = "dom-parser-text-2.1.2.patch";
++          url = "https://github.com/typeable/dom-parser/commit/b8d9af75595072026a1706e94750dba55e65326b.patch";
++          hash = "sha256-c7ea0YCtXhv4u+pTuxcWoISa+yV2oEtxS/RmC6Bbx1M=";
++        })
++      ]
++      (
++        overrideCabal {
++          revision = null;
++          editedCabalFile = null;
++        } super.dom-parser
++      );
  
-   cli-git = addBuildTool pkgs.git super.cli-git;
+   # Requires jsaddle-webkit2gtk to build outside of pkgsCross.ghcjs
+   # which requires a version of libsoup that's marked as insecure
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index d3a55ec09527..b3a363ca4759 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1467,7 +1467,6 @@ broken-packages:
+   - DOH # failure in job https://hydra.nixos.org/build/233231913 at 2023-09-02
+   - doi # failure in job https://hydra.nixos.org/build/295092999 at 2025-04-22
+   - dom-events # failure in job https://hydra.nixos.org/build/233231199 at 2023-09-02
+-  - dom-parser # failure in job https://hydra.nixos.org/build/315095926 at 2025-11-29
+   - dom-selector # failure in job https://hydra.nixos.org/build/233212663 at 2023-09-02
+   - domaindriven-core # failure in job https://hydra.nixos.org/build/233234739 at 2023-09-02
+   - dominion # failure in job https://hydra.nixos.org/build/252714022 at 2024-03-16
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 57b4a1fa6e87..1f75199d32c1 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -205981,8 +205981,6 @@ self: {
+       ];
+       description = "Simple monadic DOM parser";
+       license = lib.licenses.mit;
+-      hydraPlatforms = lib.platforms.none;
+-      broken = true;
+     }
+   ) { };
  
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index cc7657c45e8b..64d1b8829279 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -538,6 +538,10 @@ builtins.intersectAttrs super {
-   # Wants to execute cabal-install
-   ghci-quickfix = dontCheck super.ghci-quickfix;
- 
-+  # * doctests don't work without cabal-install
-+  #   https://github.com/noinia/hgeometry/issues/132 krank:ignore-line
-+  hgeometry-combinatorial = dontCheck super.hgeometry-combinatorial;
-+
-   # These packages try to access the network.
-   amqp = dontCheck super.amqp;
-   amqp-conduit = dontCheck super.amqp-conduit;
