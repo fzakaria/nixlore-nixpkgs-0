@@ -1,37 +1,34 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] caffeine: Build from source
-Date: Sun, 19 Apr 2026 17:46:39 +0000
-Message-ID: <470804.rc3107248900@nixpkgs.nixlore.dev>
-In-Reply-To: <470804.patch.ff3a83476cde@nixpkgs.nixlore.dev>
-References: <470804@nixpkgs.nixlore.dev> <470804.patch.ff3a83476cde@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2026 19:56:08 +0000
+Message-ID: <470804.c4276696700@nixpkgs.nixlore.dev>
+In-Reply-To: <470804@nixpkgs.nixlore.dev>
+References: <470804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470804#discussion_r3107248900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470804#issuecomment-4276696700
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/caffeine/package.nix b/pkgs/by-name/ca/caffeine/package.nix
-> @@ -1,28 +1,50 @@
-> [...]
-> +  ];
-> +
-> +  postPatch = ''
-> +    # xcbuild routes image.png resources through CopyPNGFile, which requires the
-> +    # Apple-only copypng tool that is unavailable in the nixpkgs toolchain.
-> +    # Treat these PNGs as generic files so xcbuild copies them directly.
-> +    substituteInPlace Caffeine.xcodeproj/project.pbxproj \
-> +      --replace-fail "lastKnownFileType = image.png;" "lastKnownFileType = file;"
+## `nixpkgs-review` result
 
-```suggestion
-  # xcbuild routes image.png resources through CopyPNGFile, which requires the
-  # Apple-only copypng tool that is unavailable in the nixpkgs toolchain.
-  # Treat these PNGs as generic files so xcbuild copies them directly.
-  postPatch = ''
-    substituteInPlace Caffeine.xcodeproj/project.pbxproj \
-      --replace-fail \
-        "lastKnownFileType = image.png;" \
-        "lastKnownFileType = file;"
-```
-Nit.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470804`
+Commit: `ff3a83476cded325d47753ea8bf4bf565310499c`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- caffeine
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- caffeine
