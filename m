@@ -1,35 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-test-driver: Add extra required features
-Date: Sun, 19 Apr 2026 18:29:33 +0000
-Message-ID: <511413.rc3107302765@nixpkgs.nixlore.dev>
-In-Reply-To: <511413.patch.1ecef5cad6dd@nixpkgs.nixlore.dev>
-References: <511413@nixpkgs.nixlore.dev> <511413.patch.1ecef5cad6dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] rgx: 0.10.2 -> 0.12.0
+Date: Sun, 19 Apr 2026 18:29:50 +0000
+Message-ID: <511513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511413#discussion_r3107302765
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511513
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
-> @@ -28,9 +29,59 @@ let
-> [...]
->    options = {
-> +    requiredFeatures = mkOption {
-> +      description = "Builder features that are required for running this test.";
-> +      example = lib.literalExpression ''
-> +        {
-> +                cuda = true;
-> +                devnet = mkForce false;
-> +              }'';
+Bot-based backport to `release-25.11`, triggered by a label in #511333.
 
-Probably because what I sent you was too compact.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-```suggestion
-        {
-          cuda = true;
-          devnet = mkForce false;
-        }
-      '';
-```
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511513
+base-commit: e90650e0ee81fb91960af8ae945c33ed9baceaf3
