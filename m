@@ -1,34 +1,34 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] static-web-server: 2.39.0 -> 2.42.0, handle files from nix store epoch+1
-Date: Sun, 19 Apr 2026 18:48:36 +0000
-Message-ID: <511468.r4136398288@nixpkgs.nixlore.dev>
-In-Reply-To: <511468@nixpkgs.nixlore.dev>
-References: <511468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snapraid: 14.2 -> 14.3
+Date: Sun, 19 Apr 2026 18:49:48 +0000
+Message-ID: <511511.c4276578402@nixpkgs.nixlore.dev>
+In-Reply-To: <511511@nixpkgs.nixlore.dev>
+References: <511511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511468#pullrequestreview-4136398288
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511511#issuecomment-4276578402
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`nixpkgs-review pr` on aarch64:
+```
+┏━ Dependency Graph:
+┃    ┌─ ✔ options.json 
+┃    │  ┌─ ✔ treefmt-function-locations 
+┃    ├─ ✔ treefmt-functions-doc 
+┃    ├─ ✔ nixpkgs-lib-docs 
+┃ ┌─ ✔ nixpkgs-manual-26.05 ⏱ 1s
+┃ │  ┌─ ✔ source 
+┃ ├─ ✔ snapraid-14.3 ⏱ 2m14s
+┃ ✔ review-shell 
+┣━━━ Builds         
+┗━ ∑ ⏵ 0 │ ✔ 8 │ ⏸ 0 │ Finished at 18:47:41 after 2m…
 
-Looks good
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 511468 --additional-package static-web-server.tests`
-Commit: `15a67b2ce10f4f00f2f725e0cba903388ca9a0fa`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- static-web-server
-- static-web-server.tests.static-web-server
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/511511
+--------- Report for 'aarch64-linux' ---------
+2 packages built:
+nixpkgs-manual snapraid
+```
