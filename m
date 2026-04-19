@@ -1,23 +1,16 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ejabberd:_26.02_=E2=86=92_26.04?=
-Date: Sun, 19 Apr 2026 09:46:49 +0000
-Message-ID: <504293.rc3106600179@nixpkgs.nixlore.dev>
-In-Reply-To: <504293.rc3040853517@nixpkgs.nixlore.dev>
-References: <504293@nixpkgs.nixlore.dev> <504293.rc3040853517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-tpc: init 1.0.12
+Date: Sun, 19 Apr 2026 14:25:09 +0000
+Message-ID: <504341.c4276106554@nixpkgs.nixlore.dev>
+In-Reply-To: <504341@nixpkgs.nixlore.dev>
+References: <504341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504293#discussion_r3106600179
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504341#issuecomment-4276106554
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ej/ejabberd/package.nix b/pkgs/by-name/ej/ejabberd/package.nix
-> @@ -166,13 +176,41 @@ stdenv.mkDerivation (finalAttrs: {
->    ++ lib.optional withLua allBeamDeps.luerl
->    ++ lib.optional withRedis allBeamDeps.eredis;
->  
-> +  npmDeps =
-> +    if npmToolingUsed then
-
-I did use `lib.optionalDrvAttr` which I did not know of.
+Successfully created backport PR for `release-25.11`:
+- #511404
