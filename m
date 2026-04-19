@@ -1,17 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.ds: 1.6.0 -> 2.0.0
-Date: Sun, 19 Apr 2026 20:04:17 +0000
-Message-ID: <511088.r4136480072@nixpkgs.nixlore.dev>
-In-Reply-To: <511088@nixpkgs.nixlore.dev>
-References: <511088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipvicious: 0.3.5 -> 0.3.7
+Date: Sun, 19 Apr 2026 20:06:19 +0000
+Message-ID: <511136.merged.1776629179@nixpkgs.nixlore.dev>
+In-Reply-To: <511136@nixpkgs.nixlore.dev>
+References: <511136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511088#pullrequestreview-4136480072
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511136
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Merged into master as f0a690c2bc776b125fbb627c8b5457f2aeaa2009.
