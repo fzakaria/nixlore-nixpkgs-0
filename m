@@ -1,13 +1,13 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amiberry: 5.7.4 -> 8.1.5
-Date: Sun, 19 Apr 2026 08:16:21 +0000
-Message-ID: <500194.rc3106490548@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2026 08:22:11 +0000
+Message-ID: <500194.rc3106496298@nixpkgs.nixlore.dev>
 In-Reply-To: <500194.rc3106480560@nixpkgs.nixlore.dev>
 References: <500194@nixpkgs.nixlore.dev> <500194.rc3106480560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500194#discussion_r3106490548
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500194#discussion_r3106496298
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 >    installPhase = ''
 
-This program has a startup procedure that copies certain data files including bundled test rom file to ~/Amiberry/. This substitution sets "AMIBERRY_DATADIR", without it the logic [here](https://github.com/BlitterStudio/amiberry/blob/v7.1.1/src/osdep/amiberry.cpp#L4014) will fail which causes the program to not know where to copy the data from.
-I think prior to this PR the derivation used the `wrapProgram` to handle this. I just found out it can be simplified with the newer upstream changes.
+If the env variable is not set [it will use the system-wide datadir](https://github.com/BlitterStudio/amiberry/blob/c53d6db770a5580732a7f2bb48abcbfcd95fd0f4/src/osdep/amiberry.cpp#L4025). The upstream installation procedure sets and populates it correctly.
