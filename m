@@ -1,19 +1,29 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopia: enable __structuredAttrs
-Date: Sun, 19 Apr 2026 22:58:36 +0000
-Message-ID: <511562.c4277017084@nixpkgs.nixlore.dev>
-In-Reply-To: <511562@nixpkgs.nixlore.dev>
-References: <511562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsongrep: 0.8.1 -> 0.9.0
+Date: Sun, 19 Apr 2026 23:02:12 +0000
+Message-ID: <511574.c4277022594@nixpkgs.nixlore.dev>
+In-Reply-To: <511574@nixpkgs.nixlore.dev>
+References: <511574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511562#issuecomment-4277017084
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511574#issuecomment-4277022594
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-` strictDeps = true;` is already done in [buildGoModule](https://github.com/NixOS/nixpkgs/blob/0ec24d5041944225e87e9040382190ec20e454ed/pkgs/build-support/go/module.nix#L392)
+@yzhou216 wants to merge this PR.
 
-I've seen   `__structuredAttrs = true;` be added to other derivations recently and see no downside, but am also not knowledgeable enough to make an honest judgment. 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: yzhou216 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yzhou216 is a maintainer of all touched packages.
 
-If it builds fine, I don't see any issue adding it. Does it actually help in any way?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
