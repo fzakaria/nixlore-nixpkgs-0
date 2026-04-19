@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/{kanboard, roundcube, baikal, grocy, icingaweb2, selfoss, tt-rss}: don't hard-code nginx user in service
-Date: Sun, 19 Apr 2026 18:11:32 +0000
-Message-ID: <510765.merged.1776622292@nixpkgs.nixlore.dev>
-In-Reply-To: <510765@nixpkgs.nixlore.dev>
-References: <510765@nixpkgs.nixlore.dev>
+Subject: Re: nixos/security: assertion 'security parameter in boot.kernelParams cannot be used when security.lsm is used' always fires
+Date: Sun, 19 Apr 2026 18:13:39 +0000
+Message-ID: <510901.c4276514463@nixpkgs.nixlore.dev>
+In-Reply-To: <510901@nixpkgs.nixlore.dev>
+References: <510901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510765
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510901#issuecomment-4276514463
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa5d113d2811ae40b8dbcd1a18e187852032368e.
+My suggestion was merely meant to unblock you; I'm not familiar with LSM to comment on its correctness.
