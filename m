@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: 0.14.3 -> 0.14.5
-Date: Sun, 19 Apr 2026 19:18:54 +0000
-Message-ID: <511519.merged.1776626334@nixpkgs.nixlore.dev>
-In-Reply-To: <511519@nixpkgs.nixlore.dev>
-References: <511519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxicloud: init at 0.5.5
+Date: Sun, 19 Apr 2026 19:19:17 +0000
+Message-ID: <511236.rc3107368184@nixpkgs.nixlore.dev>
+In-Reply-To: <511236.rc3107357136@nixpkgs.nixlore.dev>
+References: <511236@nixpkgs.nixlore.dev> <511236.rc3107357136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511519
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511236#discussion_r3107368184
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b54a35a4c461ac8dcfd02fe27f8cba3c9330eb26.
+> diff --git a/pkgs/by-name/ox/oxicloud/package.nix b/pkgs/by-name/ox/oxicloud/package.nix
+
+Tested it, seems to work fine
