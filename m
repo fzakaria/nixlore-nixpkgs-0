@@ -1,17 +1,15 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu-user: update URL in comment
-Date: Sun, 19 Apr 2026 14:39:00 +0000
-Message-ID: <511337.r4136130440@nixpkgs.nixlore.dev>
-In-Reply-To: <511337@nixpkgs.nixlore.dev>
-References: <511337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.6.3 -> 3.6.4
+Date: Sun, 19 Apr 2026 14:40:05 +0000
+Message-ID: <511223.c4276132406@nixpkgs.nixlore.dev>
+In-Reply-To: <511223@nixpkgs.nixlore.dev>
+References: <511223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511337#pullrequestreview-4136130440
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511223#issuecomment-4276132406
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jcaesar <jcaesar@users.noreply.github.com>
+PR #511224 is required for a clean the back-port.
