@@ -1,53 +1,41 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cdrdao: fix missing `iconv` on Darwin
-Date: Sun, 19 Apr 2026 23:08:48 +0000
-Message-ID: <511591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cdrdao: fix missing `iconv` on Darwin
+Date: Sun, 19 Apr 2026 23:08:49 +0000
+Message-ID: <511591.patch.4d02b0a2fdd7@nixpkgs.nixlore.dev>
+In-Reply-To: <511591@nixpkgs.nixlore.dev>
+References: <511591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511591/commits/4d02b0a2fdd72e3a6ec9fbf9881b6e81d40fac47
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: [326322955](https://hydra.nixos.org/build/326322955/log)
-
-Build fails on Darwin with "`__iconv` undefined".
-Set `env.am_cv_func_iconv_works = "yes"` so it uses the existing library.
-
-Tracking: #511329
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511591
-base-commit: 5affd239b822c36a4f68c6a1d96e40707e48a00c
+ pkgs/by-name/cd/cdrdao/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/cd/cdrdao/package.nix b/pkgs/by-name/cd/cdrdao/package.nix
+index ca316c70d5a9..7267728d18ab 100644
+--- a/pkgs/by-name/cd/cdrdao/package.nix
++++ b/pkgs/by-name/cd/cdrdao/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   autoreconfHook,
+   pkg-config,
+   libiconv,
+@@ -40,6 +39,10 @@ stdenv.mkDerivation (finalAttrs: {
+     libao
+   ];
+ 
++  env = {
++    am_cv_func_iconv_works = "yes";
++  };
++
+   hardeningDisable = [ "format" ];
+ 
+   # we have glibc/include/linux as a symlink to the kernel headers,
