@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] editorconfig-core-c: 0.12.9 -> 0.12.11
-Date: Sun, 19 Apr 2026 15:04:24 +0000
-Message-ID: <511415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] editorconfig-core-c: 0.12.9 -> 0.12.11
+Date: Sun, 19 Apr 2026 15:04:25 +0000
+Message-ID: <511415.patch.e82f9288bb58@nixpkgs.nixlore.dev>
+In-Reply-To: <511415@nixpkgs.nixlore.dev>
+References: <511415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511415/commits/e82f9288bb5866ad49e8b258c3f4b8de45c39042
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #510786.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit acc8ee3545079a45a32787af95e19b76f1263b9a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511415
-base-commit: aa0f707d5edb0a3cd8ab55f2ab442380e4f54fc3
+ pkgs/by-name/ed/editorconfig-core-c/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ed/editorconfig-core-c/package.nix b/pkgs/by-name/ed/editorconfig-core-c/package.nix
+index bbad13fdb5de..c2de77a421e9 100644
+--- a/pkgs/by-name/ed/editorconfig-core-c/package.nix
++++ b/pkgs/by-name/ed/editorconfig-core-c/package.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "editorconfig-core-c";
+-  version = "0.12.9";
++  version = "0.12.11";
+ 
+   outputs = [
+     "out"
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "editorconfig";
+     repo = "editorconfig-core-c";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-myJNJxKwgmgm+P2MqnYmW8OC0oYcInL+Suyf/xwX9xo=";
++    hash = "sha256-BLx04SGcfkSFR3GfcZGDle1RVvC9M0juTmpnxxMlDGk=";
+     fetchSubmodules = true;
+   };
+ 
