@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-bin: 1.21.4 -> 2.0.0
-Date: Sun, 19 Apr 2026 18:58:47 +0000
-Message-ID: <510122.merged.1776625127@nixpkgs.nixlore.dev>
-In-Reply-To: <510122@nixpkgs.nixlore.dev>
-References: <510122@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Zarf_has_a_Path_Traversal_via_Malicious_Package_Metadata.Na?= =?utf-8?q?me_=E2=80=94_Arbitrary_File_Write?=
+Date: Sun, 19 Apr 2026 19:23:01 +0000
+Message-ID: <510201.closed.1776626581@nixpkgs.nixlore.dev>
+In-Reply-To: <510201@nixpkgs.nixlore.dev>
+References: <510201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510122
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510201
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40b07d8aeb1260f75e1d9f39981106f995fa0bd4.
+Closed.
