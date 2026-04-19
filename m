@@ -1,17 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "RobertCraigie" <RobertCraigie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] glide-browser: init
-Date: Sun, 19 Apr 2026 02:55:13 +0000
-Message-ID: <447604.c4275043409@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2026 14:29:09 +0000
+Message-ID: <447604.c4276113398@nixpkgs.nixlore.dev>
 In-Reply-To: <447604@nixpkgs.nixlore.dev>
 References: <447604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447604#issuecomment-4275043409
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447604#issuecomment-4276113398
+X-GitHub-Login: RobertCraigie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzhou216 When those are completed it's ready to merge?
-
-@RobertCraigie Could help out with this :)
+@philocalyst unfortunately not https://github.com/NixOS/nixpkgs/pull/447604#issuecomment-3371804512. However I am planning on promoting glide to beta sometime in the coming months.
