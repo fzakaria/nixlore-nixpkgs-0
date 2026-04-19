@@ -1,37 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tandoor-recipes: 2.6.6 -> 2.6.9
-Date: Sun, 19 Apr 2026 16:08:43 +0000
-Message-ID: <511477.patch.9fd10376129a@nixpkgs.nixlore.dev>
-In-Reply-To: <511477@nixpkgs.nixlore.dev>
-References: <511477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] juju: 3.6.12 -> 3.6.21
+Date: Sun, 19 Apr 2026 16:08:54 +0000
+Message-ID: <511422.c4276297175@nixpkgs.nixlore.dev>
+In-Reply-To: <511422@nixpkgs.nixlore.dev>
+References: <511422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511477/commits/9fd10376129a023101e5b0345375e898617dcbdf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511422#issuecomment-4276297175
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tandoor-recipes/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tandoor-recipes/common.nix b/pkgs/by-name/ta/tandoor-recipes/common.nix
-index 615c092251d0..c66507a466d2 100644
---- a/pkgs/by-name/ta/tandoor-recipes/common.nix
-+++ b/pkgs/by-name/ta/tandoor-recipes/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "2.6.6";
-+  version = "2.6.9";
- 
-   src = fetchFromGitHub {
-     owner = "TandoorRecipes";
-     repo = "recipes";
-     tag = version;
--    hash = "sha256-aRc9fh9O2ZI+9ngKraD3AnkOMPuPVt8evheJ0YvZETE=";
-+    hash = "sha256-g151bUOpAp+7+K92kF+eK5SR2aCHPHdFc3UXqOO4aSw=";
-   };
- 
-   yarnHash = "sha256-Un5pHocZZrXajY3AGfqV1kjT9twE8B93rwoJMi4CILg=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511422 --additional-package juju.passthru.tests`
+Commit: `029a14bfc007e39b9c548a452c95b39af912deb6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- juju
+- juju.passthru.tests.version
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- juju
+- juju.passthru.tests.version
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- juju
+- juju.passthru.tests.version
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- juju
+- juju.passthru.tests.version
