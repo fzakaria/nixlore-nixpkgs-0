@@ -1,23 +1,27 @@
-From: "m1-s" <m1-s@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github/workflows: build nixos manual on PRs targeting staging-nixos
-Date: Sun, 19 Apr 2026 09:12:30 +0000
-Message-ID: <509875.rc3106559186@nixpkgs.nixlore.dev>
-In-Reply-To: <509875.rc3103953849@nixpkgs.nixlore.dev>
-References: <509875@nixpkgs.nixlore.dev> <509875.rc3103953849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems: fix incorrect CPU compatibility claims in isCompatible
+Date: Sun, 19 Apr 2026 09:44:16 +0000
+Message-ID: <509796.rc3106595430@nixpkgs.nixlore.dev>
+In-Reply-To: <509796.rc3104824217@nixpkgs.nixlore.dev>
+References: <509796@nixpkgs.nixlore.dev> <509796.rc3104824217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509875#discussion_r3106559186
-X-GitHub-Login: m1-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509796#discussion_r3106595430
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-> @@ -85,7 +85,7 @@ jobs:
->        - name: Build NixOS manual
->          if: |
->            contains(matrix.builds, 'manual-nixos') && !cancelled() &&
-> -          contains(fromJSON(inputs.baseBranch).type, 'primary')
-> +          (contains(fromJSON(inputs.baseBranch).type, 'primary') || fromJSON(inputs.baseBranch).branch == 'staging-nixos')
+> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+> @@ -449,19 +449,17 @@ rec {
+> [...]
+> +      (b == armv6l && isCompatible a armv7l)
+>  
+>        # ARMv7
+>        (b == armv7l && isCompatible a armv7a)
+>        (b == armv7l && isCompatible a armv7r)
+> -      (b == armv7l && isCompatible a armv7m)
+> +      (b == armv7m && isCompatible a armv7a)
+> +      (b == armv7m && isCompatible a armv7r)
 
-Done
+Alright, makes sense to me!
