@@ -1,50 +1,37 @@
-From: "quiode" <quiode@users.noreply.github.com>
+From: "Dominik Schwaiger" <mail@dominik-schwaiger.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rustup-toolchain-install-master: 1.10.0 -> 1.12.0
-Date: Sun, 19 Apr 2026 20:39:02 +0000
-Message-ID: <511548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add quio
+Date: Sun, 19 Apr 2026 20:39:03 +0000
+Message-ID: <511548.patch.cf99afe00bf1@nixpkgs.nixlore.dev>
+In-Reply-To: <511548@nixpkgs.nixlore.dev>
+References: <511548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511548/commits/cf99afe00bf14a6a43ee428483749bb3c99a2275
 X-GitHub-Login: quiode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/kennytm/rustup-toolchain-install-master/releases/tag/v1.12.0
-
-Update rustup-toolchain-install-master from 1.1.0 to 1.12.0. The patch file also had to be updated. Changed the patch substantially to address #507949. It patches more binaries to be able be able to build more crates. Most importantly, it now can be used to build miri.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511548
-base-commit: 23c4a7320414396a20ca9e0f57526b1d5bc17c83
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7b645f72ba32..ee75a4fa4a51 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -22351,6 +22351,14 @@
+     github = "QuiNzX";
+     githubId = 76129478;
+   };
++  quio = {
++    name = "Dominik Schwaiger";
++    email = "mail@dominik-schwaiger.ch";
++    matrix = "@quio:matrix.dominik-schwaiger.ch";
++    github = "quiode";
++    githubId = 51075975;
++    keys = [ { fingerprint = "D9FE 655C CD52 8F80 3D27  8F75 F7E7 E19B C69F 7DF5"; } ];
++  };
+   quodlibetor = {
+     email = "quodlibetor@gmail.com";
+     github = "quodlibetor";
