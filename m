@@ -1,17 +1,15 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/pam: evaluation fails when AppArmor is enabled
-Date: Sun, 19 Apr 2026 20:54:47 +0000
-Message-ID: <511465.c4276798898@nixpkgs.nixlore.dev>
-In-Reply-To: <511465@nixpkgs.nixlore.dev>
-References: <511465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] python3Packages.m2crypto: 0.45.1 -> 0.48.0
+Date: Sun, 19 Apr 2026 20:55:58 +0000
+Message-ID: <511489.merged.1776632158@nixpkgs.nixlore.dev>
+In-Reply-To: <511489@nixpkgs.nixlore.dev>
+References: <511489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511465#issuecomment-4276798898
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511489
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> May be unrelated but I got a log of `/etc/pam.d/gdm-fingerprint` symlink being removed.
-
-This is expected as long as you don't have a fingerprint reader configured. The `gdm-fingerprint` file was erroneously created previously.
+Merged into release-25.11 as 2780e34051dc283233a61ce606b5d13f4c2a1b6e.
