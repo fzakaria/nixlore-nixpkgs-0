@@ -1,42 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rns: 1.1.5 -> 1.1.6
-Date: Sun, 19 Apr 2026 19:56:03 +0000
-Message-ID: <511541.patch.9dbe60f4dce1@nixpkgs.nixlore.dev>
-In-Reply-To: <511541@nixpkgs.nixlore.dev>
-References: <511541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.sysvshm: fix Darwin build by setting `-std=gnu17`
+Date: Sun, 19 Apr 2026 19:57:12 +0000
+Message-ID: <511509.r4136474003@nixpkgs.nixlore.dev>
+In-Reply-To: <511509@nixpkgs.nixlore.dev>
+References: <511509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511541/commits/9dbe60f4dce184bb65dcfe18b6771816b4c9f0bf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511509#pullrequestreview-4136474003
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/markqvist/Reticulum/compare/1.1.5...1.1.6
-
-Changelog: https://github.com/markqvist/Reticulum/blob/1.1.6/Changelog.md
----
- pkgs/development/python-modules/rns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
-index f795814512a7..c39588c5bdf0 100644
---- a/pkgs/development/python-modules/rns/default.nix
-+++ b/pkgs/development/python-modules/rns/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "rns";
--  version = "1.1.5";
-+  version = "1.1.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "markqvist";
-     repo = "Reticulum";
-     tag = finalAttrs.version;
--    hash = "sha256-cgDL27KyDS8wPgyZ1ez6k9DRD2m9cJxms6w76Haalkg=";
-+    hash = "sha256-21ym6R2zPxm8Z4zO6g/ZA4/A4S0SmwhOEqC6B+DTpOI=";
-   };
- 
-   patches = [
+The PR's base branch is set to `master`, but 1030 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto fa5d113d2811ae40b8dbcd1a18e187852032368e ec957b7938ad1465272b6213247015b84fa468bf
+  git push --force-with-lease
+  ```
