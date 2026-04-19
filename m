@@ -1,52 +1,41 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysbench: pin autoconf at 2.69
-Date: Sun, 19 Apr 2026 21:19:38 +0000
-Message-ID: <511565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysbench: pin autoconf at 2.69
+Date: Sun, 19 Apr 2026 21:19:39 +0000
+Message-ID: <511565.patch.185f1d760652@nixpkgs.nixlore.dev>
+In-Reply-To: <511565@nixpkgs.nixlore.dev>
+References: <511565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511565/commits/185f1d760652b2d6b06463ad3f67f4e09743cf22
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: [326293715](https://hydra.nixos.org/build/326293715/log)
-
-Build fails (on Darwin, at least) with autoconf 2.73
-
-Tracking: #511329
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Build fails with autoconf 2.73
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511565
-base-commit: 5affd239b822c36a4f68c6a1d96e40707e48a00c
+ pkgs/by-name/sy/sysbench/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/sy/sysbench/package.nix b/pkgs/by-name/sy/sysbench/package.nix
+index 05384c0b00c0..e3fdfa2de652 100644
+--- a/pkgs/by-name/sy/sysbench/package.nix
++++ b/pkgs/by-name/sy/sysbench/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  autoconf269,
+   autoreconfHook,
+   pkg-config,
+   libmysqlclient,
+@@ -16,7 +17,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "sysbench";
+   version = "1.0.20";
+ 
++  # Build fails with autoconf 2.73
+   nativeBuildInputs = [
++    autoconf269
+     autoreconfHook
+     pkg-config
+   ];
