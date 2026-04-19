@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.sumneko.lua: 3.15.0 -> 3.18.1
-Date: Fri, 17 Apr 2026 12:42:49 +0000
-Message-ID: <468961.merged.1776429769@nixpkgs.nixlore.dev>
-In-Reply-To: <468961@nixpkgs.nixlore.dev>
-References: <468961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floresta: init at 0.9.0
+Date: Sun, 19 Apr 2026 19:40:12 +0000
+Message-ID: <468827.c4276668784@nixpkgs.nixlore.dev>
+In-Reply-To: <468827@nixpkgs.nixlore.dev>
+References: <468827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468961
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468827#issuecomment-4276668784
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cf776d2a304e6a254322fb720886b1487872b95.
+Bumped it to 0.9.0 release. Since 0.8.0 it moved to another GH repo: https://github.com/getfloresta/Floresta and got several new dependencies (cmake, boost). Checked this build, it works.
