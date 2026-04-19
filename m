@@ -1,43 +1,108 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qwen-code: 0.14.3 -> 0.14.5
-Date: Sun, 19 Apr 2026 19:02:10 +0000
-Message-ID: <511519.patch.05b6c9129199@nixpkgs.nixlore.dev>
-In-Reply-To: <511519@nixpkgs.nixlore.dev>
-References: <511519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] python3Packages.qh3: 1.5.6 -> 1.7.1
+Date: Sun, 19 Apr 2026 19:03:42 +0000
+Message-ID: <511491.c4276602038@nixpkgs.nixlore.dev>
+In-Reply-To: <511491@nixpkgs.nixlore.dev>
+References: <511491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511519/commits/05b6c912919942d38f6a7d115bbd565dbf113b3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511491#issuecomment-4276602038
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qw/qwen-code/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qw/qwen-code/package.nix b/pkgs/by-name/qw/qwen-code/package.nix
-index ec0b55b1af68..6829270cafb1 100644
---- a/pkgs/by-name/qw/qwen-code/package.nix
-+++ b/pkgs/by-name/qw/qwen-code/package.nix
-@@ -14,17 +14,17 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "qwen-code";
--  version = "0.14.3";
-+  version = "0.14.5";
- 
-   src = fetchFromGitHub {
-     owner = "QwenLM";
-     repo = "qwen-code";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RtZlwZev8zv3yMn+cCQpGvyPq/gyA39N4Iq0qFBTERY=";
-+    hash = "sha256-2d+PaHaUdCEYjYkAG33DxX3rMbVpL/CcngczFeOvy8M=";
-   };
- 
-   npmDepsFetcherVersion = 3;
--  npmDepsHash = "sha256-mrc46cZJ2hI1VL/PMYsCCkgEGYMHrkhLZs0EfsXRRIw=";
-+  npmDepsHash = "sha256-7o3ap0+eyCxga18V4qoG+a6b2EM45MkMLjXdY8J/eGg=";
- 
-   # npm 11 incompatible with fetchNpmDeps
-   # https://github.com/NixOS/nixpkgs/issues/474535
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511491`
+Commit: `2b348cfcf30290e2fe4a564152272e38f1ccf2d6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.niquests
+- python312Packages.niquests.dist
+- python312Packages.pymobiledevice3
+- python312Packages.pymobiledevice3.dist
+- python312Packages.qh3
+- python312Packages.qh3.dist
+- python312Packages.urllib3-future
+- python312Packages.urllib3-future.dist
+- python313Packages.niquests
+- python313Packages.niquests.dist
+- python313Packages.pymobiledevice3
+- python313Packages.pymobiledevice3.dist
+- python313Packages.qh3
+- python313Packages.qh3.dist
+- python313Packages.urllib3-future
+- python313Packages.urllib3-future.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.niquests
+- python312Packages.niquests.dist
+- python312Packages.pymobiledevice3
+- python312Packages.pymobiledevice3.dist
+- python312Packages.qh3
+- python312Packages.qh3.dist
+- python312Packages.urllib3-future
+- python312Packages.urllib3-future.dist
+- python313Packages.niquests
+- python313Packages.niquests.dist
+- python313Packages.pymobiledevice3
+- python313Packages.pymobiledevice3.dist
+- python313Packages.qh3
+- python313Packages.qh3.dist
+- python313Packages.urllib3-future
+- python313Packages.urllib3-future.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.niquests
+- python312Packages.niquests.dist
+- python312Packages.pymobiledevice3
+- python312Packages.pymobiledevice3.dist
+- python312Packages.qh3
+- python312Packages.qh3.dist
+- python312Packages.urllib3-future
+- python312Packages.urllib3-future.dist
+- python313Packages.niquests
+- python313Packages.niquests.dist
+- python313Packages.pymobiledevice3
+- python313Packages.pymobiledevice3.dist
+- python313Packages.qh3
+- python313Packages.qh3.dist
+- python313Packages.urllib3-future
+- python313Packages.urllib3-future.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.niquests
+- python312Packages.niquests.dist
+- python312Packages.pymobiledevice3
+- python312Packages.pymobiledevice3.dist
+- python312Packages.qh3
+- python312Packages.qh3.dist
+- python312Packages.urllib3-future
+- python312Packages.urllib3-future.dist
+- python313Packages.niquests
+- python313Packages.niquests.dist
+- python313Packages.pymobiledevice3
+- python313Packages.pymobiledevice3.dist
+- python313Packages.qh3
+- python313Packages.qh3.dist
+- python313Packages.urllib3-future
+- python313Packages.urllib3-future.dist
