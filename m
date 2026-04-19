@@ -1,41 +1,37 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rcu: 4.0.33 -> 4.0.34
-Date: Sun, 19 Apr 2026 10:41:15 +0000
-Message-ID: <511358.patch.40eb173764c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rcu: Fix passthru.tests.version check
+Date: Sun, 19 Apr 2026 10:41:16 +0000
+Message-ID: <511358.patch.7a4533f7fbd1@nixpkgs.nixlore.dev>
 In-Reply-To: <511358@nixpkgs.nixlore.dev>
 References: <511358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511358/commits/40eb173764c50e0440553265040ee9c3b811e9fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511358/commits/7a4533f7fbd1f2b098230b454712c24c1f0de223
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1988ea5e07ba87ee47cba0a27363d16036b09d41)
+(cherry picked from commit d904f09652f0f7c884bcd12da5d6b5e7d6dfa49a)
 ---
- pkgs/by-name/rc/rcu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/rc/rcu/package.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
 diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
-index a5ed00db8f7a..0a0c4dad6c3c 100644
+index 0a0c4dad6c3c..b00b4130bce9 100644
 --- a/pkgs/by-name/rc/rcu/package.nix
 +++ b/pkgs/by-name/rc/rcu/package.nix
-@@ -24,7 +24,7 @@ let
- in
- python3Packages.buildPythonApplication rec {
-   pname = "rcu";
--  version = "4.0.33";
-+  version = "4.0.34";
+@@ -175,13 +175,6 @@ python3Packages.buildPythonApplication rec {
+   passthru = {
+     tests.version = testers.testVersion {
+       package = rcu;
+-      version =
+-        let
+-          versionSuffixPos = (lib.strings.stringLength rcu.version) - 1;
+-        in
+-        "d${lib.strings.substring 0 versionSuffixPos rcu.version}(${
+-          lib.strings.substring versionSuffixPos 1 rcu.version
+-        })";
+     };
  
-   format = "other";
- 
-@@ -32,7 +32,7 @@ python3Packages.buildPythonApplication rec {
-     let
-       src-tarball = requireFile {
-         name = "rcu-${version}-source.tar.gz";
--        hash = "sha256-ezbG3qUfUyr9JEXyKTrULYCVm4hA4+nvcHPzJpdLaWY=";
-+        hash = "sha256-9YhhsLqAcevjJmENWVWfA1ursPz3mgFz8mzLLSNlXVM=";
-         url = "https://www.davisr.me/projects/rcu/";
-       };
-     in
+     # Python stuff automatically adds an updateScript that just fails
