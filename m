@@ -1,47 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yara-x: 1.14.0 -> 1.15.0
-Date: Sun, 19 Apr 2026 22:35:31 +0000
-Message-ID: <511585.patch.08f0ca1ac564@nixpkgs.nixlore.dev>
-In-Reply-To: <511585@nixpkgs.nixlore.dev>
-References: <511585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulnx: rename, 1.0.0 -> 2.0.1
+Date: Sun, 19 Apr 2026 22:38:07 +0000
+Message-ID: <511572.c4276986497@nixpkgs.nixlore.dev>
+In-Reply-To: <511572@nixpkgs.nixlore.dev>
+References: <511572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511585/commits/08f0ca1ac5642d9e3994a5ec6248ac4666b954ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511572#issuecomment-4276986497
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yara-x/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/yara-x/default.nix b/pkgs/development/python-modules/yara-x/default.nix
-index 8444ddd1f908..a4479a804025 100644
---- a/pkgs/development/python-modules/yara-x/default.nix
-+++ b/pkgs/development/python-modules/yara-x/default.nix
-@@ -9,21 +9,21 @@
- 
- buildPythonPackage rec {
-   pname = "yara-x";
--  version = "1.14.0";
-+  version = "1.15.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "VirusTotal";
-     repo = "yara-x";
-     tag = "v${version}";
--    hash = "sha256-gGkBmJoUa9WiIozSwhe18N8i5uSiKsSQ3J1NAT41ro4=";
-+    hash = "sha256-P0VxfsyjtgLNJcZMh+BHj7ujg/ReB4xycinfCS3NJyU=";
-   };
- 
-   buildAndTestSubdir = "py";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname src version;
--    hash = "sha256-j+sIxYPvkI1EnAN7LcBoS4m04rYdKlK48tGO0uFa7KU=";
-+    hash = "sha256-FIZihLzpP9EhqQU/L6hKQQsMAhd1SsVzKap3GlghHSk=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511572`
+Commit: `580e211e6b7b841a1f651977d42ea2e8094aa757`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vulnx
