@@ -1,48 +1,73 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitea: 1.25.5 -> 1.26.0
-Date: Sun, 19 Apr 2026 16:01:52 +0000
-Message-ID: <511474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea: 1.25.5 -> 1.26.0
+Date: Sun, 19 Apr 2026 16:01:53 +0000
+Message-ID: <511474.patch.836f421fca0b@nixpkgs.nixlore.dev>
+In-Reply-To: <511474@nixpkgs.nixlore.dev>
+References: <511474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511474/commits/836f421fca0b8e112393a929852cd39d6073a723
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/go-gitea/gitea/compare/v1.25.5...v1.26.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511474
-base-commit: 8745a77811bb1a08f159b5bf00e89eb521d2a6a5
+ pkgs/by-name/gi/gitea/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
+index 83c82a18aa61..97bf32275439 100644
+--- a/pkgs/by-name/gi/gitea/package.nix
++++ b/pkgs/by-name/gi/gitea/package.nix
+@@ -27,7 +27,7 @@ let
+     pnpmDeps = fetchPnpmDeps {
+       inherit (finalAttrs) pname version src;
+       fetcherVersion = 3;
+-      hash = "sha256-Atb6m5ZD9NKjYezFnYLnQqnlr72g5dz7ROfOF9fsqto=";
++      hash = "sha256-dewYYPO2wmNyYiQadoEKWJ10cghm6Lv7UE1iVlyNiEY=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -48,18 +48,18 @@ let
+ in
+ buildGoModule rec {
+   pname = "gitea";
+-  version = "1.25.5";
++  version = "1.26.0";
+ 
+   src = fetchFromGitHub {
+     owner = "go-gitea";
+     repo = "gitea";
+     tag = "v${gitea.version}";
+-    hash = "sha256-EDj/n4dOZsdJx4zdP8GwUavZNK145Q8ENXmIL+81MY4=";
++    hash = "sha256-BzO4VHyOShU8QB8re/2MzP+4vNGebY874aB9NQD8KVA=";
+   };
+ 
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-o7OIVo0/gunGMIDd0r6c9KDtku6pWwzmgm1X9qVbx4w=";
++  vendorHash = "sha256-JSyjJIdRePbSnKL6GHdjx5Xbnsniq6KHOlEFsYvMmbw=";
+ 
+   outputs = [
+     "out"
+@@ -71,10 +71,17 @@ buildGoModule rec {
+   # go-modules derivation doesn't provide $data
+   # so we need to wait until it is built, and then
+   # at that time we can then apply the substituteInPlace
+-  overrideModAttrs = _: { postPatch = null; };
++  overrideModAttrs = _: {
++    postPatch = ''
++      substituteInPlace go.mod \
++        --replace-fail "go 1.26.2" "go 1.26"
++    '';
++  };
+ 
+   postPatch = ''
+     substituteInPlace modules/setting/server.go --subst-var data
++    substituteInPlace go.mod \
++      --replace-fail "go 1.26.2" "go 1.26"
+   '';
+ 
+   subPackages = [ "." ];
