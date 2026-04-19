@@ -1,27 +1,26 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yabai: 7.1.18 -> 7.1.22
-Date: Sun, 19 Apr 2026 16:05:22 +0000
-Message-ID: <511282.c4276290925@nixpkgs.nixlore.dev>
-In-Reply-To: <511282@nixpkgs.nixlore.dev>
-References: <511282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: prepare for enabling strictDeps
+Date: Sun, 19 Apr 2026 16:05:38 +0000
+Message-ID: <511229.rc3107107295@nixpkgs.nixlore.dev>
+In-Reply-To: <511229.rc3106696663@nixpkgs.nixlore.dev>
+References: <511229@nixpkgs.nixlore.dev> <511229.rc3106696663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511282#issuecomment-4276290925
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511229#discussion_r3107107295
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -784,10 +788,21 @@ builtins.intersectAttrs super {
+>    # The cabal files for these libraries do not list the required system dependencies.
+>    libjwt-typed = addExtraLibrary pkgs.libjwt super.libjwt-typed;
+>    miniball = addExtraLibrary pkgs.miniball super.miniball;
+> -  SDL-image = addExtraLibrary pkgs.SDL super.SDL-image;
+> -  SDL-ttf = addExtraLibrary pkgs.SDL super.SDL-ttf;
+> -  SDL-mixer = addExtraLibrary pkgs.SDL super.SDL-mixer;
+> -  SDL-gfx = addExtraLibrary pkgs.SDL super.SDL-gfx;
+> +  SDL = addBuildTool pkgs.buildPackages.SDL super.SDL;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 511282`
-Commit: `fbe7adab164fbf9b89d1bac4c4484c3257a0840f`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yabai
+Sure it needs `SDL` and not `SDL2`? `SDL2.dev` exists.
