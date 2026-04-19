@@ -1,41 +1,90 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] firebird_4: 4.0.6 -> 4.0.7
-Date: Sun, 19 Apr 2026 18:39:38 +0000
-Message-ID: <511515.patch.acc082165dd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] firebird_5: init at 5.0.4
+Date: Sun, 19 Apr 2026 18:39:39 +0000
+Message-ID: <511515.patch.64984288bc49@nixpkgs.nixlore.dev>
 In-Reply-To: <511515@nixpkgs.nixlore.dev>
 References: <511515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511515/commits/acc082165dd22d81042c9ee66be96bdab803f7a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511515/commits/64984288bc490d8ddffd8cbf3a91943b9c50e227
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/FirebirdSQL/firebird/releases/tag/v4.0.7
-
-diff: https://github.com/FirebirdSQL/firebird/compare/v4.0.6...v4.0.7
+Having strictDeps and __structuredAttrs set to true is now required by
+nixpkgs-vet for new packages. Setting this for all packages for less
+hastle.
 ---
- pkgs/servers/firebird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/firebird/default.nix | 33 ++++++++++++++++++++++++++++++-
+ pkgs/top-level/all-packages.nix   |  1 +
+ 2 files changed, 33 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
-index ee36d3ac8cfb..f8d890d22297 100644
+index f8d890d22297..e90ec51768f9 100644
 --- a/pkgs/servers/firebird/default.nix
 +++ b/pkgs/servers/firebird/default.nix
-@@ -95,13 +95,13 @@ rec {
-   firebird_4 = stdenv.mkDerivation (
-     base
-     // rec {
--      version = "4.0.6";
-+      version = "4.0.7";
+@@ -5,6 +5,7 @@
+   fetchDebianPatch,
+   libedit,
+   autoreconfHook,
++  cmake,
+   zlib,
+   unzip,
+   libtommath,
+@@ -48,6 +49,9 @@ let
  
-       src = fetchFromGitHub {
-         owner = "FirebirdSQL";
-         repo = "firebird";
-         rev = "v${version}";
--        hash = "sha256-65wfG6huDzvG/tEVllA58OfZqoL4U/ilw5YIDqQywTs=";
-+        hash = "sha256-EnD0cTQSOh1fARjKdoOCR5UjpvVA96EZVVWfqlH+m48=";
-       };
+     enableParallelBuilding = true;
  
-       nativeBuildInputs = base.nativeBuildInputs ++ [ unzip ];
++    __structuredAttrs = true;
++    strictDeps = true;
++
+     installPhase = ''
+       runHook preInstall
+       mkdir -p $out
+@@ -113,5 +117,32 @@ rec {
+     }
+   );
+ 
+-  firebird = firebird_4;
++  firebird_5 = stdenv.mkDerivation (
++    base
++    // rec {
++      version = "5.0.4";
++
++      src = fetchFromGitHub {
++        owner = "FirebirdSQL";
++        repo = "firebird";
++        rev = "v${version}";
++        hash = "sha256-wAiOyCVS7fjVqrDlJJwDFxw5ZD5spnXlYKCAQ8gctHI=";
++      };
++
++      # CMake is just used for libcds
++      dontUseCmakeConfigure = true;
++
++      nativeBuildInputs = base.nativeBuildInputs ++ [
++        cmake
++        unzip
++      ];
++      buildInputs = base.buildInputs ++ [
++        zlib
++        libtommath
++        libtomcrypt
++      ];
++    }
++  );
++
++  firebird = firebird_5;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4e6cc40f54d9..48ca4b76b64b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8009,6 +8009,7 @@ with pkgs;
+   dovecot_pigeonhole_2_4 = dovecot_pigeonhole;
+ 
+   inherit (callPackages ../servers/firebird { })
++    firebird_5
+     firebird_4
+     firebird_3
+     firebird
