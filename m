@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.oref_alert: 6.17.1 -> 6.18.0
-Date: Sat, 18 Apr 2026 22:35:47 +0000
-Message-ID: <506031.closed.1776551747@nixpkgs.nixlore.dev>
-In-Reply-To: <506031@nixpkgs.nixlore.dev>
-References: <506031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: 3.89.0 -> 3.121.0
+Date: Sun, 19 Apr 2026 01:19:11 +0000
+Message-ID: <505717.c4274920144@nixpkgs.nixlore.dev>
+In-Reply-To: <505717@nixpkgs.nixlore.dev>
+References: <505717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506031
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505717#issuecomment-4274920144
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6764
