@@ -1,17 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "VojtechStep" <VojtechStep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amiberry: 5.7.4 -> 8.1.5
-Date: Sun, 19 Apr 2026 10:34:07 +0000
-Message-ID: <500194.r4135825651@nixpkgs.nixlore.dev>
-In-Reply-To: <500194@nixpkgs.nixlore.dev>
-References: <500194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raysession: 0.14.4 -> 0.18.0
+Date: Sun, 19 Apr 2026 18:22:32 +0000
+Message-ID: <500079.c4276530029@nixpkgs.nixlore.dev>
+In-Reply-To: <500079@nixpkgs.nixlore.dev>
+References: <500079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500194#pullrequestreview-4135825651
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500079#issuecomment-4276530029
+X-GitHub-Login: VojtechStep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Upstream released 0.18 which fixes the starting issue with non-pipewire jack and non-executable shell scripts, so this PR is now targeting that
