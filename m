@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canaille: 0.2.4 -> 0.2.7
-Date: Sun, 19 Apr 2026 11:08:44 +0000
-Message-ID: <511338.c4275768683@nixpkgs.nixlore.dev>
-In-Reply-To: <511338@nixpkgs.nixlore.dev>
-References: <511338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] rcu: 4.0.33 -> 4.0.34
+Date: Sun, 19 Apr 2026 11:09:25 +0000
+Message-ID: <511358.c4275769674@nixpkgs.nixlore.dev>
+In-Reply-To: <511358@nixpkgs.nixlore.dev>
+References: <511358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511338#issuecomment-4275768683
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511358#issuecomment-4275769674
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 511338`
-Commit: `7da10ecc5dd852a1e25b2552238b0c7cf733d25b`
+Command: `nixpkgs-review pr 511358`
+Commit: `7a4533f7fbd1f2b098230b454712c24c1f0de223`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- canaille
-- canaille.dist
 - nixpkgs-manual
+- rcu
+
+Runs fine.
