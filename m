@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipatool: 2.2.0 -> 2.3.0
-Date: Fri, 10 Apr 2026 19:54:22 +0000
-Message-ID: <493146.c4226385865@nixpkgs.nixlore.dev>
-In-Reply-To: <493146@nixpkgs.nixlore.dev>
-References: <493146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems: Adjust stdenv.*Platform.rust.rustcTargetSpec for ELFv2 glibc ppc64
+Date: Sun, 19 Apr 2026 09:57:27 +0000
+Message-ID: <493084.c4275656032@nixpkgs.nixlore.dev>
+In-Reply-To: <493084@nixpkgs.nixlore.dev>
+References: <493084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493146#issuecomment-4226385865
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493084#issuecomment-4275656032
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-493146-to-release-25.11 origin/release-25.11
-cd .worktree/backport-493146-to-release-25.11
-git switch --create backport-493146-to-release-25.11
-git cherry-pick -x adcd0616494d4c75f8bd291599d098a40bec871e
-```
+This will sadly be broken by https://github.com/NixOS/nixpkgs/pull/510674, which deprecates JSON target specs :(
