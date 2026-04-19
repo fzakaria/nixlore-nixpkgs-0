@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oelint-data: 1.4.10 -> 1.4.11
-Date: Sun, 19 Apr 2026 20:38:28 +0000
-Message-ID: <511547.patch.083d101b7467@nixpkgs.nixlore.dev>
-In-Reply-To: <511547@nixpkgs.nixlore.dev>
-References: <511547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxigraph: 0.5.6 -> 0.5.7
+Date: Sun, 19 Apr 2026 20:38:42 +0000
+Message-ID: <511528.c4276769443@nixpkgs.nixlore.dev>
+In-Reply-To: <511528@nixpkgs.nixlore.dev>
+References: <511528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511547/commits/083d101b7467408ea025e2406ede831cb109917a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511528#issuecomment-4276769443
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oelint-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On my x86_64-linux box, I successfully imported a dataset and ran simple queries against it. The results are consistent with prior oxigraph versions.
 
-diff --git a/pkgs/development/python-modules/oelint-data/default.nix b/pkgs/development/python-modules/oelint-data/default.nix
-index e59b9589b3e9..ba54ec5d1ec5 100644
---- a/pkgs/development/python-modules/oelint-data/default.nix
-+++ b/pkgs/development/python-modules/oelint-data/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "oelint-data";
--  version = "1.4.10";
-+  version = "1.4.11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "priv-kweihmann";
-     repo = "oelint-data";
-     tag = finalAttrs.version;
--    hash = "sha256-gV2kfiRMu52NNISaD11U+8o31Ko6tjEK6eNLr39ro1Y=";
-+    hash = "sha256-zd4SmDIHtOKYK19tr/72CIKAfhWtm7957Ax7b2kAXdw=";
-   };
- 
-   build-system = [
+Building and running also work on aarch64-linux. I haven't tried running nixpkgs-review on aarch64-linux, because it ooms my box.
+
+Building on aarch64-darwin is broken (It fails some tests) since at least <https://hydra.nixos.org/build/319989481>. That was version 0.5.3. So this version bump is not worsening the situation.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511528`
+Commit: `6b795109b6caee29632a41d4c2571b8339b031c2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- oxigraph
