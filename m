@@ -1,27 +1,31 @@
-From: "mkannwischer" <mkannwischer@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbmc: 6.8.0 -> 6.9.0
-Date: Sun, 19 Apr 2026 07:52:23 +0000
-Message-ID: <510214.c4275457809@nixpkgs.nixlore.dev>
-In-Reply-To: <510214@nixpkgs.nixlore.dev>
-References: <510214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixpkgs-plugin-update: prefer release tags by default
+Date: Sun, 19 Apr 2026 08:42:36 +0000
+Message-ID: <510468.rc3106518438@nixpkgs.nixlore.dev>
+In-Reply-To: <510468.patch.8f9d7e5e8bbd@nixpkgs.nixlore.dev>
+References: <510468@nixpkgs.nixlore.dev> <510468.patch.8f9d7e5e8bbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510214#issuecomment-4275457809
-X-GitHub-Login: mkannwischer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468#discussion_r3106518438
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
+> @@ -35,9 +35,12 @@
+> [...]
+>  
+>  GIT_TAGS_PREFIX = "refs/tags/"
+> +AUTO_BRANCH = ""
+>  
+>  VERSION_DATE_PATTERN = re.compile(r"(\d{4}-\d{2}-\d{2})$")
+>  VERSION_TAG_PATTERN = re.compile(r"^(.+?)-unstable-")
+> +NON_RELEASE_TAG_PREFIXES = ("pre-",)
+> +RELEASE_VERSION_PATTERN = re.compile(r"^(?:[^\d]*)?(\d[\w.\-]*)$")
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+What is this regex for? Why is there a double negative (`(?:[^\d]*)`)?
 
-Command: `nixpkgs-review pr 510214`
-Commit: `cbd432b6a8ecb73b2f517927f72137f2300457d1`
+https://github.com/user-attachments/assets/a8fbf3e4-17da-4aac-a7b1-84182158fea9
 
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- cbmc
+https://regexr.com/8ln49
