@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_prometheus:_3.10.0_=E2=86=92_3.11.2?=
-Date: Sun, 19 Apr 2026 18:40:14 +0000
-Message-ID: <510020.merged.1776624014@nixpkgs.nixlore.dev>
-In-Reply-To: <510020@nixpkgs.nixlore.dev>
-References: <510020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sail: 0.5.3 -> 0.6.0
+Date: Sun, 19 Apr 2026 18:49:56 +0000
+Message-ID: <509984.merged.1776624596@nixpkgs.nixlore.dev>
+In-Reply-To: <509984@nixpkgs.nixlore.dev>
+References: <509984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510020
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509984
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5aded1111c2e50ff5c61f282743a069eb9de39dd.
+Merged into master as e3c54305e6477cf3c72b1706f0415a822ae1115a.
