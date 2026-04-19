@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] podman-desktop: 1.23.1 -> 1.26.2
-Date: Sun, 19 Apr 2026 18:57:31 +0000
-Message-ID: <508520.merged.1776625051@nixpkgs.nixlore.dev>
-In-Reply-To: <508520@nixpkgs.nixlore.dev>
-References: <508520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 1.16.6 -> 1.20.4
+Date: Sun, 19 Apr 2026 19:29:47 +0000
+Message-ID: <508497.c4276650276@nixpkgs.nixlore.dev>
+In-Reply-To: <508497@nixpkgs.nixlore.dev>
+References: <508497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508520
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508497#issuecomment-4276650276
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 3ea44fcc18dc132f8db6d307e778150ede9882bf.
+Sounds like an upstream issue potentially. Maybe see if it works on a new install temporarily, backing up the prefix so you don't lose data. There was supposedly problems detecting the app whenever it got updated that should've been fixed.
