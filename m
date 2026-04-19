@@ -1,16 +1,17 @@
-From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add XWiki web app
-Date: Fri, 17 Apr 2026 12:52:29 +0000
-Message-ID: <491912.c4268130420@nixpkgs.nixlore.dev>
-In-Reply-To: <491912@nixpkgs.nixlore.dev>
-References: <491912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install-tools: handle spaces in mount paths
+Date: Sun, 19 Apr 2026 14:29:11 +0000
+Message-ID: <491739.r4136114757@nixpkgs.nixlore.dev>
+In-Reply-To: <491739@nixpkgs.nixlore.dev>
+References: <491739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491912#issuecomment-4268130420
-X-GitHub-Login: Boosted-Bonobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491739#pullrequestreview-4136114757
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usually they are rebased to not have a bunch of unneeded commits, just as you'd rebase on top of master to resolve the conflicts.
-`sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];` can't those java files be [built](https://wiki.nixos.org/wiki/Java) instead?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
