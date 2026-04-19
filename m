@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_forgejo-lts_11.0.11_=E2=86=92_15.0.0?=
-Date: Sun, 19 Apr 2026 12:05:21 +0000
-Message-ID: <511371.closed.1776600321@nixpkgs.nixlore.dev>
-In-Reply-To: <511371@nixpkgs.nixlore.dev>
-References: <511371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfwbar: fix SVG icon rendering via wrapGAppsHook3
+Date: Sun, 19 Apr 2026 12:05:37 +0000
+Message-ID: <511215.merged.1776600337@nixpkgs.nixlore.dev>
+In-Reply-To: <511215@nixpkgs.nixlore.dev>
+References: <511215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511371
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511215
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as abb1a557897ac77c9ce186688c974b73c61d857e.
