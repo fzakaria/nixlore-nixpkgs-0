@@ -1,62 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wappalyzergo: init at 0.2.77
-Date: Sun, 19 Apr 2026 21:23:16 +0000
-Message-ID: <511566.patch.46eeea691b3a@nixpkgs.nixlore.dev>
-In-Reply-To: <511566@nixpkgs.nixlore.dev>
-References: <511566@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] python3Packages.jax: 0.9.2 -> 0.10.0
+Date: Sun, 19 Apr 2026 21:24:35 +0000
+Message-ID: <511567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511566/commits/46eeea691b3a3f6ab238d38855a5819baa4fe938
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511567
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Implementation of the Wappalyzer Technology Detection Library
+## Things done
 
-https://github.com/projectdiscovery/wappalyzergo
+Diff: https://github.com/google/jax/compare/jax-v0.9.2...jax-v0.10.0
+Changelog: https://docs.jax.dev/en/latest/changelog.html
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/wa/wappalyzergo/package.nix | 34 ++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/wa/wappalyzergo/package.nix
-
-diff --git a/pkgs/by-name/wa/wappalyzergo/package.nix b/pkgs/by-name/wa/wappalyzergo/package.nix
-new file mode 100644
-index 000000000000..3d7bbf2da7ff
---- /dev/null
-+++ b/pkgs/by-name/wa/wappalyzergo/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "wappalyzergo";
-+  version = "0.2.77";
-+
-+  src = fetchFromGitHub {
-+    owner = "projectdiscovery";
-+    repo = "wappalyzergo";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-lU9AhjbM2Ph54aVNyJB+c7CnbovkSIQmGsUa+2SHd14=";
-+  };
-+
-+  vendorHash = "sha256-HTh1iNGQXmYe9eNEBhZixr8jyBqWsKhTcUHX4vzItIU=";
-+
-+  ldflags = [ "-s" ];
-+
-+  __structuredAttrs = true;
-+
-+  strictDeps = true;
-+
-+  meta = {
-+    description = "Implementation of the Wappalyzer Technology Detection Library";
-+    homepage = "https://github.com/projectdiscovery/wappalyzergo";
-+    changelog = "https://github.com/projectdiscovery/wappalyzergo/releases/tag/v${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "wappalyzergo";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/511567
+base-commit: 11c458cb6209a59b0aaa4b741005748bc00c6d95
