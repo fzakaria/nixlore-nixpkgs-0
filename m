@@ -1,51 +1,90 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] haskellPackages.paypal-adaptive-hoops: move override to -nix
-Date: Sun, 19 Apr 2026 21:10:00 +0000
-Message-ID: <511554.patch.65222096aae2@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] haskellPackages.{ghc-mod,structured-haskell-mode,haskell-to-elm}: drop overrides
+Date: Sun, 19 Apr 2026 21:10:01 +0000
+Message-ID: <511554.patch.c328b2a02fa9@nixpkgs.nixlore.dev>
 In-Reply-To: <511554@nixpkgs.nixlore.dev>
 References: <511554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511554/commits/65222096aae23ab19f1129e13b591e03943e66b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511554/commits/c328b2a02fa93515ed044d14d90e27c2ce9d58e5
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+All of these packages haven't had maintenance in a while and no longer
+build. It doesn't look like it's going to change for any of them soon.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 5 -----
- pkgs/development/haskell-modules/configuration-nix.nix    | 5 +++++
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ .../haskell-modules/configuration-common.nix  | 46 -------------------
+ 1 file changed, 46 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index daed0eaac5bc..f0ed4f54c1ab 100644
+index f0ed4f54c1ab..d8c677906707 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1089,11 +1089,6 @@ with haskellLib;
-   # This packages compiles 4+ hours on a fast machine. That's just unreasonable.
-   CHXHtml = dontDistribute super.CHXHtml;
+@@ -1131,47 +1131,12 @@ with haskellLib;
+   # https://github.com/theam/require/pull/31
+   require = doJailbreak super.require;
  
--  # https://github.com/NixOS/nixpkgs/issues/6350
--  paypal-adaptive-hoops = overrideCabal (drv: {
--    testTargets = [ "local" ];
--  }) super.paypal-adaptive-hoops;
+-  # Byte-compile elisp code for Emacs.
+-  ghc-mod = overrideCabal (drv: {
+-    preCheck = "export HOME=$TMPDIR";
+-    testToolDepends = drv.testToolDepends or [ ] ++ [ self.cabal-install ];
+-    doCheck = false; # https://github.com/kazu-yamamoto/ghc-mod/issues/335
+-    executableToolDepends = drv.executableToolDepends or [ ] ++ [ pkgs.buildPackages.emacs ];
+-    postInstall = ''
+-      local lispdir=( "$data/share/${self.ghc.targetPrefix}${self.ghc.haskellCompilerName}/*/${drv.pname}-${drv.version}/elisp" )
+-      make -C $lispdir
+-      mkdir -p $data/share/emacs/site-lisp
+-      ln -s "$lispdir/"*.el{,c} $data/share/emacs/site-lisp/
+-    '';
+-  }) super.ghc-mod;
 -
-   # Avoid "QuickCheck >=2.3 && <2.10" dependency we cannot fulfill in lts-11.x.
-   test-framework = dontCheck super.test-framework;
+   # 2022-03-19: Testsuite is failing: https://github.com/puffnfresh/haskell-jwt/issues/2
+   jwt = dontCheck super.jwt;
  
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 5513a3ff564e..9894151077eb 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -584,6 +584,11 @@ builtins.intersectAttrs super {
-   mustache = dontCheck super.mustache;
-   arch-web = dontCheck super.arch-web;
+   # 2024-03-10: Getting the test suite to run requires a correctly crafted GHC_ENVIRONMENT variable.
+   graphql-client = dontCheck super.graphql-client;
  
-+  # https://github.com/NixOS/nixpkgs/issues/6350 krank:ignore-line
-+  paypal-adaptive-hoops = overrideCabal (drv: {
-+    testTargets = [ "local" ];
-+  }) super.paypal-adaptive-hoops;
-+
-   # Wrap the generated binaries to include their run-time dependencies in $PATH.
-   cryptol = overrideCabal (drv: {
-     buildTools = drv.buildTools or [ ] ++ [ pkgs.buildPackages.makeWrapper ];
+-  # Build the latest git version instead of the official release. This isn't
+-  # ideal, but Chris doesn't seem to make official releases any more.
+-  structured-haskell-mode = overrideCabal (drv: {
+-    src = pkgs.fetchFromGitHub {
+-      owner = "projectional-haskell";
+-      repo = "structured-haskell-mode";
+-      rev = "7f9df73f45d107017c18ce4835bbc190dfe6782e";
+-      sha256 = "1jcc30048j369jgsbbmkb63whs4wb37bq21jrm3r6ry22izndsqa";
+-    };
+-    version = "20170205-git";
+-    editedCabalFile = null;
+-    # Make elisp files available at a location where people expect it. We
+-    # cannot easily byte-compile these files, unfortunately, because they
+-    # depend on a new version of haskell-mode that we don't have yet.
+-    postInstall = ''
+-      local lispdir=( "$data/share/${self.ghc.targetPrefix}${self.ghc.haskellCompilerName}/"*"/${drv.pname}-"*"/elisp" )
+-      mkdir -p $data/share/emacs
+-      ln -s $lispdir $data/share/emacs/site-lisp
+-    '';
+-  }) super.structured-haskell-mode;
+-
+   # Make elisp files available at a location where people expect it.
+   hindent = (
+     overrideCabal (drv: {
+@@ -2638,17 +2603,6 @@ with haskellLib;
+     doJailbreak
+   ];
+ 
+-  # Use recent git version as the hackage version is outdated and not building on recent GHC versions
+-  haskell-to-elm = overrideSrc {
+-    version = "unstable-2023-12-02";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "haskell-to-elm";
+-      repo = "haskell-to-elm";
+-      rev = "52ab086a320a14051aa38d0353d957fb6b2525e9";
+-      hash = "sha256-j6F4WplJy7NyhTAuiDd/tHT+Agk1QdyPjOEkceZSxq8=";
+-    };
+-  } super.haskell-to-elm;
+-
+   # https://github.com/isovector/type-errors/issues/9
+   type-errors = dontCheck super.type-errors;
+ 
