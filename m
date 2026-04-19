@@ -1,48 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rquickshare: sync rquickshare with master
-Date: Sun, 19 Apr 2026 18:47:37 +0000
-Message-ID: <496859.c4276574725@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2026 18:48:01 +0000
+Message-ID: <496859.c4276575385@nixpkgs.nixlore.dev>
 In-Reply-To: <496859@nixpkgs.nixlore.dev>
 References: <496859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496859#issuecomment-4276574725
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496859#issuecomment-4276575385
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 496859`
-Commit: `51a579784d26142b781b822ca11845e8b862d561`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rquickshare
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rquickshare
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rquickshare
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rquickshare
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6766
