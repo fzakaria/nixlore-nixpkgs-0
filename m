@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phpExtensions.sysvshm: fix Darwin build by setting `-std=gnu17`
-Date: Sun, 19 Apr 2026 23:42:57 +0000
-Message-ID: <511509.c4277091436@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2026 23:43:20 +0000
+Message-ID: <511509.c4277091999@nixpkgs.nixlore.dev>
 In-Reply-To: <511509@nixpkgs.nixlore.dev>
 References: <511509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511509#issuecomment-4277091436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511509#issuecomment-4277091999
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 511509`
 Commit: `a4a4e72ad1d51185c3315db145bc413767c98a5b`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 8 packages built:
 
