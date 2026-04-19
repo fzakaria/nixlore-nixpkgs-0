@@ -1,34 +1,50 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "quiode" <quiode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxigraph: 0.5.6 -> 0.5.7
-Date: Sun, 19 Apr 2026 20:38:42 +0000
-Message-ID: <511528.c4276769443@nixpkgs.nixlore.dev>
-In-Reply-To: <511528@nixpkgs.nixlore.dev>
-References: <511528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rustup-toolchain-install-master: 1.10.0 -> 1.12.0
+Date: Sun, 19 Apr 2026 20:39:02 +0000
+Message-ID: <511548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511528#issuecomment-4276769443
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511548
+X-GitHub-Login: quiode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my x86_64-linux box, I successfully imported a dataset and ran simple queries against it. The results are consistent with prior oxigraph versions.
+Release: https://github.com/kennytm/rustup-toolchain-install-master/releases/tag/v1.12.0
 
-Building and running also work on aarch64-linux. I haven't tried running nixpkgs-review on aarch64-linux, because it ooms my box.
+Update rustup-toolchain-install-master from 1.1.0 to 1.12.0. The patch file also had to be updated. Changed the patch substantially to address #507949. It patches more binaries to be able be able to build more crates. Most importantly, it now can be used to build miri.
 
-Building on aarch64-darwin is broken (It fails some tests) since at least <https://hydra.nixos.org/build/319989481>. That was version 0.5.3. So this version bump is not worsening the situation.
+## Things done
 
-## `nixpkgs-review` result
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Command: `nixpkgs-review pr 511528`
-Commit: `6b795109b6caee29632a41d4c2571b8339b031c2`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- oxigraph
+GitHub: https://github.com/NixOS/nixpkgs/pull/511548
+base-commit: 23c4a7320414396a20ca9e0f57526b1d5bc17c83
