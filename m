@@ -1,27 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wappalyzergo: init at 0.2.77
-Date: Sun, 19 Apr 2026 22:38:09 +0000
-Message-ID: <511566.c4276986582@nixpkgs.nixlore.dev>
-In-Reply-To: <511566@nixpkgs.nixlore.dev>
-References: <511566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python3Packages.jax: 0.9.2 -> 0.10.0
+Date: Sun, 19 Apr 2026 22:40:01 +0000
+Message-ID: <511567.rc3107619663@nixpkgs.nixlore.dev>
+In-Reply-To: <511567.rc3107607292@nixpkgs.nixlore.dev>
+References: <511567@nixpkgs.nixlore.dev> <511567.rc3107607292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511566#issuecomment-4276986582
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511567#discussion_r3107619663
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/chex/default.nix b/pkgs/development/python-modules/chex/default.nix
+> @@ -20,25 +20,29 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+>      hash = "sha256-lJ9+kvG7dRtfDVgvkcJ9/jtnX0lMfxY4mmZ290y/74U=";
+>    };
+>  
+> +  patches = [
+> +    # jax.device_put_replicated is removed in jax 0.10.0
+> +    # Use the drop-in replacement from https://docs.jax.dev/en/latest/migrate_pmap.html#drop-in-replacements
+> +    ./fix-jax-0-10-compat.patch
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 511566`
-Commit: `46eeea691b3a3f6ab238d38855a5819baa4fe938`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wappalyzergo
+Good call, a commit fixes that on `master`.
