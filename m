@@ -1,34 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.sysvshm: fix Darwin build by setting `-std=gnu17`
-Date: Sun, 19 Apr 2026 23:43:20 +0000
-Message-ID: <511509.c4277091999@nixpkgs.nixlore.dev>
-In-Reply-To: <511509@nixpkgs.nixlore.dev>
-References: <511509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: remove unnecessary --set-rpath from patchelf to fix lms segfault
+Date: Sun, 19 Apr 2026 23:45:27 +0000
+Message-ID: <511533.c4277095278@nixpkgs.nixlore.dev>
+In-Reply-To: <511533@nixpkgs.nixlore.dev>
+References: <511533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511509#issuecomment-4277091999
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511533#issuecomment-4277095278
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 511509`
-Commit: `a4a4e72ad1d51185c3315db145bc413767c98a5b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- php82Extensions.sysvshm
-- php82Extensions.sysvshm.dev
-- php83Extensions.sysvshm
-- php83Extensions.sysvshm.dev
-- phpExtensions.sysvshm (php84Extensions.sysvshm)
-- phpExtensions.sysvshm.dev (php84Extensions.sysvshm.dev)
-- php85Extensions.sysvshm
-- php85Extensions.sysvshm.dev
+Okiedokie. I've got a PR for 0.4.12 in the pipe--once that hits, mind rebasing this and then I'll sign off?
