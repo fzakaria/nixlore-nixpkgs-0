@@ -1,75 +1,30 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] utfcpp: make it an alias to utf8cpp
-Date: Sun, 19 Apr 2026 19:34:17 +0000
-Message-ID: <511530.patch.c0f168675876@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] unixodbc: add hythera as maintainer
+Date: Sun, 19 Apr 2026 19:34:18 +0000
+Message-ID: <511530.patch.9a6dc1137234@nixpkgs.nixlore.dev>
 In-Reply-To: <511530@nixpkgs.nixlore.dev>
 References: <511530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511530/commits/c0f1686758760df315ef007a4fb4678a1e65955d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511530/commits/9a6dc11372344969fec7a4760977f10dec11130b
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #505740 .
 ---
- pkgs/by-name/ut/utfcpp/package.nix | 36 ------------------------------
- pkgs/top-level/aliases.nix         |  1 +
- 2 files changed, 1 insertion(+), 36 deletions(-)
- delete mode 100644 pkgs/by-name/ut/utfcpp/package.nix
+ pkgs/by-name/un/unixodbc/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ut/utfcpp/package.nix b/pkgs/by-name/ut/utfcpp/package.nix
-deleted file mode 100644
-index 311eef582cbb..000000000000
---- a/pkgs/by-name/ut/utfcpp/package.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "utfcpp";
--  version = "4.0.9";
--
--  src = fetchFromGitHub {
--    owner = "nemtrif";
--    repo = "utfcpp";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-0FgMKHymFOA3BM7VS8US2is8TmQlL/wWj4nSRihqcDo=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--  ];
--
--  cmakeFlags = [
--    (lib.cmakeBool "UTF8CPP_ENABLE_TESTS" true)
--  ];
--  doCheck = true;
--
--  meta = {
--    description = "UTF-8 with C++ in a Portable Way";
--    homepage = "https://github.com/nemtrif/utfcpp";
--    license = lib.licenses.boost;
--    maintainers = with lib.maintainers; [ doronbehar ];
--    mainProgram = "utfcpp";
--    platforms = lib.platforms.all;
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1e51664720bd..e1e21c97de12 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -256,6 +256,7 @@ mapAliases {
-   fetchFromGithub = throw "You meant fetchFromGitHub, with a capital H"; # preserve, reason: common typo
-   fuse2fs = if stdenv.hostPlatform.isLinux then e2fsprogs.fuse2fs else null; # Added 2022-03-27 preserve, reason: convenience, arch has a package named fuse2fs too.
-   uclibc = uclibc-ng; # preserve, because uclibc-ng can't be used in config string
-+  utfcpp = utf8cpp; # Added 2026-04-02. preserve, reason: Upstream calls it `utfcpp`, but `utf8cpp` is as common as `utfcpp` in other distros, see https://repology.org/project/utfcpp/information
-   wlroots = wlroots_0_20; # preserve, reason: wlroots is unstable, we must keep depending on 'wlroots_0_*', convert to package after a stable(1.x) release
-   wormhole-rs = magic-wormhole-rs; # Added 2022-05-30. preserve, reason: Arch package name, main binary name
- 
+diff --git a/pkgs/by-name/un/unixodbc/package.nix b/pkgs/by-name/un/unixodbc/package.nix
+index 8cd6072ae3bc..0bd77295c661 100644
+--- a/pkgs/by-name/un/unixodbc/package.nix
++++ b/pkgs/by-name/un/unixodbc/package.nix
+@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "ODBC driver manager for Unix";
+     homepage = "https://www.unixodbc.org/";
+     license = lib.licenses.lgpl2;
++    maintainers = with lib.maintainers; [ hythera ];
+     platforms = lib.platforms.unix;
+   };
+ })
