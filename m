@@ -1,12 +1,12 @@
 From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fyrox-project-manager{-unwrapped,}: init at 1.0.1
-Date: Sun, 19 Apr 2026 11:21:24 +0000
-Message-ID: <503737.rc3106737437@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2026 13:17:57 +0000
+Message-ID: <503737.rc3106882473@nixpkgs.nixlore.dev>
 In-Reply-To: <503737.rc3105920031@nixpkgs.nixlore.dev>
 References: <503737@nixpkgs.nixlore.dev> <503737.rc3105920031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503737#discussion_r3106737437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503737#discussion_r3106882473
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        lib.makeSearchPathOutput "dev" "lib/pkgconfig" finalAttrs.buildInputs
 > +      }
 
-I'm not entirely sure how cross-compilation works in nixpkgs :sweat_smile: I'll spend more time investigating this
-
-I can remove rustc and cargo from the PATH, but it'd lead to runtime breakage on systems that do not have them installed
+I've made adjustments such as changing the PATH binaries to come from buildPackages and use --suffix (so that they can be overwritten by user environments). Not entirely sure whether this solves the cross-compilation concerns, but PKG_CONFIG_PATH and LD_LIBRARY_PATH are both necessary to run the program (given that fyrox-project-manager dynamically loads these libraries at runtime)
