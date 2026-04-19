@@ -1,26 +1,48 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: prepare for enabling strictDeps
-Date: Sun, 19 Apr 2026 16:05:38 +0000
-Message-ID: <511229.rc3107107295@nixpkgs.nixlore.dev>
-In-Reply-To: <511229.rc3106696663@nixpkgs.nixlore.dev>
-References: <511229@nixpkgs.nixlore.dev> <511229.rc3106696663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] tigervnc: 1.15.0 -> 1.16.2
+Date: Sun, 19 Apr 2026 16:06:28 +0000
+Message-ID: <511470.c4276293010@nixpkgs.nixlore.dev>
+In-Reply-To: <511470@nixpkgs.nixlore.dev>
+References: <511470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511229#discussion_r3107107295
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511470#issuecomment-4276293010
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -784,10 +788,21 @@ builtins.intersectAttrs super {
->    # The cabal files for these libraries do not list the required system dependencies.
->    libjwt-typed = addExtraLibrary pkgs.libjwt super.libjwt-typed;
->    miniball = addExtraLibrary pkgs.miniball super.miniball;
-> -  SDL-image = addExtraLibrary pkgs.SDL super.SDL-image;
-> -  SDL-ttf = addExtraLibrary pkgs.SDL super.SDL-ttf;
-> -  SDL-mixer = addExtraLibrary pkgs.SDL super.SDL-mixer;
-> -  SDL-gfx = addExtraLibrary pkgs.SDL super.SDL-gfx;
-> +  SDL = addBuildTool pkgs.buildPackages.SDL super.SDL;
+## `nixpkgs-review` result
 
-Sure it needs `SDL` and not `SDL2`? `SDL2.dev` exists.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511470 --additional-package nixosTests.tigervnc`
+Commit: `7b8917ee0499d473cd7cebd8b89ae2b9209c087d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.tigervnc
+
+  :white_check_mark: 4 packages built:
+
+- crowbar
+- crowbar.dist
+- nemu
+- tigervnc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.tigervnc
+
+  :white_check_mark: 4 packages built:
+
+- crowbar
+- crowbar.dist
+- nemu
+- tigervnc
