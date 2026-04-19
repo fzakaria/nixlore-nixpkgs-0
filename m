@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mhcflurry: 2.2.0 -> 2.2.1
-Date: Sun, 19 Apr 2026 17:27:30 +0000
-Message-ID: <511493.c4276432950@nixpkgs.nixlore.dev>
-In-Reply-To: <511493@nixpkgs.nixlore.dev>
-References: <511493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] python3Packages.m2crypto: 0.45.1 -> 0.48.0
+Date: Sun, 19 Apr 2026 17:28:16 +0000
+Message-ID: <511489.c4276434168@nixpkgs.nixlore.dev>
+In-Reply-To: <511489@nixpkgs.nixlore.dev>
+References: <511489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511493#issuecomment-4276432950
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511489#issuecomment-4276434168
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,45 +16,87 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 511493`
-Commit: `6ca3d33d7915ff3421db9a52663c4476008614ba`
+Command: `nixpkgs-review pr 511489`
+Commit: `178ffb8c1d1ea6c4020744a9709aa68b882399ed`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 15 packages built:
 
-- python313Packages.mhcflurry
-- python313Packages.mhcflurry.dist
-- python314Packages.mhcflurry
-- python314Packages.mhcflurry.dist
+- dnsviz
+- dnsviz.dist
+- hash-slinger
+- python312Packages.debianbts
+- python312Packages.debianbts.dist
+- python312Packages.m2crypto
+- python312Packages.m2crypto.dist
+- python312Packages.pysimplesoap
+- python312Packages.pysimplesoap.dist
+- python313Packages.debianbts
+- python313Packages.debianbts.dist
+- python313Packages.m2crypto
+- python313Packages.m2crypto.dist
+- python313Packages.pysimplesoap
+- python313Packages.pysimplesoap.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 15 packages built:
 
-- python313Packages.mhcflurry
-- python313Packages.mhcflurry.dist
-- python314Packages.mhcflurry
-- python314Packages.mhcflurry.dist
+- dnsviz
+- dnsviz.dist
+- hash-slinger
+- python312Packages.debianbts
+- python312Packages.debianbts.dist
+- python312Packages.m2crypto
+- python312Packages.m2crypto.dist
+- python312Packages.pysimplesoap
+- python312Packages.pysimplesoap.dist
+- python313Packages.debianbts
+- python313Packages.debianbts.dist
+- python313Packages.m2crypto
+- python313Packages.m2crypto.dist
+- python313Packages.pysimplesoap
+- python313Packages.pysimplesoap.dist
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 14 packages built:
 
-- python313Packages.mhcflurry
-- python313Packages.mhcflurry.dist
-- python314Packages.mhcflurry
-- python314Packages.mhcflurry.dist
+- dnsviz
+- dnsviz.dist
+- python312Packages.debianbts
+- python312Packages.debianbts.dist
+- python312Packages.m2crypto
+- python312Packages.m2crypto.dist
+- python312Packages.pysimplesoap
+- python312Packages.pysimplesoap.dist
+- python313Packages.debianbts
+- python313Packages.debianbts.dist
+- python313Packages.m2crypto
+- python313Packages.m2crypto.dist
+- python313Packages.pysimplesoap
+- python313Packages.pysimplesoap.dist
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 14 packages built:
 
-- python313Packages.mhcflurry
-- python313Packages.mhcflurry.dist
-- python314Packages.mhcflurry
-- python314Packages.mhcflurry.dist
+- dnsviz
+- dnsviz.dist
+- python312Packages.debianbts
+- python312Packages.debianbts.dist
+- python312Packages.m2crypto
+- python312Packages.m2crypto.dist
+- python312Packages.pysimplesoap
+- python312Packages.pysimplesoap.dist
+- python313Packages.debianbts
+- python313Packages.debianbts.dist
+- python313Packages.m2crypto
+- python313Packages.m2crypto.dist
+- python313Packages.pysimplesoap
+- python313Packages.pysimplesoap.dist
