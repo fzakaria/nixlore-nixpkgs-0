@@ -1,90 +1,46 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "haskelious" <haskelious@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firebird_5: init at 5.0.4
+Subject: [PATCH 0/1] github-copilot-cli: 1.0.26 -> 1.0.32
 Date: Sun, 19 Apr 2026 18:39:39 +0000
-Message-ID: <511515.patch.64984288bc49@nixpkgs.nixlore.dev>
-In-Reply-To: <511515@nixpkgs.nixlore.dev>
-References: <511515@nixpkgs.nixlore.dev>
+Message-ID: <511516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511515/commits/64984288bc490d8ddffd8cbf3a91943b9c50e227
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511516
+X-GitHub-Login: haskelious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having strictDeps and __structuredAttrs set to true is now required by
-nixpkgs-vet for new packages. Setting this for all packages for less
-hastle.
----
- pkgs/servers/firebird/default.nix | 33 ++++++++++++++++++++++++++++++-
- pkgs/top-level/all-packages.nix   |  1 +
- 2 files changed, 33 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
-index f8d890d22297..e90ec51768f9 100644
---- a/pkgs/servers/firebird/default.nix
-+++ b/pkgs/servers/firebird/default.nix
-@@ -5,6 +5,7 @@
-   fetchDebianPatch,
-   libedit,
-   autoreconfHook,
-+  cmake,
-   zlib,
-   unzip,
-   libtommath,
-@@ -48,6 +49,9 @@ let
- 
-     enableParallelBuilding = true;
- 
-+    __structuredAttrs = true;
-+    strictDeps = true;
-+
-     installPhase = ''
-       runHook preInstall
-       mkdir -p $out
-@@ -113,5 +117,32 @@ rec {
-     }
-   );
- 
--  firebird = firebird_4;
-+  firebird_5 = stdenv.mkDerivation (
-+    base
-+    // rec {
-+      version = "5.0.4";
-+
-+      src = fetchFromGitHub {
-+        owner = "FirebirdSQL";
-+        repo = "firebird";
-+        rev = "v${version}";
-+        hash = "sha256-wAiOyCVS7fjVqrDlJJwDFxw5ZD5spnXlYKCAQ8gctHI=";
-+      };
-+
-+      # CMake is just used for libcds
-+      dontUseCmakeConfigure = true;
-+
-+      nativeBuildInputs = base.nativeBuildInputs ++ [
-+        cmake
-+        unzip
-+      ];
-+      buildInputs = base.buildInputs ++ [
-+        zlib
-+        libtommath
-+        libtomcrypt
-+      ];
-+    }
-+  );
-+
-+  firebird = firebird_5;
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4e6cc40f54d9..48ca4b76b64b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8009,6 +8009,7 @@ with pkgs;
-   dovecot_pigeonhole_2_4 = dovecot_pigeonhole;
- 
-   inherit (callPackages ../servers/firebird { })
-+    firebird_5
-     firebird_4
-     firebird_3
-     firebird
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511516
+base-commit: 49a0ef7d32d08e494c7e2b4fa188ccd98acca58a
