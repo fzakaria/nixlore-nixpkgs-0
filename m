@@ -1,15 +1,15 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megabasterd: 8.22 -> 8.23
-Date: Sun, 19 Apr 2026 19:53:04 +0000
-Message-ID: <511532.c4276691530@nixpkgs.nixlore.dev>
-In-Reply-To: <511532@nixpkgs.nixlore.dev>
-References: <511532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iocx: init at 0.6.0
+Date: Sun, 19 Apr 2026 19:53:21 +0000
+Message-ID: <511113.merged.1776628401@nixpkgs.nixlore.dev>
+In-Reply-To: <511113@nixpkgs.nixlore.dev>
+References: <511113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511532#issuecomment-4276691530
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511113
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 258e3684f31e97006f877ccf2987eb2e55f041a3.
