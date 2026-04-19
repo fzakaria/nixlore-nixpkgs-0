@@ -1,27 +1,28 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixpkgs-plugin-update: prefer release tags by default
-Date: Sun, 19 Apr 2026 08:51:38 +0000
-Message-ID: <510468.rc3106536951@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2026 08:58:09 +0000
+Message-ID: <510468.rc3106544071@nixpkgs.nixlore.dev>
 In-Reply-To: <510468.patch.8f9d7e5e8bbd@nixpkgs.nixlore.dev>
 References: <510468@nixpkgs.nixlore.dev> <510468.patch.8f9d7e5e8bbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468#discussion_r3106536951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468#discussion_r3106544071
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-> @@ -273,48 +328,58 @@ def _execute_graphql(self, query: str, variables: dict) -> dict:
+> @@ -326,72 +391,46 @@ def get_latest_tag(self) -> str | None:
 > [...]
-> -        if "committedDate" in target:
-> -            commit_date_str = target["committedDate"]
-> -        elif "target" in target and "committedDate" in target["target"]:
-> -            commit_date_str = target["target"]["committedDate"]
-> +    @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
-> +    def _get_recent_tags_from_atom(self) -> list[str]:
-> +        tags_url = self.url("tags.atom")
-> +        tags_req = make_request(tags_url, self.token)
+>  
+>              if "errors" in data:
+> +                if any(
+> +                    error.get("code") == "graphql_rate_limit"
+> +                    or error.get("type") == "RATE_LIMIT"
+> +                    for error in data["errors"]
+> +                ):
+> +                    type(self).graphql_available = False
 
-You know that ATOM XML API is an undocumented and probably deprecated API, right?
+This is not thread-safe
+https://stackoverflow.com/a/1073230/22235705
