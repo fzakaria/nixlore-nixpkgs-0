@@ -1,47 +1,37 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] alttab: 1.7.1 -> 1.8.0; xdotool: enable on darwin
-Date: Sun, 19 Apr 2026 00:00:15 +0000
-Message-ID: <511271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.dragonfly: mark as linux only
+Date: Sun, 19 Apr 2026 00:00:16 +0000
+Message-ID: <511271.patch.77e7e6b150ee@nixpkgs.nixlore.dev>
+In-Reply-To: <511271@nixpkgs.nixlore.dev>
+References: <511271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511271/commits/77e7e6b150ee92b4cc820ec9dcee22f5e83ce6a6
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+On darwin, it fails to install because:
 
-## Things done
+>   - pyobjc not installed
+>   - py-applescript not installed
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+These are not packaged in nixpkgs. Until someone shows up to do the
+work, let's mark the package as linux only.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511271
-base-commit: 99f0fe13bba09ed48ef760e474b3f063695b574b
+ pkgs/development/python-modules/dragonfly/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/dragonfly/default.nix b/pkgs/development/python-modules/dragonfly/default.nix
+index 5ca74c336437..ea48b805e07f 100644
+--- a/pkgs/development/python-modules/dragonfly/default.nix
++++ b/pkgs/development/python-modules/dragonfly/default.nix
+@@ -79,6 +79,7 @@ buildPythonPackage rec {
+     homepage = "https://github.com/dictation-toolbox/dragonfly";
+     changelog = "https://github.com/dictation-toolbox/dragonfly/blob/${version}/CHANGELOG.rst";
+     license = lib.licenses.lgpl3Plus;
++    platforms = lib.platforms.linux;
+     maintainers = [ ];
+   };
+ }
