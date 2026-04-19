@@ -1,59 +1,403 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] fcitx5{,-table-{other,extra},-rime,-hangul,-gtk,-m17n,-lua,-chewing,-anthy,-skk,-bamboo}: migrate to by-name
-Date: Sun, 19 Apr 2026 14:21:31 +0000
-Message-ID: <511403@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] fcitx5: migrate to by-name
+Date: Sun, 19 Apr 2026 14:21:32 +0000
+Message-ID: <511403.patch.dfba171f2eb3@nixpkgs.nixlore.dev>
+In-Reply-To: <511403@nixpkgs.nixlore.dev>
+References: <511403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511403/commits/dfba171f2eb309d36be7fba8f69883e9a1bb8e27
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request reorganizes and updates the packaging of certain `fcitx5` input method modules in the Nixpkgs repository. The main focus is on moving the `fcitx5-lua` and `fcitx5-skk` packages to a new directory structure, updating their dependencies to use more modern or consistent versions, and cleaning up their references in the package list.
-
-**Package reorganization and dependency updates:**
-
-* Moved `fcitx5-lua` and `fcitx5-skk` package definitions from `pkgs/tools/inputmethods/fcitx5/` to `pkgs/by-name/fc/`, reflecting the new directory structure for package organization.
-
-* Updated the `fcitx5-lua` package to use `lua5_3` explicitly as its Lua dependency, ensuring compatibility and consistency.
-* Updated the `fcitx5-skk` package to use `qt6Packages` (including `fcitx5-qt` and `qtbase` from Qt6) instead of the older Qt5 versions, modernizing its Qt dependencies.
-
-**Cleanup in package list:**
-
-* Removed the old references to `fcitx5-lua`, `fcitx5-skk`, and other related `fcitx5` packages from `pkgs/top-level/all-packages.nix`, as part of the migration to the new package organization.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511403
-base-commit: e0f4b84bc995c7010973e26bf0d3f9b6502949d8
+ pkgs/by-name/fc/fcitx5/package.nix         | 119 +++++++++++++++++++++
+ pkgs/by-name/fc/fcitx5/update.py           |  51 +++++++++
+ pkgs/tools/inputmethods/fcitx5/default.nix | 119 ---------------------
+ pkgs/tools/inputmethods/fcitx5/update.py   |  51 ---------
+ pkgs/top-level/all-packages.nix            |   2 -
+ 5 files changed, 170 insertions(+), 172 deletions(-)
+ create mode 100644 pkgs/by-name/fc/fcitx5/package.nix
+ create mode 100755 pkgs/by-name/fc/fcitx5/update.py
+ delete mode 100644 pkgs/tools/inputmethods/fcitx5/default.nix
+ delete mode 100755 pkgs/tools/inputmethods/fcitx5/update.py
+
+diff --git a/pkgs/by-name/fc/fcitx5/package.nix b/pkgs/by-name/fc/fcitx5/package.nix
+new file mode 100644
+index 000000000000..42123c74edcc
+--- /dev/null
++++ b/pkgs/by-name/fc/fcitx5/package.nix
+@@ -0,0 +1,119 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  fetchFromGitHub,
++  pkg-config,
++  buildPackages,
++  cmake,
++  extra-cmake-modules,
++  wayland-scanner,
++  cairo,
++  pango,
++  expat,
++  fribidi,
++  wayland,
++  systemd,
++  wayland-protocols,
++  nlohmann_json,
++  isocodes,
++  xkeyboard_config,
++  enchant,
++  gdk-pixbuf,
++  libGL,
++  libuuid,
++  libselinux,
++  libxdmcp,
++  libsepol,
++  libxkbcommon,
++  libthai,
++  libdatrie,
++  libxcb-keysyms,
++  libxcb-util,
++  libxcb-wm,
++  xcb-imdkit,
++  libxkbfile,
++  nixosTests,
++  gettext,
++}:
++let
++  enDictVer = "20121020";
++  enDict = fetchurl {
++    url = "https://download.fcitx-im.org/data/en_dict-${enDictVer}.tar.gz";
++    hash = "sha256-xEpdeEeSXuqeTS0EdI1ELNKN2SmaC1cu99kerE9abOs=";
++  };
++in
++stdenv.mkDerivation rec {
++  pname = "fcitx5";
++  version = "5.1.19";
++
++  src = fetchFromGitHub {
++    owner = "fcitx";
++    repo = pname;
++    rev = version;
++    hash = "sha256-ZsGRVuUpWIJnsSqcAQcerxvwWIRaGdAO2FM1k3D3g0M=";
++    fetchSubmodules = true;
++  };
++
++  prePatch = ''
++    ln -s ${enDict} src/modules/spell/$(stripHash ${enDict})
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++    pkg-config
++    wayland-scanner
++    gettext
++  ];
++
++  buildInputs = [
++    expat
++    isocodes
++    cairo
++    enchant
++    pango
++    libthai
++    libdatrie
++    fribidi
++    systemd
++    gdk-pixbuf
++    wayland
++    wayland-protocols
++    nlohmann_json
++    libGL
++    libuuid
++    libselinux
++    libsepol
++    libxdmcp
++    libxkbcommon
++    libxcb-util
++    libxcb-wm
++    libxcb-keysyms
++    xcb-imdkit
++    xkeyboard_config
++    libxkbfile
++  ];
++
++  cmakeFlags = lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    (lib.cmakeFeature "CMAKE_CROSSCOMPILING_EMULATOR" (stdenv.hostPlatform.emulator buildPackages))
++  ];
++
++  strictDeps = true;
++
++  passthru = {
++    updateScript = ./update.py;
++    tests = {
++      inherit (nixosTests) fcitx5;
++    };
++  };
++
++  meta = {
++    description = "Next generation of fcitx";
++    homepage = "https://github.com/fcitx/fcitx5";
++    license = lib.licenses.lgpl21Plus;
++    mainProgram = "fcitx5";
++    maintainers = with lib.maintainers; [ poscat ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/by-name/fc/fcitx5/update.py b/pkgs/by-name/fc/fcitx5/update.py
+new file mode 100755
+index 000000000000..74c0a8311603
+--- /dev/null
++++ b/pkgs/by-name/fc/fcitx5/update.py
+@@ -0,0 +1,51 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i python3 -p nix-update python3Packages.requests
++
++import requests
++import subprocess
++
++REPOS = [
++        ( "fcitx", "libime" ),
++        ( "fcitx", "xcb-imdkit"),
++
++        ( "fcitx", "fcitx5" ),
++        ( "fcitx", "fcitx5-anthy" ),
++        ( "fcitx", "fcitx5-chewing" ),
++        ( "fcitx", "fcitx5-chinese-addons" ),
++        ( "fcitx", "fcitx5-configtool" ),
++        ( "fcitx", "fcitx5-gtk" ),
++        ( "fcitx", "fcitx5-hangul" ),
++        ( "fcitx", "fcitx5-lua" ),
++        ( "fcitx", "fcitx5-m17n" ),
++        ( "fcitx", "fcitx5-qt" ),
++        ( "fcitx", "fcitx5-rime" ),
++        ( "fcitx", "fcitx5-skk" ),
++        ( "fcitx", "fcitx5-table-extra" ),
++        ( "fcitx", "fcitx5-table-other" ),
++        ( "fcitx", "fcitx5-unikey" ),
++        ( "fcitx", "fcitx5-unikey" ),
++
++        ( "ray2501", "fcitx5-array" )
++        ]
++
++QT_REPOS = [
++        "fcitx5-chinese-addons",
++        "fcitx5-configtool",
++        "fcitx5-qt",
++        "fcitx5-unikey",
++        ]
++
++def get_latest_tag(repo, owner):
++    r = requests.get('https://api.github.com/repos/{}/{}/tags'.format(owner,repo))
++    return r.json()[0].get("name")
++
++def main():
++    for (owner, repo) in REPOS:
++        rev = get_latest_tag(repo, owner)
++        if repo in QT_REPOS:
++            subprocess.run(["nix-update", "--commit", "--version", rev, "qt6Packages.{}".format(repo)])
++        else:
++            subprocess.run(["nix-update", "--commit", "--version", rev, repo])
++
++if __name__ == "__main__":
++    main ()
+diff --git a/pkgs/tools/inputmethods/fcitx5/default.nix b/pkgs/tools/inputmethods/fcitx5/default.nix
+deleted file mode 100644
+index 42123c74edcc..000000000000
+--- a/pkgs/tools/inputmethods/fcitx5/default.nix
++++ /dev/null
+@@ -1,119 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  fetchFromGitHub,
+-  pkg-config,
+-  buildPackages,
+-  cmake,
+-  extra-cmake-modules,
+-  wayland-scanner,
+-  cairo,
+-  pango,
+-  expat,
+-  fribidi,
+-  wayland,
+-  systemd,
+-  wayland-protocols,
+-  nlohmann_json,
+-  isocodes,
+-  xkeyboard_config,
+-  enchant,
+-  gdk-pixbuf,
+-  libGL,
+-  libuuid,
+-  libselinux,
+-  libxdmcp,
+-  libsepol,
+-  libxkbcommon,
+-  libthai,
+-  libdatrie,
+-  libxcb-keysyms,
+-  libxcb-util,
+-  libxcb-wm,
+-  xcb-imdkit,
+-  libxkbfile,
+-  nixosTests,
+-  gettext,
+-}:
+-let
+-  enDictVer = "20121020";
+-  enDict = fetchurl {
+-    url = "https://download.fcitx-im.org/data/en_dict-${enDictVer}.tar.gz";
+-    hash = "sha256-xEpdeEeSXuqeTS0EdI1ELNKN2SmaC1cu99kerE9abOs=";
+-  };
+-in
+-stdenv.mkDerivation rec {
+-  pname = "fcitx5";
+-  version = "5.1.19";
+-
+-  src = fetchFromGitHub {
+-    owner = "fcitx";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-ZsGRVuUpWIJnsSqcAQcerxvwWIRaGdAO2FM1k3D3g0M=";
+-    fetchSubmodules = true;
+-  };
+-
+-  prePatch = ''
+-    ln -s ${enDict} src/modules/spell/$(stripHash ${enDict})
+-  '';
+-
+-  nativeBuildInputs = [
+-    cmake
+-    extra-cmake-modules
+-    pkg-config
+-    wayland-scanner
+-    gettext
+-  ];
+-
+-  buildInputs = [
+-    expat
+-    isocodes
+-    cairo
+-    enchant
+-    pango
+-    libthai
+-    libdatrie
+-    fribidi
+-    systemd
+-    gdk-pixbuf
+-    wayland
+-    wayland-protocols
+-    nlohmann_json
+-    libGL
+-    libuuid
+-    libselinux
+-    libsepol
+-    libxdmcp
+-    libxkbcommon
+-    libxcb-util
+-    libxcb-wm
+-    libxcb-keysyms
+-    xcb-imdkit
+-    xkeyboard_config
+-    libxkbfile
+-  ];
+-
+-  cmakeFlags = lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+-    (lib.cmakeFeature "CMAKE_CROSSCOMPILING_EMULATOR" (stdenv.hostPlatform.emulator buildPackages))
+-  ];
+-
+-  strictDeps = true;
+-
+-  passthru = {
+-    updateScript = ./update.py;
+-    tests = {
+-      inherit (nixosTests) fcitx5;
+-    };
+-  };
+-
+-  meta = {
+-    description = "Next generation of fcitx";
+-    homepage = "https://github.com/fcitx/fcitx5";
+-    license = lib.licenses.lgpl21Plus;
+-    mainProgram = "fcitx5";
+-    maintainers = with lib.maintainers; [ poscat ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/tools/inputmethods/fcitx5/update.py b/pkgs/tools/inputmethods/fcitx5/update.py
+deleted file mode 100755
+index 74c0a8311603..000000000000
+--- a/pkgs/tools/inputmethods/fcitx5/update.py
++++ /dev/null
+@@ -1,51 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i python3 -p nix-update python3Packages.requests
+-
+-import requests
+-import subprocess
+-
+-REPOS = [
+-        ( "fcitx", "libime" ),
+-        ( "fcitx", "xcb-imdkit"),
+-
+-        ( "fcitx", "fcitx5" ),
+-        ( "fcitx", "fcitx5-anthy" ),
+-        ( "fcitx", "fcitx5-chewing" ),
+-        ( "fcitx", "fcitx5-chinese-addons" ),
+-        ( "fcitx", "fcitx5-configtool" ),
+-        ( "fcitx", "fcitx5-gtk" ),
+-        ( "fcitx", "fcitx5-hangul" ),
+-        ( "fcitx", "fcitx5-lua" ),
+-        ( "fcitx", "fcitx5-m17n" ),
+-        ( "fcitx", "fcitx5-qt" ),
+-        ( "fcitx", "fcitx5-rime" ),
+-        ( "fcitx", "fcitx5-skk" ),
+-        ( "fcitx", "fcitx5-table-extra" ),
+-        ( "fcitx", "fcitx5-table-other" ),
+-        ( "fcitx", "fcitx5-unikey" ),
+-        ( "fcitx", "fcitx5-unikey" ),
+-
+-        ( "ray2501", "fcitx5-array" )
+-        ]
+-
+-QT_REPOS = [
+-        "fcitx5-chinese-addons",
+-        "fcitx5-configtool",
+-        "fcitx5-qt",
+-        "fcitx5-unikey",
+-        ]
+-
+-def get_latest_tag(repo, owner):
+-    r = requests.get('https://api.github.com/repos/{}/{}/tags'.format(owner,repo))
+-    return r.json()[0].get("name")
+-
+-def main():
+-    for (owner, repo) in REPOS:
+-        rev = get_latest_tag(repo, owner)
+-        if repo in QT_REPOS:
+-            subprocess.run(["nix-update", "--commit", "--version", rev, "qt6Packages.{}".format(repo)])
+-        else:
+-            subprocess.run(["nix-update", "--commit", "--version", rev, repo])
+-
+-if __name__ == "__main__":
+-    main ()
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 17e4c27dcc3a..95e96b743e92 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2258,8 +2258,6 @@ with pkgs;
+ 
+   chewing-editor = libsForQt5.callPackage ../applications/misc/chewing-editor { };
+ 
+-  fcitx5 = callPackage ../tools/inputmethods/fcitx5 { };
+-
+   fcitx5-bamboo = callPackage ../tools/inputmethods/fcitx5/fcitx5-bamboo.nix { };
+ 
+   fcitx5-skk = qt6Packages.callPackage ../tools/inputmethods/fcitx5/fcitx5-skk.nix { };
