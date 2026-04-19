@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sgdboop: add updateScript, 1.3.1 -> 1.3.2
-Date: Sun, 19 Apr 2026 18:49:35 +0000
-Message-ID: <508741.merged.1776624575@nixpkgs.nixlore.dev>
-In-Reply-To: <508741@nixpkgs.nixlore.dev>
-References: <508741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/open-webui: fix env configuration url
+Date: Sun, 19 Apr 2026 21:02:37 +0000
+Message-ID: <508961.c4276812888@nixpkgs.nixlore.dev>
+In-Reply-To: <508961@nixpkgs.nixlore.dev>
+References: <508961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508741
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508961#issuecomment-4276812888
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56c3f39a6ba6252bf7940520173f07b20d3631c7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6767
