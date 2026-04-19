@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] automatic-timezoned: 2.0.125 -> 2.0.126
-Date: Sun, 19 Apr 2026 16:57:14 +0000
-Message-ID: <511492.patch.976be401533f@nixpkgs.nixlore.dev>
-In-Reply-To: <511492@nixpkgs.nixlore.dev>
-References: <511492@nixpkgs.nixlore.dev>
+Subject: Re: Dolibarr: OS Command Injection (RCE) via MAIN_ODT_AS_PDF configuration
+Date: Sun, 19 Apr 2026 16:59:42 +0000
+Message-ID: <511423.c4276385241@nixpkgs.nixlore.dev>
+In-Reply-To: <511423@nixpkgs.nixlore.dev>
+References: <511423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511492/commits/976be401533f2e37b5d2d659b8aa307e87c813aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511423#issuecomment-4276385241
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/automatic-timezoned/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> [@GaetanLepage](https://github.com/GaetanLepage) do you think we can backport 23.0 to 25.11?
 
-diff --git a/pkgs/by-name/au/automatic-timezoned/package.nix b/pkgs/by-name/au/automatic-timezoned/package.nix
-index 72942ef3ebcd..a9a0557fbcdc 100644
---- a/pkgs/by-name/au/automatic-timezoned/package.nix
-+++ b/pkgs/by-name/au/automatic-timezoned/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "automatic-timezoned";
--  version = "2.0.125";
-+  version = "2.0.126";
- 
-   src = fetchFromGitHub {
-     owner = "maxbrunet";
-     repo = "automatic-timezoned";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-YYI0ISLaOcKZu2AFf08DmriApTLKdUUgLF5AhEhGf04=";
-+    sha256 = "sha256-e6r8XfzwIdcGlQwN64bfSQ481b1ViLI+9jTxUYNsA3w=";
-   };
- 
--  cargoHash = "sha256-jhsW33xDTDBDi2ySSwePjjNmIFKKm6ZnP5xklvB4+Iw=";
-+  cargoHash = "sha256-0iUBZXybkK6y19RsZXSibcSRh4jEYwSSYUDyCI3ihOc=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+In theory, we cannot bump packages to new major versions on the stable releases. I'm not sure if there is an exception for security fixes.
+
+Also, `dolibarr` is already marked as insecure on 25.11: https://github.com/NixOS/nixpkgs/pull/510438.
