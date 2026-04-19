@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii: 6.4.22 -> 6.5.8
-Date: Sun, 19 Apr 2026 01:49:31 +0000
-Message-ID: <497381.closed.1776563371@nixpkgs.nixlore.dev>
-In-Reply-To: <497381@nixpkgs.nixlore.dev>
-References: <497381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semtools: 1.2.0 -> 3.0.1
+Date: Sun, 19 Apr 2026 17:27:10 +0000
+Message-ID: <497326.merged.1776619630@nixpkgs.nixlore.dev>
+In-Reply-To: <497326@nixpkgs.nixlore.dev>
+References: <497326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497381
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497326
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 87e33a583f42c72e2239e67cfbc3f13f22f57449.
