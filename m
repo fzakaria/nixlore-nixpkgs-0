@@ -1,12 +1,12 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixpkgs-plugin-update: prefer release tags by default
-Date: Sun, 19 Apr 2026 15:04:41 +0000
-Message-ID: <510468.rc3107025162@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2026 15:19:29 +0000
+Message-ID: <510468.rc3107044112@nixpkgs.nixlore.dev>
 In-Reply-To: <510468.rc3106536951@nixpkgs.nixlore.dev>
 References: <510468@nixpkgs.nixlore.dev> <510468.rc3106536951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468#discussion_r3107025162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468#discussion_r3107044112
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        tags_url = self.url("tags.atom")
 > +        tags_req = make_request(tags_url, self.token)
 
-Undocumented, yes. Deprecated, I couldn't find anything about that. 
-
-This is just related to the headache of performance / accuracy in our fetching of the correct latest tag for a repo. It is seemingly much harder than it should be based on what GitHub provides for REST API surface that doesn't return results by commit/tag date. 
-
-This was a way to avoid expensive git cloning and multiple API requests per package, etc. 
-
-I guess it's what's more important, at this time, the undocument but performant route or the expensive but documented route.
+This is also just a degraded path fallback to ensure that the updater can work when hitting auth errors / rate limiting. The normal path is going to use the GraphQL endpoint for tags by commit date.
