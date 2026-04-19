@@ -1,41 +1,34 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deltachat-desktop: 2.49.0 -> 2.49.1
-Date: Sun, 19 Apr 2026 18:27:28 +0000
-Message-ID: <511512.patch.fa662f5028af@nixpkgs.nixlore.dev>
-In-Reply-To: <511512@nixpkgs.nixlore.dev>
-References: <511512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: Add extra required features
+Date: Sun, 19 Apr 2026 18:28:02 +0000
+Message-ID: <511413.rc3107300672@nixpkgs.nixlore.dev>
+In-Reply-To: <511413.patch.1ecef5cad6dd@nixpkgs.nixlore.dev>
+References: <511413@nixpkgs.nixlore.dev> <511413.patch.1ecef5cad6dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511512/commits/fa662f5028afc7d1b1ca0935dfbc8bd65bc07c03
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511413#discussion_r3107300672
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/deltachat/deltachat-desktop/compare/v2.49.0...v2.49.1
+> diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
+> @@ -28,9 +29,59 @@ let
+> [...]
+> +        type = types.bool;
+> +        default = isLinux;
+> +        defaultText = lib.literalMD "`true` if built for Linux.";
+> +      };
+> +      apple-virt = mkOption {
+> +        type = types.bool;
+> +        default = isDarwin;
+> +        defaultText = lib.literalMD "`true` if built for Darwin.";
 
-Changelog: https://github.com/deltachat/deltachat-desktop/blob/v2.49.1/CHANGELOG.md
----
- pkgs/by-name/de/deltachat-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/de/deltachat-desktop/package.nix b/pkgs/by-name/de/deltachat-desktop/package.nix
-index 29c9dd126ad6..5f49439667de 100644
---- a/pkgs/by-name/de/deltachat-desktop/package.nix
-+++ b/pkgs/by-name/de/deltachat-desktop/package.nix
-@@ -38,13 +38,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "deltachat-desktop";
--  version = "2.49.0";
-+  version = "2.49.1";
- 
-   src = fetchFromGitHub {
-     owner = "deltachat";
-     repo = "deltachat-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8LMSMLS908uOv8muQKPKAHNDZBBKKZtyYJAT9QJdI4k=";
-+    hash = "sha256-JTbhKOTtPNlromdOsdekw6hhuE4gRwm1QB+5qaKy53o=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+```suggestion
+        defaultText = lib.literalMD "`true` if built to run on Linux.";
+      };
+      apple-virt = mkOption {
+        type = types.bool;
+        default = isDarwin;
+        defaultText = lib.literalMD "`true` if built to run on Darwin.";
+```
