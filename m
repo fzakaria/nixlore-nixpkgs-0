@@ -1,41 +1,52 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] maintainers/haskell/test-configuration.nix: disallow aliases
-Date: Sun, 19 Apr 2026 21:10:02 +0000
-Message-ID: <511554.patch.d341aa8d6d2f@nixpkgs.nixlore.dev>
-In-Reply-To: <511554@nixpkgs.nixlore.dev>
-References: <511554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fvwm3: pin autoconf at 2.69
+Date: Sun, 19 Apr 2026 21:10:04 +0000
+Message-ID: <511555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511554/commits/d341aa8d6d2f9695e77a6f7ef0687e442d61eab6
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511555
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise eval on -common.nix fails due to ghcup at the moment.
----
- maintainers/scripts/haskell/test-configurations.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Hydra: [326560110](https://hydra.nixos.org/build/326560110/log)
 
-diff --git a/maintainers/scripts/haskell/test-configurations.nix b/maintainers/scripts/haskell/test-configurations.nix
-index 49d2459c87fe..056caea2a60c 100644
---- a/maintainers/scripts/haskell/test-configurations.nix
-+++ b/maintainers/scripts/haskell/test-configurations.nix
-@@ -6,7 +6,7 @@
-   and builds all derivations (or at least a reasonable subset) affected by
-   these overrides.
- 
--  By default, it checks `configuration-{common,nix,ghc-9.8.x}.nix`. You can
-+  By default, it checks `configuration-{common,nix,ghc-9.10.x}.nix`. You can
-   invoke it like this:
- 
-     nix-build maintainers/scripts/haskell/test-configurations.nix --keep-going
-@@ -55,6 +55,8 @@
-   nixpkgsPath ? ../../..,
-   config ? {
-     allowBroken = true;
-+    # TODO(@sternenseemann): better way to workaround throw-ing aliases?
-+    allowAliases = false;
-   },
-   skipEvalErrors ? true,
-   skipBinaryGHCs ? true,
+Build fails (on Darwin, at least) with autoconf 2.73
+
+Tracking: #511329
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511555
+base-commit: 5affd239b822c36a4f68c6a1d96e40707e48a00c
