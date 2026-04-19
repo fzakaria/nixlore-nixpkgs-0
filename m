@@ -1,19 +1,17 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m8c: 1.7.10 -> 2.2.3
-Date: Sun, 19 Apr 2026 03:39:51 +0000
-Message-ID: <510664.r4135429610@nixpkgs.nixlore.dev>
-In-Reply-To: <510664@nixpkgs.nixlore.dev>
-References: <510664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acpica-tools: Add changelog link
+Date: Sun, 19 Apr 2026 04:17:00 +0000
+Message-ID: <510961.r4135461133@nixpkgs.nixlore.dev>
+In-Reply-To: <510961@nixpkgs.nixlore.dev>
+References: <510961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510664#pullrequestreview-4135429610
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510961#pullrequestreview-4135461133
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-👍
-
-Reviewed-by: mrtnvgr <mrtnvgr@users.noreply.github.com>
+Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
