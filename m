@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] optiland: init at 0.6.0
-Date: Sun, 19 Apr 2026 12:41:21 +0000
-Message-ID: <509199.c4275920602@nixpkgs.nixlore.dev>
-In-Reply-To: <509199@nixpkgs.nixlore.dev>
-References: <509199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] polyml: drop old versions, migrate to by-name and various fixes.
+Date: Sun, 19 Apr 2026 13:12:13 +0000
+Message-ID: <509550.c4275973352@nixpkgs.nixlore.dev>
+In-Reply-To: <509550@nixpkgs.nixlore.dev>
+References: <509550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509199#issuecomment-4275920602
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509550#issuecomment-4275973352
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for the following comment of mine to be addressed:
-
-- https://github.com/optiland/optiland/pull/564#pullrequestreview-4135950032
+Thank you – I am no longer actually maintaining it because I only used it for uni. Feel free to remove me and add yourself if you are interested
