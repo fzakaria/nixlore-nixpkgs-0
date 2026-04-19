@@ -1,19 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ld64: 954.16 -> 956.6
-Date: Sun, 19 Apr 2026 12:59:04 +0000
-Message-ID: <510469.r4135979252@nixpkgs.nixlore.dev>
-In-Reply-To: <510469@nixpkgs.nixlore.dev>
-References: <510469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hdf5{,_1_10,-{mpi,cpp,fortran{,-mpi},threadsafe}}: migrate to by-name, cleanup optional, optionals in hdf5
+Date: Sun, 19 Apr 2026 13:07:04 +0000
+Message-ID: <510302.r4135975985@nixpkgs.nixlore.dev>
+In-Reply-To: <510302@nixpkgs.nixlore.dev>
+References: <510302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510469#pullrequestreview-4135979252
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510302#pullrequestreview-4135975985
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looks good, if we keep this 0 rebuilds I think we can merge this before: 
 
-LGTM if it builds.
-
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+- #509836
