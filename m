@@ -1,29 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xrdp: Heap buffer overflow in EGFX channel
-Date: Sun, 19 Apr 2026 15:26:01 +0000
-Message-ID: <511451@nixpkgs.nixlore.dev>
+Subject: libgphoto2 has memory leak in ptp_unpack_Sony_DPD() secondary enumeration list in ptp-pack.c
+Date: Sun, 19 Apr 2026 15:26:03 +0000
+Message-ID: <511452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511452
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-35512](https://nvd.nist.gov/vuln/detail/CVE-2026-35512)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1182)
-- affected package maintainers: cc @chvp, @lucasew
+- [CVE-2026-40336](https://nvd.nist.gov/vuln/detail/CVE-2026-40336)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1183)
+- affected package maintainers: cc @jcumming
 
 ## Description
 
-xrdp is an open source RDP server. Versions through 0.10.5 have a heap-based buffer overflow in the EGFX (graphics dynamic virtual channel) implementation due to insufficient validation of client-controlled size parameters, allowing an out-of-bounds write via crafted PDUs. Pre-authentication exploitation can crash the process, while post-authentication exploitation may achieve remote code execution. This issue has been fixed in version 0.10.6. If users are unable to immediately update, they should run xrdp as a non-privileged user (default since 0.10.2) to limit the impact of successful exploitation.
+libgphoto2 is a camera access and control library. Versions up to and including 2.5.33 have a memory leak in `ptp_unpack_Sony_DPD()` in `camlibs/ptp2/ptp-pack.c` (lines 884–885). When processing a secondary enumeration list (introduced in 2024+ Sony cameras), the function overwrites dpd->FORM.Enum.SupportedValue with a new calloc() without freeing the previous allocation from line 857. The original array and any string values it contains are leaked on every property descriptor parse. Commit 404ff02c75f3cb280196fc260a63c4d26cf1a8f6 fixes the issue.
 
 ## References
 
-- [https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-jg6p-7fg8-9hh6](https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-jg6p-7fg8-9hh6) (`x_refsource_CONFIRM`)
+- [https://github.com/gphoto/libgphoto2/security/advisories/GHSA-g8xw-p5wj-mrxv](https://github.com/gphoto/libgphoto2/security/advisories/GHSA-g8xw-p5wj-mrxv) (`x_refsource_CONFIRM`)
+- [https://github.com/gphoto/libgphoto2/commit/404ff02c75f3cb280196fc260a63c4d26cf1a8f6](https://github.com/gphoto/libgphoto2/commit/404ff02c75f3cb280196fc260a63c4d26cf1a8f6) (`x_refsource_MISC`)
+
+**2.4 LOW** | CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L
+- CVSS version: 3.1
+- Attack Vector (AV): Physical (P)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
 
 Affected packages
-- `xrdp` (0.10.4.1@nixos-25.11, 0.10.4.1@nixos-unstable)
+- `libgphoto2` (2.5.32@nixos-25.11, 2.5.33@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/511451
+GitHub: https://github.com/NixOS/nixpkgs/issues/511452
