@@ -1,41 +1,29 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libgphoto2 has an OOB Read in ptp_unpack_EOS_FocusInfoEx
-Date: Sun, 19 Apr 2026 15:25:00 +0000
-Message-ID: <511435@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?xrdp:_RDP_MAC_signature_(dataSignature)_never_verified_on_recei?= =?utf-8?q?ve_=E2=80=94_integrity_bypass_in_non-TLS_mode?=
+Date: Sun, 19 Apr 2026 15:25:07 +0000
+Message-ID: <511436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511436
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-40341](https://nvd.nist.gov/vuln/detail/CVE-2026-40341)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1166)
-- affected package maintainers: cc @jcumming
+- [CVE-2026-32105](https://nvd.nist.gov/vuln/detail/CVE-2026-32105)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1167)
+- affected package maintainers: cc @chvp, @lucasew
 
 ## Description
 
-libgphoto2 is a camera access and control library. In versions up to and including 2.5.33, an out of bound read in ptp_unpack_EOS_FocusInfoEx could be used to crash libgphoto2 when processing input from untrusted USB devices. Commit c385b34af260595dfbb5f9329526be5158985987 contains a patch. No known workarounds are available.
+xrdp is an open source RDP server. In versions through 0.10.5, xrdp does not implement verification for the Message Authentication Code (MAC) signature of encrypted RDP packets when using the "Classic RDP Security" layer. While the sender correctly generates signatures, the receiving logic lacks the necessary implementation to validate the 8-byte integrity signature, causing it to be silently ignored. An unauthenticated attacker with man-in-the-middle (MITM) capabilities can exploit this missing check to modify encrypted traffic in transit without detection. It does not affect connections where the TLS security layer is enforced. This issue has been fixed in version 0.10.6. If users are unable to immediately upgrade, they should configure xrdp.ini to enforce TLS security (security_layer=tls) to ensure end-to-end integrity.
 
 ## References
 
-- [https://github.com/gphoto/libgphoto2/security/advisories/GHSA-vjx3-gjp6-r2g2](https://github.com/gphoto/libgphoto2/security/advisories/GHSA-vjx3-gjp6-r2g2) (`x_refsource_CONFIRM`)
-- [https://github.com/gphoto/libgphoto2/commit/c385b34af260595dfbb5f9329526be5158985987](https://github.com/gphoto/libgphoto2/commit/c385b34af260595dfbb5f9329526be5158985987) (`x_refsource_MISC`)
-
-**3.5 LOW** | CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L
-- CVSS version: 3.1
-- Attack Vector (AV): Physical (P)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): None (N)
-- Availability (A): Low (L)
+- [https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-j2jm-c596-c5q3](https://github.com/neutrinolabs/xrdp/security/advisories/GHSA-j2jm-c596-c5q3) (`x_refsource_CONFIRM`)
 
 Affected packages
-- `libgphoto2` (2.5.32@nixos-25.11, 2.5.33@nixos-unstable)
+- `xrdp` (0.10.4.1@nixos-25.11, 0.10.4.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/511435
+GitHub: https://github.com/NixOS/nixpkgs/issues/511436
