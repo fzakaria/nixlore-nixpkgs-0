@@ -1,15 +1,30 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.ucloud_ucloud: 1.39.3 -> 1.39.4
-Date: Sun, 19 Apr 2026 22:44:14 +0000
-Message-ID: <511576.merged.1776638654@nixpkgs.nixlore.dev>
-In-Reply-To: <511576@nixpkgs.nixlore.dev>
-References: <511576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] skypilot: 0.8.1 -> 0.12.0
+Date: Sun, 19 Apr 2026 22:44:17 +0000
+Message-ID: <511582.rc3107626678@nixpkgs.nixlore.dev>
+In-Reply-To: <511582.patch.50eed9773439@nixpkgs.nixlore.dev>
+References: <511582@nixpkgs.nixlore.dev> <511582.patch.50eed9773439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511576
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511582#discussion_r3107626678
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5481d69ee9e64bcba2b7552a7d5a3d044403feac.
+> diff --git a/pkgs/development/python-modules/types-paramiko/default.nix b/pkgs/development/python-modules/types-paramiko/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  setuptools,
+> +  cryptography,
+> +}:
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "types-paramiko";
+> +  version = "4.0.0.20250822";
+> +
+> +  pyproject = true;
+
+```suggestion
+  pyproject = true;
+  __structuredAttrs = true;
+```
