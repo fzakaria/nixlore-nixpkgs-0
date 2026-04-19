@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plexamp: 4.13.0 -> 4.13.1
-Date: Sun, 19 Apr 2026 20:58:32 +0000
-Message-ID: <511551.patch.9cce70801261@nixpkgs.nixlore.dev>
-In-Reply-To: <511551@nixpkgs.nixlore.dev>
-References: <511551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liteparse: 1.4.6 -> 1.5.2
+Date: Sun, 19 Apr 2026 20:59:38 +0000
+Message-ID: <511501.c4276807191@nixpkgs.nixlore.dev>
+In-Reply-To: <511501@nixpkgs.nixlore.dev>
+References: <511501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511551/commits/9cce70801261705d0b0951204717d69fe81a0b7c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511501#issuecomment-4276807191
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a9810905ddb83f8482c7e7c26aaf60ff7194fd3c)
----
- pkgs/by-name/pl/plexamp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pl/plexamp/package.nix b/pkgs/by-name/pl/plexamp/package.nix
-index 0c26bf0f962c..d181a287904f 100644
---- a/pkgs/by-name/pl/plexamp/package.nix
-+++ b/pkgs/by-name/pl/plexamp/package.nix
-@@ -7,12 +7,12 @@
- 
- let
-   pname = "plexamp";
--  version = "4.13.0";
-+  version = "4.13.1";
- 
-   src = fetchurl {
-     url = "https://plexamp.plex.tv/plexamp.plex.tv/desktop/Plexamp-${version}.AppImage";
-     name = "${pname}-${version}.AppImage";
--    hash = "sha512-3Blgl3t21hH6lgDe5u3vy3I/3k9b4VM1CvoZg2oashkGXSDwV8q7MATN9YjsBgWysNXwdm7nQ/yrFQ7DiRfdYg==";
-+    hash = "sha512-HgF0+ojb0wOWO1DuiifiYMb0kSiRLvvMcteC89zZ4IYOflzOw+vNKoU+eyRo1Yl6irIL/Pg32eK4xRn5wyB46g==";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
-@@ -38,7 +38,7 @@ appimageTools.wrapType2 {
-   meta = {
-     description = "Beautiful Plex music player for audiophiles, curators, and hipsters";
-     homepage = "https://plexamp.com/";
--    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/82";
-+    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/83";
-     license = lib.licenses.unfree;
-     maintainers = with lib.maintainers; [
-       killercup
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511501`
+Commit: [`9b0a3c2684f411524d9b0bcc6de23db92b327b55`](https://github.com/NixOS/nixpkgs/commit/9b0a3c2684f411524d9b0bcc6de23db92b327b55) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b0a3c2684f411524d9b0bcc6de23db92b327b55..pull/511501/head))
+Merge: [`d1123e66a69d87c7bc9369b84ce52f3aa72e1cd4`](https://github.com/NixOS/nixpkgs/commit/d1123e66a69d87c7bc9369b84ce52f3aa72e1cd4)
+
+Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/24638893901
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- liteparse
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- liteparse
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- liteparse
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- liteparse
