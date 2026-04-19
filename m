@@ -1,15 +1,15 @@
-From: "xgroleau" <xgroleau@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slint-lsp: 1.15.1 -> 1.16.0
-Date: Sun, 19 Apr 2026 20:22:02 +0000
-Message-ID: <511318.c4276741090@nixpkgs.nixlore.dev>
-In-Reply-To: <511318@nixpkgs.nixlore.dev>
-References: <511318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distgen: 2.2 -> 2.3
+Date: Sun, 19 Apr 2026 20:24:25 +0000
+Message-ID: <511379.merged.1776630265@nixpkgs.nixlore.dev>
+In-Reply-To: <511379@nixpkgs.nixlore.dev>
+References: <511379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511318#issuecomment-4276741090
-X-GitHub-Login: xgroleau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511379
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 8745a77811bb1a08f159b5bf00e89eb521d2a6a5.
