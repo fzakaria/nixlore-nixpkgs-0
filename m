@@ -1,15 +1,27 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: fix infinite recursion with overrideAttrs
-Date: Sun, 19 Apr 2026 10:42:26 +0000
-Message-ID: <511341.c4275729776@nixpkgs.nixlore.dev>
-In-Reply-To: <511341@nixpkgs.nixlore.dev>
-References: <511341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: prepare for enabling strictDeps
+Date: Sun, 19 Apr 2026 10:42:54 +0000
+Message-ID: <511229.rc3106695493@nixpkgs.nixlore.dev>
+In-Reply-To: <511229.patch.930d937647e7@nixpkgs.nixlore.dev>
+References: <511229@nixpkgs.nixlore.dev> <511229.patch.930d937647e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511341#issuecomment-4275729776
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511229#discussion_r3106695493
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-failures on aarch64 are related to lack of kvm in github action
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -631,34 +632,37 @@ builtins.intersectAttrs super {
+> [...]
+> -          pkgs.xrandr
+> -          pkgs.xdummy
+> -          pkgs.xterm
+> -          pkgs.dbus
+> -        ];
+> -      testFlags = drv.testFlags or [ ] ++ [
+> -        # TODO(@rvl): figure out why this doesn't work in Nixpkgs
+> -        "--skip=/python-dbusmock System services/"
+
+What happened to this?
