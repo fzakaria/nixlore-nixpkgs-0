@@ -1,15 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skyemu: comply with freedesktop icon specification
-Date: Fri, 17 Apr 2026 00:44:32 +0000
-Message-ID: <491528.c4264425982@nixpkgs.nixlore.dev>
-In-Reply-To: <491528@nixpkgs.nixlore.dev>
-References: <491528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aligator: 0.16.0 -> 0.18.0
+Date: Sun, 19 Apr 2026 20:38:45 +0000
+Message-ID: <491488.merged.1776631125@nixpkgs.nixlore.dev>
+In-Reply-To: <491488@nixpkgs.nixlore.dev>
+References: <491488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491528#issuecomment-4264425982
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491488
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We found a solution to this! large icons can go in $out/share/icons/ (no hicolor, no size). This is the solution we found for the 1024x1024 size icons as well
+Merged into master as fc96832d220520019f53dc77067cbdbb5cca85ed.
