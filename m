@@ -1,27 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] hdf5{,_1_10,-{mpi,cpp,fortran{,-mpi},threadsafe}}: migrate to by-name, cleanup optional, optionals in hdf5
-Date: Sun, 19 Apr 2026 12:56:15 +0000
-Message-ID: <510302.rc3106856117@nixpkgs.nixlore.dev>
-In-Reply-To: <510302.patch.b90a2eb83d2d@nixpkgs.nixlore.dev>
-References: <510302@nixpkgs.nixlore.dev> <510302.patch.b90a2eb83d2d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ld64: 954.16 -> 956.6
+Date: Sun, 19 Apr 2026 12:58:18 +0000
+Message-ID: <510469.rc3106858548@nixpkgs.nixlore.dev>
+In-Reply-To: <510469.patch.718273bab006@nixpkgs.nixlore.dev>
+References: <510469@nixpkgs.nixlore.dev> <510469.patch.718273bab006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510302#discussion_r3106856117
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510469#discussion_r3106858548
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hd/hdf5/package.nix b/pkgs/by-name/hd/hdf5/package.nix
-> @@ -91,21 +91,21 @@ stdenv.mkDerivation rec {
-> [...]
-> -  ++ lib.optional javaSupport "-DHDF5_BUILD_JAVA=ON"
-> -  ++ lib.optional usev110Api "-DDEFAULT_API_VERSION=v110"
-> -  ++ lib.optionals threadsafe [
-> +  ++ optional stdenv.hostPlatform.isDarwin "-DHDF5_BUILD_WITH_INSTALL_NAME=ON"
-> +  ++ optional cppSupport "-DHDF5_BUILD_CPP_LIB=ON"
-> +  ++ optional fortranSupport "-DHDF5_BUILD_FORTRAN=ON"
-> +  ++ optional szipSupport "-DHDF5_ENABLE_SZIP_SUPPORT=ON"
-> +  ++ optionals mpiSupport [ "-DHDF5_ENABLE_PARALLEL=ON" ]
+> diff --git a/pkgs/by-name/ld/ld64/patches/0021-Support-text-based-stubs-with-compatible-architectur.patch b/pkgs/by-name/ld/ld64/patches/0021-Support-text-based-stubs-with-compatible-architectur.patch
+> @@ -0,0 +1,35 @@
+> +From f18377dd297f669be5b9fbf10c132698f452c318 Mon Sep 17 00:00:00 2001
+> +From: Randy Eckenrode <randy@largeandhighquality.com>
+> +Date: Tue, 14 Apr 2026 21:35:22 -0400
+> +Subject: [PATCH] Support text-based stubs with compatible architectures
 
-Let's use `optional` here too.
+Does this match what e.g. LLD does?
