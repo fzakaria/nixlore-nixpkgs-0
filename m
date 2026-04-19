@@ -1,50 +1,53 @@
-From: "S0AndS0" <S0AndS0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] prettier: 3.6.2 -> 3.8.1
-Date: Sun, 19 Apr 2026 16:24:11 +0000
-Message-ID: <511482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] prettier: Update Yarn hash as part of package update
+Date: Sun, 19 Apr 2026 16:24:12 +0000
+Message-ID: <511482.patch.99f345cae542@nixpkgs.nixlore.dev>
+In-Reply-To: <511482@nixpkgs.nixlore.dev>
+References: <511482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511482/commits/99f345cae54264743c754eb8c648d0a05dd8cbf5
 X-GitHub-Login: S0AndS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For #488495
-
-Fix #490347
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Otherwise it can't build.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511482
-base-commit: d76425befadc5c5c536816f43ecc4ad919bdd4eb
+ pkgs/by-name/pr/prettier/package.nix | 3 ++-
+ pkgs/by-name/pr/prettier/update.sh   | 3 +++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
+index 66a29f0c2660..46fd67e432be 100644
+--- a/pkgs/by-name/pr/prettier/package.nix
++++ b/pkgs/by-name/pr/prettier/package.nix
+@@ -68,6 +68,7 @@ let
+         pathAbsoluteNaive -> ${pathAbsoluteNaive}
+         pathAbsoluteFallback -> ${pathAbsoluteFallback}
+       '' throw "${plugin.pname}: does not provide parse-able entry point";
++  yarnHash = "sha256-dpxzbtWyXsHS6tH6DJ9OqSsUSc+YqYeAPJYb95Qy5wQ=";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prettier";
+@@ -84,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   offlineCache = yarn-berry.fetchYarnBerryDeps {
+     inherit (finalAttrs) src missingHashes;
+-    hash = "sha256-dpxzbtWyXsHS6tH6DJ9OqSsUSc+YqYeAPJYb95Qy5wQ=";
++    hash = yarnHash;
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/pr/prettier/update.sh b/pkgs/by-name/pr/prettier/update.sh
+index 623a5a8f0d63..3013d3f75bea 100755
+--- a/pkgs/by-name/pr/prettier/update.sh
++++ b/pkgs/by-name/pr/prettier/update.sh
+@@ -45,4 +45,7 @@ update-source-version "${package}" "${latest_version}"
+ echo "Update yarn offline cache hash…"
+ nix-build --attr "${package}.src"
+ yarn-berry-fetcher missing-hashes result/yarn.lock >"${package_dir}/missing-hashes.json"
++yarn_hash="$(yarn-berry-fetcher prefetch result/yarn.lock "${package_dir}/missing-hashes.json")"
+ rm -f "${package_dir}/package.json"
++
++sed --in-place --expression='s/yarnHash = ".*"/yarnHash = "'${yarn_hash}'"/' "${package_dir}/package.nix"
