@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] authelia: 4.39.18 -> 4.39.19
-Date: Sun, 19 Apr 2026 21:14:59 +0000
-Message-ID: <511563.patch.c04cd6afd5ac@nixpkgs.nixlore.dev>
-In-Reply-To: <511563@nixpkgs.nixlore.dev>
-References: <511563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emhash: set strictDeps and __structuredAttrs
+Date: Sun, 19 Apr 2026 21:17:12 +0000
+Message-ID: <511557.c4276839590@nixpkgs.nixlore.dev>
+In-Reply-To: <511557@nixpkgs.nixlore.dev>
+References: <511557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511563/commits/c04cd6afd5ace4856cfecadb48b2678b2e818c56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511557#issuecomment-4276839590
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/authelia/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/au/authelia/sources.nix b/pkgs/by-name/au/authelia/sources.nix
-index 095d522635ad..cd9372cc2662 100644
---- a/pkgs/by-name/au/authelia/sources.nix
-+++ b/pkgs/by-name/au/authelia/sources.nix
-@@ -1,14 +1,14 @@
- { fetchFromGitHub }:
- rec {
-   pname = "authelia";
--  version = "4.39.18";
-+  version = "4.39.19";
- 
-   src = fetchFromGitHub {
-     owner = "authelia";
-     repo = "authelia";
-     rev = "v${version}";
--    hash = "sha256-IROdncF3TC1X9000jw0RGtrcFrzqRpG7g2QuLGQ/Q4k=";
-+    hash = "sha256-wMOurdgdjykFekn0Pej3meM6WSzq9tJ+kZV9sVDvRwM=";
-   };
-   vendorHash = "sha256-ZDsLRMip2B8PPZu8VxW+91FVvwC2rXzohhAZFifT26g=";
--  pnpmDepsHash = "sha256-ki/jXNT9dIno1UIcDgBcsLdiKcaiw/dwnff3t9xv07o=";
-+  pnpmDepsHash = "sha256-HMrC5V+Ak2dF1uPtbh8kgFc8kZI2FPMmZHJciWRYx9w=";
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511557`
+Commit: [`6bab5330436692c92dfbea0f78a9b1f02feb0069`](https://github.com/NixOS/nixpkgs/commit/6bab5330436692c92dfbea0f78a9b1f02feb0069) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6bab5330436692c92dfbea0f78a9b1f02feb0069..pull/511557/head))
+Merge: [`d3bb11dec72b95f8d5f64271ae7c6db48eee8b5b`](https://github.com/NixOS/nixpkgs/commit/d3bb11dec72b95f8d5f64271ae7c6db48eee8b5b)
+
+Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/24639239457
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- emhash
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- emhash
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- emhash
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- emhash
