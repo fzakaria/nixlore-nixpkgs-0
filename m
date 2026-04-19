@@ -1,51 +1,41 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] graphify,tree-sitter-grammars.tree-sitter-objc: init
-Date: Sun, 19 Apr 2026 14:15:17 +0000
-Message-ID: <511402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tree-sitter-grammars.tree-sitter-objc: init
+Date: Sun, 19 Apr 2026 14:15:18 +0000
+Message-ID: <511402.patch.ac971060582f@nixpkgs.nixlore.dev>
+In-Reply-To: <511402@nixpkgs.nixlore.dev>
+References: <511402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511402/commits/ac971060582f840c158adc5c669e9a14f7830605
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-init:
-
-- graphify: https://github.com/safishamsi/graphify
-- tree-sitter-objc: https://github.com/tree-sitter-grammars/tree-sitter-objc
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511402
-base-commit: 7d4451790f26e1a1314306a03d81e271a5fece3b
+ .../tr/tree-sitter/grammars/grammar-sources.nix      | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+index 178561f27088..d2a78b5b174b 100644
+--- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
++++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+@@ -1778,6 +1778,18 @@
+     };
+   };
+ 
++  objc = {
++    version = "3.0.2";
++    url = "github:tree-sitter-grammars/tree-sitter-objc";
++    hash = "sha256-aK8Cf8F05NzlXnYS47jPjSyouaajsr1H+vRg2aXsPrs=";
++    meta = {
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [
++        stunkymonkey
++      ];
++    };
++  };
++
+   ocaml = {
+     version = "0.24.2";
+     url = "github:tree-sitter/tree-sitter-ocaml";
