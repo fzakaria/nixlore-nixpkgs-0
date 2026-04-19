@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.20.12 -> 0.20.13
-Date: Sun, 19 Apr 2026 21:23:24 +0000
-Message-ID: <511069.merged.1776633804@nixpkgs.nixlore.dev>
-In-Reply-To: <511069@nixpkgs.nixlore.dev>
-References: <511069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: prepare for enabling strictDeps
+Date: Sun, 19 Apr 2026 21:23:52 +0000
+Message-ID: <511229.rc3107529925@nixpkgs.nixlore.dev>
+In-Reply-To: <511229.rc3106696663@nixpkgs.nixlore.dev>
+References: <511229@nixpkgs.nixlore.dev> <511229.rc3106696663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511069
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511229#discussion_r3107529925
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61a7ffc8566241eabc18fd0d05ada16854bbabaa.
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -784,10 +788,21 @@ builtins.intersectAttrs super {
+>    # The cabal files for these libraries do not list the required system dependencies.
+>    libjwt-typed = addExtraLibrary pkgs.libjwt super.libjwt-typed;
+>    miniball = addExtraLibrary pkgs.miniball super.miniball;
+> -  SDL-image = addExtraLibrary pkgs.SDL super.SDL-image;
+> -  SDL-ttf = addExtraLibrary pkgs.SDL super.SDL-ttf;
+> -  SDL-mixer = addExtraLibrary pkgs.SDL super.SDL-mixer;
+> -  SDL-gfx = addExtraLibrary pkgs.SDL super.SDL-gfx;
+> +  SDL = addBuildTool pkgs.buildPackages.SDL super.SDL;
+
+I guess `getDev` is best since the convention is for the tool to be in `dev`, but whatever. The important thing is not to use `buildPackages`
