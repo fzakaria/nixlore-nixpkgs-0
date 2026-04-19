@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beszel: 0.18.6 -> 0.18.7
-Date: Sun, 19 Apr 2026 09:50:03 +0000
-Message-ID: <511275.c4275636709@nixpkgs.nixlore.dev>
-In-Reply-To: <511275@nixpkgs.nixlore.dev>
-References: <511275@nixpkgs.nixlore.dev>
+Subject: Re: mkYaziPlugin: Allow to specify dependencies
+Date: Sun, 19 Apr 2026 09:52:48 +0000
+Message-ID: <511091.c4275643019@nixpkgs.nixlore.dev>
+In-Reply-To: <511091@nixpkgs.nixlore.dev>
+References: <511091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511275#issuecomment-4275636709
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511091#issuecomment-4275643019
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BonusPlay wants to merge this PR.
+I like the idea as well. For propagating deps to the final closure [something like this](https://github.com/NixOS/nixpkgs/pull/511332) would probably be sufficient. But if we want to make plugins truly self-contained*, we may have to figure out a way to wrap them, as [described before](https://github.com/NixOS/nixpkgs/issues/511091#issuecomment-4274514477).
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: BonusPlay is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: BonusPlay is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+*: because different plugins may need different versions of the same dependencies
