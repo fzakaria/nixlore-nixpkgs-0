@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snapraid: 14.2 -> 14.3
-Date: Sun, 19 Apr 2026 19:13:44 +0000
-Message-ID: <511511.c4276621059@nixpkgs.nixlore.dev>
-In-Reply-To: <511511@nixpkgs.nixlore.dev>
-References: <511511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxicloud: init at 0.5.5
+Date: Sun, 19 Apr 2026 19:13:48 +0000
+Message-ID: <511236.c4276621199@nixpkgs.nixlore.dev>
+In-Reply-To: <511236@nixpkgs.nixlore.dev>
+References: <511236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511511#issuecomment-4276621059
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511236#issuecomment-4276621199
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@makefu wants to merge this PR.
+Also, I see you already have a NixOS module ready. You can add it to this PR
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: makefu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: makefu is a maintainer of all touched packages.
+https://github.com/flashonfire/nixpkgs/tree/oxicloud-service
 
-:x: Pull Request could not be merged (#305350)
+EDIT: Nevermind, it's too big. Better to separate those two for now
