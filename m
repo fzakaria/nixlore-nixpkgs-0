@@ -1,29 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resterm: 0.26.2 -> 0.28.2
-Date: Sun, 19 Apr 2026 18:00:33 +0000
-Message-ID: <511500.c4276490180@nixpkgs.nixlore.dev>
-In-Reply-To: <511500@nixpkgs.nixlore.dev>
-References: <511500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] juju: 3.6.12 -> 3.6.21
+Date: Sun, 19 Apr 2026 18:03:03 +0000
+Message-ID: <511422.r4136350636@nixpkgs.nixlore.dev>
+In-Reply-To: <511422@nixpkgs.nixlore.dev>
+References: <511422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511500#issuecomment-4276490180
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511422#pullrequestreview-4136350636
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lonerOrz wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: lonerOrz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lonerOrz is a maintainer of all touched packages.
+Looks good.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511422`
+Commit: `029a14bfc007e39b9c548a452c95b39af912deb6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- juju
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
