@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] directx-shader-compiler: 1.8.2505.1 -> 1.9.2602
-Date: Sun, 19 Apr 2026 20:35:29 +0000
-Message-ID: <496932.c4276763613@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2026 20:40:27 +0000
+Message-ID: <496932.merged.1776631227@nixpkgs.nixlore.dev>
 In-Reply-To: <496932@nixpkgs.nixlore.dev>
 References: <496932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496932#issuecomment-4276763613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496932
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin errors seem to match hydra https://hydra.nixos.org/build/324460990
+Merged into master as b0a6186ca9df9b4d4ec7d0db9428096ee61afd05.
