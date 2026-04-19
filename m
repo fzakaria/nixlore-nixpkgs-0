@@ -1,162 +1,131 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] fcitx5-skk: migrate to by-name
-Date: Sun, 19 Apr 2026 14:21:34 +0000
-Message-ID: <511403.patch.1a3254adb151@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] fcitx5-anthy: migrate to by-name
+Date: Sun, 19 Apr 2026 14:21:35 +0000
+Message-ID: <511403.patch.f7b128124724@nixpkgs.nixlore.dev>
 In-Reply-To: <511403@nixpkgs.nixlore.dev>
 References: <511403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511403/commits/1a3254adb1519026907873df795e9a650d649f46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511403/commits/f7b12812472406335f40025c6b41df3c25afe09e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fc/fcitx5-skk/package.nix        | 57 ++++++++++++++++++
- pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix | 58 -------------------
+ pkgs/by-name/fc/fcitx5-anthy/package.nix      | 42 +++++++++++++++++++
+ .../inputmethods/fcitx5/fcitx5-anthy.nix      | 42 -------------------
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 57 insertions(+), 60 deletions(-)
- create mode 100644 pkgs/by-name/fc/fcitx5-skk/package.nix
- delete mode 100644 pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
+ 3 files changed, 42 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/by-name/fc/fcitx5-anthy/package.nix
+ delete mode 100644 pkgs/tools/inputmethods/fcitx5/fcitx5-anthy.nix
 
-diff --git a/pkgs/by-name/fc/fcitx5-skk/package.nix b/pkgs/by-name/fc/fcitx5-skk/package.nix
+diff --git a/pkgs/by-name/fc/fcitx5-anthy/package.nix b/pkgs/by-name/fc/fcitx5-anthy/package.nix
 new file mode 100644
-index 000000000000..0ca5aff65de9
+index 000000000000..dbf8ad0a078f
 --- /dev/null
-+++ b/pkgs/by-name/fc/fcitx5-skk/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/fc/fcitx5-anthy/package.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
++  fetchurl,
 +  cmake,
 +  extra-cmake-modules,
-+  gettext,
++  pkg-config,
 +  fcitx5,
-+  qt6Packages,
-+  libskk,
-+  skkDictionaries,
-+  enableQt ? false,
++  anthy,
++  gettext,
++  zstd,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "fcitx5-skk";
++  pname = "fcitx5-anthy";
 +  version = "5.1.10";
 +
-+  src = fetchFromGitHub {
-+    owner = "fcitx";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-4ApXom3SDwlT55lj0q3u5wBmKRGAzJCvpx1H30z3Ubo=";
++  src = fetchurl {
++    url = "https://download.fcitx-im.org/fcitx5/fcitx5-anthy/${pname}-${version}.tar.zst";
++    hash = "sha256-t4ZdPAPvUbd2iQvfUlFlpUTjC+RG4nYuDFPIfpBZB4Y=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
 +    extra-cmake-modules
-+    gettext
++    gettext # msgfmt
 +    pkg-config
++    zstd
 +  ];
-+
 +  buildInputs = [
 +    fcitx5
-+    libskk
-+  ]
-+  ++ lib.optionals enableQt [
-+    qt6Packages.fcitx5-qt
-+    qt6Packages.qtbase
++    anthy
 +  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "ENABLE_QT" enableQt)
-+    "-DSKK_PATH=${skkDictionaries.l}/share/skk"
-+  ];
-+
-+  dontWrapQtApps = true;
 +
 +  meta = {
-+    description = "Input method engine for Fcitx5, which uses libskk as its backend";
-+    homepage = "https://github.com/fcitx/fcitx5-skk";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ wattmto ];
++    description = "Anthy Wrapper for Fcitx5";
++    homepage = "https://github.com/fcitx/fcitx5-anthy";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ elnudev ];
 +    platforms = lib.platforms.linux;
 +  };
 +}
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-anthy.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-anthy.nix
 deleted file mode 100644
-index 931da19219ca..000000000000
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
+index dbf8ad0a078f..000000000000
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-anthy.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
+@@ -1,42 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchFromGitHub,
--  pkg-config,
+-  fetchurl,
 -  cmake,
 -  extra-cmake-modules,
--  gettext,
+-  pkg-config,
 -  fcitx5,
--  fcitx5-qt,
--  libskk,
--  qtbase,
--  skkDictionaries,
--  enableQt ? false,
+-  anthy,
+-  gettext,
+-  zstd,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "fcitx5-skk";
+-  pname = "fcitx5-anthy";
 -  version = "5.1.10";
 -
--  src = fetchFromGitHub {
--    owner = "fcitx";
--    repo = pname;
--    rev = version;
--    hash = "sha256-4ApXom3SDwlT55lj0q3u5wBmKRGAzJCvpx1H30z3Ubo=";
+-  src = fetchurl {
+-    url = "https://download.fcitx-im.org/fcitx5/fcitx5-anthy/${pname}-${version}.tar.zst";
+-    hash = "sha256-t4ZdPAPvUbd2iQvfUlFlpUTjC+RG4nYuDFPIfpBZB4Y=";
 -  };
 -
 -  nativeBuildInputs = [
 -    cmake
 -    extra-cmake-modules
--    gettext
+-    gettext # msgfmt
 -    pkg-config
+-    zstd
 -  ];
--
 -  buildInputs = [
 -    fcitx5
--    libskk
--  ]
--  ++ lib.optionals enableQt [
--    fcitx5-qt
--    qtbase
+-    anthy
 -  ];
--
--  cmakeFlags = [
--    (lib.cmakeBool "ENABLE_QT" enableQt)
--    "-DSKK_PATH=${skkDictionaries.l}/share/skk"
--  ];
--
--  dontWrapQtApps = true;
 -
 -  meta = {
--    description = "Input method engine for Fcitx5, which uses libskk as its backend";
--    homepage = "https://github.com/fcitx/fcitx5-skk";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ wattmto ];
+-    description = "Anthy Wrapper for Fcitx5";
+-    homepage = "https://github.com/fcitx/fcitx5-anthy";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ elnudev ];
 -    platforms = lib.platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 18483dba732e..c5e3b1dd807b 100644
+index c5e3b1dd807b..aa5b640b7dab 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -2258,8 +2258,6 @@ with pkgs;
  
    chewing-editor = libsForQt5.callPackage ../applications/misc/chewing-editor { };
  
--  fcitx5-skk = qt6Packages.callPackage ../tools/inputmethods/fcitx5/fcitx5-skk.nix { };
+-  fcitx5-anthy = callPackage ../tools/inputmethods/fcitx5/fcitx5-anthy.nix { };
 -
-   fcitx5-anthy = callPackage ../tools/inputmethods/fcitx5/fcitx5-anthy.nix { };
- 
    fcitx5-chewing = callPackage ../tools/inputmethods/fcitx5/fcitx5-chewing.nix { };
+ 
+   fcitx5-lua = callPackage ../tools/inputmethods/fcitx5/fcitx5-lua.nix { lua = lua5_3; };
