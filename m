@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deps-fnl: 0.2.5 -> 0.2.6
-Date: Sun, 19 Apr 2026 17:38:22 +0000
-Message-ID: <511243.merged.1776620302@nixpkgs.nixlore.dev>
-In-Reply-To: <511243@nixpkgs.nixlore.dev>
-References: <511243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: keep test-only lua modules out of runtime closure
+Date: Sun, 19 Apr 2026 17:39:45 +0000
+Message-ID: <511375.r4136324120@nixpkgs.nixlore.dev>
+In-Reply-To: <511375@nixpkgs.nixlore.dev>
+References: <511375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511243
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511375#pullrequestreview-4136324120
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 449427c379e381926cc1c02f8f973900eb7a13e4.
+Approved.
+
+LGTM, thanks
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
