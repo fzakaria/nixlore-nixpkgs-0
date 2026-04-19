@@ -1,38 +1,48 @@
-From: "Christopher Kaster" <me@atomicptr.de>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ols: dev-2026-03 -> dev-2026-05
-Date: Sun, 19 Apr 2026 16:29:22 +0000
-Message-ID: <511485.patch.684b80d8c222@nixpkgs.nixlore.dev>
-In-Reply-To: <511485@nixpkgs.nixlore.dev>
-References: <511485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iverilog: fix Darwin build by setting `-std=gnu17`
+Date: Sun, 19 Apr 2026 16:31:02 +0000
+Message-ID: <511486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511485/commits/684b80d8c222811a1af3517b1b379a71185b4f3a
-X-GitHub-Login: atomicptr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511486
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ols/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Refs: https://github.com/NixOS/nixpkgs/issues/511329
 
-diff --git a/pkgs/by-name/ol/ols/package.nix b/pkgs/by-name/ol/ols/package.nix
-index a1299dc6b332..cf2b23c991a4 100644
---- a/pkgs/by-name/ol/ols/package.nix
-+++ b/pkgs/by-name/ol/ols/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ols";
--  version = "dev-2026-03";
-+  version = "dev-2026-05";
- 
-   src = fetchFromGitHub {
-     owner = "DanielGavin";
-     repo = "ols";
-     tag = finalAttrs.version;
--    hash = "sha256-QjkzR9Wnc+Poq7dxDlik9k1maEs8xiFuNbwRdv8nqyo=";
-+    hash = "sha256-9tQVyauvXGTkKnQUSYKAhjL5ZZbhglqdcxdcs27P2k4=";
-   };
- 
-   postPatch = ''
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511486
+base-commit: 2d82734971dc11c4eb322f99a7a4525117d6ac33
