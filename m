@@ -1,17 +1,19 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg: Add xdg-utils to portal package list
-Date: Sun, 19 Apr 2026 06:55:56 +0000
-Message-ID: <501691.c4275379405@nixpkgs.nixlore.dev>
-In-Reply-To: <501691@nixpkgs.nixlore.dev>
-References: <501691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] consumo: init at 0.13.0
+Date: Sun, 19 Apr 2026 10:52:10 +0000
+Message-ID: <501618.c4275743927@nixpkgs.nixlore.dev>
+In-Reply-To: <501618@nixpkgs.nixlore.dev>
+References: <501618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501691#issuecomment-4275379405
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501618#issuecomment-4275743927
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please squash the formatting into the original commit, otherwise I think this is fine.
+greetings @gbr-ufs 
 
-Squashed!
+have you read https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+
+this is not a blocker, just important to acknowledge, and ask the right questions
