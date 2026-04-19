@@ -1,41 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: radare2 Command Injection via DWARF Parameter Names
-Date: Sun, 19 Apr 2026 15:25:57 +0000
-Message-ID: <511449@nixpkgs.nixlore.dev>
+Subject: libgphoto2 missing null termination in ptp_unpack_Canon_FE() filename buffer in ptp-pack.c
+Date: Sun, 19 Apr 2026 15:25:59 +0000
+Message-ID: <511450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511450
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-40527](https://nvd.nist.gov/vuln/detail/CVE-2026-40527)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1180)
-- affected package maintainers: cc @arkivm, @Mic92, @makefu, @7c6f434c, @azahi
+- [CVE-2026-40334](https://nvd.nist.gov/vuln/detail/CVE-2026-40334)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1181)
+- affected package maintainers: cc @jcumming
 
 ## Description
 
-radare2 prior to commit bc5a890 contains a command injection vulnerability in the afsv/afsvj command path where crafted ELF binaries can embed malicious r2 command sequences as DWARF DW_TAG_formal_parameter names. Attackers can craft a binary with shell commands in DWARF parameter names that execute when radare2 analyzes the binary with aaa and subsequently runs afsvj, allowing arbitrary shell command execution through the unsanitized parameter interpolation in the pfq command string.
+libgphoto2 is a camera access and control library. In versions up to and including 2.5.33, a missing null terminator exists in ptp_unpack_Canon_FE() in camlibs/ptp2/ptp-pack.c (line 1377). The function copies a filename into a 13-byte buffer using strncpy without explicitly null-terminating the result. If the source data is exactly 13 bytes with no null terminator, the buffer is left unterminated, leading to out-of-bounds reads in any subsequent string operation. Commit 259fc7d3bfe534ce4b114c464f55b448670ab873 patches the issue.
 
 ## References
 
-- https://github.com/radareorg/radare2/pull/25821 (`issue-tracking`)
-- https://github.com/radareorg/radare2/commit/bc5a89033db3ecb5b1f7bf681fc6ba4dcfc14683 (`patch`)
+- [https://github.com/gphoto/libgphoto2/security/advisories/GHSA-ph87-cc3j-c6hm](https://github.com/gphoto/libgphoto2/security/advisories/GHSA-ph87-cc3j-c6hm) (`x_refsource_CONFIRM`)
+- [https://github.com/gphoto/libgphoto2/commit/259fc7d3bfe534ce4b114c464f55b448670ab873](https://github.com/gphoto/libgphoto2/commit/259fc7d3bfe534ce4b114c464f55b448670ab873) (`x_refsource_MISC`)
 
-**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+**3.5 LOW** | CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L
 - CVSS version: 3.1
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Physical (P)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
+- User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
 
 Affected packages
-- `radare2` (6.1.2@nixos-25.11, 6.1.2@nixos-unstable)
+- `libgphoto2` (2.5.32@nixos-25.11, 2.5.33@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/511449
+GitHub: https://github.com/NixOS/nixpkgs/issues/511450
