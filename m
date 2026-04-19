@@ -1,15 +1,15 @@
-From: "meenzen" <meenzen@users.noreply.github.com>
+From: "getreu" <getreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages: fix evaluation in cross
-Date: Sun, 19 Apr 2026 09:11:59 +0000
-Message-ID: <511302.r4135738076@nixpkgs.nixlore.dev>
-In-Reply-To: <511302@nixpkgs.nixlore.dev>
-References: <511302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpnote: 1.25.20 -> 1.26.0
+Date: Sun, 19 Apr 2026 09:15:06 +0000
+Message-ID: <511121.c4275581581@nixpkgs.nixlore.dev>
+In-Reply-To: <511121@nixpkgs.nixlore.dev>
+References: <511121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511302#pullrequestreview-4135738076
-X-GitHub-Login: meenzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511121#issuecomment-4275581581
+X-GitHub-Login: getreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't quite understand why this fix is needed. But if we have a test to catch this earlier next time I'm happy.
+@NixOS/nixpkgs-merge-bot merge
