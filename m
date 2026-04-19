@@ -1,60 +1,66 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] unixodbc: 2.3.12 -> 2.3.14
-Date: Sun, 19 Apr 2026 19:34:08 +0000
-Message-ID: <511530.patch.3be36c778a0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] sigtool: fix build with GCC on Linux
+Date: Sun, 19 Apr 2026 19:34:09 +0000
+Message-ID: <511530.patch.ed98cc48868d@nixpkgs.nixlore.dev>
 In-Reply-To: <511530@nixpkgs.nixlore.dev>
 References: <511530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511530/commits/3be36c778a0e42879a6a04cffe3e52c146d60df5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511530/commits/ed98cc48868d9fd794709d3a56cc62196bae06d7
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/lurcher/unixODBC/releases/tag/v2.3.14
-
-diff: https://github.com/lurcher/unixODBC/compare/2.3.12...v2.3.14
 ---
- pkgs/by-name/un/unixodbc/package.nix | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ .../sigtool/0001-fix-build-with-gcc.patch     | 24 +++++++++++++++++++
+ pkgs/os-specific/darwin/sigtool/default.nix   |  5 ++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/sigtool/0001-fix-build-with-gcc.patch
 
-diff --git a/pkgs/by-name/un/unixodbc/package.nix b/pkgs/by-name/un/unixodbc/package.nix
-index 3a1c4f6bc93c..19033127316f 100644
---- a/pkgs/by-name/un/unixodbc/package.nix
-+++ b/pkgs/by-name/un/unixodbc/package.nix
-@@ -1,22 +1,25 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  autoreconfHook,
-+  fetchFromGitHub,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unixodbc";
--  version = "2.3.12";
-+  version = "2.3.14";
- 
--  # TODO: build from source https://github.com/lurcher/unixODBC
--  src = fetchurl {
--    urls = [
--      "ftp://ftp.unixodbc.org/pub/unixODBC/unixODBC-${finalAttrs.version}.tar.gz"
--      "https://www.unixodbc.org/unixODBC-${finalAttrs.version}.tar.gz"
--    ];
--    sha256 = "sha256-8hBQFEXOIb9ge6Ue+MEl4Q4i3/3/7Dd2RkYt9fAZFew=";
-+  src = fetchFromGitHub {
-+    owner = "lurcher";
-+    repo = "unixODBC";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-2WhUnpiNTtsoOJ4rvdxaadcW1ROWfdoSVA8Crj8rpo8=";
+diff --git a/pkgs/os-specific/darwin/sigtool/0001-fix-build-with-gcc.patch b/pkgs/os-specific/darwin/sigtool/0001-fix-build-with-gcc.patch
+new file mode 100644
+index 000000000000..dfebbdfb566e
+--- /dev/null
++++ b/pkgs/os-specific/darwin/sigtool/0001-fix-build-with-gcc.patch
+@@ -0,0 +1,24 @@
++From b18ae56b1bee86808d40f89900f999e835a7e1e9 Mon Sep 17 00:00:00 2001
++From: Randy Eckenrode <randy@largeandhighquality.com>
++Date: Fri, 13 Feb 2026 19:05:02 -0500
++Subject: [PATCH] fix-build-with-gcc
++
++---
++ emit.h | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/emit.h b/emit.h
++index 340f314..a8a6d3b 100644
++--- a/emit.h
+++++ b/emit.h
++@@ -6,6 +6,7 @@
++ #include <memory>
++ #include <arpa/inet.h>
++ #include <cmath>
+++#include <cstdint>
++ 
++ namespace SigTool {
++ 
++-- 
++2.51.2
++
+diff --git a/pkgs/os-specific/darwin/sigtool/default.nix b/pkgs/os-specific/darwin/sigtool/default.nix
+index 226956ba1cdd..d565bd4fb8c8 100644
+--- a/pkgs/os-specific/darwin/sigtool/default.nix
++++ b/pkgs/os-specific/darwin/sigtool/default.nix
+@@ -17,6 +17,11 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-K3VSFaqcZEomF7kROJz+AwxdW1MmxxEFDaRnWnzcw54=";
    };
  
-+  nativeBuildInputs = [
-+    autoreconfHook
++  patches = [
++    # Fix missing `UINT64_C` when building with GCC on Linux
++    ./0001-fix-build-with-gcc.patch
 +  ];
 +
-   configureFlags = [
-     "--disable-gui"
-     "--sysconfdir=/etc"
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ];
+ 
