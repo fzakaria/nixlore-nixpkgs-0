@@ -1,26 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.celery: remove pytest-xdist due to hangs w/o sandbox
-Date: Sun, 19 Apr 2026 17:44:34 +0000
-Message-ID: <511212.rc3107246000@nixpkgs.nixlore.dev>
-In-Reply-To: <511212.patch.3b3f29515a28@nixpkgs.nixlore.dev>
-References: <511212@nixpkgs.nixlore.dev> <511212.patch.3b3f29515a28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxicloud: init at 0.5.5
+Date: Sun, 19 Apr 2026 17:45:06 +0000
+Message-ID: <511236.rc3107247120@nixpkgs.nixlore.dev>
+In-Reply-To: <511236.patch.2a56352698e5@nixpkgs.nixlore.dev>
+References: <511236@nixpkgs.nixlore.dev> <511236.patch.2a56352698e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511212#discussion_r3107246000
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511236#discussion_r3107247120
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
-> @@ -154,9 +154,11 @@ buildPythonPackage (finalAttrs: {
->      pytest-celery
->      pytest-click
->      pytest-timeout
-> -    pytest-xdist
->      pytestCheckHook
->    ]
-> +  ++ lib.optionals stdenv.hostPlatform.isLinux [
-> +    pytest-xdist
+> diff --git a/pkgs/by-name/ox/oxicloud/package.nix b/pkgs/by-name/ox/oxicloud/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-Nn8qgLdiw7w4PZIMCiI+UHZGNW64fjWZ5mErTJifRZU=";
+> +  };
+> +
+> +  cargoHash = "sha256-4KfrKL2AKkTt3cOXdl9Xr2qed+qy8WSWuqYfN8WJ0bQ=";
+> +
+> +  nativeBuildInputs = [
+> +    makeWrapper
 
-Why not, but then definitely leave a comment explaining the reason.
+```suggestion
+    makeBinaryWrapper
+```
