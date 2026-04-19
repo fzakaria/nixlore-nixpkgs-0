@@ -1,26 +1,17 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: prepare for enabling strictDeps
-Date: Sun, 19 Apr 2026 15:31:39 +0000
-Message-ID: <511229.rc3107059948@nixpkgs.nixlore.dev>
-In-Reply-To: <511229.rc3106696663@nixpkgs.nixlore.dev>
-References: <511229@nixpkgs.nixlore.dev> <511229.rc3106696663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubberband: fix build with libc++ 21
+Date: Sun, 19 Apr 2026 15:32:34 +0000
+Message-ID: <511400.r4136181186@nixpkgs.nixlore.dev>
+In-Reply-To: <511400@nixpkgs.nixlore.dev>
+References: <511400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511229#discussion_r3107059948
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511400#pullrequestreview-4136181186
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -784,10 +788,21 @@ builtins.intersectAttrs super {
->    # The cabal files for these libraries do not list the required system dependencies.
->    libjwt-typed = addExtraLibrary pkgs.libjwt super.libjwt-typed;
->    miniball = addExtraLibrary pkgs.miniball super.miniball;
-> -  SDL-image = addExtraLibrary pkgs.SDL super.SDL-image;
-> -  SDL-ttf = addExtraLibrary pkgs.SDL super.SDL-ttf;
-> -  SDL-mixer = addExtraLibrary pkgs.SDL super.SDL-mixer;
-> -  SDL-gfx = addExtraLibrary pkgs.SDL super.SDL-gfx;
-> +  SDL = addBuildTool pkgs.buildPackages.SDL super.SDL;
+Approved.
 
-There's no `SDL.dev` though? Did you mean `lib.getDev SDL` ?
+Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
