@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] avfs: 1.2.0 -> 1.3.0
-Date: Sun, 19 Apr 2026 17:28:31 +0000
-Message-ID: <510688.merged.1776619711@nixpkgs.nixlore.dev>
-In-Reply-To: <510688@nixpkgs.nixlore.dev>
-References: <510688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pdf-oxide: init at 0.3.32
+Date: Sun, 19 Apr 2026 17:29:10 +0000
+Message-ID: <510999.r4136314281@nixpkgs.nixlore.dev>
+In-Reply-To: <510999@nixpkgs.nixlore.dev>
+References: <510999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510688
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510999#pullrequestreview-4136314281
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62ee57de558669e89e8e691d3c3c2aed4604cecd.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
