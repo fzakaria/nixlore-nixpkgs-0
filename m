@@ -1,50 +1,42 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hickory-dns: Enable systemd and prometheus-metrics features
-Date: Sun, 19 Apr 2026 21:58:24 +0000
-Message-ID: <511575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hickory-dns: Enable systemd and prometheus-metrics features
+Date: Sun, 19 Apr 2026 21:58:25 +0000
+Message-ID: <511575.patch.a08c086e2bd4@nixpkgs.nixlore.dev>
+In-Reply-To: <511575@nixpkgs.nixlore.dev>
+References: <511575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511575/commits/a08c086e2bd43fadc7611b311013a429c5362dc4
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Default enable systemd and prometheus-metrics features in hickory-dns. checkFeatures can be removed once https://github.com/hickory-dns/hickory-dns/pull/3599 lands.
-
-Also add an integration test that validates client output against two resolver implementations.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511575
-base-commit: 8d8538e67e516362d9d09ee5d3ce73dce944612b
+ pkgs/by-name/hi/hickory-dns/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/hi/hickory-dns/package.nix b/pkgs/by-name/hi/hickory-dns/package.nix
+index af2aa2003423..2b644d31ea3b 100644
+--- a/pkgs/by-name/hi/hickory-dns/package.nix
++++ b/pkgs/by-name/hi/hickory-dns/package.nix
+@@ -25,12 +25,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "dnssec-ring"
+     "h3-ring"
+     "https-ring"
++    "prometheus-metrics"
+     "quic-ring"
+     "recursor"
+     "rustls-platform-verifier"
++    "systemd"
+     "tls-ring"
+   ];
+ 
++  # prometheus-metrics adds a required `metrics_label` method to ZoneHandler,
++  # but the integration test impls don't provide it, so exclude it from tests
++  # https://github.com/hickory-dns/hickory-dns/pull/3599
++  checkFeatures = lib.subtractLists [ "prometheus-metrics" ] finalAttrs.buildFeatures;
++
+   # skip tests that need network or public resolvers
+   checkFlags = [
+     "--skip=client::tests::async_client"
