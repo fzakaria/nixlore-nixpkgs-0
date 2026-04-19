@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.photutils: 2.3.0 -> 3.0.0
-Date: Sun, 19 Apr 2026 20:08:20 +0000
-Message-ID: <511354.c4276717568@nixpkgs.nixlore.dev>
-In-Reply-To: <511354@nixpkgs.nixlore.dev>
-References: <511354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.memray: support darwin
+Date: Sun, 19 Apr 2026 20:08:26 +0000
+Message-ID: <511098.c4276717768@nixpkgs.nixlore.dev>
+In-Reply-To: <511098@nixpkgs.nixlore.dev>
+References: <511098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511354#issuecomment-4276717568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511098#issuecomment-4276717768
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 511354`
-Commit: `0b4a5505c7b6ec110ec7288d7439e62ebd60e180`
+Command: `nixpkgs-review pr 511098`
+Commit: `b444839fe6ba32936752b6b0f503c92520e07d0c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 5 packages built:
 
-- python313Packages.photutils
-- python313Packages.photutils.dist
-- python314Packages.photutils
-- python314Packages.photutils.dist
+- frigate
+- memray (python313Packages.memray)
+- memray.dist (python313Packages.memray.dist)
+- python314Packages.memray
+- python314Packages.memray.dist
