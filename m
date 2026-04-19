@@ -1,50 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tideways-daemon: 1.15.2 -> 1.16.0
-Date: Sun, 19 Apr 2026 15:44:18 +0000
-Message-ID: <511469.patch.9d0c34869b37@nixpkgs.nixlore.dev>
-In-Reply-To: <511469@nixpkgs.nixlore.dev>
-References: <511469@nixpkgs.nixlore.dev>
+Subject: Re: nixos/pam: evaluation fails when AppArmor is enabled
+Date: Sun, 19 Apr 2026 15:47:28 +0000
+Message-ID: <511465.c4276251525@nixpkgs.nixlore.dev>
+In-Reply-To: <511465@nixpkgs.nixlore.dev>
+References: <511465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511469/commits/9d0c34869b370af9857bd3f016bbd60b7be5163f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511465#issuecomment-4276251525
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tideways-daemon/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Thanks for the report. Could you share which of these, if any, you are using in your config?
 
-diff --git a/pkgs/by-name/ti/tideways-daemon/package.nix b/pkgs/by-name/ti/tideways-daemon/package.nix
-index 4938cb4baddb..4b7f964d496c 100644
---- a/pkgs/by-name/ti/tideways-daemon/package.nix
-+++ b/pkgs/by-name/ti/tideways-daemon/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "tideways-daemon";
--  version = "1.15.2";
-+  version = "1.16.0";
- 
-   src =
-     finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
-@@ -28,15 +28,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     sources = {
-       "x86_64-linux" = fetchurl {
-         url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_linux_amd64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-2qERCUuLlrEySbYmhyNq2bXnPB3VP/Bl8n0Q4VDFpDw=";
-+        hash = "sha256-D9pD0SZsMzKLxf23w2sNHewYHXVbMxECQXuZY0yhV2o=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_linux_aarch64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-Ff+mBBTjitzcuAOEyJ2AmObwHfP/Rjl/KEHhZNjBH88=";
-+        hash = "sha256-0GIffwJ+AZsUniiVrkHNEtx2IThpu9zoamDsMeBsJHg=";
-       };
-       "aarch64-darwin" = fetchurl {
-         url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_macos_arm64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-1nvs+BYTH/KvFPNxesM5FqEXwv+3kec+bgysv5tci3U=";
-+        hash = "sha256-MZkIdnQrfFU3i7HQg8MRmIX80PIkGQ1xeZorTP0X/mM=";
-       };
-     };
-     updateScript = "${
+- GDM (Gnome)
+- Ly
+- Plasma Login Manager
+- SDDM
+- vsftpd
+- Cage
+- LightDM
