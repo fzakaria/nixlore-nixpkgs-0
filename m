@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Lukas" <37246258+1H0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] go-tpc: init 1.0.12
-Date: Sun, 19 Apr 2026 14:25:07 +0000
-Message-ID: <511404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add lks
+Date: Sun, 19 Apr 2026 14:25:08 +0000
+Message-ID: <511404.patch.a3144212562e@nixpkgs.nixlore.dev>
+In-Reply-To: <511404@nixpkgs.nixlore.dev>
+References: <511404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511404/commits/a3144212562e9d45fb2b0f0216c35aabb9a84768
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #504341.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 99f9c7ce70eeb7eafe4522b7f7e396fddeb66b9c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511404
-base-commit: aa0f707d5edb0a3cd8ab55f2ab442380e4f54fc3
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0a5c13c0ac99..d0529b309bca 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15108,6 +15108,11 @@
+     github = "ljxfstorm";
+     githubId = 7077478;
+   };
++  lks = {
++    name = "Lukas";
++    github = "1H0";
++    githubId = 37246258;
++  };
+   llakala = {
+     email = "elevenaka11@gmail.com";
+     github = "llakala";
