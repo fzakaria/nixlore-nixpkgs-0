@@ -1,50 +1,49 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] snapraid: 14.2 -> 14.3
-Date: Sun, 19 Apr 2026 18:21:20 +0000
-Message-ID: <511511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] snapraid: 14.2 -> 14.3
+Date: Sun, 19 Apr 2026 18:21:21 +0000
+Message-ID: <511511.patch.250d4893a442@nixpkgs.nixlore.dev>
+In-Reply-To: <511511@nixpkgs.nixlore.dev>
+References: <511511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511511/commits/250d4893a4426804ce68824a4b9f308e46f06cac
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/amadvance/snapraid/releases/tag/v14.3
-
-Tracking: #511329
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511511
-base-commit: ec957b7938ad1465272b6213247015b84fa468bf
+ pkgs/by-name/sn/snapraid/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sn/snapraid/package.nix b/pkgs/by-name/sn/snapraid/package.nix
+index a6b2720d4088..a46e87fae43a 100644
+--- a/pkgs/by-name/sn/snapraid/package.nix
++++ b/pkgs/by-name/sn/snapraid/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "snapraid";
+-  version = "14.2";
++  version = "14.3";
+ 
+   src = fetchFromGitHub {
+     owner = "amadvance";
+     repo = "snapraid";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-IX1vvARLCJf/iK0TpE2d5cCdRWP2ou/n2gST/tp+fqs=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ULE+CtIcsmISK3qwbTGg2xGBHvJKkZjCeH+/0Et1b9M=";
+   };
+ 
+   env.VERSION = finalAttrs.version;
+@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "http://www.snapraid.it/";
++    downloadPage = "https://github.com/amadvance/snapraid/releases";
++    changelog = "https://github.com/amadvance/snapraid/blob/v${finalAttrs.version}/HISTORY";
+     description = "Backup program for disk arrays";
+     license = lib.licenses.gpl3;
+     maintainers = [ lib.maintainers.makefu ];
