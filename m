@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seanime: 3.5.2 -> 3.6.0
-Date: Sun, 19 Apr 2026 17:18:42 +0000
-Message-ID: <510356.merged.1776619122@nixpkgs.nixlore.dev>
-In-Reply-To: <510356@nixpkgs.nixlore.dev>
-References: <510356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slint-viewer: 1.14.1 -> 1.16.0
+Date: Sun, 19 Apr 2026 17:23:51 +0000
+Message-ID: <510398.merged.1776619431@nixpkgs.nixlore.dev>
+In-Reply-To: <510398@nixpkgs.nixlore.dev>
+References: <510398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510398
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 143c0f4d441f85dbf5a8b34ebf8b096d0f463632.
+Merged into master as b35e1a32e68c083309e6deaaf905e5a15518f81b.
