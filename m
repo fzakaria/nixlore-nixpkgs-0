@@ -1,55 +1,41 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] firebird_3: 3.0.13 -> 3.0.14; firebird_4: 4.0.6 -> 4.0.7; firebird_5: init at 5.0.4
-Date: Sun, 19 Apr 2026 18:39:36 +0000
-Message-ID: <511515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] firebird_3: 3.0.13 -> 3.0.14
+Date: Sun, 19 Apr 2026 18:39:37 +0000
+Message-ID: <511515.patch.8fbdabd0a6ae@nixpkgs.nixlore.dev>
+In-Reply-To: <511515@nixpkgs.nixlore.dev>
+References: <511515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511515/commits/8fbdabd0a6ae2a1ff0a7bfb764cffcda9730bbf9
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #511458
-Closes #511434
-Closes #511431
-Closes #511432
-Closes #511428
-Closes #511442
-Closes #511433
-Closes #511429
+changelog: https://github.com/FirebirdSQL/firebird/releases/tag/v3.0.14
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+diff: https://github.com/FirebirdSQL/firebird/compare/v3.0.13...v3.0.14
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511515
-base-commit: 311f14b4c5c39be9af59a7060ea14837081f3439
+ pkgs/servers/firebird/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
+index 064edf0fb575..ee36d3ac8cfb 100644
+--- a/pkgs/servers/firebird/default.nix
++++ b/pkgs/servers/firebird/default.nix
+@@ -62,13 +62,13 @@ rec {
+   firebird_3 = stdenv.mkDerivation (
+     base
+     // rec {
+-      version = "3.0.13";
++      version = "3.0.14";
+ 
+       src = fetchFromGitHub {
+         owner = "FirebirdSQL";
+         repo = "firebird";
+         rev = "v${version}";
+-        hash = "sha256-ti3cFfByM2wxOLkAebwtFe25B5W7jOwi3f7MPYo/yUA=";
++        hash = "sha256-X6Jv32VniAefIWjLTPwEipsQVRl7HBb4EKyi2IL1VWM=";
+       };
+ 
+       patches = [
