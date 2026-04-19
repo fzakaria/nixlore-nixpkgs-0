@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.sqlalchemy: 2.0.48 -> 2.0.49 (#506339)
-Date: Sun, 19 Apr 2026 19:33:35 +0000
-Message-ID: <511530.patch.53434c42b84e@nixpkgs.nixlore.dev>
-In-Reply-To: <511530@nixpkgs.nixlore.dev>
-References: <511530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazydocker: 0.25.0 -> 0.25.2
+Date: Sun, 19 Apr 2026 19:33:36 +0000
+Message-ID: <511319.r4136443530@nixpkgs.nixlore.dev>
+In-Reply-To: <511319@nixpkgs.nixlore.dev>
+References: <511319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511530/commits/53434c42b84ef3afde8b6018d94edafb372132fc
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511319#pullrequestreview-4136443530
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 53434c42b84ef3afde8b6018d94edafb372132fc is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: das-g <das-g@users.noreply.github.com>
