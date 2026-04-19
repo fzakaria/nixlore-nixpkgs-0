@@ -1,87 +1,47 @@
-From: "Ricardo Campos" <ricardopaivacampos@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vesta-viewer: use makeWrapper instead of symlinks for GSettings on KDE
-Date: Sat, 18 Apr 2026 23:55:42 +0000
-Message-ID: <511270.patch.e9feb05aafb3@nixpkgs.nixlore.dev>
-In-Reply-To: <511270@nixpkgs.nixlore.dev>
-References: <511270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] alttab: 1.7.1 -> 1.8.0; xdotool: enable on darwin
+Date: Sun, 19 Apr 2026 00:00:15 +0000
+Message-ID: <511271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511270/commits/e9feb05aafb373a2fa392e4d2f7f99a9d2d3760c
-X-GitHub-Login: layzyoldman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511271
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vesta-viewer/package.nix | 23 ++++++++++++-----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/ve/vesta-viewer/package.nix b/pkgs/by-name/ve/vesta-viewer/package.nix
-index ddc228aecf83..ba26315b11fe 100644
---- a/pkgs/by-name/ve/vesta-viewer/package.nix
-+++ b/pkgs/by-name/ve/vesta-viewer/package.nix
-@@ -7,6 +7,7 @@
-   copyDesktopItems,
-   autoPatchelfHook,
-   wrapGAppsHook3,
-+  makeWrapper,
-   _7zz,
-   glib,
-   gsettings-desktop-schemas,
-@@ -45,6 +46,7 @@ let
-       copyDesktopItems
-       autoPatchelfHook
-       wrapGAppsHook3
-+      makeWrapper
-     ];
-     buildInputs = [
-       glib
-@@ -59,6 +61,9 @@ let
-       libxtst
-     ];
- 
-+    # Prevent wrapGAppsHook3 from auto-wrapping binaries.
-+    dontWrapGApps = true;
-+
-     src = fetchzip {
-       url = "https://jp-minerals.org/vesta/archives/${version}/VESTA-gtk3.tar.bz2";
-       hash = "sha256-Dm4exMUgNZ6Sh8dVhsvLZGS38UXxe9t+9s3ttBQajGg=";
-@@ -71,16 +76,7 @@ let
-       cp -r * $out/lib/VESTA
- 
-       mkdir -p $out/bin
--      ln -s $out/lib/VESTA/VESTA{,-core,-gui} -t $out/bin
--
--      # VESTA resolves resources (img/, *.ini, *.dat) relative to argv[0].
--      # wrapProgram replaces the binary with a wrapper script, changing argv[0].
--      # Symlinking data files into $out/bin/ ensures they are found correctly.
--      for f in $out/lib/VESTA/*.ini $out/lib/VESTA/*.dat $out/lib/VESTA/asfdc; do
--        ln -s $f $out/bin/$(basename $f)
--      done
--
--      ln -s $out/lib/VESTA/img $out/bin/img
-+      ln -s $out/lib/VESTA/VESTA{-core,-gui} -t $out/bin
- 
-       mkdir -p $out/share/icons/hicolor/{128x128,256x256}/apps
-       ln -s $out/lib/VESTA/img/logo.png $out/share/icons/hicolor/128x128/apps/VESTA.png
-@@ -89,6 +85,11 @@ let
-       runHook postInstall
-     '';
- 
-+    # Wrap GSettings/XDG_DATA_DIRS into a single wrapper.
-+    postFixup = ''
-+      makeWrapper $out/lib/VESTA/VESTA $out/bin/VESTA "''${gappsWrapperArgs[@]}"
-+    '';
-+
-     desktopItems = [
-       (makeDesktopItem {
-         name = "vesta";
-@@ -130,7 +131,7 @@ stdenvNoCC.mkDerivation (
-   {
-     inherit pname version meta;
-     # I could've written an update script here,
--    # but I didn't bother because the stable version hasn't been updated foryears.
-+    # but I didn't bother because the stable version hasn't been updated for years.
-   }
-   // {
-     "x86_64-linux" = linuxArgs;
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511271
+base-commit: 99f0fe13bba09ed48ef760e474b3f063695b574b
