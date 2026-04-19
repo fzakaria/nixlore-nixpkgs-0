@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] snapraid: 14.2 -> 14.3
-Date: Sun, 19 Apr 2026 19:53:43 +0000
-Message-ID: <511511.closed.1776628423@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2026 19:53:44 +0000
+Message-ID: <511511.reopened.1776628424@nixpkgs.nixlore.dev>
 In-Reply-To: <511511@nixpkgs.nixlore.dev>
 References: <511511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
