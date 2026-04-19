@@ -1,48 +1,52 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx: 1.28.3 -> 1.30.0
-Date: Sun, 19 Apr 2026 21:18:33 +0000
-Message-ID: <511564.patch.1cdef430f765@nixpkgs.nixlore.dev>
-In-Reply-To: <511564@nixpkgs.nixlore.dev>
-References: <511564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sysbench: pin autoconf at 2.69
+Date: Sun, 19 Apr 2026 21:19:38 +0000
+Message-ID: <511565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511564/commits/1cdef430f7653946ddb48eb75b2017b1fc8b9571
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511565
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nginx.org/en/CHANGES-1.30
+Hydra: [326293715](https://hydra.nixos.org/build/326293715/log)
 
-The build now uses OpenSSL 4.0 to allow usage of ECH
-https://blog.nginx.org/blog/encrypted-client-hello-comes-to-nginx
+Build fails (on Darwin, at least) with autoconf 2.73
+
+Tracking: #511329
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/servers/http/nginx/stable.nix | 4 ++--
- pkgs/top-level/all-packages.nix    | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
-index 7191c6d93fd3..8e9facc7fc1f 100644
---- a/pkgs/servers/http/nginx/stable.nix
-+++ b/pkgs/servers/http/nginx/stable.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix args {
--  version = "1.28.3";
--  hash = "sha256-LJapRr+wiCohdE7UKXcKISOuGCjHxIZlCSmT3e6RqRg=";
-+  version = "1.30.0";
-+  hash = "sha256-BYGIxkvyK67KpyuAmmMYpPm6YjiJxVT+qwP3y4U6sxs=";
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4e6cc40f54d9..5f3cd5690d99 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8150,6 +8150,7 @@ with pkgs;
-   nginx = nginxStable;
- 
-   nginxStable = callPackage ../servers/http/nginx/stable.nix {
-+    openssl = openssl_4_0;
-     zlib-ng = zlib-ng.override { withZlibCompat = true; };
-     withPerl = false;
-     # We don't use `with` statement here on purpose!
+GitHub: https://github.com/NixOS/nixpkgs/pull/511565
+base-commit: 5affd239b822c36a4f68c6a1d96e40707e48a00c
