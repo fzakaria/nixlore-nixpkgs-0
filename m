@@ -1,46 +1,35 @@
-From: "Smayzy" <Smayzy@users.noreply.github.com>
+From: "smayzy" <smayzy@smayzy.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] protonhax: init at 1.0.5
-Date: Sun, 19 Apr 2026 16:09:41 +0000
-Message-ID: <511478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add smayzy
+Date: Sun, 19 Apr 2026 16:09:42 +0000
+Message-ID: <511478.patch.804480013d17@nixpkgs.nixlore.dev>
+In-Reply-To: <511478@nixpkgs.nixlore.dev>
+References: <511478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511478/commits/804480013d1723e6476061ddd56b0f9aa130c207
 X-GitHub-Login: Smayzy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511478
-base-commit: 97b8492e167e7d1592dd4293e6702c5a806f6a89
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 787280f1b699..46d5950c6bb6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25508,6 +25508,12 @@
+     githubId = 12636891;
+     name = "Akhil Indurti";
+   };
++  smayzy = {
++    email = "smayzy@smayzy.ovh";
++    github = "Smayzy";
++    githubId = 121962775;
++    name = "Baptiste Maylin";
++  };
+   smissingham = {
+     email = "sean@missingham.com";
+     github = "smissingham";
