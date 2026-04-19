@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] beszel: 0.18.6 -> 0.18.7
-Date: Sun, 19 Apr 2026 10:30:04 +0000
-Message-ID: <511336.c4275712005@nixpkgs.nixlore.dev>
-In-Reply-To: <511336@nixpkgs.nixlore.dev>
-References: <511336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyrus-sasl: fix Darwin build by setting `-std=gnu17`
+Date: Sun, 19 Apr 2026 10:30:33 +0000
+Message-ID: <511344.c4275712674@nixpkgs.nixlore.dev>
+In-Reply-To: <511344@nixpkgs.nixlore.dev>
+References: <511344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511336#issuecomment-4275712005
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511344#issuecomment-4275712674
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BonusPlay wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: BonusPlay is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: BonusPlay is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+This one is loads of rebuilds, so we probably need to do it on staging-next only for `isClang`, and then make it unconditional on staging after this merges.
