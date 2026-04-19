@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pretalx: mark vulnerable
-Date: Sun, 19 Apr 2026 16:36:39 +0000
-Message-ID: <511054.c4276344133@nixpkgs.nixlore.dev>
-In-Reply-To: <511054@nixpkgs.nixlore.dev>
-References: <511054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] weblate: 5.16.2 -> 5.17
+Date: Sun, 19 Apr 2026 16:38:03 +0000
+Message-ID: <510728.r4136255217@nixpkgs.nixlore.dev>
+In-Reply-To: <510728@nixpkgs.nixlore.dev>
+References: <510728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511054#issuecomment-4276344133
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510728#pullrequestreview-4136255217
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nah, patching is too complicated.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
