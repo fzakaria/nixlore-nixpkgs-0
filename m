@@ -1,46 +1,29 @@
-From: "azban" <me@azban.net>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] juju: 3.6.12 -> 3.6.21
-Date: Sun, 19 Apr 2026 15:19:49 +0000
-Message-ID: <511422.patch.029a14bfc007@nixpkgs.nixlore.dev>
-In-Reply-To: <511422@nixpkgs.nixlore.dev>
-References: <511422@nixpkgs.nixlore.dev>
+Subject: Dolibarr: OS Command Injection (RCE) via MAIN_ODT_AS_PDF configuration
+Date: Sun, 19 Apr 2026 15:20:41 +0000
+Message-ID: <511423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511422/commits/029a14bfc007e39b9c548a452c95b39af912deb6
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511423
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves https://github.com/NixOS/nixpkgs/issues/508879
-Resolves https://nvd.nist.gov/vuln/detail/CVE-2026-5412
+- [CVE-2026-23500](https://nvd.nist.gov/vuln/detail/CVE-2026-23500)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1156)
+- affected package maintainers: cc @GaetanLepage
 
-(cherry picked from commit 4ba0d409e73ec0fa15bbf9178c8c10a500ebdb14)
+## Description
+
+Dolibarr is an enterprise resource planning (ERP) and customer relationship management (CRM) software package. In versions prior to 23.0.0 , the ODT to PDF conversion process in odf.php concatenates the MAIN_ODT_AS_PDF configuration constant directly into a shell command passed to exec() without sanitization. An authenticated administrator can inject arbitrary OS commands via this constant using command separators, achieving remote code execution as the web server user when any ODT template is generated. This issue has been fixed in version 23.0.0.
+
+## References
+
+- [https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-w5j3-8fcr-h87w](https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-w5j3-8fcr-h87w) (`x_refsource_CONFIRM`)
+
+Affected packages
+- `dolibarr` (22.0.4@nixos-25.11, 23.0.2@nixos-unstable)
+
 ---
- pkgs/by-name/ju/juju/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ju/juju/package.nix b/pkgs/by-name/ju/juju/package.nix
-index e2bd9d30452f..4c02c6ba1961 100644
---- a/pkgs/by-name/ju/juju/package.nix
-+++ b/pkgs/by-name/ju/juju/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "juju";
--  version = "3.6.12";
-+  version = "3.6.21";
- 
-   src = fetchFromGitHub {
-     owner = "juju";
-     repo = "juju";
-     rev = "v${version}";
--    hash = "sha256-c47+BmknMWoZr5xFGkR0Y8m7aNBm26441qOAsrHhUk8=";
-+    hash = "sha256-Gvrzk3xaMtEpOxMBMH17Aam14eymISYmuokdEyGGgCY=";
-   };
- 
--  vendorHash = "sha256-v460n6UnaXrimyYCmSgVmWlvkhRn6mYBm1KbH4fMxqM=";
-+  vendorHash = "sha256-Aod6k9etHDEW5WtetlA15MB0ZfaVFLbIK0Ud4gy/MuY=";
- 
-   subPackages = [
-     "cmd/juju"
+GitHub: https://github.com/NixOS/nixpkgs/issues/511423
