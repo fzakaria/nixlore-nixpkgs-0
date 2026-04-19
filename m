@@ -1,56 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.checkseum: 0.5.2 -> 0.5.3
-Date: Sun, 19 Apr 2026 19:38:22 +0000
-Message-ID: <511535.patch.2d128537b873@nixpkgs.nixlore.dev>
-In-Reply-To: <511535@nixpkgs.nixlore.dev>
-References: <511535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libplist: fix build on aarch64-darwin
+Date: Sun, 19 Apr 2026 19:38:35 +0000
+Message-ID: <511536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511535/commits/2d128537b873801952987fa446686299c7c0e943
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511536
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/checkseum/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/ocaml-modules/checkseum/default.nix b/pkgs/development/ocaml-modules/checkseum/default.nix
-index c1c86eac9df0..f3bb3358a11d 100644
---- a/pkgs/development/ocaml-modules/checkseum/default.nix
-+++ b/pkgs/development/ocaml-modules/checkseum/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   fetchurl,
-   buildDunePackage,
--  ocaml,
-   dune-configurator,
-   optint,
-   fmt,
-@@ -14,14 +13,12 @@
- }:
- 
- buildDunePackage (finalAttrs: {
--  version = "0.5.2";
-+  version = "0.5.3";
-   pname = "checkseum";
- 
--  minimalOCamlVersion = "4.07";
--
-   src = fetchurl {
-     url = "https://github.com/mirage/checkseum/releases/download/v${finalAttrs.version}/checkseum-${finalAttrs.version}.tbz";
--    hash = "sha256-nl5P1EBctKi03wCHdUMlGDPgimSZ70LMuNulgt8Nr8g=";
-+    hash = "sha256-uIwRmUNBITo1wj80Fou6enS/P4kFH3e+s52COtzhpTE=";
-   };
- 
-   buildInputs = [ dune-configurator ];
-@@ -38,7 +35,7 @@ buildDunePackage (finalAttrs: {
-     rresult
-   ];
- 
--  doCheck = lib.versionAtLeast ocaml.version "4.08";
-+  doCheck = true;
- 
-   meta = {
-     description = "ADLER-32 and CRC32C Cyclic Redundancy Check";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin (via Rosetta 2)
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511536
+base-commit: dae12594f0266470a602a3e2a730196bb2f29f9a
