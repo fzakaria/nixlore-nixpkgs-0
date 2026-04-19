@@ -1,34 +1,29 @@
-From: "FlameFlag" <github@flameflag.dev>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpv-unwrapped: set `dontVersionCheck = true;` for darwin
-Date: Sun, 19 Apr 2026 05:07:55 +0000
-Message-ID: <511309.patch.d4bedb6fc53a@nixpkgs.nixlore.dev>
-In-Reply-To: <511309@nixpkgs.nixlore.dev>
-References: <511309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.celery: remove pytest-xdist due to hangs w/o sandbox
+Date: Sun, 19 Apr 2026 05:30:42 +0000
+Message-ID: <511212.c4275252284@nixpkgs.nixlore.dev>
+In-Reply-To: <511212@nixpkgs.nixlore.dev>
+References: <511212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511309/commits/d4bedb6fc53aa6bdbe16baa8689c353726e79ea2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511212#issuecomment-4275252284
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 44bd0f5ce4980dcced82e853126598506bc48612)
----
- pkgs/applications/video/mpv/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> With this change:
+> 
+> ```
+> celery> = 3234 passed, 34 skipped, 350 deselected, 3 xfailed, 65 warnings in 153.45s (0:02:33) =
+> ```
+> 
+> On master:
+> 
+> ```
+> celery> ===== 3234 passed, 34 skipped, 3 xfailed, 116 warnings in 78.13s (0:01:18) =====
+> ```
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 7c94002a814b..0575faa14f30 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -288,6 +288,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   doInstallCheck = true;
- 
-+  # On macOS, mpv --version initializes the full Cocoa app framework and
-+  # connects to the window server, which hangs in a headless build environment
-+  dontVersionCheck = stdenv.hostPlatform.isDarwin;
-+
-   passthru = {
-     inherit
-       # The wrapper consults luaEnv and lua.version
+On master, with sandbox=false, the build hangs forever in `pytestRemoveBytecodePhase` unless pytest-xdist is removed. (It happens the same on Darwin and Linux; it looks like a Darwin-only error due to the Hydra sandbox settings.) 
+
+I've enabled `pytest-xdist` for Linux only.
