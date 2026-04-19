@@ -1,51 +1,40 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "WheelsForReals" <WheelsForReals@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.11] tigervnc: 1.15.0 -> 1.16.2
-Date: Sun, 19 Apr 2026 15:48:39 +0000
-Message-ID: <511470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tigervnc: 1.15.0 -> 1.16.0
+Date: Sun, 19 Apr 2026 15:48:40 +0000
+Message-ID: <511470.patch.a0675b1ea67b@nixpkgs.nixlore.dev>
+In-Reply-To: <511470@nixpkgs.nixlore.dev>
+References: <511470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511470/commits/a0675b1ea67bc39c220bc8d6e21026b4563e3c07
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports:
-- #485823
-- #503205
-- #504811
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit f796ccca84df7ff8be82a88208973ea421cb05fd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511470
-base-commit: 3bd2cdf85f4d26c5eff685d2715e73b621b018d9
+ pkgs/by-name/ti/tigervnc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tigervnc/package.nix b/pkgs/by-name/ti/tigervnc/package.nix
+index f6e62e79d4f0..6a305010dd9e 100644
+--- a/pkgs/by-name/ti/tigervnc/package.nix
++++ b/pkgs/by-name/ti/tigervnc/package.nix
+@@ -27,14 +27,14 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.15.0";
++  version = "1.16.0";
+   pname = "tigervnc";
+ 
+   src = fetchFromGitHub {
+     owner = "TigerVNC";
+     repo = "tigervnc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZuuvRJe/lAqULWObPxGHVJrDPCTK4IVSqX0K1rWOctw=";
++    hash = "sha256-aIQcFX4GQ0VniacjYherpUSgzM55Han9oMvbjMUYgfE=";
+   };
+ 
+   postPatch =
