@@ -1,51 +1,37 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] tinyproxy: 1.11.2 -> 1.11.3, tinyproxy: add patch for CVE-2026-31842
-Date: Sun, 19 Apr 2026 15:12:45 +0000
-Message-ID: <511418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tinyproxy: 1.11.2 -> 1.11.3
+Date: Sun, 19 Apr 2026 15:12:46 +0000
+Message-ID: <511418.patch.f52db20f3186@nixpkgs.nixlore.dev>
+In-Reply-To: <511418@nixpkgs.nixlore.dev>
+References: <511418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511418/commits/f52db20f318698f150c3f635ce2c5f32289e2fad
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports #509511.
-
-- **tinyproxy: 1.11.2 -> 1.11.3**
-- **tinyproxy: add patch for CVE-2026-31842**
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/tinyproxy/tinyproxy/compare/1.11.2...1.11.3
+(cherry picked from commit a71c54dc3547cbdac3b78caf17860de65946d4c8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511418
-base-commit: 3bd2cdf85f4d26c5eff685d2715e73b621b018d9
+ pkgs/by-name/ti/tinyproxy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tinyproxy/package.nix b/pkgs/by-name/ti/tinyproxy/package.nix
+index 5e7f29489d81..b06a961c36c1 100644
+--- a/pkgs/by-name/ti/tinyproxy/package.nix
++++ b/pkgs/by-name/ti/tinyproxy/package.nix
+@@ -10,10 +10,10 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tinyproxy";
+-  version = "1.11.2";
++  version = "1.11.3";
+ 
+   src = fetchFromGitHub {
+-    hash = "sha256-bpr/O723FmW2gb+85aJrwW5/U7R2HwbePTx15i3rpsE=";
++    hash = "sha256-In/ZG50i2jKl0x7yfSs3KHlBdm8NdXtspMJPiv4BW6g=";
+     rev = version;
+     repo = "tinyproxy";
+     owner = "tinyproxy";
