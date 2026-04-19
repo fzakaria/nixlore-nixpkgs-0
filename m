@@ -1,50 +1,78 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop spalf
-Date: Sun, 19 Apr 2026 13:15:39 +0000
-Message-ID: <511391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop spalf
+Date: Sun, 19 Apr 2026 13:15:40 +0000
+Message-ID: <511391.patch.df89b46d3928@nixpkgs.nixlore.dev>
+In-Reply-To: <511391@nixpkgs.nixlore.dev>
+References: <511391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511391/commits/df89b46d392876efe3f0d0e8c9d9118b617b15fe
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No [comments](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+commenter%3A70m6) since May 2025 despite 9 [review requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+created%3A%3E%3D2025-06-01+user-review-requested%3A70m6). Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/33954594ec46166510795930ba8ebf0856249d4e/maintainers/README.md#losing-maintainer-status).
-
-@70m6 if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511391
-base-commit: 3168717322afb1052a2ac0d19e42e7c3ee652e0b
+ maintainers/maintainer-list.nix        | 6 ------
+ pkgs/by-name/lo/localproxy/package.nix | 2 +-
+ pkgs/by-name/mq/mqtt_cpp/package.nix   | 2 +-
+ pkgs/by-name/nu/numcpp/package.nix     | 2 +-
+ 4 files changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 787280f1b699..6eacb54f2496 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25744,12 +25744,6 @@
+     githubId = 44814450;
+     name = "spaghetti-stack";
+   };
+-  spalf = {
+-    email = "tom@tombarrett.xyz";
+-    name = "tom barrett";
+-    github = "70m6";
+-    githubId = 105207964;
+-  };
+   spease = {
+     email = "peasteven@gmail.com";
+     github = "spease";
+diff --git a/pkgs/by-name/lo/localproxy/package.nix b/pkgs/by-name/lo/localproxy/package.nix
+index bcc43899c26c..8a914802831f 100644
+--- a/pkgs/by-name/lo/localproxy/package.nix
++++ b/pkgs/by-name/lo/localproxy/package.nix
+@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "AWS IoT Secure Tunneling Local Proxy Reference Implementation C++";
+     homepage = "https://github.com/aws-samples/aws-iot-securetunneling-localproxy";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ spalf ];
++    maintainers = [ ];
+     platforms = lib.platforms.unix;
+     mainProgram = "localproxy";
+   };
+diff --git a/pkgs/by-name/mq/mqtt_cpp/package.nix b/pkgs/by-name/mq/mqtt_cpp/package.nix
+index 4503f2bd962a..52a3385f7485 100644
+--- a/pkgs/by-name/mq/mqtt_cpp/package.nix
++++ b/pkgs/by-name/mq/mqtt_cpp/package.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "MQTT client/server for C++14 based on Boost.Asio";
+     homepage = "https://github.com/redboltz/mqtt_cpp";
+     license = lib.licenses.boost;
+-    maintainers = with lib.maintainers; [ spalf ];
++    maintainers = [ ];
+     platforms = lib.platforms.unix;
+   };
+ })
+diff --git a/pkgs/by-name/nu/numcpp/package.nix b/pkgs/by-name/nu/numcpp/package.nix
+index 796ff7710292..d02b87e05f75 100644
+--- a/pkgs/by-name/nu/numcpp/package.nix
++++ b/pkgs/by-name/nu/numcpp/package.nix
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Templatized Header Only C++ Implementation of the Python NumPy Library";
+     homepage = "https://github.com/dpilger26/NumCpp";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ spalf ];
++    maintainers = [ ];
+     platforms = lib.platforms.unix;
+   };
+ })
