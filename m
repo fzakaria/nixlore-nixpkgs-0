@@ -1,41 +1,118 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tree-sitter-grammars.tree-sitter-objc: init
-Date: Sun, 19 Apr 2026 14:15:18 +0000
-Message-ID: <511402.patch.ac971060582f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] graphify: init
+Date: Sun, 19 Apr 2026 14:15:19 +0000
+Message-ID: <511402.patch.75cbff956b7f@nixpkgs.nixlore.dev>
 In-Reply-To: <511402@nixpkgs.nixlore.dev>
 References: <511402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511402/commits/ac971060582f840c158adc5c669e9a14f7830605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511402/commits/75cbff956b7ffb8acba788bc0925242f0f281a41
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tr/tree-sitter/grammars/grammar-sources.nix      | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/gr/graphify/package.nix | 93 ++++++++++++++++++++++++++++
+ 1 file changed, 93 insertions(+)
+ create mode 100644 pkgs/by-name/gr/graphify/package.nix
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 178561f27088..d2a78b5b174b 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -1778,6 +1778,18 @@
-     };
-   };
- 
-+  objc = {
-+    version = "3.0.2";
-+    url = "github:tree-sitter-grammars/tree-sitter-objc";
-+    hash = "sha256-aK8Cf8F05NzlXnYS47jPjSyouaajsr1H+vRg2aXsPrs=";
-+    meta = {
-+      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [
-+        stunkymonkey
-+      ];
-+    };
+diff --git a/pkgs/by-name/gr/graphify/package.nix b/pkgs/by-name/gr/graphify/package.nix
+new file mode 100644
+index 000000000000..f10fdd43b441
+--- /dev/null
++++ b/pkgs/by-name/gr/graphify/package.nix
+@@ -0,0 +1,93 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  python3,
++}:
++
++python3Packages.buildPythonApplication rec {
++  __structuredAttrs = true;
++  pname = "graphify";
++  version = "0.4.23";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "safishamsi";
++    repo = "graphify";
++    tag = "v${version}";
++    hash = "sha256-QEzB1tFBqGhpmI7oudMRC1Ia0CDcm+GYt6AgxMA5zDo=";
 +  };
 +
-   ocaml = {
-     version = "0.24.2";
-     url = "github:tree-sitter/tree-sitter-ocaml";
++  build-system = [
++    python3.pkgs.setuptools
++  ];
++
++  dependencies =
++    with python3.pkgs;
++    [
++      networkx
++      tree-sitter
++    ]
++    ++ (with python3.pkgs.tree-sitter-grammars; [
++      tree-sitter-c
++      tree-sitter-c-sharp
++      tree-sitter-cpp
++      tree-sitter-elixir
++      tree-sitter-go
++      tree-sitter-java
++      tree-sitter-javascript
++      tree-sitter-julia
++      tree-sitter-kotlin
++      tree-sitter-lua
++      tree-sitter-objc
++      tree-sitter-php
++      tree-sitter-powershell
++      tree-sitter-python
++      tree-sitter-ruby
++      tree-sitter-rust
++      tree-sitter-scala
++      tree-sitter-swift
++      tree-sitter-typescript
++      tree-sitter-verilog
++      tree-sitter-zig
++    ]);
++
++  optional-dependencies = with python3.pkgs; {
++    leiden = [
++      graspologic
++    ];
++    mcp = [
++      mcp
++    ];
++    neo4j = [
++      neo4j
++    ];
++    office = [
++      openpyxl
++      python-docx
++    ];
++    pdf = [
++      html2text
++      pypdf
++    ];
++    svg = [
++      matplotlib
++    ];
++    video = [
++      faster-whisper
++      yt-dlp
++    ];
++    watch = [
++      watchdog
++    ];
++  };
++
++  meta = {
++    description = "AI coding assistant skill. Turn any folder of code, docs, papers, images, or videos into a queryable knowledge graph.";
++    homepage = "https://github.com/safishamsi/graphify";
++    changelog = "https://github.com/safishamsi/graphify/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ stunkymonkey ];
++    mainProgram = "graphify";
++  };
++}
