@@ -1,46 +1,22 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivpn-service: set strictDeps and __structuredAttrs
-Date: Sun, 19 Apr 2026 21:19:56 +0000
-Message-ID: <511560.c4276844478@nixpkgs.nixlore.dev>
-In-Reply-To: <511560@nixpkgs.nixlore.dev>
-References: <511560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysbench: pin autoconf at 2.69
+Date: Sun, 19 Apr 2026 21:20:05 +0000
+Message-ID: <511565.r4136573516@nixpkgs.nixlore.dev>
+In-Reply-To: <511565@nixpkgs.nixlore.dev>
+References: <511565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511560#issuecomment-4276844478
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511565#pullrequestreview-4136573516
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 511560`
-Commit: [`c9e19b6a66426ac8a75a7451fd12ebbf183e5f3f`](https://github.com/NixOS/nixpkgs/commit/c9e19b6a66426ac8a75a7451fd12ebbf183e5f3f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9e19b6a66426ac8a75a7451fd12ebbf183e5f3f..pull/511560/head))
-Merge: [`068a238391e4bb67073b05cf4973b2823d2f8d9d`](https://github.com/NixOS/nixpkgs/commit/068a238391e4bb67073b05cf4973b2823d2f8d9d)
-
-Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/24639247468
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ivpn-service
-- ivpn-ui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ivpn-service
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+The PR's base branch is set to `master`, but 1030 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto fa5d113d2811ae40b8dbcd1a18e187852032368e ec957b7938ad1465272b6213247015b84fa468bf
+  git push --force-with-lease
+  ```
