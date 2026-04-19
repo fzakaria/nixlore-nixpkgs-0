@@ -1,16 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rgx: 0.10.2 -> 0.12.0
-Date: Sun, 19 Apr 2026 18:29:52 +0000
-Message-ID: <511333.c4276543182@nixpkgs.nixlore.dev>
-In-Reply-To: <511333@nixpkgs.nixlore.dev>
-References: <511333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: Add extra required features
+Date: Sun, 19 Apr 2026 18:31:46 +0000
+Message-ID: <511413.rc3107305479@nixpkgs.nixlore.dev>
+In-Reply-To: <511413.patch.1ecef5cad6dd@nixpkgs.nixlore.dev>
+References: <511413@nixpkgs.nixlore.dev> <511413.patch.1ecef5cad6dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511333#issuecomment-4276543182
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511413#discussion_r3107305479
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #511513
+> diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
+> @@ -28,9 +29,59 @@ let
+> [...]
+> +        defaultText = lib.literalMD "`true` if containers are present.";
+> +        description = "Containers use systemd-nspawn, which requires pid 0 inside of the sandbox. `uid-range` enables that.";
+> +      };
+> +      kvm = mkOption {
+> +        type = types.bool;
+> +        default = isLinux;
+> +        defaultText = lib.literalMD "`true` if built for Linux.";
+> +      };
+
+```suggestion
+        description = "Whether Linux KVM virtualization is required when running this test. Can be disabled to allow emulated execution.";
+      };
+```
