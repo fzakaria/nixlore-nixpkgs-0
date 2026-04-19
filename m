@@ -1,33 +1,15 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brave: 1.89.132 -> 1.89.137
-Date: Sun, 19 Apr 2026 14:26:17 +0000
-Message-ID: <510741.r4136111531@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2026 14:31:35 +0000
+Message-ID: <510741.merged.1776609095@nixpkgs.nixlore.dev>
 In-Reply-To: <510741@nixpkgs.nixlore.dev>
 References: <510741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510741#pullrequestreview-4136111531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510741
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks fine.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 510741`
-Commit: `2b7c904df686929656b556b47dc7398587fbacf2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brave
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Merged into master as 3293de61a90d31db335ffaa7cee30aaa064f8d8d.
