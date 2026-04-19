@@ -1,17 +1,48 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport_18: 18.7.0 -> 18.7.2; teleport_17: 17.7.19 -> 17.7.20
-Date: Sun, 19 Apr 2026 18:31:52 +0000
-Message-ID: <496858.r4136377472@nixpkgs.nixlore.dev>
-In-Reply-To: <496858@nixpkgs.nixlore.dev>
-References: <496858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rquickshare: sync rquickshare with master
+Date: Sun, 19 Apr 2026 18:47:37 +0000
+Message-ID: <496859.c4276574725@nixpkgs.nixlore.dev>
+In-Reply-To: <496859@nixpkgs.nixlore.dev>
+References: <496859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496858#pullrequestreview-4136377472
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496859#issuecomment-4276574725
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496859`
+Commit: `51a579784d26142b781b822ca11845e8b862d561`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rquickshare
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rquickshare
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rquickshare
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rquickshare
