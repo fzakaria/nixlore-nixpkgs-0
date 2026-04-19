@@ -1,17 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: keep test-only lua modules out of runtime closure
-Date: Sun, 19 Apr 2026 21:26:58 +0000
-Message-ID: <511375.r4136579987@nixpkgs.nixlore.dev>
-In-Reply-To: <511375@nixpkgs.nixlore.dev>
-References: <511375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cannelloni: 2.0.0 -> 2.0.1
+Date: Sun, 19 Apr 2026 21:28:49 +0000
+Message-ID: <511322.c4276858845@nixpkgs.nixlore.dev>
+In-Reply-To: <511322@nixpkgs.nixlore.dev>
+References: <511322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511375#pullrequestreview-4136579987
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511322#issuecomment-4276858845
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@wlcx wants to merge this PR.
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: wlcx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wlcx is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
