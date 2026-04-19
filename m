@@ -1,15 +1,34 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binaryen: patch lld.py to match '64' on basename
-Date: Sun, 19 Apr 2026 16:51:53 +0000
-Message-ID: <511193.c4276371549@nixpkgs.nixlore.dev>
-In-Reply-To: <511193@nixpkgs.nixlore.dev>
-References: <511193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] tinyproxy: 1.11.2 -> 1.11.3, tinyproxy: add patch for CVE-2026-31842
+Date: Sun, 19 Apr 2026 16:56:10 +0000
+Message-ID: <511418.r4136279714@nixpkgs.nixlore.dev>
+In-Reply-To: <511418@nixpkgs.nixlore.dev>
+References: <511418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511193#issuecomment-4276371549
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511418#pullrequestreview-4136279714
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Back to green: https://hydra.nixos.org/build/326699339
+Approved.
+
+Thanks for handling the backport <3
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511418 --additional-package tinyproxy.tests`
+Commit: `e0b1609b9cc0d0f2a488f462b8dd2e6ee3bd5f54`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tinyproxy
+- tinyproxy.tests.tinyproxy
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
