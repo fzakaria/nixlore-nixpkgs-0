@@ -1,156 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fli: init at 0.8.4
-Date: Sun, 19 Apr 2026 20:41:51 +0000
-Message-ID: <509495.c4276774940@nixpkgs.nixlore.dev>
-In-Reply-To: <509495@nixpkgs.nixlore.dev>
-References: <509495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/seerr: use lib.mkStateRevisionOption
+Date: Sun, 19 Apr 2026 21:31:32 +0000
+Message-ID: <509450.rc3107539193@nixpkgs.nixlore.dev>
+In-Reply-To: <509450.r4136583877@nixpkgs.nixlore.dev>
+References: <509450@nixpkgs.nixlore.dev> <509450.r4136583877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509495#issuecomment-4276774940
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509450#discussion_r3107539193
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -375,6 +376,94 @@ rec {
+> [...]
+> +  mkStateVersionOption =
+> +    config: name: migrations:
+> +    let
+> +      versions = builtins.attrNames migrations;
+> +      maxVal = length versions;
+> +    in
+> +    mkOption {
+> +      type = lib.types.ints.between 0 maxVal;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+minor thing, but in this definition `0` is always a valid version. Presumably this doesn't literally mean you have to keep your version 0 handling code around forever, you're allowed to eventually start rejecting old numbers to force people to migrate? You still have to keep the old rows in the table forever, but maybe that's not so terrible a thing.
 
-Command: `nixpkgs-review pr 509495`
-Commit: `8b6ac1aeb9348a553ae22bb35d672aed73d5d7fc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- fli (python313Packages.fli)
-- fli.dist (python313Packages.fli.dist)
-- python314Packages.fli
-- python314Packages.fli.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- fli (python313Packages.fli)
-- fli.dist (python313Packages.fli.dist)
-- python314Packages.fli
-- python314Packages.fli.dist
-
----
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- fli (python313Packages.fli)
-- fli.dist (python313Packages.fli.dist)
-- python314Packages.fli
-- python314Packages.fli.dist
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- fli (python313Packages.fli)
-- fli.dist (python313Packages.fli.dist)
-- python314Packages.fli
-- python314Packages.fli.dist
-
----
-
-Error logs: `x86_64-darwin`
-
-fli
-<pre>Running phase: buildPhase
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built flights-0.8.4-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for flights-0.8.4-py3-none-any.whl
-Finished executing pythonRuntimeDepsCheck
-Running phase: installPhase
-Executing pypaInstallPhase
-Successfully installed flights-0.8.4-py3-none-any.whl
-Shell  not supported.
-Shell  not supported.
-Shell  not supported.
-ERROR: installShellCompletion: installShellCompletion: installed shell completion file `/nix/store/66vyngl5sg04z6x4hljzh28123yg41sb-python3.13-flights-0.8.4/share/bash-completion/completions/fli.bash&#x27; does not exist or has zero size</pre>
-
-python314Packages.fli
-<pre>Running phase: buildPhase
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built flights-0.8.4-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for flights-0.8.4-py3-none-any.whl
-Finished executing pythonRuntimeDepsCheck
-Running phase: installPhase
-Executing pypaInstallPhase
-Successfully installed flights-0.8.4-py3-none-any.whl
-Shell  not supported.
-Shell  not supported.
-Shell  not supported.
-ERROR: installShellCompletion: installShellCompletion: installed shell completion file `/nix/store/4l083yfra69mc0fkgf2sv2rmzjicwwbd-python3.14-flights-0.8.4/share/bash-completion/completions/fli.bash&#x27; does not exist or has zero size</pre>
-
----
-
-Error logs: `aarch64-darwin`
-
-fli
-<pre>Running phase: buildPhase
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built flights-0.8.4-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for flights-0.8.4-py3-none-any.whl
-Finished executing pythonRuntimeDepsCheck
-Running phase: installPhase
-Executing pypaInstallPhase
-Successfully installed flights-0.8.4-py3-none-any.whl
-Shell  not supported.
-ERROR: installShellCompletion: installShellCompletion: installed shell completion file `/nix/store/snl32dmza5xp2qrr2aw9s9jm3axl45kp-python3.13-flights-0.8.4/share/bash-completion/completions/fli.bash&#x27; does not exist or has zero size
-Shell  not supported.
-Shell  not supported.</pre>
-
-python314Packages.fli
-<pre>Running phase: buildPhase
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built flights-0.8.4-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for flights-0.8.4-py3-none-any.whl
-Finished executing pythonRuntimeDepsCheck
-Running phase: installPhase
-Executing pypaInstallPhase
-Successfully installed flights-0.8.4-py3-none-any.whl
-Shell  not supported.
-Shell  not supported.
-Shell  not supported.
-ERROR: installShellCompletion: installShellCompletion: installed shell completion file `/nix/store/pnmix9g25a6n4ajwkgj9dnwg433pm92c-python3.14-flights-0.8.4/share/bash-completion/completions/fli.bash&#x27; does not exist or has zero size</pre>
+(Up to you if any of this is worth mentioning in the docs, just noting things I was confused about while reading.)
