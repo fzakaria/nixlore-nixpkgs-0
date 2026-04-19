@@ -1,31 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Firebird server hangs when using specific clumplet on batch creation
-Date: Sun, 19 Apr 2026 15:24:58 +0000
-Message-ID: <511434@nixpkgs.nixlore.dev>
+Subject: libgphoto2 has an OOB Read in ptp_unpack_EOS_FocusInfoEx
+Date: Sun, 19 Apr 2026 15:25:00 +0000
+Message-ID: <511435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511435
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-28214](https://nvd.nist.gov/vuln/detail/CVE-2026-28214)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1165)
-- affected package maintainers: cc @MarcWeber, @bbenno
+- [CVE-2026-40341](https://nvd.nist.gov/vuln/detail/CVE-2026-40341)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1166)
+- affected package maintainers: cc @jcumming
 
 ## Description
 
-Firebird is an open-source relational database management system. In versions prior to 5.0.4, 4.0.7 and 3.0.14, the ClumpletReader::getClumpletSize() function can overflow the totalLength value when parsing a Wide type clumplet, causing an infinite loop. An authenticated user with INSERT privileges on any table can exploit this via a crafted Batch Parameter Block to cause a denial of service against the server. This issue has been fixed in versions 5.0.4, 4.0.7 and 3.0.14.
+libgphoto2 is a camera access and control library. In versions up to and including 2.5.33, an out of bound read in ptp_unpack_EOS_FocusInfoEx could be used to crash libgphoto2 when processing input from untrusted USB devices. Commit c385b34af260595dfbb5f9329526be5158985987 contains a patch. No known workarounds are available.
 
 ## References
 
-- [https://github.com/FirebirdSQL/firebird/security/advisories/GHSA-7cq5-994r-jhrf](https://github.com/FirebirdSQL/firebird/security/advisories/GHSA-7cq5-994r-jhrf) (`x_refsource_CONFIRM`)
+- [https://github.com/gphoto/libgphoto2/security/advisories/GHSA-vjx3-gjp6-r2g2](https://github.com/gphoto/libgphoto2/security/advisories/GHSA-vjx3-gjp6-r2g2) (`x_refsource_CONFIRM`)
+- [https://github.com/gphoto/libgphoto2/commit/c385b34af260595dfbb5f9329526be5158985987](https://github.com/gphoto/libgphoto2/commit/c385b34af260595dfbb5f9329526be5158985987) (`x_refsource_MISC`)
+
+**3.5 LOW** | CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L
+- CVSS version: 3.1
+- Attack Vector (AV): Physical (P)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
 
 Affected packages
-- `firebird` (4.0.6@nixos-25.11, 4.0.6@nixos-unstable)
-- `firebird_3` (3.0.13@nixos-25.11, 3.0.13@nixos-unstable)
-- `firebird_4` (4.0.6@nixos-25.11, 4.0.6@nixos-unstable)
+- `libgphoto2` (2.5.32@nixos-25.11, 2.5.33@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/511434
+GitHub: https://github.com/NixOS/nixpkgs/issues/511435
