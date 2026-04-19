@@ -1,50 +1,52 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "sarahec" <sarahec@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.m2crypto: 0.45.1 -> 0.46.2
-Date: Sun, 19 Apr 2026 16:36:49 +0000
-Message-ID: <511489.patch.6cf183585178@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.m2crypto: 0.46.2 -> 0.47.0
+Date: Sun, 19 Apr 2026 16:36:50 +0000
+Message-ID: <511489.patch.b2378ae9c864@nixpkgs.nixlore.dev>
 In-Reply-To: <511489@nixpkgs.nixlore.dev>
 References: <511489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511489/commits/6cf183585178c6450b6e79fa17b9b90b190afef2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511489/commits/b2378ae9c8642a62aec97f9258faa19e407b5c4e
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a56d3e42b1e16cf86325bf2a0a8a660d22540ea)
+(cherry picked from commit 350969804f6b0516608a688e1ab0df8ecef09260)
 ---
- pkgs/development/python-modules/m2crypto/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/m2crypto/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/m2crypto/default.nix b/pkgs/development/python-modules/m2crypto/default.nix
-index 9af98b8593d0..0cee5282138a 100644
+index 0cee5282138a..b5091dceb26a 100644
 --- a/pkgs/development/python-modules/m2crypto/default.nix
 +++ b/pkgs/development/python-modules/m2crypto/default.nix
 @@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
    pname = "m2crypto";
--  version = "0.45.1";
-+  version = "0.46.2";
+-  version = "0.46.2";
++  version = "0.47.0";
    pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+@@ -22,9 +22,18 @@ buildPythonPackage rec {
      owner = "m2crypto";
      repo = "m2crypto";
      tag = version;
--    hash = "sha256-jg7XcYE7oTOkePDJPXyM/X+vE8F2pIvJbwrVj6KJ3eM=";
-+    hash = "sha256-XV9aILSWfQ/xKDySflG3wiNRP4YVPVujuhIz2VdPuBc=";
+-    hash = "sha256-XV9aILSWfQ/xKDySflG3wiNRP4YVPVujuhIz2VdPuBc=";
++    hash = "sha256-yOpejD2lYbv8JrTXxXOwjAgftb9xojAYgC3iKu3bDSQ=";
    };
  
++  # https://lists.sr.ht/~mcepl/m2crypto/%3CCAPhw1+Hg6+OJZoqt1O6aezxnTUFmfFTMzDwkD2bJ74jnmygqrg@mail.gmail.com%3E
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace src/SWIG/_lib.h \
++      --replace-fail "|| defined(__clang__)" "&& !defined(__clang__)"
++    substituteInPlace src/SWIG/_m2crypto.i \
++      --replace-fail "PRAGMA_IGNORE_UNUSED_LABEL" "" \
++      --replace-fail "PRAGMA_WARN_STRICT_PROTOTYPES" ""
++  '';
++
    build-system = [ setuptools ];
-@@ -60,7 +60,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python crypto and SSL toolkit";
-     homepage = "https://gitlab.com/m2crypto/m2crypto";
--    changelog = "https://gitlab.com/m2crypto/m2crypto/-/blob/${version}/CHANGES";
-+    changelog = "https://gitlab.com/m2crypto/m2crypto/-/tags/${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ sarahec ];
-   };
+ 
+   nativeBuildInputs = [ swig ];
