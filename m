@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfan: disable hardening, enable tests
+Subject: Re: [PATCH 0/1] resterm: 0.26.2 -> 0.28.2
 Date: Sun, 19 Apr 2026 18:06:50 +0000
-Message-ID: <511262.merged.1776622010@nixpkgs.nixlore.dev>
-In-Reply-To: <511262@nixpkgs.nixlore.dev>
-References: <511262@nixpkgs.nixlore.dev>
+Message-ID: <511500.merged.1776622010@nixpkgs.nixlore.dev>
+In-Reply-To: <511500@nixpkgs.nixlore.dev>
+References: <511500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511262
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511500
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72b9dddbf65a7f7ba490adece1b1d992abd8f7b9.
+Merged into master as 5d60c302459cde1a6db7dfd21f23a571327fa7eb.
