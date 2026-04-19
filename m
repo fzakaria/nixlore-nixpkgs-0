@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "a4blue" <a4blue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] rcu: Drop OPNA2608 from meta.maintainers
-Date: Sun, 19 Apr 2026 11:58:23 +0000
-Message-ID: <511370.merged.1776599903@nixpkgs.nixlore.dev>
-In-Reply-To: <511370@nixpkgs.nixlore.dev>
-References: <511370@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_forgejo-lts_11.0.11_=E2=86=92_15.0.0?=
+Date: Sun, 19 Apr 2026 12:01:44 +0000
+Message-ID: <511371.c4275852815@nixpkgs.nixlore.dev>
+In-Reply-To: <511371@nixpkgs.nixlore.dev>
+References: <511371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511370
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511371#issuecomment-4275852815
+X-GitHub-Login: a4blue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as aa0f707d5edb0a3cd8ab55f2ab442380e4f54fc3.
+have patience, its already in unstable-small :)
