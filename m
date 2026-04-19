@@ -1,15 +1,17 @@
-From: "cavebatsofware" <cavebatsofware@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lmstudio: lms segfaults on x86_64-linux; triggered by patchelf --set-rpath on Bun binary
-Date: Sun, 19 Apr 2026 19:37:18 +0000
-Message-ID: <510446.c4276663737@nixpkgs.nixlore.dev>
-In-Reply-To: <510446@nixpkgs.nixlore.dev>
-References: <510446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixpkgs-plugin-update: prefer release tags by default
+Date: Sun, 19 Apr 2026 20:37:32 +0000
+Message-ID: <510468.r4136510369@nixpkgs.nixlore.dev>
+In-Reply-To: <510468@nixpkgs.nixlore.dev>
+References: <510468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510446#issuecomment-4276663737
-X-GitHub-Login: cavebatsofware
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510468#pullrequestreview-4136510369
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/511533 resolves the issue reported here
+Approved.
+
+Reviewed-by: teto <teto@users.noreply.github.com>
