@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dnsmasq: apply patch for CVE-2026-6507
-Date: Sun, 19 Apr 2026 20:15:32 +0000
-Message-ID: <511545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnsmasq: apply patch for CVE-2026-6507
+Date: Sun, 19 Apr 2026 20:15:33 +0000
+Message-ID: <511545.patch.c946c99190d4@nixpkgs.nixlore.dev>
+In-Reply-To: <511545@nixpkgs.nixlore.dev>
+References: <511545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511545/commits/c946c99190d45787af51288de5e4d0213dfe60c9
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,59 @@ Content-Transfer-Encoding: 8bit
 Fixes #511439
 
 Vendored the patch, access to the upstream cgit is filtered.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511545
-base-commit: 6c94232cb213c2533a0b076d8d4920f957ece347
+ pkgs/by-name/dn/dnsmasq/CVE-2026-6507.patch | 28 +++++++++++++++++++++
+ pkgs/by-name/dn/dnsmasq/package.nix         |  5 ++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/dn/dnsmasq/CVE-2026-6507.patch
+
+diff --git a/pkgs/by-name/dn/dnsmasq/CVE-2026-6507.patch b/pkgs/by-name/dn/dnsmasq/CVE-2026-6507.patch
+new file mode 100644
+index 000000000000..62249150aa3b
+--- /dev/null
++++ b/pkgs/by-name/dn/dnsmasq/CVE-2026-6507.patch
+@@ -0,0 +1,28 @@
++From 9ad74926d4f7f34ff902e1db5235535aa813c33f Mon Sep 17 00:00:00 2001
++From: Simon Kelley <simon@thekelleys.org.uk>
++Date: Mon, 6 Apr 2026 22:22:43 +0100
++Subject: [PATCH] Fix 1-byte buffer overflow in relay_reply4()
++
++Potential SIGSEGV when using DHCPv4-relay.
++
++Thanks to Asim Viladi Oglu Manizada for finding this.
++---
++ src/rfc2131.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/src/rfc2131.c b/src/rfc2131.c
++index 7bdfefd..55aad03 100644
++--- a/src/rfc2131.c
+++++ b/src/rfc2131.c
++@@ -3248,7 +3248,7 @@ unsigned int relay_reply4(struct dhcp_packet *mess, size_t sz, char *arrival_int
++ 
++ 	      /* delete agent info before return RFC 3046 para 2.1 */
++ 	      *opt = OPTION_END;
++-	      memset(opt + 1, 0, option_len(opt) + 2);
+++	      memset(opt + 1, 0, option_len(opt) + 1);
++ 	    }
++ 	}
++       else if (mess->giaddr.s_addr == relay->local.addr4.s_addr)
++-- 
++2.20.1
++
+diff --git a/pkgs/by-name/dn/dnsmasq/package.nix b/pkgs/by-name/dn/dnsmasq/package.nix
+index e1f0c831c949..72f27c99a05f 100644
+--- a/pkgs/by-name/dn/dnsmasq/package.nix
++++ b/pkgs/by-name/dn/dnsmasq/package.nix
+@@ -37,6 +37,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-S/UMLBAY+fvCYDffUbkOzqDLc9RhYoRnY7kt8NbDpFg=";
+   };
+ 
++  patches = [
++    # https://thekelleys.org.uk/gitweb/?p=dnsmasq.git;a=patch;h=9ad74926d4f7f34ff902e1db5235535aa813c33f
++    ./CVE-2026-6507.patch
++  ];
++
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+     sed '1i#include <linux/sockios.h>' -i src/dhcp.c
+   '';
