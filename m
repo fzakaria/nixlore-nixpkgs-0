@@ -1,19 +1,18 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] skills-ref: init at 0.1.0-unstable-2026-02-15
-Date: Sun, 19 Apr 2026 22:30:08 +0000
-Message-ID: <481655.c4276974112@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2026 23:56:41 +0000
+Message-ID: <481655.c4277113516@nixpkgs.nixlore.dev>
 In-Reply-To: <481655@nixpkgs.nixlore.dev>
 References: <481655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481655#issuecomment-4276974112
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481655#issuecomment-4277113516
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should wait until https://github.com/agentskills/agentskills/issues/114 is resolved.
+> This library is intended for demonstration purposes only. It is not meant to be used in production.
 
-In the meantime, you can add this as a derivation to your own projects. If upstream is saying "[the unofficial release] should raise a flag that someone took this package on PyPI", we shouldn't multiply that issue by also publishing it. We need to wait for them to be ready.
-
-@steevj I'm sorry to be the bearer of bad news. This PR should be made a draft until we have a resolution upstream.
+It is fact that other projects do depend on this implementation - even in production. 
+So I would think this does warrant consideration. But can understand hesitancy.
