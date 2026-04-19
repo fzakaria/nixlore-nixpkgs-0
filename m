@@ -1,12 +1,12 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivpn: enable __structuredAttrs
-Date: Sun, 19 Apr 2026 21:20:22 +0000
-Message-ID: <511561.c4276845201@nixpkgs.nixlore.dev>
-In-Reply-To: <511561@nixpkgs.nixlore.dev>
-References: <511561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxdraw: set strictDeps and __structuredAttrs
+Date: Sun, 19 Apr 2026 21:20:39 +0000
+Message-ID: <511558.c4276845749@nixpkgs.nixlore.dev>
+In-Reply-To: <511558@nixpkgs.nixlore.dev>
+References: <511558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511561#issuecomment-4276845201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511558#issuecomment-4276845749
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 511561`
-Commit: [`c2757e59fe54c76a2414123d7f16a12c8e1c9f24`](https://github.com/NixOS/nixpkgs/commit/c2757e59fe54c76a2414123d7f16a12c8e1c9f24) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2757e59fe54c76a2414123d7f16a12c8e1c9f24..pull/511561/head))
-Merge: [`243e58b8ffa793ef54199ea89f99da9558d038e3`](https://github.com/NixOS/nixpkgs/commit/243e58b8ffa793ef54199ea89f99da9558d038e3)
+Command: `nixpkgs-review pr 511558`
+Commit: [`46da459cffebc5b951a7b6a0279e8d6483d337b7`](https://github.com/NixOS/nixpkgs/commit/46da459cffebc5b951a7b6a0279e8d6483d337b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46da459cffebc5b951a7b6a0279e8d6483d337b7..pull/511558/head))
+Merge: [`d5fc5aade2f44c5c4d33c634f6c224200537eec9`](https://github.com/NixOS/nixpkgs/commit/d5fc5aade2f44c5c4d33c634f6c224200537eec9)
 
-Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/24639250833
+Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/24639242662
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- ivpn
+- oxdraw
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- ivpn
+- oxdraw
 
 ---
 ### `x86_64-darwin`
