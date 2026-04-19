@@ -1,50 +1,113 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pretix.plugins.dbevent: migrate from dbvat; init at 1.0.0
-Date: Sun, 19 Apr 2026 21:33:37 +0000
-Message-ID: <511571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pretix.plugins.dbevent: migrate from dbvat; init at 1.0.0
+Date: Sun, 19 Apr 2026 21:33:38 +0000
+Message-ID: <511571.patch.26fa4d8ae2fd@nixpkgs.nixlore.dev>
+In-Reply-To: <511571@nixpkgs.nixlore.dev>
+References: <511571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511571/commits/26fa4d8ae2fd742a39e3217cd80242c46267c476
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The old plugin was archived in 2025-11 and this is the replacement.
-
-cc @e1mo
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511571
-base-commit: d8a0e4a8091f117064845083529f1252082552bf
+ .../pr/pretix/plugins/dbevent/package.nix     | 41 +++++++++++++++++++
+ .../pr/pretix/plugins/dbvat/package.nix       | 38 -----------------
+ 2 files changed, 41 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/pr/pretix/plugins/dbevent/package.nix
+ delete mode 100644 pkgs/by-name/pr/pretix/plugins/dbvat/package.nix
+
+diff --git a/pkgs/by-name/pr/pretix/plugins/dbevent/package.nix b/pkgs/by-name/pr/pretix/plugins/dbevent/package.nix
+new file mode 100644
+index 000000000000..bb7729a6f712
+--- /dev/null
++++ b/pkgs/by-name/pr/pretix/plugins/dbevent/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pretix-plugin-build,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "pretix-dbevent";
++  version = "1.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pretix";
++    repo = "pretix-dbevent";
++    rev = "v${version}";
++    hash = "sha256-1WUTunDeRh0+hPOF/uLcPmRlUlHAOhOqeoYQNYv0ZLI=";
++  };
++
++  build-system = [
++    pretix-plugin-build
++    setuptools
++  ];
++
++  doCheck = false; # no tests
++
++  pythonImportsCheck = [
++    "pretix_dbevent"
++  ];
++
++  meta = {
++    description = "Advertise the DB Event Offers for discounted and sustainable train travel to your attendees";
++    homepage = "https://github.com/pretix/pretix-dbevent";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      e1mo
++      hexa
++    ];
++  };
++}
+diff --git a/pkgs/by-name/pr/pretix/plugins/dbvat/package.nix b/pkgs/by-name/pr/pretix/plugins/dbvat/package.nix
+deleted file mode 100644
+index e0106872e280..000000000000
+--- a/pkgs/by-name/pr/pretix/plugins/dbvat/package.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  pretix-plugin-build,
+-  setuptools,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pretix-dbvat";
+-  version = "1.1.0";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "pretix";
+-    repo = "pretix-dbvat";
+-    rev = "v${version}";
+-    hash = "sha256-yAKqB0G2WyGqGogAxv8fI34gO6Wl/50sY/5rvWYH4Ho=";
+-  };
+-
+-  build-system = [
+-    pretix-plugin-build
+-    setuptools
+-  ];
+-
+-  doCheck = false; # no tests
+-
+-  pythonImportsCheck = [
+-    "pretix_dbvat"
+-  ];
+-
+-  meta = {
+-    description = "Plugin for using Deutsche Bahn (DB) Event Discount (Veranstaltungsrabatt)";
+-    homepage = "https://github.com/pretix/pretix-dbvat";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ e1mo ];
+-  };
+-}
