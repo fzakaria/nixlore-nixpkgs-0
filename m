@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "djmaxus" <djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemdgenie: 0.99.0-unstable-2026-03-07 -> 0.99.0-unstable-2026-04-16
-Date: Sun, 19 Apr 2026 10:35:16 +0000
-Message-ID: <506087.merged.1776594916@nixpkgs.nixlore.dev>
-In-Reply-To: <506087@nixpkgs.nixlore.dev>
-References: <506087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mpm: init at 2026.3
+Date: Sun, 19 Apr 2026 13:16:50 +0000
+Message-ID: <506150.rc3106881117@nixpkgs.nixlore.dev>
+In-Reply-To: <506150.rc3102706982@nixpkgs.nixlore.dev>
+References: <506150@nixpkgs.nixlore.dev> <506150.rc3102706982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506087
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3106881117
+X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ace7adfbfc03f1f5b67c9ca3d737afd96415c97.
+> diff --git a/pkgs/by-name/mp/mpm-unwrapped/package.nix b/pkgs/by-name/mp/mpm-unwrapped/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  lib,
+> +  versionCheckHook,
+> +}:
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "mpm";
+> +  version = "2026.3";
+> +
+> +  passthru.supportedPlatforms = {
+
+thanks @yzhou216
