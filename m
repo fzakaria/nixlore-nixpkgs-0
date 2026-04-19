@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootdev-cli: 1.26.0 -> 1.29.0
-Date: Sat, 18 Apr 2026 23:06:08 +0000
-Message-ID: <502258.merged.1776553568@nixpkgs.nixlore.dev>
-In-Reply-To: <502258@nixpkgs.nixlore.dev>
-References: <502258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keeperrl: alpha34 -> 1.0-hotfix-19; refactor
+Date: Sun, 19 Apr 2026 00:40:19 +0000
+Message-ID: <502113.c4274867538@nixpkgs.nixlore.dev>
+In-Reply-To: <502113@nixpkgs.nixlore.dev>
+References: <502113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502258
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502113#issuecomment-4274867538
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fb7aa2d8ad9e55c47f0a91859fb285e9343bd0a.
+Resolved merge conflict and added `__structuredAttrs` and `strictDeps`.
