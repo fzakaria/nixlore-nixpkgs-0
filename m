@@ -1,41 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libgphoto2 has OOB read in ptp_unpack_OI() in ptp-pack.c via malicious PTP ObjectInfo response
-Date: Sun, 19 Apr 2026 15:25:41 +0000
-Message-ID: <511447@nixpkgs.nixlore.dev>
+Subject: Kimai's User Preferences API allows standard users to modify restricted attributes: hourly_rate, internal_rate
+Date: Sun, 19 Apr 2026 15:25:43 +0000
+Message-ID: <511448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511448
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-40340](https://nvd.nist.gov/vuln/detail/CVE-2026-40340)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1178)
-- affected package maintainers: cc @jcumming
+- [CVE-2026-40486](https://nvd.nist.gov/vuln/detail/CVE-2026-40486)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1179)
+- affected package maintainers: cc @peat-psuwit
 
 ## Description
 
-libgphoto2 is a camera access and control library. Versions up to and including 2.5.33 have an out-of-bounds read vulnerability in `ptp_unpack_OI()` in `camlibs/ptp2/ptp-pack.c` (lines 530–563). The function validates `len < PTP_oi_SequenceNumber` (i.e., len < 48) but subsequently accesses offsets 48–56, up to 9 bytes beyond the validated boundary, via the Samsung Galaxy 64-bit objectsize detection heuristic. Commit 7c7f515bc88c3d0c4098ac965d313518e0ccbe33 fixes the issue.
+Kimai is an open-source time tracking application. In versions 2.52.0 and below, the User Preferences API endpoint (PATCH /api/users/{id}/preferences) applies submitted preference values without checking the isEnabled() flag on preference objects. Although the hourly_rate and internal_rate fields are correctly marked as disabled for users lacking the hourly-rate role permission, the API ignores this restriction and saves the values directly. Any authenticated user can modify their own billing rates through this endpoint, resulting in unauthorized financial tampering affecting invoices and timesheet calculations. This issue has been fixed in version 2.53.0.
 
 ## References
 
-- [https://github.com/gphoto/libgphoto2/security/advisories/GHSA-xfw3-xvjp-5wcv](https://github.com/gphoto/libgphoto2/security/advisories/GHSA-xfw3-xvjp-5wcv) (`x_refsource_CONFIRM`)
-- [https://github.com/gphoto/libgphoto2/commit/7c7f515bc88c3d0c4098ac965d313518e0ccbe33](https://github.com/gphoto/libgphoto2/commit/7c7f515bc88c3d0c4098ac965d313518e0ccbe33) (`x_refsource_MISC`)
+- [https://github.com/kimai/kimai/security/advisories/GHSA-qh43-xrjm-4ggp](https://github.com/kimai/kimai/security/advisories/GHSA-qh43-xrjm-4ggp) (`x_refsource_CONFIRM`)
 
-**6.1 MEDIUM** | CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H
+**4.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N
 - CVSS version: 3.1
-- Attack Vector (AV): Physical (P)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+- Confidentiality (C): None (N)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
 
 Affected packages
-- `libgphoto2` (2.5.32@nixos-25.11, 2.5.33@nixos-unstable)
+- `kimai` (2.46.0@nixos-25.11, 2.52.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/511447
+GitHub: https://github.com/NixOS/nixpkgs/issues/511448
