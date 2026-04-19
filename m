@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests/installer: increase disk size
-Date: Sun, 19 Apr 2026 18:29:26 +0000
-Message-ID: <507182.merged.1776623366@nixpkgs.nixlore.dev>
-In-Reply-To: <507182@nixpkgs.nixlore.dev>
-References: <507182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ua-parser: 1.0.1 -> 1.0.2
+Date: Sun, 19 Apr 2026 18:32:53 +0000
+Message-ID: <507342.merged.1776623573@nixpkgs.nixlore.dev>
+In-Reply-To: <507342@nixpkgs.nixlore.dev>
+References: <507342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507182
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507342
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84eac4e69c8fe887b7423a9c9dc05228c6784723.
+Merged into master as d64f384e3a4be279c80e390a6b6381ddbebfaa8f.
