@@ -1,44 +1,21 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnet-sdk: add withWorkloads support
-Date: Sat, 18 Apr 2026 23:27:44 +0000
-Message-ID: <498033.c4274766752@nixpkgs.nixlore.dev>
-In-Reply-To: <498033@nixpkgs.nixlore.dev>
-References: <498033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vllm: 0.16.0 -> 0.24.0
+Date: Sun, 19 Apr 2026 14:16:03 +0000
+Message-ID: <498040.c4276090788@nixpkgs.nixlore.dev>
+In-Reply-To: <498040@nixpkgs.nixlore.dev>
+References: <498040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498033#issuecomment-4274766752
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498040#issuecomment-4276090788
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been doing some work on this, and one problem I've found is that the sdk builtin manifests are quite out of date.  For example all the 9.0 SDKs seem to include the first version of:
+So, this is how I got it to work with CUDA for now. PR briefly explains why I think it's safe enough to drop those deps for now. 
 
-https://www.nuget.org/packages/Microsoft.NET.Sdk.Android.Manifest-9.0.100
+@CertainLach: https://github.com/CertainLach/nixpkgs/pull/3
 
-which is quite old now.
+At the same time though, I must say that 0.19 seems to work a bit worse for me, startup times are longer despite already pre-compiled/filled caches. Also sometimes during startup some background worker seems to die after waiting for something else. But I have no reason to believe this has anything to do with our PR here, nothing in the logs points to it. Rather some new memory profiling features or similar. Also sometimes doesn't react well to clean SIGTERM in my llama-swap setup.
 
-Another problem is that not all the workloads come from the same band:
-
-```
-$ workload search version 9.0.313
-Workload manifest ID                               Manifest feature band      Manifest Version
-----------------------------------------------------------------------------------------------
-microsoft.net.workload.emscripten.current          9.0.100                    9.0.15
-microsoft.net.workload.emscripten.net6             9.0.100                    9.0.15
-microsoft.net.workload.emscripten.net7             9.0.100                    9.0.15
-microsoft.net.workload.emscripten.net8             9.0.100                    9.0.15
-microsoft.net.sdk.android                          9.0.100                    35.0.105
-microsoft.net.sdk.ios                              9.0.100                    26.2.9008
-microsoft.net.sdk.maccatalyst                      9.0.100                    26.2.9008
-microsoft.net.sdk.macos                            9.0.100                    26.2.9008
-microsoft.net.sdk.maui                             9.0.100                    9.0.120
-microsoft.net.sdk.tvos                             9.0.100                    26.2.9008
-microsoft.net.workload.mono.toolchain.current      9.0.100                    9.0.15
-microsoft.net.workload.mono.toolchain.net6         9.0.100                    9.0.15
-microsoft.net.workload.mono.toolchain.net7         9.0.100                    9.0.15
-microsoft.net.workload.mono.toolchain.net8         9.0.100                    9.0.15
-microsoft.net.sdk.aspire                           8.0.100                    8.2.2
-```
-
-(see the last one)
+So I'll have to dig around a bit deeper to see, for my personal setup and use.
