@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liteparse: 1.4.6 -> 1.5.2
-Date: Sun, 19 Apr 2026 17:27:27 +0000
-Message-ID: <511501.patch.79a13f06887c@nixpkgs.nixlore.dev>
-In-Reply-To: <511501@nixpkgs.nixlore.dev>
-References: <511501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mhcflurry: 2.2.0 -> 2.2.1
+Date: Sun, 19 Apr 2026 17:27:30 +0000
+Message-ID: <511493.c4276432950@nixpkgs.nixlore.dev>
+In-Reply-To: <511493@nixpkgs.nixlore.dev>
+References: <511493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511501/commits/79a13f06887c0e114344b2d4d7b5f314016a92cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511493#issuecomment-4276432950
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/liteparse/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/liteparse/package.nix b/pkgs/by-name/li/liteparse/package.nix
-index 66033f300268..cb46908b048e 100644
---- a/pkgs/by-name/li/liteparse/package.nix
-+++ b/pkgs/by-name/li/liteparse/package.nix
-@@ -10,16 +10,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "liteparse";
--  version = "1.4.6";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "run-llama";
-     repo = "liteparse";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GUtqJsmAOrbxLc/aAIre95QD6aaFsj5ClqZfo7jdwB4=";
-+    hash = "sha256-e3c8ak4kww8vQDfYT8S9m7Tv7vnBiox2qaI73yUb23U=";
-   };
- 
--  npmDepsHash = "sha256-Wz46n7BbubC3Cq1CHOHM2q/dVOvOVNQTloHZfkAwzpg=";
-+  npmDepsHash = "sha256-KhtwPl1J9ZZMT9xT5bQJjPa3fYTvi9oRnxijCm0o+2c=";
-   npmBuildScript = "build";
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511493`
+Commit: `6ca3d33d7915ff3421db9a52663c4476008614ba`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mhcflurry
+- python313Packages.mhcflurry.dist
+- python314Packages.mhcflurry
+- python314Packages.mhcflurry.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mhcflurry
+- python313Packages.mhcflurry.dist
+- python314Packages.mhcflurry
+- python314Packages.mhcflurry.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mhcflurry
+- python313Packages.mhcflurry.dist
+- python314Packages.mhcflurry
+- python314Packages.mhcflurry.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mhcflurry
+- python313Packages.mhcflurry.dist
+- python314Packages.mhcflurry
+- python314Packages.mhcflurry.dist
