@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openconnect: fix missing `iconv` on Darwin
-Date: Sun, 19 Apr 2026 22:58:12 +0000
-Message-ID: <511586.closed.1776639492@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2026 22:58:13 +0000
+Message-ID: <511586.reopened.1776639493@nixpkgs.nixlore.dev>
 In-Reply-To: <511586@nixpkgs.nixlore.dev>
 References: <511586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
