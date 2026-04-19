@@ -1,74 +1,48 @@
-From: "Shuto Tamaoka" <shuto.tamaoka@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lukesmithxyz-st: 0.pre+unstable=2021-08-10 -> 0-unstable=2026-04-10
-Date: Sun, 19 Apr 2026 03:31:03 +0000
-Message-ID: <511301.patch.40083c98c721@nixpkgs.nixlore.dev>
-In-Reply-To: <511301@nixpkgs.nixlore.dev>
-References: <511301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotnetCorePackages: fix evaluation in cross
+Date: Sun, 19 Apr 2026 03:34:59 +0000
+Message-ID: <511302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511301/commits/40083c98c7214c51bed4b1fdb46b9f7b017bd30c
-X-GitHub-Login: s10az
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511302
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to fix in upstream, patch for the Makefile is removed
----
- .../lukesmithxyz-st/0000-makefile-fix-install.diff | 14 --------------
- pkgs/by-name/lu/lukesmithxyz-st/package.nix        | 11 +++--------
- 2 files changed, 3 insertions(+), 22 deletions(-)
- delete mode 100644 pkgs/by-name/lu/lukesmithxyz-st/0000-makefile-fix-install.diff
+Fix for problem reported in https://github.com/NixOS/nixpkgs/pull/504538#issuecomment-4274945346
 
-diff --git a/pkgs/by-name/lu/lukesmithxyz-st/0000-makefile-fix-install.diff b/pkgs/by-name/lu/lukesmithxyz-st/0000-makefile-fix-install.diff
-deleted file mode 100644
-index f451297dffa9..000000000000
---- a/pkgs/by-name/lu/lukesmithxyz-st/0000-makefile-fix-install.diff
-+++ /dev/null
-@@ -1,14 +0,0 @@
--diff -Naur old/Makefile new/Makefile
----- old/Makefile	1969-12-31 21:00:01.000000000 -0300
--+++ new/Makefile	2021-09-06 00:10:26.972466947 -0300
--@@ -40,8 +40,8 @@
-- 	rm -rf st-$(VERSION)
-- 
-- install: st
---	git submodule init
---	git submodule update
--+#	git submodule init
--+#	git submodule update
-- 	mkdir -p $(DESTDIR)$(PREFIX)/bin
-- 	cp -f st $(DESTDIR)$(PREFIX)/bin
-- 	cp -f st-copyout $(DESTDIR)$(PREFIX)/bin
-diff --git a/pkgs/by-name/lu/lukesmithxyz-st/package.nix b/pkgs/by-name/lu/lukesmithxyz-st/package.nix
-index 08d170cc084f..a238129dfc18 100644
---- a/pkgs/by-name/lu/lukesmithxyz-st/package.nix
-+++ b/pkgs/by-name/lu/lukesmithxyz-st/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation {
-   pname = "lukesmithxyz-st";
--  version = "0.pre+unstable=2021-08-10";
-+  version = "0-unstable=2026-04-10";
- 
-   src = fetchFromGitHub {
-     owner = "LukeSmithxyz";
-     repo = "st";
--    rev = "e053bd6036331cc7d14f155614aebc20f5371d3a";
--    hash = "sha256-WwjuNxWoeR/ppJxJgqD20kzrn1kIfgDarkTOedX/W4k=";
-+    rev = "48b8ee6e181643800fe83353ec554f503020a8fa";
-+    hash = "sha256-XFf48+6I3IHcRKGHRJIJb9u2sTKWyuWTb5lN+BILYYc=";
-   };
- 
-   nativeBuildInputs = [
-@@ -34,11 +34,6 @@ stdenv.mkDerivation {
-     ncurses
-   ];
- 
--  patches = [
--    # eliminate useless calls to git inside Makefile
--    ./0000-makefile-fix-install.diff
--  ];
--
-   installPhase = ''
-     runHook preInstall
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511302
+base-commit: ceab3459df26586d2817a3a34dd63bfbbe1cfa79
