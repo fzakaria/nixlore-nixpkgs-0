@@ -1,29 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.celery: remove pytest-xdist due to hangs w/o sandbox
-Date: Sun, 19 Apr 2026 05:30:42 +0000
-Message-ID: <511212.c4275252284@nixpkgs.nixlore.dev>
-In-Reply-To: <511212@nixpkgs.nixlore.dev>
-References: <511212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Internxt drive
+Date: Sun, 19 Apr 2026 05:32:40 +0000
+Message-ID: <511247.r4135518577@nixpkgs.nixlore.dev>
+In-Reply-To: <511247@nixpkgs.nixlore.dev>
+References: <511247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511212#issuecomment-4275252284
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511247#pullrequestreview-4135518577
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> With this change:
-> 
-> ```
-> celery> = 3234 passed, 34 skipped, 350 deselected, 3 xfailed, 65 warnings in 153.45s (0:02:33) =
-> ```
-> 
-> On master:
-> 
-> ```
-> celery> ===== 3234 passed, 34 skipped, 3 xfailed, 116 warnings in 78.13s (0:01:18) =====
-> ```
-
-On master, with sandbox=false, the build hangs forever in `pytestRemoveBytecodePhase` unless pytest-xdist is removed. (It happens the same on Darwin and Linux; it looks like a Darwin-only error due to the Hydra sandbox settings.) 
-
-I've enabled `pytest-xdist` for Linux only.
+Default question -- can we build this in Nix instead of using prebuild binary?
