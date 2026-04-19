@@ -1,29 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cannelloni: 2.0.0 -> 2.0.1
-Date: Sun, 19 Apr 2026 21:28:49 +0000
-Message-ID: <511322.c4276858845@nixpkgs.nixlore.dev>
-In-Reply-To: <511322@nixpkgs.nixlore.dev>
-References: <511322@nixpkgs.nixlore.dev>
+Subject: Re: Darwin regressions from autoconf update on staging-next
+Date: Sun, 19 Apr 2026 21:31:49 +0000
+Message-ID: <511329.c4276863681@nixpkgs.nixlore.dev>
+In-Reply-To: <511329@nixpkgs.nixlore.dev>
+References: <511329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511322#issuecomment-4276858845
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511329#issuecomment-4276863681
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wlcx wants to merge this PR.
+@booxter from your "needs manual check" list:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: wlcx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: wlcx is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+[x] libplist-2.7.0 builds now
+[ ] libixion-0.20.0
+[x] openconnect-9.12-unstable-2025-11-03 #511586 (h/t @reckenrode)
+[ ] opensaml-cpp-3.0.1 builds now
+[x] libarchive-3.8.6 
+[x] cdrdao #511591 (h/t @reckenrode)
+[ ] dopewars 
+[ ] `imageworsener` needs attention for a broken test
+[ ] junkie 
+[ ] ntp
+[x] openconnect_openssl #511586 (h/t @reckenrode)
+[x] osm-gps-map-1.2.0 #511538
+[ ] runzip 
+[x] sysbench **pinned `autoconf269`** #511565
+[x] fvwm3 **pinned `autoconf269`** #511555
+[ ] guile-git
+[ ] linbox
+[x] lrzip confirmed good on Darwin
+[x] osm-gps-map #511538
+[ ] phpExtensions.shmop (all)
+[x] phpExtensions.sysvshm (all) #511509
+[x] postgresqlPackages.pointcloud (all) #511507
+[ ] qalculate-gtk 
+[x] ruby-3.4.9 confirmed good on Darwin
+[x] snapraid #511511
+[x] vapoursynth-nnedi3 drop as obsolete #511505
