@@ -1,49 +1,54 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.crewai: fix build issue
-Date: Mon, 20 Apr 2026 20:20:01 +0000
-Message-ID: <511862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.crewai: fix build issue
+Date: Mon, 20 Apr 2026 20:20:02 +0000
+Message-ID: <511862.patch.6fabbf80bdaf@nixpkgs.nixlore.dev>
+In-Reply-To: <511862@nixpkgs.nixlore.dev>
+References: <511862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511862/commits/6fabbf80bdaf64834dc07fb18de1ffb6679a78f9
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix Build Issue
-Skip Pre-Release
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511862
-base-commit: ea4c20b1d2b03b6eaf189013cdeed44c1bedfe93
+ pkgs/development/python-modules/crewai/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/python-modules/crewai/default.nix b/pkgs/development/python-modules/crewai/default.nix
+index 307440f10bc7..6fc1b8d17010 100644
+--- a/pkgs/development/python-modules/crewai/default.nix
++++ b/pkgs/development/python-modules/crewai/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  nix-update-script,
+ 
+   # build-system
+   hatchling,
+@@ -534,6 +535,9 @@ buildPythonPackage (finalAttrs: {
+     "test_azure_agent_with_native_tool_calling"
+     "test_azure_agent_kickoff_with_tools_mocked"
+     "test_azure_streaming_emits_tool_call_events"
++
++    # Tests time dependent
++    "test_older_than"
+   ];
+ 
+   nativeCheckInputs = [
+@@ -556,6 +560,13 @@ buildPythonPackage (finalAttrs: {
+     "--override-ini=addopts="
+   ];
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^([0-9]+\\.[0-9]+\\.[0-9]+)$"
++    ];
++  };
++
+   meta = {
+     description = "Framework for orchestrating role-playing, autonomous AI agents";
+     homepage = "https://github.com/crewAIInc/crewAI";
