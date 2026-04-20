@@ -1,19 +1,28 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meraki: 2.1.0 -> 2.2.0
-Date: Mon, 20 Apr 2026 08:30:49 +0000
-Message-ID: <504801.r4138411606@nixpkgs.nixlore.dev>
-In-Reply-To: <504801@nixpkgs.nixlore.dev>
-References: <504801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sourcey: init at 3.6.5
+Date: Mon, 20 Apr 2026 08:38:17 +0000
+Message-ID: <504862.rc3109323041@nixpkgs.nixlore.dev>
+In-Reply-To: <504862.patch.54769f3399e8@nixpkgs.nixlore.dev>
+References: <504862@nixpkgs.nixlore.dev> <504862.patch.54769f3399e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504801#pullrequestreview-4138411606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504862#discussion_r3109323041
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/so/sourcey/package.nix b/pkgs/by-name/so/sourcey/package.nix
+> @@ -0,0 +1,36 @@
+> +{
+> +  lib,
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildNpmPackage rec {
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
+```suggestion
+buildNpmPackage (finalAttrs: {
+```
+please use the [finalAttrs pattern](https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes) :)
