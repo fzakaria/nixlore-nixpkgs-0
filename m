@@ -1,48 +1,66 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fvs2: init at 0.1.5; bottles-unwrapped: add fvs2
-Date: Mon, 20 Apr 2026 13:01:49 +0000
-Message-ID: <511730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fvs2: init at 0.1.5
+Date: Mon, 20 Apr 2026 13:01:50 +0000
+Message-ID: <511730.patch.ac41d890a9f8@nixpkgs.nixlore.dev>
+In-Reply-To: <511730@nixpkgs.nixlore.dev>
+References: <511730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511730/commits/ac41d890a9f8d37a3fbf0685abd24d89abb30d0d
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves https://github.com/NixOS/nixpkgs/issues/511314.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511730
-base-commit: 6dce29a1d5bafbe5f8aaff0aa5e9dc2b65ca73a8
+ pkgs/by-name/fv/fvs2/package.nix | 41 ++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/fv/fvs2/package.nix
+
+diff --git a/pkgs/by-name/fv/fvs2/package.nix b/pkgs/by-name/fv/fvs2/package.nix
+new file mode 100644
+index 000000000000..2a2e310332d0
+--- /dev/null
++++ b/pkgs/by-name/fv/fvs2/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++let
++  core = fetchFromGitHub {
++    owner = "fvs-lab";
++    repo = "core";
++    tag = "v0.0.1";
++    hash = "sha256-IBNNa5LGjtPNWhI0PC0NX8rK8z2LnfzOpKpDE1TZQhw=";
++  };
++in
++buildGoModule (finalAttrs: {
++  pname = "fvs2";
++  version = "0.1.5";
++
++  src = fetchFromGitHub {
++    owner = "fvs-lab";
++    repo = "fvs2";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-YFtHWtkAPxHT2BqJyyKpPPwkrYyDoFEHq76mNPczJjI=";
++  };
++
++  vendorHash = "sha256-onx9DxaDcNwDWXfSNSugOG9WoLG918b2A1KJIaeQNpI=";
++
++  preBuild = ''
++    cp -r ${core} ../core
++  '';
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Standalone CLI for FVS v2";
++    homepage = "https://github.com/fvs-lab/fvs2";
++    license = lib.licenses.mit;
++    mainProgram = "fvs2";
++    maintainers = [ lib.maintainers.Gliczy ];
++    platforms = lib.platforms.linux;
++  };
++})
