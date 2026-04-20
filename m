@@ -1,58 +1,78 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] cdemu: migrate to by-name and refactor definitions
-Date: Mon, 20 Apr 2026 00:11:34 +0000
-Message-ID: <458540.r4136756376@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 13:52:24 +0000
+Message-ID: <458540.r4140596849@nixpkgs.nixlore.dev>
 In-Reply-To: <458540@nixpkgs.nixlore.dev>
 References: <458540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458540#pullrequestreview-4136756376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458540#pullrequestreview-4140596849
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Can you bump to the latest version of the components? cdemu is currently broken on the 7.0 kernel, and the updates probably resolve it.
+Thanks! Looks good to me. Did not test on my machine, however.
 
-Might want to look into a custom update script as well, so the next time it breaks, the bot should have a nice PR ready to merge for all the components.
+Regarding the update scripts, I can see some package drift happening the next go around, e.g. bot opens a PR for libmirage which gets merged, but a vhba PR happens a cycle or two later, which doesn't get merged for another few weeks after that. Is it possible to have one update script at say `cdemu-daemon` that touches multiple separate derivations? That'd prevent the issue from happening, but also can open another can of worms.
 
+Do you like the changes, @bendlas?
 
-For vhba:
+## `nixpkgs-review` result for [#458540](https://github.com/NixOS/nixpkgs/pull/458540)
 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-``` nix
-{
-  lib,
-  stdenv,
-  fetchurl,
-  kernel,
-  kernelModuleMakeFlags,
-}:
+Command: `nixpkgs-review pr 458540`
+Commit: [`97a402f9191b8f7f154c9c328bb367bf7d682837`](https://github.com/NixOS/nixpkgs/commit/97a402f9191b8f7f154c9c328bb367bf7d682837) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/97a402f9191b8f7f154c9c328bb367bf7d682837..pull/458540/head))
+Merge: [`b93485617a21d034e3ea6b17b65cd9033b390510`](https://github.com/NixOS/nixpkgs/commit/b93485617a21d034e3ea6b17b65cd9033b390510)
 
-stdenv.mkDerivation (finalAttrs: {
-  pname = "vhba";
-  version = "20260313";
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/24669855423
 
-  src = fetchurl {
-    url = "mirror://sourceforge/cdemu/vhba-module-${finalAttrs.version}.tar.xz";
-    hash = "sha256-KTADv12dwrOG2w0F9ZXFVINVpTXW38Bv03n9mLsZAXQ=";
-  };
+---
+### `x86_64-linux`
 
-  makeFlags = kernelModuleMakeFlags ++ [
-    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-    "INSTALL_MOD_PATH=$(out)"
-  ];
-  nativeBuildInputs = kernel.moduleBuildDependencies;
+  :white_check_mark: 18 packages built:
 
-  meta = {
-    description = "Provides a Virtual (SCSI) HBA";
-    homepage = "https://cdemu.sourceforge.io/about/vhba/";
-    platforms = lib.platforms.linux;
-    license = lib.licenses.gpl2Plus;
-    maintainers = with lib.maintainers; [ bendlas ];
-  };
-})
+- cdemu-client
+- cdemu-daemon
+- gcdemu
+- highscore
+- highscore-unwrapped
+- image-analyzer
+- libmirage
+- linuxKernel.packages.linux_5_10.vhba
+- linuxKernel.packages.linux_5_15.vhba
+- linuxKernel.packages.linux_6_1.vhba
+- linuxKernel.packages.linux_6_12.vhba
+- linuxPackages.vhba (linuxKernel.packages.linux_6_18.vhba)
+- linuxKernel.packages.linux_6_19.vhba
+- linuxKernel.packages.linux_6_6.vhba
+- linuxPackages_latest.vhba (linuxKernel.packages.linux_7_0.vhba)
+- linuxPackages_xanmod.vhba (linuxKernel.packages.linux_xanmod.vhba)
+- linuxPackages_xanmod_latest.vhba (linuxKernel.packages.linux_xanmod_latest.vhba, linuxPackages_xanmod_stable.vhba)
+- linuxPackages_zen.vhba (linuxKernel.packages.linux_zen.vhba)
 
-```
+---
+### `aarch64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- cdemu-client
+- cdemu-daemon
+- gcdemu
+- highscore
+- highscore-unwrapped
+- image-analyzer
+- libmirage
+- linuxKernel.packages.linux_5_10.vhba
+- linuxKernel.packages.linux_5_15.vhba
+- linuxKernel.packages.linux_6_1.vhba
+- linuxKernel.packages.linux_6_12.vhba
+- linuxPackages.vhba (linuxKernel.packages.linux_6_18.vhba)
+- linuxKernel.packages.linux_6_19.vhba
+- linuxKernel.packages.linux_6_6.vhba
+- linuxPackages_latest.vhba (linuxKernel.packages.linux_7_0.vhba)
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
