@@ -1,43 +1,51 @@
-From: "Yiheng He" <yiheng.he@proton.me>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/espanso: add extraPackages option
-Date: Mon, 20 Apr 2026 11:36:55 +0000
-Message-ID: <511721.patch.13d71c3e3288@nixpkgs.nixlore.dev>
-In-Reply-To: <511721@nixpkgs.nixlore.dev>
-References: <511721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.vectorchord: specify dual license
+Date: Mon, 20 Apr 2026 11:38:43 +0000
+Message-ID: <511722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511721/commits/13d71c3e328869c5f19da2e5590aa36951a1007d
-X-GitHub-Login: hey2022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511722
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/desktops/espanso.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+With compound licenses[^1] recently merged, we can now properly represent dual licensed packages without affecting its non-free status.
 
-diff --git a/nixos/modules/services/desktops/espanso.nix b/nixos/modules/services/desktops/espanso.nix
-index a58d886cfe7f..048dd343202e 100644
---- a/nixos/modules/services/desktops/espanso.nix
-+++ b/nixos/modules/services/desktops/espanso.nix
-@@ -21,6 +21,12 @@ in
-       package = lib.mkPackageOption pkgs "espanso" {
-         example = "pkgs.espanso-wayland";
-       };
-+      extraPackages = lib.mkOption {
-+        type = lib.types.listOf lib.types.package;
-+        default = [ ];
-+        example = lib.literalExpression "with pkgs; [ bash curl python3 ];";
-+        description = "Extra packages to be added to Espanso service path.";
-+      };
-     };
-   };
- 
-@@ -43,6 +49,7 @@ in
-         Restart = "on-failure";
-       };
-       wantedBy = [ "graphical-session.target" ];
-+      path = cfg.extraPackages;
-     };
- 
-     environment.systemPackages = [ cfg.package ];
+See https://github.com/NixOS/nixpkgs/pull/392710#discussion_r2010438719
+[^1]: https://github.com/NixOS/nixpkgs/pull/468378
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511722
+base-commit: 80d2aa4edcfbaeea9f3f29e5ade367fe18e3da48
