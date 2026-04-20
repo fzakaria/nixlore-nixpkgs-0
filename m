@@ -1,41 +1,17 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] _1password-cli: 2.33.1 -> 2.34.0
-Date: Mon, 20 Apr 2026 15:40:38 +0000
-Message-ID: <511774.c4282224603@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 15:42:20 +0000
+Message-ID: <511774.r4141411455@nixpkgs.nixlore.dev>
 In-Reply-To: <511774@nixpkgs.nixlore.dev>
 References: <511774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511774#issuecomment-4282224603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511774#pullrequestreview-4141411455
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 511774`
-Commit: `12ae701bbfe257ee2d042e99c4e9b6674bdde91d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- _1password-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- _1password-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- _1password-cli
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
