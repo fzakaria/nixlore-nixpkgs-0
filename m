@@ -1,48 +1,43 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ci/parse.nix: Fail on warning
-Date: Mon, 20 Apr 2026 19:09:16 +0000
-Message-ID: <511836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ci/parse: Fail on warning
+Date: Mon, 20 Apr 2026 19:09:17 +0000
+Message-ID: <511836.patch.1edb73a7fe0f@nixpkgs.nixlore.dev>
+In-Reply-To: <511836@nixpkgs.nixlore.dev>
+References: <511836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511836/commits/1edb73a7fe0f0a659c07264e1baec940237977cc
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lix simply emits all warnings to stderr. All warnings it emits are deprecation warnings which we would like to turn into hard errors in the future, but are still too widespread in use, including in Nixpkgs. If we don't hard-error on these too, then regressions will continue being introduced and we will never be able to turn these into hard errors.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Lix simply emits all warnings to stderr. All warnings it emits are
+deprecation warnings which we would like to turn into hard errors in the
+future, but are still too widespread in use, including in Nixpkgs. If we
+don't hard-error on these too, then regressions will continue being
+introduced and we will never be able to turn these into hard errors.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511836
-base-commit: 29a445068708c18f442b5f518f96b10203d6ee13
+ ci/parse.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/ci/parse.nix b/ci/parse.nix
+index 14fd1e719547..8c9a84b446b1 100644
+--- a/ci/parse.nix
++++ b/ci/parse.nix
+@@ -28,7 +28,14 @@ runCommand "nix-parse-${nix.name}"
+     # the other CI jobs will report in more detail. This job is about checking parsing
+     # across different implementations / versions, not about providing the best DX.
+     # Returning all parse errors requires significantly more resources.
+-    find . -type f -iname '*.nix' | xargs -P $(nproc) nix-instantiate --parse >/dev/null
++
++    find . -type f -iname '*.nix' | xargs -P $(nproc) nix-instantiate --parse 2>&1 >/dev/null | {
++      # Also fail on (deprecation) warnings printed to stderr.
++      if grep "warning"; then
++        echo "Failing due to warnings in stderr" >&2
++        exit 1
++      fi
++    }
+ 
+     touch $out
+   ''
