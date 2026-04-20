@@ -1,12 +1,12 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: 1.20.10 -> 1.21.2
-Date: Mon, 20 Apr 2026 12:01:12 +0000
-Message-ID: <497443.r4139710142@nixpkgs.nixlore.dev>
-In-Reply-To: <497443@nixpkgs.nixlore.dev>
-References: <497443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] velero: 1.17.2 -> 1.18.0
+Date: Mon, 20 Apr 2026 12:02:52 +0000
+Message-ID: <497151.r4139722683@nixpkgs.nixlore.dev>
+In-Reply-To: <497151@nixpkgs.nixlore.dev>
+References: <497151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497443#pullrequestreview-4139710142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497151#pullrequestreview-4139722683
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
