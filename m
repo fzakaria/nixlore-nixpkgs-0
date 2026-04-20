@@ -1,29 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/parse.nix: Fail on warning
-Date: Mon, 20 Apr 2026 19:26:19 +0000
-Message-ID: <511836.rc3113139302@nixpkgs.nixlore.dev>
-In-Reply-To: <511836.patch.1edb73a7fe0f@nixpkgs.nixlore.dev>
-References: <511836@nixpkgs.nixlore.dev> <511836.patch.1edb73a7fe0f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.2.23 -> 0.2.25
+Date: Mon, 20 Apr 2026 19:28:17 +0000
+Message-ID: <511818.c4283683146@nixpkgs.nixlore.dev>
+In-Reply-To: <511818@nixpkgs.nixlore.dev>
+References: <511818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511836#discussion_r3113139302
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511818#issuecomment-4283683146
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/parse.nix b/ci/parse.nix
-> @@ -28,7 +28,15 @@ runCommand "nix-parse-${nix.name}"
-> [...]
->      # across different implementations / versions, not about providing the best DX.
->      # Returning all parse errors requires significantly more resources.
-> -    find . -type f -iname '*.nix' | xargs -P $(nproc) nix-instantiate --parse >/dev/null
-> +
-> +    find . -type f -iname '*.nix' | xargs -P $(nproc) nix-instantiate --parse 2>&1 >/dev/null | {
-> +      # We also check for any (deprecation) warnings printed in stdout because otherwise there is no chance at keeping
-> +      # Nixpkgs free of them
-> +      if grep "warning"; then
+## `nixpkgs-review` result
 
-`builtins.trace` and `builtins.warn` also print to stderr, so this may false positives on unrelated eval warnings and any trace that includes the substring `"warning"`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If the goal is to only fail on lix deprecation warnings, we need to be more specific.
+Command: `nixpkgs-review pr 511818`
+Commit: `c32ad896dfe86f32572d50645aa4ec73214e5faf`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fresh-editor
