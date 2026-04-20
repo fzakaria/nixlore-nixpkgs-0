@@ -1,15 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywinbox: unbreak on darwin
-Date: Mon, 20 Apr 2026 21:36:03 +0000
-Message-ID: <511728.merged.1776720963@nixpkgs.nixlore.dev>
-In-Reply-To: <511728@nixpkgs.nixlore.dev>
-References: <511728@nixpkgs.nixlore.dev>
+Subject: Re: neovim-unwrapped: fails to launch on aarch64-linux
+Date: Mon, 20 Apr 2026 21:37:08 +0000
+Message-ID: <511755.c4284448217@nixpkgs.nixlore.dev>
+In-Reply-To: <511755@nixpkgs.nixlore.dev>
+References: <511755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511728
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511755#issuecomment-4284448217
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da60230baecdd230f6259ba9d2b36962f384d514.
+Looks like it's [nix-on-droid](https://github.com/nix-community/nix-on-droid).
+
+From the readme:
+
+> It's prototype-grade quality as of now, but hey, it works!
+
+If Neovim can be run on the aarch64-linux community builder, then this is probably a nix-on-droid issue.
