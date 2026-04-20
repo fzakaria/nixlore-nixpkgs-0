@@ -1,13 +1,13 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib/services/service: add flags, flagFormat
-Date: Mon, 20 Apr 2026 20:50:43 +0000
-Message-ID: <509595.rc3113592912@nixpkgs.nixlore.dev>
-In-Reply-To: <509595.rc3107648311@nixpkgs.nixlore.dev>
-References: <509595@nixpkgs.nixlore.dev> <509595.rc3107648311@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 21:06:19 +0000
+Message-ID: <509595.rc3113671612@nixpkgs.nixlore.dev>
+In-Reply-To: <509595.rc3112848622@nixpkgs.nixlore.dev>
+References: <509595@nixpkgs.nixlore.dev> <509595.rc3112848622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509595#discussion_r3113592912
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509595#discussion_r3113671612
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/lib/services/service.nix b/lib/services/service.nix
 > @@ -39,16 +41,118 @@ in
 > [...]
-> +    process.argv =
-> +      let
-> +        flagsMeta = options.process.flags.valueMeta.attrs;
-> +      in
-> +      lib.mkMerge (
-> +        lib.mapAttrsToList (
-> +          name: value:
-> +          lib.mkOrder (flagsMeta.${name}.configuration.config.order) (
+> +              }
+> +            )
+> +          );
+> +          default = { };
+> +          apply = lib.mapAttrs (_: v: v.value);
+> +          description = ''
+> +            Flags to pass to the service process.
+> +            The key is the flag name (e.g. `"--port"`), the value is the flag value.
 
-Yeah, that looks like a much nicer utility for this. 
-
-I don't think we need to necessarily wait for #510698 to merge. But I guess we should leave a comment to change the impl after it merges.
+sub commands would just get different modules, where we would set argv to something like `[ (lib.getExe pkgs.nix) "flake" ]` and then use flags as usual. the main question is probably how multiple modules should be exposed in that case. but since that is not answered yet in this PR it seems a bit out of scope. But it's already good to think about it
