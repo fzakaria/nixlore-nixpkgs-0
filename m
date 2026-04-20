@@ -1,50 +1,226 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zellijPlugins: init
-Date: Mon, 20 Apr 2026 18:38:43 +0000
-Message-ID: <511825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zellij: rename package file name
+Date: Mon, 20 Apr 2026 18:38:44 +0000
+Message-ID: <511825.patch.37ac128b2b15@nixpkgs.nixlore.dev>
+In-Reply-To: <511825@nixpkgs.nixlore.dev>
+References: <511825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511825/commits/37ac128b2b153ce84c936a344f6bef2bfe44a28a
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR introduces plugins for [Zellij](https://zellij.dev).
-
-Zellij offers a WebAssembly / WASI plugin system, allowing plugin developers to develop plugins in many different languages. Currently, I focus only on Rust plugins (the majority of them).
-
-This PR is separated into two parts. This part only adds a few plugins, so the diff is reviewable, but there is also [`zellij-plugins-full`](https://github.com/PerchunPak/nixpkgs/tree/zellij-plugins-full) branch that contains all other plugins I packaged. There is also a [home-manager module](https://github.com/nix-community/home-manager/compare/master...PerchunPak:home-manager:zellij-plugins) (I will open a PR once this is merged) that integrates with changes here.
-
-Most of the plugins were generated using `nix-init` on [awesome-zellij]. Excluded plugins from that list (should be packaged later anyway):
-- [bar-theme-config](https://github.com/allisonhere/zellij-bar-theme-config): not a plugin, but a separate application
-- [fzf-zellij](https://github.com/k-kuroguro/fzf-zellij): closed source
-- [gitpod-zellij](https://github.com/ona-samples/gitpod.zellij): not a plugin, but a separate application?
-- [opencode-zellij-namer](https://github.com/24601/opencode-zellij-namer): written in TypeScript, not Rust
-- [theme-configurator](https://rosmur.github.io/zellij-theme-configurator/): not a plugin, but a separate application
-- [yazelix](https://github.com/luccahuguet/yazelix): written in Nushell
-- [zeco](https://github.com/julianbuettner/zeco): not a plugin, but a separate application?
-- [zellij-load](https://github.com/Christian-Prather/zellij-load): has daemon, so that needs to be packaged too
-- [zellij-vscode-toolkit](https://github.com/atoolz/zellij-vscode-toolkit): not a plugin, but a VSCode plugin
-- [zellix](https://github.com/EmeraldPandaTurtle/zellix): written in Nushell
-- [zj-quit](https://github.com/cristiand391/zj-quit): archived
-- [zj-status-bar](https://github.com/cristiand391/zj-status-bar): archived
-- [zrw](https://github.com/ivoronin/zrw): written in Go
-
-[awesome-zellij]: https://github.com/zellij-org/awesome-zellij/blob/95fce2c02a2dcca33e4972eed3eba64d516693c9/README.md
-
-After `nix-init`, I manually reviewed each plugin's source code to see if it uses any runtime dependencies. Those are specified in the `runtimeDeps` attribute.
-
-Each plugin is then additionally wrapped, so that plugin's `$out` is a file and not `$out/bin/plugin.wasm`. This also changes the derivation name from cryptic `foo-static-wasm32-unknown-wasi-0.1.0` to `zellij-plugin-foo-0.1.0.wasm`.
-
-Also, I have been daily driving this branch since 2026-03-02. Although I only use the `autolock` plugin.
-
-### Runtime dependencies
-
-Runtime dependencies are packages that will be used by the plugin inside a Zellij session. Those are specified in `passthru.runtimeDeps` attribute using `pkgsBuildBuild` attrset (see also [the docs on cross-compilation](https://nixos.org/manual/nixpkgs/unstable/#possible-dependency-types)).
-
-Later, those dependencies are collected by the home-manager module and added to `$PATH` for the `zellij` binary. That required adding a wrapper around Zellij, I hope I did it right.
-
+Separated into a separate commit for easier reviewing and `git blame`
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511825
-base-commit: 9307e02806e16e940ca00640c0d6bb1ce6aab19a
+ pkgs/by-name/ze/zellij/package.nix   | 96 ----------------------------
+ pkgs/by-name/ze/zellij/unwrapped.nix | 96 ++++++++++++++++++++++++++++
+ 2 files changed, 96 insertions(+), 96 deletions(-)
+ delete mode 100644 pkgs/by-name/ze/zellij/package.nix
+ create mode 100644 pkgs/by-name/ze/zellij/unwrapped.nix
+
+diff --git a/pkgs/by-name/ze/zellij/package.nix b/pkgs/by-name/ze/zellij/package.nix
+deleted file mode 100644
+index 06ef857d59ba..000000000000
+--- a/pkgs/by-name/ze/zellij/package.nix
++++ /dev/null
+@@ -1,96 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  rustPlatform,
+-  fetchFromGitHub,
+-  mandown,
+-  installShellFiles,
+-  pkg-config,
+-  curl,
+-  openssl,
+-  writableTmpDirAsHomeHook,
+-  versionCheckHook,
+-  nix-update-script,
+-}:
+-
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "zellij";
+-  version = "0.44.3";
+-  __structuredAttrs = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "zellij-org";
+-    repo = "zellij";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-r8GAOiau4CZPVotFmsBQJOvEu+t0Bu9UCYAOs18i3Kg=";
+-  };
+-
+-  # Remove the `vendored_curl` feature in order to link against the libcurl from nixpkgs instead of
+-  # the vendored one
+-  postPatch = ''
+-    substituteInPlace Cargo.toml \
+-      --replace-fail ', "vendored_curl"' ""
+-  '';
+-
+-  cargoHash = "sha256-966FpfSsF9I10SrYe3+YNsfM2kLLv+gd0/Aw8vLp4Lk=";
+-
+-  env.OPENSSL_NO_VENDOR = 1;
+-
+-  nativeBuildInputs = [
+-    mandown
+-    installShellFiles
+-    pkg-config
+-    (lib.getDev curl)
+-  ];
+-
+-  buildInputs = [
+-    curl
+-    openssl
+-  ];
+-
+-  nativeCheckInputs = [
+-    writableTmpDirAsHomeHook
+-  ];
+-
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-  ];
+-  doInstallCheck = true;
+-
+-  # Ensure that we don't vendor curl, but instead link against the libcurl from nixpkgs
+-  installCheckPhase = lib.optionalString (stdenv.hostPlatform.libc == "glibc") ''
+-    runHook preInstallCheck
+-
+-    ldd "$out/bin/zellij" | grep libcurl.so
+-
+-    runHook postInstallCheck
+-  '';
+-
+-  postInstall = ''
+-    mandown docs/MANPAGE.md > zellij.1
+-    installManPage zellij.1
+-  ''
+-  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd $pname \
+-      --bash <($out/bin/zellij setup --generate-completion bash) \
+-      --fish <($out/bin/zellij setup --generate-completion fish) \
+-      --zsh <($out/bin/zellij setup --generate-completion zsh)
+-  '';
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "Terminal workspace with batteries included";
+-    homepage = "https://zellij.dev/";
+-    changelog = "https://github.com/zellij-org/zellij/blob/v${finalAttrs.version}/CHANGELOG.md";
+-    license = with lib.licenses; [ mit ];
+-    maintainers = with lib.maintainers; [
+-      therealansh
+-      _0x4A6F
+-      abbe
+-      matthiasbeyer
+-      ryan4yin
+-    ];
+-    mainProgram = "zellij";
+-  };
+-})
+diff --git a/pkgs/by-name/ze/zellij/unwrapped.nix b/pkgs/by-name/ze/zellij/unwrapped.nix
+new file mode 100644
+index 000000000000..06ef857d59ba
+--- /dev/null
++++ b/pkgs/by-name/ze/zellij/unwrapped.nix
+@@ -0,0 +1,96 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  mandown,
++  installShellFiles,
++  pkg-config,
++  curl,
++  openssl,
++  writableTmpDirAsHomeHook,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "zellij";
++  version = "0.44.3";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "zellij-org";
++    repo = "zellij";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-r8GAOiau4CZPVotFmsBQJOvEu+t0Bu9UCYAOs18i3Kg=";
++  };
++
++  # Remove the `vendored_curl` feature in order to link against the libcurl from nixpkgs instead of
++  # the vendored one
++  postPatch = ''
++    substituteInPlace Cargo.toml \
++      --replace-fail ', "vendored_curl"' ""
++  '';
++
++  cargoHash = "sha256-966FpfSsF9I10SrYe3+YNsfM2kLLv+gd0/Aw8vLp4Lk=";
++
++  env.OPENSSL_NO_VENDOR = 1;
++
++  nativeBuildInputs = [
++    mandown
++    installShellFiles
++    pkg-config
++    (lib.getDev curl)
++  ];
++
++  buildInputs = [
++    curl
++    openssl
++  ];
++
++  nativeCheckInputs = [
++    writableTmpDirAsHomeHook
++  ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
++  # Ensure that we don't vendor curl, but instead link against the libcurl from nixpkgs
++  installCheckPhase = lib.optionalString (stdenv.hostPlatform.libc == "glibc") ''
++    runHook preInstallCheck
++
++    ldd "$out/bin/zellij" | grep libcurl.so
++
++    runHook postInstallCheck
++  '';
++
++  postInstall = ''
++    mandown docs/MANPAGE.md > zellij.1
++    installManPage zellij.1
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd $pname \
++      --bash <($out/bin/zellij setup --generate-completion bash) \
++      --fish <($out/bin/zellij setup --generate-completion fish) \
++      --zsh <($out/bin/zellij setup --generate-completion zsh)
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Terminal workspace with batteries included";
++    homepage = "https://zellij.dev/";
++    changelog = "https://github.com/zellij-org/zellij/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [
++      therealansh
++      _0x4A6F
++      abbe
++      matthiasbeyer
++      ryan4yin
++    ];
++    mainProgram = "zellij";
++  };
++})
