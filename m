@@ -1,18 +1,18 @@
 From: "macalinao" <macalinao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-buffa-packaging: init at 0.9.2
-Date: Mon, 20 Apr 2026 00:03:13 +0000
-Message-ID: <511580.c4277124957@nixpkgs.nixlore.dev>
-In-Reply-To: <511580@nixpkgs.nixlore.dev>
-References: <511580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-connect-rust: init at 0.9.0
+Date: Mon, 20 Apr 2026 00:03:15 +0000
+Message-ID: <511581.c4277125037@nixpkgs.nixlore.dev>
+In-Reply-To: <511581@nixpkgs.nixlore.dev>
+References: <511581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511580#issuecomment-4277124957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511581#issuecomment-4277125037
 X-GitHub-Login: macalinao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verified cross-platform builds via CI in my downstream overlay [macalinao/additional-nix-packages](https://github.com/macalinao/additional-nix-packages), where `nix flake check` builds `protoc-gen-buffa-packaging` on the full matrix.
+Verified cross-platform builds via CI in my downstream overlay [macalinao/additional-nix-packages](https://github.com/macalinao/additional-nix-packages), where `nix flake check` builds `protoc-gen-connect-rust` on the full matrix.
 
 Latest successful run: https://github.com/macalinao/additional-nix-packages/actions/runs/24640354478
 
