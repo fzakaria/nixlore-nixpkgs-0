@@ -1,22 +1,48 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.kate: split kwrite into a separate app
-Date: Mon, 20 Apr 2026 19:22:38 +0000
-Message-ID: <511733.c4283651434@nixpkgs.nixlore.dev>
-In-Reply-To: <511733@nixpkgs.nixlore.dev>
-References: <511733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] todoman: 4.6.0 -> 4.7.0
+Date: Mon, 20 Apr 2026 19:23:32 +0000
+Message-ID: <511844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511733#issuecomment-4283651434
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511844
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fish completion has been added in this release.
 
+## Things done
 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-If you can find someone who things it’s big enough of an issue to justify spending the time on it (or if you do it yourself of course), I don’t think the PR wouldn’t get approved, but I wouldn’t hold my breath if you are waiting for someone else.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-
-You have chosen to use a DE with tons of dependencies. Many of which you will never use. Why is this one special? And if the launcher is the issue, you can (declaratively) write a .desktop file that sets Hidden=true in order to hide it from the launcher.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511844
+base-commit: 0f148f09406103ddd24749bdea08fcecfb8bf6eb
