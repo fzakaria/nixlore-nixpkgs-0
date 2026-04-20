@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adeci" <adeci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi: use ffmpeg-headless for video previews
-Date: Mon, 20 Apr 2026 07:19:14 +0000
-Message-ID: <511364.merged.1776669554@nixpkgs.nixlore.dev>
-In-Reply-To: <511364@nixpkgs.nixlore.dev>
-References: <511364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: replace with claude-code-bin, remove claude-code-bin
+Date: Mon, 20 Apr 2026 07:24:54 +0000
+Message-ID: <511120.r4137995574@nixpkgs.nixlore.dev>
+In-Reply-To: <511120@nixpkgs.nixlore.dev>
+References: <511120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511364
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511120#pullrequestreview-4137995574
+X-GitHub-Login: adeci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 610779d4009d08bfafd884bf375f010d5a836e1a.
+Approved.
+
+Reviewed-by: adeci <adeci@users.noreply.github.com>
