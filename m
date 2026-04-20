@@ -1,15 +1,24 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-coding-agent: 0.66.1 -> 0.67.5
-Date: Mon, 20 Apr 2026 11:29:57 +0000
-Message-ID: <510677.closed.1776684597@nixpkgs.nixlore.dev>
-In-Reply-To: <510677@nixpkgs.nixlore.dev>
-References: <510677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] umami: 3.0.3 -> 3.1.0
+Date: Mon, 20 Apr 2026 11:49:26 +0000
+Message-ID: <510928.rc3110382269@nixpkgs.nixlore.dev>
+In-Reply-To: <510928.rc3101358572@nixpkgs.nixlore.dev>
+References: <510928@nixpkgs.nixlore.dev> <510928.rc3101358572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510677
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510928#discussion_r3110382269
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
+> @@ -41,15 +42,15 @@ let
+>  
+>    # Pin the specific version of prisma to the one used by upstream
+>    # to guarantee compatibility.
+> -  prisma-engines' = prisma-engines_6.overrideAttrs (old: rec {
+> -    version = "6.19.0";
+> +  prisma-engines' = prisma-engines_7.overrideAttrs (old: rec {
+
+@jackrosenberg https://github.com/NixOS/nixpkgs/pull/511724
