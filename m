@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clash-meta: 1.19.23 -> 1.19.24
-Date: Mon, 20 Apr 2026 07:03:15 +0000
-Message-ID: <511664.patch.d70ad79e07e5@nixpkgs.nixlore.dev>
-In-Reply-To: <511664@nixpkgs.nixlore.dev>
-References: <511664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtk: 0.35.0 -> 0.37.1
+Date: Mon, 20 Apr 2026 07:04:41 +0000
+Message-ID: <511587.c4278524493@nixpkgs.nixlore.dev>
+In-Reply-To: <511587@nixpkgs.nixlore.dev>
+References: <511587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511664/commits/d70ad79e07e5e2ff2b0484e9cb117baf241f7434
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511587#issuecomment-4278524493
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mihomo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/mihomo/package.nix b/pkgs/by-name/mi/mihomo/package.nix
-index dd239f3e18f8..0de5dfb4b6d3 100644
---- a/pkgs/by-name/mi/mihomo/package.nix
-+++ b/pkgs/by-name/mi/mihomo/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "mihomo";
--  version = "1.19.23";
-+  version = "1.19.24";
- 
-   src = fetchFromGitHub {
-     owner = "MetaCubeX";
-     repo = "mihomo";
-     rev = "v${version}";
--    hash = "sha256-0KaTf/FXlLBxbq6ViNkD4uSIKJ7pNxEBMFIYL983hAY=";
-+    hash = "sha256-RQ6ZnOkIJyIA7n/AhHxOEtWcoXbyusc0GwIHr4VKUxM=";
-   };
- 
--  vendorHash = "sha256-4xu/ZcoFCpO226tVfhVwkXaTEIyblFjKezX/haHjyNE=";
-+  vendorHash = "sha256-wAd5VKpQT9aE/S3J/6gLlkYs56TqR3b+H0s+peOQ3R4=";
- 
-   excludedPackages = [ "./test" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511587`
+Commit: `e20944e842dd3d946fef1256be4e7a7011e1aa0e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rtk
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rtk
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rtk
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rtk
