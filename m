@@ -1,49 +1,53 @@
-From: "icetan" <icetan@users.noreply.github.com>
+From: =?utf-8?q?Christopher_Fred=C3=A9n?= <christopher.freden@zenseact.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kakoune: 2025.06.03 -> 2026.04.12
-Date: Mon, 20 Apr 2026 12:30:03 +0000
-Message-ID: <511727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kakoune: 2025.06.03 -> 2026.04.12
+Date: Mon, 20 Apr 2026 12:30:04 +0000
+Message-ID: <511727.patch.3553e2402bb8@nixpkgs.nixlore.dev>
+In-Reply-To: <511727@nixpkgs.nixlore.dev>
+References: <511727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511727/commits/3553e2402bb86f2cc6ec51f4a6d9776c32b5b02e
 X-GitHub-Login: icetan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Bump `kakoune` version to `2026.04.12`.
-- Add `passthru.updateScript` attribute set to the `nix-update-script` with a version regex.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511727
-base-commit: 105c3945ccb1d9db93fcb1d411662001f79f8009
+ pkgs/applications/editors/kakoune/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
+index edf2820fadda..0c6aba2cfa38 100644
+--- a/pkgs/applications/editors/kakoune/default.nix
++++ b/pkgs/applications/editors/kakoune/default.nix
+@@ -2,16 +2,17 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kakoune-unwrapped";
+-  version = "2025.06.03";
++  version = "2026.04.12";
+   src = fetchFromGitHub {
+     repo = "kakoune";
+     owner = "mawww";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-AJvh6NVFpbPsyzfeii/5muE+i4TwfxhwhDVgMLYOJCM=";
++    hash = "sha256-m8q1+TooDREbQD848ciHxeHwMajmlmhAhCqGmdbThIU=";
+   };
+ 
+   makeFlags = [
+@@ -42,6 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s --relative "$autoload_target" autoload
+   '';
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex=v(.*)" ];
++  };
++
+   meta = {
+     homepage = "http://kakoune.org/";
+     description = "Vim inspired text editor";
