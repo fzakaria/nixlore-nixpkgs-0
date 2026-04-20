@@ -1,45 +1,20 @@
-From: "sotormd" <sotormd@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kloak: init at 0.7.8-1
-Date: Mon, 20 Apr 2026 09:49:33 +0000
-Message-ID: <507060.c4279549462@nixpkgs.nixlore.dev>
-In-Reply-To: <507060@nixpkgs.nixlore.dev>
-References: <507060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] firefly-iii-data-importer: 2.0.4 -> 2.2.2
+Date: Mon, 20 Apr 2026 10:51:27 +0000
+Message-ID: <507270.c4280007346@nixpkgs.nixlore.dev>
+In-Reply-To: <507270@nixpkgs.nixlore.dev>
+References: <507270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507060#issuecomment-4279549462
-X-GitHub-Login: sotormd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507270#issuecomment-4280007346
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#507060](https://github.com/NixOS/nixpkgs/pull/507060)
+@mdaniels5757 I wouldn't say that's a breaking change. The only problem I can see come up is if someone is overriding the `php84` input, but I'd argue that is not a "supported API".
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+There are no other packages depending on this one afaik, and there are no breaking changes application-wise, so the underlying PHP version shouldn't matter IMO.
+And I just re-checked the release notes, there is also a brief mention of security issues being fixed, so I'd say it's better to backport: https://github.com/firefly-iii/data-importer/releases/tag/v2.2.0
 
-Command: `nixpkgs-review pr 507060`
-Commit: [`7233f085d55a8e77fd741b032005867646327635`](https://github.com/NixOS/nixpkgs/commit/7233f085d55a8e77fd741b032005867646327635) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7233f085d55a8e77fd741b032005867646327635..pull/507060/head))
-Merge: [`df48c69edb57debf3e6569c160bf26116be6109e`](https://github.com/NixOS/nixpkgs/commit/df48c69edb57debf3e6569c160bf26116be6109e)
-
-Logs: https://github.com/sotormd/nixpkgs-review-gha/actions/runs/24659669682
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kloak
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kloak
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+I understand if you prefer not to backport this tho.
