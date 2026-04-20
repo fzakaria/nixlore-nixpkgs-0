@@ -1,48 +1,64 @@
-From: "mrbenjadmin" <mrbenjadmin@users.noreply.github.com>
+From: "mrbenjadmin" <ben.strachan1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xpar: 0.7 -> 1.0
-Date: Mon, 20 Apr 2026 21:04:48 +0000
-Message-ID: <511876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xpar: 0.7 -> 1.0
+Date: Mon, 20 Apr 2026 21:04:49 +0000
+Message-ID: <511876.patch.ceb4235c57d7@nixpkgs.nixlore.dev>
+In-Reply-To: <511876@nixpkgs.nixlore.dev>
+References: <511876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511876/commits/ceb4235c57d7d1577437090a97cf8f8a0bf9ce52
 X-GitHub-Login: mrbenjadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated from 0.7 to 1.0, fixed LTO, and referred to the author's new username.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511876
-base-commit: 9f153eeb84cc3348b3f4991c98e86a79706e084b
+ pkgs/by-name/xp/xpar/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/xp/xpar/package.nix b/pkgs/by-name/xp/xpar/package.nix
+index 938c60d45278..ad9b8a5a4e91 100644
+--- a/pkgs/by-name/xp/xpar/package.nix
++++ b/pkgs/by-name/xp/xpar/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xpar";
+-  version = "0.7";
++  version = "1.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "kspalaiologos";
++    owner = "iczelia";
+     repo = "xpar";
+     rev = finalAttrs.version;
+-    hash = "sha256-uZfOrhXEDBvALd+rCluzcMPDW/no9t8PqGBuoZm6MtA=";
++    hash = "sha256-FCYZl8tllGvgoIE/u9lpQJANOfB7phyOegXk82EOzzM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -22,6 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isx86_64 [ nasm ];
+ 
++  preConfigure = lib.optionalString stdenv.hostPlatform.isLinux ''
++    # for LTO
++    export AR="${stdenv.cc.targetPrefix}gcc-ar"
++    export NM="${stdenv.cc.targetPrefix}gcc-nm"
++    export RANLIB="${stdenv.cc.targetPrefix}gcc-ranlib"
++  '';
++
+   configureFlags = [
+     "--disable-arch-native"
+     "--enable-lto"
+@@ -31,8 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Error/erasure code system guarding data integrity";
+-    homepage = "https://github.com/kspalaiologos/xpar";
+-    changelog = "https://github.com/kspalaiologos/xpar/blob/${finalAttrs.version}/NEWS";
++    homepage = "https://github.com/iczelia/xpar";
++    changelog = "https://github.com/iczelia/xpar/blob/${finalAttrs.version}/NEWS";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ mrbenjadmin ];
+     platforms = lib.platforms.all;
