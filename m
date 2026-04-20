@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vipsdisp: 4.1.3 -> 4.1.4
+Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.26 -> 1.0.32
 Date: Mon, 20 Apr 2026 20:27:01 +0000
-Message-ID: <511514.merged.1776716821@nixpkgs.nixlore.dev>
-In-Reply-To: <511514@nixpkgs.nixlore.dev>
-References: <511514@nixpkgs.nixlore.dev>
+Message-ID: <511516.merged.1776716821@nixpkgs.nixlore.dev>
+In-Reply-To: <511516@nixpkgs.nixlore.dev>
+References: <511516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511516
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 181f80376e8ca1b2fc0a6143c1e68c28371266d2.
+Merged into master as 7858e2ac6e6da2b31f9bf3bf8be00f910671fbfe.
