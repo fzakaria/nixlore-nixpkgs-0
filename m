@@ -1,54 +1,39 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.11] wavelog: 2.1.2 -> 2.4
-Date: Mon, 20 Apr 2026 23:32:22 +0000
-Message-ID: <511912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] wavelog: 2.1.2 -> 2.2.1
+Date: Mon, 20 Apr 2026 23:32:23 +0000
+Message-ID: <511912.patch.768b5df809bc@nixpkgs.nixlore.dev>
+In-Reply-To: <511912@nixpkgs.nixlore.dev>
+References: <511912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511912/commits/768b5df809bc2d18adaee03753e031d7847086b2
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of:
-- #464516
-- #475730 (security)
-- #491648 (security)
-- #505205 (security)
-
-Release notes: https://github.com/wavelog/wavelog/releases/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 547af75e157d9ee3d5a28700e85eacaa06b74a10)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511912
-base-commit: 9aa33b918038204dbb538662e0f35f64d913a8ea
+ pkgs/by-name/wa/wavelog/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wa/wavelog/package.nix b/pkgs/by-name/wa/wavelog/package.nix
+index 58306a79ec34..c1bbf0d0b45a 100644
+--- a/pkgs/by-name/wa/wavelog/package.nix
++++ b/pkgs/by-name/wa/wavelog/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "wavelog";
+-  version = "2.1.2";
++  version = "2.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "wavelog";
+     repo = "wavelog";
+     tag = finalAttrs.version;
+-    hash = "sha256-NXQY9ICU6YVVTnXb19pFqOx4VyTfxzk1RA03RqpEOeA=";
++    hash = "sha256-9lrEWhGnGq4BWl57qaJ9eqWqRYfzjlATXZvP0TafJxw=";
+   };
+ 
+   installPhase = ''
