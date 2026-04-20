@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0xB10C" <0xB10C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drone: 2.28.1 -> 2.28.2
-Date: Mon, 20 Apr 2026 14:56:51 +0000
-Message-ID: <511764.patch.f7f6f3a4318d@nixpkgs.nixlore.dev>
-In-Reply-To: <511764@nixpkgs.nixlore.dev>
-References: <511764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 30.2 -> 31.0
+Date: Mon, 20 Apr 2026 14:57:28 +0000
+Message-ID: <511756.c4281905956@nixpkgs.nixlore.dev>
+In-Reply-To: <511756@nixpkgs.nixlore.dev>
+References: <511756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511764/commits/f7f6f3a4318d091eee7ebce8a4cb5eca6c4a208a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511756#issuecomment-4281905956
+X-GitHub-Login: 0xB10C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/drone/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/dr/drone/package.nix b/pkgs/by-name/dr/drone/package.nix
-index 289b868acd76..8441cc9548a4 100644
---- a/pkgs/by-name/dr/drone/package.nix
-+++ b/pkgs/by-name/dr/drone/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "drone.io${lib.optionalString (!enableUnfree) "-oss"}";
--  version = "2.28.1";
-+  version = "2.28.2";
- 
-   src = fetchFromGitHub {
-     owner = "harness";
-     repo = "drone";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-p4fsQu46HX8Gc2W/RCvvjI1KZGcN2S/3ZOLty0MHmfg=";
-+    hash = "sha256-jKM+jET6dsMe5+QRDKIHA40OOHb/nZmli3owaDB7IvU=";
-   };
- 
--  vendorHash = "sha256-6a4Xdp8lcPq+GPewQmEPzr9hXjSrqHR7kqw7pqHzjXE=";
-+  vendorHash = "sha256-BHfuQ4bloqvdqHK4HSlzHVd9r0yhGkWqLY0XZazwiZQ=";
- 
-   tags = lib.optionals (!enableUnfree) [
-     "oss"
+re-triggering CI due to a seemingly unrelated failure in `PR / Bot / run` https://github.com/NixOS/nixpkgs/actions/runs/24672669973/job/72148506220?pr=511756
