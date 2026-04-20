@@ -1,99 +1,46 @@
-From: "Angelo" <angelo@frangione.fr>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.ovirt-engine-sdk: init at 4.6.3
-Date: Mon, 20 Apr 2026 13:03:50 +0000
-Message-ID: <511731.patch.e31173c9e13f@nixpkgs.nixlore.dev>
-In-Reply-To: <511731@nixpkgs.nixlore.dev>
-References: <511731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fizzy: init at fizzy@bead275
+Date: Mon, 20 Apr 2026 13:06:16 +0000
+Message-ID: <511732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511731/commits/e31173c9e13fd7403e6dc29c24ce6ef965a16e8c
-X-GitHub-Login: Sulfiore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511732
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ovirt-engine-sdk/default.nix              | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/ovirt-engine-sdk/default.nix
+## Things done
 
-diff --git a/pkgs/development/python-modules/ovirt-engine-sdk/default.nix b/pkgs/development/python-modules/ovirt-engine-sdk/default.nix
-new file mode 100644
-index 000000000000..54bda85a61d5
---- /dev/null
-+++ b/pkgs/development/python-modules/ovirt-engine-sdk/default.nix
-@@ -0,0 +1,60 @@
-+{
-+  buildPythonPackage,
-+  fetchPypi,
-+  lib,
-+  libxml2,
-+  pycurl,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ovirt-engine-sdk";
-+  version = "4.6.3";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "ovirt_engine_sdk_python";
-+    inherit version;
-+    hash = "sha256-nPAkJ5K4kQy3st7MOIbbLM/XeVB+Rqwc4qUlcwdf098=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  buildInputs = [ libxml2 ];
-+
-+  dependencies = [ pycurl ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "/usr/include/libxml2" "${libxml2.dev}/include/libxml2" \
-+      --replace-fail "libraries=[" "library_dirs=['${libxml2.out}/lib'], libraries=["
-+  '';
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pytestFlagsArray = [
-+    # examples/test_connection.py requires a real oVirt engine
-+    "--ignore=examples"
-+    # these tests fail at collection due to a missing TestServer mock
-+    "--ignore=tests/test_cluster_service.py"
-+    "--ignore=tests/test_connection_create.py"
-+    "--ignore=tests/test_connection_error.py"
-+    "--ignore=tests/test_datacenter_service.py"
-+    "--ignore=tests/test_invalid_authentication.py"
-+    "--ignore=tests/test_iscsi_discover.py"
-+    "--ignore=tests/test_setupnetworks.py"
-+    "--ignore=tests/test_storage_domain_service.py"
-+    "--ignore=tests/test_vm_service.py"
-+  ];
-+
-+  pythonImportsCheck = [ "ovirtsdk4" ];
-+
-+  meta = {
-+    description = "The oVirt Python SDK is a Python package that simplifies access to the oVirt Engine API";
-+    downloadPage = "https://pypi.org/project/ovirt-engine-sdk-python/";
-+    homepage = "https://github.com/oVirt/ovirt-engine-sdk";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ sulfiore ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 067fbf6bdaad..978f4c665795 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12001,6 +12001,8 @@ self: super: with self; {
- 
-   ovh = callPackage ../development/python-modules/ovh { };
- 
-+  ovirt-engine-sdk = callPackage ../development/python-modules/ovirt-engine-sdk { };
-+
-   ovmfvartool = callPackage ../development/python-modules/ovmfvartool { };
- 
-   ovoenergy = callPackage ../development/python-modules/ovoenergy { };
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511732
+base-commit: fd5660b3d30c3b85d1d1b3910bf228f771168485
