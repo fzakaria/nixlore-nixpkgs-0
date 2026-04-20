@@ -1,48 +1,35 @@
-From: "bryanhonof" <bryanhonof@users.noreply.github.com>
+From: "Bryan Honof" <bryanhonof@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pi-coding-agent: add bryanhonof as a maintainer
-Date: Mon, 20 Apr 2026 08:50:30 +0000
-Message-ID: <511690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pi-coding-agent: add bryanhonof as a maintainer
+Date: Mon, 20 Apr 2026 08:50:31 +0000
+Message-ID: <511690.patch.cd8fc556356d@nixpkgs.nixlore.dev>
+In-Reply-To: <511690@nixpkgs.nixlore.dev>
+References: <511690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511690/commits/cd8fc556356d4f0f655e7e7bbc86ffaea80196be
 X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 I use this myself, so I'd like to keep it up-to-date as well. :)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511690
-base-commit: 7fa817df22ecea7fa9fa847f93212cfa99fb9a7c
+ pkgs/by-name/pi/pi-coding-agent/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pi/pi-coding-agent/package.nix b/pkgs/by-name/pi/pi-coding-agent/package.nix
+index c9d806f2d530..f7f79bc8b074 100644
+--- a/pkgs/by-name/pi/pi-coding-agent/package.nix
++++ b/pkgs/by-name/pi/pi-coding-agent/package.nix
+@@ -85,7 +85,10 @@ buildNpmPackage (finalAttrs: {
+     downloadPage = "https://www.npmjs.com/package/@mariozechner/pi-coding-agent";
+     changelog = "https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/CHANGELOG.md";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ munksgaard ];
++    maintainers = with lib.maintainers; [
++      munksgaard
++      bryanhonof
++    ];
+     mainProgram = "pi";
+   };
+ })
