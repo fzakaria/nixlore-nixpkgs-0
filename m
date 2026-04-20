@@ -1,27 +1,51 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/parse.nix: Fail on warning
-Date: Mon, 20 Apr 2026 20:12:26 +0000
-Message-ID: <511836.rc3113391503@nixpkgs.nixlore.dev>
-In-Reply-To: <511836.rc3113096302@nixpkgs.nixlore.dev>
-References: <511836@nixpkgs.nixlore.dev> <511836.rc3113096302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 3.78.0 -> 3.79.0
+Date: Mon, 20 Apr 2026 20:12:58 +0000
+Message-ID: <511709.c4283970462@nixpkgs.nixlore.dev>
+In-Reply-To: <511709@nixpkgs.nixlore.dev>
+References: <511709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511836#discussion_r3113391503
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511709#issuecomment-4283970462
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/parse.nix b/ci/parse.nix
-> @@ -28,7 +28,15 @@ runCommand "nix-parse-${nix.name}"
-> [...]
-> +
-> +    find . -type f -iname '*.nix' | xargs -P $(nproc) nix-instantiate --parse 2>&1 >/dev/null | {
-> +      # We also check for any (deprecation) warnings printed in stdout because otherwise there is no chance at keeping
-> +      # Nixpkgs free of them
-> +      if grep "warning"; then
-> +        echo "Failing due to warnings in stderr" >&2
-> +        exit 1
-> +      fi
+## `nixpkgs-review` result
 
-Good enough for me, thanks for checking!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511709`
+Commit: [`7f85ba3b21c7c1597aba78075d7a329d4386cc4d`](https://github.com/NixOS/nixpkgs/commit/7f85ba3b21c7c1597aba78075d7a329d4386cc4d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f85ba3b21c7c1597aba78075d7a329d4386cc4d..pull/511709/head))
+Merge: [`0a8de05e9267a56a69b516ba05991e7443eb00b2`](https://github.com/NixOS/nixpkgs/commit/0a8de05e9267a56a69b516ba05991e7443eb00b2)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/24687803198
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
