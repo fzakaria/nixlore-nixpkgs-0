@@ -1,46 +1,25 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "gmodena" <gmodena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.cx-freeze: remove unused inputs, unbreak build on darwin
-Date: Mon, 20 Apr 2026 12:17:58 +0000
-Message-ID: <511726.patch.baf449ff8e53@nixpkgs.nixlore.dev>
-In-Reply-To: <511726@nixpkgs.nixlore.dev>
-References: <511726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig_0_16: enable __structuredAttrs for nixpkgs-vet compliance
+Date: Mon, 20 Apr 2026 12:18:33 +0000
+Message-ID: <511699.c4280624187@nixpkgs.nixlore.dev>
+In-Reply-To: <511699@nixpkgs.nixlore.dev>
+References: <511699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511726/commits/baf449ff8e5382eeb324d9c04a09992858ddb548
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511699#issuecomment-4280624187
+X-GitHub-Login: gmodena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cx-freeze requires the codesign binary in the tests on darwin (only
-aarch64).
----
- pkgs/development/python-modules/cx-freeze/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> The nixpkgs-vet check did succeed already: https://github.com/NixOS/nixpkgs/actions/runs/24555930398/job/71792339831?pr=509719
+> 
+> Is this really necessary?
 
-diff --git a/pkgs/development/python-modules/cx-freeze/default.nix b/pkgs/development/python-modules/cx-freeze/default.nix
-index 0f9f1d7fc3b3..1e0f96586424 100644
---- a/pkgs/development/python-modules/cx-freeze/default.nix
-+++ b/pkgs/development/python-modules/cx-freeze/default.nix
-@@ -17,10 +17,7 @@
-   patchelf,
-   dmgbuild,
- 
--  # tests
--  anyio,
--  bcrypt,
--
-+  darwin,
-   python,
-   pytest-mock,
-   pytestCheckHook,
-@@ -82,6 +79,9 @@ buildPythonPackage rec {
-     pytestCheckHook
-     writableTmpDirAsHomeHook
-     versionCheckHook
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    darwin.sigtool
-   ];
- 
-   versionCheckProgram = "${placeholder "out"}/bin/cxfreeze";
+Urgh. My bad. Possibly i was looking at an old commit https://github.com/NixOS/nixpkgs/actions/runs/24412276862/job/71312173901.
+Apologies for the noise.
+
+@Eveeifyeve 
+> IA, the default will be soon enable [structuredAttrsByDefault](https://nixos.org/manual/nixpkgs/stable/#opt-structuredAttrsByDefault)
+
+Shall I just close this PR ?
