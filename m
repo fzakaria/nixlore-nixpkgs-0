@@ -1,17 +1,30 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trio-websocket: disable test due to race condition (Darwin)
-Date: Mon, 20 Apr 2026 18:07:18 +0000
-Message-ID: <511502.c4283183917@nixpkgs.nixlore.dev>
-In-Reply-To: <511502@nixpkgs.nixlore.dev>
-References: <511502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add shadow and shadowtools (local discrete-event network simulator)
+Date: Mon, 20 Apr 2026 18:11:42 +0000
+Message-ID: <511525.rc3112727630@nixpkgs.nixlore.dev>
+In-Reply-To: <511525.patch.b6a68b2ae40a@nixpkgs.nixlore.dev>
+References: <511525@nixpkgs.nixlore.dev> <511525.patch.b6a68b2ae40a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511502#issuecomment-4283183917
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511525#discussion_r3112727630
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could maybe use an upstream report, if there isn't already one?
+> diff --git a/pkgs/by-name/sh/shadow-network-simulator/package.nix b/pkgs/by-name/sh/shadow-network-simulator/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    description = "Discrete-event network simulator that runs real application code";
+> +    homepage = "https://shadow.github.io/";
+> +    changelog = "https://github.com/shadow/shadow/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.bsd3;
+> +    mainProgram = "shadow";
+> +    maintainers = with lib.maintainers; [ starius ];
+> +    platforms = [ "x86_64-linux" ];
+> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
 
-Done. https://github.com/python-trio/trio-websocket/issues/202
+```suggestion
+
+```
+This is the default assumption, I don't think you need to include it here.
