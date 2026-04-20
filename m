@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Username "else" is invalid - unexpected ELSE in config parsing
-Date: Mon, 20 Apr 2026 20:16:59 +0000
-Message-ID: <509356.closed.1776716219@nixpkgs.nixlore.dev>
-In-Reply-To: <509356@nixpkgs.nixlore.dev>
-References: <509356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miranda: use gcc14Stdenv to fix build
+Date: Mon, 20 Apr 2026 20:21:03 +0000
+Message-ID: <509129.c4284026318@nixpkgs.nixlore.dev>
+In-Reply-To: <509129@nixpkgs.nixlore.dev>
+References: <509129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509356
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509129#issuecomment-4284026318
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509129`
+Commit: `8dad9ee5242b96559efb8e62712e4cf187817da1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miranda
