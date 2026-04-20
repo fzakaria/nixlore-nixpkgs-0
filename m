@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprmon: 0.0.14 -> 0.0.15
-Date: Mon, 20 Apr 2026 04:57:07 +0000
-Message-ID: <511126.c4277895675@nixpkgs.nixlore.dev>
-In-Reply-To: <511126@nixpkgs.nixlore.dev>
-References: <511126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: 10.06.0 -> 10.07.0
+Date: Mon, 20 Apr 2026 05:01:36 +0000
+Message-ID: <511383.r4137344403@nixpkgs.nixlore.dev>
+In-Reply-To: <511383@nixpkgs.nixlore.dev>
+References: <511383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511126#issuecomment-4277895675
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511383#pullrequestreview-4137344403
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-511126-to-release-25.11 origin/release-25.11
-cd .worktree/backport-511126-to-release-25.11
-git switch --create backport-511126-to-release-25.11
-git cherry-pick -x f2530d3e397e5aa1bc8a92f10048581adad07ed5
-```
+Reviewed-by: tobim <tobim@users.noreply.github.com>
