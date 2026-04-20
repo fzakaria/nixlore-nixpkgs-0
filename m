@@ -1,8 +1,8 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.cx-logging: unbreak on darwin
-Date: Mon, 20 Apr 2026 12:44:42 +0000
-Message-ID: <511726.closed.1776689082@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 12:44:46 +0000
+Message-ID: <511726.reopened.1776689086@nixpkgs.nixlore.dev>
 In-Reply-To: <511726@nixpkgs.nixlore.dev>
 References: <511726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
