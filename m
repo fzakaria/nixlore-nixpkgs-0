@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-atlas-cli: 1.53.2 -> 1.53.3
-Date: Mon, 20 Apr 2026 16:53:38 +0000
-Message-ID: <511796.patch.a1b124ca7bce@nixpkgs.nixlore.dev>
-In-Reply-To: <511796@nixpkgs.nixlore.dev>
-References: <511796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sinit: migrate to by-name, modernize derivation
+Date: Mon, 20 Apr 2026 16:53:48 +0000
+Message-ID: <511793.c4282713272@nixpkgs.nixlore.dev>
+In-Reply-To: <511793@nixpkgs.nixlore.dev>
+References: <511793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511796/commits/a1b124ca7bce310a3450548e23a09dd7e74e25e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511793#issuecomment-4282713272
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongodb-atlas-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/mongodb-atlas-cli/package.nix b/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
-index 896dbb72a08f..3cb2b84a2bdb 100644
---- a/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
-+++ b/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mongodb-atlas-cli";
--  version = "1.53.2";
-+  version = "1.53.3";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongodb-atlas-cli";
-     tag = "atlascli/v${finalAttrs.version}";
--    hash = "sha256-njclhtUYLya51mZSb4VKdR0CslaVGpFbYPw4v9qMEjo=";
-+    hash = "sha256-+/B2lr8R+6UKObm4e0jqIZ+yJEtLvxuN+21cHKNBq3E=";
-   };
- 
--  vendorHash = "sha256-5P5wiWY4KnSR2T67BT/9d1xKPZdCZ7SE6oYjWmMcN/Q=";
-+  vendorHash = "sha256-OsEGK0KqucRIDH6tmz8y1vpU2GjOR1mWpsyeb/6IN84=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511793`
+Commit: [`a5c830141cc3e2ffd371fb36f8cdb3ce947fa2dc`](https://github.com/NixOS/nixpkgs/commit/a5c830141cc3e2ffd371fb36f8cdb3ce947fa2dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5c830141cc3e2ffd371fb36f8cdb3ce947fa2dc..pull/511793/head))
+Merge: [`882a897b07e84449ce46d18830c2b86b03bc979d`](https://github.com/NixOS/nixpkgs/commit/882a897b07e84449ce46d18830c2b86b03bc979d)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24678927144
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
