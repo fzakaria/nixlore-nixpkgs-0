@@ -1,17 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.2.23 -> 0.2.25
-Date: Mon, 20 Apr 2026 19:28:49 +0000
-Message-ID: <511818.r4142856353@nixpkgs.nixlore.dev>
-In-Reply-To: <511818@nixpkgs.nixlore.dev>
-References: <511818@nixpkgs.nixlore.dev>
+Subject: Re: openssh: /etc/ssh/authorized_keys.d/%u should be created even if services.openssh.enable = false
+Date: Mon, 20 Apr 2026 19:29:31 +0000
+Message-ID: <511741.c4283689906@nixpkgs.nixlore.dev>
+In-Reply-To: <511741@nixpkgs.nixlore.dev>
+References: <511741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511818#pullrequestreview-4142856353
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511741#issuecomment-4283689906
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dwt <dwt@users.noreply.github.com>
+Interesting usecase, and makes sense to me. /etc/ssh is used by multiple things including both the SSH client and server.
