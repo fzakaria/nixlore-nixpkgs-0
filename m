@@ -1,234 +1,34 @@
-From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
+From: "tsih" <tsih@tsih.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] goose-desktop: init at 1.46.0
-Date: Mon, 20 Apr 2026 13:15:21 +0000
-Message-ID: <511735.patch.70a46b5a42d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] maintainers: add asiantuntija
+Date: Mon, 20 Apr 2026 13:15:22 +0000
+Message-ID: <511735.patch.a0d5267c5768@nixpkgs.nixlore.dev>
 In-Reply-To: <511735@nixpkgs.nixlore.dev>
 References: <511735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735/commits/70a46b5a42d43d54cd5c888fc9581d3977b57291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735/commits/a0d5267c576846cd312332d793baa4594e108819
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/goose-desktop/package.nix | 209 ++++++++++++++++++++++
- 1 file changed, 209 insertions(+)
- create mode 100644 pkgs/by-name/go/goose-desktop/package.nix
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/go/goose-desktop/package.nix b/pkgs/by-name/go/goose-desktop/package.nix
-new file mode 100644
-index 000000000000..d3a4389ca12a
---- /dev/null
-+++ b/pkgs/by-name/go/goose-desktop/package.nix
-@@ -0,0 +1,209 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchPnpmDeps,
-+  pnpmConfigHook,
-+  nodejs_24,
-+  pnpm_10,
-+  electron_43,
-+  makeWrapper,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  gitMinimal,
-+  python3,
-+  zip,
-+  bash,
-+  coreutils,
-+  curl,
-+  gnused,
-+  gzip,
-+  which,
-+  xdotool,
-+  wmctrl,
-+  xclip,
-+  xwininfo,
-+  wtype,
-+  wl-clipboard,
-+  goose-cli,
-+  runCommand,
-+}:
-+
-+let
-+  nodejs = nodejs_24;
-+  pnpm = pnpm_10.override { nodejs-slim = nodejs; };
-+  electron = electron_43;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "goose-desktop";
-+  inherit (goose-cli) version;
-+  __structuredAttrs = true;
-+  src = "${goose-cli.src}/ui";
-+
-+  pnpmWorkspaces = [
-+    "@aaif/goose-binary-linux-x64"
-+    "@aaif/goose-sdk"
-+    "goose-app"
-+  ];
-+  # Keep the fixed-output dependency fetch scoped to the only supported desktop platform.
-+  pnpmInstallFlags = [
-+    "--cpu=x64"
-+    "--libc=glibc"
-+    "--os=linux"
-+  ];
-+  prePnpmInstall = ''
-+    pnpm config set --json supportedArchitectures '{"os":["linux"],"cpu":["x64"],"libc":["glibc"]}'
-+  '';
-+
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs)
-+      pname
-+      prePnpmInstall
-+      version
-+      src
-+      pnpmInstallFlags
-+      pnpmWorkspaces
-+      ;
-+    inherit pnpm;
-+    fetcherVersion = 3;
-+    hash = "sha256-FWHMaUyzK3tgJ/jlaxgdIPj+DGwUmi1hQ7MCK3lrYDo=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 28211810b4aa..afe5bbe26182 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2588,6 +2588,11 @@
+     name = "Mariia Holovata";
+     keys = [ { fingerprint = "409D 201E 9450 8732 A49E  D0FC 6BDA F874 0068 08DF"; } ];
+   };
++  asiantuntija = {
++    github = "asiantuntija";
++    githubId = 8327991;
++    name = "Asiantuntija";
 +  };
-+
-+  strictDeps = true;
-+
-+  env = {
-+    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+  };
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    gitMinimal
-+    makeWrapper
-+    nodejs
-+    pnpm
-+    pnpmConfigHook
-+    python3
-+    zip
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace desktop/src/updates.ts \
-+      --replace-fail "export const UPDATES_ENABLED = true;" "export const UPDATES_ENABLED = false;"
-+
-+    # We launch via the system electron, so process.resourcesPath points at
-+    # electron's own resources dir, not ours. Inject the real path as the
-+    # first candidate. (GOOSE_BINARY env is rejected in packaged mode.)
-+    substituteInPlace desktop/src/gooseServe.ts \
-+      --replace-fail "const possiblePaths: string[] = [];" \
-+        "const possiblePaths: string[] = ['$out/opt/goose-desktop/resources/bin/goose'];"
-+
-+    # generate-schema.ts resolves these two levels above ui/,
-+    # which our src (goose-cli.src's ui/ subdir) doesn't include
-+    mkdir -p ../crates/goose
-+    cp ${goose-cli.src}/crates/goose/acp-schema.json ../crates/goose/
-+    cp ${goose-cli.src}/crates/goose/acp-meta.json ../crates/goose/
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    export HOME="$(mktemp -d)"
-+    export npm_config_nodedir=${electron.headers}
-+    export ELECTRON_PLATFORM=linux
-+    export ELECTRON_ARCH=x64
-+
-+    substituteInPlace node_modules/@electron-forge/core-utils/dist/electron-version.js \
-+      --replace-fail "return version" "return '${electron.version}'"
-+
-+    cp -r ${electron.dist} electron-dist
-+    chmod -R u+w electron-dist
-+    pushd electron-dist
-+    zip -0Xqr ../electron.zip .
-+    popd
-+    rm -r electron-dist
-+
-+    substituteInPlace node_modules/@electron/packager/dist/packager.js \
-+      --replace-fail "await this.getElectronZipPath(downloadOpts)" "'$(pwd)/electron.zip'"
-+
-+    # Ship the CLI via src/bin so forge keeps it executable outside app.asar.
-+    install -Dm755 ${lib.getExe goose-cli} desktop/src/bin/goose
-+    patchShebangs desktop/node_modules desktop/src/bin
-+
-+    # @aaif/goose-sdk's package.json points at dist/, which must be built
-+    # (schema generation + tsc) before vite can resolve the workspace dep
-+    pnpm --dir sdk run build
-+
-+    node desktop/scripts/prepare-platform-binaries.js
-+    pnpm --dir desktop run i18n:compile
-+    pnpm --dir desktop exec electron-forge package --platform=linux --arch=x64
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    buildDir="$(find desktop/out -maxdepth 1 -mindepth 1 -type d -name '*-linux-x64' | head -n1)"
-+
-+    mkdir -p "$out/opt/goose-desktop"
-+    cp -r "$buildDir/resources" "$out/opt/goose-desktop/"
-+
-+    install -Dm644 desktop/src/images/icon.png \
-+      "$out/share/icons/hicolor/256x256/apps/goose-desktop.png"
-+    install -Dm644 desktop/src/images/icon.svg \
-+      "$out/share/icons/hicolor/scalable/apps/goose-desktop.svg"
-+
-+    makeWrapper ${lib.getExe electron} "$out/bin/goose-desktop" \
-+      --run "cd $out/opt/goose-desktop/resources" \
-+      --add-flags "$out/opt/goose-desktop/resources/app.asar" \
-+      --set ELECTRON_FORCE_IS_PACKAGED 1 \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          bash
-+          python3
-+          coreutils
-+          curl
-+          gnused
-+          gzip
-+          which
-+          xdotool
-+          wmctrl
-+          xclip
-+          xwininfo
-+          wtype
-+          wl-clipboard
-+        ]
-+      } \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-+      --inherit-argv0
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "goose-desktop";
-+      desktopName = "Goose";
-+      comment = finalAttrs.meta.description;
-+      exec = "goose-desktop %U";
-+      icon = "goose-desktop";
-+      categories = [ "Development" ];
-+      startupWMClass = "Goose";
-+      mimeTypes = [ "x-scheme-handler/goose" ];
-+    })
-+  ];
-+
-+  passthru.tests.smoke = runCommand "${finalAttrs.pname}-smoke" { } ''
-+    ${finalAttrs.finalPackage}/opt/goose-desktop/resources/bin/goose --version >/dev/null
-+    touch "$out"
-+  '';
-+
-+  meta = {
-+    description = "Desktop client for Goose";
-+    homepage = "https://github.com/aaif-goose/goose";
-+    changelog = "https://github.com/aaif-goose/goose/releases/tag/${goose-cli.src.tag}";
-+    license = lib.licenses.asl20;
-+    mainProgram = "goose-desktop";
-+    maintainers = goose-cli.meta.maintainers;
-+    platforms = [ "x86_64-linux" ];
-+  };
-+})
+   asimpson = {
+     email = "adam@adamsimpson.net";
+     github = "asimpson";
