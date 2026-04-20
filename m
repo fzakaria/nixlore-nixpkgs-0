@@ -1,15 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubihsm-shell: 2.7.2 -> 2.7.3
-Date: Sun, 19 Apr 2026 23:57:07 +0000
-Message-ID: <510905.merged.1776643027@nixpkgs.nixlore.dev>
-In-Reply-To: <510905@nixpkgs.nixlore.dev>
-References: <510905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate buildPythonPackage to `finalAttrs`
+Date: Mon, 20 Apr 2026 01:09:28 +0000
+Message-ID: <510587.rc3107820511@nixpkgs.nixlore.dev>
+In-Reply-To: <510587.rc3104890003@nixpkgs.nixlore.dev>
+References: <510587@nixpkgs.nixlore.dev> <510587.rc3104890003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510905
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510587#discussion_r3107820511
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71f333cc0715417be8b35f444bbda640bb5714f1.
+> diff --git a/pkgs/by-name/ir/irrd/package.nix b/pkgs/by-name/ir/irrd/package.nix
+> @@ -50,11 +50,15 @@ let
+> [...]
+> +          fetchPypi {
+> +            inherit (oldAttrs) pname;
+> +            inherit version;
+> +            hash = "sha256-gW66L7djPo4nHjd/UN18IPYFo956wzSqM+p1AZF/qnw=";
+> +          }
+> +          // {
+> +            tag = version;
+> +          };
+
+Why do we need a `src.tag` at all? The overridden package should work without it.
