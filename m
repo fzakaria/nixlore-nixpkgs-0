@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: substitute pname for strings (by-name)
-Date: Mon, 20 Apr 2026 18:49:48 +0000
-Message-ID: <511592.merged.1776710988@nixpkgs.nixlore.dev>
-In-Reply-To: <511592@nixpkgs.nixlore.dev>
-References: <511592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] cacert: 3.121 -> 3.123
+Date: Mon, 20 Apr 2026 18:50:27 +0000
+Message-ID: <511831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511592
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511831
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90551adfa8a7f42e9e2fba96f35e32b75dc0f6ed.
+Bot-based backport to `staging-25.11`, triggered by a label in #510733.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511831
+base-commit: 8ef388f93e57e17e504812435c8f2cb37db97ead
