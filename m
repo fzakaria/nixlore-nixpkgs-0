@@ -1,27 +1,17 @@
 From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tail-tray: 0.2.30 -> 0.2.31
-Date: Mon, 20 Apr 2026 06:50:32 +0000
-Message-ID: <511624.c4278454237@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 06:50:46 +0000
+Message-ID: <511624.r4137815928@nixpkgs.nixlore.dev>
 In-Reply-To: <511624@nixpkgs.nixlore.dev>
 References: <511624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511624#issuecomment-4278454237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511624#pullrequestreview-4137815928
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 511624`
-Commit: `ec73d9b5c9192d11e2959b199836ee65a0e39609`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tail-tray
+Reviewed-by: Svenum <Svenum@users.noreply.github.com>
