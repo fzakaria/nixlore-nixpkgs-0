@@ -1,12 +1,12 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] util-linux: apply #4201 for regression in `script` and update patches
-Date: Mon, 20 Apr 2026 00:09:30 +0000
-Message-ID: <509485.rc3107734180@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 00:16:42 +0000
+Message-ID: <509485.rc3107743677@nixpkgs.nixlore.dev>
 In-Reply-To: <509485.rc3075781548@nixpkgs.nixlore.dev>
 References: <509485@nixpkgs.nixlore.dev> <509485.rc3075781548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509485#discussion_r3107734180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509485#discussion_r3107743677
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      name = "pidfd-utils-linux-only.patch";
 > +      url = "https://github.com/util-linux/util-linux/commit/afdade4a3d8e4e6070343c5576470c575719b81f.patch";
 
-Tried `fetchpatch2` - same thing.
+BTW, also tried overriding `fetchpatch2` for util-linuxMinimal to use `fetchurlBoot` in all-packages.nix and that won't work because it overrides a `postFetch` to call out to `patchutils`. We'd basically need a `fetchpatchBoot`
