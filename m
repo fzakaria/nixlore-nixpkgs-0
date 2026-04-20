@@ -1,37 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meshoptimizer: 1.1 -> 1.1.1
-Date: Mon, 20 Apr 2026 05:05:37 +0000
-Message-ID: <511640.patch.c62881b3141e@nixpkgs.nixlore.dev>
-In-Reply-To: <511640@nixpkgs.nixlore.dev>
-References: <511640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ircd-hybrid: 8.2.46 -> 8.2.47
+Date: Mon, 20 Apr 2026 05:11:16 +0000
+Message-ID: <511641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511640/commits/c62881b3141eb87b410d4b069436e500ead7a482
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511641
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/meshoptimizer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update to 8.2.47
 
-diff --git a/pkgs/by-name/me/meshoptimizer/package.nix b/pkgs/by-name/me/meshoptimizer/package.nix
-index 3a9e85d1ebe5..15f6638d90ca 100644
---- a/pkgs/by-name/me/meshoptimizer/package.nix
-+++ b/pkgs/by-name/me/meshoptimizer/package.nix
-@@ -17,12 +17,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "meshoptimizer";
--  version = "1.1";
-+  version = "1.1.1";
-   src = fetchFromGitHub {
-     owner = "zeux";
-     repo = "meshoptimizer";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-tvVMg3RO1T1/Ub/uue1UQwYeSwqq9OQ1F3PKlF3YOrk=";
-+    hash = "sha256-h5lO3HHPtGYuzAZlRwXugvCsjtSMj9j2Z7xCRHQU8xY=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+From changelog:
+Noteworthy changes in version 8.2.47 (2025-04-04)
+The general::max_away_length configuration directive has been added, allowing
+servers to specify the maximum length of a AWAY message that the server will
+accept from a client.
+The general::disable_dns configuration directive has been added, allowing
+servers to disable DNS lookups
+K-lines, D-lines, X-lines, and RESVs are no longer stored in binary database format.
+These entries are now stored in JSON format using libjansson.
+The general::ident_timeout configuration directive has been added, allowing
+servers to specify how long to wait for Ident replies
+
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511641
+base-commit: 7911ee5c8ba4ad014ef2ded216773cb650f499c5
