@@ -1,52 +1,49 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/31] linuxPackages.ply: switch to `_7zz`
-Date: Mon, 20 Apr 2026 18:54:37 +0000
-Message-ID: <511832.patch.3f007ea2d117@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/31] linuxPackages.prl-tools: switch to `_7zz`
+Date: Mon, 20 Apr 2026 18:54:38 +0000
+Message-ID: <511832.patch.e206707fef96@nixpkgs.nixlore.dev>
 In-Reply-To: <511832@nixpkgs.nixlore.dev>
 References: <511832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/3f007ea2d1172f067170e2eaa76b8e6ed1f24cfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/e206707fef96743663590f95b961561636e79e92
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/ply/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/pr/prl-tools/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ply/default.nix b/pkgs/os-specific/linux/ply/default.nix
-index 9da2d9be9d7b..38ee832bf835 100644
---- a/pkgs/os-specific/linux/ply/default.nix
-+++ b/pkgs/os-specific/linux/ply/default.nix
-@@ -6,7 +6,7 @@
-   autoreconfHook,
-   bison,
-   flex,
+diff --git a/pkgs/by-name/pr/prl-tools/package.nix b/pkgs/by-name/pr/prl-tools/package.nix
+index 75f7e3548a9e..92d7627deed8 100644
+--- a/pkgs/by-name/pr/prl-tools/package.nix
++++ b/pkgs/by-name/pr/prl-tools/package.nix
+@@ -12,7 +12,7 @@
+   lib,
+   makeWrapper,
+   netcat,
 -  p7zip,
 +  _7zz,
-   rsync,
-   nix-update-script,
-   fetchpatch2,
-@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
-     autoreconfHook
-     flex
-     bison
+   perl,
+   stdenv,
+   timetrap,
+@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+     autoPatchelfHook
+     bbe
+     makeWrapper
 -    p7zip
 +    _7zz
-     rsync
+     perl
+     undmg
    ];
+@@ -90,7 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-@@ -48,8 +48,9 @@ stdenv.mkDerivation (finalAttrs: {
-       chmod -R a+w linux-${kernel.version}
-     else
-       # ply wants to install header files to its build directory
--      # use 7z to handle multiple archive formats transparently
--      7z x ${kernel.src} -so | 7z x -aoa -si -ttar
-+      # use 7zz to handle multiple archive formats transparently
-+      # ! allow "Dangerous symbolic link path"s with `-snld` !
-+      7zz x ${kernel.src} -so | 7zz x -snld -aoa -si -ttar
-     fi
+     undmg $src
+     export sourceRoot=prl-tools-build
+-    7z x "Parallels Desktop.app/Contents/Resources/Tools/prl-tools-lin${lib.optionalString stdenv.hostPlatform.isAarch64 "-arm"}.iso" -o$sourceRoot
++    7zz x "Parallels Desktop.app/Contents/Resources/Tools/prl-tools-lin${lib.optionalString stdenv.hostPlatform.isAarch64 "-arm"}.iso" -o$sourceRoot
+     runHook postUnpack
+   '';
  
-     configureFlagsArray+=(--with-kerneldir=$(echo $(pwd)/linux-*))
