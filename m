@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigtop: 0.22.0 -> 0.23.0
-Date: Mon, 20 Apr 2026 11:51:31 +0000
-Message-ID: <505079.merged.1776685891@nixpkgs.nixlore.dev>
-In-Reply-To: <505079@nixpkgs.nixlore.dev>
-References: <505079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ihp: pin to hasql 1.10
+Date: Mon, 20 Apr 2026 14:21:25 +0000
+Message-ID: <505221.c4281577976@nixpkgs.nixlore.dev>
+In-Reply-To: <505221@nixpkgs.nixlore.dev>
+References: <505221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505079
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505221#issuecomment-4281577976
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd907d9e494446550ef502de90c3a852bd380eeb.
+@sternenseemann I've moved the `dontCheck`s to `configuration-nix` here as well. Is this good to now or anything you'd still improve?
