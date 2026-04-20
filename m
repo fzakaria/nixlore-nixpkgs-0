@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushell-plugin-bson: 26.1100.0 -> 26.1121.1
-Date: Mon, 20 Apr 2026 09:54:31 +0000
-Message-ID: <511701.patch.5c4e53593e16@nixpkgs.nixlore.dev>
-In-Reply-To: <511701@nixpkgs.nixlore.dev>
-References: <511701@nixpkgs.nixlore.dev>
+Subject: vscode-extensions.github.copilot seems deprecated in favor of vscode-extensions.github.copilot-chat
+Date: Mon, 20 Apr 2026 09:55:16 +0000
+Message-ID: <511702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511701/commits/5c4e53593e160b31a1617ee4c36fdf296e7daeb7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511702
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nushell-plugin-bson/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Reasons for why I think this is the case:
+- `GitHub.copilot` was not updated in the [marketplace](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) since 2025-10-24
+- while `GitHub.copilot-chat` seems to be actively maintained in the [marketplace](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat)
+- `GitHub.copilot` is sufficient to get all Copilot features working in VSCodium (so I assume VSCode as well)
 
-diff --git a/pkgs/by-name/nu/nushell-plugin-bson/package.nix b/pkgs/by-name/nu/nushell-plugin-bson/package.nix
-index df0ab8b9d969..5c802222cc46 100644
---- a/pkgs/by-name/nu/nushell-plugin-bson/package.nix
-+++ b/pkgs/by-name/nu/nushell-plugin-bson/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nu_plugin_bson";
--  version = "26.1100.0";
-+  version = "26.1121.1";
- 
-   src = fetchFromGitHub {
-     owner = "Kissaki";
-     repo = "nu_plugin_bson";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3Uu2YF5fnNvRP4+9GpLYjzZt7lg0kCbBl4bk4l5rEuY=";
-+    hash = "sha256-GByQCBtvFoC6Fn8qyFkXXDsUbsOLjag55SC7toUmc4c=";
-   };
- 
--  cargoHash = "sha256-iORPlIP9kDLlJkm09SZn2lO3bWcj/Q/g+dBd2CPWiOg=";
-+  cargoHash = "sha256-DjvvaLYyfqgFo+G071YgViAgBfLCm9M0z/vyS+azLfU=";
- 
-   nativeBuildInputs = [
-     llvmPackages.libclang
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/511702
