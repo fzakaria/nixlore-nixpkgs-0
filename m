@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nwjsmith" <nwjsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cross-compilation support for SuperH (sh4)
-Date: Mon, 20 Apr 2026 11:49:08 +0000
-Message-ID: <510065.c4280373846@nixpkgs.nixlore.dev>
-In-Reply-To: <510065@nixpkgs.nixlore.dev>
-References: <510065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.78 -> 0.17.0
+Date: Mon, 20 Apr 2026 14:39:25 +0000
+Message-ID: <510207.r4140944691@nixpkgs.nixlore.dev>
+In-Reply-To: <510207@nixpkgs.nixlore.dev>
+References: <510207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510065#issuecomment-4280373846
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510207#pullrequestreview-4140944691
+X-GitHub-Login: nwjsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you intend to actually use this? What for?
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: nwjsmith <nwjsmith@users.noreply.github.com>
