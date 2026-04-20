@@ -1,15 +1,25 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "witten" <witten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-station-14-launcher: add dbus
-Date: Mon, 20 Apr 2026 15:45:19 +0000
-Message-ID: <502126.merged.1776699919@nixpkgs.nixlore.dev>
-In-Reply-To: <502126@nixpkgs.nixlore.dev>
-References: <502126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] borgmatic: 2.1.3 -> 2.5.1; upstream fixes for tests using hardcoded /tmp/ paths
+Date: Mon, 20 Apr 2026 18:10:41 +0000
+Message-ID: <502188.rc3112722065@nixpkgs.nixlore.dev>
+In-Reply-To: <502188.rc3066202778@nixpkgs.nixlore.dev>
+References: <502188@nixpkgs.nixlore.dev> <502188.rc3066202778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502126
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502188#discussion_r3112722065
+X-GitHub-Login: witten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4caf69682dfc648ea8ee8a099e51b7bcb8246e18.
+> diff --git a/pkgs/by-name/bo/borgmatic/package.nix b/pkgs/by-name/bo/borgmatic/package.nix
+> @@ -34,10 +34,21 @@ python3Packages.buildPythonApplication rec {
+>      ]
+>      ++ optional-dependencies.apprise;
+>  
+> +  patches = [
+> +    # Tests write to hardcoded /tmp/ paths; use pytest's tmp_path fixture instead
+> +    # to avoid PermissionError when stale files are owned by a different build user.
+> +    ./fix-hardcoded-tmp-in-tests.patch
+
+Merged upstream!
