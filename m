@@ -1,76 +1,49 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/31] snap7: switch to `fetchurl` and `_7zz` with unpack in build
-Date: Mon, 20 Apr 2026 18:54:29 +0000
-Message-ID: <511832.patch.8f39c6068396@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/31] svp: switch to `_7zz`
+Date: Mon, 20 Apr 2026 18:54:30 +0000
+Message-ID: <511832.patch.a91aa7656a02@nixpkgs.nixlore.dev>
 In-Reply-To: <511832@nixpkgs.nixlore.dev>
 References: <511832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/8f39c606839688b78bd56e60ca5442ea83b90597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/a91aa7656a0284fe3c386f6a71a437ff993102e8
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sn/snap7/package.nix | 27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+ pkgs/by-name/sv/svp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sn/snap7/package.nix b/pkgs/by-name/sn/snap7/package.nix
-index 193be499b004..950dd41e1159 100644
---- a/pkgs/by-name/sn/snap7/package.nix
-+++ b/pkgs/by-name/sn/snap7/package.nix
-@@ -1,22 +1,17 @@
- {
-   stdenv,
-   lib,
--  fetchzip,
+diff --git a/pkgs/by-name/sv/svp/package.nix b/pkgs/by-name/sv/svp/package.nix
+index 02ffe3e53ee1..6532a15b8103 100644
+--- a/pkgs/by-name/sv/svp/package.nix
++++ b/pkgs/by-name/sv/svp/package.nix
+@@ -17,7 +17,7 @@
+   libx11,
+   systemdLibs,
+   openssl,
 -  p7zip,
-+  fetchurl,
 +  _7zz,
  }:
+ let
+   mpvForSVP = callPackage ./mpv.nix { };
+@@ -67,7 +67,7 @@ let
+     };
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "snap7";
-   version = "1.4.2";
+     nativeBuildInputs = [
+-      p7zip
++      _7zz
+     ];
+     dontFixup = true;
  
--  src = fetchzip {
-+  src = fetchurl {
-     url = "mirror://sourceforge/snap7/${finalAttrs.version}/snap7-full-${finalAttrs.version}.7z";
--    sha256 = "1n5gs8bwb6g9vfllf3x12r5yzqzapmlq1bmc6hl854b8vkg30y8c";
--    postFetch = ''
--      ${p7zip}/bin/7z x $downloadedFile
--      mkdir $out
--      cp -r snap7-full-${finalAttrs.version}/* $out/
--    '';
-+    hash = "sha256-H0JwzehoSVd3ChCh0xHCJuZw2VicaYQakBLoGPe5+A4=";
-   };
+@@ -85,7 +85,7 @@ let
+     installPhase = ''
+       mkdir -p $out/opt
+       for f in "installer/"*.7z; do
+-        7z -bd -bb0 -y x -o"$out/opt/" "$f" || true
++        7zz -bd -bb0 -y x -o"$out/opt/" "$f" || true
+       done
  
-   outputs = [
-@@ -25,16 +20,22 @@ stdenv.mkDerivation (finalAttrs: {
-     "doc"
-   ];
- 
-+  nativeBuildInputs = [
-+    _7zz
-+  ];
-+
-   makefile = "x86_64_linux.mk";
--  makeFlags = [ "LibInstall=$(out)/lib" ];
-+  makeFlags = [
-+    "-C build/unix"
-+    "LibInstall=$(out)/lib"
-+  ];
- 
--  preBuild = "cd build/unix";
-   preInstall = ''
-     mkdir -p $out/lib
-     mkdir -p $dev/include
-     mkdir -p $doc/share
--    cp $src/examples/cpp/snap7.h $dev/include
--    cp -r $src/doc $doc/share/
-+    cp examples/cpp/snap7.h $dev/include
-+    cp -r doc $doc/share/
-   '';
- 
-   meta = {
+       for SIZE in 32 48 64 128; do
