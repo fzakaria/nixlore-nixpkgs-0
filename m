@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] highscore-mupen64plus: 0-unstable-2026-04-10 -> 0-unstable-2026-04-11
-Date: Mon, 20 Apr 2026 20:33:19 +0000
-Message-ID: <511397.merged.1776717199@nixpkgs.nixlore.dev>
-In-Reply-To: <511397@nixpkgs.nixlore.dev>
-References: <511397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] haskellPackages: clean up overrides for failing / broken packages
+Date: Mon, 20 Apr 2026 20:36:23 +0000
+Message-ID: <511554.c4284112823@nixpkgs.nixlore.dev>
+In-Reply-To: <511554@nixpkgs.nixlore.dev>
+References: <511554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511397
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511554#issuecomment-4284112823
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6791d1bfb90152b234c81062a6d75a9d068944a5.
+I'm sure it will be fixed once you rebase to resolve the merge conflict.
