@@ -1,47 +1,54 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] zvm: 0.8.10 -> 0.8.11
-Date: Mon, 20 Apr 2026 23:24:55 +0000
-Message-ID: <511909.patch.4522776d42c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] zvm: 0.8.11 -> 0.8.14
+Date: Mon, 20 Apr 2026 23:24:56 +0000
+Message-ID: <511909.patch.c6762d73788c@nixpkgs.nixlore.dev>
 In-Reply-To: <511909@nixpkgs.nixlore.dev>
 References: <511909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511909/commits/4522776d42c52bca8e78467b828004703f0e558c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511909/commits/c6762d73788ced5f2ca44f4a5ed7154499a993a0
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Arbitrary Code Execution/File Deletion Vulnerabilities Fixes!
-Changelog: https://github.com/tristanisham/zvm/releases/tag/v0.8.11
+Upstream requires go 1.26 now.
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
-(cherry picked from commit 93d0f90099f5f3b9295aae90ccbce4e2d14e1160)
+(cherry picked from commit 5367f990bdc5b00e676954a0638e6c0c0dcf1bf6)
 ---
- pkgs/by-name/zv/zvm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/zv/zvm/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/zv/zvm/package.nix b/pkgs/by-name/zv/zvm/package.nix
-index 7afb0bf41a9f..3f55670b027d 100644
+index 3f55670b027d..69630e9cc845 100644
 --- a/pkgs/by-name/zv/zvm/package.nix
 +++ b/pkgs/by-name/zv/zvm/package.nix
-@@ -8,16 +8,16 @@
+@@ -1,23 +1,23 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo126Module,
+   fetchFromGitHub,
+   versionCheckHook,
+   nix-update-script,
+ }:
  
- buildGoModule rec {
+-buildGoModule rec {
++buildGo126Module rec {
    pname = "zvm";
--  version = "0.8.10";
-+  version = "0.8.11";
+-  version = "0.8.11";
++  version = "0.8.14";
  
    src = fetchFromGitHub {
      owner = "tristanisham";
      repo = "zvm";
      tag = "v${version}";
--    hash = "sha256-n6V6fMfE7yBSta+RLkQbTFjQUOs4VuonEu6ecWQIFUc=";
-+    hash = "sha256-RMXF69zqqNK3tifbeDM7dxkiHMws7n+PeeHvCUK7/OU=";
+-    hash = "sha256-RMXF69zqqNK3tifbeDM7dxkiHMws7n+PeeHvCUK7/OU=";
++    hash = "sha256-MAE7zs60DFIicYRtMhstzsOiS2flVv+dyPJVmcyAEio=";
    };
  
--  vendorHash = "sha256-yk1n0mW4WIKHTg9xgr+1IKbUpZWIaBaYrA6FwNBjVKc=";
-+  vendorHash = "sha256-dM9FiUucSBkk8L93HfzoHQ1EyyRmAZjfedvOyRBDFBA=";
+-  vendorHash = "sha256-dM9FiUucSBkk8L93HfzoHQ1EyyRmAZjfedvOyRBDFBA=";
++  vendorHash = "sha256-29hFuQnLPdLkAG4x5QWqXqBIGtppi/rj3OuTfMBgTAI=";
  
    doInstallCheck = true;
    versionCheckProgramArg = "--version";
