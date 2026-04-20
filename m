@@ -1,15 +1,37 @@
-From: "bvngee" <bvngee@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.qt6ct: KDE theming support missing
-Date: Mon, 20 Apr 2026 03:07:36 +0000
-Message-ID: <489021.c4277589143@nixpkgs.nixlore.dev>
-In-Reply-To: <489021@nixpkgs.nixlore.dev>
-References: <489021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaniko: 1.25.6 -> 1.25.13
+Date: Mon, 20 Apr 2026 18:20:02 +0000
+Message-ID: <489044.c4283264115@nixpkgs.nixlore.dev>
+In-Reply-To: <489044@nixpkgs.nixlore.dev>
+References: <489044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489021#issuecomment-4277589143
-X-GitHub-Login: bvngee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489044#issuecomment-4283264115
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm that you do need to apply the patch to Ilya's fork in order to get any benefit from it (It allows me to select the `Breeze Dark (KColorScheme)` color scheme option, which finally applies correctly to all QT and KDE apps, even at runtime!). I'm getting the package from `nur.repos.ilya-fedin.qt6ct`, but it's just the same "shenanigans" patch applied to qt6ct 0.11 as mentioned above, i.e. basically all the MR's in [trialuser/qt6ct](https://www.opencode.net/trialuser/qt6ct/-/merge_requests/). Highly recommend for any TWM users!! The QT theming has never been this consistent before.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 489044`
+Commit: [`f5e062fd272275f69fb32a5baf273be331d2b13a`](https://github.com/NixOS/nixpkgs/commit/f5e062fd272275f69fb32a5baf273be331d2b13a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f5e062fd272275f69fb32a5baf273be331d2b13a..pull/489044/head))
+Merge: [`3a497fe00482a25f35314d0c289507d3518afbf3`](https://github.com/NixOS/nixpkgs/commit/3a497fe00482a25f35314d0c289507d3518afbf3)
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/24682875575
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kaniko
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kaniko
