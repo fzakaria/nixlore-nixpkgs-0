@@ -1,28 +1,19 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "573" <573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.11] umami: 3.0.3 -> 3.1.0
-Date: Mon, 20 Apr 2026 15:07:14 +0000
-Message-ID: <511745.r4141150957@nixpkgs.nixlore.dev>
-In-Reply-To: <511745@nixpkgs.nixlore.dev>
-References: <511745@nixpkgs.nixlore.dev>
+Subject: Re: neovim-unwrapped: fails to launch on aarch64-linux
+Date: Mon, 20 Apr 2026 15:08:09 +0000
+Message-ID: <511755.c4281985048@nixpkgs.nixlore.dev>
+In-Reply-To: <511755@nixpkgs.nixlore.dev>
+References: <511755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511745#pullrequestreview-4141150957
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511755#issuecomment-4281985048
+X-GitHub-Login: 573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The version that is not fine is `nix run github:NixOS/nixpkgs/73a57bd#neovim`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Not fine meaning it stays at the command line typed until I hit C-c. Maybe a screenshot in comparison to the one given above (fine version) illustrates better what I intend to say.
 
-Command: `nixpkgs-review pr 511745 --additional-package umami.tests`
-Commit: `deede64fb1b8a4eeeb062b66a5c91e3bc2da8679`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- umami
-- umami.tests.umami
+https://github.com/user-attachments/assets/a24124b7-f9ab-4cd6-869c-e407987bc4bb
