@@ -1,46 +1,56 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "Shaw Vrana" <shaw@vranix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] commafeed: 7.0.0 -> 7.1.0
-Date: Mon, 20 Apr 2026 23:51:45 +0000
-Message-ID: <511915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] commafeed: 7.0.0 -> 7.1.0
+Date: Mon, 20 Apr 2026 23:51:46 +0000
+Message-ID: <511915.patch.e7aa8c194fb0@nixpkgs.nixlore.dev>
+In-Reply-To: <511915@nixpkgs.nixlore.dev>
+References: <511915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511915/commits/e7aa8c194fb05e624fd4e7c6534763e0b64a66b0
 X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511915
-base-commit: 43be7c758e948dd3669f4a9bde42406ce7e9e415
+ pkgs/by-name/co/commafeed/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/co/commafeed/package.nix b/pkgs/by-name/co/commafeed/package.nix
+index a2744751b123..1a53c5bbd7fa 100644
+--- a/pkgs/by-name/co/commafeed/package.nix
++++ b/pkgs/by-name/co/commafeed/package.nix
+@@ -12,13 +12,13 @@
+   stdenv,
+ }:
+ let
+-  version = "7.0.0";
++  version = "7.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Athou";
+     repo = "commafeed";
+     tag = version;
+-    hash = "sha256-hoRaegcpimIYfUv81txgXSSdwX8iCU4K5EtZMyozjFQ=";
++    hash = "sha256-n68REVBLThChiCq+Rx4Cy3KS/GlgOr5DBn2wzLWX6TY=";
+   };
+ 
+   frontend = buildNpmPackage {
+@@ -28,7 +28,7 @@ let
+ 
+     sourceRoot = "${src.name}/commafeed-client";
+ 
+-    npmDepsHash = "sha256-z6W0xyOpGbTogqZ0UgVQMNPXjwLW0ulpwLBtXvf00bQ=";
++    npmDepsHash = "sha256-bP0f2+n01YdZf/NCAWE41x/dezpHzYy4qvAscs/b+Lc=";
+ 
+     nativeBuildInputs = [ biome ];
+ 
+@@ -54,7 +54,7 @@ maven.buildMavenPackage {
+ 
+   pname = "commafeed";
+ 
+-  mvnHash = "sha256-YY/etqDtnobarg8Cj4vDv7rmzPrOqz6YCyAxjIQlzeU=";
++  mvnHash = "sha256-jAU1zaTftMuB1WgOeFzU1i+fFHAw6JYxTGw2mY8VlQw=";
+   mvnJdk = jdk25;
+ 
+   mvnParameters = lib.escapeShellArgs [
