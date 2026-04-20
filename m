@@ -1,15 +1,31 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.waste_collection_schedule: 2.19.0 -> 2.20.0
-Date: Mon, 20 Apr 2026 11:28:34 +0000
-Message-ID: <511711.merged.1776684514@nixpkgs.nixlore.dev>
-In-Reply-To: <511711@nixpkgs.nixlore.dev>
-References: <511711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] source2viewer-cli: init at 19.1
+Date: Mon, 20 Apr 2026 11:28:40 +0000
+Message-ID: <511613.rc3110273915@nixpkgs.nixlore.dev>
+In-Reply-To: <511613.patch.f01f0cf936ed@nixpkgs.nixlore.dev>
+References: <511613@nixpkgs.nixlore.dev> <511613.patch.f01f0cf936ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511613#discussion_r3110273915
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10cae497481bb44b1f4e95c54520530db06e94b2.
+> diff --git a/pkgs/by-name/so/source2viewer-cli/package.nix b/pkgs/by-name/so/source2viewer-cli/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +}:
+> +
+> +let
+> +  version = "19.1";
+> +in
+> +buildDotnetModule {
+
+```suggestion
+buildDotnetModule (finalAttrs: {
+```
+
+Use the finalAttrs pattern.
