@@ -1,15 +1,27 @@
-From: "mandar1jn" <mandar1jn@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Squawker-vpn: init at 0.10.1
-Date: Mon, 20 Apr 2026 19:32:51 +0000
-Message-ID: <511846.c4283708601@nixpkgs.nixlore.dev>
-In-Reply-To: <511846@nixpkgs.nixlore.dev>
-References: <511846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: build only codex and disable LTO to halve build time
+Date: Mon, 20 Apr 2026 19:32:58 +0000
+Message-ID: <511835.c4283709145@nixpkgs.nixlore.dev>
+In-Reply-To: <511835@nixpkgs.nixlore.dev>
+References: <511835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511846#issuecomment-4283708601
-X-GitHub-Login: mandar1jn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511835#issuecomment-4283709145
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is my first PR to nixpkgs. Let me know if I did anything wrong and I'll try to fix it.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511835`
+Commit: `2409eec921252ac3b7fd8ec5c2ddd2f7c8ad85ed`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codex
