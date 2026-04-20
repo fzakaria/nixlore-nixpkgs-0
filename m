@@ -1,54 +1,31 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tmux + mosh: enable utempter for musl builds
-Date: Mon, 20 Apr 2026 10:52:07 +0000
-Message-ID: <511712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mosh: enable utempter for musl builds
+Date: Mon, 20 Apr 2026 10:52:08 +0000
+Message-ID: <511712.patch.160b1991a54c@nixpkgs.nixlore.dev>
+In-Reply-To: <511712@nixpkgs.nixlore.dev>
+References: <511712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511712/commits/160b1991a54c3d5c27779f11c1aeb777ba8699ca
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested local build with
-```
-for pkg in pkgsMusl.mosh pkgsMusl.tmux pkgsStatic.mosh pkgsStatic.tmux; do
-  nix-build -A "${pkg}"
-done
-```
-Tested static tmux and mosh-server binaries.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511712
-base-commit: 8aa3bfe4f42f6876a171f62d1d32f1300b4d0716
+ pkgs/by-name/mo/mosh/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/mo/mosh/package.nix b/pkgs/by-name/mo/mosh/package.nix
+index 5e5fae1fee2a..11c6b1c66e62 100644
+--- a/pkgs/by-name/mo/mosh/package.nix
++++ b/pkgs/by-name/mo/mosh/package.nix
+@@ -13,7 +13,7 @@
+   openssh,
+   bash-completion,
+   fetchpatch,
+-  withUtempter ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isMusl,
++  withUtempter ? stdenv.hostPlatform.isLinux,
+   libutempter,
+   # build server binary only when set to false (useful for perlless systems)
+   withClient ? true,
