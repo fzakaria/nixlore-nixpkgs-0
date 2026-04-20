@@ -1,51 +1,56 @@
 From: "MCSeekeri" <mcseekeri@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gephgui-wry: drop nodejs version override and fix aarch64
-Date: Mon, 20 Apr 2026 02:17:36 +0000
-Message-ID: <511622.patch.f2a458aa7273@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gephgui-wry: 5.5.0 -> 5.7.0
+Date: Mon, 20 Apr 2026 02:17:37 +0000
+Message-ID: <511622.patch.3ebb39ab45bd@nixpkgs.nixlore.dev>
 In-Reply-To: <511622@nixpkgs.nixlore.dev>
 References: <511622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511622/commits/f2a458aa727374024cc479846687e1d56ca58b19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511622/commits/3ebb39ab45bdcd5241f9df5fe6f84537eb7486d7
 X-GitHub-Login: MCSeekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream fixed package-lock.json, so pinning nodejs is no longer required.
 ---
- pkgs/by-name/ge/gephgui-wry/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/ge/gephgui-wry/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ge/gephgui-wry/package.nix b/pkgs/by-name/ge/gephgui-wry/package.nix
-index d141ff8be816..5b35e95d52b8 100644
+index 5b35e95d52b8..1a48b05e4762 100644
 --- a/pkgs/by-name/ge/gephgui-wry/package.nix
 +++ b/pkgs/by-name/ge/gephgui-wry/package.nix
-@@ -28,11 +28,16 @@ let
+@@ -57,13 +57,13 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gephgui-wry";
+-  version = "5.5.0";
++  version = "5.7.0";
  
-     postPatch = ''
-       rm binaries/*/pac
--      substituteInPlace Makefile --replace-fail 'uname -p' 'uname -m'
-+      substituteInPlace Makefile \
-+        --replace-fail 'uname -p' 'uname -m' \
-+        --replace-fail 'ifneq ($(filter arm%,$(UNAME_P)),)' 'ifneq ($(filter aarch64 arm%,$(UNAME_P)),)'
-     '';
+   src = fetchFromGitHub {
+     owner = "geph-official";
+     repo = "gephgui-pkg";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NxtE26GPG2EvgtMa6eEOZmOcqu4yYr3zioF1CmrxLRk=";
++    hash = "sha256-f6IC9dRQ3CW3P0TRuOe1mmG3jOAvyMPBpylHJ82AUpM=";
+     fetchSubmodules = true;
+   };
  
-     nativeBuildInputs = [ pkg-config ];
-     buildInputs = [ glib ];
-+    preBuild = ''
-+      mkdir -p binaries/linux_arm
-+    '';
-     installPhase = ''
-       runHook preInstall
+@@ -72,7 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     inherit (finalAttrs) version src;
  
-@@ -69,9 +74,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
      sourceRoot = "${finalAttrs.src.name}/gephgui-wry/gephgui";
-     npmDepsHash = "sha256-dGzmdvzKp/JHCgDf3NJb0oolgW4Y/spagzpeVpMF28w=";
+-    npmDepsHash = "sha256-dGzmdvzKp/JHCgDf3NJb0oolgW4Y/spagzpeVpMF28w=";
++    npmDepsHash = "sha256-GFeHowIv+TiejSNK6kAGAgYcwc2DHu3c4UBEeTScIPk=";
  
--    # npm dependency install fails with nodejs_24: https://github.com/NixOS/nixpkgs/issues/474535
--    nodejs = nodejs_22;
--
      installPhase = ''
        runHook preInstall
+@@ -85,7 +85,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   };
  
+   sourceRoot = "${finalAttrs.src.name}/gephgui-wry";
+-  cargoHash = "sha256-Dh1WuxU1rRDNu2cF9GCo1CIiph1sLc5j0GSPb7b7kJA=";
++  cargoHash = "sha256-Ekl03CvM32E3Q86YZL8eBFYAzDcpAXq8yVi2Fg3t5yc=";
+ 
+   nativeBuildInputs = [
+     pkg-config
