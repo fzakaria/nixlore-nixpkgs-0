@@ -1,53 +1,40 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/31] bink-player: switch to `_7zz` and auto unpack
-Date: Mon, 20 Apr 2026 18:54:17 +0000
-Message-ID: <511832.patch.9e6bde3ae8fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/31] binwalk: switch to `_7zz`
+Date: Mon, 20 Apr 2026 18:54:18 +0000
+Message-ID: <511832.patch.26351c1f77e3@nixpkgs.nixlore.dev>
 In-Reply-To: <511832@nixpkgs.nixlore.dev>
 References: <511832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/9e6bde3ae8fee524513193243234d37f6739ea98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/26351c1f77e34328fcebc05e717f2d29458a9c57
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bi/bink-player/package.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/by-name/bi/binwalk/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bi/bink-player/package.nix b/pkgs/by-name/bi/bink-player/package.nix
-index 2a9cbb51f03a..82b141cfdfaf 100644
---- a/pkgs/by-name/bi/bink-player/package.nix
-+++ b/pkgs/by-name/bi/bink-player/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchurl,
-   autoPatchelfHook,
+diff --git a/pkgs/by-name/bi/binwalk/package.nix b/pkgs/by-name/bi/binwalk/package.nix
+index 03dce12fdf09..c16e3bd9624a 100644
+--- a/pkgs/by-name/bi/binwalk/package.nix
++++ b/pkgs/by-name/bi/binwalk/package.nix
+@@ -33,7 +33,7 @@
+   xz,
+   zlib,
+   zstd,
 -  p7zip,
 +  _7zz,
-   libGL,
-   libx11,
+   makeBinaryWrapper,
  }:
-@@ -17,17 +17,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-A3IDQtdYlIcU2U8uieQI6xe1SvW4BqH+5ZwPYJxr83M=";
-   };
  
--  unpackPhase = ''
--    runHook preUnpack
--
--    7z x $src
--
--    runHook postUnpack
--  '';
-+  # Work around the "unpacker appears to have produced no directories"
-+  # case that happens when the archive doesn't have a subdirectory.
-+  sourceRoot = ".";
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
--    p7zip
-+    _7zz
-   ];
- 
-   buildInputs = [
+@@ -101,7 +101,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     wrapProgram $out/bin/binwalk --suffix PATH : ${
+       lib.makeBinPath (
+         [
+-          p7zip
++          _7zz
+           cabextract
+           dmg2img
+           dumpifs
