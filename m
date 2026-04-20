@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishu-cli: 1.18.1 -> 1.21.0
-Date: Mon, 20 Apr 2026 06:21:19 +0000
-Message-ID: <511620.merged.1776666079@nixpkgs.nixlore.dev>
-In-Reply-To: <511620@nixpkgs.nixlore.dev>
-References: <511620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-04-19
+Date: Mon, 20 Apr 2026 06:23:13 +0000
+Message-ID: <511590.c4278327644@nixpkgs.nixlore.dev>
+In-Reply-To: <511590@nixpkgs.nixlore.dev>
+References: <511590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511620
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511590#issuecomment-4278327644
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e208c1d81cd0cf903d54ee21f9cec1d424791f61.
+@NixOS/nixpkgs-merge-bot merge
