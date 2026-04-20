@@ -1,15 +1,15 @@
-From: "sotormd" <sotormd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lufus: init at 1.0.0b1.1
-Date: Mon, 20 Apr 2026 09:00:07 +0000
-Message-ID: <511467.r4138582766@nixpkgs.nixlore.dev>
-In-Reply-To: <511467@nixpkgs.nixlore.dev>
-References: <511467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: 0.66.1 -> 0.67.68
+Date: Mon, 20 Apr 2026 09:04:33 +0000
+Message-ID: <511325.merged.1776675873@nixpkgs.nixlore.dev>
+In-Reply-To: <511325@nixpkgs.nixlore.dev>
+References: <511325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511467#pullrequestreview-4138582766
-X-GitHub-Login: sotormd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511325
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Simon-Weij please add yourself as a maintainer in a separate commit, see [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md)
+Merged into master as e083b14975287587ad38d941c16fd644f0d19a3b.
