@@ -1,29 +1,61 @@
-From: "sadorowo" <sadorowo@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.17.0 -> 1.17.1
-Date: Mon, 20 Apr 2026 13:08:14 +0000
-Message-ID: <509868.c4281010833@nixpkgs.nixlore.dev>
-In-Reply-To: <509868@nixpkgs.nixlore.dev>
-References: <509868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-tuwunel: 1.5.1 -> 1.6.0
+Date: Mon, 20 Apr 2026 13:35:48 +0000
+Message-ID: <510007.c4281213855@nixpkgs.nixlore.dev>
+In-Reply-To: <510007@nixpkgs.nixlore.dev>
+References: <510007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509868#issuecomment-4281010833
-X-GitHub-Login: sadorowo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510007#issuecomment-4281213855
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be merged and deployed to relevant branches ASAP because there's a bug while migrating from 1.16.0: https://github.com/fosrl/pangolin/issues/2800
+## `nixpkgs-review` result
 
-for anyone interested, if you have already upgraded and you don't want to deal with this error, add an overlay for this package like this:
-```nix
-fosrl-pangolin = prev.fosrl-pangolin.overrideAttrs (old: {
-  version = "1.17.1";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-  src = prev.fetchFromGitHub {
-    owner = "fosrl";
-    repo = "pangolin";
-    tag = "1.17.1";
-    sha256 = "sha256-V1yOSFN2g5MHPIXF/UFymgXrfN5tE99cuIFnWpdCVCA=";
-  };
-});
-```
+Command: `nixpkgs-review pr 510007`
+Commit: [`6b1773cc4f11965af3dc163b748041feb06ef9df`](https://github.com/NixOS/nixpkgs/commit/6b1773cc4f11965af3dc163b748041feb06ef9df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b1773cc4f11965af3dc163b748041feb06ef9df..pull/510007/head))
+Merge: [`543901cd756dea0b4ca968bf67afa871a64e7132`](https://github.com/NixOS/nixpkgs/commit/543901cd756dea0b4ca968bf67afa871a64e7132)
+
+Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/24663712453
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- matrix-tuwunel
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- matrix-tuwunel
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- matrix-tuwunel
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- matrix-tuwunel
