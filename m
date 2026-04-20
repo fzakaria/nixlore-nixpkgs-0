@@ -1,15 +1,17 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "taylorhoward92" <taylorhoward92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ihp: pin to hasql 1.10
-Date: Mon, 20 Apr 2026 14:21:25 +0000
-Message-ID: <505221.c4281577976@nixpkgs.nixlore.dev>
-In-Reply-To: <505221@nixpkgs.nixlore.dev>
-References: <505221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] gz-sim: init Gazebo robotics simulator ecosystem
+Date: Mon, 20 Apr 2026 20:14:39 +0000
+Message-ID: <505237.rc3113402547@nixpkgs.nixlore.dev>
+In-Reply-To: <505237.rc3104644790@nixpkgs.nixlore.dev>
+References: <505237@nixpkgs.nixlore.dev> <505237.rc3104644790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505221#issuecomment-4281577976
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505237#discussion_r3113402547
+X-GitHub-Login: taylorhoward92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann I've moved the `dontCheck`s to `configuration-nix` here as well. Is this good to now or anything you'd still improve?
+> diff --git a/pkgs/by-name/gz/gz-math/package.nix b/pkgs/by-name/gz/gz-math/package.nix
+
+I've left a review on your PR. If you're able to incorporate changes and get the PR merged I can depend on your gz-math package implementation.
