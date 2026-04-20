@@ -1,33 +1,40 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] nixos/drawterm: fix `machine` usage deprecation
-Date: Mon, 20 Apr 2026 20:15:51 +0000
-Message-ID: <511859.patch.42ae5b83cba0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] nixos/mympd: fix `machine` usage deprecation
+Date: Mon, 20 Apr 2026 20:15:52 +0000
+Message-ID: <511859.patch.f311969b39dc@nixpkgs.nixlore.dev>
 In-Reply-To: <511859@nixpkgs.nixlore.dev>
 References: <511859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511859/commits/42ae5b83cba0a365ae2adcf9119e7781dd9e6911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511859/commits/f311969b39dc023167bdb6a9b81ad76f4220ae97
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I decided to define the variable `machine` here, that seems cleaner than
-writing `${name}.method()` everywhere.
 ---
- nixos/tests/drawterm.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/tests/mympd.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/drawterm.nix b/nixos/tests/drawterm.nix
-index da4ba293990b..e4da864bff7f 100644
---- a/nixos/tests/drawterm.nix
-+++ b/nixos/tests/drawterm.nix
-@@ -49,6 +49,8 @@ let
-         enableOCR = true;
+diff --git a/nixos/tests/mympd.nix b/nixos/tests/mympd.nix
+index 8d599dd3ad39..9760c697f81f 100644
+--- a/nixos/tests/mympd.nix
++++ b/nixos/tests/mympd.nix
+@@ -15,14 +15,14 @@
  
-         testScript = ''
-+          machine = ${name}
-+
-           @polling_condition
-           def drawterm_running():
-               machine.succeed("pgrep drawterm")
+   testScript = ''
+     start_all();
+-    machine.wait_for_unit("mympd.service");
++    mympd.wait_for_unit("mympd.service");
+ 
+     # Ensure that mympd can connect to mpd
+-    machine.wait_until_succeeds(
++    mympd.wait_until_succeeds(
+       "journalctl -eu mympd -o cat | grep 'Connected to MPD'"
+     )
+ 
+     # Ensure that the web server is working
+-    machine.succeed("curl http://localhost:8081 --compressed | grep -o myMPD")
++    mympd.succeed("curl http://localhost:8081 --compressed | grep -o myMPD")
+   '';
+ }
