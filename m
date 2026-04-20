@@ -1,47 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubelogin-oidc: 1.36.0 -> 1.36.1
-Date: Mon, 20 Apr 2026 07:58:11 +0000
-Message-ID: <511676.patch.bef35545ea63@nixpkgs.nixlore.dev>
-In-Reply-To: <511676@nixpkgs.nixlore.dev>
-References: <511676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-ai: 1.4.444 -> 1.4.448
+Date: Mon, 20 Apr 2026 08:02:22 +0000
+Message-ID: <511597.c4278855228@nixpkgs.nixlore.dev>
+In-Reply-To: <511597@nixpkgs.nixlore.dev>
+References: <511597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511676/commits/bef35545ea63cab06eecd32785267f825e3ec9d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511597#issuecomment-4278855228
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubelogin-oidc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@jaredmontoya wants to merge this PR.
 
-diff --git a/pkgs/by-name/ku/kubelogin-oidc/package.nix b/pkgs/by-name/ku/kubelogin-oidc/package.nix
-index af31b75b4c7f..e590f411d56b 100644
---- a/pkgs/by-name/ku/kubelogin-oidc/package.nix
-+++ b/pkgs/by-name/ku/kubelogin-oidc/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kubelogin";
--  version = "1.36.0";
-+  version = "1.36.1";
- 
-   src = fetchFromGitHub {
-     owner = "int128";
-     repo = "kubelogin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-v6kNz75+xRQHfTfBKpKaNZodQzZNmJiF+WX0wJfGZ2M=";
-+    hash = "sha256-leM2C6Ba2H9AU916NAVKEk6zoAWCIn43URQ/SEA8Xwc=";
-   };
- 
-   subPackages = [ "." ];
-@@ -22,7 +22,7 @@ buildGoModule (finalAttrs: {
-     "-X main.version=v${finalAttrs.version}"
-   ];
- 
--  vendorHash = "sha256-f9Umpdlb6m38J05CanNJktS1T31SBSy1T1rOCzBUYkQ=";
-+  vendorHash = "sha256-vAbPLlQEku9KySHpdTvQHYHtxyi7/mUvytuyrP9wkHE=";
- 
-   # test all packages
-   preCheck = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jaredmontoya is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jaredmontoya is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
