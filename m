@@ -1,29 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] source2viewer-cli: init at 19.1
-Date: Mon, 20 Apr 2026 19:42:01 +0000
-Message-ID: <511842.c4283761570@nixpkgs.nixlore.dev>
-In-Reply-To: <511842@nixpkgs.nixlore.dev>
-References: <511842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trace-cmd: migrate to by-name, modernize derivation
+Date: Mon, 20 Apr 2026 19:42:17 +0000
+Message-ID: <511847.c4283763240@nixpkgs.nixlore.dev>
+In-Reply-To: <511847@nixpkgs.nixlore.dev>
+References: <511847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511842#issuecomment-4283761570
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511847#issuecomment-4283763240
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@n0rc wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: n0rc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: n0rc is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 511847`
+Commit: [`cdc37f7205ccacb2002877b2b36db5dd4ebe8506`](https://github.com/NixOS/nixpkgs/commit/cdc37f7205ccacb2002877b2b36db5dd4ebe8506) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cdc37f7205ccacb2002877b2b36db5dd4ebe8506..pull/511847/head))
+Merge: [`3374701cde75873a2bdd94036339d52968e7cb8c`](https://github.com/NixOS/nixpkgs/commit/3374701cde75873a2bdd94036339d52968e7cb8c)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24686423854
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
