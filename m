@@ -1,101 +1,23 @@
-From: "mikaeladev" <mikaeladev@icloud.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openlinkhub: 0.7.5 -> 0.8.4
-Date: Mon, 20 Apr 2026 14:01:45 +0000
-Message-ID: <511744.patch.580beb56477b@nixpkgs.nixlore.dev>
-In-Reply-To: <511744@nixpkgs.nixlore.dev>
-References: <511744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/espanso: add extraPackages option
+Date: Mon, 20 Apr 2026 14:02:42 +0000
+Message-ID: <511721.rc3111221233@nixpkgs.nixlore.dev>
+In-Reply-To: <511721.patch.13d71c3e3288@nixpkgs.nixlore.dev>
+References: <511721@nixpkgs.nixlore.dev> <511721.patch.13d71c3e3288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511744/commits/580beb56477b7eeae0c1ed4809a3b11249b45e59
-X-GitHub-Login: mikaeladev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511721#discussion_r3111221233
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-apply suggestions from code review
+> diff --git a/nixos/modules/services/desktops/espanso.nix b/nixos/modules/services/desktops/espanso.nix
+> @@ -21,6 +21,11 @@ in
+>        package = lib.mkPackageOption pkgs "espanso" {
+>          example = "pkgs.espanso-wayland";
+>        };
+> +      extraPackages = lib.mkOption {
+> +        type = lib.types.listOf lib.types.package;
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/by-name/op/openlinkhub/package.nix | 48 ++++++++++++++++++-------
- 1 file changed, 35 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/by-name/op/openlinkhub/package.nix b/pkgs/by-name/op/openlinkhub/package.nix
-index b377af8d1585..be17e1b1a847 100644
---- a/pkgs/by-name/op/openlinkhub/package.nix
-+++ b/pkgs/by-name/op/openlinkhub/package.nix
-@@ -1,40 +1,62 @@
- {
--  buildGoModule,
-   lib,
-+  buildGoModule,
-   fetchFromGitHub,
--  udev,
-   nix-update-script,
--  versionCheckHook,
-+  pkg-config,
-+  pipewire,
-+  udev,
-+  usbutils,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "openlinkhub";
--  version = "0.7.5";
-+  version = "0.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "jurkovic-nikola";
-     repo = "OpenLinkHub";
--    tag = version;
--    hash = "sha256-Jq31ZcJtl0ZmjNsMOiTTt2eZIIYn2DRVPE4Q5FTx6OM=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-yxLRwYsBvwpPVeQWx8R9bfbtdkGu2qUsDiyoijcTD2g=";
-   };
- 
-   proxyVendor = true;
-+  vendorHash = "sha256-/itomxsbTDT7ML52bpUfDZIBZ/Rh/zx4Blg+PP7m7gE=";
- 
--  vendorHash = "sha256-xpIaQzl2jrWRIUe/1woODKLlwxQrdlCLkIk0qmWs7m0=";
-+  nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
-+    pipewire
-     udev
-+    usbutils
-   ];
- 
-+  env.CGO_CFLAGS_ALLOW = "-fno-strict-overflow";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm 644 -t $out/etc/udev/rules.d 99-openlinkhub.rules
-+    install -Dm 755 -t $out/bin $GOPATH/bin/OpenLinkHub
-+
-+    mkdir -p $out/opt/OpenLinkHub
-+    cp -r {database,static,web} $out/opt/OpenLinkHub
-+
-+    runHook postInstall
-+  '';
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     homepage = "https://github.com/jurkovic-nikola/OpenLinkHub";
--    platforms = lib.platforms.linux;
-     description = "Open source interface for iCUE LINK Hub and other Corsair AIOs, Hubs for Linux";
--    maintainers = with lib.maintainers; [ bot-wxt1221 ];
--    license = lib.licenses.gpl3Only;
-+    changelog = "https://github.com/jurkovic-nikola/OpenLinkHub/releases/tag/${finalAttrs.version}";
-     mainProgram = "OpenLinkHub";
--    changelog = "https://github.com/jurkovic-nikola/OpenLinkHub/releases/tag/${version}";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-+      bot-wxt1221
-+      mikaeladev
-+    ];
-   };
--}
-+})
+shouldn't it have a default of `[ ]` if it's optional?
