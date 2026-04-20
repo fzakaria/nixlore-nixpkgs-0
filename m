@@ -1,27 +1,60 @@
-From: "n0rc" <n0rc@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] source2viewer-cli: init at 19.1
-Date: Mon, 20 Apr 2026 16:27:40 +0000
-Message-ID: <511613.rc3112172342@nixpkgs.nixlore.dev>
-In-Reply-To: <511613.rc3111704680@nixpkgs.nixlore.dev>
-References: <511613@nixpkgs.nixlore.dev> <511613.rc3111704680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensordict: 0.12.1 -> 0.12.2
+Date: Mon, 20 Apr 2026 16:27:55 +0000
+Message-ID: <511782.c4282548351@nixpkgs.nixlore.dev>
+In-Reply-To: <511782@nixpkgs.nixlore.dev>
+References: <511782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511613#discussion_r3112172342
-X-GitHub-Login: n0rc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511782#issuecomment-4282548351
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/source2viewer-cli/package.nix b/pkgs/by-name/so/source2viewer-cli/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  projectFile = "CLI/CLI.csproj";
-> +  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-> +  dotnet-runtime = dotnetCorePackages.runtime_10_0;
-> +  nugetDeps = ./deps.json;
-> +
-> +  executables = [ "Source2Viewer-CLI" ];
-> +
-> +  passthru.updateScript = nix-update-script { };
+## `nixpkgs-review` result
 
-Thanks, I forgot the deps. Fixed with a new update script.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511782 --package python3Packages.tensordict --package python314Packages.tensordict`
+Commit: `581d67e35941ef3d07f628cd83c040e32a4c1fcb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.tensordict
+- python314Packages.tensordict.dist (python314Packages.tensordict.dist.dist)
+- python3Packages.tensordict
+- python3Packages.tensordict.dist (python3Packages.tensordict.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.tensordict
+- python314Packages.tensordict.dist (python314Packages.tensordict.dist.dist)
+- python3Packages.tensordict
+- python3Packages.tensordict.dist (python3Packages.tensordict.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python314Packages.tensordict
+- python314Packages.tensordict.dist
+- python3Packages.tensordict
+- python3Packages.tensordict.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.tensordict
+- python314Packages.tensordict.dist (python314Packages.tensordict.dist.dist)
+- python3Packages.tensordict
+- python3Packages.tensordict.dist (python3Packages.tensordict.dist.dist)
