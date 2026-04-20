@@ -1,19 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 3.78.0 -> 3.79.0
-Date: Mon, 20 Apr 2026 20:12:59 +0000
-Message-ID: <511709.r4143141979@nixpkgs.nixlore.dev>
-In-Reply-To: <511709@nixpkgs.nixlore.dev>
-References: <511709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/parse.nix: Fail on warning
+Date: Mon, 20 Apr 2026 20:13:45 +0000
+Message-ID: <511836.c4283974975@nixpkgs.nixlore.dev>
+In-Reply-To: <511836@nixpkgs.nixlore.dev>
+References: <511836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511709#pullrequestreview-4143141979
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511836#issuecomment-4283974975
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> What's the status of these warnings in Nixpkgs now? We can't merge CI that's already failing. If this is blocked by treewide cleanup, then it should be a draft and (ideally) reference blocking issues/PRs.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+The treewides have been performed and to the best of my knowledge Nixpkgs is currently clear of any warnings. You can verify it yourself with `nix-build ci --arg nixpkgs ./. -A parse.lix_latest` or with running `find . -type f -iname '*.nix' | xargs -P $(nproc) /nix/store/4x8cv5517sxqdbbx7jshbc4bdxampsx9-lix-2.95.1/bin/nix-instantiate --parse 2>&1 >/dev/null`. If you want to do a failure test to be sure the check works, simply introduce a backslash at a random position in a random (single-line) Nix string
