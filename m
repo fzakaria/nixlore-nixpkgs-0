@@ -1,15 +1,29 @@
-From: "VojtechStep" <VojtechStep@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] raysession: 0.14.4 -> 0.18.0
-Date: Sun, 19 Apr 2026 18:22:32 +0000
-Message-ID: <500079.c4276530029@nixpkgs.nixlore.dev>
-In-Reply-To: <500079@nixpkgs.nixlore.dev>
-References: <500079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cni-plugins: 1.9.0 -> 1.9.1
+Date: Mon, 20 Apr 2026 09:01:55 +0000
+Message-ID: <500472.c4279241548@nixpkgs.nixlore.dev>
+In-Reply-To: <500472@nixpkgs.nixlore.dev>
+References: <500472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500079#issuecomment-4276530029
-X-GitHub-Login: VojtechStep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500472#issuecomment-4279241548
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream released 0.18 which fixes the starting issue with non-pipewire jack and non-executable shell scripts, so this PR is now targeting that
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 500472`
+Commit: `a2c168923d054830222be49f5b737f56a2131107`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cni-plugins
+- flintlock
+- nerdctl
