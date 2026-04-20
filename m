@@ -1,29 +1,32 @@
-From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages.duckdb-ffi: include duckdb C++ library
-Date: Mon, 20 Apr 2026 14:48:10 +0000
-Message-ID: <506489.rc3111525788@nixpkgs.nixlore.dev>
-In-Reply-To: <506489.rc3110806985@nixpkgs.nixlore.dev>
-References: <506489@nixpkgs.nixlore.dev> <506489.rc3110806985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/buffyboard: fixes for 3.5.1
+Date: Mon, 20 Apr 2026 15:36:27 +0000
+Message-ID: <506376.rc3111842923@nixpkgs.nixlore.dev>
+In-Reply-To: <506376.rc3110297262@nixpkgs.nixlore.dev>
+References: <506376@nixpkgs.nixlore.dev> <506376.rc3110297262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506489#discussion_r3111525788
-X-GitHub-Login: Ai-Ya-Ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506376#discussion_r3111842923
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2106,6 +2115,11 @@ with haskellLib;
->      ];
->    }) super.duckdb-ffi;
-> 
-> +  # 2026-03-30: too strict bounds on quickcheck <=2.15
-> +  # https://github.com/Tritlo/duckdb-haskell/pull/10
-> +  # TODO: remove after PR is merged
-> +  duckdb-simple = doJailbreak super.duckdb-simple;
+> diff --git a/nixos/modules/services/hardware/buffyboard.nix b/nixos/modules/services/hardware/buffyboard.nix
+> @@ -68,6 +68,24 @@ in
+>          type = types.submodule {
+>            freeformType = ini.type;
+>  
+> +          options.keyboard.haptic_feedback = mkOption {
+> +            type = types.nullOr types.bool;
+> +            default = null;
+> +            description = ''
+> +              Enable or disable vibrations when pressing keys.
 
-Perhaps I don't understand the concern.
+`options.services.buffyboard.settings.description` has this to say on the matter:
 
-As the versioning systems suggest, I believe duckdb-ffi 0.1.5.* and duckdb 1.5.0 is backwards-compatible with duckdb-simple 0.1.2.4 (which was last tested to be compatible with duckdb 1.4, unlike what the PVP versioning number suggests). I understand that duckdb 1.5 will have new features that will not be present in duckdb-simple 0.1.2.4, but it will still work with 1.4 features. 
+> Settings to include in /etc/buffyboard.conf.
+> Every option here is strictly optional:
+> Buffyboard will use its own baked-in defaults for those options left unset.
 
-I guess your point is that this kind of discrepancy, where duckdb-ffi is compatible with duckdb 1.5 but duckdb-simple is not, is not desirable or acceptable because they're a "family" of duckdb libraries?
+if `haptic_feedback = null`, then it won't appear in the generated ini file and buffyboard will choose its own default for that option.
