@@ -1,17 +1,15 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] regal: 0.38.1 -> 0.39.0
-Date: Mon, 20 Apr 2026 11:45:21 +0000
-Message-ID: <502676.r4139606436@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 11:52:43 +0000
+Message-ID: <502676.merged.1776685963@nixpkgs.nixlore.dev>
 In-Reply-To: <502676@nixpkgs.nixlore.dev>
 References: <502676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502676#pullrequestreview-4139606436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502676
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Merged into master as 045286039b8a58c678b9f7b4330c995839f7f2f7.
