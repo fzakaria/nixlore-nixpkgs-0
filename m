@@ -1,15 +1,19 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stackit-cli: 0.59.0 -> 0.60.0
-Date: Mon, 20 Apr 2026 09:24:47 +0000
-Message-ID: <511682.c4279381244@nixpkgs.nixlore.dev>
-In-Reply-To: <511682@nixpkgs.nixlore.dev>
-References: <511682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clac: 0.3.4 -> 0.3.5
+Date: Mon, 20 Apr 2026 09:25:40 +0000
+Message-ID: <511678.r4138782416@nixpkgs.nixlore.dev>
+In-Reply-To: <511678@nixpkgs.nixlore.dev>
+References: <511678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511682#issuecomment-4279381244
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511678#pullrequestreview-4138782416
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+This and upstream diff looks good, tested the binary including the new `exp` function.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
