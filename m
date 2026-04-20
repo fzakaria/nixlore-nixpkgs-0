@@ -1,36 +1,33 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pointcloud: fix darwin build by setting `-std=gnu17`
-Date: Mon, 20 Apr 2026 00:45:00 +0000
-Message-ID: <511507.c4277227403@nixpkgs.nixlore.dev>
-In-Reply-To: <511507@nixpkgs.nixlore.dev>
-References: <511507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: remove unnecessary --set-rpath from patchelf to fix lms segfault
+Date: Mon, 20 Apr 2026 00:46:46 +0000
+Message-ID: <511533.r4136803514@nixpkgs.nixlore.dev>
+In-Reply-To: <511533@nixpkgs.nixlore.dev>
+References: <511533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511507#issuecomment-4277227403
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511533#pullrequestreview-4136803514
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 511507`
-Commit: `d06e39933d08712d2127e5d46a328ffd514d38d2`
+Command: `nixpkgs-review pr 511533`
+Commit: `9098af30a9eb1a435df5a3a091d3b13fdc265a66`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 1 package built:
 
-- postgresql14Packages.pointcloud
-- postgresql14Packages.pointcloud.man
-- postgresql15Packages.pointcloud
-- postgresql15Packages.pointcloud.man
-- postgresql16Packages.pointcloud
-- postgresql16Packages.pointcloud.man
-- postgresqlPackages.pointcloud (postgresql17Packages.pointcloud)
-- postgresqlPackages.pointcloud.man (postgresql17Packages.pointcloud.man)
-- postgresql18Packages.pointcloud
-- postgresql18Packages.pointcloud.man
+- lmstudio
+
+lms working again :)
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
