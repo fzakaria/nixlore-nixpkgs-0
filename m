@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-procps: 0.0.1-unstable-2026-04-10 -> 0.0.1-unstable-2026-04-16
-Date: Mon, 20 Apr 2026 20:16:06 +0000
-Message-ID: <511167.merged.1776716166@nixpkgs.nixlore.dev>
-In-Reply-To: <511167@nixpkgs.nixlore.dev>
-References: <511167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vipsdisp: 4.1.3 -> 4.1.4
+Date: Mon, 20 Apr 2026 20:16:54 +0000
+Message-ID: <511514.r4143170931@nixpkgs.nixlore.dev>
+In-Reply-To: <511514@nixpkgs.nixlore.dev>
+References: <511514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511514#pullrequestreview-4143170931
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 561e05b12d22e78ef6a7d241da9a18dcda2b89f5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
