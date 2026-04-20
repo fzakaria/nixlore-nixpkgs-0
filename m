@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-25.11] python3Packages.dateparser: 1.2.2 -> 1.4.0
-Date: Mon, 20 Apr 2026 22:23:26 +0000
-Message-ID: <511480.c4284653602@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 22:25:48 +0000
+Message-ID: <511480.c4284662815@nixpkgs.nixlore.dev>
 In-Reply-To: <511480@nixpkgs.nixlore.dev>
 References: <511480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511480#issuecomment-4284653602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511480#issuecomment-4284662815
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,33 +20,23 @@ Command: `nixpkgs-review pr 511480`
 Commit: `78f511ec5ca826464882102cad1b5d0fd5a551f5`
 
 ---
-### `aarch64-darwin`
+### `x86_64-darwin`
 
   :fast_forward: 2 packages marked as broken and skipped:
 
 - webmacs
 - webmacs.dist
 
-  :x: 16 packages failed to build:
+  :x: 6 packages failed to build:
 
 - aws-sam-cli
 - aws-sam-cli.dist
-- hydrus
-- hydrus.doc
 - python312Packages.python-binance
 - python312Packages.python-binance.dist
-- python312Packages.uiprotect
-- python312Packages.uiprotect.dist
 - python313Packages.python-binance
 - python313Packages.python-binance.dist
-- python313Packages.uiprotect
-- python313Packages.uiprotect.dist
-- tts
-- tts.dist
-- unifi-protect-backup
-- unifi-protect-backup.dist
 
-  :white_check_mark: 68 packages built:
+  :white_check_mark: 76 packages built:
 
 - csvs-to-sqlite
 - csvs-to-sqlite.dist
@@ -54,6 +44,8 @@ Commit: `78f511ec5ca826464882102cad1b5d0fd5a551f5`
 - gruut.dist (python313Packages.gruut.dist)
 - home-assistant-cli
 - home-assistant-cli.dist
+- hydrus
+- hydrus.doc
 - invoice2data
 - invoice2data.dist
 - lacus
@@ -88,6 +80,8 @@ Commit: `78f511ec5ca826464882102cad1b5d0fd5a551f5`
 - python312Packages.secure.dist
 - python312Packages.trafilatura
 - python312Packages.trafilatura.dist
+- python312Packages.uiprotect
+- python312Packages.uiprotect.dist
 - python312Packages.wktutils
 - python312Packages.wktutils.dist
 - python313Packages.asf-search
@@ -110,16 +104,20 @@ Commit: `78f511ec5ca826464882102cad1b5d0fd5a551f5`
 - python313Packages.secure.dist
 - python313Packages.trafilatura
 - python313Packages.trafilatura.dist
+- python313Packages.uiprotect
+- python313Packages.uiprotect.dist
 - python313Packages.wktutils
 - python313Packages.wktutils.dist
 - timetagger_cli
 - timetagger_cli.dist
 - undertime
 - undertime.dist
+- unifi-protect-backup
+- unifi-protect-backup.dist
 
 ---
 
-Error logs: `aarch64-darwin`
+Error logs: `x86_64-darwin`
 
 aws-sam-cli
 <pre>adding &#x27;samcli/vendor/serverlessrepo/publish.py&#x27;
@@ -128,13 +126,13 @@ adding &#x27;aws_sam_cli-1.143.0.dist-info/WHEEL&#x27;
 adding &#x27;aws_sam_cli-1.143.0.dist-info/entry_points.txt&#x27;
 adding &#x27;aws_sam_cli-1.143.0.dist-info/top_level.txt&#x27;
 adding &#x27;aws_sam_cli-1.143.0.dist-info/RECORD&#x27;
-removing build/bdist.macosx-14.0-arm64/wheel
+removing build/bdist.macosx-14.0-x86_64/wheel
 Successfully built aws_sam_cli-1.143.0-py3-none-any.whl
 Finished creating a wheel...
-/nix/var/nix/builds/nix-23480-2058127746/source/dist /nix/var/nix/builds/nix-23480-2058127746/source
+/nix/var/nix/builds/nix-48238-783844302/source/dist /nix/var/nix/builds/nix-48238-783844302/source
 Unpacking to: unpacked/aws_sam_cli-1.143.0...OK
 Repacking wheel as ./aws_sam_cli-1.143.0-py3-none-any.whl...OK
-/nix/var/nix/builds/nix-23480-2058127746/source
+/nix/var/nix/builds/nix-48238-783844302/source
 Finished executing pypaBuildPhase
 Running phase: pythonRuntimeDepsCheckHook
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
@@ -163,29 +161,7 @@ ERROR tests/test_streams_options.py::test_options_multiplex - ValueError: The fu
 ERROR tests/test_streams_options.py::test_options_open_interest - ValueError: The future belongs to a different loop than the one specified a...
 ERROR tests/test_streams_options.py::test_options_mark_price - ValueError: The future belongs to a different loop than the one specified a...
 ERROR tests/test_streams_options.py::test_options_index_price - ValueError: The future belongs to a different loop than the one specified a...
-======== 9 failed, 42 passed, 4 skipped, 4 warnings, 51 errors in 1.61s ========</pre>
-
-python312Packages.uiprotect
-<pre>tests/test_utils.py::test_make_enabled_getter
-  tests/test_utils.py:253: PytestWarning: The test &lt;Function test_make_enabled_getter&gt; is marked with &#x27;@pytest.mark.asyncio&#x27; but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via &#x27;pytestmark&#x27;.
-    @pytest.mark.asyncio
-
-tests/test_utils.py::test_make_enabled_getter_nested
-  tests/test_utils.py:262: PytestWarning: The test &lt;Function test_make_enabled_getter_nested&gt; is marked with &#x27;@pytest.mark.asyncio&#x27; but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via &#x27;pytestmark&#x27;.
-    @pytest.mark.asyncio
-
-tests/test_utils.py::test_make_required_getter
-  tests/test_utils.py:270: PytestWarning: The test &lt;Function test_make_required_getter&gt; is marked with &#x27;@pytest.mark.asyncio&#x27; but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via &#x27;pytestmark&#x27;.
-    @pytest.mark.asyncio
-
-tests/test_utils.py::test_make_required_getter_nested
-  tests/test_utils.py:280: PytestWarning: The test &lt;Function test_make_required_getter_nested&gt; is marked with &#x27;@pytest.mark.asyncio&#x27; but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via &#x27;pytestmark&#x27;.
-    @pytest.mark.asyncio
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_api.py::test_get_camera_video - subprocess.CalledProcessError: Command &#x27;[&#x27;ffprobe&#x27;, &#x27;-v&#x27;, &#x27;error&#x27;, &#x27;-select...
-================= 1 failed, 677 passed, 18 warnings in 14.37s ==================</pre>
+======== 9 failed, 42 passed, 4 skipped, 4 warnings, 51 errors in 2.07s ========</pre>
 
 python313Packages.python-binance
 <pre>ERROR tests/test_ids.py::test_coin_id_async - ValueError: The future belongs to a different loop than the one specified a...
@@ -207,26 +183,4 @@ ERROR tests/test_streams_options.py::test_options_multiplex - ValueError: The fu
 ERROR tests/test_streams_options.py::test_options_open_interest - ValueError: The future belongs to a different loop than the one specified a...
 ERROR tests/test_streams_options.py::test_options_mark_price - ValueError: The future belongs to a different loop than the one specified a...
 ERROR tests/test_streams_options.py::test_options_index_price - ValueError: The future belongs to a different loop than the one specified a...
-======== 9 failed, 42 passed, 4 skipped, 4 warnings, 51 errors in 1.41s ========</pre>
-
-python313Packages.uiprotect
-<pre>tests/test_utils.py::test_make_enabled_getter
-  tests/test_utils.py:253: PytestWarning: The test &lt;Function test_make_enabled_getter&gt; is marked with &#x27;@pytest.mark.asyncio&#x27; but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via &#x27;pytestmark&#x27;.
-    @pytest.mark.asyncio
-
-tests/test_utils.py::test_make_enabled_getter_nested
-  tests/test_utils.py:262: PytestWarning: The test &lt;Function test_make_enabled_getter_nested&gt; is marked with &#x27;@pytest.mark.asyncio&#x27; but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via &#x27;pytestmark&#x27;.
-    @pytest.mark.asyncio
-
-tests/test_utils.py::test_make_required_getter
-  tests/test_utils.py:270: PytestWarning: The test &lt;Function test_make_required_getter&gt; is marked with &#x27;@pytest.mark.asyncio&#x27; but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via &#x27;pytestmark&#x27;.
-    @pytest.mark.asyncio
-
-tests/test_utils.py::test_make_required_getter_nested
-  tests/test_utils.py:280: PytestWarning: The test &lt;Function test_make_required_getter_nested&gt; is marked with &#x27;@pytest.mark.asyncio&#x27; but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via &#x27;pytestmark&#x27;.
-    @pytest.mark.asyncio
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_api.py::test_get_camera_video - subprocess.CalledProcessError: Command &#x27;[&#x27;ffprobe&#x27;, &#x27;-v&#x27;, &#x27;error&#x27;, &#x27;-select...
-================= 1 failed, 677 passed, 18 warnings in 13.63s ==================</pre>
+======== 9 failed, 42 passed, 4 skipped, 4 warnings, 51 errors in 1.85s ========</pre>
