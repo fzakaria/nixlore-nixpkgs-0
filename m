@@ -1,15 +1,17 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mongoc: 1.30.3 -> 2.3.0
-Date: Mon, 20 Apr 2026 20:07:04 +0000
-Message-ID: <450644.closed.1776715624@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 20:36:09 +0000
+Message-ID: <450644.c4284111560@nixpkgs.nixlore.dev>
 In-Reply-To: <450644@nixpkgs.nixlore.dev>
 References: <450644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450644
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450644#issuecomment-4284111560
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6771
