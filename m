@@ -1,81 +1,49 @@
-From: "calliecameron" <calliecameron@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kdePackages.dolphin: no mainProgram defined
-Date: Mon, 20 Apr 2026 17:13:36 +0000
-Message-ID: <511801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] storrent: 0-unstable-2023-01-14 -> 0-unstable-2026-01-08
+Date: Mon, 20 Apr 2026 17:14:28 +0000
+Message-ID: <511802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511801
-X-GitHub-Login: calliecameron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511802
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Fixes the build that is broken due to [GCC 15 changes](https://github.com/NixOS/nixpkgs/issues/475479). Technically only [this commit](https://github.com/jech/storrent/commit/051d88bdf63e33519e5634e532aa6c51a0aa7ca7) is needed to fix the build, but it makes more sense to update the package as a whole I think.
+https://hydra.nixos.org/build/317946469
 
-- Stable (25.11)
+## Things done
 
-### Describe the bug
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Dolphin doesn't have `meta.mainProgram` defined, and prints a warning when used with `getExe`.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-```shell
-$ nix-instantiate --eval --expr 'let pkgs = import <nixpkgs> {}; in pkgs.lib.getExe pkgs.kdePackages.dolphin'
-evaluation warning: getExe: Package "dolphin-25.08.3" does not have the meta.mainProgram
-attribute. We'll assume that the main program has the same name for now, but this behavior is
-deprecated, because it leads to surprising errors when the assumption does not hold. If the
-package has a main program, please set `meta.mainProgram` in its definition to make this
-warning go away. Otherwise, if the package does not have a main program, or if you don't
-control its definition, use getExe' to specify the name to the program, such as lib.getExe'
-foo "bar".
-"/nix/store/bwph6xbrlj33sjnni3n9ixdndf467v34-dolphin-25.08.3/bin/dolphin"
-```
-### Expected behaviour
-
-No warning.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-Same bug on master.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.0-110-generic, Linux Mint, 22.1 (Xia), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2`
- - channels(root): `"nixpkgs-25.11"`
- - nixpkgs: `/nix/store/9a058qd7hp4sgspwpd7k35ik0z8cijf6-nixpkgs-25.11/nixpkgs`
-
-### Notify maintainers
-
-@ttuegel @FRidh @K900 @LunNova @NickCao @SuperSandro2000 @bkchr @ilya-fedin @mjm @nyanloutre @peterhoeg
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/511801
+GitHub: https://github.com/NixOS/nixpkgs/pull/511802
+base-commit: b38b88e38f5b7171a07f69d4d4ca5d1d07a1f770
