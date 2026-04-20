@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: 2.4.11 -> 2.4.12
-Date: Mon, 20 Apr 2026 11:02:31 +0000
-Message-ID: <511669.merged.1776682951@nixpkgs.nixlore.dev>
-In-Reply-To: <511669@nixpkgs.nixlore.dev>
-References: <511669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig_0_16: enable __structuredAttrs for nixpkgs-vet compliance
+Date: Mon, 20 Apr 2026 11:04:40 +0000
+Message-ID: <511699.c4280085263@nixpkgs.nixlore.dev>
+In-Reply-To: <511699@nixpkgs.nixlore.dev>
+References: <511699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511669
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511699#issuecomment-4280085263
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dd66ae884be0f93a9671a02f785d8b4e7b57317.
+The nixpkgs-vet check did succeed already: https://github.com/NixOS/nixpkgs/actions/runs/24555930398/job/71792339831?pr=509719
+
+Is this really necessary?
