@@ -1,19 +1,29 @@
-From: "nwjsmith" <nwjsmith@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.78 -> 0.17.0
-Date: Mon, 20 Apr 2026 14:39:25 +0000
-Message-ID: <510207.r4140944691@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 15:00:35 +0000
+Message-ID: <510207.c4281929161@nixpkgs.nixlore.dev>
 In-Reply-To: <510207@nixpkgs.nixlore.dev>
 References: <510207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510207#pullrequestreview-4140944691
-X-GitHub-Login: nwjsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510207#issuecomment-4281929161
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@nwjsmith wants to merge this PR.
 
-@NixOS/nixpkgs-merge-bot merge
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nwjsmith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nwjsmith is a maintainer of all touched packages.
 
-Reviewed-by: nwjsmith <nwjsmith@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
