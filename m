@@ -1,48 +1,51 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yabai: 7.1.22 -> 7.1.23
-Date: Mon, 20 Apr 2026 14:48:37 +0000
-Message-ID: <511759.patch.c4e3f82cdbac@nixpkgs.nixlore.dev>
-In-Reply-To: <511759@nixpkgs.nixlore.dev>
-References: <511759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moodle: 5.1.3 -> 5.2.3
+Date: Mon, 20 Apr 2026 14:49:11 +0000
+Message-ID: <511749.c4281841772@nixpkgs.nixlore.dev>
+In-Reply-To: <511749@nixpkgs.nixlore.dev>
+References: <511749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511759/commits/c4e3f82cdbacd01de0666bd1ba0e020e4fb65bc0
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511749#issuecomment-4281841772
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/asmvik/yabai/blob/v7.1.23/CHANGELOG.md
----
- pkgs/by-name/ya/yabai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yabai/package.nix b/pkgs/by-name/ya/yabai/package.nix
-index d487204df8bd..3aab225ba089 100644
---- a/pkgs/by-name/ya/yabai/package.nix
-+++ b/pkgs/by-name/ya/yabai/package.nix
-@@ -14,7 +14,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yabai";
--  version = "7.1.22";
-+  version = "7.1.23";
- 
-   src =
-     finalAttrs.passthru.sources.${stdenv.hostPlatform.system}
-@@ -66,13 +66,13 @@ stdenv.mkDerivation (finalAttrs: {
-       # See the comments on https://github.com/NixOS/nixpkgs/pull/188322 for more information.
-       "aarch64-darwin" = fetchzip {
-         url = "https://github.com/asmvik/yabai/releases/download/v${finalAttrs.version}/yabai-v${finalAttrs.version}.tar.gz";
--        hash = "sha256-a7ieZhQvt7YyLdBNYg0HhSl2BQRG+WdM2DYntNRLgyU=";
-+        hash = "sha256-p8LHuAhmkKNPkRNIw4NHpAA+/oQPMI34H21mlUiwK+M=";
-       };
-       "x86_64-darwin" = fetchFromGitHub {
-         owner = "asmvik";
-         repo = "yabai";
-         rev = "v${finalAttrs.version}";
--        hash = "sha256-T3sZhJpoZJKQhZpGDyEhpw+dMXoaFO9PEd0g0jDcihc=";
-+        hash = "sha256-6fvjwn2MBJ8LKShR3evLyS3BfoJ4yYtnaCif7c9faxc=";
-       };
-     };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511749`
+Commit: [`c2428659dbc0d7616bba78e00f87025dbfaaa247`](https://github.com/NixOS/nixpkgs/commit/c2428659dbc0d7616bba78e00f87025dbfaaa247) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2428659dbc0d7616bba78e00f87025dbfaaa247..pull/511749/head))
+Merge: [`1e47dc9c6f1af218fafdbb268fc1424e67e3188f`](https://github.com/NixOS/nixpkgs/commit/1e47dc9c6f1af218fafdbb268fc1424e67e3188f)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24672368722
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- moodle
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- moodle
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- moodle
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- moodle
