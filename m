@@ -1,19 +1,17 @@
-From: "ElnuDev" <ElnuDev@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pureref: 2.1.1 -> 2.1.2
-Date: Mon, 20 Apr 2026 20:00:58 +0000
-Message-ID: <511781.r4143065197@nixpkgs.nixlore.dev>
-In-Reply-To: <511781@nixpkgs.nixlore.dev>
-References: <511781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mattermostLatest: 11.5.1 -> 11.5.3
+Date: Mon, 20 Apr 2026 20:01:01 +0000
+Message-ID: <511740.r4143065472@nixpkgs.nixlore.dev>
+In-Reply-To: <511740@nixpkgs.nixlore.dev>
+References: <511740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511781#pullrequestreview-4143065197
-X-GitHub-Login: ElnuDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511740#pullrequestreview-4143065472
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: ElnuDev <ElnuDev@users.noreply.github.com>
+Reviewed-by: numinit <numinit@users.noreply.github.com>
