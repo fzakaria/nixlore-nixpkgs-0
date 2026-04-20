@@ -1,27 +1,51 @@
-From: "lgrosche" <lgrosche@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: Replace custom logger with python logging framework
-Date: Mon, 20 Apr 2026 11:58:20 +0000
-Message-ID: <509687.rc3110432573@nixpkgs.nixlore.dev>
-In-Reply-To: <509687.rc3076276011@nixpkgs.nixlore.dev>
-References: <509687@nixpkgs.nixlore.dev> <509687.rc3076276011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] motrix-next: 3.6.8 -> 3.8.3, disable tests on macOS
+Date: Mon, 20 Apr 2026 12:44:38 +0000
+Message-ID: <509972.c4280838408@nixpkgs.nixlore.dev>
+In-Reply-To: <509972@nixpkgs.nixlore.dev>
+References: <509972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509687#discussion_r3110432573
-X-GitHub-Login: lgrosche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509972#issuecomment-4280838408
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/logger.py b/nixos/lib/test-driver/src/test_driver/logger.py
-> @@ -56,146 +61,33 @@ def log_serial(self, message: str, machine: str) -> None:
-> [...]
-> -    def __init__(self, outfile: Path) -> None:
-> -        self.tests: dict[str, JunitXMLLogger.TestCaseState] = {
-> -            "main": self.TestCaseState()
-> -        }
-> -        self.currentSubtest = "main"
-> -        self.outfile: Path = outfile
-> -        self._print_serial_logs = True
-> -        atexit.register(self.close)
+## `nixpkgs-review` result
 
-You're way faster than we can react :D I'll talk to some people for review and input. Thanks for being proactive and providing this PR!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509972`
+Commit: [`d5688bca2474c87497ae089435ef95a0b523c9c0`](https://github.com/NixOS/nixpkgs/commit/d5688bca2474c87497ae089435ef95a0b523c9c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d5688bca2474c87497ae089435ef95a0b523c9c0..pull/509972/head))
+Merge: [`ae0deffce040c4d1e16f56433f59a62a6a7c21c6`](https://github.com/NixOS/nixpkgs/commit/ae0deffce040c4d1e16f56433f59a62a6a7c21c6)
+
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/24666090422
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- motrix-next
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- motrix-next
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- motrix-next
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- motrix-next
