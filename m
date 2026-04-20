@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.shd101wyy.markdown-preview-enhanced: 0.8.22 -> 0.8.24
-Date: Mon, 20 Apr 2026 22:27:28 +0000
-Message-ID: <511865.merged.1776724048@nixpkgs.nixlore.dev>
-In-Reply-To: <511865@nixpkgs.nixlore.dev>
-References: <511865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cuda-pathfinder: 1.4.0 -> 1.5.3; python3Packages.cuda-bindings: 12.8.0 -> 12.9.6
+Date: Mon, 20 Apr 2026 22:31:27 +0000
+Message-ID: <511746.r4143908014@nixpkgs.nixlore.dev>
+In-Reply-To: <511746@nixpkgs.nixlore.dev>
+References: <511746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511865
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511746#pullrequestreview-4143908014
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 560d577db72c61a1e3bc3bbd9e976988b655b0f6.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
