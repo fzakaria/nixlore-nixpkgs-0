@@ -1,27 +1,53 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "abueide" <abueide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/parse.nix: Fail on warning
-Date: Mon, 20 Apr 2026 20:08:11 +0000
-Message-ID: <511836.rc3113368885@nixpkgs.nixlore.dev>
-In-Reply-To: <511836.rc3113139302@nixpkgs.nixlore.dev>
-References: <511836@nixpkgs.nixlore.dev> <511836.rc3113139302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidenv: fix platform-tools 37.0.0 darwin hash mismatch
+Date: Mon, 20 Apr 2026 20:08:37 +0000
+Message-ID: <511856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511836#discussion_r3113368885
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511856
+X-GitHub-Login: abueide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/parse.nix b/ci/parse.nix
-> @@ -28,7 +28,15 @@ runCommand "nix-parse-${nix.name}"
-> [...]
->      # across different implementations / versions, not about providing the best DX.
->      # Returning all parse errors requires significantly more resources.
-> -    find . -type f -iname '*.nix' | xargs -P $(nproc) nix-instantiate --parse >/dev/null
-> +
-> +    find . -type f -iname '*.nix' | xargs -P $(nproc) nix-instantiate --parse 2>&1 >/dev/null | {
-> +      # We also check for any (deprecation) warnings printed in stdout because otherwise there is no chance at keeping
-> +      # Nixpkgs free of them
-> +      if grep "warning"; then
+## Description
 
-This is a parser only run with no execution of actual nix code, so no builtins will be run in the first place
+Fixes hash mismatch error for `platform-tools_r37.0.0-darwin.zip` on macOS.
+
+Google updated the platform-tools file on their servers without changing the version number or URL, causing Nix builds to fail with:
+
+```
+error: hash mismatch in fixed-output derivation
+         specified: sha1-/4+s3hN+V5lBEmcqDQ9BGjynsgE=
+            got:    sha1-jEySbQyhkjdrKgSwMYSEckMZ5nw=
+```
+
+## Changes
+
+- Updated SHA1 hash in `pkgs/development/mobile/androidenv/repo.json`
+- Old hash: `ff8facde137e57994112672a0d0f411a3ca7b201`
+- New hash: `8c4c926d0ca192376b2a04b0318484724319e67c`
+
+## Verification
+
+Downloaded the file and verified the hash:
+```bash
+$ curl -L https://dl.google.com/android/repository/platform-tools_r37.0.0-darwin.zip -o platform-tools_r37.0.0-darwin.zip
+$ shasum platform-tools_r37.0.0-darwin.zip
+8c4c926d0ca192376b2a04b0318484724319e67c  platform-tools_r37.0.0-darwin.zip
+```
+
+Tested with:
+```bash
+nix build .#androidenv.androidPkgs.androidsdk
+```
+
+## Context
+
+This is a recurring issue with Android SDK packages where Google updates files at stable URLs. Similar fixes: #317057, #391715, #507124
+
+Affects: `aarch64-darwin`, `x86_64-darwin`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511856
+base-commit: ec5b0e029b00e5069bfd626bdfe0a7bc12e527b6
