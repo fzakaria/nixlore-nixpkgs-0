@@ -1,29 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-unstable: 1.16.1-unstable-2026-04-12 -> 1.16.1-unstable-2026-04-20
-Date: Mon, 20 Apr 2026 21:26:27 +0000
-Message-ID: <511871.c4284393223@nixpkgs.nixlore.dev>
-In-Reply-To: <511871@nixpkgs.nixlore.dev>
-References: <511871@nixpkgs.nixlore.dev>
+Subject: Re: neovim-unwrapped: fails to launch on aarch64-linux
+Date: Mon, 20 Apr 2026 21:26:42 +0000
+Message-ID: <511755.c4284394547@nixpkgs.nixlore.dev>
+In-Reply-To: <511755@nixpkgs.nixlore.dev>
+References: <511755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511871#issuecomment-4284393223
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511755#issuecomment-4284394547
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@otavio wants to merge this PR.
+Wait, termux? So you are on Android?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: otavio is a maintainer of all touched packages.
+I see two files have leaked into your environment:
+- /etc/profiles/per-user/nix-on-droid/share/nvim/site/plugin/fzf.vim
+- /data/data/com.termux.nix/files/home/.nix-profile/share/nvim/site/plugin/fzf.vim
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Can you try removing them?
