@@ -1,19 +1,27 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij: 0.43.1 -> 0.44.0
-Date: Mon, 20 Apr 2026 07:55:46 +0000
-Message-ID: <502498.r4138176205@nixpkgs.nixlore.dev>
-In-Reply-To: <502498@nixpkgs.nixlore.dev>
-References: <502498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.7.0-ea.1 -> 3.7.0-ea.2
+Date: Mon, 20 Apr 2026 09:33:34 +0000
+Message-ID: <502429.c4279438483@nixpkgs.nixlore.dev>
+In-Reply-To: <502429@nixpkgs.nixlore.dev>
+References: <502429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502498#pullrequestreview-4138176205
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502429#issuecomment-4279438483
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: axodentally <axodentally@users.noreply.github.com>
+Command: `nixpkgs-review pr 502429`
+Commit: `2851c6124e9496a9388650b4fbe6b7d3f6e08005`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- traefik
