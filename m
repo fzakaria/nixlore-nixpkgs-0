@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: migrate buildPythonPackage to `finalAttrs`
-Date: Mon, 20 Apr 2026 01:33:27 +0000
-Message-ID: <510587.rc3107861703@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 04:15:02 +0000
+Message-ID: <510587.rc3108212736@nixpkgs.nixlore.dev>
 In-Reply-To: <510587.rc3104890003@nixpkgs.nixlore.dev>
 References: <510587@nixpkgs.nixlore.dev> <510587.rc3104890003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510587#discussion_r3107861703
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510587#discussion_r3108212736
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            tag = version;
 > +          };
 
-It breaks eval of meta.changelog of the overridden package, see https://github.com/NixOS/nixpkgs/actions/runs/24512820092/job/71648414269.
+But why is that package's meta evaluated at all? It shouldn't be in any attrset that's being recursed into.
