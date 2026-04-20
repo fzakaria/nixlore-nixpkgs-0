@@ -1,54 +1,30 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "kilimnik" <kilimnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.crewai: fix build issue
-Date: Mon, 20 Apr 2026 20:20:02 +0000
-Message-ID: <511862.patch.6fabbf80bdaf@nixpkgs.nixlore.dev>
-In-Reply-To: <511862@nixpkgs.nixlore.dev>
-References: <511862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-connect-go: 1.19.1 -> 1.19.2
+Date: Mon, 20 Apr 2026 20:21:01 +0000
+Message-ID: <511841.c4284026169@nixpkgs.nixlore.dev>
+In-Reply-To: <511841@nixpkgs.nixlore.dev>
+References: <511841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511862/commits/6fabbf80bdaf64834dc07fb18de1ffb6679a78f9
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511841#issuecomment-4284026169
+X-GitHub-Login: kilimnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/crewai/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/crewai/default.nix b/pkgs/development/python-modules/crewai/default.nix
-index 307440f10bc7..6fc1b8d17010 100644
---- a/pkgs/development/python-modules/crewai/default.nix
-+++ b/pkgs/development/python-modules/crewai/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  nix-update-script,
- 
-   # build-system
-   hatchling,
-@@ -534,6 +535,9 @@ buildPythonPackage (finalAttrs: {
-     "test_azure_agent_with_native_tool_calling"
-     "test_azure_agent_kickoff_with_tools_mocked"
-     "test_azure_streaming_emits_tool_call_events"
-+
-+    # Tests time dependent
-+    "test_older_than"
-   ];
- 
-   nativeCheckInputs = [
-@@ -556,6 +560,13 @@ buildPythonPackage (finalAttrs: {
-     "--override-ini=addopts="
-   ];
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "^([0-9]+\\.[0-9]+\\.[0-9]+)$"
-+    ];
-+  };
-+
-   meta = {
-     description = "Framework for orchestrating role-playing, autonomous AI agents";
-     homepage = "https://github.com/crewAIInc/crewAI";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511841`
+Commit: `4c66d6c50b198f2e0c1723a43c4ad3152b99075a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- protoc-gen-connect-go
+
+@NixOS/nixpkgs-merge-bot merge
