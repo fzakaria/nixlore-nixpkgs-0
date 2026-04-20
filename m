@@ -1,15 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: the 64-bit client can't start games
-Date: Mon, 20 Apr 2026 08:22:12 +0000
-Message-ID: <505824.c4278979805@nixpkgs.nixlore.dev>
-In-Reply-To: <505824@nixpkgs.nixlore.dev>
-References: <505824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kwin-script-geometry-change: init at 1.5.0
+Date: Mon, 20 Apr 2026 09:30:30 +0000
+Message-ID: <505637.rc3109629152@nixpkgs.nixlore.dev>
+In-Reply-To: <505637.patch.2614d7e1dad3@nixpkgs.nixlore.dev>
+References: <505637@nixpkgs.nixlore.dev> <505637.patch.2614d7e1dad3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505824#issuecomment-4278979805
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505637#discussion_r3109629152
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce the issue here. Are you on 25.11 or something?
+> diff --git a/pkgs/by-name/kw/kwin-script-geometry-change/package.nix b/pkgs/by-name/kw/kwin-script-geometry-change/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  lib,
+> +  stdenvNoCC,
+> +  fetchFromGitHub,
+> +  kdePackages,
+> +}:
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "kwin-effect-geometry-change";
+> +  version = "1.5.0";
+
+```suggestion
+  version = "1.5";
+```
