@@ -1,15 +1,15 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.11] mattermost: update mattermostLatest; fix override for mattermostLatest and mmctl
-Date: Mon, 20 Apr 2026 13:42:30 +0000
-Message-ID: <511608.merged.1776692550@nixpkgs.nixlore.dev>
-In-Reply-To: <511608@nixpkgs.nixlore.dev>
-References: <511608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] yubihsm-shell: 2.7.2 -> 2.7.3
+Date: Mon, 20 Apr 2026 13:44:02 +0000
+Message-ID: <511687.merged.1776692642@nixpkgs.nixlore.dev>
+In-Reply-To: <511687@nixpkgs.nixlore.dev>
+References: <511687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511687
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 38ecaef183032492f9af82cad3506f937f243ec4.
+Merged into release-25.11 as d96989454d995ae1755ea1b840b8ab7ae0f48a8e.
