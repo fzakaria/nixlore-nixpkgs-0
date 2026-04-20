@@ -1,29 +1,29 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyeffects: override speexdsp to disable fftw in build
-Date: Mon, 20 Apr 2026 20:06:28 +0000
-Message-ID: <511820.c4283929451@nixpkgs.nixlore.dev>
-In-Reply-To: <511820@nixpkgs.nixlore.dev>
-References: <511820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pvz-portable-unwrapped: 0.1.20 -> 0.1.21
+Date: Mon, 20 Apr 2026 20:07:20 +0000
+Message-ID: <511849.c4283934458@nixpkgs.nixlore.dev>
+In-Reply-To: <511849@nixpkgs.nixlore.dev>
+References: <511849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511820#issuecomment-4283929451
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511849#issuecomment-4283934458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@UlyssesZh wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages.
 
-Command: `nixpkgs-review`
-Commit: `46606217874c7b002ad23626efb4f62a61e4c8f5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- easyeffects
-- easyeffects.debug
-- gnomeExtensions.easyeffects-preset-selector
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
