@@ -1,35 +1,17 @@
-From: "Bryan Honof" <bryanhonof@gmail.com>
+From: "encode42" <encode42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pi-coding-agent: add bryanhonof as a maintainer
-Date: Mon, 20 Apr 2026 08:50:31 +0000
-Message-ID: <511690.patch.cd8fc556356d@nixpkgs.nixlore.dev>
-In-Reply-To: <511690@nixpkgs.nixlore.dev>
-References: <511690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.12.6 -> 0.13.3
+Date: Mon, 20 Apr 2026 08:53:44 +0000
+Message-ID: <511621.r4138573212@nixpkgs.nixlore.dev>
+In-Reply-To: <511621@nixpkgs.nixlore.dev>
+References: <511621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511690/commits/cd8fc556356d4f0f655e7e7bbc86ffaea80196be
-X-GitHub-Login: bryanhonof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511621#pullrequestreview-4138573212
+X-GitHub-Login: encode42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use this myself, so I'd like to keep it up-to-date as well. :)
----
- pkgs/by-name/pi/pi-coding-agent/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/pi/pi-coding-agent/package.nix b/pkgs/by-name/pi/pi-coding-agent/package.nix
-index c9d806f2d530..f7f79bc8b074 100644
---- a/pkgs/by-name/pi/pi-coding-agent/package.nix
-+++ b/pkgs/by-name/pi/pi-coding-agent/package.nix
-@@ -85,7 +85,10 @@ buildNpmPackage (finalAttrs: {
-     downloadPage = "https://www.npmjs.com/package/@mariozechner/pi-coding-agent";
-     changelog = "https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/CHANGELOG.md";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ munksgaard ];
-+    maintainers = with lib.maintainers; [
-+      munksgaard
-+      bryanhonof
-+    ];
-     mainProgram = "pi";
-   };
- })
+Reviewed-by: encode42 <encode42@users.noreply.github.com>
