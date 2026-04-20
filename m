@@ -1,19 +1,49 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {opencode,opencode-desktop}: 1.4.11 -> 1.14.19
-Date: Mon, 20 Apr 2026 21:37:37 +0000
-Message-ID: <511588.c4284450297@nixpkgs.nixlore.dev>
-In-Reply-To: <511588@nixpkgs.nixlore.dev>
-References: <511588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Firefox: 149.0.2 -> 150.0; 140.9.1esr -> 140.10.0esr
+Date: Mon, 20 Apr 2026 21:39:08 +0000
+Message-ID: <511884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511588#issuecomment-4284450297
-X-GitHub-Login: typedrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511884
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No need to add `--filter ./` which includes the root package. Upstream uses `--filter !./` to exclude the root package.
+https://www.mozilla.org/en-US/firefox/150.0/releasenotes/
+https://www.firefox.com/en-US/firefox/140.10.0/releasenotes/
 
-The build fails otherwise, because the build script now imports Prettier at runtime and that's only included if you grab the root package.
+## Things done
 
-As for the rest, all fair points. Pushing a fix momentarily, along with chasing the 1.14.19 bump.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511884
+base-commit: 4d3b60c1c2596c5152cf5ebec2c5621e4669389b
