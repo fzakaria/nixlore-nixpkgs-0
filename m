@@ -1,23 +1,102 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: avoid crashing when fds are closed during switch by using `systemd-run --wait --verbose` instead of `systemd-run --pipe`
-Date: Mon, 20 Apr 2026 17:47:43 +0000
-Message-ID: <506897.c4283062927@nixpkgs.nixlore.dev>
-In-Reply-To: <506897@nixpkgs.nixlore.dev>
-References: <506897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-client: init at 26.7.0
+Date: Mon, 20 Apr 2026 20:11:04 +0000
+Message-ID: <506686.c4283955504@nixpkgs.nixlore.dev>
+In-Reply-To: <506686@nixpkgs.nixlore.dev>
+References: <506686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506897#issuecomment-4283062927
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506686#issuecomment-4283955504
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, this solution not only changes the log format but also slightly break the output:
+## `nixpkgs-review` result
 
-This is colorized:
-https://github.com/user-attachments/assets/9ae3e552-9cfc-410e-91b0-f422a2e9bc91
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-This is not:
-https://github.com/user-attachments/assets/1b934ca4-c933-4e01-86b0-0d3d34c05359
+Command: `nixpkgs-review pr 506686`
+Commit: `ed09a917b008271f734019e93afd16f3dc0708f2`
 
-And yes, I know that this being colorized may not be as consequential as the remote activation breaking, but I am sure people rely on the TTY being connected for other things too. So this is another thing that we need to ensure works if we ship this solution.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- actual-client
+- actual-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- actual-client
+- actual-server
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- actual-server
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- actual-server
+
+---
+
+Error logs: `x86_64-darwin`
+
+actual-server
+<pre>Keeping th.json.
+tr.json has 130 keys (6.48%).
+Deleted tr.json due to insufficient keys.
+uk.json has 1822 keys (90.83%).
+Keeping uk.json.
+vi.json has 22 keys (1.10%).
+Deleted vi.json due to insufficient keys.
+zh-Hans.json has 1310 keys (65.30%).
+Keeping zh-Hans.json.
+zh-Hant.json has 122 keys (6.08%).
+Deleted zh-Hant.json due to insufficient keys.
+Processing completed.
+error during build:
+Error: getaddrinfo ENOTFOUND localhost
+    at GetAddrInfoReqWrap.onlookup [as oncomplete] (node:internal/dns/promises:88:17) {
+  errno: -3008,
+  code: &#x27;ENOTFOUND&#x27;,
+  syscall: &#x27;getaddrinfo&#x27;,
+  hostname: &#x27;localhost&#x27;
+}</pre>
+
+---
+
+Error logs: `aarch64-darwin`
+
+actual-server
+<pre>Keeping th.json.
+tr.json has 130 keys (6.48%).
+Deleted tr.json due to insufficient keys.
+uk.json has 1822 keys (90.83%).
+Keeping uk.json.
+vi.json has 22 keys (1.10%).
+Deleted vi.json due to insufficient keys.
+zh-Hans.json has 1310 keys (65.30%).
+Keeping zh-Hans.json.
+zh-Hant.json has 122 keys (6.08%).
+Deleted zh-Hant.json due to insufficient keys.
+Processing completed.
+error during build:
+Error: getaddrinfo ENOTFOUND localhost
+    at GetAddrInfoReqWrap.onlookup [as oncomplete] (node:internal/dns/promises:88:17) {
+  errno: -3008,
+  code: &#x27;ENOTFOUND&#x27;,
+  syscall: &#x27;getaddrinfo&#x27;,
+  hostname: &#x27;localhost&#x27;
+}</pre>
