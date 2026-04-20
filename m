@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starcharts: 1.9.1 -> 1.11.0
-Date: Mon, 20 Apr 2026 12:07:57 +0000
-Message-ID: <502244.merged.1776686877@nixpkgs.nixlore.dev>
-In-Reply-To: <502244@nixpkgs.nixlore.dev>
-References: <502244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alioth: 0.11.0 -> 0.12.0
+Date: Mon, 20 Apr 2026 14:22:12 +0000
+Message-ID: <502231.c4281584788@nixpkgs.nixlore.dev>
+In-Reply-To: <502231@nixpkgs.nixlore.dev>
+References: <502231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502244
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502231#issuecomment-4281584788
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecc497d0e232d0131195a7655e1fa0446b3d6054.
+@astro FYI you can use merge bot for PRs with the `2.status: merge-bot eligible` label
