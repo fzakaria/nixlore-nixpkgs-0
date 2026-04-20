@@ -1,15 +1,24 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-user-dirs: 0.19 -> 0.20
-Date: Mon, 20 Apr 2026 04:53:11 +0000
-Message-ID: <511218.merged.1776660791@nixpkgs.nixlore.dev>
-In-Reply-To: <511218@nixpkgs.nixlore.dev>
-References: <511218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprmon: 0.0.14 -> 0.0.15
+Date: Mon, 20 Apr 2026 04:57:07 +0000
+Message-ID: <511126.c4277895675@nixpkgs.nixlore.dev>
+In-Reply-To: <511126@nixpkgs.nixlore.dev>
+References: <511126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511218
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511126#issuecomment-4277895675
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0fcdff9e1e8a7cbff1a64472eda8e2f2e329d877.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-511126-to-release-25.11 origin/release-25.11
+cd .worktree/backport-511126-to-release-25.11
+git switch --create backport-511126-to-release-25.11
+git cherry-pick -x f2530d3e397e5aa1bc8a92f10048581adad07ed5
+```
