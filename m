@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.vectorchord: specify dual license
-Date: Mon, 20 Apr 2026 20:34:45 +0000
-Message-ID: <511722.r4143302583@nixpkgs.nixlore.dev>
-In-Reply-To: <511722@nixpkgs.nixlore.dev>
-References: <511722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turso-cli: 1.0.19 -> 1.0.20
+Date: Mon, 20 Apr 2026 20:34:51 +0000
+Message-ID: <511600.r4143303057@nixpkgs.nixlore.dev>
+In-Reply-To: <511600@nixpkgs.nixlore.dev>
+References: <511600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511722#pullrequestreview-4143302583
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511600#pullrequestreview-4143303057
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
