@@ -1,44 +1,42 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wasm-bindgen-cli_0_2_118: init
-Date: Mon, 20 Apr 2026 07:34:06 +0000
-Message-ID: <511667.patch.c532e06d496d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dioxus-cli: use wasm-bindgen-cli_0_2_118
+Date: Mon, 20 Apr 2026 07:34:07 +0000
+Message-ID: <511667.patch.a29edb93624a@nixpkgs.nixlore.dev>
 In-Reply-To: <511667@nixpkgs.nixlore.dev>
 References: <511667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511667/commits/c532e06d496da4ee447dc2362be5c2d768780a50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511667/commits/a29edb93624a8e63fe7124088a65bf8f234a962d
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Else `dx serve` on a new project complains about wasm-bindgen-cli not
+having the correct version.
 ---
- .../wa/wasm-bindgen-cli_0_2_118/package.nix   | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
- create mode 100644 pkgs/by-name/wa/wasm-bindgen-cli_0_2_118/package.nix
+ pkgs/by-name/di/dioxus-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wa/wasm-bindgen-cli_0_2_118/package.nix b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_118/package.nix
-new file mode 100644
-index 000000000000..fecd0e919564
---- /dev/null
-+++ b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_118/package.nix
-@@ -0,0 +1,19 @@
-+{
-+  buildWasmBindgenCli,
-+  fetchCrate,
-+  rustPlatform,
-+}:
-+
-+buildWasmBindgenCli rec {
-+  src = fetchCrate {
-+    pname = "wasm-bindgen-cli";
-+    version = "0.2.118";
-+    hash = "sha256-ve783oYH0TGv8Z8lIPdGjItzeLDQLOT5uv/jbFOlZpI=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src;
-+    inherit (src) pname version;
-+    hash = "sha256-EYDfuBlH3zmTxACBL+sjicRna84CvoesKSQVcYiG9P0=";
-+  };
-+}
+diff --git a/pkgs/by-name/di/dioxus-cli/package.nix b/pkgs/by-name/di/dioxus-cli/package.nix
+index 95acb9ec4a4b..7781c2c965ef 100644
+--- a/pkgs/by-name/di/dioxus-cli/package.nix
++++ b/pkgs/by-name/di/dioxus-cli/package.nix
+@@ -8,7 +8,7 @@
+   rustfmt,
+   makeWrapper,
+   esbuild,
+-  wasm-bindgen-cli_0_2_114,
++  wasm-bindgen-cli_0_2_118,
+   testers,
+   dioxus-cli,
+   withTelemetry ? false,
+@@ -72,7 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --suffix PATH : ${
+         lib.makeBinPath [
+           esbuild
+-          wasm-bindgen-cli_0_2_114
++          wasm-bindgen-cli_0_2_118
+         ]
+       }
+   '';
