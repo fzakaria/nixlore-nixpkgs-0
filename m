@@ -1,17 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/open-webui: fix env configuration url
-Date: Mon, 20 Apr 2026 10:44:46 +0000
-Message-ID: <508961.r4139273233@nixpkgs.nixlore.dev>
-In-Reply-To: <508961@nixpkgs.nixlore.dev>
-References: <508961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.3.11 -> 1.3.13
+Date: Mon, 20 Apr 2026 11:15:40 +0000
+Message-ID: <508770.c4280155105@nixpkgs.nixlore.dev>
+In-Reply-To: <508770@nixpkgs.nixlore.dev>
+References: <508770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508961#pullrequestreview-4139273233
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508770#issuecomment-4280155105
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Version 1.3.13 dropped. I'll proceed - nixpkgs-review is running. I'll undraft this PR if the results look good.
