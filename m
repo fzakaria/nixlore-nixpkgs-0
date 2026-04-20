@@ -1,29 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlights: 2026.05 -> 2026.06
-Date: Mon, 20 Apr 2026 12:20:28 +0000
-Message-ID: <511125.c4280640369@nixpkgs.nixlore.dev>
-In-Reply-To: <511125@nixpkgs.nixlore.dev>
-References: <511125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gss: fix Darwin build by pinning autoconf269
+Date: Mon, 20 Apr 2026 12:22:13 +0000
+Message-ID: <511361.c4280655038@nixpkgs.nixlore.dev>
+In-Reply-To: <511361@nixpkgs.nixlore.dev>
+References: <511361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511125#issuecomment-4280640369
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511361#issuecomment-4280655038
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kashw2 wants to merge this PR.
+I just tried `fe70be6` + plain `autoconf` + `CFLAGS=-std=gnu17`. Configure correctly reports `C23... unsupported` / `C11... none needed` and builds with `-std=gnu17`, but it still dies at the same `stdint.h:89` line
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kashw2 is a maintainer of all touched packages.
+Digging into the configure log, the substitution breaks before any compilation. With autoconf 2.72, `gt_TYPE_WINT_T` gets expanded twice (from `gl_INIT` and `libgl_INIT`)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+The second expansion prints `checking for wint_t... yes`, but silently skips the `whether wint_t is large enough` sub-check, which is the branch that calls `AC_SUBST([GNULIBHEADERS_OVERRIDE_WINT_T])`
+
+So for `lib/gl/` (the subdir that fails), the var is never set, and sed rewrites `@GNULIBHEADERS_OVERRIDE_WINT_T@` to the empty string. With autoconf 2.69 both expansions run the sub-check and the `AC_SUBST` fires, so `CFLAGS` can't reach this
