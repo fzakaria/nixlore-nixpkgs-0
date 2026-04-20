@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "n0rc" <n0rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openasar: 0-unstable-2026-03-28 -> 0-unstable-2026-04-18
-Date: Mon, 20 Apr 2026 16:26:55 +0000
-Message-ID: <511788.patch.3ca8ef93c847@nixpkgs.nixlore.dev>
-In-Reply-To: <511788@nixpkgs.nixlore.dev>
-References: <511788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] source2viewer-cli: init at 19.1
+Date: Mon, 20 Apr 2026 16:27:40 +0000
+Message-ID: <511613.rc3112172342@nixpkgs.nixlore.dev>
+In-Reply-To: <511613.rc3111704680@nixpkgs.nixlore.dev>
+References: <511613@nixpkgs.nixlore.dev> <511613.rc3111704680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511788/commits/3ca8ef93c847fc8b90a7b0c114fe08c519ac109a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511613#discussion_r3112172342
+X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 072321f59f920904656e47d3599d0cd6287c4b8c)
----
- pkgs/by-name/op/openasar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/so/source2viewer-cli/package.nix b/pkgs/by-name/so/source2viewer-cli/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  projectFile = "CLI/CLI.csproj";
+> +  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+> +  dotnet-runtime = dotnetCorePackages.runtime_10_0;
+> +  nugetDeps = ./deps.json;
+> +
+> +  executables = [ "Source2Viewer-CLI" ];
+> +
+> +  passthru.updateScript = nix-update-script { };
 
-diff --git a/pkgs/by-name/op/openasar/package.nix b/pkgs/by-name/op/openasar/package.nix
-index 944a6d3264cd..5cf613960499 100644
---- a/pkgs/by-name/op/openasar/package.nix
-+++ b/pkgs/by-name/op/openasar/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "openasar";
--  version = "0-unstable-2026-03-28";
-+  version = "0-unstable-2026-04-18";
- 
-   src = fetchFromGitHub {
-     owner = "GooseMod";
-     repo = "OpenAsar";
--    rev = "2fa6bb6145320cb72c033bfffbf8162c5386a32f";
--    hash = "sha256-uzIbtoWCBbVpIxfc75H4isOOTJItH01S7hWzb17oDcg=";
-+    rev = "6232c4f44ddf26d1256ae201aa539eadccd71b24";
-+    hash = "sha256-ktS0aqv9BSFuZ44A1ux3QsXAHO5z7B33psaJ3Q7+nYk=";
-   };
- 
-   postPatch = ''
+Thanks, I forgot the deps. Fixed with a new update script.
