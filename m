@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.soundcard: 0.4.5 -> 0.4.6
-Date: Mon, 20 Apr 2026 10:43:53 +0000
-Message-ID: <511710.patch.09deae6f892a@nixpkgs.nixlore.dev>
-In-Reply-To: <511710@nixpkgs.nixlore.dev>
-References: <511710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyschemes: unstable-2017-11-08 -> 0-unstable-2022-09-12
+Date: Mon, 20 Apr 2026 10:43:58 +0000
+Message-ID: <511645.rc3110043226@nixpkgs.nixlore.dev>
+In-Reply-To: <511645.patch.106334a081b9@nixpkgs.nixlore.dev>
+References: <511645@nixpkgs.nixlore.dev> <511645.patch.106334a081b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511710/commits/09deae6f892a83c035b38456af3e9286cfba6ec7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511645#discussion_r3110043226
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/soundcard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyschemes/default.nix b/pkgs/development/python-modules/pyschemes/default.nix
+> @@ -3,29 +3,20 @@
+> [...]
+>    pytestCheckHook,
+> -  fetchpatch,
+>  }:
+>  
+>  buildPythonPackage {
+>    pname = "pyschemes";
+> -  version = "unstable-2017-11-08";
+> +  version = "unstable-2022-09-12";
 
-diff --git a/pkgs/development/python-modules/soundcard/default.nix b/pkgs/development/python-modules/soundcard/default.nix
-index c402616ee1d1..cf67afd2acf8 100644
---- a/pkgs/development/python-modules/soundcard/default.nix
-+++ b/pkgs/development/python-modules/soundcard/default.nix
-@@ -10,7 +10,7 @@
- }:
- let
-   pname = "soundcard";
--  version = "0.4.5";
-+  version = "0.4.6";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -18,7 +18,7 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-BycrqSfjLK/fY05KHKU7mjIYMhpgx9Lgj1S4MqVpRqo=";
-+    hash = "sha256-m0bWSib5fNfYi8/Dhcl8Bp+Xxew0BOTnwjdxWYqM9Hs=";
-   };
- 
-   patchPhase = ''
+```suggestion
+  version = "0-unstable-2022-09-12";
+```
+
+See https://github.com/NixOS/nixpkgs/tree/69aeb505fdd5f04bbdac49aac03b91274169d26f/pkgs#versioning
