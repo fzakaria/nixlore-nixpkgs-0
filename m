@@ -1,17 +1,30 @@
-From: "loucass003" <loucass003@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimevr: 18.2.0 -> 20.1.0
-Date: Mon, 20 Apr 2026 10:57:33 +0000
-Message-ID: <511205.c4280043071@nixpkgs.nixlore.dev>
-In-Reply-To: <511205@nixpkgs.nixlore.dev>
-References: <511205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.latex2mathml: 3.79.0 -> 3.81.0
+Date: Mon, 20 Apr 2026 11:00:30 +0000
+Message-ID: <511409.rc3110131898@nixpkgs.nixlore.dev>
+In-Reply-To: <511409.patch.48e5964b4464@nixpkgs.nixlore.dev>
+References: <511409@nixpkgs.nixlore.dev> <511409.patch.48e5964b4464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511205#issuecomment-4280043071
-X-GitHub-Login: loucass003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511409#discussion_r3110131898
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a few more issues with that release we have on slime. Nothing nix related. But maybe best to wait out v20 instead of updating. As it breaks initial boot for new users (missing base folder)
+> diff --git a/pkgs/development/python-modules/latex2mathml/default.nix b/pkgs/development/python-modules/latex2mathml/default.nix
+> @@ -2,34 +2,40 @@
+> [...]
+> -    xmljson
+> +    syrupy
+>    ];
+> 
+> +  # nixpkgs is only at uv_build 0.10.0
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail 'uv_build>=0.10.11,<0.11.0' 'uv_build>=0.10.0,<0.11.0'
 
-v19 was a big backend change. some wierd qwirks are to be expected
+```suggestion
+      --replace-fail 'uv_build>=0.10.11,<0.11.0' 'uv_build'
+```
+We usually remove the `uv_build` version constraint altogether to avoid breakage on uv updates.
