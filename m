@@ -1,46 +1,38 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gruvbox-plus-icons: 6.3.0 -> 6.4.0
-Date: Mon, 20 Apr 2026 13:58:12 +0000
-Message-ID: <511743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gruvbox-plus-icons: 6.3.0 -> 6.4.0
+Date: Mon, 20 Apr 2026 13:58:13 +0000
+Message-ID: <511743.patch.baeb7ad1d931@nixpkgs.nixlore.dev>
+In-Reply-To: <511743@nixpkgs.nixlore.dev>
+References: <511743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511743/commits/baeb7ad1d931c0b59fff57934f847bd6475775df
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511743
-base-commit: 105c3945ccb1d9db93fcb1d411662001f79f8009
+ pkgs/by-name/gr/gruvbox-plus-icons/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gr/gruvbox-plus-icons/package.nix b/pkgs/by-name/gr/gruvbox-plus-icons/package.nix
+index 8dcf786dc094..af7be4f64ec6 100644
+--- a/pkgs/by-name/gr/gruvbox-plus-icons/package.nix
++++ b/pkgs/by-name/gr/gruvbox-plus-icons/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "gruvbox-plus-icons";
+-  version = "6.3.0";
++  version = "6.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "SylEleuth";
+     repo = "gruvbox-plus-icon-pack";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4UJOiDdw5BxtOjLQjCpkQnUwQRs49GZTShpcElWjAU8=";
++    hash = "sha256-t4bQeK9jwaE3nRZEhks9QARKkxKdH9ZTSgPIby323Jc=";
+   };
+ 
+   patches = [ ./folder-color.patch ];
