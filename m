@@ -1,24 +1,30 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {percona-server_8_0, percona-xtrabackup_8_0}: drop as it's EOL soon
-Date: Mon, 20 Apr 2026 06:57:06 +0000
-Message-ID: <508412.rc3108787613@nixpkgs.nixlore.dev>
-In-Reply-To: <508412.rc3065225011@nixpkgs.nixlore.dev>
-References: <508412@nixpkgs.nixlore.dev> <508412.rc3065225011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] edukai, edusong, eduli: Update all language.moe.gov.tw fonts with latest versions and hashes, use installFonts hook
+Date: Mon, 20 Apr 2026 09:03:24 +0000
+Message-ID: <508543.rc3109466368@nixpkgs.nixlore.dev>
+In-Reply-To: <508543.patch.cda37cbc2018@nixpkgs.nixlore.dev>
+References: <508543@nixpkgs.nixlore.dev> <508543.patch.cda37cbc2018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508412#discussion_r3108787613
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508543#discussion_r3109466368
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/percona-server/default.nix b/pkgs/servers/sql/percona-server/default.nix
-> @@ -1,12 +1,4 @@
->  pkgs: {
-> -  # old lts
-> -  percona-server_8_0 = pkgs.callPackage ./8_0.nix {
-> -    inherit (pkgs.darwin) developer_cmds DarwinTools;
-> -    boost = pkgs.boost177; # Configure checks for specific version.
-> -    icu = pkgs.icu69;
+> diff --git a/pkgs/by-name/ed/edukai/package.nix b/pkgs/by-name/ed/edukai/package.nix
+> @@ -2,32 +2,32 @@
+> [...]
+> -  version = "5.0";
+> +  version = "5.1";
+>  
+>    src = fetchzip {
+> -    url = "https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/edukai-${version}.zip";
+> -    sha256 = "sha256-3+w9n6GJQg9+HfHYukC7tlm4GVs8vEOO23hrLw6qjTY=";
+> +    url = "https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/edukai-${finalAttrs.version}.zip";
+> +    sha256 = "sha256-B4TwTPX1dsq6rB4YunY6q2yx2OJhNhmn3an/dJwDPJc=";
 
-done
+How about taking this opportunity to move to `hash`?
+```suggestion
+    hash = "sha256-B4TwTPX1dsq6rB4YunY6q2yx2OJhNhmn3an/dJwDPJc=";
+```
