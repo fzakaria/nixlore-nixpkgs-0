@@ -1,27 +1,28 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-continuwuity: 0.5.6 -> 0.5.7
-Date: Mon, 20 Apr 2026 17:09:53 +0000
-Message-ID: <510990.c4282807017@nixpkgs.nixlore.dev>
-In-Reply-To: <510990@nixpkgs.nixlore.dev>
-References: <510990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] radare2: 6.1.2 -> 6.1.4 , add updateScript, versionCheckHook
+Date: Mon, 20 Apr 2026 17:12:40 +0000
+Message-ID: <511014.rc3112417811@nixpkgs.nixlore.dev>
+In-Reply-To: <511014.patch.fabbba0b45cc@nixpkgs.nixlore.dev>
+References: <511014@nixpkgs.nixlore.dev> <511014.patch.fabbba0b45cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510990#issuecomment-4282807017
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511014#discussion_r3112417811
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ia/iaito/package.nix b/pkgs/by-name/ia/iaito/package.nix
+> @@ -79,6 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      runHook postInstall
+>    '';
+>  
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "-v";
+> +  doInstallCheck = true;
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
 
-Command: `nixpkgs-review pr 510990`
-Commit: `2551cbd83adfd42cc0837d535b028285ba7c37bc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- matrix-continuwuity
+  passthru.updateScript = ./update.sh;
+```
