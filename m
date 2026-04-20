@@ -1,49 +1,52 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/31] wargus: switch to `_7zz`
-Date: Mon, 20 Apr 2026 18:54:32 +0000
-Message-ID: <511832.patch.ea9f373e851b@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/31] webex: switch to `_7zz` and auto unpack
+Date: Mon, 20 Apr 2026 18:54:33 +0000
+Message-ID: <511832.patch.110024c3516d@nixpkgs.nixlore.dev>
 In-Reply-To: <511832@nixpkgs.nixlore.dev>
 References: <511832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/ea9f373e851b766f7260a54de5270aae3b90f359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/110024c3516db0aac83721d611f924c35f582249
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/wargus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/we/webex/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/wa/wargus/package.nix b/pkgs/by-name/wa/wargus/package.nix
-index 3119d1b833d2..aec9b366d3a7 100644
---- a/pkgs/by-name/wa/wargus/package.nix
-+++ b/pkgs/by-name/wa/wargus/package.nix
-@@ -8,7 +8,7 @@
-   runCommand,
-   unzip,
-   bchunk,
+diff --git a/pkgs/by-name/we/webex/package.nix b/pkgs/by-name/we/webex/package.nix
+index aa6bdf928fc4..6ea2503a17ef 100644
+--- a/pkgs/by-name/we/webex/package.nix
++++ b/pkgs/by-name/we/webex/package.nix
+@@ -49,7 +49,7 @@
+   libxcb-keysyms,
+   libxcb-render-util,
+   libxcb-wm,
 -  p7zip,
 +  _7zz,
-   cmake,
-   pkg-config,
-   makeWrapper,
-@@ -35,7 +35,7 @@ let
-         buildInputs = [
-           unzip
-           bchunk
--          p7zip
-+          _7zz
-         ];
-         meta.license = lib.licenses.unfree;
-       }
-@@ -43,7 +43,7 @@ let
-         unzip ${dataDownload} "Warcraft.II.Tides.of.Darkness/Warcraft II - Tides of Darkness (1995)/games/WarcrafD/cd/"{WC2BTDP.img,WC2BTDP.cue}
-         bchunk "Warcraft.II.Tides.of.Darkness/Warcraft II - Tides of Darkness (1995)/games/WarcrafD/cd/"{WC2BTDP.img,WC2BTDP.cue} WC2BTDP
-         rm -r Warcraft.II.Tides.of.Darkness
--        7z x WC2BTDP01.iso
-+        7zz x WC2BTDP01.iso
-         rm WC2BTDP*.{iso,cdr}
-         cp -r DATA $out
-       '';
+   onetbb,
+   wayland,
+   libxscrnsaver,
+@@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
+-    p7zip
++    _7zz
+   ];
+ 
+   buildInputs = [
+@@ -122,11 +122,6 @@ stdenv.mkDerivation rec {
+ 
+   libPath = "$out/opt/Webex/lib:$out/opt/Webex/bin:${lib.makeLibraryPath buildInputs}";
+ 
+-  unpackPhase = ''
+-    7z x $src
+-    mv Webex_ubuntu/opt .
+-  '';
+-
+   postPatch = ''
+     substituteInPlace opt/Webex/bin/webex.desktop --replace /opt $out/opt
+   '';
