@@ -1,25 +1,26 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meraki: 2.1.0 -> 2.2.0
-Date: Mon, 20 Apr 2026 12:40:41 +0000
-Message-ID: <504801.rc3110679271@nixpkgs.nixlore.dev>
-In-Reply-To: <504801.rc3109268611@nixpkgs.nixlore.dev>
-References: <504801@nixpkgs.nixlore.dev> <504801.rc3109268611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sourcey: init at 3.6.5
+Date: Mon, 20 Apr 2026 15:41:25 +0000
+Message-ID: <504862.rc3111873654@nixpkgs.nixlore.dev>
+In-Reply-To: <504862.patch.e1a817a38c08@nixpkgs.nixlore.dev>
+References: <504862@nixpkgs.nixlore.dev> <504862.patch.e1a817a38c08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504801#discussion_r3110679271
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504862#discussion_r3111873654
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/meraki/default.nix b/pkgs/development/python-modules/meraki/default.nix
-> @@ -8,31 +8,37 @@
->    pytest,
->    requests,
->    setuptools,
-> +  wheel,
->  }:
->  
->  buildPythonPackage rec {
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -19401,6 +19401,11 @@
+>      github = "nilathedragon";
+>      githubId = 43315617;
+>    };
+> +  nilstate = {
+> +    github = "nilstate";
+> +    githubId = 269846557;
+> +    name = "0state OSS";
+> +  };
 
-I fixed this.
+Nixpkgs maintainers must be individuals, not organizations. See https://github.com/NixOS/org/issues/220#issuecomment-3678147410
