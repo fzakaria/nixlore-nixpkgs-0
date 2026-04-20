@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mprisence: 1.5.1 -> 1.5.2
-Date: Mon, 20 Apr 2026 21:33:47 +0000
-Message-ID: <511883.patch.0da32d47d292@nixpkgs.nixlore.dev>
-In-Reply-To: <511883@nixpkgs.nixlore.dev>
-References: <511883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xskat: fix build with gcc15
+Date: Mon, 20 Apr 2026 21:34:37 +0000
+Message-ID: <511881.c4284435521@nixpkgs.nixlore.dev>
+In-Reply-To: <511881@nixpkgs.nixlore.dev>
+References: <511881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511883/commits/0da32d47d2924f3f32d77c2b4f209e09c0bb88fa
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511881#issuecomment-4284435521
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit da8439fa9143322600e1bf283250461c38ad65ab)
----
- pkgs/by-name/mp/mprisence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mp/mprisence/package.nix b/pkgs/by-name/mp/mprisence/package.nix
-index 8fa22f2fd4fb..cfacecc7c0d8 100644
---- a/pkgs/by-name/mp/mprisence/package.nix
-+++ b/pkgs/by-name/mp/mprisence/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mprisence";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "lazykern";
-     repo = "mprisence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0DJfYU71VFA5+jEz5Wq0HEyk5KFXv7tOgxpfTWMWemc=";
-+    hash = "sha256-uZBJMK+naX4ilos3xO1ZMcU/MflshOYIruAljzWiD3Q=";
-   };
- 
--  cargoHash = "sha256-OoZq7vm4tnxysur69Yv+jvudab2gh8r5WnO2taF9U8A=";
-+  cargoHash = "sha256-bsKDo3gndqm7Z0j+6K2H9kWUAYOGna6Bk++yfr59HU4=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511881`
+Commit: [`0a1a562959adceaadc944dc579e62829a0946fa1`](https://github.com/NixOS/nixpkgs/commit/0a1a562959adceaadc944dc579e62829a0946fa1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a1a562959adceaadc944dc579e62829a0946fa1..pull/511881/head))
+Merge: [`fc48294da7b4f15e79ca4a59227d7ff9dfa4c7d6`](https://github.com/NixOS/nixpkgs/commit/fc48294da7b4f15e79ca4a59227d7ff9dfa4c7d6)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24691312396
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xskat
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xskat
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- xskat
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- xskat
