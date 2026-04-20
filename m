@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: prepare for enabling strictDeps
-Date: Mon, 20 Apr 2026 08:43:17 +0000
-Message-ID: <511229.r4138491590@nixpkgs.nixlore.dev>
-In-Reply-To: <511229@nixpkgs.nixlore.dev>
-References: <511229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: 0.66.1 -> 0.67.68
+Date: Mon, 20 Apr 2026 08:54:16 +0000
+Message-ID: <511325.c4279192534@nixpkgs.nixlore.dev>
+In-Reply-To: <511325@nixpkgs.nixlore.dev>
+References: <511325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511229#pullrequestreview-4138491590
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511325#issuecomment-4279192534
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@NixOS/nixpkgs-merge-bot merge
