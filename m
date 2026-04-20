@@ -1,54 +1,46 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd: fix modprobe
-Date: Mon, 20 Apr 2026 22:01:59 +0000
-Message-ID: <511891.patch.c614c66d3017@nixpkgs.nixlore.dev>
-In-Reply-To: <511891@nixpkgs.nixlore.dev>
-References: <511891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 3.23.1 -> 3.24.1
+Date: Mon, 20 Apr 2026 22:05:28 +0000
+Message-ID: <511838.c4284579405@nixpkgs.nixlore.dev>
+In-Reply-To: <511838@nixpkgs.nixlore.dev>
+References: <511838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511891/commits/c614c66d3017614b305844b845ebd2cf42ced150
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511838#issuecomment-4284579405
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream systemd changed how modprobe is discovered. It is now searched
-for on path. Thus, add the kmod package to the ExecSearchPath of the
-modprobe@.service.
+## `nixpkgs-review` result
 
-(cherry picked from commit d36077c0b686c91cea9d20edd58da632d4f28318)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511838`
+Commit: [`16c06bfcb66ff64a81bd7beae17f6ba121a4ab00`](https://github.com/NixOS/nixpkgs/commit/16c06bfcb66ff64a81bd7beae17f6ba121a4ab00) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/16c06bfcb66ff64a81bd7beae17f6ba121a4ab00..pull/511838/head))
+Merge: [`288f28df1fc35401befe2e6dc5b13f1857acc7a1`](https://github.com/NixOS/nixpkgs/commit/288f28df1fc35401befe2e6dc5b13f1857acc7a1)
+
+Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/24692519479
+
 ---
- nixos/modules/system/boot/systemd.nix | 4 ++++
- nixos/tests/systemd-misc.nix          | 5 +++++
- 2 files changed, 9 insertions(+)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 3c827c3d6627..7ee68146c650 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -741,6 +741,10 @@ in
-       path = [ pkgs.util-linux ];
-       overrideStrategy = "asDropin";
-     };
-+    systemd.services."modprobe@" = {
-+      restartIfChanged = false;
-+      serviceConfig.ExecSearchPath = lib.makeBinPath [ pkgs.kmod ];
-+    };
-     systemd.services.systemd-random-seed.restartIfChanged = false;
-     systemd.services.systemd-remount-fs.restartIfChanged = false;
-     systemd.services.systemd-update-utmp.restartIfChanged = false;
-diff --git a/nixos/tests/systemd-misc.nix b/nixos/tests/systemd-misc.nix
-index 2623f78add63..30f9fe720059 100644
---- a/nixos/tests/systemd-misc.nix
-+++ b/nixos/tests/systemd-misc.nix
-@@ -60,5 +60,10 @@ in
-     machine.succeed("systemctl status example.service | grep 'Active: active'")
- 
-     machine.succeed("systemctl show --property TasksMax --value user-1000.slice | grep 100")
-+
-+    with subtest("modprobe@ services work"):
-+      modprobe_service_status = machine.succeed("systemctl show --property ExecMainStatus modprobe@configfs.service")
-+      print(modprobe_service_status)
-+      t.assertEqual("ExecMainStatus=0\n", modprobe_service_status)
-   '';
- }
+  :white_check_mark: 2 packages built:
+
+- protonmail-bridge
+- protonmail-bridge-gui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- protonmail-bridge
+- protonmail-bridge-gui
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- protonmail-bridge
