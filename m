@@ -1,15 +1,15 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 1.16.6 -> 1.20.4
-Date: Sun, 19 Apr 2026 23:45:27 +0000
-Message-ID: <508497.c4277095292@nixpkgs.nixlore.dev>
-In-Reply-To: <508497@nixpkgs.nixlore.dev>
-References: <508497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcl.tclRequiresCheckHook: make compatible with structuredAttrs
+Date: Mon, 20 Apr 2026 06:13:23 +0000
+Message-ID: <508285.c4278285246@nixpkgs.nixlore.dev>
+In-Reply-To: <508285@nixpkgs.nixlore.dev>
+References: <508285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508497#issuecomment-4277095292
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508285#issuecomment-4278285246
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was a version jump for UMU Launcher. That seems the most likely issue other than Proton changes you may have. Typically wouldn't be a problem with your custom nixpkg, since all it's doing is creating an umu command.
+I just moved the `echo` inside the tcl code so it shows the same list used in the check (which should be the same, but in case it isn't it will be easier to debug)
