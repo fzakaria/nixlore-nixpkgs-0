@@ -1,22 +1,29 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildFHSEnv, appimageTools: support finalAttrs
-Date: Mon, 20 Apr 2026 11:25:15 +0000
-Message-ID: <498806.rc3110256539@nixpkgs.nixlore.dev>
-In-Reply-To: <498806@nixpkgs.nixlore.dev>
-References: <498806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rawst: init at 0.8.1
+Date: Mon, 20 Apr 2026 11:25:55 +0000
+Message-ID: <498573.rc3110260126@nixpkgs.nixlore.dev>
+In-Reply-To: <498573.patch.dee9dea59ae5@nixpkgs.nixlore.dev>
+References: <498573@nixpkgs.nixlore.dev> <498573.patch.dee9dea59ae5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498806#discussion_r3110256539
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498573#discussion_r3110260126
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-> @@ -233,6 +233,8 @@
->  
->  - The `services.nextcloud-spreed-signaling` NixOS module has been added to facilitate declarative management of a standalone Spreed signaling server ("High Performance Backend" for Nextcloud Talk).
->  
-> +- `buildFHSEnv`, `appimageTools.wrapAppImage`, and `appimageTools.wrapType2` now support the `finalAttrs` pattern. When using `wrapAppImage`, it is now recommended to pass the extracted AppImage to the `contents` attribute (instead of `src`), to avoid shadowing `src`. Passing the extracted contents to `src` is now deprecated and will be removed in a future release.
+> diff --git a/pkgs/by-name/ra/rawst/package.nix b/pkgs/by-name/ra/rawst/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Jupiee";
+> +    repo = "rawst";
+> +    tag = "${finalAttrs.version}";
+> +    hash = "sha256-+uhE80XoZyMBV+nmlP+C5DfoB+z4tyK69XGsuALxROs=";
+> +  };
+> +
+> +  RUSTC_BOOTSTRAP = true;
 
-I think this would best to be in 2511 as it's a breaking change.
+```suggestion
+  env.RUSTC_BOOTSTRAP = true;
+```
