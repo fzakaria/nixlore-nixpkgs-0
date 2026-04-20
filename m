@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gss: fix Darwin build by pinning autoconf269
-Date: Mon, 20 Apr 2026 12:57:19 +0000
-Message-ID: <511361.c4280929820@nixpkgs.nixlore.dev>
-In-Reply-To: <511361@nixpkgs.nixlore.dev>
-References: <511361@nixpkgs.nixlore.dev>
+Subject: Re: bottles: No such file or directory: 'fvs2'
+Date: Mon, 20 Apr 2026 13:18:05 +0000
+Message-ID: <511314.c4281082151@nixpkgs.nixlore.dev>
+In-Reply-To: <511314@nixpkgs.nixlore.dev>
+References: <511314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511361#issuecomment-4280929820
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511314#issuecomment-4281082151
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, probably still too outdated then.  Let's just pin autoconf.
+Thanks for reporting, see https://github.com/NixOS/nixpkgs/pull/511730 for a fix.
