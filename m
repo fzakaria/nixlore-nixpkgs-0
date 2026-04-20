@@ -1,15 +1,15 @@
-From: "erikeah" <erikeah@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-tree-sitter-unwrapped: 3.1.3 -> 3.2.0
-Date: Mon, 20 Apr 2026 09:05:44 +0000
-Message-ID: <509981.closed.1776675944@nixpkgs.nixlore.dev>
-In-Reply-To: <509981@nixpkgs.nixlore.dev>
-References: <509981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/autokuma: init module
+Date: Mon, 20 Apr 2026 10:56:19 +0000
+Message-ID: <509610.r4139339474@nixpkgs.nixlore.dev>
+In-Reply-To: <509610@nixpkgs.nixlore.dev>
+References: <509610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509981
-X-GitHub-Login: erikeah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509610#pullrequestreview-4139339474
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Do you think you could create a NixOS test for this?
