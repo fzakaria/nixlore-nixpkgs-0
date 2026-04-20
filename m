@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swagger-codegen: 2.4.50 -> 2.4.52
-Date: Mon, 20 Apr 2026 19:49:49 +0000
-Message-ID: <511055.r4142996817@nixpkgs.nixlore.dev>
-In-Reply-To: <511055@nixpkgs.nixlore.dev>
-References: <511055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymystem3: drop
+Date: Mon, 20 Apr 2026 19:50:53 +0000
+Message-ID: <511029.merged.1776714653@nixpkgs.nixlore.dev>
+In-Reply-To: <511029@nixpkgs.nixlore.dev>
+References: <511029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511055#pullrequestreview-4142996817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511029
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as ced013500662b5c811c04f7b8fc8572e8b933ac8.
