@@ -1,27 +1,29 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "taylorhoward92" <taylorhoward92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] buildEnv: support fixed-point arguments
-Date: Sat, 18 Apr 2026 09:49:08 +0000
-Message-ID: <432957.rc3104959220@nixpkgs.nixlore.dev>
-In-Reply-To: <432957.rc3004962302@nixpkgs.nixlore.dev>
-References: <432957@nixpkgs.nixlore.dev> <432957.rc3004962302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gz-tools: init at 2.0.4
+Date: Mon, 20 Apr 2026 10:29:38 +0000
+Message-ID: <432725.rc3109970184@nixpkgs.nixlore.dev>
+In-Reply-To: <432725.patch.54bdb7790a80@nixpkgs.nixlore.dev>
+References: <432725@nixpkgs.nixlore.dev> <432725.patch.54bdb7790a80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432957#discussion_r3104959220
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432725#discussion_r3109970184
+X-GitHub-Login: taylorhoward92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
-> @@ -121,6 +121,10 @@ lib.makeOverridable (
->            (lib.remove null)
->          ];
->        in
-> +      assert
-> +        args ? name
-> +        || (args ? pname && args ? version)
-> +        || throw "buildEnv: expects arguments 'pname' and 'version', or 'name'";
+> diff --git a/pkgs/by-name/gz/gz-tools/package.nix b/pkgs/by-name/gz/gz-tools/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    pkg-config
+> +    coreutils # For env
+> +  ];
+> +
+> +  buildInputs = [ gz-cmake ];
 
-> For context, the assertion was originally added in 19f546749c67a741a9a5770ad93417a4d7116911
+`ruby` should be added to `buildInputs` and `nativeCheckInputs` as `gz-tools` ships a Ruby dispatcher (`src/cmd/cmdtools.rb.in`) that the `gz` binary invokes to route subcommands into each Gazebo library's CLI plugin. Without `ruby` in `buildInputs`, the binary is installed but every subcommand (`gz topic`, `gz log`, `gz sim`, ...) fails at runtime once downstream libraries are added.
 
-That was a workaround I suggested for that PR to throw a meaningful error message when name attributes are missing.
+You can see [my `buildInputs`/`nativeCheckInputs`](https://github.com/NixOS/nixpkgs/pull/505237/files#diff-70ca258a4a28eb1b346d90770d850a2e22185781c2370de48233974c052653b0R40-R47).
