@@ -1,51 +1,24 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcegit: 2026.07 -> 2026.09
-Date: Mon, 20 Apr 2026 09:14:05 +0000
-Message-ID: <511668.c4279316538@nixpkgs.nixlore.dev>
-In-Reply-To: <511668@nixpkgs.nixlore.dev>
-References: <511668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mattermost: 10.11.13 -> 10.11.14
+Date: Mon, 20 Apr 2026 09:15:55 +0000
+Message-ID: <511693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511668#issuecomment-4279316538
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511693
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #511003.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 511668`
-Commit: [`6eac2b992dfded35045db2ade7eca6c6b40fcf8c`](https://github.com/NixOS/nixpkgs/commit/6eac2b992dfded35045db2ade7eca6c6b40fcf8c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6eac2b992dfded35045db2ade7eca6c6b40fcf8c..pull/511668/head))
-Merge: [`c1c02607665fe570cc9543cac2565326d7425c9d`](https://github.com/NixOS/nixpkgs/commit/c1c02607665fe570cc9543cac2565326d7425c9d)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/DimitarNestorov/nixpkgs-review-gha/actions/runs/24654345773
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sourcegit
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sourcegit
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sourcegit
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sourcegit
+GitHub: https://github.com/NixOS/nixpkgs/pull/511693
+base-commit: e3ed29f0e112ed8e47525ba8b7f19ae0762b0824
