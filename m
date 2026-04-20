@@ -1,51 +1,53 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/31] kinect-audio-setup: switch to `_7zz`
-Date: Mon, 20 Apr 2026 18:54:23 +0000
-Message-ID: <511832.patch.853bc2124dd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/31] lightburn: switch to `_7zz` and auto unpack
+Date: Mon, 20 Apr 2026 18:54:24 +0000
+Message-ID: <511832.patch.b7fcdb0e0e45@nixpkgs.nixlore.dev>
 In-Reply-To: <511832@nixpkgs.nixlore.dev>
 References: <511832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/853bc2124dd19036e0078a5e80dcf13e75789c7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/b7fcdb0e0e45baa7a3f83f1c43e57483bcbb3f5e
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ki/kinect-audio-setup/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/li/lightburn/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ki/kinect-audio-setup/package.nix b/pkgs/by-name/ki/kinect-audio-setup/package.nix
-index 7c72cb2a5d84..de4ca6d0e87b 100644
---- a/pkgs/by-name/ki/kinect-audio-setup/package.nix
-+++ b/pkgs/by-name/ki/kinect-audio-setup/package.nix
-@@ -5,7 +5,7 @@
-   requireFile,
-   pkg-config,
-   libusb1,
+diff --git a/pkgs/by-name/li/lightburn/package.nix b/pkgs/by-name/li/lightburn/package.nix
+index efb78c8c2655..00def2281ab2 100644
+--- a/pkgs/by-name/li/lightburn/package.nix
++++ b/pkgs/by-name/li/lightburn/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
 -  p7zip,
 +  _7zz,
- }:
- 
- let
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+   nss,
+   nspr,
+   libusb1,
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+   };
  
    nativeBuildInputs = [
 -    p7zip
 +    _7zz
-     libusb1
-     pkg-config
+     autoPatchelfHook
+     copyDesktopItems
+     makeWrapper
+@@ -52,9 +52,9 @@ stdenv.mkDerivation rec {
+     fontconfig
    ];
-@@ -76,8 +76,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-     install -Dm755 kinect_upload_fw/kinect_upload_fw $out/libexec/
+-  unpackPhase = ''
+-    7z x $src
+-  '';
++  # preserve same behavior as previous manual unpack to the current dir
++  # and avoid automatic move to extracted subdir
++  sourceRoot = ".";
  
--    # 7z extract "assume yes on all queries" "only extract/keep files/directories matching UACFIRMWARE.* recursively"
--    7z e -y -r "${finalAttrs.env.FIRMWARE}" "UACFirmware.*" >/dev/null
-+    # 7zz extract "assume yes on all queries" "only extract/keep files/directories matching UACFIRMWARE.* recursively"
-+    7zz e -y -r "${finalAttrs.env.FIRMWARE}" "UACFirmware.*" >/dev/null
-     # The filename is bound to change with the Firmware SDK
-     mv UACFirmware.* $out/lib/firmware/UACFirmware
- 
+   desktopItems = [
+     (makeDesktopItem {
