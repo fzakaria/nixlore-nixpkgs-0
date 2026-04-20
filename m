@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate buildPythonPackage to `finalAttrs`
-Date: Mon, 20 Apr 2026 01:09:28 +0000
-Message-ID: <510587.rc3107820511@nixpkgs.nixlore.dev>
-In-Reply-To: <510587.rc3104890003@nixpkgs.nixlore.dev>
-References: <510587@nixpkgs.nixlore.dev> <510587.rc3104890003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove with lib; from meta
+Date: Mon, 20 Apr 2026 01:21:26 +0000
+Message-ID: <511012.r4136854467@nixpkgs.nixlore.dev>
+In-Reply-To: <511012@nixpkgs.nixlore.dev>
+References: <511012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510587#discussion_r3107820511
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511012#pullrequestreview-4136854467
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ir/irrd/package.nix b/pkgs/by-name/ir/irrd/package.nix
-> @@ -50,11 +50,15 @@ let
-> [...]
-> +          fetchPypi {
-> +            inherit (oldAttrs) pname;
-> +            inherit version;
-> +            hash = "sha256-gW66L7djPo4nHjd/UN18IPYFo956wzSqM+p1AZF/qnw=";
-> +          }
-> +          // {
-> +            tag = version;
-> +          };
+Approved.
 
-Why do we need a `src.tag` at all? The overridden package should work without it.
+Reviewed-by: qweered <qweered@users.noreply.github.com>
