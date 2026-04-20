@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notesnook: 3.3.12 -> 3.3.14
-Date: Mon, 20 Apr 2026 17:48:56 +0000
-Message-ID: <510238.merged.1776707336@nixpkgs.nixlore.dev>
-In-Reply-To: <510238@nixpkgs.nixlore.dev>
-References: <510238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cross-compilation support for SuperH (sh4)
+Date: Mon, 20 Apr 2026 20:00:49 +0000
+Message-ID: <510065.c4283887479@nixpkgs.nixlore.dev>
+In-Reply-To: <510065@nixpkgs.nixlore.dev>
+References: <510065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510238
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510065#issuecomment-4283887479
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48071001f830c397b0eefeb1d9fa0bf4fab01d6e.
+@RossComputerGuy `pkgsCross.sh4.linux` builds
