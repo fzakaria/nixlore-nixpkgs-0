@@ -1,49 +1,57 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/31] svp: switch to `_7zz`
-Date: Mon, 20 Apr 2026 18:54:30 +0000
-Message-ID: <511832.patch.a91aa7656a02@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/31] vk-cli: switch to `_7zz` and auto unpack
+Date: Mon, 20 Apr 2026 18:54:31 +0000
+Message-ID: <511832.patch.b1d93b1da7cc@nixpkgs.nixlore.dev>
 In-Reply-To: <511832@nixpkgs.nixlore.dev>
 References: <511832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/a91aa7656a0284fe3c386f6a71a437ff993102e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/b1d93b1da7cc91cfdb6cc4d4c7ece4f2b3c22b9a
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sv/svp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/vk/vk-cli/package.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/sv/svp/package.nix b/pkgs/by-name/sv/svp/package.nix
-index 02ffe3e53ee1..6532a15b8103 100644
---- a/pkgs/by-name/sv/svp/package.nix
-+++ b/pkgs/by-name/sv/svp/package.nix
-@@ -17,7 +17,7 @@
-   libx11,
-   systemdLibs,
-   openssl,
+diff --git a/pkgs/by-name/vk/vk-cli/package.nix b/pkgs/by-name/vk/vk-cli/package.nix
+index 9815883b5418..8806e96e67a6 100644
+--- a/pkgs/by-name/vk/vk-cli/package.nix
++++ b/pkgs/by-name/vk/vk-cli/package.nix
+@@ -3,7 +3,7 @@
+   lib,
+   fetchurl,
+   curl,
 -  p7zip,
 +  _7zz,
- }:
- let
-   mpvForSVP = callPackage ./mpv.nix { };
-@@ -67,7 +67,7 @@ let
-     };
+   glibc,
+   ncurses,
+   openssl,
+@@ -18,8 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-Y40oLjddunrd7ZF1JbCcgjSCn8jFTubq69jhAVxInXw=";
+   };
  
-     nativeBuildInputs = [
--      p7zip
-+      _7zz
-     ];
-     dontFixup = true;
++  # Work around the "unpacker appears to have produced no directories"
++  # case that happens when the archive doesn't have a subdirectory.
++  sourceRoot = ".";
++
+   nativeBuildInputs = [
+-    p7zip
++    _7zz
+   ];
  
-@@ -85,7 +85,7 @@ let
-     installPhase = ''
-       mkdir -p $out/opt
-       for f in "installer/"*.7z; do
--        7z -bd -bb0 -y x -o"$out/opt/" "$f" || true
-+        7zz -bd -bb0 -y x -o"$out/opt/" "$f" || true
-       done
+   buildInputs = [
+@@ -28,11 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
+     openssl
+   ];
  
-       for SIZE in 32 48 64 128; do
+-  unpackPhase = ''
+-    mkdir -p $TMP/
+-    7z x $src -o$TMP/
+-  '';
+-
+   installPhase = ''
+     mkdir -p $out/bin/
+     mv $TMP/vk-${finalAttrs.version}-64-bin vk-cli
