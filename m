@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pydantic-graph: 1.82.0 -> 1.84.1
-Date: Mon, 20 Apr 2026 23:40:44 +0000
-Message-ID: <511913.patch.195f6b92012f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pydantic-ai-slim: 1.82.0 -> 1.84.1
+Date: Mon, 20 Apr 2026 23:40:45 +0000
+Message-ID: <511913.patch.ed8a5e787a99@nixpkgs.nixlore.dev>
 In-Reply-To: <511913@nixpkgs.nixlore.dev>
 References: <511913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511913/commits/195f6b92012fe49b7c95fdcc445416c79c1279ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511913/commits/ed8a5e787a9938ba34d50f7bd3829819b71170c4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/pydantic/pydantic-ai/compare/v1.82.0...v1.84.1
 ---
- pkgs/development/python-modules/pydantic-graph/default.nix | 4 ++--
+ pkgs/development/python-modules/pydantic-ai-slim/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic-graph/default.nix b/pkgs/development/python-modules/pydantic-graph/default.nix
-index b28589a558a4..66d55f15247b 100644
---- a/pkgs/development/python-modules/pydantic-graph/default.nix
-+++ b/pkgs/development/python-modules/pydantic-graph/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/pydantic-ai-slim/default.nix b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
+index 993e22e3d512..1eeddfc39a13 100644
+--- a/pkgs/development/python-modules/pydantic-ai-slim/default.nix
++++ b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
+@@ -20,14 +20,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pydantic-graph";
+   pname = "pydantic-ai-slim";
 -  version = "1.82.0";
 +  version = "1.84.1";
    pyproject = true;
@@ -37,4 +37,4 @@ index b28589a558a4..66d55f15247b 100644
 +    hash = "sha256-LMfRGmLr51DzgJO97I/mJvyrVYD9tsF9OkCfw0ABWfw=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/pydantic_graph";
+   sourceRoot = "${finalAttrs.src.name}/pydantic_ai_slim";
