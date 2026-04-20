@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "xilec" <xilec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: fetch distros at build time
-Date: Mon, 20 Apr 2026 16:35:07 +0000
-Message-ID: <507728.r4141717578@nixpkgs.nixlore.dev>
-In-Reply-To: <507728@nixpkgs.nixlore.dev>
-References: <507728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: init at 0.8.3
+Date: Mon, 20 Apr 2026 16:46:34 +0000
+Message-ID: <507754.c4282667708@nixpkgs.nixlore.dev>
+In-Reply-To: <507754@nixpkgs.nixlore.dev>
+References: <507754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507728#pullrequestreview-4141717578
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507754#issuecomment-4282667708
+X-GitHub-Login: xilec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Excellent work and investigation. I think this is a good way to go for now. Most of my comments are closer to nits than actual issues, but I do think that most of them will make this more maintainable in the future.
+@philocalyst — found the stub-main root cause and opened an upstream fix: cjpais/Handy#1316.
+
+Could you test a macOS build of Handy with that patch applied?
