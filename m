@@ -1,27 +1,26 @@
-From: "thtrf" <thtrf@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wails: 2.11.0 -> 2.12.0
-Date: Mon, 20 Apr 2026 10:21:14 +0000
-Message-ID: <506241.c4279821184@nixpkgs.nixlore.dev>
-In-Reply-To: <506241@nixpkgs.nixlore.dev>
-References: <506241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/buffyboard: fixes for 3.5.1
+Date: Mon, 20 Apr 2026 11:33:24 +0000
+Message-ID: <506376.rc3110297262@nixpkgs.nixlore.dev>
+In-Reply-To: <506376.patch.73176866937a@nixpkgs.nixlore.dev>
+References: <506376@nixpkgs.nixlore.dev> <506376.patch.73176866937a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506241#issuecomment-4279821184
-X-GitHub-Login: thtrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506376#discussion_r3110297262
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/hardware/buffyboard.nix b/nixos/modules/services/hardware/buffyboard.nix
+> @@ -68,6 +68,24 @@ in
+>          type = types.submodule {
+>            freeformType = ini.type;
+>  
+> +          options.keyboard.haptic_feedback = mkOption {
+> +            type = types.nullOr types.bool;
+> +            default = null;
+> +            description = ''
+> +              Enable or disable vibrations when pressing keys.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 506241`
-Commit: `228cc9cbfc950e21ff92682f69469597a04b7c30`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wails
+what does the null option do? is it secretly false?
