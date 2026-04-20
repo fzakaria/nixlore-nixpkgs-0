@@ -1,15 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gardena-bluetooth: 2.6.0 -> 2.7.0
-Date: Mon, 20 Apr 2026 01:33:44 +0000
-Message-ID: <511546.merged.1776648824@nixpkgs.nixlore.dev>
-In-Reply-To: <511546@nixpkgs.nixlore.dev>
-References: <511546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gss: fix Darwin build by pinning autoconf269
+Date: Mon, 20 Apr 2026 01:46:32 +0000
+Message-ID: <511361.c4277377914@nixpkgs.nixlore.dev>
+In-Reply-To: <511361@nixpkgs.nixlore.dev>
+References: <511361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511546
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511361#issuecomment-4277377914
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 702db8bd1948c4182f08fffa5cf8de2d0a26f361.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511361 --package gss`
+Commit: `627c9c4781c1e96e5aa1dca6560b621e500e9088`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gss
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gss
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gss
