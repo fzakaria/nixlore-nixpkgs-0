@@ -1,40 +1,58 @@
-From: "rafaelrc7" <contact@rafaelrc.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] irpf: 2026-1.0 -> 2026-1.1
-Date: Mon, 20 Apr 2026 21:52:17 +0000
-Message-ID: <511889.patch.23067e84274c@nixpkgs.nixlore.dev>
-In-Reply-To: <511889@nixpkgs.nixlore.dev>
-References: <511889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cryptpad: 2025.9.0 -> 2026.10.0
+Date: Mon, 20 Apr 2026 21:52:39 +0000
+Message-ID: <511890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511889/commits/23067e84274cd3c16d9b4a5c9bb69ce5fed8fcf0
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511890
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/irpf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff : https://github.com/cryptpad/cryptpad/compare/2025.9.0...2026.10.0
 
-diff --git a/pkgs/by-name/ir/irpf/package.nix b/pkgs/by-name/ir/irpf/package.nix
-index 5ff38625381c..9b8d5610f091 100644
---- a/pkgs/by-name/ir/irpf/package.nix
-+++ b/pkgs/by-name/ir/irpf/package.nix
-@@ -17,7 +17,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "irpf";
--  version = "2026-1.0";
-+  version = "2026-1.1";
- 
-   # https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf
-   # Para outros sistemas operacionais -> Multi
-@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     in
-     fetchzip {
-       url = "https://downloadirpf.receita.fazenda.gov.br/irpf/${year}/irpf/arquivos/IRPF${finalAttrs.version}.zip";
--      hash = "sha256-hePdoDbFPOMjdSzsJqZWyFhHX138bMuocwCNpdOEkKA=";
-+      hash = "sha256-/UB8mWB3yaT+mDa3mqGm2ULqDdNcmQu+cHKNdKQa/ug=";
-     };
- 
-   nativeBuildInputs = [
+Changelog :
+- https://github.com/cryptpad/cryptpad/releases/tag/2026.10.0
+- https://github.com/cryptpad/cryptpad/releases/tag/2026.5.1
+- https://github.com/cryptpad/cryptpad/releases/tag/2026.5.0
+- https://github.com/cryptpad/cryptpad/releases/tag/2026.2.2
+- https://github.com/cryptpad/cryptpad/releases/tag/2026.2.1
+- https://github.com/cryptpad/cryptpad/releases/tag/2026.2.0
+
+Fix : https://github.com/NixOS/nixpkgs/issues/510885
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511890
+base-commit: ba87f127ecda71547ec8066ff3d2e2c21856597f
