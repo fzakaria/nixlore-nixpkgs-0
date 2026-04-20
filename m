@@ -1,51 +1,46 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moodle: 5.1.3 -> 5.2.3
-Date: Mon, 20 Apr 2026 14:49:11 +0000
-Message-ID: <511749.c4281841772@nixpkgs.nixlore.dev>
-In-Reply-To: <511749@nixpkgs.nixlore.dev>
-References: <511749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lakefs: add NixOS module
+Date: Mon, 20 Apr 2026 14:51:41 +0000
+Message-ID: <511760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511749#issuecomment-4281841772
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511760
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 511749`
-Commit: [`c2428659dbc0d7616bba78e00f87025dbfaaa247`](https://github.com/NixOS/nixpkgs/commit/c2428659dbc0d7616bba78e00f87025dbfaaa247) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2428659dbc0d7616bba78e00f87025dbfaaa247..pull/511749/head))
-Merge: [`1e47dc9c6f1af218fafdbb268fc1424e67e3188f`](https://github.com/NixOS/nixpkgs/commit/1e47dc9c6f1af218fafdbb268fc1424e67e3188f)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24672368722
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- moodle
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- moodle
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- moodle
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- moodle
+GitHub: https://github.com/NixOS/nixpkgs/pull/511760
+base-commit: 9d642f0bbd45854a59f12d5ad42ef51610a40526
