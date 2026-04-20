@@ -1,20 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nadja-y" <nadja-y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grub: re-install grub on package change
-Date: Mon, 20 Apr 2026 18:13:52 +0000
-Message-ID: <495788.c4283221806@nixpkgs.nixlore.dev>
-In-Reply-To: <495788@nixpkgs.nixlore.dev>
-References: <495788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] todoist-ai: init at 7.11.2
+Date: Mon, 20 Apr 2026 21:56:17 +0000
+Message-ID: <495655.c4284538129@nixpkgs.nixlore.dev>
+In-Reply-To: <495655@nixpkgs.nixlore.dev>
+References: <495655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495788#issuecomment-4283221806
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495655#issuecomment-4284538129
+X-GitHub-Login: nadja-y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to be clear: was this on fresh install?
-
-Do you have a reproducer or some kind of config you can share?
-If something is broken at the bootloader level it needs more than a release note entry.
-
-Edit: weird I got the notification from Notatrieb right now…
+Closing — better served by the existing CLI.
