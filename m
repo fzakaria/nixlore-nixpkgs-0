@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] attyx: 0.3.6 -> 0.3.15
-Date: Mon, 20 Apr 2026 14:38:44 +0000
-Message-ID: <508537.c4281759467@nixpkgs.nixlore.dev>
-In-Reply-To: <508537@nixpkgs.nixlore.dev>
-References: <508537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {percona-server_8_0, percona-xtrabackup_8_0}: drop as it's EOL soon
+Date: Mon, 20 Apr 2026 14:45:20 +0000
+Message-ID: <508412.r4140988137@nixpkgs.nixlore.dev>
+In-Reply-To: <508412@nixpkgs.nixlore.dev>
+References: <508412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508537#issuecomment-4281759467
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508412#pullrequestreview-4140988137
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/problem-of-adding-packages-to-nixpkgs-but-still-not-being-a-maintainer/77140/1
+Reviewed-by: osnyx <osnyx@users.noreply.github.com>
