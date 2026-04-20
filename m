@@ -1,64 +1,47 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.postgresql-types: unbreak, run unit tests
-Date: Mon, 20 Apr 2026 10:17:27 +0000
-Message-ID: <511704.patch.5cddaf9e1dbc@nixpkgs.nixlore.dev>
-In-Reply-To: <511704@nixpkgs.nixlore.dev>
-References: <511704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] portfolio: 0.83.1 -> 0.83.2
+Date: Mon, 20 Apr 2026 10:18:04 +0000
+Message-ID: <511705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511704/commits/5cddaf9e1dbc9cda8d858a58445ce876531860a2
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511705
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-postgresql-types ships a second `integration-tests` suite that requires
-testcontainers-postgresql and Docker; select just `unit-tests` via
-testTargets so Hydra can still run the hspec suite.
+https://github.com/portfolio-performance/portfolio/releases/tag/0.83.2
 
-Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
- pkgs/development/haskell-modules/configuration-nix.nix         | 3 +++
- pkgs/development/haskell-modules/hackage-packages.nix          | 2 --
- 3 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index b0cd127e5fc2..d3a55ec09527 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4988,7 +4988,6 @@ broken-packages:
-   - postgresql-tx-monad-logger # failure in job https://hydra.nixos.org/build/233227034 at 2023-09-02
-   - postgresql-tx-simple # failure in job https://hydra.nixos.org/build/233242850 at 2023-09-02
-   - postgresql-typed-lifted # failure in job https://hydra.nixos.org/build/233215141 at 2023-09-02
--  - postgresql-types # failure in job https://hydra.nixos.org/build/326308328 at 2026-04-12
-   - postgrest-ws # failure in job https://hydra.nixos.org/build/233247807 at 2023-09-02
-   - postie # failure in job https://hydra.nixos.org/build/233259075 at 2023-09-02
-   - postmark-streams # failure in job https://hydra.nixos.org/build/233233210 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 4a08e51644ff..06f3f9204c76 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1477,6 +1477,9 @@ builtins.intersectAttrs super {
-     (dontCheckIf (!pkgs.postgresql.doInstallCheck || !self.testcontainers.doCheck))
-   ];
- 
-+  # integration-tests suite needs docker/testcontainers; run only unit-tests.
-+  postgresql-types = overrideCabal { testTargets = [ "unit-tests" ]; } super.postgresql-types;
-+
-   users-postgresql-simple = lib.pipe super.users-postgresql-simple [
-     (addTestToolDepends [
-       pkgs.postgresql
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index aadc4db8eb79..90b040767a12 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -551480,8 +551480,6 @@ self: {
-       doHaddock = false;
-       description = "Precise PostgreSQL types representation and driver-agnostic codecs";
-       license = lib.meta.getLicenseFromSpdxId "MIT";
--      hydraPlatforms = lib.platforms.none;
--      broken = true;
-     }
-   ) { };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/511705
+base-commit: f3f03a1737db61a53827b81a4688d65f620c6a61
