@@ -1,27 +1,15 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nu_scripts: 0-unstable-2026-04-11 -> 0-unstable-2026-04-18
-Date: Mon, 20 Apr 2026 16:25:57 +0000
-Message-ID: <511698.c4282535600@nixpkgs.nixlore.dev>
-In-Reply-To: <511698@nixpkgs.nixlore.dev>
-References: <511698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livekit: 1.10.1 -> 1.11.0
+Date: Mon, 20 Apr 2026 16:26:20 +0000
+Message-ID: <511785.merged.1776702380@nixpkgs.nixlore.dev>
+In-Reply-To: <511785@nixpkgs.nixlore.dev>
+References: <511785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511698#issuecomment-4282535600
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511785
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 511698`
-Commit: `1f58f0fc4966e8f4422ff01db923ea999a9eaa10`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nu_scripts
+Merged into master as 39d32942e266488ef763601fe4dfd77e6495a8ab.
