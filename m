@@ -1,83 +1,198 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/31] p7zip{,-rar}: swap build with symlinks to _7zz{,-rar}
-Date: Mon, 20 Apr 2026 18:54:10 +0000
-Message-ID: <511832@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/31] p7zip{,-rar}: swap build with symlinks to _7zz{,-rar}
+Date: Mon, 20 Apr 2026 18:54:11 +0000
+Message-ID: <511832.patch.dd1497d8d293@nixpkgs.nixlore.dev>
+In-Reply-To: <511832@nixpkgs.nixlore.dev>
+References: <511832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/dd1497d8d29360eda255f27fe40ed2cebdb908e3
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up to #433137
-
-- **p7zip{,-rar}: swap build with symlinks to _7zz{,-rar}**
-- **p7zip{,-rar}: add release note**
-- **_7zz: add 7z unpack hook to setup-hook**
-- **pianoteq: switch to `_7zz` and auto unpack**
-- **sweethome3d: switch to `_7zz`**
-- **balatro: switch to `_7zz`**
-- **bink-player: switch to `_7zz` and auto unpack**
-- **binwalk: switch to `_7zz`**
-- **briar-desktop: switch to `_7zz`**
-- **dsq: switch to `_7zz`**
-- **exactaudiocopy: switch to `_7zz`**
-- **far2l: switch to `_7zz`**
-- **kinect-audio-setup: switch to `_7zz`**
-- **lightburn: switch to `_7zz` and auto unpack**
-- **losslesscut-bin: switch to `_7zz`**
-- **rounded-mgenplus: switch to `_7zz`**
-- **sabnzbd: switch to `_7zz`**
-- **shanggu-fonts: switch to `_7zz`**
-- **snap7: switch to `fetchurl` and `_7zz` with unpack in build**
-- **svp: switch to `_7zz`**
-- **vk-cli: switch to `_7zz` and auto unpack**
-- **wargus: switch to `_7zz`**
-- **webex: switch to `_7zz` and auto unpack**
-- **win-spice: switch to `_7zz`**
-- **xarchiver: remove `p7zip`**
-- **python314Packages.extractcode-7z: switch to `_7zz`**
-- **python314Packages.patool: switch to `_7zz`**
-- **linuxPackages.ply: switch to `_7zz`**
-- **linuxPackages.prl-tools: switch to `_7zz`**
-
-This is a rebase of some older work around the time of #433137 minus a few changes for dropped packages
-
-I'll leave this as draft to get thoughts and do a full build of changed packages.
-I might also have to shift this to staging depending on the amount of affected packages.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+As part of dropping p7zip we'll symlink to _7zz then migrate
+across dependent packages.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511832
-base-commit: 1b56a8f68bf6608571162f957d5db1187b84876f
+ pkgs/by-name/p7/p7zip/package.nix | 99 +++++++++----------------------
+ pkgs/by-name/p7/p7zip/update.sh   | 47 ---------------
+ 2 files changed, 27 insertions(+), 119 deletions(-)
+ delete mode 100755 pkgs/by-name/p7/p7zip/update.sh
+
+diff --git a/pkgs/by-name/p7/p7zip/package.nix b/pkgs/by-name/p7/p7zip/package.nix
+index 878badaf8445..5385ff6835d7 100644
+--- a/pkgs/by-name/p7/p7zip/package.nix
++++ b/pkgs/by-name/p7/p7zip/package.nix
+@@ -1,67 +1,26 @@
+ {
+   lib,
+-  stdenv,
+-  fetchFromGitHub,
++  stdenvNoCC,
++  linkFarm,
++  _7zz,
+   enableUnfree ? false,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "p7zip";
++let
++  _7zz' = _7zz.override { enableUnfree = enableUnfree; };
++  outBin = linkFarm "p7zip-to-7zz-bin" (
++    lib.forEach [ "7z" "7za" "7zr" ] (name: {
++      inherit name;
++      path = lib.getExe _7zz';
++    })
++  );
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "p7zip-7zz-shim";
+   version = "17.06";
+ 
+-  src = fetchFromGitHub {
+-    owner = "p7zip-project";
+-    repo = "p7zip";
+-    rev = "v${finalAttrs.version}";
+-    sha256 =
+-      {
+-        free = "sha256-NHlacZFal4xMYyFMshibeAw86cS1RXXyXweXKFHQAT8=";
+-        unfree = "sha256-kSJHgnuUxO9DJwSOE1hffp9PfU39V+VE87I3CpeRGiY=";
+-      }
+-      .${if enableUnfree then "unfree" else "free"};
+-    # remove the unRAR related code from the src drv
+-    # > the license requires that you agree to these use restrictions,
+-    # > or you must remove the software (source and binary) from your hard disks
+-    # https://fedoraproject.org/wiki/Licensing:Unrar
+-    postFetch = lib.optionalString (!enableUnfree) ''
+-      rm -r $out/CPP/7zip/Compress/Rar*
+-      find $out -name makefile'*' -exec sed -i '/Rar/d' {} +
+-    '';
+-  };
+-
+-  # Default makefile is full of impurities on Darwin. The patch doesn't hurt Linux so I'm leaving it unconditional
+-  postPatch = ''
+-    sed -i '/CC=\/usr/d' makefile.macosx_llvm_64bits
+-    # Avoid writing timestamps into compressed manpages
+-    # to maintain determinism.
+-    substituteInPlace install.sh --replace 'gzip' 'gzip -n'
+-    chmod +x install.sh
+-
+-    # I think this is a typo and should be CXX? Either way let's kill it
+-    sed -i '/XX=\/usr/d' makefile.macosx_llvm_64bits
+-  ''
+-  + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+-    substituteInPlace makefile.machine \
+-      --replace 'CC=gcc'  'CC=${stdenv.cc.targetPrefix}gcc' \
+-      --replace 'CXX=g++' 'CXX=${stdenv.cc.targetPrefix}g++'
+-  '';
+-
+-  preConfigure = ''
+-    buildFlags=all3
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    cp makefile.macosx_llvm_64bits makefile.machine
+-  '';
+-
+-  enableParallelBuilding = true;
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=c++11-narrowing";
+-
+-  makeFlags = [
+-    "DEST_BIN=${placeholder "out"}/bin"
+-    "DEST_SHARE=${placeholder "lib"}/lib/p7zip"
+-    "DEST_MAN=${placeholder "man"}/share/man"
+-    "DEST_SHARE_DOC=${placeholder "doc"}/share/doc/p7zip"
+-  ];
++  src = null;
++  dontUnpack = true;
+ 
+   outputs = [
+     "out"
+@@ -71,23 +30,19 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   setupHook = ./setup-hook.sh;
+-  passthru.updateScript = ./update.sh;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out $lib $doc $man
++    ln -s ${outBin} $out/bin
++
++    runHook postInstall
++  '';
+ 
+   meta = {
+-    homepage = "https://github.com/p7zip-project/p7zip";
+-    description = "New p7zip fork with additional codecs and improvements (forked from https://sourceforge.net/projects/p7zip/)";
+-    license =
+-      with lib.licenses;
+-      # p7zip code is largely lgpl2Plus
+-      # CPP/7zip/Compress/LzfseDecoder.cpp is bsd3
+-      [
+-        lgpl2Plus # and
+-        bsd3
+-      ]
+-      ++
+-        # and CPP/7zip/Compress/Rar* are unfree with the unRAR license restriction
+-        # the unRAR compression code is disabled by default
+-        lib.optionals enableUnfree [ unfree ];
++    inherit (_7zz'.meta) homepage license;
++    description = "Symlinks to the _7zz package to maintain compatibility";
+     maintainers = with lib.maintainers; [
+       raskin
+       jk
+diff --git a/pkgs/by-name/p7/p7zip/update.sh b/pkgs/by-name/p7/p7zip/update.sh
+deleted file mode 100755
+index 9ba67894b806..000000000000
+--- a/pkgs/by-name/p7/p7zip/update.sh
++++ /dev/null
+@@ -1,47 +0,0 @@
+-#! /usr/bin/env nix-shell
+-#! nix-shell -i bash -p coreutils gnused curl jq
+-set -euo pipefail
+-cd "$(dirname "${BASH_SOURCE[0]}")"
+-
+-DRV_DIR="$PWD"
+-
+-OLD_VERSION="$(sed -nE 's/\s*version = "(.*)".*/\1/p' ./default.nix)"
+-
+-NEW_VERSION="$(curl https://api.github.com/repos/p7zip-project/p7zip/releases/latest | jq .tag_name -r | tr -d 'v')"
+-
+-echo "comparing versions $OLD_VERSION => $NEW_VERSION"
+-if [[ "$OLD_VERSION" == "$NEW_VERSION" ]]; then
+-    echo "Already up to date! Doing nothing"
+-    exit 0
+-fi
+-
+-NIXPKGS_ROOT="$(realpath "$DRV_DIR/../../../..")"
+-
+-echo "getting free source hash"
+-OLD_FREE_HASH="$(nix-instantiate --eval --strict -E "with import $NIXPKGS_ROOT {}; p7zip.src.drvAttrs.outputHash" | tr -d '"')"
+-echo "getting unfree source hash"
+-OLD_UNFREE_HASH="$(nix-instantiate --eval --strict -E "with import $NIXPKGS_ROOT {}; (p7zip.override { enableUnfree = true; }).src.drvAttrs.outputHash" | tr -d '"')"
+-
+-
+-NEW_FREE_HASH=$(nix-prefetch -f "$NIXPKGS_ROOT" -E "p7zip.src" --rev "v$NEW_VERSION")
+-
+-NEW_UNFREE_OUT=$(nix-prefetch -f "$NIXPKGS_ROOT" -E "(p7zip.override { enableUnfree = true; }).src" --rev "v$NEW_VERSION" --output raw --print-path)
+-# first line of raw output is the hash
+-NEW_UNFREE_HASH="$(echo "$NEW_UNFREE_OUT" | sed -n 1p)"
+-# second line of raw output is the src path
+-NEW_UNFREE_SRC="$(echo "$NEW_UNFREE_OUT" | sed -n 2p)"
+-# make sure to nuke the unfree src from the updater's machine
+-# > the license requires that you agree to these use restrictions, or you must remove the software (source and binary) from your hard disks
+-# https://fedoraproject.org/wiki/Licensing:Unrar
+-nix-store --delete "$NEW_UNFREE_SRC"
+-
+-
+-echo "updating version"
+-sed -i "s/version = \"$OLD_VERSION\";/version = \"$NEW_VERSION\";/" "$DRV_DIR/default.nix"
+-
+-echo "updating free hash"
+-sed -i "s@free = \"$OLD_FREE_HASH\";@free = \"$NEW_FREE_HASH\";@" "$DRV_DIR/default.nix"
+-echo "updating unfree hash"
+-sed -i "s@unfree = \"$OLD_UNFREE_HASH\";@unfree = \"$NEW_UNFREE_HASH\";@" "$DRV_DIR/default.nix"
+-
+-echo "done"
