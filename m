@@ -1,53 +1,48 @@
-From: "abueide" <abueide@users.noreply.github.com>
+From: "Andrea Bueide" <abueide@twilio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] androidenv: fix platform-tools 37.0.0 darwin hash mismatch
-Date: Mon, 20 Apr 2026 20:08:37 +0000
-Message-ID: <511856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] androidenv: fix platform-tools 37.0.0 darwin hash and size mismatch
+Date: Mon, 20 Apr 2026 20:08:38 +0000
+Message-ID: <511856.patch.fe29e485b793@nixpkgs.nixlore.dev>
+In-Reply-To: <511856@nixpkgs.nixlore.dev>
+References: <511856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511856/commits/fe29e485b793a825f362ac78377922520c9bc744
 X-GitHub-Login: abueide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+Google updated platform-tools_r37.0.0-darwin.zip on their servers without
+changing the version number, causing hash mismatch errors on macOS.
 
-Fixes hash mismatch error for `platform-tools_r37.0.0-darwin.zip` on macOS.
+Updated using ./update.rb script:
+- Old hash: ff8facde137e57994112672a0d0f411a3ca7b201
+- New hash: 8c4c926d0ca192376b2a04b0318484724319e67c
+- Old size: 16442198
+- New size: 16442240
 
-Google updated the platform-tools file on their servers without changing the version number or URL, causing Nix builds to fail with:
+This is a recurring issue with Android SDK where Google updates files at
+stable URLs. Similar fixes: #317057, #391715, #507124
 
-```
-error: hash mismatch in fixed-output derivation
-         specified: sha1-/4+s3hN+V5lBEmcqDQ9BGjynsgE=
-            got:    sha1-jEySbQyhkjdrKgSwMYSEckMZ5nw=
-```
+Fixes build failure on aarch64-darwin and x86_64-darwin.
 
-## Changes
-
-- Updated SHA1 hash in `pkgs/development/mobile/androidenv/repo.json`
-- Old hash: `ff8facde137e57994112672a0d0f411a3ca7b201`
-- New hash: `8c4c926d0ca192376b2a04b0318484724319e67c`
-
-## Verification
-
-Downloaded the file and verified the hash:
-```bash
-$ curl -L https://dl.google.com/android/repository/platform-tools_r37.0.0-darwin.zip -o platform-tools_r37.0.0-darwin.zip
-$ shasum platform-tools_r37.0.0-darwin.zip
-8c4c926d0ca192376b2a04b0318484724319e67c  platform-tools_r37.0.0-darwin.zip
-```
-
-Tested with:
-```bash
-nix build .#androidenv.androidPkgs.androidsdk
-```
-
-## Context
-
-This is a recurring issue with Android SDK packages where Google updates files at stable URLs. Similar fixes: #317057, #391715, #507124
-
-Affects: `aarch64-darwin`, `x86_64-darwin`
-
+Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511856
-base-commit: ec5b0e029b00e5069bfd626bdfe0a7bc12e527b6
+ pkgs/development/mobile/androidenv/repo.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/mobile/androidenv/repo.json b/pkgs/development/mobile/androidenv/repo.json
+index 58a1311e91de..492b6d40bc26 100644
+--- a/pkgs/development/mobile/androidenv/repo.json
++++ b/pkgs/development/mobile/androidenv/repo.json
+@@ -27683,8 +27683,8 @@
+           {
+             "arch": "all",
+             "os": "macosx",
+-            "sha1": "ff8facde137e57994112672a0d0f411a3ca7b201",
+-            "size": 16442198,
++            "sha1": "8c4c926d0ca192376b2a04b0318484724319e67c",
++            "size": 16442240,
+             "url": "https://dl.google.com/android/repository/platform-tools_r37.0.0-darwin.zip"
+           },
+           {
