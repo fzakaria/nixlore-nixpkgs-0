@@ -1,42 +1,54 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.mediafile: 0.16.0 -> 0.16.2
-Date: Mon, 20 Apr 2026 06:47:16 +0000
-Message-ID: <511663.patch.3eae111e1d43@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.beets: 2.9.0 -> 2.10.0
+Date: Mon, 20 Apr 2026 06:47:17 +0000
+Message-ID: <511663.patch.aa935fab4930@nixpkgs.nixlore.dev>
 In-Reply-To: <511663@nixpkgs.nixlore.dev>
 References: <511663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511663/commits/3eae111e1d430af0ad7ef99571f93aa1823a1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511663/commits/aa935fab4930a3401122f218e23e84379eb4d262
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/beetbox/mediafile/compare/v0.16.0...v0.16.2
-
-Changelog: https://github.com/beetbox/mediafile/releases/tag/v0.16.2
+Diff: https://github.com/beetbox/beets/compare/v2.9.0...v2.10.0
 ---
- pkgs/development/python-modules/mediafile/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/beets/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mediafile/default.nix b/pkgs/development/python-modules/mediafile/default.nix
-index 480141933fc0..97eb19629750 100644
---- a/pkgs/development/python-modules/mediafile/default.nix
-+++ b/pkgs/development/python-modules/mediafile/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
+index 37f7ee3783cb..de4f49c186ff 100644
+--- a/pkgs/development/python-modules/beets/default.nix
++++ b/pkgs/development/python-modules/beets/default.nix
+@@ -90,6 +90,7 @@
+   # tests
+   pytestCheckHook,
+   pytest-cov-stub,
++  pytest-factoryboy,
+   pytest-flask,
+   mock,
+   rarfile,
+@@ -112,12 +113,12 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "mediafile";
--  version = "0.16.0";
-+  version = "0.16.2";
-   pyproject = true;
- 
+   pname = "beets";
+-  version = "2.9.0";
++  version = "2.10.0";
    src = fetchFromGitHub {
      owner = "beetbox";
-     repo = "mediafile";
+     repo = "beets";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-GKEm2LKR3F9uy3FdhvpLPE9Auca8+40Zp53yaLk45XE=";
-+    hash = "sha256-H7WVA5JF6bmKCLV0siGt8Jp+WE1q8z4aQrugOUW06K0=";
+-    hash = "sha256-dJhWKZwhKXyFQVO9xt2v/NSa7bSg0e78zga/t9dlTyE=";
++    hash = "sha256-DbZV8n+2nbILLIi7niXohcIynwza+w5LVo/jy4wmTbw=";
    };
+   pyproject = true;
  
-   build-system = [ poetry-core ];
+@@ -181,6 +182,7 @@ buildPythonPackage (finalAttrs: {
+     ffmpeg
+     pytestCheckHook
+     pytest-cov-stub
++    pytest-factoryboy
+     pytest-flask
+     mock
+     rarfile
