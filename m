@@ -1,36 +1,47 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/31] _7zz: add 7z unpack hook to setup-hook
-Date: Mon, 20 Apr 2026 18:54:13 +0000
-Message-ID: <511832.patch.8a8c5e53c4ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/31] pianoteq: switch to `_7zz` and auto unpack
+Date: Mon, 20 Apr 2026 18:54:14 +0000
+Message-ID: <511832.patch.d194d5e8314d@nixpkgs.nixlore.dev>
 In-Reply-To: <511832@nixpkgs.nixlore.dev>
 References: <511832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/8a8c5e53c4cab6060266a6ec01837ee0b3683039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/d194d5e8314dc9ce0c762b39245bad0d9cbb289e
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/_7/_7zz/setup-hook.sh | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/pianoteq/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/_7/_7zz/setup-hook.sh b/pkgs/by-name/_7/_7zz/setup-hook.sh
-index 97f2cc8a7694..c0d393795659 100644
---- a/pkgs/by-name/_7/_7zz/setup-hook.sh
-+++ b/pkgs/by-name/_7/_7zz/setup-hook.sh
-@@ -1,4 +1,12 @@
--unpackCmdHooks+=(_tryUnpackDmg)
-+unpackCmdHooks+=(_tryUnpack7z _tryUnpackDmg)
-+_tryUnpack7z() {
-+    if ! [[ "$curSrc" =~ \.7z$ ]]; then return 1; fi
-+    # silence ouput and progress logging via -bs and -bd
-+    # can not restrict extract to $NIX_BUILD_CORES
-+    # https://sourceforge.net/p/sevenzip/discussion/45797/thread/7d1b080ceb/
-+    7zz x "$curSrc" -y -bso0 -bd
-+}
-+
- _tryUnpackDmg() {
-     if ! [[ "$curSrc" =~ \.dmg$ ]]; then return 1; fi
-     7zz x "$curSrc"
+diff --git a/pkgs/applications/audio/pianoteq/default.nix b/pkgs/applications/audio/pianoteq/default.nix
+index 7778fed0e1c2..cb3c157bbbab 100644
+--- a/pkgs/applications/audio/pianoteq/default.nix
++++ b/pkgs/applications/audio/pianoteq/default.nix
+@@ -12,7 +12,7 @@
+   librsvg,
+   makeDesktopItem,
+   makeWrapper,
+-  p7zip,
++  _7zz,
+   writeShellScript,
+ }:
+ let
+@@ -46,11 +46,12 @@ let
+ 
+       pname = "pianoteq-${name}";
+ 
+-      unpackPhase = ''
+-        ${p7zip}/bin/7z x $src
+-      '';
++      # preserve same behavior as previous manual unpack to the current dir
++      # and avoid automatic move to extracted subdir
++      sourceRoot = ".";
+ 
+       nativeBuildInputs = [
++        _7zz
+         autoPatchelfHook
+         copyDesktopItems
+         makeWrapper
