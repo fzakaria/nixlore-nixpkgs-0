@@ -1,17 +1,22 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "fred21O4" <fred21O4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: fetch distros at build time
-Date: Mon, 20 Apr 2026 00:10:11 +0000
-Message-ID: <507728.c4277140070@nixpkgs.nixlore.dev>
-In-Reply-To: <507728@nixpkgs.nixlore.dev>
-References: <507728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: don't use hardcoded /sbin/resolvconf in udhcpc default.script
+Date: Mon, 20 Apr 2026 00:20:19 +0000
+Message-ID: <507760.rc3107748225@nixpkgs.nixlore.dev>
+In-Reply-To: <507760.rc3104831250@nixpkgs.nixlore.dev>
+References: <507760@nixpkgs.nixlore.dev> <507760.rc3104831250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507728#issuecomment-4277140070
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507760#discussion_r3107748225
+X-GitHub-Login: fred21O4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure if related but openasar recently added some stuff relating to 2 options `USE_RUST_BSPATCH` and `USE_NEW_UPDATER`, are those helpful in any way? https://github.com/GooseMod/OpenAsar/commit/7809a0d35d5891e83ff563643e6610cf28e4f235
+> diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+> @@ -167,6 +167,7 @@ stdenv.mkDerivation rec {
+>      1 a busybox() { '$out'/bin/busybox "$@"; }\
+>      logger() { '$out'/bin/logger "$@"; }\
+>      ' ${debianDispatcherScript} > ${outDispatchPath}
+> +    sed -i 's|/sbin/resolvconf|"$(busybox which resolvconf)"|g' ${outDispatchPath}
 
-We already modify discord settings.json by default to block updates. If these are useful we can extend it further to also mess with those.
+in the script it does ```if [ -x /sbin/resolvconf ]; then ...``` which checks that the file exists so it needs to be a path to the binary.
