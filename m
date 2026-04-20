@@ -1,23 +1,27 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_20: mark as insecure
-Date: Mon, 20 Apr 2026 20:10:34 +0000
-Message-ID: <511784.rc3113381718@nixpkgs.nixlore.dev>
-In-Reply-To: <511784.rc3112335668@nixpkgs.nixlore.dev>
-References: <511784@nixpkgs.nixlore.dev> <511784.rc3112335668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/parse.nix: Fail on warning
+Date: Mon, 20 Apr 2026 20:12:26 +0000
+Message-ID: <511836.rc3113391503@nixpkgs.nixlore.dev>
+In-Reply-To: <511836.rc3113096302@nixpkgs.nixlore.dev>
+References: <511836@nixpkgs.nixlore.dev> <511836.rc3113096302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511784#discussion_r3113381718
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511836#discussion_r3113391503
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -359,7 +359,7 @@ It is highly recommended to use a pinned version of pnpm (i.e., `pnpm_9` or `pnp
->  +let
->  +  # Optionally override pnpm to use a custom nodejs version
->  +  # Make sure that the same nodejs version is referenced in nativeBuildInputs
-> -+  # pnpm = pnpm_10.override { nodejs = nodejs_20; };
-> ++  # pnpm = pnpm_10.override { nodejs = nodejs-slim_22; };
+> diff --git a/ci/parse.nix b/ci/parse.nix
+> @@ -28,7 +28,15 @@ runCommand "nix-parse-${nix.name}"
+> [...]
+> +
+> +    find . -type f -iname '*.nix' | xargs -P $(nproc) nix-instantiate --parse 2>&1 >/dev/null | {
+> +      # We also check for any (deprecation) warnings printed in stdout because otherwise there is no chance at keeping
+> +      # Nixpkgs free of them
+> +      if grep "warning"; then
+> +        echo "Failing due to warnings in stderr" >&2
+> +        exit 1
+> +      fi
 
-It's an example, and I assume most pnpm projects don't need npm
+Good enough for me, thanks for checking!
