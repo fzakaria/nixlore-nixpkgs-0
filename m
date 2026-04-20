@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] source2viewer-cli: init at 19.1
-Date: Mon, 20 Apr 2026 15:14:51 +0000
-Message-ID: <511613.rc3111704680@nixpkgs.nixlore.dev>
-In-Reply-To: <511613.patch.f01f0cf936ed@nixpkgs.nixlore.dev>
-References: <511613@nixpkgs.nixlore.dev> <511613.patch.f01f0cf936ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planify: 4.18.3 -> 4.19.0
+Date: Mon, 20 Apr 2026 15:15:04 +0000
+Message-ID: <511757.merged.1776698104@nixpkgs.nixlore.dev>
+In-Reply-To: <511757@nixpkgs.nixlore.dev>
+References: <511757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511613#discussion_r3111704680
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511757
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/source2viewer-cli/package.nix b/pkgs/by-name/so/source2viewer-cli/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  projectFile = "CLI/CLI.csproj";
-> +  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-> +  dotnet-runtime = dotnetCorePackages.runtime_10_0;
-> +  nugetDeps = ./deps.json;
-> +
-> +  executables = [ "Source2Viewer-CLI" ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-
-How confident are you, that nix-update will update your `deps.json`?
+Merged into master as 5ce410fbba421fab0d7f3e139a99474a70bf33aa.
