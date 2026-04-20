@@ -1,46 +1,45 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "rafaelrc7" <contact@rafaelrc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] irpf: 2026-1.0 -> 2026-1.1
-Date: Mon, 20 Apr 2026 21:52:15 +0000
-Message-ID: <511889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] irpf: Remove unnecessary internal file version
+Date: Mon, 20 Apr 2026 21:52:16 +0000
+Message-ID: <511889.patch.ae6d6010b45a@nixpkgs.nixlore.dev>
+In-Reply-To: <511889@nixpkgs.nixlore.dev>
+References: <511889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511889/commits/ae6d6010b45aa3c9957c688858c83924b2eead38
 X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Starting in 2026, the upstream package started to include a version in
+the pgd-updater file name. At first I chose to track this version in an
+internal variable. However, I believe this is not necessary, and it is
+simple just to copy the file using a wildcard.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511889
-base-commit: 4d3b60c1c2596c5152cf5ebec2c5621e4669389b
+ pkgs/by-name/ir/irpf/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ir/irpf/package.nix b/pkgs/by-name/ir/irpf/package.nix
+index 404798b5bb71..5ff38625381c 100644
+--- a/pkgs/by-name/ir/irpf/package.nix
++++ b/pkgs/by-name/ir/irpf/package.nix
+@@ -14,9 +14,6 @@
+ let
+   # The officially recommended version is Java 17
+   java = jdk17;
+-
+-  # It's not clear yet if this version follows the app version, further updates will probably solve this question
+-  pgd-updater-version = "1.0.0";
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "irpf";
+@@ -59,7 +56,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     cp --no-preserve=mode -r help lib lib-modulos "$BASEDIR"
+ 
+-    install -Dm644 irpf.jar Leia-me.htm offline.png online.png pgd-updater-${pgd-updater-version}.jar "$BASEDIR"
++    install -Dm644 irpf.jar Leia-me.htm offline.png online.png pgd-updater-*.*.*.jar "$BASEDIR"
+ 
+     # make xdg-open overrideable at runtime
+     makeWrapper ${lib.getExe java} $out/bin/irpf \
