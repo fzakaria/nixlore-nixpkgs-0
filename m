@@ -1,13 +1,13 @@
-From: "Inarizxc" <Inarizxc@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lsv: init at 0.1.15
-Date: Mon, 20 Apr 2026 13:53:39 +0000
-Message-ID: <498803.rc3111160536@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 13:59:43 +0000
+Message-ID: <498803.rc3111202901@nixpkgs.nixlore.dev>
 In-Reply-To: <498803.rc3110244502@nixpkgs.nixlore.dev>
 References: <498803@nixpkgs.nixlore.dev> <498803.rc3110244502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498803#discussion_r3111160536
-X-GitHub-Login: Inarizxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498803#discussion_r3111202901
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  cargoHash = "sha256-o2LLUTijzCqlyoKrO+Fv6m7DneTnm+BnA8Q943Oo37E=";
 > +
 
-Do I need to add `nix-update-script` to the parameters?
+Yes, of course
