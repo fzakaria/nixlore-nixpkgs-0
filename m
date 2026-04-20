@@ -1,56 +1,219 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {androidenv,android-studio}: ANDROID_SDK_ROOT -> ANDROID_HOME
-Date: Mon, 20 Apr 2026 00:34:52 +0000
-Message-ID: <511602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] androidenv: ANDROID_SDK_ROOT -> ANDROID_HOME
+Date: Mon, 20 Apr 2026 00:34:53 +0000
+Message-ID: <511602.patch.9c2f0302bff7@nixpkgs.nixlore.dev>
+In-Reply-To: <511602@nixpkgs.nixlore.dev>
+References: <511602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511602/commits/9c2f0302bff708bac4f97218eb6714ea2d97354e
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per [here](https://developer.android.com/tools/variables):
-
->  Sets the path to the SDK installation directory. Once set, the value does not typically change and can be shared by multiple users on the same machine. ANDROID_SDK_ROOT, which also points to the SDK installation directory, is deprecated. If you continue to use it, Android Studio and the Android Gradle plugin will check that the old and new variables are consistent.
-
-Update uses to export both of them to the same value but prefer the new one. The other way around was a decision Google made that they eventually walked back, which is why we had the old new way in nixpkgs.
-
-Fixes #448975
-
-Tested with androidenv.test-suite.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Change the 'primary' env var to ANDROID_HOME.
+Always export ANDROID_SDK_ROOT for compatibility.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511602
-base-commit: 9fcf76718e340de76ab3726e26da4635e62487b3
+ doc/languages-frameworks/android.section.md   |  2 +-
+ .../mobile/androidenv/cmdline-tools.nix       | 24 ++++++++++---------
+ .../androidenv/compose-android-packages.nix   |  2 +-
+ .../mobile/androidenv/emulate-app.nix         |  8 ++++---
+ .../mobile/androidenv/examples/shell-ifd.nix  |  5 ++--
+ .../examples/shell-with-emulator.nix          |  7 +++---
+ .../examples/shell-without-emulator.nix       |  5 ++--
+ .../mobile/androidenv/examples/shell.nix      | 11 ++++-----
+ 8 files changed, 32 insertions(+), 32 deletions(-)
+
+diff --git a/doc/languages-frameworks/android.section.md b/doc/languages-frameworks/android.section.md
+index 63d940279662..316264ba0c1f 100644
+--- a/doc/languages-frameworks/android.section.md
++++ b/doc/languages-frameworks/android.section.md
+@@ -27,7 +27,7 @@ Alternatively, you can pass composeAndroidPackages to the `withSdk` passthrough:
+ }
+ ```
+ 
+-These will export `ANDROID_SDK_ROOT` and `ANDROID_NDK_ROOT` to the SDK and NDK directories
++These will export `ANDROID_HOME` and `ANDROID_NDK_ROOT` to the SDK and NDK directories
+ in the specified Android build environment.
+ 
+ ## Deploying an Android SDK installation with plugins {#deploying-an-android-sdk-installation-with-plugins}
+diff --git a/pkgs/development/mobile/androidenv/cmdline-tools.nix b/pkgs/development/mobile/androidenv/cmdline-tools.nix
+index 3b561c64452b..77c064ac4f59 100644
+--- a/pkgs/development/mobile/androidenv/cmdline-tools.nix
++++ b/pkgs/development/mobile/androidenv/cmdline-tools.nix
+@@ -27,25 +27,27 @@ deployAndroidPackage {
+     ''}
+ 
+     # Strip double dots from the root path
+-    export ANDROID_SDK_ROOT="$out/libexec/android-sdk"
+-
+-    # Wrap all scripts that require JAVA_HOME
+-    find $ANDROID_SDK_ROOT/${package.path}/bin -maxdepth 1 -type f -executable | while read program; do
+-      if grep -q "JAVA_HOME" $program; then
+-        wrapProgram $program  --prefix PATH : ${pkgs.jdk17}/bin \
+-          --prefix ANDROID_SDK_ROOT : $ANDROID_SDK_ROOT
++    export ANDROID_HOME="$out/libexec/android-sdk"
++
++    # Wrap all scripts that require JAVA_HOME.
++    # Use ANDROID_SDK_ROOT as legacy compatibility but the "correct" way is ANDROID_HOME nowadays (2026+).
++    find "$ANDROID_HOME/${package.path}/bin" -maxdepth 1 -type f -executable | while read program; do
++      if grep -q "JAVA_HOME" "$program"; then
++        wrapProgram "$program"  --prefix PATH : ${pkgs.jdk17}/bin \
++          --prefix ANDROID_HOME : "$ANDROID_HOME" \
++          --prefix ANDROID_SDK_ROOT : "$ANDROID_HOME"
+       fi
+     done
+ 
+     # Wrap sdkmanager script
+-    wrapProgram $ANDROID_SDK_ROOT/${package.path}/bin/sdkmanager \
++    wrapProgram "$ANDROID_HOME/${package.path}/bin/sdkmanager" \
+       --prefix PATH : ${lib.makeBinPath [ pkgs.jdk17 ]} \
+-      --add-flags "--sdk_root=$ANDROID_SDK_ROOT"
++      --add-flags "--sdk_root=$ANDROID_HOME"
+ 
+     # Patch all script shebangs
+-    patchShebangs $ANDROID_SDK_ROOT/${package.path}/bin
++    patchShebangs "$ANDROID_HOME/${package.path}/bin"
+ 
+-    cd $ANDROID_SDK_ROOT
++    cd "$ANDROID_HOME"
+     ${postInstall}
+   '';
+ 
+diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+index 1b735da0b2b6..7a92939e33fb 100644
+--- a/pkgs/development/mobile/androidenv/compose-android-packages.nix
++++ b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+@@ -798,7 +798,7 @@ lib.recurseIntoAttrs rec {
+             done
+           ''}
+ 
+-          find $ANDROID_SDK_ROOT/${cmdline-tools-package.path}/bin -type f -executable | while read i; do
++          find "$ANDROID_HOME/${cmdline-tools-package.path}/bin" -type f -executable | while read i; do
+               ln -s $i $out/bin
+           done
+ 
+diff --git a/pkgs/development/mobile/androidenv/emulate-app.nix b/pkgs/development/mobile/androidenv/emulate-app.nix
+index 9b52a3ff0940..53eb5d04691b 100644
+--- a/pkgs/development/mobile/androidenv/emulate-app.nix
++++ b/pkgs/development/mobile/androidenv/emulate-app.nix
+@@ -87,8 +87,10 @@ stdenv.mkDerivation {
+         ''
+     }
+ 
+-    # We need to specify the location of the Android SDK root folder
+-    export ANDROID_SDK_ROOT=${sdk}/libexec/android-sdk
++    # We need to specify the location of the Android SDK root folder.
++    # Still export ANDROID_SDK_ROOT for legacy compatibility.
++    export ANDROID_HOME=${sdk}/libexec/android-sdk
++    export ANDROID_SDK_ROOT="$ANDROID_HOME"
+ 
+     ${lib.optionalString (androidAvdFlags != null) ''
+       # If NIX_ANDROID_AVD_FLAGS is empty
+@@ -146,7 +148,7 @@ stdenv.mkDerivation {
+ 
+     # Launch the emulator
+     echo "\nLaunch the emulator"
+-    $ANDROID_SDK_ROOT/emulator/emulator -avd ${deviceName} -no-boot-anim -port $port $NIX_ANDROID_EMULATOR_FLAGS &
++    "$ANDROID_HOME/emulator/emulator" -avd ${deviceName} -no-boot-anim -port $port $NIX_ANDROID_EMULATOR_FLAGS &
+ 
+     # Wait until the device has completely booted
+     echo "Waiting until the emulator has booted the ${deviceName} and the package manager is ready..." >&2
+diff --git a/pkgs/development/mobile/androidenv/examples/shell-ifd.nix b/pkgs/development/mobile/androidenv/examples/shell-ifd.nix
+index 254bc6112311..3024fa43f7ad 100644
+--- a/pkgs/development/mobile/androidenv/examples/shell-ifd.nix
++++ b/pkgs/development/mobile/androidenv/examples/shell-ifd.nix
+@@ -47,14 +47,13 @@ pkgs.mkShell {
+   LC_ALL = "C.UTF-8";
+   JAVA_HOME = jdk.home;
+ 
+-  # Note: ANDROID_HOME is deprecated. Use ANDROID_SDK_ROOT.
+-  ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
++  ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
+ 
+   shellHook = ''
+     # Write out local.properties for Android Studio.
+     cat <<EOF > local.properties
+     # This file was automatically generated by nix-shell.
+-    sdk.dir=$ANDROID_SDK_ROOT
++    sdk.dir=$ANDROID_HOME
+     EOF
+   '';
+ }
+diff --git a/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix b/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix
+index 43d815004c50..2cf08f55027f 100644
+--- a/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix
++++ b/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix
+@@ -97,15 +97,14 @@ pkgs.mkShell rec {
+   LC_ALL = "C.UTF-8";
+   JAVA_HOME = jdk.home;
+ 
+-  # Note: ANDROID_HOME is deprecated. Use ANDROID_SDK_ROOT.
+-  ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
+-  ANDROID_NDK_ROOT = "${ANDROID_SDK_ROOT}/ndk-bundle";
++  ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
++  ANDROID_NDK_ROOT = "${ANDROID_HOME}/ndk-bundle";
+ 
+   shellHook = ''
+     # Write out local.properties for Android Studio.
+     cat <<EOF > local.properties
+     # This file was automatically generated by nix-shell.
+-    sdk.dir=$ANDROID_SDK_ROOT
++    sdk.dir=$ANDROID_HOME
+     ndk.dir=$ANDROID_NDK_ROOT
+     EOF
+   '';
+diff --git a/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix b/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix
+index 353379aca50f..61a2ab103fa2 100644
+--- a/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix
++++ b/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix
+@@ -95,14 +95,13 @@ pkgs.mkShell {
+   LC_ALL = "C.UTF-8";
+   JAVA_HOME = jdk.home;
+ 
+-  # Note: ANDROID_HOME is deprecated. Use ANDROID_SDK_ROOT.
+-  ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
++  ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
+ 
+   shellHook = ''
+     # Write out local.properties for Android Studio.
+     cat <<EOF > local.properties
+     # This file was automatically generated by nix-shell.
+-    sdk.dir=$ANDROID_SDK_ROOT
++    sdk.dir=$ANDROID_HOME
+     EOF
+   '';
+ 
+diff --git a/pkgs/development/mobile/androidenv/examples/shell.nix b/pkgs/development/mobile/androidenv/examples/shell.nix
+index 276867ae2bcd..036a7df3655e 100644
+--- a/pkgs/development/mobile/androidenv/examples/shell.nix
++++ b/pkgs/development/mobile/androidenv/examples/shell.nix
+@@ -131,22 +131,21 @@ pkgs.mkShell rec {
+   LC_ALL = "C.UTF-8";
+   JAVA_HOME = jdk.home;
+ 
+-  # Note: ANDROID_HOME is deprecated. Use ANDROID_SDK_ROOT.
+-  ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
+-  ANDROID_NDK_ROOT = "${ANDROID_SDK_ROOT}/ndk-bundle";
++  ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
++  ANDROID_NDK_ROOT = "${ANDROID_HOME}/ndk-bundle";
+ 
+   shellHook = ''
+     # Ensures that we don't have to use a FHS env by using the nix store's aapt2.
+-    export GRADLE_OPTS="-Dorg.gradle.project.android.aapt2FromMavenOverride=$(echo "$ANDROID_SDK_ROOT/build-tools/"*"/aapt2")"
++    export GRADLE_OPTS="-Dorg.gradle.project.android.aapt2FromMavenOverride=$(echo "$ANDROID_HOME/build-tools/"*"/aapt2")"
+ 
+     # Add cmake to the path.
+-    cmake_root="$(echo "$ANDROID_SDK_ROOT/cmake/"*/)"
++    cmake_root="$(echo "$ANDROID_HOME/cmake/"*/)"
+     export PATH="$cmake_root/bin:$PATH"
+ 
+     # Write out local.properties for Android Studio.
+     cat <<EOF > local.properties
+     # This file was automatically generated by nix-shell.
+-    sdk.dir=$ANDROID_SDK_ROOT
++    sdk.dir=$ANDROID_HOME
+     ndk.dir=$ANDROID_NDK_ROOT
+     cmake.dir=$cmake_root
+     EOF
