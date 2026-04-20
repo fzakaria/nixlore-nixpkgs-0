@@ -1,27 +1,27 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] matrix-continuwuity: 0.5.6 -> 0.5.7
-Date: Mon, 20 Apr 2026 16:37:35 +0000
-Message-ID: <510990.rc3112230380@nixpkgs.nixlore.dev>
-In-Reply-To: <510990.rc3103943782@nixpkgs.nixlore.dev>
-References: <510990@nixpkgs.nixlore.dev> <510990.rc3103943782@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 17:09:53 +0000
+Message-ID: <510990.c4282807017@nixpkgs.nixlore.dev>
+In-Reply-To: <510990@nixpkgs.nixlore.dev>
+References: <510990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510990#discussion_r3112230380
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510990#issuecomment-4282807017
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-> @@ -23,47 +23,22 @@ let
-> [...]
-> -              (lib.cmakeBool "WITH_CORE_TOOLS" false)
-> -              # we dont need to build rocksdb tests
-> -              (lib.cmakeBool "WITH_TESTS" false)
-> -              # we use rust-rocksdb via C interface and dont need C++ RTTI
-> -              (lib.cmakeBool "USE_RTTI" false)
-> -              (lib.cmakeBool "WITH_TRACE_TOOLS" false)
-> -            ];
->            outputs = [ "out" ];
+## `nixpkgs-review` result
 
-We definitely don't do that upstream, but I guess if its needed here keep it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510990`
+Commit: `2551cbd83adfd42cc0837d535b028285ba7c37bc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- matrix-continuwuity
