@@ -1,57 +1,49 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/31] vk-cli: switch to `_7zz` and auto unpack
-Date: Mon, 20 Apr 2026 18:54:31 +0000
-Message-ID: <511832.patch.b1d93b1da7cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/31] wargus: switch to `_7zz`
+Date: Mon, 20 Apr 2026 18:54:32 +0000
+Message-ID: <511832.patch.ea9f373e851b@nixpkgs.nixlore.dev>
 In-Reply-To: <511832@nixpkgs.nixlore.dev>
 References: <511832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/b1d93b1da7cc91cfdb6cc4d4c7ece4f2b3c22b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/ea9f373e851b766f7260a54de5270aae3b90f359
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vk/vk-cli/package.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/by-name/wa/wargus/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/vk/vk-cli/package.nix b/pkgs/by-name/vk/vk-cli/package.nix
-index 9815883b5418..8806e96e67a6 100644
---- a/pkgs/by-name/vk/vk-cli/package.nix
-+++ b/pkgs/by-name/vk/vk-cli/package.nix
-@@ -3,7 +3,7 @@
-   lib,
-   fetchurl,
-   curl,
+diff --git a/pkgs/by-name/wa/wargus/package.nix b/pkgs/by-name/wa/wargus/package.nix
+index 3119d1b833d2..aec9b366d3a7 100644
+--- a/pkgs/by-name/wa/wargus/package.nix
++++ b/pkgs/by-name/wa/wargus/package.nix
+@@ -8,7 +8,7 @@
+   runCommand,
+   unzip,
+   bchunk,
 -  p7zip,
 +  _7zz,
-   glibc,
-   ncurses,
-   openssl,
-@@ -18,8 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-Y40oLjddunrd7ZF1JbCcgjSCn8jFTubq69jhAVxInXw=";
-   };
- 
-+  # Work around the "unpacker appears to have produced no directories"
-+  # case that happens when the archive doesn't have a subdirectory.
-+  sourceRoot = ".";
-+
-   nativeBuildInputs = [
--    p7zip
-+    _7zz
-   ];
- 
-   buildInputs = [
-@@ -28,11 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
-     openssl
-   ];
- 
--  unpackPhase = ''
--    mkdir -p $TMP/
--    7z x $src -o$TMP/
--  '';
--
-   installPhase = ''
-     mkdir -p $out/bin/
-     mv $TMP/vk-${finalAttrs.version}-64-bin vk-cli
+   cmake,
+   pkg-config,
+   makeWrapper,
+@@ -35,7 +35,7 @@ let
+         buildInputs = [
+           unzip
+           bchunk
+-          p7zip
++          _7zz
+         ];
+         meta.license = lib.licenses.unfree;
+       }
+@@ -43,7 +43,7 @@ let
+         unzip ${dataDownload} "Warcraft.II.Tides.of.Darkness/Warcraft II - Tides of Darkness (1995)/games/WarcrafD/cd/"{WC2BTDP.img,WC2BTDP.cue}
+         bchunk "Warcraft.II.Tides.of.Darkness/Warcraft II - Tides of Darkness (1995)/games/WarcrafD/cd/"{WC2BTDP.img,WC2BTDP.cue} WC2BTDP
+         rm -r Warcraft.II.Tides.of.Darkness
+-        7z x WC2BTDP01.iso
++        7zz x WC2BTDP01.iso
+         rm WC2BTDP*.{iso,cdr}
+         cp -r DATA $out
+       '';
