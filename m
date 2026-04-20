@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nu_scripts: 0-unstable-2026-04-11 -> 0-unstable-2026-04-18
-Date: Mon, 20 Apr 2026 09:44:01 +0000
-Message-ID: <511698.patch.1f58f0fc4966@nixpkgs.nixlore.dev>
-In-Reply-To: <511698@nixpkgs.nixlore.dev>
-References: <511698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add leppeK
+Date: Mon, 20 Apr 2026 09:44:08 +0000
+Message-ID: <511661.c4279515796@nixpkgs.nixlore.dev>
+In-Reply-To: <511661@nixpkgs.nixlore.dev>
+References: <511661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511698/commits/1f58f0fc4966e8f4422ff01db923ea999a9eaa10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511661#issuecomment-4279515796
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nu_scripts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hello,
 
-diff --git a/pkgs/by-name/nu/nu_scripts/package.nix b/pkgs/by-name/nu/nu_scripts/package.nix
-index 70c867ee72e7..4dc9ff7a40bc 100644
---- a/pkgs/by-name/nu/nu_scripts/package.nix
-+++ b/pkgs/by-name/nu/nu_scripts/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "nu_scripts";
--  version = "0-unstable-2026-04-11";
-+  version = "0-unstable-2026-04-18";
- 
-   src = fetchFromGitHub {
-     owner = "nushell";
-     repo = "nu_scripts";
--    rev = "341154f469b0fbb5bc5b69e591ba97ebf0e58fdb";
--    hash = "sha256-94u6d6WyyyamUn4a4p8O9Ujl9R56p1JxthuS03B4auw=";
-+    rev = "c5387bd60ca63d26885ee73ceb8a84160bc6ca6b";
-+    hash = "sha256-QPKgVj5tWwgwspCQYwjPBJZLTHm2e3AuneOK+hI6qUg=";
-   };
- 
-   installPhase = ''
+Thanks for your PR.
+
+As you may have noticed, `NixOS/nixpkgs` is a very large project, with hundreds of contributors and thousands of PRs. Because of that, we usually do not add someone as a maintainer without a bit more context first.
+
+Being listed as a maintainer comes with responsibilities, so it is helpful for reviewers to understand whether the person is ready and willing to take them on.
+
+For that reason, I am going to close this PR for now. Please feel free to add yourself in a PR where there is more context around your involvement. For example, if you are introducing a package, you can add yourself to the maintainers list in that same PR.
+
+Thank you for your understanding.
