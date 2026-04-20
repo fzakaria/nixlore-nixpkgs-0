@@ -1,52 +1,39 @@
-From: "gmodena" <gmodena@users.noreply.github.com>
+From: "Gabriele Modena" <gmodena@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zig_0_16: enable __structuredAttrs for nixpkgs-vet compliance
-Date: Mon, 20 Apr 2026 09:52:52 +0000
-Message-ID: <511699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zig_0_16: enable __structuredAttrs for nixpkgs-vet compliance
+Date: Mon, 20 Apr 2026 09:52:53 +0000
+Message-ID: <511699.patch.2c0a9dcfc516@nixpkgs.nixlore.dev>
+In-Reply-To: <511699@nixpkgs.nixlore.dev>
+References: <511699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511699/commits/2c0a9dcfc516ea022c7c9a593b5a00158befc998
 X-GitHub-Login: gmodena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes NPV-166 error in `nixpkgs-vet` which requires new package aliases to explicitly set 
-`__structuredAttrs = true` in `pkgs/top-level/all-packages.nix`. 
+Fixes NPV-166 error in nixpkgs-vet which requires new package aliases
+to explicitly set __structuredAttrs = true in pkgs/top-level/all-packages.nix.
+The underlying zig package already has this attribute set in generic.nix,
+but the alias must explicitly propagate it to satisfy the vet check.
 
-The underlying zig package already has this attribute set in generic.nix, but the alias must explicitly
-propagate it to satisfy the vet check.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Gabriele Modena <gmodena@pm.me>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511699
-base-commit: e095f2443849633ca1b18b9a56fbe2195802fffa
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4e6cc40f54d9..ee88e2a56ede 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7573,7 +7573,9 @@ with pkgs;
+       zig_0_13 = zigPackages."0.13";
+       zig_0_14 = zigPackages."0.14";
+       zig_0_15 = zigPackages."0.15";
+-      zig_0_16 = zigPackages."0.16";
++      zig_0_16 = zigPackages."0.16".overrideAttrs (_: {
++        __structuredAttrs = true;
++      });
+     })
+     zigPackages
+     zig_0_13
