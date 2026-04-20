@@ -1,15 +1,17 @@
-From: "slashformotion" <slashformotion@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radioboat: 0.3.0 -> 0.5.0
-Date: Mon, 20 Apr 2026 11:07:34 +0000
-Message-ID: <510387.closed.1776683254@nixpkgs.nixlore.dev>
-In-Reply-To: <510387@nixpkgs.nixlore.dev>
-References: <510387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snip: 0.9.0 -> 0.15.0
+Date: Mon, 20 Apr 2026 11:41:20 +0000
+Message-ID: <510462.r4139581242@nixpkgs.nixlore.dev>
+In-Reply-To: <510462@nixpkgs.nixlore.dev>
+References: <510462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510387
-X-GitHub-Login: slashformotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510462#pullrequestreview-4139581242
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
