@@ -1,33 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "macalinao" <macalinao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.foam.foam-vscode: 0.35.0 -> 0.38.0
-Date: Mon, 20 Apr 2026 00:03:00 +0000
-Message-ID: <511599.patch.1b06bb58c325@nixpkgs.nixlore.dev>
-In-Reply-To: <511599@nixpkgs.nixlore.dev>
-References: <511599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-buffa-packaging: init at 0.9.2
+Date: Mon, 20 Apr 2026 00:03:13 +0000
+Message-ID: <511580.c4277124957@nixpkgs.nixlore.dev>
+In-Reply-To: <511580@nixpkgs.nixlore.dev>
+References: <511580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511599/commits/1b06bb58c32597211752f4775e14b243485a374d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511580#issuecomment-4277124957
+X-GitHub-Login: macalinao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Verified cross-platform builds via CI in my downstream overlay [macalinao/additional-nix-packages](https://github.com/macalinao/additional-nix-packages), where `nix flake check` builds `protoc-gen-buffa-packaging` on the full matrix.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c635a23d8ec9..f316aa12e82c 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1760,8 +1760,8 @@ let
-         mktplcRef = {
-           name = "foam-vscode";
-           publisher = "foam";
--          version = "0.35.0";
--          hash = "sha256-5tjSXwjiNMC8NlGAa0NQ5uWw+wTEPePL1GgRhnBAtUo=";
-+          version = "0.38.0";
-+          hash = "sha256-SJozi2AlV+wHD0wuhpgkG6Ve5AGIhsVDC37eE8/bnKM=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/foam.foam-vscode/changelog";
+Latest successful run: https://github.com/macalinao/additional-nix-packages/actions/runs/24640354478
+
+Per-architecture jobs:
+- x86_64-linux (ubuntu-latest): https://github.com/macalinao/additional-nix-packages/actions/runs/24640354478/job/72043104540
+- aarch64-linux (ubuntu-24.04-arm): https://github.com/macalinao/additional-nix-packages/actions/runs/24640354478/job/72043104529
+- x86_64-darwin (macos-15-intel): https://github.com/macalinao/additional-nix-packages/actions/runs/24640354478/job/72043104528
+- aarch64-darwin (macos-latest): https://github.com/macalinao/additional-nix-packages/actions/runs/24640354478/job/72043104535
