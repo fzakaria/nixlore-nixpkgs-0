@@ -1,19 +1,26 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kloak: init at 0.7.8-1
-Date: Mon, 20 Apr 2026 13:59:21 +0000
-Message-ID: <507060.r4140650041@nixpkgs.nixlore.dev>
-In-Reply-To: <507060@nixpkgs.nixlore.dev>
-References: <507060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patreon-downloader: init at 32
+Date: Mon, 20 Apr 2026 19:57:59 +0000
+Message-ID: <507156.c4283868205@nixpkgs.nixlore.dev>
+In-Reply-To: <507156@nixpkgs.nixlore.dev>
+References: <507156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507060#pullrequestreview-4140650041
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507156#issuecomment-4283868205
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I see, so I may need to use this:
 
-My cursor got laggy after running this, so it works on Hyprland
+```nix
+  dotnet-runtime =
+    with dotnetCorePackages;
+    combinePackages [
+      runtime_9_0
+      aspnetcore_9_0
+    ];
+```
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+I am waiting for Hydra to build the current .NET runtimes and SDKs in the master branch because they are too expensive to build on my laptop.
