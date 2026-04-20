@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qui: 1.16.1 -> 1.17.0
-Date: Mon, 20 Apr 2026 11:21:03 +0000
-Message-ID: <511695.merged.1776684063@nixpkgs.nixlore.dev>
-In-Reply-To: <511695@nixpkgs.nixlore.dev>
-References: <511695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig_0_16: enable __structuredAttrs for nixpkgs-vet compliance
+Date: Mon, 20 Apr 2026 11:23:06 +0000
+Message-ID: <511699.c4280197006@nixpkgs.nixlore.dev>
+In-Reply-To: <511699@nixpkgs.nixlore.dev>
+References: <511699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511695
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511699#issuecomment-4280197006
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 181a68a7969f6cd1fe4e3f04e4545041bbfdb911.
+> The nixpkgs-vet check did succeed already: [NixOS/nixpkgs/actions/runs/24555930398/job/71792339831?pr=509719](https://github.com/NixOS/nixpkgs/actions/runs/24555930398/job/71792339831?pr=509719)
+> 
+> Is this really necessary?
+
+IA, the default will be soon enable [structuredAttrsByDefault](https://nixos.org/manual/nixpkgs/stable/#opt-structuredAttrsByDefault)
