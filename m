@@ -1,27 +1,51 @@
-From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] joystickwake: 0.4.2 -> 0.5.1
-Date: Mon, 20 Apr 2026 16:30:54 +0000
-Message-ID: <511666.rc3112193835@nixpkgs.nixlore.dev>
-In-Reply-To: <511666.rc3111572666@nixpkgs.nixlore.dev>
-References: <511666@nixpkgs.nixlore.dev> <511666.rc3111572666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: 4.39.18 -> 4.39.19
+Date: Mon, 20 Apr 2026 16:30:57 +0000
+Message-ID: <511563.c4282567701@nixpkgs.nixlore.dev>
+In-Reply-To: <511563@nixpkgs.nixlore.dev>
+References: <511563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511666#discussion_r3112193835
-X-GitHub-Login: FirelightFlagboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511563#issuecomment-4282567701
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jo/joystickwake/package.nix b/pkgs/by-name/jo/joystickwake/package.nix
-> @@ -1,26 +1,26 @@
-> [...]
-> -  src = fetchFromGitHub {
-> -    owner = "foresto";
-> +  src = fetchFromCodeberg {
-> +    owner = "forestix";
->      repo = "joystickwake";
->      tag = "v${finalAttrs.version}";
-> -    sha256 = "sha256-vSvIpbcDIbRyitVjx3wNSxt5vTIZ9/NPWokOJt0p6oQ=";
-> +    sha256 = "sha256-YIHG8oP9vA4eAp8ZK5wW3FjG/sJvkmG3MyPSwF/hQX4=";
+## `nixpkgs-review` result for [#511563](https://github.com/NixOS/nixpkgs/pull/511563)
 
-done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 511563`
+Commit: [`c04cd6afd5ace4856cfecadb48b2678b2e818c56`](https://github.com/NixOS/nixpkgs/commit/c04cd6afd5ace4856cfecadb48b2678b2e818c56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c04cd6afd5ace4856cfecadb48b2678b2e818c56..pull/511563/head))
+Merge: [`d8295da21259a2fbf98d16f15295997522a52295`](https://github.com/NixOS/nixpkgs/commit/d8295da21259a2fbf98d16f15295997522a52295)
+
+Logs: https://github.com/nicomem/nixpkgs-review-gha/actions/runs/24677405591
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- authelia
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- authelia
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- authelia
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- authelia
