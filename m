@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] zellij: 0.43.1 -> 0.44.0
-Date: Mon, 20 Apr 2026 10:34:52 +0000
-Message-ID: <511674.merged.1776681292@nixpkgs.nixlore.dev>
-In-Reply-To: <511674@nixpkgs.nixlore.dev>
-References: <511674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.databricks-sdk: 0.102.0 -> 0.105.0
+Date: Mon, 20 Apr 2026 10:34:58 +0000
+Message-ID: <511632.c4279906743@nixpkgs.nixlore.dev>
+In-Reply-To: <511632@nixpkgs.nixlore.dev>
+References: <511632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511674
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511632#issuecomment-4279906743
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 6ec28331e94de3e6f4b05df7a92691dd97c51f7d.
+This is not a new version.
