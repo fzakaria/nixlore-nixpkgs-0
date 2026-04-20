@@ -1,58 +1,39 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] home-assistant-custom-components.ha_mcp_tools: 7.2.0 -> 7.3.0
-Date: Mon, 20 Apr 2026 06:29:10 +0000
-Message-ID: <511658.patch.406eb95d5de4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mcp-nixos: 2.3.1 -> 2.4.3
+Date: Mon, 20 Apr 2026 06:29:11 +0000
+Message-ID: <511658.patch.d2c233044de7@nixpkgs.nixlore.dev>
 In-Reply-To: <511658@nixpkgs.nixlore.dev>
 References: <511658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511658/commits/406eb95d5de4444af1c038d19189aad0567f7f05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511658/commits/d2c233044de70f0932784687bcabba6349d35f3f
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add ruamel-yaml dependency (new upstream requirement)
-- Fix updateScript with --use-github-releases
 ---
- .../custom-components/ha_mcp_tools/package.nix     | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/by-name/mc/mcp-nixos/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix b/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
-index b4d17511ed30..fe84229bd446 100644
---- a/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
-@@ -3,22 +3,30 @@
-   buildHomeAssistantComponent,
-   fetchFromGitHub,
-   nix-update-script,
-+  ruamel-yaml,
- }:
+diff --git a/pkgs/by-name/mc/mcp-nixos/package.nix b/pkgs/by-name/mc/mcp-nixos/package.nix
+index ef1053c62ccb..bdf961f8c97b 100644
+--- a/pkgs/by-name/mc/mcp-nixos/package.nix
++++ b/pkgs/by-name/mc/mcp-nixos/package.nix
+@@ -6,14 +6,14 @@
  
- buildHomeAssistantComponent rec {
-   owner = "homeassistant-ai";
-   domain = "ha_mcp_tools";
--  version = "7.2.0";
-+  version = "7.3.0";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mcp-nixos";
+-  version = "2.3.1";
++  version = "2.4.3";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "homeassistant-ai";
-     repo = "ha-mcp";
-     tag = "v${version}";
--    hash = "sha256-1SiWrrUSMU/Pe3vXZIPdUwpVhZM41avmjhO+PFLWmUE=";
-+    hash = "sha256-boWqv8lSN/UiqSRhVBgbucX+RC6q14Oa4WzkJPeZzVw=";
+     owner = "utensils";
+     repo = "mcp-nixos";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-A7KhRVOqLmtta507DPZoKbO8D1AlMMDWLMfHEBhEAxY=";
++    hash = "sha256-mWq9nnL4IGhUFkXJr8+t6BresOTDFS1caG8NuFqjrJg=";
    };
  
-+  dependencies = [
-+    ruamel-yaml
-+  ];
-+
-   passthru.updateScript = nix-update-script {
--    extraArgs = [ "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$" ];
-+    extraArgs = [
-+      "--use-github-releases"
-+      "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$"
-+    ];
-   };
- 
-   meta = {
+   build-system = [ python3Packages.hatchling ];
