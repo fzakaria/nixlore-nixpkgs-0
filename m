@@ -1,48 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpuinfo: 0-unstable-2026-03-12 -> 0-unstable-2026-04-15
-Date: Mon, 20 Apr 2026 14:16:11 +0000
-Message-ID: <511747.patch.353c36fc4d85@nixpkgs.nixlore.dev>
-In-Reply-To: <511747@nixpkgs.nixlore.dev>
-References: <511747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bento: 1.16.2 -> 1.17.0
+Date: Mon, 20 Apr 2026 14:17:17 +0000
+Message-ID: <511648.c4281547554@nixpkgs.nixlore.dev>
+In-Reply-To: <511648@nixpkgs.nixlore.dev>
+References: <511648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511747/commits/353c36fc4d855a7edbd144b62650e485a5b234f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511648#issuecomment-4281547554
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cpuinfo/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@genga898 wants to merge this PR.
 
-diff --git a/pkgs/by-name/cp/cpuinfo/package.nix b/pkgs/by-name/cp/cpuinfo/package.nix
-index 23ab29a16dfc..420c2fea9eae 100644
---- a/pkgs/by-name/cp/cpuinfo/package.nix
-+++ b/pkgs/by-name/cp/cpuinfo/package.nix
-@@ -10,13 +10,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cpuinfo";
--  version = "0-unstable-2026-03-12";
-+  version = "0-unstable-2026-04-15";
- 
-   src = fetchFromGitHub {
-     owner = "pytorch";
-     repo = "cpuinfo";
--    rev = "7607ca500436b37ad23fb8d18614bec7796b68a7";
--    hash = "sha256-LnLtCMMRg+DwB7MijBdt/tmCKD/zN5y2oTgXlYw3hTg=";
-+    rev = "d05fbcd57dc096718c4979e7c054e628f1f3520b";
-+    hash = "sha256-GF88Y83G9hh3gze0n4wySH9ix3PSGhaZey3t2aej0BQ=";
-   };
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "cpu-info";
-     maintainers = with lib.maintainers; [ pawelchcki ];
-     pkgConfigModules = [ "libcpuinfo" ];
--    # https://github.com/pytorch/cpuinfo/blob/7607ca500436b37ad23fb8d18614bec7796b68a7/CMakeLists.txt#L98
-+    # https://github.com/pytorch/cpuinfo/blob/d05fbcd57dc096718c4979e7c054e628f1f3520b/CMakeLists.txt#L98
-     platforms = lib.platforms.x86 ++ lib.platforms.aarch ++ lib.platforms.riscv;
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: genga898 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
