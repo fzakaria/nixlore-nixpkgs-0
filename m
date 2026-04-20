@@ -1,16 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/parse.nix: Fail on warning
+Subject: [PATCH 2/2] ci/parse: Test latest Lix
 Date: Mon, 20 Apr 2026 21:01:45 +0000
-Message-ID: <511836.c4284260675@nixpkgs.nixlore.dev>
-In-Reply-To: <511836@nixpkgs.nixlore.dev>
-References: <511836@nixpkgs.nixlore.dev>
+Message-ID: <511875.patch.9d7f4b59596f@nixpkgs.nixlore.dev>
+In-Reply-To: <511875@nixpkgs.nixlore.dev>
+References: <511875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511836#issuecomment-4284260675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511875/commits/9d7f4b59596f4b41486d6ca7bc1543c94d64c224
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #511875
+Somehow this was forgotten to add
+
+(cherry picked from commit 2454755d51ad5a463755265284da4baf4a5087be)
+---
+ ci/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/ci/default.nix b/ci/default.nix
+index 540a0faea0ab..2be2a17c6f2c 100644
+--- a/ci/default.nix
++++ b/ci/default.nix
+@@ -184,9 +184,10 @@ rec {
+     nix = pkgs.nixVersions.latest;
+   };
+   parse = pkgs.lib.recurseIntoAttrs {
+-    latest = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.latest; };
+-    lix = pkgs.callPackage ./parse.nix { nix = pkgs.lix; };
++    nix_latest = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.latest; };
+     nix_2_28 = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.nix_2_28; };
++    lix = pkgs.callPackage ./parse.nix { nix = pkgs.lix; };
++    lix_latest = pkgs.callPackage ./parse.nix { nix = pkgs.lixPackageSets.latest.lix; };
+   };
+   shell = import ../shell.nix { inherit nixpkgs system; };
+   tarball = import ../pkgs/top-level/make-tarball.nix {
