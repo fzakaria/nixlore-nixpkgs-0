@@ -1,16 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij: 0.44.0 -> 0.44.1
-Date: Mon, 20 Apr 2026 10:35:59 +0000
-Message-ID: <507617.c4279913610@nixpkgs.nixlore.dev>
-In-Reply-To: <507617@nixpkgs.nixlore.dev>
-References: <507617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: don't use hardcoded /sbin/resolvconf in udhcpc default.script
+Date: Mon, 20 Apr 2026 11:30:39 +0000
+Message-ID: <507760.rc3110283520@nixpkgs.nixlore.dev>
+In-Reply-To: <507760.rc3104831250@nixpkgs.nixlore.dev>
+References: <507760@nixpkgs.nixlore.dev> <507760.rc3104831250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507617#issuecomment-4279913610
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507760#discussion_r3110283520
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #511708
+> diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+> @@ -167,6 +167,7 @@ stdenv.mkDerivation rec {
+>      1 a busybox() { '$out'/bin/busybox "$@"; }\
+>      logger() { '$out'/bin/logger "$@"; }\
+>      ' ${debianDispatcherScript} > ${outDispatchPath}
+> +    sed -i 's|/sbin/resolvconf|"$(busybox which resolvconf)"|g' ${outDispatchPath}
+
+Ah, makes sense.
