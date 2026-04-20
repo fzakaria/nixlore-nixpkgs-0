@@ -1,90 +1,70 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] nixos/tang: fix `machine` usage deprecation
-Date: Mon, 20 Apr 2026 20:15:56 +0000
-Message-ID: <511859.patch.516d8d69b02c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] nixos/strichliste: fix `machine` usage deprecation
+Date: Mon, 20 Apr 2026 20:15:57 +0000
+Message-ID: <511859.patch.947ba1d67b24@nixpkgs.nixlore.dev>
 In-Reply-To: <511859@nixpkgs.nixlore.dev>
 References: <511859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511859/commits/516d8d69b02c2d59580cc02e6f621a9e9bcc74ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511859/commits/947ba1d67b24cf632a182315bc46dc1cc9e6e70f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/tang.nix | 46 ++++++++++++++++++++++----------------------
- 1 file changed, 23 insertions(+), 23 deletions(-)
+ nixos/tests/web-apps/strichliste.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/tests/tang.nix b/nixos/tests/tang.nix
-index 0241b62dd3c7..d82b30af99f8 100644
---- a/nixos/tests/tang.nix
-+++ b/nixos/tests/tang.nix
-@@ -48,44 +48,44 @@
-     };
-   testScript = ''
-     start_all()
--    machine.wait_for_unit("sockets.target")
-+    server.wait_for_unit("sockets.target")
+diff --git a/nixos/tests/web-apps/strichliste.nix b/nixos/tests/web-apps/strichliste.nix
+index 9d64c113f0c2..36c3617af50e 100644
+--- a/nixos/tests/web-apps/strichliste.nix
++++ b/nixos/tests/web-apps/strichliste.nix
+@@ -52,12 +52,12 @@
+       start_all()
  
-     with subtest("Check keys are generated"):
--      machine.wait_until_succeeds("curl -v http://127.0.0.1:7654/adv")
--      key = machine.wait_until_succeeds("tang-show-keys 7654")
-+      server.wait_until_succeeds("curl -v http://127.0.0.1:7654/adv")
-+      key = server.wait_until_succeeds("tang-show-keys 7654")
+       def get_users():
+-        response = machine.succeed("http --check-status http://strichliste.local/api/user")
++        response = server.succeed("http --check-status http://strichliste.local/api/user")
+         users = json.loads(response)["users"]
+         return users
  
-     with subtest("Check systemd access list"):
--      machine.succeed("ping -c 3 192.168.0.1")
--      machine.fail("curl -v --connect-timeout 3 http://192.168.0.1:7654/adv")
-+      server.succeed("ping -c 3 192.168.0.1")
-+      server.fail("curl -v --connect-timeout 3 http://192.168.0.1:7654/adv")
+       def get_user(uid: int):
+-        response = machine.succeed(f"http --check-status http://strichliste.local/api/user/{uid}")
++        response = server.succeed(f"http --check-status http://strichliste.local/api/user/{uid}")
+         user = json.loads(response)["user"]
+         return user
  
-     with subtest("Check basic encrypt and decrypt message"):
--      machine.wait_until_succeeds(f"""echo 'Hello World' | clevis encrypt tang '{{ "url": "http://127.0.0.1:7654", "thp":"{key}"}}' > /tmp/encrypted""")
--      decrypted = machine.wait_until_succeeds("clevis decrypt < /tmp/encrypted")
-+      server.wait_until_succeeds(f"""echo 'Hello World' | clevis encrypt tang '{{ "url": "http://127.0.0.1:7654", "thp":"{key}"}}' > /tmp/encrypted""")
-+      decrypted = server.wait_until_succeeds("clevis decrypt < /tmp/encrypted")
-       assert decrypted.strip() == "Hello World"
--      machine.wait_until_succeeds("tang-show-keys 7654")
-+      server.wait_until_succeeds("tang-show-keys 7654")
+@@ -67,7 +67,7 @@
+           t.assertEqual(len(users), 0, "Strichliste must not have users.")
  
-     with subtest("Check encrypt and decrypt disk"):
--      machine.succeed("cryptsetup luksFormat --force-password --batch-mode /dev/vdb <<<'password'")
--      machine.succeed(f"""clevis luks bind -s1 -y -f -d /dev/vdb tang '{{ "url": "http://127.0.0.1:7654", "thp":"{key}" }}' <<< 'password' """)
--      clevis_luks = machine.succeed("clevis luks list -d /dev/vdb")
-+      server.succeed("cryptsetup luksFormat --force-password --batch-mode /dev/vdb <<<'password'")
-+      server.succeed(f"""clevis luks bind -s1 -y -f -d /dev/vdb tang '{{ "url": "http://127.0.0.1:7654", "thp":"{key}" }}' <<< 'password' """)
-+      clevis_luks = server.succeed("clevis luks list -d /dev/vdb")
-       assert clevis_luks.strip() == """1: tang '{"url":"http://127.0.0.1:7654"}'"""
--      machine.succeed("clevis luks unlock -d /dev/vdb")
--      machine.succeed("find /dev/mapper -name 'luks*' -exec cryptsetup close {} +")
--      machine.succeed("clevis luks unlock -d /dev/vdb")
--      machine.succeed("find /dev/mapper -name 'luks*' -exec cryptsetup close {} +")
-+      server.succeed("clevis luks unlock -d /dev/vdb")
-+      server.succeed("find /dev/mapper -name 'luks*' -exec cryptsetup close {} +")
-+      server.succeed("clevis luks unlock -d /dev/vdb")
-+      server.succeed("find /dev/mapper -name 'luks*' -exec cryptsetup close {} +")
-       # without tang available, unlock should fail
--      machine.succeed("systemctl stop tangd.socket")
--      machine.fail("clevis luks unlock -d /dev/vdb")
--      machine.succeed("systemctl start tangd.socket")
-+      server.succeed("systemctl stop tangd.socket")
-+      server.fail("clevis luks unlock -d /dev/vdb")
-+      server.succeed("systemctl start tangd.socket")
+         with subtest("Create user"):
+-          machine.succeed("http --check-status post http://strichliste.local/api/user name=Alice")
++          server.succeed("http --check-status post http://strichliste.local/api/user name=Alice")
+           users = get_users()
+           t.assertEqual(len(users), 1, "Strichliste must have exactly one user.")
  
-     with subtest("Rotate server keys"):
--      machine.succeed("${pkgs.tang}/libexec/tangd-rotate-keys -d /var/lib/tang")
--      machine.succeed("clevis luks unlock -d /dev/vdb")
--      machine.succeed("find /dev/mapper -name 'luks*' -exec cryptsetup close {} +")
-+      server.succeed("${pkgs.tang}/libexec/tangd-rotate-keys -d /var/lib/tang")
-+      server.succeed("clevis luks unlock -d /dev/vdb")
-+      server.succeed("find /dev/mapper -name 'luks*' -exec cryptsetup close {} +")
+@@ -77,19 +77,19 @@
+           t.assertEqual(user["balance"], 0, "New users should have a balance of 0")
  
-     with subtest("Test systemd service security"):
--        output = machine.succeed("systemd-analyze security tangd@.service")
--        machine.log(output)
-+        output = server.succeed("systemd-analyze security tangd@.service")
-+        server.log(output)
-         assert output[-9:-1] == "SAFE :-}"
-   '';
- }
+         with subtest("Deposit money"):
+-          machine.succeed("http --check-status post http://strichliste.local/api/user/1/transaction amount=500")
++          server.succeed("http --check-status post http://strichliste.local/api/user/1/transaction amount=500")
+           user = get_user(1)
+           t.assertEqual(user["balance"], 500, "Balance must be 500 after depositing 500")
+ 
+         with subtest("Dispense money"):
+-          machine.succeed("http --check-status post http://strichliste.local/api/user/1/transaction amount=-1000")
++          server.succeed("http --check-status post http://strichliste.local/api/user/1/transaction amount=-1000")
+           user = get_user(1)
+           t.assertEqual(user["balance"], -500, "Balance must be -500 after dispensing 1000")
+ 
+         with subtest("Undo transaction"):
+-          response = machine.succeed("http --check-status post http://strichliste.local/api/user/1/transaction amount=7500")
++          response = server.succeed("http --check-status post http://strichliste.local/api/user/1/transaction amount=7500")
+           transaction = json.loads(response)["transaction"]
+-          machine.succeed(f"http --check-status delete http://strichliste.local/api/user/1/transaction/{transaction['id']}")
++          server.succeed(f"http --check-status delete http://strichliste.local/api/user/1/transaction/{transaction['id']}")
+ 
+       server.wait_for_unit("phpfpm-strichliste.service")
+ 
