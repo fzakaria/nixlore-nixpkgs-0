@@ -1,48 +1,51 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steam: copy ldconfig instead of symlinking
-Date: Mon, 20 Apr 2026 15:58:27 +0000
-Message-ID: <511779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam: copy ldconfig instead of symlinking
+Date: Mon, 20 Apr 2026 15:58:28 +0000
+Message-ID: <511779.patch.1ac8d551a9e9@nixpkgs.nixlore.dev>
+In-Reply-To: <511779@nixpkgs.nixlore.dev>
+References: <511779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511779/commits/1ac8d551a9e9e5bfa3b04c26b68311fd2435e6b5
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somehow this unconfuses srt-runtime-tools enough for it to actually work consistently. Fixes #505824.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Somehow this unconfuses srt-runtime-tools enough for it to actually work
+consistently. Fixes #505824.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511779
-base-commit: cc828f0ae6d18ae4384e091e713a072a51e48cfb
+ pkgs/by-name/st/steam/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/st/steam/package.nix b/pkgs/by-name/st/steam/package.nix
+index 910e4b5aadde..530a0db2fe39 100644
+--- a/pkgs/by-name/st/steam/package.nix
++++ b/pkgs/by-name/st/steam/package.nix
+@@ -56,12 +56,6 @@ let
+             xz
+             zenity
+ 
+-            # Steam expects it to be /sbin specifically
+-            (pkgs.runCommand "sbin-ldconfig" { } ''
+-              mkdir -p $out/sbin
+-              ln -s /bin/ldconfig $out/sbin/ldconfig
+-            '')
+-
+             # crashes on startup if it can't find libx11 locale files
+             (pkgs.runCommand "xorg-locale" { } ''
+               mkdir -p $out
+@@ -133,6 +127,13 @@ let
+ 
+         inherit extraPreBwrapCmds;
+ 
++        # Steam expects /sbin/ldconfig to exist, and since SinceRT3
++        # symlinking it results in a symlink loop in nested containers.
++        # Thus, just copy it.
++        extraBuildCommands = ''
++          cp -f $out/usr/{bin,sbin}/ldconfig
++        '';
++
+         extraBwrapArgs = [
+           # Steam will dump crash reports here, make those more accessible
+           "--bind-try /tmp/dumps /tmp/dumps"
