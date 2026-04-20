@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xpipe: 22.9 -> 22.10
-Date: Mon, 20 Apr 2026 16:54:25 +0000
-Message-ID: <511797.patch.4fb75547d9b1@nixpkgs.nixlore.dev>
-In-Reply-To: <511797@nixpkgs.nixlore.dev>
-References: <511797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_20: mark as insecure
+Date: Mon, 20 Apr 2026 16:57:44 +0000
+Message-ID: <511784.rc3112335668@nixpkgs.nixlore.dev>
+In-Reply-To: <511784.patch.ca4100c3c01e@nixpkgs.nixlore.dev>
+References: <511784@nixpkgs.nixlore.dev> <511784.patch.ca4100c3c01e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511797/commits/4fb75547d9b14847a8c504b1ee460980cfcacba8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511784#discussion_r3112335668
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xp/xpipe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+> @@ -359,7 +359,7 @@ It is highly recommended to use a pinned version of pnpm (i.e., `pnpm_9` or `pnp
+>  +let
+>  +  # Optionally override pnpm to use a custom nodejs version
+>  +  # Make sure that the same nodejs version is referenced in nativeBuildInputs
+> -+  # pnpm = pnpm_10.override { nodejs = nodejs_20; };
+> ++  # pnpm = pnpm_10.override { nodejs = nodejs-slim_22; };
 
-diff --git a/pkgs/by-name/xp/xpipe/package.nix b/pkgs/by-name/xp/xpipe/package.nix
-index 2018098377d3..94acc0b44e16 100644
---- a/pkgs/by-name/xp/xpipe/package.nix
-+++ b/pkgs/by-name/xp/xpipe/package.nix
-@@ -39,7 +39,7 @@ let
- 
-   hash =
-     {
--      x86_64-linux = "sha256-dKYGepfjgqcYflVABXGp2heI8XY1rIyMJi04aTld4ss=";
-+      x86_64-linux = "sha256-/f4+xVLsgwT4H25ZWX4Mxl+IE0vWKGrxPXMOfR5c4fU=";
-     }
-     .${system} or throwSystem;
- 
-@@ -48,7 +48,7 @@ let
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "xpipe";
--  version = "22.9";
-+  version = "22.10";
- 
-   src = fetchzip {
-     url = "https://github.com/xpipe-io/xpipe/releases/download/${version}/xpipe-portable-linux-${arch}.tar.gz";
+why slim here?
