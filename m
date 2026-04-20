@@ -1,16 +1,15 @@
-From: "ern775" <ern775@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seanime.denshi: init at 3.10.4
-Date: Sun, 19 Apr 2026 08:03:02 +0000
-Message-ID: <494341.c4275474079@nixpkgs.nixlore.dev>
-In-Reply-To: <494341@nixpkgs.nixlore.dev>
-References: <494341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vitess: 23.0.0 -> 23.0.2
+Date: Mon, 20 Apr 2026 12:09:14 +0000
+Message-ID: <494495.c4280547836@nixpkgs.nixlore.dev>
+In-Reply-To: <494495@nixpkgs.nixlore.dev>
+References: <494495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494341#issuecomment-4275474079
-X-GitHub-Login: ern775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494495#issuecomment-4280547836
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the package to the latest version, and changed `seanime-web` to be more consistent with https://github.com/NixOS/nixpkgs/commit/f8ce33f97829d023760c1969f92a2a255c93779a. 
-Now the patch is from the source root instead of the seanime-web root.
+newer version on master
