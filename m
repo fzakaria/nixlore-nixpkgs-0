@@ -1,53 +1,43 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] zvm: 0.8.8 -> 0.8.14
-Date: Mon, 20 Apr 2026 23:24:53 +0000
-Message-ID: <511909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zvm: 0.8.8 -> 0.8.10
+Date: Mon, 20 Apr 2026 23:24:54 +0000
+Message-ID: <511909.patch.5c8c5e8f23ab@nixpkgs.nixlore.dev>
+In-Reply-To: <511909@nixpkgs.nixlore.dev>
+References: <511909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511909/commits/5c8c5e8f23abfe6af1d395de7f8426b8d99939d8
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of:
-* #461803
-* #475741 (security fix)
-* #504073
-
-Release notes: https://github.com/tristanisham/zvm/releases
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 913f8e323241f039a8b1d535c00163b34de62c3c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511909
-base-commit: 0efb4ed2d668c791ac3cb511eed34ec0a5096cb5
+ pkgs/by-name/zv/zvm/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/zv/zvm/package.nix b/pkgs/by-name/zv/zvm/package.nix
+index 88710b5a9cde..7afb0bf41a9f 100644
+--- a/pkgs/by-name/zv/zvm/package.nix
++++ b/pkgs/by-name/zv/zvm/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule rec {
+   pname = "zvm";
+-  version = "0.8.8";
++  version = "0.8.10";
+ 
+   src = fetchFromGitHub {
+     owner = "tristanisham";
+     repo = "zvm";
+     tag = "v${version}";
+-    hash = "sha256-M1xpE2Lq6XZgvH9J0c2Xj1BJNN+4TTGwp4iluVyVAJs=";
++    hash = "sha256-n6V6fMfE7yBSta+RLkQbTFjQUOs4VuonEu6ecWQIFUc=";
+   };
+ 
+-  vendorHash = "sha256-wo+vA9AYXIjv6SGb7hNY6ZIVMyJ5enMd8gpQ6u3F7To=";
++  vendorHash = "sha256-yk1n0mW4WIKHTg9xgr+1IKbUpZWIaBaYrA6FwNBjVKc=";
+ 
+   doInstallCheck = true;
+   versionCheckProgramArg = "--version";
