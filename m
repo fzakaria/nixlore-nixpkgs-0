@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitcs: 1.2.1 -> 1.2.2
-Date: Mon, 20 Apr 2026 08:02:17 +0000
-Message-ID: <511157.c4278854295@nixpkgs.nixlore.dev>
-In-Reply-To: <511157@nixpkgs.nixlore.dev>
-References: <511157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghgrab: 1.3.1 -> 1.3.2
+Date: Mon, 20 Apr 2026 08:02:21 +0000
+Message-ID: <511232.c4278855019@nixpkgs.nixlore.dev>
+In-Reply-To: <511232@nixpkgs.nixlore.dev>
+References: <511232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511157#issuecomment-4278854295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511232#issuecomment-4278855019
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
