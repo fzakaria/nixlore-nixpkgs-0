@@ -1,47 +1,40 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/31] pianoteq: switch to `_7zz` and auto unpack
-Date: Mon, 20 Apr 2026 18:54:14 +0000
-Message-ID: <511832.patch.d194d5e8314d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/31] sweethome3d: switch to `_7zz`
+Date: Mon, 20 Apr 2026 18:54:15 +0000
+Message-ID: <511832.patch.cd17850398d1@nixpkgs.nixlore.dev>
 In-Reply-To: <511832@nixpkgs.nixlore.dev>
 References: <511832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/d194d5e8314dc9ce0c762b39245bad0d9cbb289e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832/commits/cd17850398d11e74617f59e5041a714d4d747086
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/pianoteq/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/sweethome3d/linux.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/pianoteq/default.nix b/pkgs/applications/audio/pianoteq/default.nix
-index 7778fed0e1c2..cb3c157bbbab 100644
---- a/pkgs/applications/audio/pianoteq/default.nix
-+++ b/pkgs/applications/audio/pianoteq/default.nix
-@@ -12,7 +12,7 @@
-   librsvg,
-   makeDesktopItem,
-   makeWrapper,
+diff --git a/pkgs/applications/misc/sweethome3d/linux.nix b/pkgs/applications/misc/sweethome3d/linux.nix
+index c76a9d54ca18..5c7a4e2c84fa 100644
+--- a/pkgs/applications/misc/sweethome3d/linux.nix
++++ b/pkgs/applications/misc/sweethome3d/linux.nix
+@@ -9,7 +9,7 @@
+   stripJavaArchivesHook,
+   gtk3,
+   gsettings-desktop-schemas,
 -  p7zip,
 +  _7zz,
-   writeShellScript,
- }:
- let
-@@ -46,11 +46,12 @@ let
- 
-       pname = "pianoteq-${name}";
- 
--      unpackPhase = ''
--        ${p7zip}/bin/7z x $src
--      '';
-+      # preserve same behavior as previous manual unpack to the current dir
-+      # and avoid automatic move to extracted subdir
-+      sourceRoot = ".";
- 
-       nativeBuildInputs = [
-+        _7zz
-         autoPatchelfHook
-         copyDesktopItems
-         makeWrapper
+   autoPatchelfHook,
+   libxxf86vm,
+   libGL,
+@@ -93,7 +93,7 @@ stdenv.mkDerivation {
+   buildInputs = [
+     ant
+     jdk
+-    p7zip
++    _7zz
+     gtk3
+     gsettings-desktop-schemas
+     libxxf86vm
