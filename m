@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.67.0 -> 1.68.2
-Date: Mon, 20 Apr 2026 20:41:45 +0000
-Message-ID: <511819.c4284141864@nixpkgs.nixlore.dev>
-In-Reply-To: <511819@nixpkgs.nixlore.dev>
-References: <511819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] di-tui: 1.13.2 -> 1.13.3
+Date: Mon, 20 Apr 2026 20:42:07 +0000
+Message-ID: <511635.merged.1776717727@nixpkgs.nixlore.dev>
+In-Reply-To: <511635@nixpkgs.nixlore.dev>
+References: <511635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511819#issuecomment-4284141864
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511635
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 7926c4704ea5c5d12aa5e00b046f546b7d565ef0.
