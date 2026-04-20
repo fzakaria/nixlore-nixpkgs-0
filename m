@@ -1,22 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] busybox: don't use hardcoded /sbin/resolvconf in udhcpc default.script
-Date: Mon, 20 Apr 2026 11:30:39 +0000
-Message-ID: <507760.rc3110283520@nixpkgs.nixlore.dev>
-In-Reply-To: <507760.rc3104831250@nixpkgs.nixlore.dev>
-References: <507760@nixpkgs.nixlore.dev> <507760.rc3104831250@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 11:39:39 +0000
+Message-ID: <507760.merged.1776685179@nixpkgs.nixlore.dev>
+In-Reply-To: <507760@nixpkgs.nixlore.dev>
+References: <507760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507760#discussion_r3110283520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507760
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-> @@ -167,6 +167,7 @@ stdenv.mkDerivation rec {
->      1 a busybox() { '$out'/bin/busybox "$@"; }\
->      logger() { '$out'/bin/logger "$@"; }\
->      ' ${debianDispatcherScript} > ${outDispatchPath}
-> +    sed -i 's|/sbin/resolvconf|"$(busybox which resolvconf)"|g' ${outDispatchPath}
-
-Ah, makes sense.
+Merged into staging-nixos as b755a9ad378c74f5bde72c964f5fb63efdd3b066.
