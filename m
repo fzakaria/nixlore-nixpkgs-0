@@ -1,52 +1,52 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "mikaeladev" <mikaeladev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gruvbox-plus-icons: fix icons inherit
-Date: Mon, 20 Apr 2026 13:58:14 +0000
-Message-ID: <511743.patch.2999de09fc5b@nixpkgs.nixlore.dev>
-In-Reply-To: <511743@nixpkgs.nixlore.dev>
-References: <511743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openlinkhub: 0.7.5 -> 0.8.4
+Date: Mon, 20 Apr 2026 14:01:44 +0000
+Message-ID: <511744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511743/commits/2999de09fc5b403bf253c6974b02bd240f17efc1
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511744
+X-GitHub-Login: mikaeladev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use breeze-icons from KDE 6 and drop Gnome icons since they are no
-longer used as a fallback.
----
- pkgs/by-name/gr/gruvbox-plus-icons/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+upstream changes: https://github.com/jurkovic-nikola/OpenLinkHub/compare/0.7.5...0.8.4
 
-diff --git a/pkgs/by-name/gr/gruvbox-plus-icons/package.nix b/pkgs/by-name/gr/gruvbox-plus-icons/package.nix
-index af7be4f64ec6..ef97dde99380 100644
---- a/pkgs/by-name/gr/gruvbox-plus-icons/package.nix
-+++ b/pkgs/by-name/gr/gruvbox-plus-icons/package.nix
-@@ -3,8 +3,7 @@
-   stdenvNoCC,
-   fetchFromGitHub,
-   gtk3,
--  plasma5Packages,
--  gnome-icon-theme,
-+  kdePackages,
-   hicolor-icon-theme,
-   nix-update-script,
-   folder-color ? "plasma", # Supported colors: black blue caramel citron firebrick gold green grey highland jade lavender lime olive orange pistachio plasma pumpkin purple red rust sapphire tomato violet white yellow
-@@ -26,8 +25,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ gtk3 ];
- 
-   propagatedBuildInputs = [
--    plasma5Packages.breeze-icons
--    gnome-icon-theme
-+    kdePackages.breeze-icons
-     hicolor-icon-theme
-   ];
- 
-@@ -48,6 +46,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   dontDropIconThemeCache = true;
-   dontBuild = true;
-   dontConfigure = true;
-+  dontWrapQtApps = true;
- 
-   passthru.updateScript = nix-update-script { };
- 
+alongside updating dependencies and hashes, i've added an install phase to include the static dependencies required to run the binary (this won't affect downstream modules as it's tucked away in `/opt`) and made some minor nitpicky tweaks like swapping out `rec` for `finalAttrs` and tidying up `meta`.
+
+this package hasn't been updated for some time now and i'm [looking to develop a home-manager module for it](https://github.com/nix-community/home-manager/issues/9086) so i've added myself as a maintainer to help out in future!
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511744
+base-commit: 7fdc8b4107aad1567be1907ca4af9488aac71da0
