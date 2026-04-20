@@ -1,17 +1,29 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easylpac: init at 0.8.0.2
-Date: Mon, 20 Apr 2026 08:58:57 +0000
-Message-ID: <511079.r4138604381@nixpkgs.nixlore.dev>
-In-Reply-To: <511079@nixpkgs.nixlore.dev>
-References: <511079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: 0.66.1 -> 0.67.68
+Date: Mon, 20 Apr 2026 08:59:28 +0000
+Message-ID: <511325.c4279225311@nixpkgs.nixlore.dev>
+In-Reply-To: <511325@nixpkgs.nixlore.dev>
+References: <511325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511079#pullrequestreview-4138604381
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511325#issuecomment-4279225311
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Munksgaard wants to merge this PR.
 
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Munksgaard is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Munksgaard is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
