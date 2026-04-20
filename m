@@ -1,51 +1,24 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] goose-cli: 1.28.0 -> 1.47.0; goose-desktop: init at 1.47.0
-Date: Mon, 20 Apr 2026 21:58:57 +0000
-Message-ID: <511735.c4284550128@nixpkgs.nixlore.dev>
-In-Reply-To: <511735@nixpkgs.nixlore.dev>
-References: <511735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] nixos/systemd: fix modprobe
+Date: Mon, 20 Apr 2026 22:01:58 +0000
+Message-ID: <511891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735#issuecomment-4284550128
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511891
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-25.11`, triggered by a label in #507397.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 511735`
-Commit: [`a077ddfadc9b547b4ec949d595fdfa54a44e54c4`](https://github.com/NixOS/nixpkgs/commit/a077ddfadc9b547b4ec949d595fdfa54a44e54c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a077ddfadc9b547b4ec949d595fdfa54a44e54c4..pull/511735/head))
-Merge: [`a41a40119c147cd9c8fba910f6359a0b115d0189`](https://github.com/NixOS/nixpkgs/commit/a41a40119c147cd9c8fba910f6359a0b115d0189)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/24686504083
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- goose-cli
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- goose-cli
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- goose-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- goose-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/511891
+base-commit: 7cb6a9bb3d34fec3149fd7ff09239e7e72995a11
