@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vscjava.vscode-gradle: 3.17.2 -> 3.17.3
-Date: Mon, 20 Apr 2026 20:06:59 +0000
-Message-ID: <511153.r4143101655@nixpkgs.nixlore.dev>
-In-Reply-To: <511153@nixpkgs.nixlore.dev>
-References: <511153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-util-linux: 0.0.1-unstable-2026-04-10 -> 0.0.1-unstable-2026-04-16
+Date: Mon, 20 Apr 2026 20:07:29 +0000
+Message-ID: <511166.r4143104823@nixpkgs.nixlore.dev>
+In-Reply-To: <511166@nixpkgs.nixlore.dev>
+References: <511166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511153#pullrequestreview-4143101655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511166#pullrequestreview-4143104823
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
