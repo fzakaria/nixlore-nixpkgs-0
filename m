@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] openasar: 0-unstable-2026-03-28 -> 0-unstable-2026-04-18
-Date: Mon, 20 Apr 2026 16:26:54 +0000
-Message-ID: <511788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openasar: 0-unstable-2026-03-28 -> 0-unstable-2026-04-18
+Date: Mon, 20 Apr 2026 16:26:55 +0000
+Message-ID: <511788.patch.3ca8ef93c847@nixpkgs.nixlore.dev>
+In-Reply-To: <511788@nixpkgs.nixlore.dev>
+References: <511788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511788/commits/3ca8ef93c847fc8b90a7b0c114fe08c519ac109a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #511424.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 072321f59f920904656e47d3599d0cd6287c4b8c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511788
-base-commit: 7a8c107078da70f3c4d880e787e6e2180c9e88b2
+ pkgs/by-name/op/openasar/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/openasar/package.nix b/pkgs/by-name/op/openasar/package.nix
+index 944a6d3264cd..5cf613960499 100644
+--- a/pkgs/by-name/op/openasar/package.nix
++++ b/pkgs/by-name/op/openasar/package.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "openasar";
+-  version = "0-unstable-2026-03-28";
++  version = "0-unstable-2026-04-18";
+ 
+   src = fetchFromGitHub {
+     owner = "GooseMod";
+     repo = "OpenAsar";
+-    rev = "2fa6bb6145320cb72c033bfffbf8162c5386a32f";
+-    hash = "sha256-uzIbtoWCBbVpIxfc75H4isOOTJItH01S7hWzb17oDcg=";
++    rev = "6232c4f44ddf26d1256ae201aa539eadccd71b24";
++    hash = "sha256-ktS0aqv9BSFuZ44A1ux3QsXAHO5z7B33psaJ3Q7+nYk=";
+   };
+ 
+   postPatch = ''
