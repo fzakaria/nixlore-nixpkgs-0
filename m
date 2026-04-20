@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares-nixos-extensions: quote username in users.users attribute
-Date: Mon, 20 Apr 2026 20:16:58 +0000
-Message-ID: <509820.merged.1776716218@nixpkgs.nixlore.dev>
-In-Reply-To: <509820@nixpkgs.nixlore.dev>
-References: <509820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/services/service: add flags, flagFormat
+Date: Mon, 20 Apr 2026 20:40:36 +0000
+Message-ID: <509595.rc3113538273@nixpkgs.nixlore.dev>
+In-Reply-To: <509595.rc3107648311@nixpkgs.nixlore.dev>
+References: <509595@nixpkgs.nixlore.dev> <509595.rc3107648311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509820
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509595#discussion_r3113538273
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e03940b31a48c31d39745cebf1b4c0da4a4a64e2.
+> diff --git a/lib/services/service.nix b/lib/services/service.nix
+> @@ -39,16 +41,118 @@ in
+> [...]
+> +    process.argv =
+> +      let
+> +        flagsMeta = options.process.flags.valueMeta.attrs;
+> +      in
+> +      lib.mkMerge (
+> +        lib.mapAttrsToList (
+> +          name: value:
+> +          lib.mkOrder (flagsMeta.${name}.configuration.config.order) (
+
+yes, look at PR  https://github.com/NixOS/nixpkgs/pull/510698 we have a newer type there. but it still uses mkOrder under the hood, I think mkOrder is the correct surface here to expose to the user, since it what the rest of the module system already uses.
