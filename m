@@ -1,34 +1,22 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rawst: init at 0.8.1
-Date: Mon, 20 Apr 2026 11:49:31 +0000
-Message-ID: <498573.c4280378447@nixpkgs.nixlore.dev>
-In-Reply-To: <498573@nixpkgs.nixlore.dev>
-References: <498573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildFHSEnv, appimageTools: support finalAttrs
+Date: Mon, 20 Apr 2026 11:55:04 +0000
+Message-ID: <498806.rc3110415628@nixpkgs.nixlore.dev>
+In-Reply-To: <498806.rc3110256539@nixpkgs.nixlore.dev>
+References: <498806@nixpkgs.nixlore.dev> <498806.rc3110256539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498573#issuecomment-4280378447
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498806#discussion_r3110415628
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+> @@ -233,6 +233,8 @@
+>  
+>  - The `services.nextcloud-spreed-signaling` NixOS module has been added to facilitate declarative management of a standalone Spreed signaling server ("High Performance Backend" for Nextcloud Talk).
+>  
+> +- `buildFHSEnv`, `appimageTools.wrapAppImage`, and `appimageTools.wrapType2` now support the `finalAttrs` pattern. When using `wrapAppImage`, it is now recommended to pass the extracted AppImage to the `contents` attribute (instead of `src`), to avoid shadowing `src`. Passing the extracted contents to `src` is now deprecated and will be removed in a future release.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 498573`
-Commit: `e66f273c13567d6321a455257483d76107affb31`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rawst
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rawst
+Unless this PR is backported to 25.11, this should stay where it is as this change only affects the next release (26.05) and not 25.11.
