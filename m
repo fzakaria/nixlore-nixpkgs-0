@@ -1,147 +1,93 @@
-From: "SystematicError" <SystematicError@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyschemes: unstable-2017-11-08 -> 0-unstable-2022-09-12
-Date: Mon, 20 Apr 2026 05:48:35 +0000
-Message-ID: <511645.c4278179746@nixpkgs.nixlore.dev>
-In-Reply-To: <511645@nixpkgs.nixlore.dev>
-References: <511645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ircd-hybrid: 8.2.46 -> 8.2.47
+Date: Mon, 20 Apr 2026 05:48:51 +0000
+Message-ID: <511641.c4278181150@nixpkgs.nixlore.dev>
+In-Reply-To: <511641@nixpkgs.nixlore.dev>
+References: <511641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511645#issuecomment-4278179746
-X-GitHub-Login: SystematicError
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511641#issuecomment-4278181150
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#511645](https://github.com/NixOS/nixpkgs/pull/511645)
+## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 511645`
-Commit: [`3747658160d950ca2acc87b4e5dca2aa0646774b`](https://github.com/NixOS/nixpkgs/commit/3747658160d950ca2acc87b4e5dca2aa0646774b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3747658160d950ca2acc87b4e5dca2aa0646774b..pull/511645/head))
-Merge: [`4bc75db2d19f067a436bbb1fecfbe7961867c785`](https://github.com/NixOS/nixpkgs/commit/4bc75db2d19f067a436bbb1fecfbe7961867c785)
+Command: `nixpkgs-review pr 511641`
+Commit: [`f4de331cd3ddb646587710cb1a51c77e833a826a`](https://github.com/NixOS/nixpkgs/commit/f4de331cd3ddb646587710cb1a51c77e833a826a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f4de331cd3ddb646587710cb1a51c77e833a826a..pull/511641/head))
+Merge: [`e7902a8a4aa6bd2d80347887e4500e44abb513b9`](https://github.com/NixOS/nixpkgs/commit/e7902a8a4aa6bd2d80347887e4500e44abb513b9)
 
-Logs: https://github.com/SystematicError/nixpkgs-review-gha/actions/runs/24649991580
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/24650168683
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-511641-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/nlf19pb9pyrq6m1c7hv4v3iscc12zsca-ircd-hybrid-8.2.47
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-511641-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/kdycga55p7fxhgr6caz8fs1pj9qvzqzg-ircd-hybrid-8.2.47
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-511641-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/3rcs0bwck9r763hiqh1az6h8zg92yp3x-ircd-hybrid-8.2.47
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-511641-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/7pg6d9wqhv8m4x22fcrzxnfjcqncbnbl-ircd-hybrid-8.2.47
+```
 ---
 ### `x86_64-linux`
 
-  :x: 8 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- python314Packages.deal
-- python314Packages.deal.dist
-- python314Packages.icontract
-- python314Packages.icontract.dist
-- python314Packages.pylddwrap
-- python314Packages.pylddwrap.dist
-- python314Packages.pysfcgal
-- python314Packages.pysfcgal.dist
-
-  :white_check_mark: 16 packages built:
-
-- python313Packages.deal
-- python313Packages.deal.dist
-- python313Packages.icontract
-- python313Packages.icontract.dist
-- python313Packages.pylddwrap
-- python313Packages.pylddwrap.dist
-- python313Packages.pyschemes
-- python313Packages.pyschemes.dist
-- python313Packages.pysfcgal
-- python313Packages.pysfcgal.dist
-- python313Packages.vaa
-- python313Packages.vaa.dist
-- python314Packages.pyschemes
-- python314Packages.pyschemes.dist
-- python314Packages.vaa
-- python314Packages.vaa.dist
+- ircd-hybrid
 
 ---
 ### `aarch64-linux`
 
-  :x: 8 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- python314Packages.deal
-- python314Packages.deal.dist
-- python314Packages.icontract
-- python314Packages.icontract.dist
-- python314Packages.pylddwrap
-- python314Packages.pylddwrap.dist
-- python314Packages.pysfcgal
-- python314Packages.pysfcgal.dist
-
-  :white_check_mark: 16 packages built:
-
-- python313Packages.deal
-- python313Packages.deal.dist
-- python313Packages.icontract
-- python313Packages.icontract.dist
-- python313Packages.pylddwrap
-- python313Packages.pylddwrap.dist
-- python313Packages.pyschemes
-- python313Packages.pyschemes.dist
-- python313Packages.pysfcgal
-- python313Packages.pysfcgal.dist
-- python313Packages.vaa
-- python313Packages.vaa.dist
-- python314Packages.pyschemes
-- python314Packages.pyschemes.dist
-- python314Packages.vaa
-- python314Packages.vaa.dist
+- ircd-hybrid
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :x: 6 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- python314Packages.deal
-- python314Packages.deal.dist
-- python314Packages.icontract
-- python314Packages.icontract.dist
-- python314Packages.pysfcgal
-- python314Packages.pysfcgal.dist
-
-  :white_check_mark: 14 packages built:
-
-- python313Packages.deal
-- python313Packages.deal.dist
-- python313Packages.icontract
-- python313Packages.icontract.dist
-- python313Packages.pyschemes
-- python313Packages.pyschemes.dist
-- python313Packages.pysfcgal
-- python313Packages.pysfcgal.dist
-- python313Packages.vaa
-- python313Packages.vaa.dist
-- python314Packages.pyschemes
-- python314Packages.pyschemes.dist
-- python314Packages.vaa
-- python314Packages.vaa.dist
+- ircd-hybrid
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 6 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- python314Packages.deal
-- python314Packages.deal.dist
-- python314Packages.icontract
-- python314Packages.icontract.dist
-- python314Packages.pysfcgal
-- python314Packages.pysfcgal.dist
-
-  :white_check_mark: 14 packages built:
-
-- python313Packages.deal
-- python313Packages.deal.dist
-- python313Packages.icontract
-- python313Packages.icontract.dist
-- python313Packages.pyschemes
-- python313Packages.pyschemes.dist
-- python313Packages.pysfcgal
-- python313Packages.pysfcgal.dist
-- python313Packages.vaa
-- python313Packages.vaa.dist
-- python314Packages.pyschemes
-- python314Packages.pyschemes.dist
-- python314Packages.vaa
-- python314Packages.vaa.dist
+- ircd-hybrid
