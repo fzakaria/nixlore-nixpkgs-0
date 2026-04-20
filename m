@@ -1,28 +1,15 @@
-From: "cappuccinocosmico" <cappuccinocosmico@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] emissary: include necessary dynamic library guis, and 0.3.1 -> 0.4.0
-Date: Mon, 20 Apr 2026 03:52:46 +0000
-Message-ID: <510027.rc3108147530@nixpkgs.nixlore.dev>
-In-Reply-To: <510027.rc3104971921@nixpkgs.nixlore.dev>
-References: <510027@nixpkgs.nixlore.dev> <510027.rc3104971921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.modules: import attrsets with `.outPath` as paths
+Date: Mon, 20 Apr 2026 08:00:34 +0000
+Message-ID: <509749.c4278838835@nixpkgs.nixlore.dev>
+In-Reply-To: <509749@nixpkgs.nixlore.dev>
+References: <509749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510027#discussion_r3108147530
-X-GitHub-Login: cappuccinocosmico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509749#issuecomment-4278838835
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/emissary/package.nix b/pkgs/by-name/em/emissary/package.nix
-> @@ -2,38 +2,62 @@
-> [...]
-> +    wrapProgram $out/bin/emissary-cli \
-> +      --prefix LD_LIBRARY_PATH : ${
-> +        lib.makeLibraryPath [
-> +          wayland
-> +          libxkbcommon
-> +          libx11
-> +        ]
-> +      }
-
-Yeah I just tried to build this and ran into some problems:
-https://github.com/user-attachments/assets/67077626-8f6e-4f4e-9c9c-a1e44136fe32
+@roberth , Does this encourage IFD in the module system? This PR doesn't introduce a new IFD vector in principle, but it does make it considerably easier to trip into it accidentally. Personally i have always used `imports = [ "${pins.hello}/module.nix" ]` syntax with the explicit string coercion
