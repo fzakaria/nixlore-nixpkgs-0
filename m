@@ -1,31 +1,55 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] nixos/windmill: fix `machine` usage deprecation
-Date: Mon, 20 Apr 2026 20:15:58 +0000
-Message-ID: <511859.patch.5bb3e900986f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] nixos/quickwit: fix `machine` usage deprecation
+Date: Mon, 20 Apr 2026 20:15:59 +0000
+Message-ID: <511859.patch.6c4ee70185bd@nixpkgs.nixlore.dev>
 In-Reply-To: <511859@nixpkgs.nixlore.dev>
 References: <511859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511859/commits/5bb3e900986fa7381cb29c82d8faccd870710eb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511859/commits/6c4ee70185bdeab8d6645d335e9c509ae1cf0de3
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Not really tested since the package is marked as broken.
 ---
- nixos/tests/windmill/api-integration.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/quickwit.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/tests/windmill/api-integration.nix b/nixos/tests/windmill/api-integration.nix
-index 60d2f5276f26..df04af8fd223 100644
---- a/nixos/tests/windmill/api-integration.nix
-+++ b/nixos/tests/windmill/api-integration.nix
-@@ -53,7 +53,7 @@
-       # NOTE; Wait a couple of seconds for all windmill components to finalise their database migration flow. This prevents race conditions on schema constraints.
-       time.sleep(10)  # seconds
-       windmill.succeed("curl --silent --fail http://windmill:8001")
--      t.assertIn("v${pkgs.windmill.version}", machine.succeed("curl --silent --fail http://windmill:8001/api/version"), "Mismatched version response")
-+      t.assertIn("v${pkgs.windmill.version}", windmill.succeed("curl --silent --fail http://windmill:8001/api/version"), "Mismatched version response")
+diff --git a/nixos/tests/quickwit.nix b/nixos/tests/quickwit.nix
+index f080285ca345..c9cb9bf5dbe0 100644
+--- a/nixos/tests/quickwit.nix
++++ b/nixos/tests/quickwit.nix
+@@ -75,18 +75,18 @@ in
+     )
  
-     with subtest("Validation"):
-       windmill.succeed("integration-test --language python3 --script ${./python3.script} --input ${./python3.input}")
+     with subtest("verify UI installed"):
+-      machine.succeed("curl -sSf http://127.0.0.1:7280/ui/")
++      server.succeed("curl -sSf http://127.0.0.1:7280/ui/")
+ 
+     with subtest("injest and query data"):
+       import json
+ 
+       # Test CLI ingestion
+-      print(machine.succeed('${pkgs.quickwit}/bin/quickwit index create --index-config ${pkgs.writeText "index.yaml" index_yaml}'))
++      print(server.succeed('${pkgs.quickwit}/bin/quickwit index create --index-config ${pkgs.writeText "index.yaml" index_yaml}'))
+       # Important to use `--wait`, otherwise the queries below race with index processing.
+-      print(machine.succeed('${pkgs.quickwit}/bin/quickwit index ingest --index example_server_logs --input-path ${pkgs.writeText "exampleDocs.json" exampleDocs} --wait'))
++      print(server.succeed('${pkgs.quickwit}/bin/quickwit index ingest --index example_server_logs --input-path ${pkgs.writeText "exampleDocs.json" exampleDocs} --wait'))
+ 
+       # Test CLI query
+-      cli_query_output = machine.succeed('${pkgs.quickwit}/bin/quickwit index search --index example_server_logs --query "exception"')
++      cli_query_output = server.succeed('${pkgs.quickwit}/bin/quickwit index search --index example_server_logs --query "exception"')
+       print(cli_query_output)
+ 
+       # Assert query result is as expected.
+@@ -94,7 +94,7 @@ in
+       assert num_hits == 3, f"cli_query_output contains unexpected number of results: {num_hits}"
+ 
+       # Test API query
+-      api_query_output = machine.succeed('curl --fail http://127.0.0.1:7280/api/v1/example_server_logs/search?query=exception')
++      api_query_output = server.succeed('curl --fail http://127.0.0.1:7280/api/v1/example_server_logs/search?query=exception')
+       print(api_query_output)
+ 
+     quickwit.log(quickwit.succeed(
