@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-technove: 2.0.0 -> 2.1.1
-Date: Mon, 20 Apr 2026 04:11:29 +0000
-Message-ID: <511637.patch.5914f3dc28fd@nixpkgs.nixlore.dev>
-In-Reply-To: <511637@nixpkgs.nixlore.dev>
-References: <511637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tandoor-recipes: 2.6.6 -> 2.6.9
+Date: Mon, 20 Apr 2026 04:15:11 +0000
+Message-ID: <511579.c4277764479@nixpkgs.nixlore.dev>
+In-Reply-To: <511579@nixpkgs.nixlore.dev>
+References: <511579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511637/commits/5914f3dc28fd4ce8241e1cb421bdcd924ac70d3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511579#issuecomment-4277764479
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-technove/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ryand56 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/python-technove/default.nix b/pkgs/development/python-modules/python-technove/default.nix
-index 3dab7d937419..aeecb0d10bdd 100644
---- a/pkgs/development/python-modules/python-technove/default.nix
-+++ b/pkgs/development/python-modules/python-technove/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-technove";
--  version = "2.0.0";
-+  version = "2.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Moustachauve";
-     repo = "pytechnove";
-     tag = "v${version}";
--    hash = "sha256-LgrydBgx68HP8yaywkMMeS71VqhilYGODppBZbdkssQ=";
-+    hash = "sha256-TAB70EVrjxpl+vm3ncg45l2duaIXHjn7YKOURkS6k0k=";
-   };
- 
-   build-system = [ poetry-core ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryand56 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
