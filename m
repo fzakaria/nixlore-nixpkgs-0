@@ -1,15 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 2.9.0 -> 2.10.3
-Date: Mon, 20 Apr 2026 16:40:57 +0000
-Message-ID: <508784.c4282631765@nixpkgs.nixlore.dev>
-In-Reply-To: <508784@nixpkgs.nixlore.dev>
-References: <508784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crewai: 1.14.1 -> 1.14.2a2
+Date: Mon, 20 Apr 2026 20:20:59 +0000
+Message-ID: <508752.c4284026010@nixpkgs.nixlore.dev>
+In-Reply-To: <508752@nixpkgs.nixlore.dev>
+References: <508752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508784#issuecomment-4282631765
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508752#issuecomment-4284026010
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got the same hash on a different machine. I update it to the one in your error message. @mkg20001
+Superseded by : https://github.com/NixOS/nixpkgs/pull/511862
