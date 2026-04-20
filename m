@@ -1,60 +1,92 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] nixos/test-driver: colorized warnings
-Date: Mon, 20 Apr 2026 20:15:47 +0000
-Message-ID: <511859.patch.f3b69f2a7148@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] nixos/test-driver: deprecate using `machine` variable when only VM has a different name
+Date: Mon, 20 Apr 2026 20:15:48 +0000
+Message-ID: <511859.patch.479720717159@nixpkgs.nixlore.dev>
 In-Reply-To: <511859@nixpkgs.nixlore.dev>
 References: <511859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511859/commits/f3b69f2a714843892605c70449c7db89bbb6b613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511859/commits/479720717159c91bc9c1133328a8393367a3358b
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../test-driver/src/test_driver/__init__.py   | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
+For backwards-compat reason it's legal to do
 
-diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
-index 1e5a062b18c8..95f25136701f 100644
---- a/nixos/lib/test-driver/src/test_driver/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/__init__.py
-@@ -6,6 +6,7 @@ import warnings
- from pathlib import Path
- 
- import ptpython.ipython
-+from colorama import Fore, Style
- 
- from test_driver.debug import Debug, DebugAbstract, DebugNop
- from test_driver.driver import Driver, DriverConfiguration, load_driver_configuration
-@@ -55,6 +56,29 @@ def writeable_dir(arg: str) -> Path:
-     return path
- 
- 
-+def formatwarning(
-+    message: Warning | str,
-+    category: type[Warning],
-+    filename: str,
-+    lineno: int,
-+    line: str | None = None,
-+) -> str:
-+    return (
-+        Style.BRIGHT
-+        + Fore.YELLOW
-+        + f"??? Warning ({category.__name__}): "  # ty: ignore[unsupported-operator]
-+        + Style.NORMAL
-+        + str(message)
-+        + "\n"
-+        + f'    File "{filename}", line {lineno}\n'
-+        + (f"      {line}\n" if line is not None else "")
-+        + Style.RESET_ALL
-+    )
+    runTest {
+      nodes.foo = { /* ... */ };
+      testScript = ''
+        machine.start()
+        # do your thing
+      '';
+    }
+
+This makes several places in the codebase unnecessarily complex and is
+something people shouldn't be using anyways. Additionally, I was
+reminded by people that this can actually be confusing when you expect
+the variable to be named differently.
+
+Hence, deprecate this behavior and kill it in a few releases down the
+road.
+---
+ nixos/lib/test-driver/src/test_driver/driver.py   | 13 ++++++++++---
+ .../src/test_driver/machine/__init__.py           | 15 +++++++++++++++
+ 2 files changed, 25 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
+index 8b6a5dfef5a0..636005fd56a8 100644
+--- a/nixos/lib/test-driver/src/test_driver/driver.py
++++ b/nixos/lib/test-driver/src/test_driver/driver.py
+@@ -22,6 +22,7 @@ from test_driver.errors import MachineError, RequestedAssertionFailed
+ from test_driver.logger import AbstractLogger
+ from test_driver.machine import (
+     BaseMachine,
++    MachineDeprecationWrapper,
+     NspawnMachine,
+     QemuMachine,
+     retry,
+@@ -338,11 +339,17 @@ class Driver:
+             debug=self.debug,
+             dump_machine_ssh=self.dump_machine_ssh,
+         )
+-        machine_symbols = {pythonize_name(m.name): m for m in self.machines}
++        machine_symbols: dict[
++            str, QemuMachine | NspawnMachine | MachineDeprecationWrapper
++        ] = {pythonize_name(m.name): m for m in self.machines}
+         # If there's exactly one machine, make it available under the name
+         # "machine", even if it's not called that.
+-        if len(self.machines) == 1:
+-            (machine_symbols["machine"],) = self.machines
++        if len(self.machines) == 1 and "machine" not in machine_symbols:
++            only_machine_name = next(iter(machine_symbols))
++            machine_symbols["machine"] = MachineDeprecationWrapper(
++                f"It's deprecated to use the `machine` variable when the only machine is called {only_machine_name}. This behavior will no longer work in NixOS 27.05.",
++                self.machines[0],
++            )
+         vlan_symbols = {
+             f"vlan{v.nr}": self.vlans[idx] for idx, v in enumerate(self.vlans)
+         }
+diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+index 909a906a9a0d..f763fa2d12bc 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+@@ -1710,3 +1710,18 @@ class NspawnMachine(BaseMachine):
+         with self.nested("waiting for the container to power off"):
+             self.process.wait()
+             self.process = None
 +
 +
-+warnings.formatwarning = formatwarning  # ty:ignore[invalid-assignment]
++class MachineDeprecationWrapper:
++    def __init__(self, msg: str, machine: QemuMachine | NspawnMachine):
++        self.msg = msg
++        self.machine = machine
 +
-+
- def main() -> None:
-     arg_parser = argparse.ArgumentParser(prog="nixos-test-driver")
-     arg_parser.add_argument(
++    def __getattribute__(self, name: str):
++        if name in ("msg", "machine"):
++            return object.__getattribute__(self, name)
++        typename = self.machine.__class__.__name__
++        warnings.warn(
++            f"invoking '{typename}.{name}' is deprecated: {self.msg}",
++        )
++        return self.machine.__getattribute__(name)
