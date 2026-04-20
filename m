@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decktape: 3.16.0 -> 3.16.1
-Date: Mon, 20 Apr 2026 23:30:48 +0000
-Message-ID: <511867.c4284914856@nixpkgs.nixlore.dev>
-In-Reply-To: <511867@nixpkgs.nixlore.dev>
-References: <511867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.121.0 -> 0.122.0
+Date: Mon, 20 Apr 2026 23:31:08 +0000
+Message-ID: <511886.c4284916126@nixpkgs.nixlore.dev>
+In-Reply-To: <511886@nixpkgs.nixlore.dev>
+References: <511886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511867#issuecomment-4284914856
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511886#issuecomment-4284916126
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fidgetingbits wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: fidgetingbits is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: fidgetingbits is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+LGTM, nixpkgs-review passed on x86_64-linux and aarch64-darwin.
