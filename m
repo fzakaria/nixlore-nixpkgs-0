@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.social-auth-app-django: 5.7.0 -> 5.8.0
-Date: Mon, 20 Apr 2026 23:07:01 +0000
-Message-ID: <511904.patch.0ca7b4d53b53@nixpkgs.nixlore.dev>
-In-Reply-To: <511904@nixpkgs.nixlore.dev>
-References: <511904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] Firefox: 149.0.2 -> 150.0; 140.9.1esr -> 140.10.0esr
+Date: Mon, 20 Apr 2026 23:07:05 +0000
+Message-ID: <511905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511904/commits/0ca7b4d53b5392ff5ba2aeadde5c146b9c5a121e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511905
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/social-auth-app-django/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #511884.
 
-diff --git a/pkgs/development/python-modules/social-auth-app-django/default.nix b/pkgs/development/python-modules/social-auth-app-django/default.nix
-index 63ed36998d90..9a0a1c5b85a5 100644
---- a/pkgs/development/python-modules/social-auth-app-django/default.nix
-+++ b/pkgs/development/python-modules/social-auth-app-django/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "social-auth-app-django";
--  version = "5.7.0";
-+  version = "5.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-social-auth";
-     repo = "social-app-django";
-     tag = version;
--    hash = "sha256-iR94psgqFeZEGcS/L/W66H8nCNNKKu+hxOUGC93N8Do=";
-+    hash = "sha256-NAUCA+FMMgY4xMYspiRO5Kt/S2jbSKDRnBxwmATYxKo=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511905
+base-commit: 9aa33b918038204dbb538662e0f35f64d913a8ea
