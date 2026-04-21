@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mimir: 3.0.5 -> 3.0.6
-Date: Tue, 21 Apr 2026 05:21:29 +0000
-Message-ID: <511981.patch.767836426aef@nixpkgs.nixlore.dev>
-In-Reply-To: <511981@nixpkgs.nixlore.dev>
-References: <511981@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_stalwart_0.15.5_=E2=86=92_0.16.0_(+ui,spamr?= =?utf-8?q?ules)?=
+Date: Tue, 21 Apr 2026 05:22:22 +0000
+Message-ID: <511880.c4286106433@nixpkgs.nixlore.dev>
+In-Reply-To: <511880@nixpkgs.nixlore.dev>
+References: <511880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511981/commits/767836426aef3f85424179fbb0a432ac09fdad9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511880#issuecomment-4286106433
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mimir/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mi/mimir/package.nix b/pkgs/by-name/mi/mimir/package.nix
-index 2b1fe31974d0..ba5e0d5907ff 100644
---- a/pkgs/by-name/mi/mimir/package.nix
-+++ b/pkgs/by-name/mi/mimir/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "mimir";
--  version = "3.0.5";
-+  version = "3.0.6";
- 
-   src = fetchFromGitHub {
-     rev = "mimir-${finalAttrs.version}";
-     owner = "grafana";
-     repo = "mimir";
--    hash = "sha256-C7vfJrcFin4zv/wO9IWIzUPtjiOAoOEWcniCTNm1eRs=";
-+    hash = "sha256-rz1Wzsnxt8eGf0rkI8pvhpft+EhTUsdFK4s+9QVn7dg=";
-   };
- 
-   vendorHash = null;
+According to https://github.com/NixOS/nixpkgs/issues/503391 the general freeze for breaking changes is in 7 days, so I'm not sure if stalwart 0.16.0 will really make it for 26.05. It's probably better to allow it some more time, given the amount of changes this introduces to the module.
