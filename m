@@ -1,15 +1,18 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boringssl: build shared library on non-static stdenv
-Date: Tue, 21 Apr 2026 05:08:59 +0000
-Message-ID: <499613.c4286059074@nixpkgs.nixlore.dev>
-In-Reply-To: <499613@nixpkgs.nixlore.dev>
-References: <499613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] extism-js: build from source
+Date: Tue, 21 Apr 2026 10:20:45 +0000
+Message-ID: <500048.c4287758697@nixpkgs.nixlore.dev>
+In-Reply-To: <500048@nixpkgs.nixlore.dev>
+References: <500048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499613#issuecomment-4286059074
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500048#issuecomment-4287758697
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using this with signal-desktop for a few days now, seems to work fine
+`extism-js-core` fails to build with `__structuredAttrs` without the fix from #487974 (presumably), which is in staging-next right now.
+nixpkgs-vet is unhappy if I don't add `__structuredAttrs = true;`, so I guess we have to wait until that is sorted out, converting back to draft.
+
+- https://github.com/NixOS/nixpkgs/pull/507470
