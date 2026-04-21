@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nicdumz" <nicdumz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-town: 22.7.0 -> 22.7.1
-Date: Tue, 21 Apr 2026 13:07:58 +0000
-Message-ID: <505059.merged.1776776878@nixpkgs.nixlore.dev>
-In-Reply-To: <505059@nixpkgs.nixlore.dev>
-References: <505059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prowlarr: fix unit: RequiresMountsFor for data directory
+Date: Tue, 21 Apr 2026 15:00:04 +0000
+Message-ID: <505453.c4289567853@nixpkgs.nixlore.dev>
+In-Reply-To: <505453@nixpkgs.nixlore.dev>
+References: <505453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505059
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505453#issuecomment-4289567853
+X-GitHub-Login: nicdumz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5aec72aae56b7f34dd1bc9f91d49826cc02ea208.
+@niklaskorz could this go into the merge queue please? Thanks.
