@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ggml: 0.9.11 -> 0.10.0
+Subject: Re: [PATCH 0/1] terraform-providers.digitalocean_digitalocean: 2.81.0 -> 2.84.1
 Date: Tue, 21 Apr 2026 21:46:04 +0000
-Message-ID: <512083.merged.1776807964@nixpkgs.nixlore.dev>
-In-Reply-To: <512083@nixpkgs.nixlore.dev>
-References: <512083@nixpkgs.nixlore.dev>
+Message-ID: <512146.merged.1776807964@nixpkgs.nixlore.dev>
+In-Reply-To: <512146@nixpkgs.nixlore.dev>
+References: <512146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512083
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512146
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5d56465ac3758d06f8bf9ae7e4e2b707fbce68f.
+Merged into master as 293d1f5c3eb717676757086868202f399e0d684f.
