@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cotrone" <cotrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] clevis: build and wrap clevis-luks-askpass and add boot.initrd.clevisLuksAskpass module
-Date: Tue, 21 Apr 2026 03:06:24 +0000
-Message-ID: <491919.rc3114793909@nixpkgs.nixlore.dev>
+Date: Tue, 21 Apr 2026 06:23:04 +0000
+Message-ID: <491919.rc3115446203@nixpkgs.nixlore.dev>
 In-Reply-To: <491919.rc3114792979@nixpkgs.nixlore.dev>
 References: <491919@nixpkgs.nixlore.dev> <491919.rc3114792979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491919#discussion_r3114793909
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491919#discussion_r3115446203
+X-GitHub-Login: cotrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  #
 > +  # Meson's find_program only searches paths relative to the build prefix
 
-That could be only for `native: true` binaries, though
+The [binaries] section wouldn't match against the current sd_reply_pass lookup (https://github.com/latchset/clevis/blob/v21/src/luks/systemd/meson.build#L3-L9) since all the candidates are absolute paths. I think it would still require a similar patch.
