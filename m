@@ -1,48 +1,56 @@
-From: "jceb" <jceb@users.noreply.github.com>
+From: "Jan Christoph Ebersbach" <jan-christoph.ebersbach@identinet.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sope: 5.12.3 -> 5.12.7
-Date: Tue, 21 Apr 2026 05:58:37 +0000
-Message-ID: <511989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sope: 5.12.3 -> 5.12.7
+Date: Tue, 21 Apr 2026 05:58:38 +0000
+Message-ID: <511989.patch.b2a060703489@nixpkgs.nixlore.dev>
+In-Reply-To: <511989@nixpkgs.nixlore.dev>
+References: <511989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511989/commits/b2a060703489a024bcec5855550ae4107b6267c3
 X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Update sope from 5.12.3 to 5.12.7. The package needs to be updated alongside the sogo package, see https://github.com/NixOS/nixpkgs/pull/503547
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511989
-base-commit: 8d73c2809cb39eecce6284c38100e69a6064e5d9
+ pkgs/by-name/so/sope/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/so/sope/package.nix b/pkgs/by-name/so/sope/package.nix
+index 98824e29040d..06f8c9fd1134 100644
+--- a/pkgs/by-name/so/sope/package.nix
++++ b/pkgs/by-name/so/sope/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   clangStdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   libxml2,
+   openssl,
+   openldap,
+@@ -15,23 +14,15 @@
+ 
+ clangStdenv.mkDerivation rec {
+   pname = "sope";
+-  version = "5.12.3";
++  version = "5.12.7";
+ 
+   src = fetchFromGitHub {
+     owner = "Alinto";
+     repo = "sope";
+     rev = "SOPE-${version}";
+-    hash = "sha256-GeJ1o8Juw7jm3/pkfuMqVpfMxKewU6hQmBoPmb0HgTc=";
++    hash = "sha256-0G28qDXygDe/TJ2znNE+NVQry3bkqUO59jqtJm/t2S4=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2025-53603.patch";
+-      url = "https://github.com/Alinto/sope/commit/e954ab0cd254dc1837af690329b04504410cbe63.patch";
+-      hash = "sha256-F/dexphHH8S90njmTDvm+NZChbKekv78tUgB+VFOsSY=";
+-    })
+-  ];
+-
+   nativeBuildInputs = lib.optional (libpq != null) [ libpq.pg_config ];
+   buildInputs = [
+     gnustep-base
