@@ -1,37 +1,111 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.particle: 0.26.1 -> 0.26.2
-Date: Tue, 21 Apr 2026 18:56:06 +0000
-Message-ID: <512161.patch.94336a5bc792@nixpkgs.nixlore.dev>
-In-Reply-To: <512161@nixpkgs.nixlore.dev>
-References: <512161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang_27: 27.3.4.10 -> 27.3.4.11, erlang_28: 28.4.2 -> 28.4.3
+Date: Tue, 21 Apr 2026 18:56:46 +0000
+Message-ID: <512144.c4291050998@nixpkgs.nixlore.dev>
+In-Reply-To: <512144@nixpkgs.nixlore.dev>
+References: <512144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512161/commits/94336a5bc792df6c286494e0e38907051e4e7186
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512144#issuecomment-4291050998
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/particle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/particle/default.nix b/pkgs/development/python-modules/particle/default.nix
-index 0850c92c811a..60ee4c09d2f2 100644
---- a/pkgs/development/python-modules/particle/default.nix
-+++ b/pkgs/development/python-modules/particle/default.nix
-@@ -14,12 +14,12 @@
- 
- buildPythonPackage rec {
-   pname = "particle";
--  version = "0.26.1";
-+  version = "0.26.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-EHaY0K2NVtZWjvlzZ/Qk5dZyoUCHpd4xU51iGCV1kMc=";
-+    hash = "sha256-I8xDFfkNB9n69Z+BPbptEgCGigFZXjfXyVbr0ICdZy0=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512144 --skip-package mercury`
+Commit: `cb4dce2673365ec57060db923c15397cdcc66929`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 85 packages built:
+
+- akkoma
+- elixir (beam27Packages.elixir, elixir_1_18)
+- elixir-ls (beam27Packages.elixir-ls)
+- elixir_1_17 (beam27Packages.elixir_1_17)
+- beam27Packages.elixir_1_19
+- beam27Packages.elixir_1_20
+- beam27Packages.elvis-erlang
+- erlang_27 (beam27Packages.erlang)
+- beam27Packages.erlfmt
+- ex_doc (beam27Packages.ex_doc)
+- beam27Packages.expert
+- beam27Packages.hex
+- lfe (beam27Packages.lfe)
+- beam27Packages.livebook
+- beam27Packages.pc
+- beam27Packages.rebar
+- beam27Packages.rebar3
+- beam27Packages.rebar3-nix
+- beam27Packages.rebar3-proper
+- beam27Packages.webdriver
+- beam28Packages.elixir (beam28Packages.elixir_1_18)
+- beam28Packages.elixir-ls
+- elixir_1_19 (beam28Packages.elixir_1_19)
+- beam28Packages.elixir_1_20
+- elvis-erlang (beam28Packages.elvis-erlang)
+- erlang (beam28Packages.erlang, erlang_28)
+- erlfmt (beam28Packages.erlfmt)
+- beam28Packages.ex_doc
+- beam28Packages.expert
+- beam28Packages.hex
+- beam28Packages.livebook
+- beam28Packages.pc
+- rebar (beam28Packages.rebar)
+- rebar3 (beam28Packages.rebar3)
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beam28Packages.webdriver
+- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
+- beamMinimal27Packages.elixir-ls
+- beamMinimal27Packages.elixir_1_17
+- beamMinimal27Packages.elixir_1_19
+- beamMinimal27Packages.elixir_1_20
+- beamMinimal27Packages.elvis-erlang
+- beamMinimal27Packages.erlang
+- beamMinimal27Packages.erlfmt
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.expert
+- beamMinimal27Packages.hex
+- beamMinimal27Packages.lfe
+- beamMinimal27Packages.livebook
+- beamMinimal27Packages.pc
+- beamMinimal27Packages.rebar
+- beamMinimal27Packages.rebar3
+- beamMinimal27Packages.rebar3-nix
+- beamMinimal27Packages.rebar3-proper
+- beamMinimal27Packages.webdriver
+- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
+- beamMinimal28Packages.elixir-ls
+- beamMinimal28Packages.elixir_1_19
+- beamMinimal28Packages.elixir_1_20
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.erlang
+- beamMinimal28Packages.erlfmt
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.expert
+- beamMinimal28Packages.hex
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar
+- beamMinimal28Packages.rebar3
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+- beamMinimal28Packages.webdriver
+- couchdb3
+- gleam
+- mix2nix
+- mobilizon
+- pinchflat
+- plausible
+- pleroma
+- protoc-gen-elixir
+- rabbitmq-server
+- rabbitmq-server.doc
+- rabbitmq-server.man
+- tsung
