@@ -1,121 +1,161 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python3Packages.pyvex: 9.2.154 -> 9.2.212
-Date: Tue, 21 Apr 2026 21:16:30 +0000
-Message-ID: <512198.patch.e9ba9669116c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python3Packages.angr: 9.2.193 -> 9.2.212
+Date: Tue, 21 Apr 2026 21:16:31 +0000
+Message-ID: <512198.patch.8d548cfb401b@nixpkgs.nixlore.dev>
 In-Reply-To: <512198@nixpkgs.nixlore.dev>
 References: <512198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512198/commits/e9ba9669116ca34213e95b3fa319b6f099ef33c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512198/commits/8d548cfb401b0a53df0e7d3ccaf2d52a42910610
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/angr/angr/compare/v9.2.193...v9.2.212
 ---
- .../python-modules/pyvex/default.nix          | 66 ++++++++++++++-----
- 1 file changed, 51 insertions(+), 15 deletions(-)
+ .../python-modules/angr/default.nix           | 74 +++++++++++--------
+ 1 file changed, 45 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index 6593f4c8cafa..3e95b2452839 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -1,26 +1,40 @@
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index 97981c960938..e7ff9d0ca2da 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -1,84 +1,99 @@
  {
    lib,
    stdenv,
--  bitstring,
+-  ailment,
+-  archinfo,
    buildPythonPackage,
 +  fetchFromGitHub,
++  rustPlatform,
 +
 +  # build-system
-+  cmake,
-+  ninja,
-+  scikit-build-core,
++  setuptools-rust,
 +
-+  bitstring,
-   buildPackages,
++  # dependencies
++  archinfo,
+   cachetools,
+   capstone,
    cffi,
--  fetchPypi,
+   claripy,
+   cle,
+-  cppheaderparser,
+   cxxheaderparser,
+-  dpkt,
+-  fetchFromGitHub,
+   gitpython,
+-  itanium-demangler,
++  lmdb,
++  msgspec,
+   mulpyplexer,
+-  nampa,
+   networkx,
+-  progressbar2,
+   protobuf,
+   psutil,
    pycparser,
+-  pyformlang,
+   pydemumble,
++  pypcode,
+   pyvex,
+   rich,
+-  rpyc,
 -  setuptools,
+   sortedcontainers,
+-  sqlalchemy,
+   sympy,
++  typing-extensions,
++
++  # optional-dependencies
++  sqlalchemy,
+   unicorn-angr,
+-  unique-log-filter,
  }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "pyvex";
--  version = "9.2.154";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "angr";
+-  version = "9.2.193";
 +  version = "9.2.212";
    pyproject = true;
 +  __structuredAttrs = true;
  
--  src = fetchPypi {
--    inherit (finalAttrs) pname version;
--    hash = "sha256-a3ei2w66v18QKAofpPvDUoM42zHRHPrNQic+FE+rLKY=";
-+  src = fetchFromGitHub {
-+    owner = "angr";
-+    repo = "pyvex";
+   src = fetchFromGitHub {
+     owner = "angr";
+     repo = "angr";
+-    tag = "v${version}";
+-    hash = "sha256-7wBfxHWD5FRin8pfKup4izJBQzFN5N5dQZqIto5y83k=";
 +    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-0A4HdeuXo7YL392hPCV7SRxW7Vje1SUs7vaxawFbUPg=";
++    hash = "sha256-wEIfmO3VGCEJnHENghG4o90r/kkZWjS/XiTyAl6zD9w=";
    };
  
--  build-system = [ setuptools ];
+-  pythonRelaxDeps = [ "capstone" ];
 +  build-system = [
-+    cmake
-+    ninja
-+    scikit-build-core
++    pyvex
++    setuptools-rust
 +  ];
-+  dontUseCmakeConfigure = true;
++
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.rust.cargo
++    rustPlatform.rust.rustc
++  ];
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-WPMBFVb+D8eWkF25doTYcFM7s8XRgkoaHXL0rtLwoqk=";
++  };
+ 
+-  build-system = [ setuptools ];
++  pythonRelaxDeps = [
++    "capstone"
++    "lmdb"
++  ];
  
    dependencies = [
-     bitstring
-@@ -32,20 +46,42 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeBuildInputs = [ cffi ];
- 
--  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    substituteInPlace vex/Makefile-gcc \
--      --replace-fail '/usr/bin/ar' 'ar'
--  '';
-+  postPatch =
-+    # The upstream CMakeLists.txt generates libvex_guest_offsets.h at build time by running
-+    # genoffsets with `>` redirection, which truncates the output file.
-+    # Under high parallelism, ir_opt.c races to compile before the header is fully written.
-+    # We pre-generate the header in preBuild and replace the genoffsets cmake step with a no-op to
-+    # prevent cmake from re-running it.
-+    ''
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail \
-+          'COMMAND $<TARGET_FILE:genoffsets> > ''${CMAKE_SOURCE_DIR}/vex/pub/libvex_guest_offsets.h' \
-+          'COMMAND ''${CMAKE_COMMAND} -E true'
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      substituteInPlace vex/Makefile-gcc \
-+        --replace-fail "/usr/bin/ar" "${stdenv.cc.targetPrefix}ar"
-+    '';
- 
-   setupPyBuildFlags = lib.optionals stdenv.hostPlatform.isLinux [
-     "--plat-name"
-     "linux"
+-    ailment
+     archinfo
+     cachetools
+     capstone
+     cffi
+     claripy
+     cle
+-    cppheaderparser
+     cxxheaderparser
+-    dpkt
+     gitpython
+-    itanium-demangler
++    lmdb
++    msgspec
+     mulpyplexer
+-    nampa
+     networkx
+-    progressbar2
+     protobuf
+     psutil
+     pycparser
+-    pyformlang
+     pydemumble
++    pypcode
+     pyvex
+     rich
+-    rpyc
+     sortedcontainers
+     sympy
+-    unique-log-filter
++    typing-extensions
    ];
  
-+  env = {
-+    CC = "${stdenv.cc.targetPrefix}cc";
-+  };
-+
-+  # Pre-generate libvex_guest_offsets.h before the cmake/ninja build.
-+  # The upstream CMakeLists.txt generates this header via a custom command that
-+  # uses `>` redirection which truncates the file. Under high parallelism,
-+  # ir_opt.c races to compile before the header is fully written.
-+  # By pre-generating the header AND touching the stamp file that cmake uses to
-+  # track whether the command ran, we prevent cmake from re-running genoffsets.
-   preBuild = ''
--    export CC=${stdenv.cc.targetPrefix}cc
--    substituteInPlace pyvex_c/Makefile \
--      --replace-fail 'AR=ar' 'AR=${stdenv.cc.targetPrefix}ar'
-+    $CC -Ivex/pub vex/auxprogs/genoffsets.c -o genoffsets_pre
-+    ./genoffsets_pre > vex/pub/libvex_guest_offsets.h
-+    rm genoffsets_pre
-   '';
- 
-   # No tests are available on PyPI, GitHub release has tests
+   optional-dependencies = {
+@@ -106,7 +121,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Powerful and user-friendly binary analysis platform";
+     homepage = "https://angr.io/";
++    downloadPage = "https://github.com/angr/angr";
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
