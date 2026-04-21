@@ -1,27 +1,27 @@
-From: "cappuccinocosmico" <cappuccinocosmico@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] emissary: include necessary dynamic library guis, and 0.3.1 -> 0.4.0
-Date: Tue, 21 Apr 2026 17:19:04 +0000
-Message-ID: <510027.rc3119210235@nixpkgs.nixlore.dev>
-In-Reply-To: <510027.rc3118943917@nixpkgs.nixlore.dev>
-References: <510027@nixpkgs.nixlore.dev> <510027.rc3118943917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/services/service: add flags, flagFormat
+Date: Tue, 21 Apr 2026 17:33:35 +0000
+Message-ID: <509595.rc3119283631@nixpkgs.nixlore.dev>
+In-Reply-To: <509595.rc3112831429@nixpkgs.nixlore.dev>
+References: <509595@nixpkgs.nixlore.dev> <509595.rc3112831429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510027#discussion_r3119210235
-X-GitHub-Login: cappuccinocosmico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509595#discussion_r3119283631
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/emissary/package.nix b/pkgs/by-name/em/emissary/package.nix
-> @@ -2,39 +2,66 @@
+> diff --git a/lib/services/service.nix b/lib/services/service.nix
+> @@ -39,16 +41,118 @@ in
 > [...]
-> -  cargoHash = "sha256-ZboA5wO3vitts6L/tQc23z7bIFmFdj1freXHBoDl06k=";
-> +  cargoHash = "sha256-cP1ddtppcSUhl2G2C/Pd4+C/xqlB27/D12t5lFUfChQ=";
->  
->    nativeBuildInputs = [
->      pkg-config
-> +  ]
-> +  ++ lib.optionals stdenv.targetPlatform.isLinux [
-> +    makeWrapper
+> +            {
+> +                      "--port" = "8080";
+> +                      "--verbose" = true;
+> +                      "--host" = [ "localhost" "0.0.0.0" ];
+> +                      "--config" = { value = "/etc/foo.conf"; order = 500; };
+> +                    }'';
+> +        };
+> +      env = mkOption {
 
-Yeah great catch! Also checked that the UI was still working with the x11 and wayland build inputs removed, so I cleaned those up as well. I will try to catch these things better in future PRs :)
+one thing to note for the environment vars for the wrappers later is that we should have a way of defining if the parent environment gets appended and in which order (like if PATH is inherited and the order)
