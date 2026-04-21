@@ -1,74 +1,23 @@
-From: "chillcicada" <2210227279@qq.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aube: init at 1.8.0
-Date: Tue, 21 Apr 2026 06:46:44 +0000
-Message-ID: <511999.patch.cd1a5d74be88@nixpkgs.nixlore.dev>
-In-Reply-To: <511999@nixpkgs.nixlore.dev>
-References: <511999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/test-driver: fix duplicate names in type check
+Date: Tue, 21 Apr 2026 06:47:40 +0000
+Message-ID: <512000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511999/commits/cd1a5d74be88b7cf3b872ac0fae14e9377116e88
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512000
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/aube/package.nix | 49 ++++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/au/aube/package.nix
+This pr aims to fix duplicate entries of `machine` existing in `pythonizedVmNames` to avoid failing the mypy check phase.
 
-diff --git a/pkgs/by-name/au/aube/package.nix b/pkgs/by-name/au/aube/package.nix
-new file mode 100644
-index 000000000000..ad4b6408c1e9
---- /dev/null
-+++ b/pkgs/by-name/au/aube/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  cmake,
-+  gitMinimal,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "aube";
-+  version = "1.8.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "endevco";
-+    repo = "aube";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GiWg0f1LMGH0yEr97w2+p6CpC9zv4ZmP19gMsBlc+8w=";
-+  };
-+
-+  cargoHash = "sha256-0L8bPxICB816zjZ6k98gg9isHocbb2oSAtDi8o7rG3U=";
-+
-+  nativeBuildInputs = [ cmake ]; # libz-ng-sys
-+
-+  nativeCheckInputs = [ gitMinimal ];
-+
-+  postInstall = ''
-+    rm -f $out/bin/generate-settings-docs
-+  '';
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Fast Node.js package manager";
-+    homepage = "https://github.com/endevco/aube";
-+    changelog = "https://github.com/endevco/aube/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ chillcicada ];
-+    mainProgram = "aube";
-+  };
-+})
+This occurs when having a `nodes.machine` with a `networking.hostName` set to a value that is not the default `"machine"` - eg. The `nixosTest.goupile` test [is failing](https://hydra.nixos.org/build/326657238/log) on master due to this.
+
+It is very rarely the case where the node name and the `hostName` are different. But this fix allows overriding the `networking.hostName` in nixos tests. (It was working previously but started failing recently, I have bisected the change which broke it to f1bcb61731224bd8440510fc620d3c51f3e51c85 in https://github.com/NixOS/nixpkgs/commit/f1bcb61731224bd8440510fc620d3c51f3e51c85#diff-34359c3e76b24c2a56212dd2020e937a8cccd26a5b7fc5d502ad7fda005e3632L38-R34)
+
+With this change we no longer use `hostName` but the node's name instead for the type hints.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512000
+base-commit: 7d431ae692922514eb6303befafea06f0a05e202
