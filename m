@@ -1,19 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xendmail: init at 0.5.0
-Date: Tue, 21 Apr 2026 15:11:27 +0000
-Message-ID: <507982.r4148787951@nixpkgs.nixlore.dev>
-In-Reply-To: <507982@nixpkgs.nixlore.dev>
-References: <507982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvino: 2026.0.0 -> 2026.1.0
+Date: Tue, 21 Apr 2026 18:37:15 +0000
+Message-ID: <507716.merged.1776796635@nixpkgs.nixlore.dev>
+In-Reply-To: <507716@nixpkgs.nixlore.dev>
+References: <507716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507982#pullrequestreview-4148787951
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507716
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
+Merged into master as 832e1c3536317233b1ae36b3971b134a621952b6.
