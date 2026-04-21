@@ -1,58 +1,17 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocket-tts: 1.1.1 -> 2.0.0
-Date: Tue, 21 Apr 2026 10:47:26 +0000
-Message-ID: <512051.patch.d3c143b63fd6@nixpkgs.nixlore.dev>
-In-Reply-To: <512051@nixpkgs.nixlore.dev>
-References: <512051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dbus: switch default implementation to dbus-broker
+Date: Tue, 21 Apr 2026 10:48:25 +0000
+Message-ID: <512050.r4147060020@nixpkgs.nixlore.dev>
+In-Reply-To: <512050@nixpkgs.nixlore.dev>
+References: <512050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512051/commits/d3c143b63fd6c31860632021ca18f7b57cf19e74
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512050#pullrequestreview-4147060020
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kyutai-labs/pocket-tts/compare/v1.1.1...v2.0.0
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Changelog: https://github.com/kyutai-labs/pocket-tts/releases/tag/v2.0.0
----
- pkgs/development/python-modules/pocket-tts/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pocket-tts/default.nix b/pkgs/development/python-modules/pocket-tts/default.nix
-index 12bdc0787598..47da5a38b838 100644
---- a/pkgs/development/python-modules/pocket-tts/default.nix
-+++ b/pkgs/development/python-modules/pocket-tts/default.nix
-@@ -25,18 +25,20 @@
- 
-   # optional-dependencies
-   soundfile,
-+  torchao,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pocket-tts";
--  version = "1.1.1";
-+  version = "2.0.0";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "kyutai-labs";
-     repo = "pocket-tts";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9Y/q/6Ti/oTyOgRzK+UT+LSM/iH3RGey+XojxbPvPS0=";
-+    hash = "sha256-NbqL75EOS262L1km89raKXhgQVVOfi5yFP5Y4APH3yw=";
-   };
- 
-   build-system = [
-@@ -69,6 +71,9 @@ buildPythonPackage (finalAttrs: {
-     audio = [
-       soundfile
-     ];
-+    quantize = [
-+      torchao
-+    ];
-   };
- 
-   pythonImportsCheck = [ "pocket_tts" ];
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
