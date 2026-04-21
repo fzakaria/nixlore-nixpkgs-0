@@ -1,27 +1,15 @@
-From: "cappuccinocosmico" <cappuccinocosmico@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] emissary: include necessary dynamic library guis, and 0.3.1 -> 0.4.0
-Date: Tue, 21 Apr 2026 16:11:38 +0000
-Message-ID: <510027.rc3118825556@nixpkgs.nixlore.dev>
-In-Reply-To: <510027.rc3104932212@nixpkgs.nixlore.dev>
-References: <510027@nixpkgs.nixlore.dev> <510027.rc3104932212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyberchef: 10.21.0 -> 10.23.0
+Date: Tue, 21 Apr 2026 16:13:08 +0000
+Message-ID: <509771.merged.1776787988@nixpkgs.nixlore.dev>
+In-Reply-To: <509771@nixpkgs.nixlore.dev>
+References: <509771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510027#discussion_r3118825556
-X-GitHub-Login: cappuccinocosmico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509771
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/emissary/package.nix b/pkgs/by-name/em/emissary/package.nix
-> @@ -2,38 +2,62 @@
-> [...]
-> +    wayland
->    ];
->  
->    __darwinAllowLocalNetworking = true;
->  
-> +  postInstall = lib.optionalString stdenv.targetPlatform.isLinux ''
-> +    wrapProgram $out/bin/emissary-cli \
-> +      --prefix LD_LIBRARY_PATH : ${
-
-Fixed it :)
+Merged into master as e776cf80e8b4adb337c94b6c086338e3c19ed599.
