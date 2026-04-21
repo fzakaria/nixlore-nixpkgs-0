@@ -1,17 +1,17 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: fix cross runtime behavior
-Date: Tue, 21 Apr 2026 18:31:38 +0000
-Message-ID: <512114.c4290906556@nixpkgs.nixlore.dev>
-In-Reply-To: <512114@nixpkgs.nixlore.dev>
-References: <512114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.67.0 -> 0.67.1
+Date: Tue, 21 Apr 2026 18:35:58 +0000
+Message-ID: <512157.r4150023064@nixpkgs.nixlore.dev>
+In-Reply-To: <512157@nixpkgs.nixlore.dev>
+References: <512157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512114#issuecomment-4290906556
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512157#pullrequestreview-4150023064
+X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cab404 ah the prePatch was not conditional, but it is now, I've also put the check into a variable so it's easier to read
+Approved.
 
-`isCross = (stdenv.hostPlatform != stdenv.buildPlatform);`
+Reviewed-by: esteve <esteve@users.noreply.github.com>
