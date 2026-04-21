@@ -1,16 +1,15 @@
-From: "bboutayeb" <bboutayeb@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sshm: init at 1.8.0
-Date: Tue, 07 Apr 2026 11:01:52 +0000
-Message-ID: <449990.c4198487397@nixpkgs.nixlore.dev>
-In-Reply-To: <449990@nixpkgs.nixlore.dev>
-References: <449990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dbt-adapters: 1.22.5 -> 1.22.10
+Date: Tue, 21 Apr 2026 19:16:26 +0000
+Message-ID: <449816.merged.1776798986@nixpkgs.nixlore.dev>
+In-Reply-To: <449816@nixpkgs.nixlore.dev>
+References: <449816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449990#issuecomment-4198487397
-X-GitHub-Login: bboutayeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449816
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much @fabaff .
-We now have to wait until next stable release around may to find it outside unstable that's right ?
+Merged into master as 88e32e471b0a1fd8dcd153b6081722b75535b06e.
