@@ -1,46 +1,39 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] python3Packages.pyqodeng-angr
-Date: Tue, 21 Apr 2026 21:16:35 +0000
-Message-ID: <512198.patch.835acbd3451b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] python3Packages.claripy
+Date: Tue, 21 Apr 2026 21:16:36 +0000
+Message-ID: <512198.patch.c7694fd0aab6@nixpkgs.nixlore.dev>
 In-Reply-To: <512198@nixpkgs.nixlore.dev>
 References: <512198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512198/commits/835acbd3451b88f10cb9ded8fadd9d2cf60e0efb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512198/commits/c7694fd0aab6082443a2bdb0f4e1683c33ccb9de
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyqodeng-angr/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/claripy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyqodeng-angr/default.nix b/pkgs/development/python-modules/pyqodeng-angr/default.nix
-index 9c32a3014afe..995669c8d33c 100644
---- a/pkgs/development/python-modules/pyqodeng-angr/default.nix
-+++ b/pkgs/development/python-modules/pyqodeng-angr/default.nix
-@@ -25,9 +25,13 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
+index e48bc9bfa047..cd6045bac684 100644
+--- a/pkgs/development/python-modules/claripy/default.nix
++++ b/pkgs/development/python-modules/claripy/default.nix
+@@ -13,14 +13,14 @@
  
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace-quiet 'PySide6-Essentials' 'PySide6'
-+      --replace-quiet 'PySide6-Essentials' 'PySide6' \
-+      --replace-fail "'pyqode.qt', " ""
-   '';
+ buildPythonPackage rec {
+   pname = "claripy";
+-  version = "9.2.193";
++  version = "9.2.212";
+   pyproject = true;
  
-+  # pyqode-qt is replaced by qtpy in angr's fork
-+  pythonRemoveDeps = [ "pyqode-qt" ];
-+
-   build-system = [ setuptools ];
+   src = fetchFromGitHub {
+     owner = "angr";
+     repo = "claripy";
+     tag = "v${version}";
+-    hash = "sha256-nZ7ORbhi0R79pcHpkx/lRVdfUsoutCqU+zHX8AICTUE=";
++    hash = "sha256-XXTqbsEqaXkE5U0F/5Fje2rr+jSq7Q4M5ZRDJDQEgnU=";
+   };
  
-   dependencies = [
-@@ -46,7 +50,7 @@ buildPythonPackage rec {
-     pyside6
-   ];
- 
--  pythonImportsCheck = [ "pyqodeng" ];
-+  pythonImportsCheck = [ "pyqode.core" ];
- 
-   meta = {
-     description = "Angr's fork of pyQode.core, used as part of angr management";
+   # z3 does not provide a dist-info, so python-runtime-deps-check will fail
