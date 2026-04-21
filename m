@@ -1,38 +1,46 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ggml: 0.9.11 -> 0.10.0
-Date: Tue, 21 Apr 2026 15:48:23 +0000
-Message-ID: <512083.c4289917891@nixpkgs.nixlore.dev>
-In-Reply-To: <512083@nixpkgs.nixlore.dev>
-References: <512083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emacs: lift withXwidgets constraint
+Date: Tue, 21 Apr 2026 15:49:25 +0000
+Message-ID: <512124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512083#issuecomment-4289917891
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512124
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 512083 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `98b10a4b9cc54e749b3edca6bfc3a99a201ea89b`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- exo
-- exo.dist
-- ggml
-- nixpkgs-manual
-- python313Packages.ggml-python
-- python313Packages.ggml-python.dist
-- python313Packages.tinygrad
-- python313Packages.tinygrad.dist
-- python314Packages.ggml-python
-- python314Packages.ggml-python.dist
-- python314Packages.tinygrad
-- python314Packages.tinygrad.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/512124
+base-commit: c2bc9ea60ec0e0ce9cca614371fb496aab664188
