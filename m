@@ -1,15 +1,29 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netdata: make package more aligned with upstream
-Date: Mon, 06 Apr 2026 23:23:36 +0000
-Message-ID: <433994.closed.1775517816@nixpkgs.nixlore.dev>
-In-Reply-To: <433994@nixpkgs.nixlore.dev>
-References: <433994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginxModules.acme: init at 0.4.1
+Date: Tue, 21 Apr 2026 08:44:37 +0000
+Message-ID: <433676.rc3116165133@nixpkgs.nixlore.dev>
+In-Reply-To: <433676.rc2511549199@nixpkgs.nixlore.dev>
+References: <433676@nixpkgs.nixlore.dev> <433676.rc2511549199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433994
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433676#discussion_r3116165133
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+> @@ -66,6 +70,61 @@ in
+> [...]
+> +          };
+> +          combined =
+> +            runCommand "vendored-repo"
+> +              {
+> +                nativeBuildInputs = [
+> +                  rustPlatform.cargoSetupHook
+> +                ];
+> +                cargoDeps = rustPlatform.importCargoLock {
+
+I used this documentation:
+https://nixos.org/manual/nixpkgs/stable/#compiling-non-rust-packages-that-include-rust-code
+Was this wrong ?
