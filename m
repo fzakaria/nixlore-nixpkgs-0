@@ -1,33 +1,18 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-continuwuity: 0.5.6 -> 0.5.7
-Date: Tue, 21 Apr 2026 11:14:51 +0000
-Message-ID: <510990.r4147206512@nixpkgs.nixlore.dev>
-In-Reply-To: <510990@nixpkgs.nixlore.dev>
-References: <510990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-legacy: deprecate
+Date: Tue, 21 Apr 2026 14:04:42 +0000
+Message-ID: <510623.c4289158985@nixpkgs.nixlore.dev>
+In-Reply-To: <510623@nixpkgs.nixlore.dev>
+References: <510623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510990#pullrequestreview-4147206512
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510623#issuecomment-4289158985
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The assertion introduced in https://github.com/NixOS/nixpkgs/pull/472119 always evaluates the `-legacy` out path and therefore always prints a warning now.
+I think we should find a better way to manage this deprecation.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 510990 --additional-package matrix-continuwuity.tests`
-Commit: `2551cbd83adfd42cc0837d535b028285ba7c37bc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- matrix-continuwuity
-- matrix-continuwuity.tests.matrix-continuwuity
-- matrix-continuwuity.tests.version
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+Quick fix would be to have the assertion look at pname instead of out path.
