@@ -1,23 +1,24 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {tor,mullvad}-browser: 15.0.9 -> 15.0.10, add maintainer
-Date: Tue, 21 Apr 2026 14:47:31 +0000
-Message-ID: <512076.rc3118286572@nixpkgs.nixlore.dev>
-In-Reply-To: <512076.patch.dc326b6c252a@nixpkgs.nixlore.dev>
-References: <512076@nixpkgs.nixlore.dev> <512076.patch.dc326b6c252a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] llvmPackages_git: 23.0.0-unstable-2026-04-05 -> 23.0.0-unstable-2026-04-19
+Date: Tue, 21 Apr 2026 14:48:22 +0000
+Message-ID: <512108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512076#discussion_r3118286572
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512108
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-> @@ -291,7 +291,7 @@ stdenv.mkDerivation rec {
->      inherit sources;
->      updateScript = callPackage ./update.nix {
->        inherit pname version meta;
-> -      baseUrl = "https://cdn.mullvad.net/browser/";
-> +      baseUrl = "https://dist.torproject.org/mullvadbrowser/";
+Bot-based backport to `release-25.11`, triggered by a label in #509468.
 
-This change seems ok, but also appears a bit arbitrary/surprising to me. The old URL gives me the same download listing, so I cannot follow what the motivation may be to prefer one over the other.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512108
+base-commit: c8f4d97eec37be2eba2c89bd189cb8cd4cb9d44b
