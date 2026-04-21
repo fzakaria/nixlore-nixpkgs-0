@@ -1,166 +1,121 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python3Packages.pyside6-qtads: 4.5.0 -> 4.5.0.2
-Date: Tue, 21 Apr 2026 21:16:29 +0000
-Message-ID: <512198.patch.5a5a41b6d7a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python3Packages.pyvex: 9.2.154 -> 9.2.212
+Date: Tue, 21 Apr 2026 21:16:30 +0000
+Message-ID: <512198.patch.e9ba9669116c@nixpkgs.nixlore.dev>
 In-Reply-To: <512198@nixpkgs.nixlore.dev>
 References: <512198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512198/commits/5a5a41b6d7a6222c1bb5a245e82650db0638fe58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512198/commits/e9ba9669116ca34213e95b3fa319b6f099ef33c4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mborgerson/pyside6_qtads/compare/v4.5.0...v4.5.0.2
-
-Changelog: https://github.com/mborgerson/pyside6_qtads/releases/tag/
 ---
- .../python-modules/pyside6-qtads/default.nix  | 63 ++++++++++++-------
- .../pyside6-qtads/find-nix-deps.patch         |  6 +-
- 2 files changed, 46 insertions(+), 23 deletions(-)
+ .../python-modules/pyvex/default.nix          | 66 ++++++++++++++-----
+ 1 file changed, 51 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyside6-qtads/default.nix b/pkgs/development/python-modules/pyside6-qtads/default.nix
-index 224cb933d1c8..c53dc8045e42 100644
---- a/pkgs/development/python-modules/pyside6-qtads/default.nix
-+++ b/pkgs/development/python-modules/pyside6-qtads/default.nix
-@@ -1,47 +1,68 @@
+diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
+index 6593f4c8cafa..3e95b2452839 100644
+--- a/pkgs/development/python-modules/pyvex/default.nix
++++ b/pkgs/development/python-modules/pyvex/default.nix
+@@ -1,26 +1,40 @@
  {
    lib,
+   stdenv,
+-  bitstring,
    buildPythonPackage,
--  cmake-build-extension,
-   fetchFromGitHub,
--  pythonRelaxDepsHook,
--  pyside6,
-+  replaceVars,
-+
-+  # buildInputs
-   qt6,
++  fetchFromGitHub,
 +
 +  # build-system
-+  cmake-build-extension,
-   setuptools,
-   setuptools-scm,
++  cmake,
++  ninja,
++  scikit-build-core,
 +
-+  # dependencies
-+  pyside6,
-+  shiboken6,
-   shiboken6-generator,
++  bitstring,
+   buildPackages,
+   cffi,
+-  fetchPypi,
+   pycparser,
+-  setuptools,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyside6-qtads";
-   version = "5.0.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "pyvex";
+-  version = "9.2.154";
++  version = "9.2.212";
    pyproject = true;
 +  __structuredAttrs = true;
  
-   src = fetchFromGitHub {
-     owner = "mborgerson";
-     repo = "pyside6_qtads";
--    tag = "v${version}";
--    hash = "sha256-pSgDdfOuEnluiKKnCJjxVZbQwZld4tr7G2S8ZZXJkvo=";
+-  src = fetchPypi {
+-    inherit (finalAttrs) pname version;
+-    hash = "sha256-a3ei2w66v18QKAofpPvDUoM42zHRHPrNQic+FE+rLKY=";
++  src = fetchFromGitHub {
++    owner = "angr";
++    repo = "pyvex";
 +    tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
-+    hash = "";
++    fetchSubmodules = true;
++    hash = "sha256-0A4HdeuXo7YL392hPCV7SRxW7Vje1SUs7vaxawFbUPg=";
    };
  
-   # bypass the broken parts of their bespoke python script cmake plugin
--  patches = [ ./find-nix-deps.patch ];
-+  patches = [
-+    (replaceVars ./find-nix-deps.patch {
-+      shiboken6 = shiboken6-generator;
-+      inherit pyside6;
-+    })
+-  build-system = [ setuptools ];
++  build-system = [
++    cmake
++    ninja
++    scikit-build-core
 +  ];
++  dontUseCmakeConfigure = true;
  
-+  # can't use pythonRelaxDepsHook because it runs postBuild but the dependency check
-+  #  happens during build.
-+  # -Essentials is a smaller version of PySide6, but the name mismatch breaks build
-+  # _generator is also a virtual package with the same issue
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace-fail @shiboken6@ ${shiboken6-generator} \
-       --replace-fail @pyside6@ ${pyside6}
--
--    # can't use pythonRelaxDepsHook because it runs postBuild but the dependency check
--    #  happens during build.
--    # -Essentials is a smaller version of PySide6, but the name mismatch breaks build
--    # _generator is also a virtual package with the same issue
--    substituteInPlace pyproject.toml \
--      --replace-warn 'PySide6-Essentials' "" \
--      --replace-warn 'shiboken6_generator' "" \
--      --replace-quiet '"",' "" \
--      --replace-quiet '""' ""
-   '';
-+  # can't use pythonRelaxDepsHook because it runs postBuild but the dependency check
-+  #  happens during build.
-+  # -Essentials is a smaller version of PySide6, but the name mismatch breaks build
-+  # _generator is also a virtual package with the same issue
-+  # substituteInPlace pyproject.toml \
-+  #   --replace-fail '"PySide6-Essentials",' "" \
-+  #   --replace-fail '"shiboken6_generator"' ""
-+  #
-+  # # Disable Py_LIMITED_API - shiboken6 6.11.0 headers use Python 3.13+ APIs
-+  # # (PyUnicode_AsUTF8AndSize) that are not available in Python 3.12's limited API
-+  # substituteInPlace setup.py \
-+  #   --replace-fail 'py_limited_api=True' 'py_limited_api=False'
-+  # substituteInPlace CMakeLists.txt \
-+  #   --replace-fail 'target_compile_definitions(''${bindings_library} PRIVATE "-DPy_LIMITED_API=0x03090000")' ""
- 
-   buildInputs = [
-     qt6.qtbase
-@@ -54,19 +75,19 @@ buildPythonPackage rec {
-     setuptools-scm
-   ];
- 
-+  pythonRemoveDeps = [ "PySide6-Essentials" ];
-+
    dependencies = [
-     pyside6
-     shiboken6-generator
+     bitstring
+@@ -32,20 +46,42 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeBuildInputs = [ cffi ];
+ 
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace vex/Makefile-gcc \
+-      --replace-fail '/usr/bin/ar' 'ar'
+-  '';
++  postPatch =
++    # The upstream CMakeLists.txt generates libvex_guest_offsets.h at build time by running
++    # genoffsets with `>` redirection, which truncates the output file.
++    # Under high parallelism, ir_opt.c races to compile before the header is fully written.
++    # We pre-generate the header in preBuild and replace the genoffsets cmake step with a no-op to
++    # prevent cmake from re-running it.
++    ''
++      substituteInPlace CMakeLists.txt \
++        --replace-fail \
++          'COMMAND $<TARGET_FILE:genoffsets> > ''${CMAKE_SOURCE_DIR}/vex/pub/libvex_guest_offsets.h' \
++          'COMMAND ''${CMAKE_COMMAND} -E true'
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      substituteInPlace vex/Makefile-gcc \
++        --replace-fail "/usr/bin/ar" "${stdenv.cc.targetPrefix}ar"
++    '';
+ 
+   setupPyBuildFlags = lib.optionals stdenv.hostPlatform.isLinux [
+     "--plat-name"
+     "linux"
    ];
  
--  nativeBuildInputs = [ pythonRelaxDepsHook ];
--
-   # cmake-build-extension will configure
-   dontUseCmakeConfigure = true;
- 
-   dontWrapQtApps = true;
-   # runtime deps check fails on the pyside6-essentials virtual package
--  dontCheckRuntimeDeps = true;
-+  # dontCheckRuntimeDeps = true;
- 
-   pythonImportsCheck = [ "PySide6QtAds" ];
- 
-@@ -77,4 +98,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ scoder12 ];
-   };
--}
-+})
-diff --git a/pkgs/development/python-modules/pyside6-qtads/find-nix-deps.patch b/pkgs/development/python-modules/pyside6-qtads/find-nix-deps.patch
-index d6ae7e61d63d..cce3e904bc81 100644
---- a/pkgs/development/python-modules/pyside6-qtads/find-nix-deps.patch
-+++ b/pkgs/development/python-modules/pyside6-qtads/find-nix-deps.patch
-@@ -14,16 +14,18 @@ index 84a6527..9483c70 100644
- -
- +set(shiboken_generator_path "" CACHE PATH "Path where shiboken6 executable can be found")
- +set(pyside_path "" CACHE PATH "pyside share path, where typesystems dir can be found")
--+get_target_property(pyside_include_dir PySide6::pyside6 INTERFACE_INCLUDE_DIRECTORIES)
++  env = {
++    CC = "${stdenv.cc.targetPrefix}cc";
++  };
 +
-  pyside_config(--python-include-path python_include_dir)
- -pyside_config(--shiboken-include-path shiboken_include_dir 1)
- -pyside_config(--pyside-include-path pyside_include_dir 1)
- -
- +get_target_property(shiboken_include_dir Shiboken6::libshiboken INTERFACE_INCLUDE_DIRECTORIES)
--+get_target_property(shiboken_shared_libraries Shiboken6::libshiboken IMPORTED_LOCATION_RELEASE)
-++get_target_property(pyside_include_dir PySide6::pyside6 INTERFACE_INCLUDE_DIRECTORIES)
-+
-  pyside_config(--python-link-flags-cmake python_linking_data 0)
- -pyside_config(--shiboken-module-shared-libraries-cmake shiboken_module_shared_libraries 0)
- -pyside_config(--pyside-shared-libraries-cmake pyside_shared_libraries 0)
-++get_target_property(shiboken_module_shared_libraries Shiboken6::libshiboken IMPORTED_LOCATION_RELEASE)
- +get_target_property(pyside_shared_libraries PySide6::pyside6 IMPORTED_LOCATION_RELEASE)
-  
-  # Print the computed variables
++  # Pre-generate libvex_guest_offsets.h before the cmake/ninja build.
++  # The upstream CMakeLists.txt generates this header via a custom command that
++  # uses `>` redirection which truncates the file. Under high parallelism,
++  # ir_opt.c races to compile before the header is fully written.
++  # By pre-generating the header AND touching the stamp file that cmake uses to
++  # track whether the command ran, we prevent cmake from re-running genoffsets.
+   preBuild = ''
+-    export CC=${stdenv.cc.targetPrefix}cc
+-    substituteInPlace pyvex_c/Makefile \
+-      --replace-fail 'AR=ar' 'AR=${stdenv.cc.targetPrefix}ar'
++    $CC -Ivex/pub vex/auxprogs/genoffsets.c -o genoffsets_pre
++    ./genoffsets_pre > vex/pub/libvex_guest_offsets.h
++    rm genoffsets_pre
+   '';
+ 
+   # No tests are available on PyPI, GitHub release has tests
