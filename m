@@ -1,31 +1,35 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/26] abcde: switch to replace-fail
-Date: Tue, 21 Apr 2026 16:35:18 +0000
-Message-ID: <512135.patch.ee21e5447b12@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/26] abi-dumper: switch to replace-fail
+Date: Tue, 21 Apr 2026 16:35:19 +0000
+Message-ID: <512135.patch.d5f7e342ada8@nixpkgs.nixlore.dev>
 In-Reply-To: <512135@nixpkgs.nixlore.dev>
 References: <512135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512135/commits/ee21e5447b12d80336f4933bcc7eaef849f74fa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512135/commits/d5f7e342ada86903ac9165e0ea5d1c9fbcffd34f
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ab/abcde/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ab/abi-dumper/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ab/abcde/package.nix b/pkgs/by-name/ab/abcde/package.nix
-index 1b64dcbb07e7..1dd5907bb332 100644
---- a/pkgs/by-name/ab/abcde/package.nix
-+++ b/pkgs/by-name/ab/abcde/package.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     echo CDROMREADERSYNTAX=cdparanoia >>abcde.conf
+diff --git a/pkgs/by-name/ab/abi-dumper/package.nix b/pkgs/by-name/ab/abi-dumper/package.nix
+index 1008f350d17f..cb967e29f2b2 100644
+--- a/pkgs/by-name/ab/abi-dumper/package.nix
++++ b/pkgs/by-name/ab/abi-dumper/package.nix
+@@ -21,9 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
  
-     substituteInPlace "abcde" \
--      --replace "/etc/abcde.conf" "$out/etc/abcde.conf"
-+      --replace-fail "/etc/abcde.conf" "$out/etc/abcde.conf"
- 
-     runHook postConfigure
+   patchPhase = ''
+     substituteInPlace abi-dumper.pl \
+-      --replace eu-readelf ${elfutils}/bin/eu-readelf \
+-      --replace vtable-dumper ${vtable-dumper}/bin/vtable-dumper \
+-      --replace '"ctags"' '"${ctags}/bin/ctags"'
++      --replace-fail eu-readelf ${elfutils}/bin/eu-readelf \
++      --replace-fail vtable-dumper ${vtable-dumper}/bin/vtable-dumper \
++      --replace-fail '"ctags"' '"${ctags}/bin/ctags"'
    '';
+ 
+   buildInputs = [
