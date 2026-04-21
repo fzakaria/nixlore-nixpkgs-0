@@ -1,23 +1,20 @@
 From: "0xB10C" <0xB10C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitcoin: Remove libsodium and libz transistive dependencies from bitcoin
-Date: Tue, 21 Apr 2026 08:50:33 +0000
-Message-ID: <474827.c4287175847@nixpkgs.nixlore.dev>
+Date: Tue, 21 Apr 2026 08:58:20 +0000
+Message-ID: <474827.c4287223019@nixpkgs.nixlore.dev>
 In-Reply-To: <474827@nixpkgs.nixlore.dev>
 References: <474827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474827#issuecomment-4287175847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474827#issuecomment-4287223019
 X-GitHub-Login: 0xB10C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running nixpkgs-review on this PR yields a build failure:
+Yeah, build is broken on master
 ```
---------- Impacted packages on 'x86_64-linux' ---------
-5 packages updated:
-basicswap bitcoin bitcoind blockstream-electrs nixpkgs-manual
-
+$ nix build .#bitcoind
 error: Cannot build '/nix/store/k8l3knqapg2np2sv1rf7lickwj4hp6wp-sqlite-3.51.2.drv'.
        Reason: builder failed with exit code 2.
        Output paths:
@@ -42,7 +39,7 @@ error: Cannot build '/nix/store/k8l3knqapg2np2sv1rf7lickwj4hp6wp-sqlite-3.51.2.d
        >      \
        >       -DSQLITE_DQS=0 -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_EXPLAIN_COMMENTS -DSQLITE_ENABLE_UNKNOWN_SQL_FUNCTION -DSQLITE_ENABLE_STMTVTAB -DSQLITE_ENABLE_DBPAGE_VTAB -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_ENABLE_BYTECODE_VTAB -DSQLITE_ENABLE_OFFSET_SQL_FUNC -DSQLITE_ENABLE_PERCENTILE -DSQLITE_STRICT_SUBTYPE=1  \
        >         -Wl,-rpath,/nix/store/v0qsb13w275f0fk5zphai6dsszgn848p-sqlite-3.51.2/lib  -lm
-       > buildPhase completed in 1 minutes 5 seconds
+       > buildPhase completed in 1 minutes 4 seconds
        > Running phase: checkPhase
        > check flags: SHELL=/nix/store/v8sa6r6q037ihghxfbwzjj4p59v2x0pv-bash-5.3p9/bin/bash VERBOSE=y test
        > /nix/store/4qn09hpbv6fxdcya38iff757b366y889-tcl-8.6.16/bin/tclsh8.6 /build/sqlite-src-3510200/tool/srctree-check.tcl
@@ -55,38 +52,8 @@ error: Cannot build '/nix/store/k8l3knqapg2np2sv1rf7lickwj4hp6wp-sqlite-3.51.2.d
        > make: *** [/build/sqlite-src-3510200/main.mk:2305: sessionfuzz] Error 1
        For full logs, run:
          nix log /nix/store/k8l3knqapg2np2sv1rf7lickwj4hp6wp-sqlite-3.51.2.drv
-error: Cannot build '/nix/store/s46mnj8i5dh5gg9wsj8pblxs36ndkrip-bitcoin-30.2.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/3drr517ryx1sdyyq8svwd9zjvx36a7q6-bitcoin-30.2
 error: Cannot build '/nix/store/sjsl0w3zjixy9h8crnmfgwbr8rvqcrhv-bitcoind-30.2.drv'.
        Reason: 1 dependency failed.
        Output paths:
          /nix/store/rpm5kfci0ga6c8hz5b1955apfg98w9i1-bitcoind-30.2
-error: Cannot build '/nix/store/hbs1r55k9wcwn5yaaiy7lwblrm3hrrmr-bindir.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/rj2afv9g7jjh18idm7f6hqddvkw7qckm-bindir
-error: Cannot build '/nix/store/0hx5pbhy9xql9lgy2xsh507ybl35xvgk-basicswap-0.14.4.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/h5xf4ym691fvv448f45dqy4nzbjlzbm3-basicswap-0.14.4
-         /nix/store/iqdxrisyhf49ff38x5ryjl24a9in88b3-basicswap-0.14.4-dist
-error: Cannot build '/nix/store/nvz6c0yyymj69gdq4cnxm72b9d1y3qfr-blockstream-electrs-0.4.1-unstable-2024-11-25.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/snmb1lbqx4sskqy0xjc6vfcp1icsr2ca-blockstream-electrs-0.4.1-unstable-2024-11-25
-error: Cannot build '/nix/store/vffi41l6cw056z48ah8jpzpyhinhn4if-review-shell.drv'.
-       Reason: 4 dependencies failed.
-       Output paths:
-         /nix/store/ddk5vi24raprw04lkpypsbn59kym1dsg-review-shell
-
-
---------- Report for 'x86_64-linux' ---------
-5 packages failed to build:
-basicswap basicswap.dist bitcoin bitcoind blockstream-electrs
-
-1 package built:
-nixpkgs-manual
-
 ```
