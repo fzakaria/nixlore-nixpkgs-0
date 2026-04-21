@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/57] checkip: 0.49.0 -> 0.50.0
-Date: Tue, 21 Apr 2026 08:55:31 +0000
-Message-ID: <512029.patch.0c11e2260c17@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/57] nomore403: 1.4.0 -> 2.0.1
+Date: Tue, 21 Apr 2026 08:55:32 +0000
+Message-ID: <512029.patch.caf96fa4bc98@nixpkgs.nixlore.dev>
 In-Reply-To: <512029@nixpkgs.nixlore.dev>
 References: <512029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512029/commits/0c11e2260c172d6272c2956cfad82f6f9ed1bdc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512029/commits/caf96fa4bc9827e1ff6a10e70c3d21046304cc0e
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/checkip/package.nix | 4 ++--
+ pkgs/by-name/no/nomore403/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ch/checkip/package.nix b/pkgs/by-name/ch/checkip/package.nix
-index df7a74419f67..fbb27510b86e 100644
---- a/pkgs/by-name/ch/checkip/package.nix
-+++ b/pkgs/by-name/ch/checkip/package.nix
+diff --git a/pkgs/by-name/no/nomore403/package.nix b/pkgs/by-name/no/nomore403/package.nix
+index 525b9ee21e74..f98267a2e21a 100644
+--- a/pkgs/by-name/no/nomore403/package.nix
++++ b/pkgs/by-name/no/nomore403/package.nix
 @@ -6,13 +6,13 @@
  
  buildGoModule (finalAttrs: {
-   pname = "checkip";
--  version = "0.49.0";
-+  version = "0.50.0";
+   pname = "nomore403";
+-  version = "1.4.0";
++  version = "2.0.1";
  
    src = fetchFromGitHub {
-     owner = "jreisinger";
-     repo = "checkip";
+     owner = "devploit";
+     repo = "nomore403";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-zhc32H4EUjFbU5weab+IQYARSrJXD8zqkxHLgO5jIJs=";
-+    hash = "sha256-tf/PqMAOlFJrUFg5yPdARY8zTh/SjlNHp2LAX9f7QqM=";
+-    hash = "sha256-Or5a4905TGvBn4mcVaYNXoHkciEegY4+VbAhkIxAoM8=";
++    hash = "sha256-AkzXTr46blM1WT89J+H0UlqAaix8Dme31i+ejTx2g1s=";
    };
  
-   vendorHash = "sha256-5sUBrzo6wJfaMMvgNflcjB2QNSIeaD2TN7qBao53NFs=";
+   vendorHash = "sha256-zAkS0o+wOQLmCil7Lh7DIZCcHYiceb1KwiK/vkSYYwk=";
