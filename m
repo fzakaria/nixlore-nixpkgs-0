@@ -1,40 +1,55 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.plopp: 26.4.0 -> 26.4.1
-Date: Tue, 21 Apr 2026 11:51:49 +0000
-Message-ID: <512063.patch.fa7ad22d062c@nixpkgs.nixlore.dev>
-In-Reply-To: <512063@nixpkgs.nixlore.dev>
-References: <512063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.114 -> 2.1.116
+Date: Tue, 21 Apr 2026 11:52:44 +0000
+Message-ID: <512061.c4288300764@nixpkgs.nixlore.dev>
+In-Reply-To: <512061@nixpkgs.nixlore.dev>
+References: <512061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512063/commits/fa7ad22d062c5093a04154207e183f714f009ab2
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512061#issuecomment-4288300764
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scipp/plopp/compare/26.4.0...26.4.1
----
- pkgs/development/python-modules/plopp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/plopp/default.nix b/pkgs/development/python-modules/plopp/default.nix
-index e9f0eff94a96..969f68728a25 100644
---- a/pkgs/development/python-modules/plopp/default.nix
-+++ b/pkgs/development/python-modules/plopp/default.nix
-@@ -36,14 +36,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "plopp";
--  version = "26.4.0";
-+  version = "26.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scipp";
-     repo = "plopp";
-     tag = finalAttrs.version;
--    hash = "sha256-qjuhM0/qrGIZw00DOnaGODGHqzGn4r3gIAguJS5OPZ8=";
-+    hash = "sha256-fx+jMqso/ISB6KiWVGGBgvsT9vayfe+MCrSciAIyKks=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 512061`
+Commit: [`049086a2d19978feaf7bb8a4cd36e6e51cf00b75`](https://github.com/NixOS/nixpkgs/commit/049086a2d19978feaf7bb8a4cd36e6e51cf00b75) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/049086a2d19978feaf7bb8a4cd36e6e51cf00b75..pull/512061/head))
+Merge: [`0db06052e15b1d0f100387a8b06301b05affc87a`](https://github.com/NixOS/nixpkgs/commit/0db06052e15b1d0f100387a8b06301b05affc87a)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/24720636588
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
