@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: 1.20.10 -> 1.21.2
-Date: Mon, 20 Apr 2026 12:12:58 +0000
-Message-ID: <497443.merged.1776687178@nixpkgs.nixlore.dev>
-In-Reply-To: <497443@nixpkgs.nixlore.dev>
-References: <497443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-modprobe: 590.48.01 -> 595.58.03
+Date: Tue, 21 Apr 2026 19:47:42 +0000
+Message-ID: <497410.merged.1776800862@nixpkgs.nixlore.dev>
+In-Reply-To: <497410@nixpkgs.nixlore.dev>
+References: <497410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497443
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497410
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ab4c1a260ba61e9071472560952e0ab39100cc6.
+Merged into master as 3677dd02d02fe45f99bcb0c005f6276b245a66a6.
