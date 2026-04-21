@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidyaml: 0.10.0 -> 0.11.1
-Date: Tue, 21 Apr 2026 19:44:59 +0000
-Message-ID: <499833.merged.1776800699@nixpkgs.nixlore.dev>
-In-Reply-To: <499833@nixpkgs.nixlore.dev>
-References: <499833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipenv: 2026.0.3 -> 2026.5.1
+Date: Tue, 21 Apr 2026 19:48:26 +0000
+Message-ID: <499991.merged.1776800906@nixpkgs.nixlore.dev>
+In-Reply-To: <499991@nixpkgs.nixlore.dev>
+References: <499991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499991
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46f6b57ffb172f7bd4c1fe5e28248671d5af0b2d.
+Merged into master as 8299d871dc364355ab067cbc0948b4e5dcc93a68.
