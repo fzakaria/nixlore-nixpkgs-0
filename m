@@ -1,55 +1,60 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "darwin67" <darwin67@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.fsrs4anki-helper: 24.06.3-unstable-2026-03-30 -> 24.06.3-unstable-2026-04-14
-Date: Tue, 21 Apr 2026 07:08:15 +0000
-Message-ID: <511887.r4145761840@nixpkgs.nixlore.dev>
-In-Reply-To: <511887@nixpkgs.nixlore.dev>
-References: <511887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] inngest: init at 1.17.9
+Date: Tue, 21 Apr 2026 07:08:39 +0000
+Message-ID: <512002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511887#pullrequestreview-4145761840
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512002
+X-GitHub-Login: darwin67
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Adds `inngest`, the CLI and dev server for Inngest durable workflows.
 
-## `nixpkgs-review` result for [#511887](https://github.com/NixOS/nixpkgs/pull/511887)
+Homepage: https://github.com/inngest/inngest
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Packaging notes:
+- Uses the official upstream GitHub release binaries rather than building from source.
+- Packages Linux and Darwin release tarballs for both `amd64` and `arm64`.
+- Hashes are derived from the upstream `checksums.txt` release manifest.
+- Adds `passthru.updateScript = nix-update-script { };` so nixpkgs-update can follow future GitHub releases.
 
-Command: `nixpkgs-review pr 511887`
-Commit: [`9d5e0adf5538abc92096cfcb6e12230955a651f7`](https://github.com/NixOS/nixpkgs/commit/9d5e0adf5538abc92096cfcb6e12230955a651f7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d5e0adf5538abc92096cfcb6e12230955a651f7..pull/511887/head))
-Merge: [`895b86b1d667f8ef8e689797a3fafabeeb6b5434`](https://github.com/NixOS/nixpkgs/commit/895b86b1d667f8ef8e689797a3fafabeeb6b5434)
+Verified on `x86_64-linux`:
+- `NIXPKGS_ALLOW_UNFREE=1 nix-build -A inngest`
+- `./result/bin/inngest version`
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/24708642593
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ankiAddons.fsrs4anki-helper
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ankiAddons.fsrs4anki-helper
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ankiAddons.fsrs4anki-helper
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ankiAddons.fsrs4anki-helper
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/512002
+base-commit: d0ff583f72a83fe7bf8ad22f2efb3f7b05068143
