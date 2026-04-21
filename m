@@ -1,30 +1,27 @@
-From: "Lach" <iam@lach.pw>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ceph: ensure mds directory exists
-Date: Tue, 21 Apr 2026 21:10:56 +0000
-Message-ID: <512195.patch.902e40ccc829@nixpkgs.nixlore.dev>
-In-Reply-To: <512195@nixpkgs.nixlore.dev>
-References: <512195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: set meta.{position,license,teams,identifiers.cpeParts}
+Date: Tue, 21 Apr 2026 21:11:39 +0000
+Message-ID: <512181.rc3120330934@nixpkgs.nixlore.dev>
+In-Reply-To: <512181.rc3120254125@nixpkgs.nixlore.dev>
+References: <512181@nixpkgs.nixlore.dev> <512181.rc3120254125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512195/commits/902e40ccc8293bd1885fcba6c2a1ec11a3feadbd
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512181#discussion_r3120330934
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/network-filesystems/ceph.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+> @@ -162,10 +162,15 @@ let
+> [...]
+>  
+> -      meta = {
+> -        description = "The default build environment for Unix packages in Nixpkgs";
+> -        platforms = lib.platforms.all;
+> -      };
+> +      meta =
+> +        let
+> +          pos = builtins.unsafeGetAttrPos "pname" stdenv;
 
-diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
-index c5d7e365fe67..6c7b2bc0b9d0 100644
---- a/nixos/modules/services/network-filesystems/ceph.nix
-+++ b/nixos/modules/services/network-filesystems/ceph.nix
-@@ -482,6 +482,7 @@ in
-           mode = "0770";
-         };
-         "/var/lib/ceph".d = defaultConfig;
-+        "/var/lib/ceph/mds".d = lib.mkIf (cfg.mds.enable) defaultConfig;
-         "/var/lib/ceph/mgr".d = lib.mkIf (cfg.mgr.enable) defaultConfig;
-         "/var/lib/ceph/mon".d = lib.mkIf (cfg.mon.enable) defaultConfig;
-         "/var/lib/ceph/osd".d = lib.mkIf (cfg.osd.enable) defaultConfig;
+I think `inherit` technically moves the position info.
