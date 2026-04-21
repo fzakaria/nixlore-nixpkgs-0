@@ -1,96 +1,48 @@
-From: "Amodio" <jacques@boscq.fr>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] labar: init at 1.6.0
-Date: Tue, 21 Apr 2026 05:57:34 +0000
-Message-ID: <511988.patch.00600aaf8ce4@nixpkgs.nixlore.dev>
-In-Reply-To: <511988@nixpkgs.nixlore.dev>
-References: <511988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sope: 5.12.3 -> 5.12.7
+Date: Tue, 21 Apr 2026 05:58:37 +0000
+Message-ID: <511989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511988/commits/00600aaf8ce4216de0516d0a91d91883e593b8e2
-X-GitHub-Login: Amodio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511989
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/labar/package.nix | 71 +++++++++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/la/labar/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/la/labar/package.nix b/pkgs/by-name/la/labar/package.nix
-new file mode 100644
-index 000000000000..ce0d2cb1210e
---- /dev/null
-+++ b/pkgs/by-name/la/labar/package.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+
-+  # nativeBuildInputs
-+  meson,
-+  ninja,
-+  pkg-config,
-+  scdoc,
-+  wayland-scanner,
-+
-+  # buildInputs
-+  cairo,
-+  librsvg,
-+  alsa-lib,
-+  gtk4,
-+  wayland,
-+  wayland-protocols,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  __structuredAttrs = true;
-+  pname = "labar";
-+  version = "1.6.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Amodio";
-+    repo = "${finalAttrs.pname}";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-eXizGL7etaBBp8gO2FCruDqbMh+jpUlPrYbzhSJEJh0=";
-+  };
-+
-+  strictDeps = true;
-+
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    scdoc
-+    wayland-scanner
-+  ];
-+
-+  buildInputs = [
-+    cairo
-+    librsvg
-+    alsa-lib
-+    gtk4
-+    wayland
-+    wayland-protocols
-+  ];
-+
-+  mesonBuildType = "release";
-+
-+  mesonFlags = [
-+    "-Db_sanitize=none"
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/Amodio/labar";
-+    description = "Launch bar for Wayland";
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "${finalAttrs.pname}";
-+    inherit (wayland.meta) platforms;
-+    maintainers = with lib.maintainers; [ amodio ];
-+  };
-+})
+Update sope from 5.12.3 to 5.12.7. The package needs to be updated alongside the sogo package, see https://github.com/NixOS/nixpkgs/pull/503547
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511989
+base-commit: 8d73c2809cb39eecce6284c38100e69a6064e5d9
