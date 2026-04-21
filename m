@@ -1,12 +1,12 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lasuite-meet: 1.13.0 -> 1.14.0
-Date: Tue, 21 Apr 2026 08:52:19 +0000
-Message-ID: <512025.patch.f7b16806810d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lasuite-meet-frontend: 1.13.0 -> 1.14.0
+Date: Tue, 21 Apr 2026 08:52:20 +0000
+Message-ID: <512025.patch.d79fd8511c95@nixpkgs.nixlore.dev>
 In-Reply-To: <512025@nixpkgs.nixlore.dev>
 References: <512025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512025/commits/f7b16806810d95d2390975efed619fa4d7bd83ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512025/commits/d79fd8511c95cbe69bb1903f3d739ae146889f13
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,19 @@ Diff: https://github.com/suitenumerique/meet/compare/v1.13.0...v1.14.0
 
 Changelog: https://github.com/suitenumerique/meet/blob/v1.14.0/CHANGELOG.md
 ---
- pkgs/by-name/la/lasuite-meet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/la/lasuite-meet-frontend/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/la/lasuite-meet/package.nix b/pkgs/by-name/la/lasuite-meet/package.nix
-index d81e3955403f..217e45eeb123 100644
---- a/pkgs/by-name/la/lasuite-meet/package.nix
-+++ b/pkgs/by-name/la/lasuite-meet/package.nix
-@@ -13,14 +13,14 @@ in
+diff --git a/pkgs/by-name/la/lasuite-meet-frontend/package.nix b/pkgs/by-name/la/lasuite-meet-frontend/package.nix
+index e490d6167a82..fe6d4f6225ae 100644
+--- a/pkgs/by-name/la/lasuite-meet-frontend/package.nix
++++ b/pkgs/by-name/la/lasuite-meet-frontend/package.nix
+@@ -7,13 +7,13 @@
  
- python.pkgs.buildPythonApplication rec {
-   pname = "lasuite-meet";
+ buildNpmPackage rec {
+   pname = "lasuite-meet-frontend";
 -  version = "1.13.0";
 +  version = "1.14.0";
-   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "suitenumerique";
@@ -39,4 +38,13 @@ index d81e3955403f..217e45eeb123 100644
 +    hash = "sha256-baQVCnkEv5aUy4mKdiscPiiEvwYPfezF03i1HPX64oA=";
    };
  
-   sourceRoot = "source/src/backend";
+   sourceRoot = "source/src/frontend";
+@@ -21,7 +21,7 @@ buildNpmPackage rec {
+   npmDeps = fetchNpmDeps {
+     inherit version src;
+     sourceRoot = "source/src/frontend";
+-    hash = "sha256-QL4D55uw80TUJbS+qD2RDgsLVU0kmxxvc+SUXryqno0=";
++    hash = "sha256-iXiadLaXFKmph6psIss0/5FjQkmjnDnQMxAmtrqJn+0=";
+   };
+ 
+   buildPhase = ''
