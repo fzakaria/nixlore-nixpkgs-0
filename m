@@ -1,31 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renpyMinimal: 8.5.2.26010301-unstable-2026-03-27 -> 8.5.2.26010301
-Date: Tue, 21 Apr 2026 22:08:35 +0000
-Message-ID: <512209.patch.07498d526f66@nixpkgs.nixlore.dev>
-In-Reply-To: <512209@nixpkgs.nixlore.dev>
-References: <512209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.11] psysh: unbreak, 0.12.7 -> 0.12.22
+Date: Tue, 21 Apr 2026 22:09:25 +0000
+Message-ID: <512207.c4292174260@nixpkgs.nixlore.dev>
+In-Reply-To: <512207@nixpkgs.nixlore.dev>
+References: <512207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512209/commits/07498d526f66e719e99e9900886e1f5d67bd4ebd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512207#issuecomment-4292174260
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renpy/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/renpy/package.nix b/pkgs/by-name/re/renpy/package.nix
-index 0d462441f26f..091b0f8251cb 100644
---- a/pkgs/by-name/re/renpy/package.nix
-+++ b/pkgs/by-name/re/renpy/package.nix
-@@ -86,7 +86,7 @@ in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "renpy";
-   # unstable version drops dependency on insecure package ecdsa
--  version = "8.5.2.26010301-unstable-2026-03-27";
-+  version = "8.5.2.26010301";
- 
-   src = fetchFromGitHub {
-     owner = "renpy";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 512207`
+Commit: [`b63d6cc23b30deafa6fef048655d4a6d21e7ecfd`](https://github.com/NixOS/nixpkgs/commit/b63d6cc23b30deafa6fef048655d4a6d21e7ecfd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b63d6cc23b30deafa6fef048655d4a6d21e7ecfd..pull/512207/head))
+Merge: [`16bbb6fcf87bc16a4fb9c90fd18e298dfc98ae4c`](https://github.com/NixOS/nixpkgs/commit/16bbb6fcf87bc16a4fb9c90fd18e298dfc98ae4c)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/24748757670
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-512207-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/hbv0d89kvsrx0ycwgv8zxw4d1y79a9pj-psysh-0.12.22
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-512207-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/7yr50wc32p3q2b170abwwnys6v7r9lz4-psysh-0.12.22
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-512207-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/080c3f7rgk1ds1qnp5w55hgqfswyf7i7-psysh-0.12.22
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-512207-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/fd47bhad3sh0rmbkzyx67kz86k4hd74g-psysh-0.12.22
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- psysh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- psysh
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- psysh
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- psysh
