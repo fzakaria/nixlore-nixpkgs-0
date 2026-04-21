@@ -1,25 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Kruemmelspalter" <Kruemmelspalter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: provide TensorRT support
-Date: Tue, 21 Apr 2026 15:03:10 +0000
-Message-ID: <509976.rc3118394444@nixpkgs.nixlore.dev>
-In-Reply-To: <509976.rc3093640320@nixpkgs.nixlore.dev>
-References: <509976@nixpkgs.nixlore.dev> <509976.rc3093640320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/autokuma: init module
+Date: Tue, 21 Apr 2026 15:05:34 +0000
+Message-ID: <509610.rc3118409351@nixpkgs.nixlore.dev>
+In-Reply-To: <509610.rc3118331536@nixpkgs.nixlore.dev>
+References: <509610@nixpkgs.nixlore.dev> <509610.rc3118331536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509976#discussion_r3118394444
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509610#discussion_r3118409351
+X-GitHub-Login: Kruemmelspalter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-> @@ -275,6 +277,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
->      (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaArchitecturesString)
->      (lib.cmakeFeature "onnxruntime_NVCC_THREADS" "1")
->    ]
-> +  ++ lib.optionals tensorrtSupport [
-> +    (lib.cmakeBool "onnxruntime_USE_TENSORRT" true)
-> +    (lib.cmakeBool "onnxruntime_USE_TENSORRT_BUILTIN_PARSER" true)
-> +    (lib.cmakeFeature "onnxruntime_TENSORRT_HOME" "${cudaPackages.tensorrt}")
+> diff --git a/nixos/tests/autokuma.nix b/nixos/tests/autokuma.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +    machine.succeed("echo \"insert into user (username, password) values ('admin', '\\$2a\\$10\\$hw5bVN4WbMz1aBr98SJ34.jcihp9bor3lzjYtewtHuudayasapzrW');\" | sqlite3 /var/lib/uptime-kuma/kuma.db");
+> +    # machine.succeed("echo 'select * from user;' | sqlite3 /var/lib/uptime-kuma/kuma.db")
+> +
+> +    machine.wait_for_unit("docker.service")
+> +    machine.wait_for_unit("docker.socket")
+> +    machine.succeed("tar cv --files-from /dev/null | docker import - scratchimg")
+> +    machine.succeed(
+> +        "docker run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin --label 'kuma.docker-whoami.http.name=dockertest' --label 'kuma.docker-whoami.http.url=http://example.com/' scratchimg /bin/sleep 20"
 
-I'm fine with both approaches. But `getInclude` is preferred from blank `cudaPackages.tensorrt` here.
+stole it from nixos/tests/docker.nix ^^
