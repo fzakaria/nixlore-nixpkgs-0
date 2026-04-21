@@ -1,53 +1,26 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.plopp: 26.4.0 -> 26.4.1
-Date: Tue, 21 Apr 2026 19:30:36 +0000
-Message-ID: <512063.c4291246061@nixpkgs.nixlore.dev>
-In-Reply-To: <512063@nixpkgs.nixlore.dev>
-References: <512063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 1.41.8 -> 2.2.3
+Date: Tue, 21 Apr 2026 19:30:43 +0000
+Message-ID: <512120.rc3119862873@nixpkgs.nixlore.dev>
+In-Reply-To: <512120.patch.39e9ecc7029c@nixpkgs.nixlore.dev>
+References: <512120@nixpkgs.nixlore.dev> <512120.patch.39e9ecc7029c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512063#issuecomment-4291246061
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512120#discussion_r3119862873
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#512063](https://github.com/NixOS/nixpkgs/pull/512063)
+> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+> @@ -137,6 +137,8 @@
+>  
+>  - `lima` has been updated from `1.x` to `2.x`. This major update includes several breaking changes, such as `/tmp/lima` no longer being mounted by default.
+>  
+> +- moon has been updated to `2.x` and needs manual migration. See the [migration guide](https://moonrepo.dev/docs/migrate/2.0) for instructions.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```suggestion
+- `moon` has been updated to `2.x` and needs manual migration. See the [migration guide](https://moonrepo.dev/docs/migrate/2.0) for instructions.
+```
 
-Command: `nixpkgs-review pr 512063`
-Commit: [`fa7ad22d062c5093a04154207e183f714f009ab2`](https://github.com/NixOS/nixpkgs/commit/fa7ad22d062c5093a04154207e183f714f009ab2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa7ad22d062c5093a04154207e183f714f009ab2..pull/512063/head))
-Merge: [`3bee91c20c58902fee009d6aa833c73d704fb694`](https://github.com/NixOS/nixpkgs/commit/3bee91c20c58902fee009d6aa833c73d704fb694)
-
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/24741656918
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.plopp
-- python313Packages.plopp.dist
-- python314Packages.plopp
-- python314Packages.plopp.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.plopp
-- python313Packages.plopp.dist
-- python314Packages.plopp
-- python314Packages.plopp.dist
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.plopp
-- python313Packages.plopp.dist
-- python314Packages.plopp
-- python314Packages.plopp.dist
+Sorry if this is a bit nit-picky but we should probably add some back quotes here. All other packages have it.
