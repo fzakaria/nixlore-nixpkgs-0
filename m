@@ -1,50 +1,42 @@
-From: "nilathedragon" <nilathedragon@users.noreply.github.com>
+From: "NilaTheDragon" <nilathedragon@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libfrida-core: 17.2.17 -> 17.9.1, add darwin support
-Date: Tue, 21 Apr 2026 09:41:50 +0000
-Message-ID: <512039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libfrida-core: 17.2.17 -> 17.9.1
+Date: Tue, 21 Apr 2026 09:41:51 +0000
+Message-ID: <512039.patch.b57ca4e996b3@nixpkgs.nixlore.dev>
+In-Reply-To: <512039@nixpkgs.nixlore.dev>
+References: <512039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512039/commits/b57ca4e996b3d452611ce2072e59e1490cdbd098
 X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://frida.re/news/2026/03/27/frida-17-9-1-released/
-
-I also added the update script so this library can be updated automatically.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512039
-base-commit: 8d1daef70dcad2dc6b5e52426caf744489cea4db
+ pkgs/by-name/li/libfrida-core/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libfrida-core/package.nix b/pkgs/by-name/li/libfrida-core/package.nix
+index 0d05bcb4a4b6..bcd5f88d3da4 100644
+--- a/pkgs/by-name/li/libfrida-core/package.nix
++++ b/pkgs/by-name/li/libfrida-core/package.nix
+@@ -5,16 +5,16 @@
+ }:
+ let
+   inherit (stdenvNoCC.hostPlatform) system;
+-  version = "17.2.17";
++  version = "17.9.1";
+   source =
+     {
+       x86_64-linux = {
+         url = "https://github.com/frida/frida/releases/download/${version}/frida-core-devkit-${version}-linux-x86_64.tar.xz";
+-        hash = "sha256-9elOokCY1bxzG2iL4iOODC/7qavwn77a0zOEBpAtT8Q=";
++        hash = "sha256-94Zk7onepdNVEeDb+Vn4h680UoXCZPeZW+eGpaUrnwI=";
+       };
+       aarch64-linux = {
+         url = "https://github.com/frida/frida/releases/download/${version}/frida-core-devkit-${version}-linux-arm64.tar.xz";
+-        hash = "sha256-jk8BKmp3VNvCYK6kgGouFOBECoDaGiWQ8EzZvBwL7cc=";
++        hash = "sha256-o9kJvxqHICzuFItPj6r76D8aEEF/8QsRwJvE4oxphfA=";
+       };
+     }
+     .${system} or (throw "Unsupported system: ${system}");
