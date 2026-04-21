@@ -1,35 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform: 1.14.8 -> 1.14.9
-Date: Tue, 21 Apr 2026 00:45:18 +0000
-Message-ID: <511932.patch.d30430e7eca9@nixpkgs.nixlore.dev>
-In-Reply-To: <511932@nixpkgs.nixlore.dev>
-References: <511932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.2.23 -> 0.2.25
+Date: Tue, 21 Apr 2026 00:46:01 +0000
+Message-ID: <511818.c4285180010@nixpkgs.nixlore.dev>
+In-Reply-To: <511818@nixpkgs.nixlore.dev>
+References: <511818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511932/commits/d30430e7eca9645a26e0e40000bcc31261aadc3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511818#issuecomment-4285180010
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/terraform/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@chillcicada wants to merge this PR.
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 09d2056d3d07..23b158b40943 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -200,9 +200,9 @@ rec {
-   mkTerraform = attrs: pluggable (generic attrs);
- 
-   terraform_1 = mkTerraform {
--    version = "1.14.8";
--    hash = "sha256-gKHLwigKc1OTr1Tomz+1p22B/zz4ZMn3TY5qxq82G3Q=";
--    vendorHash = "sha256-45RRqaImkOtuFun2Re2c7kbponyjpQA8xG8FfF3K9Ag=";
-+    version = "1.14.9";
-+    hash = "sha256-OvKc+71DxbYgdOs06RkM4doF4OTkY0NI/LR0Wgpr7tA=";
-+    vendorHash = "sha256-Ajjh8k2lOKf+BGIk3Vyp8H2unljeOMUN0vXwGjs7ZHc=";
-     patches = [ ./provider-path-0_15.patch ];
-     passthru = {
-       inherit plugins;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
