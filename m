@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "insipx" <insipx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.taxi: 6.3.2 -> 6.3.3
-Date: Tue, 21 Apr 2026 19:38:52 +0000
-Message-ID: <512172.patch.616d79ee61b4@nixpkgs.nixlore.dev>
-In-Reply-To: <512172@nixpkgs.nixlore.dev>
-References: <512172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] various: add iOS and iOS simulator cross-compilation
+Date: Tue, 21 Apr 2026 19:42:32 +0000
+Message-ID: <512100.rc3119919422@nixpkgs.nixlore.dev>
+In-Reply-To: <512100.rc3119756900@nixpkgs.nixlore.dev>
+References: <512100@nixpkgs.nixlore.dev> <512100.rc3119756900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512172/commits/616d79ee61b46315a00084f13ce75fc2f43bce45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512100#discussion_r3119919422
+X-GitHub-Login: insipx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/taxi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ap/apple-sdk/common/propagate-common-inputs.nix b/pkgs/by-name/ap/apple-sdk/common/propagate-common-inputs.nix
 
-diff --git a/pkgs/development/python-modules/taxi/default.nix b/pkgs/development/python-modules/taxi/default.nix
-index 0b2990ac73ea..55906476033d 100644
---- a/pkgs/development/python-modules/taxi/default.nix
-+++ b/pkgs/development/python-modules/taxi/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "taxi";
--  version = "6.3.2";
-+  version = "6.3.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sephii";
-     repo = "taxi";
-     rev = version;
--    hash = "sha256-zhBjULAPd1rGvTMdy7TJ3XoDDMGnoL6fyZFTVIHDvDI=";
-+    hash = "sha256-FeAfat5/Dq0y/XHFbZnOEgFix2z+dP5GXvAANLTPFP8=";
-   };
- 
-   build-system = [ flit-core ];
+AFAIU propagate-common-inputs is using the libiconv built with nix, its the inputs in `propagate-inputs` that don't work with iOS cross compilation yet (although i'm making good progress getting those working as well). 
+
+But, i've tried w/ and w/o libiconv in propagate, and they both work, so i don't see an issue with 511070 either way
+
+
+I also may misunderstand your question here tho, (or misunderstand the libiconv situation in nixpkgs) so happy to test against `realLibiconv` pr to verify
