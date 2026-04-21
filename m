@@ -1,46 +1,20 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darkstat: 3.0.721 -> 3.0.722
-Date: Tue, 21 Apr 2026 17:13:27 +0000
-Message-ID: <512143.patch.2dc5ad0227c3@nixpkgs.nixlore.dev>
-In-Reply-To: <512143@nixpkgs.nixlore.dev>
-References: <512143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper: fix cross runtime behavior
+Date: Tue, 21 Apr 2026 17:15:39 +0000
+Message-ID: <512114.c4290469415@nixpkgs.nixlore.dev>
+In-Reply-To: <512114@nixpkgs.nixlore.dev>
+References: <512114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512143/commits/2dc5ad0227c3d074bfa1dbeb5a7d27d18adbe1ec
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512114#issuecomment-4290469415
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/darkstat/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> Let me know if you can think of a better implementation than what I've provided.
 
-diff --git a/pkgs/by-name/da/darkstat/package.nix b/pkgs/by-name/da/darkstat/package.nix
-index b907988a7a81..4b62f528da2f 100644
---- a/pkgs/by-name/da/darkstat/package.nix
-+++ b/pkgs/by-name/da/darkstat/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "darkstat";
--  version = "3.0.721";
-+  version = "3.0.722";
- 
-   src = fetchFromGitHub {
-     owner = "emikulic";
-     repo = "darkstat";
-     tag = finalAttrs.version;
--    hash = "sha256-kKj4fCgphoe3lojJfARwpITxQh7E6ehUew9FVEW63uQ=";
-+    hash = "sha256-WJjunJx9WjzRky1FL0k25h84Ypv273KXR5qT5YhHmbs=";
-   };
- 
-   patches = [
-@@ -54,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/emikulic/darkstat/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.gpl2Only;
-     platforms = with lib.platforms; unix;
-+    maintainers = with lib.maintainers; [ tbutter ];
-     mainProgram = "darkstat";
-   };
- })
+yeah... well, it would be nicer to drop a patched version of that script only in case we are building cross
+
+otherwise imo it does introduce some tech debt with that cross-phase file juggling — but it is tolerable.
+do you want to make changes I proposed?
