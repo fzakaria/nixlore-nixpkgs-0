@@ -1,50 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ggml: 0.9.11 -> 0.10.0
-Date: Tue, 21 Apr 2026 12:50:39 +0000
-Message-ID: <512083.patch.98b10a4b9cc5@nixpkgs.nixlore.dev>
-In-Reply-To: <512083@nixpkgs.nixlore.dev>
-References: <512083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfr: 0.9.6 -> 0.9.9
+Date: Tue, 21 Apr 2026 12:52:05 +0000
+Message-ID: <512079.c4288663746@nixpkgs.nixlore.dev>
+In-Reply-To: <512079@nixpkgs.nixlore.dev>
+References: <512079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512083/commits/98b10a4b9cc54e749b3edca6bfc3a99a201ea89b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512079#issuecomment-4288663746
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gg/ggml/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gg/ggml/package.nix b/pkgs/by-name/gg/ggml/package.nix
-index e919e7cc7807..e39940390374 100644
---- a/pkgs/by-name/gg/ggml/package.nix
-+++ b/pkgs/by-name/gg/ggml/package.nix
-@@ -7,13 +7,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ggml";
--  version = "0.9.11";
-+  version = "0.10.0";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
- 
-   src = fetchFromGitHub {
-     owner = "ggml-org";
-     repo = "ggml";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-huGHwNG2wRwBP32spkHOPtdO6/I3mIxvYGLUzqQi2tc=";
-+    hash = "sha256-2Yu7kFKu2VaiGGkb0r+L59VbcWijtWZyJmuyXLb+414=";
-   };
- 
-   # The cmake package does not handle absolute CMAKE_INSTALL_LIBDIR and CMAKE_INSTALL_INCLUDEDIR
-@@ -29,8 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
-         "@CMAKE_INSTALL_FULL_LIBDIR@"
-   '';
- 
--  strictDeps = true;
--
-   nativeBuildInputs = [
-     cmake
-   ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 512079`
+Commit: [`ef473a5248fe2d152842c4735ef4f8838e62239f`](https://github.com/NixOS/nixpkgs/commit/ef473a5248fe2d152842c4735ef4f8838e62239f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ef473a5248fe2d152842c4735ef4f8838e62239f..pull/512079/head))
+Merge: [`6df2bffa78eabab141dfcee9b709e5013ac8d2fc`](https://github.com/NixOS/nixpkgs/commit/6df2bffa78eabab141dfcee9b709e5013ac8d2fc)
+
+Logs: https://github.com/herbetom/nixpkgs-review-gha/actions/runs/24722923701
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-512079-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tom-public:Ud9mMj36/fwUFnytS6klkXzaZKDDVpRU/2Vzx/fo3nE=
+  ' \
+  /nix/store/7ldkdla64x19gvwzjml11xr8whygmh60-xfr-0.9.9
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-512079-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tom-public:Ud9mMj36/fwUFnytS6klkXzaZKDDVpRU/2Vzx/fo3nE=
+  ' \
+  /nix/store/bg2gfi96f79b30snx43kyla1jai73xic-xfr-0.9.9
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xfr
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xfr
