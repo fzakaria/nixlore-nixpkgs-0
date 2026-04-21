@@ -1,15 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/radarr: fix unit: RequiresMountsFor for data directory
-Date: Tue, 21 Apr 2026 05:20:40 +0000
-Message-ID: <505454.c4286100309@nixpkgs.nixlore.dev>
-In-Reply-To: <505454@nixpkgs.nixlore.dev>
-References: <505454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jellyfin: fix unit: RequiresMountsFor for stateful directories
+Date: Tue, 21 Apr 2026 07:29:41 +0000
+Message-ID: <505449.c4286675975@nixpkgs.nixlore.dev>
+In-Reply-To: <505449@nixpkgs.nixlore.dev>
+References: <505449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505454#issuecomment-4286100309
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505449#issuecomment-4286675975
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note to reference the bypass rules rfc/issue/pr (can't find/figure it out now); This was stuck on darwin tests which weren't going to finish.
+Thanks for this (and #505454 and #505456). I don't really [see many examples of this in nixpkgs for comparable services](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20RequiresMountsFor&type=code&p=1) so it's hard to form an opinion, but it does indeed seem harmless. On the other hand, it's not unusual to have to tweak systemd units to account for local configuration, and it's easy to do so. The use case isn't specific to impermanence/preservation, though: imagine if you had data on an NFS mount. Overall I'm somewhat in favour of merging this.
