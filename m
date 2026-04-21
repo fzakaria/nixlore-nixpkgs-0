@@ -1,71 +1,70 @@
 From: "prasannavl" <prasannavl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sway: base wrapper bypasses systemd user bus, spawns redundant dbus-daemon
-Date: Tue, 21 Apr 2026 11:33:16 +0000
-Message-ID: <512058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sway: prefer systemd user bus over spawning a session dbus-daemon
+Date: Tue, 21 Apr 2026 11:33:36 +0000
+Message-ID: <512059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512059
 X-GitHub-Login: prasannavl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Closes #512058.
 
-`pkgs.sway` with default `wrapperFeatures.base = true` builds a wrapper that, when `DBUS_SESSION_BUS_ADDRESS` is unset, execs `dbus-run-session sway`. `dbus-run-session` unconditionally spawns `dbus-daemon` (reference impl) as a fresh session bus.
+## Summary
 
-Modern NixOS systems already have a per-user bus at `$XDG_RUNTIME_DIR/bus`, activated by `systemd --user` via `dbus.socket`. The wrapper ignores it, creating a second bus for sway's descendants and splitting the session:
+The `sway` base wrapper spawns a fresh session bus via `dbus-run-session` when `DBUS_SESSION_BUS_ADDRESS` is unset. `dbus-run-session` hardcodes `dbus-daemon` (reference impl) and ignores the per-user bus already provided by `systemd --user` at `$XDG_RUNTIME_DIR/bus`.
 
-- Apps that read `DBUS_SESSION_BUS_ADDRESS` from their env → hit the wrapper-spawned `dbus-daemon`.
-- Apps that default to `$XDG_RUNTIME_DIR/bus` → hit the system-provided user bus (often `dbus-broker` when `services.dbus.implementation = "broker"`).
+On NixOS this splits the session:
 
-Effect under `dbus-broker`: the broker user bus is bypassed for sway children, defeating `services.dbus.implementation = "broker"`. Even under the reference impl, two `dbus-daemon` processes end up running — wasteful.
+- Under `services.dbus.implementation = "broker"`, sway descendants bypass the broker user bus and land on a separate `dbus-daemon`.
+- Even under the reference impl, a redundant second `dbus-daemon` runs for the sway session alongside the existing user bus.
 
-### Current wrapper (pkgs/by-name/sw/sway/package.nix)
+This PR prefers the existing user bus when available, keeping `dbus-run-session` only as the last-resort fallback for environments without a `systemd --user` instance (containers, minimal CI).
 
-```sh
-if [ "$DBUS_SESSION_BUS_ADDRESS" ]; then
-  export DBUS_SESSION_BUS_ADDRESS
-  exec sway "$@"
-else
-  exec dbus-run-session sway "$@"
-fi
+## Diff
+
+```diff
+     if [ "$DBUS_SESSION_BUS_ADDRESS" ]; then
+       export DBUS_SESSION_BUS_ADDRESS
+       exec sway "$@"
++    elif [ -n "$XDG_RUNTIME_DIR" ] && [ -S "$XDG_RUNTIME_DIR/bus" ]; then
++      export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
++      exec sway "$@"
+     else
+       exec dbus-run-session sway "$@"
+     fi
 ```
 
-### Steps to reproduce
+## Things done
 
-1. Enable `programs.sway.enable = true` with default `wrapperFeatures`.
-2. Set `services.dbus.implementation = "broker"` (optional, makes the split obvious).
-3. Launch `sway` from a TTY so no login manager pre-exports `DBUS_SESSION_BUS_ADDRESS`.
-4. From inside the sway session: `echo \$DBUS_SESSION_BUS_ADDRESS` → wrapper-spawned socket, not `\$XDG_RUNTIME_DIR/bus`.
-5. `ls -l \$XDG_RUNTIME_DIR/bus` → unused user bus socket owned by `systemd --user` / `dbus-broker`.
-6. `pgrep -a dbus-daemon` → extra daemon running for the sway session despite broker being the configured user bus.
+- [x] Built on platform(s): x86_64-linux (`nix-build -A sway`)
+- [x] Inspected generated wrapper script — branches emit as expected.
+- [ ] For packages with a release notes entry: not applicable.
+- [x] (If applicable) Relevant documentation in the source code updated (wrapper comment added).
+- [x] Tested, as applicable:
+  - Wrapper rebuild succeeds.
+  - Manual branch inspection: wrapper now resolves `$XDG_RUNTIME_DIR/bus` before falling back to `dbus-run-session`.
 
-### Expected behavior
+`swayfx` inherits this wrapper via `sway.override`, so no separate change is needed for it.
 
-Prefer the systemd user bus when available; fall back to `dbus-run-session` only when there is no user bus.
+## Test plan
 
-### Suggested fix
+- [ ] Launch `sway` from TTY on a system with `systemd --user` active.
+- [ ] Verify `DBUS_SESSION_BUS_ADDRESS` inside the session points at `unix:path=/run/user/$UID/bus`.
+- [ ] Verify no extra `dbus-daemon --session` process is spawned for the session (`pgrep -a dbus-daemon`).
+- [ ] Verify under `services.dbus.implementation = "broker"` sway descendants use the broker user bus.
+- [ ] Verify container/minimal environments without `$XDG_RUNTIME_DIR/bus` still fall through to `dbus-run-session`.
 
-```sh
-if [ "$DBUS_SESSION_BUS_ADDRESS" ]; then
-  export DBUS_SESSION_BUS_ADDRESS
-  exec sway "$@"
-elif [ -n "$XDG_RUNTIME_DIR" ] && [ -S "$XDG_RUNTIME_DIR/bus" ]; then
-  export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
-  exec sway "$@"
-else
-  exec dbus-run-session sway "$@"
-fi
-```
+## Priorities and Process
 
-### Notes
+Add `a:1` label if the issue affects you.
 
-- GDM/SDDM typically pre-export `DBUS_SESSION_BUS_ADDRESS` via pam_systemd + `systemctl --user import-environment`, which hides this bug for display-manager launches. TTY launches trip it reliably.
-- `swayfx` inherits this wrapper via `sway.override`, so a single fix in `pkgs/by-name/sw/sway/package.nix` covers both.
-- Observed on nixpkgs `master` (`67650575de1a`, 2026-04-21) and `nixos-25.11`.
-
-PR with the fix: follow-up.
+- [x] I have read the [Contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] I have read the relevant sections of the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#chap-contributing).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and the [review guidelines](https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-contributions).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/512058
+GitHub: https://github.com/NixOS/nixpkgs/pull/512059
+base-commit: 67650575de1a9c27262b96b2608f7d41ae311a0b
