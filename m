@@ -1,33 +1,31 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/26] abuild: switch to replace-fail
-Date: Tue, 21 Apr 2026 16:35:20 +0000
-Message-ID: <512135.patch.37a838bbc0be@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/26] acme-dns: switch to replace-fail
+Date: Tue, 21 Apr 2026 16:35:21 +0000
+Message-ID: <512135.patch.9a22b1dc36fa@nixpkgs.nixlore.dev>
 In-Reply-To: <512135@nixpkgs.nixlore.dev>
 References: <512135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512135/commits/37a838bbc0be92dd30e751db116bbcaf24e26763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512135/commits/9a22b1dc36fa9938d34a4c3b5f5706c0d7018cd7
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ab/abuild/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ac/acme-dns/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ab/abuild/package.nix b/pkgs/by-name/ab/abuild/package.nix
-index 08a377463477..9b083eb24d73 100644
---- a/pkgs/by-name/ab/abuild/package.nix
-+++ b/pkgs/by-name/ab/abuild/package.nix
-@@ -53,8 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ac/acme-dns/package.nix b/pkgs/by-name/ac/acme-dns/package.nix
+index 54b27bde9116..52531d21e63e 100644
+--- a/pkgs/by-name/ac/acme-dns/package.nix
++++ b/pkgs/by-name/ac/acme-dns/package.nix
+@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
  
-   patchPhase = ''
-     substituteInPlace ./Makefile \
--      --replace 'chmod 4555' '#chmod 4555' \
--      --replace 'pkg-config' "$PKG_CONFIG"
-+      --replace-fail 'chmod 4555' '#chmod 4555' \
-+      --replace-fail 'pkg-config' "$PKG_CONFIG"
+   postInstall = ''
+     install -D -m0444 -t $out/lib/systemd/system ./acme-dns.service
+-    substituteInPlace $out/lib/systemd/system/acme-dns.service --replace "/usr/local/bin/acme-dns" "$out/bin/acme-dns"
++    substituteInPlace $out/lib/systemd/system/acme-dns.service --replace-fail "/usr/local/bin/acme-dns" "$out/bin/acme-dns"
    '';
  
-   makeFlags = [
+   passthru.tests = { inherit (nixosTests) acme-dns; };
