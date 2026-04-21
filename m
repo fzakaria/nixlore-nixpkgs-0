@@ -1,15 +1,17 @@
-From: "Elias-Graf" <Elias-Graf@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainer: add elias-graf
-Date: Tue, 21 Apr 2026 21:33:19 +0000
-Message-ID: <512158.closed.1776807199@nixpkgs.nixlore.dev>
-In-Reply-To: <512158@nixpkgs.nixlore.dev>
-References: <512158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbao: 2.5.2 -> 2.5.3
+Date: Tue, 21 Apr 2026 21:35:06 +0000
+Message-ID: <512067.r4150896561@nixpkgs.nixlore.dev>
+In-Reply-To: <512067@nixpkgs.nixlore.dev>
+References: <512067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512158
-X-GitHub-Login: Elias-Graf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512067#pullrequestreview-4150896561
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: brianmay <brianmay@users.noreply.github.com>
