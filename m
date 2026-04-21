@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emaiax" <emaiax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-runner: 12.8.2 -> 12.9.0
-Date: Tue, 21 Apr 2026 18:22:59 +0000
-Message-ID: <512088.c4290851612@nixpkgs.nixlore.dev>
-In-Reply-To: <512088@nixpkgs.nixlore.dev>
-References: <512088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iterm2: 3.6.6 -> 3.6.10
+Date: Tue, 21 Apr 2026 18:23:13 +0000
+Message-ID: <512113.r4149947850@nixpkgs.nixlore.dev>
+In-Reply-To: <512113@nixpkgs.nixlore.dev>
+References: <512113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512088#issuecomment-4290851612
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512113#pullrequestreview-4149947850
+X-GitHub-Login: emaiax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #512156
+Approved.
+
+Reviewed-by: emaiax <emaiax@users.noreply.github.com>
