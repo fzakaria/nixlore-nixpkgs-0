@@ -1,165 +1,130 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/26] fixup! funkwhale: 2.0.17 -> 2.0.18
-Date: Tue, 21 Apr 2026 10:18:12 +0000
-Message-ID: <512046.patch.7e66cbebbedc@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/26] fixup! funkwhale: 2.0.17 -> 2.0.18
+Date: Tue, 21 Apr 2026 10:18:13 +0000
+Message-ID: <512046.patch.798e461b6149@nixpkgs.nixlore.dev>
 In-Reply-To: <512046@nixpkgs.nixlore.dev>
 References: <512046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512046/commits/7e66cbebbedc6064daf978157fc634c0bf604358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512046/commits/798e461b61499208d111a353fe0949b7aedad9f8
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../funkwhale/normalize-flac-mimetype.patch   | 126 +++++++-----------
- 1 file changed, 46 insertions(+), 80 deletions(-)
+ .../fix-artist-tracks-count-distinct.patch    | 96 +++++++++++++++++--
+ 1 file changed, 87 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/fu/funkwhale/normalize-flac-mimetype.patch b/pkgs/by-name/fu/funkwhale/normalize-flac-mimetype.patch
-index f2c8880946c4..4e98a3bcec46 100644
---- a/pkgs/by-name/fu/funkwhale/normalize-flac-mimetype.patch
-+++ b/pkgs/by-name/fu/funkwhale/normalize-flac-mimetype.patch
-@@ -1,6 +1,50 @@
-+diff --git a/funkwhale_api/music/migrations/0070_normalize_flac_mimetype.py b/funkwhale_api/music/migrations/0070_normalize_flac_mimetype.py
-+new file mode 100644
-+index 000000000..a31927930
-+--- /dev/null
-++++ b/funkwhale_api/music/migrations/0070_normalize_flac_mimetype.py
-+@@ -0,0 +1,23 @@
-++from django.db import migrations
-++
-++
-++def update_flac_mimetype(apps, schema_editor):
-++    Upload = apps.get_model("music", "Upload")
-++    Upload.objects.filter(mimetype="audio/x-flac").update(mimetype="audio/flac")
-++
-++    UploadVersion = apps.get_model("music", "UploadVersion")
-++    UploadVersion.objects.filter(mimetype="audio/x-flac").update(mimetype="audio/flac")
-++
-++
-++def backwards(apps, schema_editor):
-++    pass
-++
-++
-++class Migration(migrations.Migration):
-++    dependencies = [
-++        ("music", "0069_sharelink"),
-++    ]
-++
-++    operations = [
-++        migrations.RunPython(update_flac_mimetype, backwards),
-++    ]
-+diff --git a/funkwhale_api/music/models.py b/funkwhale_api/music/models.py
-+index 5ad283f3a..2513d5f1a 100644
-+--- a/funkwhale_api/music/models.py
-++++ b/funkwhale_api/music/models.py
-+@@ -1116,6 +1116,8 @@ class Upload(models.Model):
-+                 self.mimetype = utils.guess_mimetype(self.audio_file)
-+             elif self.source and self.source.startswith("file://"):
-+                 self.mimetype = utils.guess_mimetype_from_name(self.source)
-++        if self.mimetype == "audio/x-flac":
-++            self.mimetype = "audio/flac"
-+         if not self.size and self.audio_file:
-+             self.size = self.audio_file.size
-+         if not self.checksum:
-+diff --git a/funkwhale_api/music/utils.py b/funkwhale_api/music/utils.py
-+index dd7b5472d..7be52e9b0 100644
- --- a/funkwhale_api/music/utils.py
- +++ b/funkwhale_api/music/utils.py
--@@ -19,7 +19,8 @@
-+@@ -19,7 +19,8 @@ def guess_mimetype(f):
-      t = magic.from_buffer(f.read(b), mime=True)
-      if not t.startswith("audio/"):
-          t = guess_mimetype_from_name(f.name)
-@@ -10,7 +54,7 @@
-      return t
+diff --git a/pkgs/by-name/fu/funkwhale/fix-artist-tracks-count-distinct.patch b/pkgs/by-name/fu/funkwhale/fix-artist-tracks-count-distinct.patch
+index 95532cc5da6b..44d1676d45d9 100644
+--- a/pkgs/by-name/fu/funkwhale/fix-artist-tracks-count-distinct.patch
++++ b/pkgs/by-name/fu/funkwhale/fix-artist-tracks-count-distinct.patch
+@@ -1,20 +1,98 @@
+---- a/funkwhale_api/music/filters.py	2026-11-23 02:12:50.783486065 +0530
+-+++ b/funkwhale_api/music/filters.py	2026-11-23 02:12:50.823675195 +0530
+-@@ -226,7 +226,7 @@
++diff --git a/funkwhale_api/music/filters.py b/funkwhale_api/music/filters.py
++index 0b98219c3..a260c8032 100644
++--- a/funkwhale_api/music/filters.py
+++++ b/funkwhale_api/music/filters.py
++@@ -224,9 +224,13 @@ class TrackFilter(
++         return queryset.playable_by(actor, value).distinct()
++ 
+      def filter_artist(self, queryset, name, value):
+-         return queryset.filter(
+-             Q(artist_credit__artist=value) | Q(album__artist_credit__artist=value)
+--        )
+-+        ).distinct()
++-        return queryset.filter(
++-            Q(artist_credit__artist=value) | Q(album__artist_credit__artist=value)
+++        track_credits = models.ArtistCredit.objects.filter(
+++            tracks=OuterRef("pk"), artist=value
++         )
+++        album_credits = models.ArtistCredit.objects.filter(
+++            albums=OuterRef("album_id"), artist=value
+++        )
+++        return queryset.filter(Exists(track_credits) | Exists(album_credits))
   
+      def filter_has_mbid(self, queryset, name, value):
+          return queryset.filter(mbid__isnull=(not value))
+-@@ -370,7 +370,7 @@
++@@ -370,7 +374,10 @@ class AlbumFilter(
+          return queryset.filter(release_date__isnull=(not value))
   
--@@ -30,6 +31,8 @@
-+@@ -30,6 +31,8 @@ def guess_mimetype_from_name(name):
-          t = mt
-      else:
-          t = EXTENSION_TO_MIMETYPE.get(name.split(".")[-1])
-@@ -19,81 +63,3 @@
-      return t
+      def filter_artist(self, queryset, name, value):
+ -        return queryset.filter(artist_credit__artist=value)
+-+        return queryset.filter(artist_credit__artist=value).distinct()
+++        album_credits = models.ArtistCredit.objects.filter(
+++            albums=OuterRef("pk"), artist=value
+++        )
+++        return queryset.filter(Exists(album_credits))
   
-  
----- a/funkwhale_api/music/models.py
--+++ b/funkwhale_api/music/models.py
--@@ -1116,6 +1116,8 @@
--                 self.mimetype = utils.guess_mimetype(self.audio_file)
--             elif self.source and self.source.startswith("file://"):
--                 self.mimetype = utils.guess_mimetype_from_name(self.source)
--+        if self.mimetype == "audio/x-flac":
--+            self.mimetype = "audio/flac"
--         if not self.size and self.audio_file:
--             self.size = self.audio_file.size
--         if not self.checksum:
----- a/funkwhale_api/music/serializers.py
--+++ b/funkwhale_api/music/serializers.py
--@@ -195,6 +195,12 @@
-- 
--     def get_is_local(self, upload) -> bool:
--         return federation_utils.is_local(upload.fid)
--+
--+    def to_representation(self, instance):
--+        ret = super().to_representation(instance)
--+        if ret.get("mimetype") == "audio/x-flac":
--+            ret["mimetype"] = "audio/flac"
--+        return ret
-- 
-- 
-- def sort_uploads_for_listen(uploads):
--@@ -442,6 +448,12 @@
--                 validated_data["duration"] = audio_data["length"]
--                 validated_data["bitrate"] = audio_data["bitrate"]
--         return validated_data
--+
--+    def to_representation(self, instance):
--+        ret = super().to_representation(instance)
--+        if ret.get("mimetype") == "audio/x-flac":
--+            ret["mimetype"] = "audio/flac"
--+        return ret
-- 
-- 
-- def filter_album(qs, context):
----- a/funkwhale_api/music/views.py
--+++ b/funkwhale_api/music/views.py
--@@ -649,15 +649,16 @@
--         return False
--     format_need_transcoding = True
--     bitrate_need_transcoding = True
--+    upload_mimetype = "audio/flac" if upload.mimetype == "audio/x-flac" else upload.mimetype
--     if format is None:
--         format_need_transcoding = False
--     elif format not in utils.EXTENSION_TO_MIMETYPE:
--         # format should match supported formats
--         format_need_transcoding = False
---    elif upload.mimetype is None:
--+    elif upload_mimetype is None:
--         # upload should have a mimetype, otherwise we cannot transcode
--         format_need_transcoding = False
---    elif upload.mimetype == utils.EXTENSION_TO_MIMETYPE[format]:
--+    elif upload_mimetype == utils.EXTENSION_TO_MIMETYPE[format]:
--         # requested format should be different than upload mimetype, otherwise
--         # there is no need to transcode
--         format_need_transcoding = False
--@@ -734,7 +735,7 @@
--         file_path = get_file_path(f.audio_file)
--     elif f.source and f.source.startswith("file://"):
--         file_path = get_file_path(f.source.replace("file://", "", 1))
---    mt = f.mimetype
--+    mt = "audio/flac" if f.mimetype == "audio/x-flac" else f.mimetype
-- 
--     if should_transcode(f, format, max_bitrate=max_bitrate):
--         transcoded_version = f.get_transcoded_version(format, max_bitrate=max_bitrate)
--@@ -742,7 +743,7 @@
--         transcoded_version.save(update_fields=["accessed_date"])
--         f = transcoded_version
--         file_path = get_file_path(f.audio_file)
---        mt = f.mimetype
--+        mt = "audio/flac" if f.mimetype == "audio/x-flac" else f.mimetype
--     if not proxy_media and f.audio_file:
--         # we simply issue a 302 redirect to the real URL
--         response = Response(status=302)
+      def filter_content_category(self, queryset, name, value):
+          exists = models.ArtistCredit.objects.filter(
++diff --git a/tests/music/test_filters.py b/tests/music/test_filters.py
++index 6de48dc6a..2dfa1685a 100644
++--- a/tests/music/test_filters.py
+++++ b/tests/music/test_filters.py
++@@ -261,6 +261,61 @@ def test_track_filter_artist_includes_album_artist(
++     assert filterset.qs == [track2, track1]
++ 
++ 
+++def test_track_filter_artist_no_duplicates(factories, mocker, anonymous_user):
+++    artist = factories["music.Artist"]()
+++    credit1 = factories["music.ArtistCredit"](artist=artist)
+++    credit2 = factories["music.ArtistCredit"]()
+++    album = factories["music.Album"]()
+++    album.artist_credit.set([credit1])
+++
+++    # track with artist credited on both track and album
+++    track1 = factories["music.Track"](album=album)
+++    track1.artist_credit.set([credit1, credit2])
+++
+++    # standalone track without album
+++    track2 = factories["music.Track"](album=None)
+++    track2.artist_credit.set([credit1])
+++
+++    # track with artist only on album
+++    track3 = factories["music.Track"](album=album)
+++    track3.artist_credit.set([credit2])
+++
+++    # unrelated track
+++    factories["music.Track"]()
+++
+++    qs = models.Track.objects.all().order_by("id")
+++    filterset = filters.TrackFilter(
+++        {"artist": artist.pk},
+++        request=mocker.Mock(user=anonymous_user),
+++        queryset=qs,
+++    )
+++
+++    result = list(filterset.qs)
+++    assert len(result) == 3
+++    assert set(result) == {track1, track2, track3}
+++
+++
+++def test_album_filter_artist_no_duplicates(factories, mocker, anonymous_user):
+++    artist = factories["music.Artist"]()
+++    credit1 = factories["music.ArtistCredit"](artist=artist)
+++    credit2 = factories["music.ArtistCredit"]()
+++
+++    album1 = factories["music.Album"]()
+++    album1.artist_credit.set([credit1, credit2])
+++
+++    factories["music.Album"]()
+++
+++    qs = models.Album.objects.all().order_by("id")
+++    filterset = filters.AlbumFilter(
+++        {"artist": artist.pk},
+++        request=mocker.Mock(user=anonymous_user),
+++        queryset=qs,
+++    )
+++
+++    result = list(filterset.qs)
+++    assert result == [album1]
+++
+++
++ @pytest.mark.parametrize(
++     "factory_name, filterset_class",
++     [
