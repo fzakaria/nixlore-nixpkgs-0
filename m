@@ -1,22 +1,27 @@
-From: "eidoid" <eidoid@users.noreply.github.com>
+From: "bestlem" <bestlem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_wechat-uos_4.1.0.12_=E2=86=92_4.1.1?=
-Date: Tue, 21 Apr 2026 11:33:14 +0000
-Message-ID: <505392.c4288190586@nixpkgs.nixlore.dev>
-In-Reply-To: <505392@nixpkgs.nixlore.dev>
-References: <505392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.makeBinaryWrapper: fix broken tests
+Date: Tue, 21 Apr 2026 12:31:38 +0000
+Message-ID: <505373.c4288538692@nixpkgs.nixlore.dev>
+In-Reply-To: <505373@nixpkgs.nixlore.dev>
+References: <505373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505392#issuecomment-4288190586
-X-GitHub-Login: eidoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505373#issuecomment-4288538692
+X-GitHub-Login: bestlem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somehow I'mm getting following response when trying to download the deb in Kenya, making it impossible for me to install this package.
-403 Forbidden
-You don't have permission to access the URL on this server.
+## `nixpkgs-review` result
 
-denied by UA ACL = not in whitelist
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Powered by Tengine
-CDN Request Id: 9213ec9817767710922736267e
+Command: `nixpkgs-review pr 505373`
+Commit: `7c0745748a9f7811202a6b73fa4a56215cd6db3a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tests.makeBinaryWrapper
