@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] buildbox: 1.4.0 -> 1.4.4
-Date: Tue, 21 Apr 2026 16:04:55 +0000
-Message-ID: <512130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildbox: 1.4.0 -> 1.4.4
+Date: Tue, 21 Apr 2026 16:04:56 +0000
+Message-ID: <512130.patch.1db28486453c@nixpkgs.nixlore.dev>
+In-Reply-To: <512130@nixpkgs.nixlore.dev>
+References: <512130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512130/commits/1db28486453ce4091f96303bdfda5cc4b0edae84
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #511960.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 59d08226c8abb8728d62692fd8a55817f8d50f88)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512130
-base-commit: 377ba9abb3f416ee2786cb7eb6219bb1d29ce63f
+ pkgs/by-name/bu/buildbox/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bu/buildbox/package.nix b/pkgs/by-name/bu/buildbox/package.nix
+index cd9ef119ae58..94d57da92c98 100644
+--- a/pkgs/by-name/bu/buildbox/package.nix
++++ b/pkgs/by-name/bu/buildbox/package.nix
+@@ -23,13 +23,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "buildbox";
+-  version = "1.4.0";
++  version = "1.4.4";
+ 
+   src = fetchFromGitLab {
+     owner = "BuildGrid";
+     repo = "buildbox/buildbox";
+     tag = finalAttrs.version;
+-    hash = "sha256-yZux8uXjv9kQPGGL+y0p+1pURauFHhLpCAfjvOVMGmg=";
++    hash = "sha256-QVaREzIkFl/4S8gaDyhkTS5wPL5GpzKlJL70UvqsvU4=";
+   };
+ 
+   nativeBuildInputs = [
