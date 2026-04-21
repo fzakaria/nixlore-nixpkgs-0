@@ -1,19 +1,24 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Smayzy" <Smayzy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/terminfo: Fix less in systemd stage 1
-Date: Tue, 21 Apr 2026 18:48:32 +0000
-Message-ID: <511313.c4291006734@nixpkgs.nixlore.dev>
-In-Reply-To: <511313@nixpkgs.nixlore.dev>
-References: <511313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonhax: init at 1.0.5
+Date: Tue, 21 Apr 2026 19:04:44 +0000
+Message-ID: <511478.rc3119741789@nixpkgs.nixlore.dev>
+In-Reply-To: <511478.rc3107113843@nixpkgs.nixlore.dev>
+References: <511478@nixpkgs.nixlore.dev> <511478.rc3107113843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511313#issuecomment-4291006734
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511478#discussion_r3119741789
+X-GitHub-Login: Smayzy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just to get this right: this would only really be useful for tests where these commands might be invoked via the test driver, right? If yes, maybe we shouldn't enable this globally but just for tests.
+> diff --git a/pkgs/by-name/pr/protonhax/package.nix b/pkgs/by-name/pr/protonhax/package.nix
+> @@ -0,0 +1,30 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +}:
+> +stdenv.mkDerivation rec {
 
-This is useful for any person trying to run e.g. `journalctl` in initramfs recovery mode to debug issues (like I was a few days ago where I encountered this bug and had to painfully work around it)
-
-Adding the `linux` (and similar basic) terminfo should probably not be conditional (if I'm understanding correctly what you're suggesting)
+Updated as requested, thanks.
