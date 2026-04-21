@@ -1,48 +1,49 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] mimir: 3.0.4 -> 3.0.6
-Date: Tue, 21 Apr 2026 20:41:15 +0000
-Message-ID: <512185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mimir: 3.0.4 -> 3.0.5
+Date: Tue, 21 Apr 2026 20:41:16 +0000
+Message-ID: <512185.patch.07fddb4762c1@nixpkgs.nixlore.dev>
+In-Reply-To: <512185@nixpkgs.nixlore.dev>
+References: <512185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512185/commits/07fddb4762c1b41af488f70748623b23f655504e
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-targeting staging-25.11 for https://github.com/NixOS/nixpkgs/pull/508811
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/grafana/mimir/releases/tag/mimir-3.0.5
+(cherry picked from commit 0e449a7cb1d1670c84dac72969a9d971231686a9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512185
-base-commit: e8cdc5c6ac9f5f070ea61e9f20b2e250768a86b6
+ pkgs/by-name/mi/mimir/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mimir/package.nix b/pkgs/by-name/mi/mimir/package.nix
+index 55267f83054f..34ac67835220 100644
+--- a/pkgs/by-name/mi/mimir/package.nix
++++ b/pkgs/by-name/mi/mimir/package.nix
+@@ -7,13 +7,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "mimir";
+-  version = "3.0.4";
++  version = "3.0.5";
+ 
+   src = fetchFromGitHub {
+     rev = "mimir-${finalAttrs.version}";
+     owner = "grafana";
+     repo = "mimir";
+-    hash = "sha256-AVH2hY9BhQ6R8WCw6DcdkUSBzm5cTWyBL1pbqnRMVdE=";
++    hash = "sha256-C7vfJrcFin4zv/wO9IWIzUPtjiOAoOEWcniCTNm1eRs=";
+   };
+ 
+   vendorHash = null;
+@@ -39,7 +39,7 @@ buildGoModule (finalAttrs: {
+     updateScript = nix-update-script {
+       extraArgs = [
+         "--version-regex"
+-        "mimir-([0-9.]+)"
++        "mimir-(3\.[0-9.]+)"
+       ];
+     };
+     tests = {
