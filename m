@@ -1,39 +1,45 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "kivikakk" <kivikakk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixos-rebuild-ng (darwin, sandbox issue)
-Date: Tue, 21 Apr 2026 12:52:29 +0000
-Message-ID: <511860.c4288666240@nixpkgs.nixlore.dev>
-In-Reply-To: <511860@nixpkgs.nixlore.dev>
-References: <511860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-duo: 8.67.0 -> 8.89.0
+Date: Tue, 21 Apr 2026 12:52:33 +0000
+Message-ID: <511943.rc3117532415@nixpkgs.nixlore.dev>
+In-Reply-To: <511943.patch.5f81b6ee96ab@nixpkgs.nixlore.dev>
+References: <511943@nixpkgs.nixlore.dev> <511943.patch.5f81b6ee96ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511860#issuecomment-4288666240
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511943#discussion_r3117532415
+X-GitHub-Login: kivikakk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like there was a previous reply that got deleted (about nixos-hardware) -- I think that's just from the test, I don't have nixos-hardware anywhere in the flake that is used to build all of my nixos and darwin systems.
+> diff --git a/pkgs/by-name/gi/gitlab-duo/package.nix b/pkgs/by-name/gi/gitlab-duo/package.nix
 
-Yes, that was misleading, `nixos-hardware` is coming from the mock itself.
-
-> > Now it is working, but I still can't reproduce this failure:
-> 
-> Weird.
-> 
-> Do you have any extra sandbox paths?
-> 
-> ```
-> $ nix config show | grep sandbox
-> darwin-log-sandbox-violations = false
-> sandbox = true
-> sandbox-fallback = false
-> sandbox-paths = /System/Library/Frameworks /System/Library/PrivateFrameworks /bin/bash /bin/sh /nix/store /private/tmp /private/var/tmp /usr/lib
-> ```
-
+```suggestion
 ```
-$ nix config show | grep sandbox
-darwin-log-sandbox-violations = false
-sandbox = false
-sandbox-fallback = false
-sandbox-paths = /System/Library/Frameworks /System/Library/PrivateFrameworks /bin/bash /bin/sh /private/tmp /private/var/tmp /usr/lib
+
+Removing this line will let Darwin builds happen again; tested as working locally. (No idea if the suggestion feature will actually work as it "should" on this line.)
+
+```console
+…
+===> Starting CLI compilation process (all targets)
+===> Creating empty directory: ./bin
+===> Building for target: bun-darwin-arm64
+  [75ms]  minify  -10.60 MB (estimate)
+  [42ms]  bundle  2942 modules
+ [193ms] compile  ./bin/duo-darwin-arm64
+===> Successfully built: ./bin/duo-darwin-arm64
+===> All builds completed successfully!
+Finished npmBuildHook
+Running phase: installPhase
+Running phase: fixupPhase
+checking for references to /nix/var/nix/builds/nix-1963-1382170479/ in /nix/store/1nwx317ig7b8irgxwknq5rk0a8wmj1dw-gitlab-duo-8.89.0...
+patching script interpreter paths in /nix/store/1nwx317ig7b8irgxwknq5rk0a8wmj1dw-gitlab-duo-8.89.0
+Running phase: installCheckPhase
+Executing versionCheckPhase
+Successfully managed to find version 8.89.0 in the output of the command /nix/store/1nwx317ig7b8irgxwknq5rk0a8wmj1dw-gitlab-duo-8.89.0/bin/duo --version
+8.89.0
+Finished versionCheckPhase
+no Makefile or custom installCheckPhase, doing nothing
+/nix/store/1nwx317ig7b8irgxwknq5rk0a8wmj1dw-gitlab-duo-8.89.0
+$
 ```
