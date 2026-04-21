@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gip: init at 0.7.1
-Date: Tue, 21 Apr 2026 16:12:17 +0000
-Message-ID: <511725.merged.1776787937@nixpkgs.nixlore.dev>
-In-Reply-To: <511725@nixpkgs.nixlore.dev>
-References: <511725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --elevate={sudo,run0} and polkit-stdin-agent
+Date: Tue, 21 Apr 2026 16:15:41 +0000
+Message-ID: <512018.rc3118850701@nixpkgs.nixlore.dev>
+In-Reply-To: <512018.rc3116567677@nixpkgs.nixlore.dev>
+References: <512018@nixpkgs.nixlore.dev> <512018.rc3116567677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511725
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512018#discussion_r3118850701
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36c3c68f3892b0e72d79a90d8884ef2745fe226d.
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py
+> @@ -8,3 +8,9 @@
+> [...]
+>  # `False` or `!= "false"` if the default is `True`
+>  WITH_SHELL_FILES: Final[bool] = "@withShellFiles@" == "true"
+> +# Absolute path so the store path is referenced directly on remote hosts
+> +# (which have it via the nixos-rebuild closure) instead of relying on PATH.
+> +# Falls back to the bare name for standalone `python -m nixos_rebuild` runs.
+> +POLKIT_STDIN_AGENT: Final[str] = (
+> +    p if not (p := "@polkitStdinAgent@").startswith("@") else "polkit-stdin-agent"
+> +)
+
+Updated the fixup commit with this.
