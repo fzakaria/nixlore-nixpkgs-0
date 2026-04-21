@@ -1,41 +1,39 @@
 From: "Jo" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.pocketsphinx: make use of compound licenses
-Date: Tue, 21 Apr 2026 11:02:59 +0000
-Message-ID: <512053.patch.acc3d57d7852@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] util-macros: make use of compound licenses
+Date: Tue, 21 Apr 2026 11:03:00 +0000
+Message-ID: <512053.patch.213d0715dbff@nixpkgs.nixlore.dev>
 In-Reply-To: <512053@nixpkgs.nixlore.dev>
 References: <512053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512053/commits/acc3d57d78526fcf07e8d312f7d2da42889ed5e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512053/commits/213d0715dbfff5761a30f508370b3179843d2f72
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pocketsphinx/default.nix          | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/ut/util-macros/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pocketsphinx/default.nix b/pkgs/development/python-modules/pocketsphinx/default.nix
-index c532ea90bb5b..2d907d7e3e44 100644
---- a/pkgs/development/python-modules/pocketsphinx/default.nix
-+++ b/pkgs/development/python-modules/pocketsphinx/default.nix
-@@ -44,11 +44,13 @@ buildPythonPackage rec {
-     description = "Small speech recognizer";
-     homepage = "https://github.com/cmusphinx/pocketsphinx";
-     changelog = "https://github.com/cmusphinx/pocketsphinx/blob/v${version}/NEWS";
+diff --git a/pkgs/by-name/ut/util-macros/package.nix b/pkgs/by-name/ut/util-macros/package.nix
+index f8572d979deb..f7c8c6d69ea9 100644
+--- a/pkgs/by-name/ut/util-macros/package.nix
++++ b/pkgs/by-name/ut/util-macros/package.nix
+@@ -34,10 +34,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   meta = {
+     description = "GNU autoconf macros shared across X.Org projects";
+     homepage = "https://gitlab.freedesktop.org/xorg/util/macros";
 -    license = with lib.licenses; [
--      bsd2
--      bsd3
+-      hpndSellVariant
 -      mit
 -    ];
 +    license =
 +      with lib.licenses;
 +      AND [
-+        bsd2
-+        bsd3
++        hpndSellVariant
 +        mit
 +      ];
-     maintainers = with lib.maintainers; [ jopejoe1 ];
-   };
- }
+     maintainers = with lib.maintainers; [
+       raboof
+       jopejoe1
