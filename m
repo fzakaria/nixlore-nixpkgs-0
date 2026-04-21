@@ -1,48 +1,118 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "bitbloxhub" <45184892+bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] reframe: init at 1.15.1, nixos/reframe: init
-Date: Tue, 21 Apr 2026 18:53:15 +0000
-Message-ID: <512159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] reframe: init at 1.15.1
+Date: Tue, 21 Apr 2026 18:53:16 +0000
+Message-ID: <512159.patch.84243cf155bb@nixpkgs.nixlore.dev>
+In-Reply-To: <512159@nixpkgs.nixlore.dev>
+References: <512159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512159/commits/84243cf155bb00c50add124c8b89c853b6033c41
 X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [ReFrame](https://github.com/AlynxZhou/reframe), a DRM/KMS based remote desktop for Linux that supports Wayland/NVIDIA/headless/login.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512159
-base-commit: 073365fe115ec67e43a715508fea31eafcaab7a5
+ pkgs/by-name/re/reframe/package.nix | 93 +++++++++++++++++++++++++++++
+ 1 file changed, 93 insertions(+)
+ create mode 100644 pkgs/by-name/re/reframe/package.nix
+
+diff --git a/pkgs/by-name/re/reframe/package.nix b/pkgs/by-name/re/reframe/package.nix
+new file mode 100644
+index 000000000000..04c49bd6953d
+--- /dev/null
++++ b/pkgs/by-name/re/reframe/package.nix
+@@ -0,0 +1,93 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  meson,
++  ninja,
++  cmake,
++  systemd,
++  glib,
++  gtk4,
++  libdrm,
++  libepoxy,
++  libxkbcommon,
++  libvncserver,
++  neatvnc,
++  aml,
++  pixman,
++  zlib,
++  ffmpeg,
++  nix-update-script,
++
++  withNeatVNC ? true,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "reframe";
++  version = "1.15.1";
++
++  src = fetchFromGitHub {
++    owner = "AlynxZhou";
++    repo = "reframe";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-3ZCLnmu5Idn4RsypJr+JNqIhT13/pq1Xi4wTidUgCqQ=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    systemd
++    glib
++    gtk4
++    libdrm
++    libepoxy
++    libxkbcommon
++    libvncserver
++  ]
++  ++ lib.optionals withNeatVNC [
++    neatvnc
++    aml
++    pixman
++    zlib
++    ffmpeg
++  ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  mesonFlags = [
++    (lib.mesonOption "systemunitdir" "${placeholder "out"}/lib/systemd/system")
++    (lib.mesonOption "sysusersdir" "${placeholder "out"}/lib/sysusers.d")
++    (lib.mesonOption "tmpfilesdir" "${placeholder "out"}/lib/tmpfiles.d")
++  ]
++  ++ lib.optionals withNeatVNC [ (lib.mesonOption "neatvnc" "true") ];
++
++  postPatch = ''
++    chmod +x meson_post_install.sh
++    patchShebangs meson_post_install.sh
++
++    # Comment out all commands, all systemd reloading
++    sed -i '1,2! s/^/# /' meson_post_install.sh
++  '';
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    homepage = "https://reframe.alynx.one/";
++    description = "DRM/KMS based remote desktop for Linux that supports Wayland/NVIDIA/headless/login…";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      bitbloxhub
++    ];
++    platforms = lib.platforms.linux;
++  };
++})
