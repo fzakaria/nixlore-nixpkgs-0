@@ -1,46 +1,31 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {libnvidia-container,envoy-bin}: remove katexochen from maintainers
-Date: Tue, 21 Apr 2026 11:56:01 +0000
-Message-ID: <512064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] envoy-bin: remove katexochen from maintainers
+Date: Tue, 21 Apr 2026 11:56:02 +0000
+Message-ID: <512064.patch.722369506bd8@nixpkgs.nixlore.dev>
+In-Reply-To: <512064@nixpkgs.nixlore.dev>
+References: <512064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512064/commits/722369506bd88dc35121d2b5ee398fb2d5f718be
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512064
-base-commit: 7482d9f889454894b6d93c0e38d3faa693384939
+ pkgs/by-name/en/envoy-bin/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/en/envoy-bin/package.nix b/pkgs/by-name/en/envoy-bin/package.nix
+index 248d400b58c4..eaa744782835 100644
+--- a/pkgs/by-name/en/envoy-bin/package.nix
++++ b/pkgs/by-name/en/envoy-bin/package.nix
+@@ -67,7 +67,6 @@ stdenvNoCC.mkDerivation {
+     license = lib.licenses.asl20;
+     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+     maintainers = with lib.maintainers; [
+-      katexochen
+       charludo
+     ];
+     mainProgram = "envoy";
