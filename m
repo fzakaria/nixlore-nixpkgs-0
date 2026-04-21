@@ -1,60 +1,139 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/26] fixup! funkwhale: fix runtime errors
-Date: Tue, 21 Apr 2026 10:18:07 +0000
-Message-ID: <512046.patch.8e6c5cee54e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/26] fixup! funkwhale: fix runtime errors
+Date: Tue, 21 Apr 2026 10:18:08 +0000
+Message-ID: <512046.patch.ba925fb078fc@nixpkgs.nixlore.dev>
 In-Reply-To: <512046@nixpkgs.nixlore.dev>
 References: <512046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512046/commits/8e6c5cee54e6555a1ea8f8034cd1f34fc375d706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512046/commits/ba925fb078fc3fdd6269c1ec2f47a8dd3ef544a4
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fix-artist-tracks-count-distinct.patch    | 20 +++++++++++++++++++
- pkgs/by-name/fu/funkwhale/package.nix         |  3 +++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/fu/funkwhale/fix-artist-tracks-count-distinct.patch
+ .../funkwhale/normalize-flac-mimetype.patch   | 99 +++++++++++++++++++
+ pkgs/by-name/fu/funkwhale/package.nix         |  3 +
+ 2 files changed, 102 insertions(+)
+ create mode 100644 pkgs/by-name/fu/funkwhale/normalize-flac-mimetype.patch
 
-diff --git a/pkgs/by-name/fu/funkwhale/fix-artist-tracks-count-distinct.patch b/pkgs/by-name/fu/funkwhale/fix-artist-tracks-count-distinct.patch
+diff --git a/pkgs/by-name/fu/funkwhale/normalize-flac-mimetype.patch b/pkgs/by-name/fu/funkwhale/normalize-flac-mimetype.patch
 new file mode 100644
-index 000000000000..95532cc5da6b
+index 000000000000..f2c8880946c4
 --- /dev/null
-+++ b/pkgs/by-name/fu/funkwhale/fix-artist-tracks-count-distinct.patch
-@@ -0,0 +1,20 @@
-+--- a/funkwhale_api/music/filters.py	2026-11-23 02:12:50.783486065 +0530
-++++ b/funkwhale_api/music/filters.py	2026-11-23 02:12:50.823675195 +0530
-+@@ -226,7 +226,7 @@
-+     def filter_artist(self, queryset, name, value):
-+         return queryset.filter(
-+             Q(artist_credit__artist=value) | Q(album__artist_credit__artist=value)
-+-        )
-++        ).distinct()
++++ b/pkgs/by-name/fu/funkwhale/normalize-flac-mimetype.patch
+@@ -0,0 +1,99 @@
++--- a/funkwhale_api/music/utils.py
+++++ b/funkwhale_api/music/utils.py
++@@ -19,7 +19,8 @@
++     t = magic.from_buffer(f.read(b), mime=True)
++     if not t.startswith("audio/"):
++         t = guess_mimetype_from_name(f.name)
++-
+++    if t == "audio/x-flac":
+++        t = "audio/flac"
++     return t
 + 
-+     def filter_has_mbid(self, queryset, name, value):
-+         return queryset.filter(mbid__isnull=(not value))
-+@@ -370,7 +370,7 @@
-+         return queryset.filter(release_date__isnull=(not value))
 + 
-+     def filter_artist(self, queryset, name, value):
-+-        return queryset.filter(artist_credit__artist=value)
-++        return queryset.filter(artist_credit__artist=value).distinct()
++@@ -30,6 +31,8 @@
++         t = mt
++     else:
++         t = EXTENSION_TO_MIMETYPE.get(name.split(".")[-1])
+++    if t == "audio/x-flac":
+++        t = "audio/flac"
++     return t
 + 
-+     def filter_content_category(self, queryset, name, value):
-+         exists = models.ArtistCredit.objects.filter(
++ 
++--- a/funkwhale_api/music/models.py
+++++ b/funkwhale_api/music/models.py
++@@ -1116,6 +1116,8 @@
++                 self.mimetype = utils.guess_mimetype(self.audio_file)
++             elif self.source and self.source.startswith("file://"):
++                 self.mimetype = utils.guess_mimetype_from_name(self.source)
+++        if self.mimetype == "audio/x-flac":
+++            self.mimetype = "audio/flac"
++         if not self.size and self.audio_file:
++             self.size = self.audio_file.size
++         if not self.checksum:
++--- a/funkwhale_api/music/serializers.py
+++++ b/funkwhale_api/music/serializers.py
++@@ -195,6 +195,12 @@
++ 
++     def get_is_local(self, upload) -> bool:
++         return federation_utils.is_local(upload.fid)
+++
+++    def to_representation(self, instance):
+++        ret = super().to_representation(instance)
+++        if ret.get("mimetype") == "audio/x-flac":
+++            ret["mimetype"] = "audio/flac"
+++        return ret
++ 
++ 
++ def sort_uploads_for_listen(uploads):
++@@ -442,6 +448,12 @@
++                 validated_data["duration"] = audio_data["length"]
++                 validated_data["bitrate"] = audio_data["bitrate"]
++         return validated_data
+++
+++    def to_representation(self, instance):
+++        ret = super().to_representation(instance)
+++        if ret.get("mimetype") == "audio/x-flac":
+++            ret["mimetype"] = "audio/flac"
+++        return ret
++ 
++ 
++ def filter_album(qs, context):
++--- a/funkwhale_api/music/views.py
+++++ b/funkwhale_api/music/views.py
++@@ -649,15 +649,16 @@
++         return False
++     format_need_transcoding = True
++     bitrate_need_transcoding = True
+++    upload_mimetype = "audio/flac" if upload.mimetype == "audio/x-flac" else upload.mimetype
++     if format is None:
++         format_need_transcoding = False
++     elif format not in utils.EXTENSION_TO_MIMETYPE:
++         # format should match supported formats
++         format_need_transcoding = False
++-    elif upload.mimetype is None:
+++    elif upload_mimetype is None:
++         # upload should have a mimetype, otherwise we cannot transcode
++         format_need_transcoding = False
++-    elif upload.mimetype == utils.EXTENSION_TO_MIMETYPE[format]:
+++    elif upload_mimetype == utils.EXTENSION_TO_MIMETYPE[format]:
++         # requested format should be different than upload mimetype, otherwise
++         # there is no need to transcode
++         format_need_transcoding = False
++@@ -734,7 +735,7 @@
++         file_path = get_file_path(f.audio_file)
++     elif f.source and f.source.startswith("file://"):
++         file_path = get_file_path(f.source.replace("file://", "", 1))
++-    mt = f.mimetype
+++    mt = "audio/flac" if f.mimetype == "audio/x-flac" else f.mimetype
++ 
++     if should_transcode(f, format, max_bitrate=max_bitrate):
++         transcoded_version = f.get_transcoded_version(format, max_bitrate=max_bitrate)
++@@ -742,7 +743,7 @@
++         transcoded_version.save(update_fields=["accessed_date"])
++         f = transcoded_version
++         file_path = get_file_path(f.audio_file)
++-        mt = f.mimetype
+++        mt = "audio/flac" if f.mimetype == "audio/x-flac" else f.mimetype
++     if not proxy_media and f.audio_file:
++         # we simply issue a 302 redirect to the real URL
++         response = Response(status=302)
 diff --git a/pkgs/by-name/fu/funkwhale/package.nix b/pkgs/by-name/fu/funkwhale/package.nix
-index b53def8c8da8..2a8a95fe152e 100644
+index 2a8a95fe152e..0f5e2e8c70e2 100644
 --- a/pkgs/by-name/fu/funkwhale/package.nix
 +++ b/pkgs/by-name/fu/funkwhale/package.nix
-@@ -61,6 +61,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+@@ -64,6 +64,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
  
-     # prevent idle WebSocket disconnects under redis-py >= 8.0 default socket timeout
-     ./channels-redis-timeout.patch
+     # prevent duplicate tracks when filtering by artist on M2M relations
+     ./fix-artist-tracks-count-distinct.patch
 +
-+    # prevent duplicate tracks when filtering by artist on M2M relations
-+    ./fix-artist-tracks-count-distinct.patch
++    # normalize audio/x-flac to audio/flac for native browser playback
++    ./normalize-flac-mimetype.patch
    ];
  
    build-system = with python3.pkgs; [
