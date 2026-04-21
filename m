@@ -1,20 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] p7zip{,-rar}: swap build with symlinks to _7zz{,-rar}
-Date: Tue, 21 Apr 2026 09:57:37 +0000
-Message-ID: <511832.c4287601243@nixpkgs.nixlore.dev>
-In-Reply-To: <511832@nixpkgs.nixlore.dev>
-References: <511832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --elevate={sudo,run0} and polkit-stdin-agent
+Date: Tue, 21 Apr 2026 09:59:23 +0000
+Message-ID: <512018.rc3116598125@nixpkgs.nixlore.dev>
+In-Reply-To: <512018.rc3116567677@nixpkgs.nixlore.dev>
+References: <512018@nixpkgs.nixlore.dev> <512018.rc3116567677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832#issuecomment-4287601243
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512018#discussion_r3116598125
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The tests only work with p7zip-plugins from the p7zip package
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py
+> @@ -8,3 +8,9 @@
+> [...]
+>  # `False` or `!= "false"` if the default is `True`
+>  WITH_SHELL_FILES: Final[bool] = "@withShellFiles@" == "true"
+> +# Absolute path so the store path is referenced directly on remote hosts
+> +# (which have it via the nixos-rebuild closure) instead of relying on PATH.
+> +# Falls back to the bare name for standalone `python -m nixos_rebuild` runs.
+> +POLKIT_STDIN_AGENT: Final[str] = (
+> +    p if not (p := "@polkitStdinAgent@").startswith("@") else "polkit-stdin-agent"
+> +)
 
-https://src.fedoraproject.org/rpms/python-extractcode/blob/rawhide/f/python-extractcode.spec#_31
-
-From fedora, maybe we do delete/skip the tests.
-I'm going to check if extractcode works generally but there could be instability for consumers considering p7zip and 7zz behaviour isn't identical (as demonstrated by the tests)
+If we want to prevent that, we should either do a nix eval step to detect that and bail early, or always copy the polkit agent explicitly (but that might have timing issues if a GC is running, so then we'd need a tmp root as well, doable).
