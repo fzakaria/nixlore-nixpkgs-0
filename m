@@ -1,27 +1,32 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --elevate={sudo,run0} and polkit-stdin-agent
-Date: Tue, 21 Apr 2026 16:28:37 +0000
-Message-ID: <512018.rc3118921150@nixpkgs.nixlore.dev>
-In-Reply-To: <512018.rc3116567677@nixpkgs.nixlore.dev>
-References: <512018@nixpkgs.nixlore.dev> <512018.rc3116567677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauon: 8.2.2 -> 9.1.3, python3Packages.pysdl3: 0.9.8b9 -> 0.9.11b0
+Date: Tue, 21 Apr 2026 16:30:16 +0000
+Message-ID: <511947.c4290187977@nixpkgs.nixlore.dev>
+In-Reply-To: <511947@nixpkgs.nixlore.dev>
+References: <511947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512018#discussion_r3118921150
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511947#issuecomment-4290187977
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py
-> @@ -8,3 +8,9 @@
-> [...]
->  # `False` or `!= "false"` if the default is `True`
->  WITH_SHELL_FILES: Final[bool] = "@withShellFiles@" == "true"
-> +# Absolute path so the store path is referenced directly on remote hosts
-> +# (which have it via the nixos-rebuild closure) instead of relying on PATH.
-> +# Falls back to the bare name for standalone `python -m nixos_rebuild` runs.
-> +POLKIT_STDIN_AGENT: Final[str] = (
-> +    p if not (p := "@polkitStdinAgent@").startswith("@") else "polkit-stdin-agent"
-> +)
+## `nixpkgs-review` result
 
-Yes, LGTM now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511947`
+Commit: `f6a1ab05159e3fc46fdc608b206fa311a829bcc9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.pysdl3
+- python313Packages.pysdl3.dist
+- python314Packages.pysdl3
+- python314Packages.pysdl3.dist
+- tauon
+- tauon.dist
