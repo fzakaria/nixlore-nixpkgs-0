@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Enable systemd stage 1 by default
-Date: Sun, 19 Apr 2026 08:49:41 +0000
-Message-ID: <435781.c4275542821@nixpkgs.nixlore.dev>
+Date: Tue, 21 Apr 2026 14:55:24 +0000
+Message-ID: <435781.c4289531096@nixpkgs.nixlore.dev>
 In-Reply-To: <435781@nixpkgs.nixlore.dev>
 References: <435781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435781#issuecomment-4275542821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435781#issuecomment-4289531096
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/systemd-stage-1-migration/77113/1
+https://discourse.nixos.org/t/boot-fails-after-new-systemd-stage-1/77161/1
