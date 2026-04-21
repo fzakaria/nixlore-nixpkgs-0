@@ -1,17 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysnmp: 7.1.22 -> 7.1.24
-Date: Tue, 21 Apr 2026 00:35:06 +0000
-Message-ID: <511926.r4144320684@nixpkgs.nixlore.dev>
-In-Reply-To: <511926@nixpkgs.nixlore.dev>
-References: <511926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice-cn: 12.1.2.25838 -> 12.1.2.25882 for linux; 12.1.25205 -> 12.1.25867 for darwin
+Date: Tue, 21 Apr 2026 00:35:22 +0000
+Message-ID: <511870.r4144321364@nixpkgs.nixlore.dev>
+In-Reply-To: <511870@nixpkgs.nixlore.dev>
+References: <511870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511926#pullrequestreview-4144320684
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511870#pullrequestreview-4144321364
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 9516 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Approved.
+
+Tested on x86_64-linux
+
+Reviewed-by: chillcicada <chillcicada@users.noreply.github.com>
