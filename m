@@ -1,49 +1,84 @@
 From: "Andrew Plaza" <github@andrewplaza.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] ncurses: cross-compilation fixes for iOS
-Date: Tue, 21 Apr 2026 14:27:26 +0000
-Message-ID: <512100.patch.94bc2a748589@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] libutil: gate macOS-only sources for iOS cross
+Date: Tue, 21 Apr 2026 14:27:27 +0000
+Message-ID: <512100.patch.64daabac65cb@nixpkgs.nixlore.dev>
 In-Reply-To: <512100@nixpkgs.nixlore.dev>
 References: <512100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512100/commits/94bc2a7485893bc185cc19cc6cd44ee570bf4a3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512100/commits/64daabac65cbe30f0a7131f8b275092fb35598bd
 X-GitHub-Login: insipx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Static-only (configure rejects *-apple-ios shared), --with-ospeed=int to
-skip the macOS-only <sys/ttydev.h>, no progs/tests (system(3) unavailable).
+wipefs/tzbootuuid/tzlink need <sys/disk.h>, <tzfile.h>, or XPC marked
+unavailable on iOS; gate on cc.has_header.
 ---
- pkgs/development/libraries/ncurses/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ .../darwin/by-name/li/libutil/meson.build.in  | 43 ++++++++++++-------
+ 1 file changed, 27 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-index e573806e8d2a..8d76e46004b2 100644
---- a/pkgs/development/libraries/ncurses/default.nix
-+++ b/pkgs/development/libraries/ncurses/default.nix
-@@ -7,7 +7,8 @@
-   ncurses,
-   pkg-config,
-   abiVersion ? "6",
--  enableStatic ? stdenv.hostPlatform.isStatic,
-+  # configure rejects apple-ios triples for shared libs on iOS.
-+  enableStatic ? stdenv.hostPlatform.isStatic || stdenv.hostPlatform.isiOS,
-   # Disabled for static FreeBSD: libc++ headers come after C library headers,
-   # breaking C++ compilation. No current consumers need the C++ bindings.
-   withCxx ?
-@@ -70,6 +71,14 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional (!withCxx) "--without-cxx"
-   ++ lib.optional (abiVersion == "5") "--with-abi-version=5"
-   ++ lib.optional stdenv.hostPlatform.isNetBSD "--enable-rpath"
-+  # progs and tests both need system which is unavailable on iOS.
-+  # setting ospeed to int disables NCURSES_OSPEED_COMPAT
-+  # and no longer consumes ttydev.h which is also unavailable on iOS.
-+  ++ lib.optionals stdenv.hostPlatform.isiOS [
-+    "--without-progs"
-+    "--without-tests"
-+    "--with-ospeed=int"
-+  ]
-   ++ lib.optional withTermlib "--with-termlib"
-   ++ lib.optionals stdenv.hostPlatform.isWindows [
-     "--enable-sp-funcs"
+diff --git a/pkgs/os-specific/darwin/by-name/li/libutil/meson.build.in b/pkgs/os-specific/darwin/by-name/li/libutil/meson.build.in
+index fa7f3610f532..ad61886f3134 100644
+--- a/pkgs/os-specific/darwin/by-name/li/libutil/meson.build.in
++++ b/pkgs/os-specific/darwin/by-name/li/libutil/meson.build.in
+@@ -10,32 +10,43 @@ cc = meson.get_compiler('c')
+ cxx = meson.get_compiler('cpp')
+ 
+ 
++# MacOS and iOS compatible
++sources = [
++    'ExtentManager.cpp',
++    'expand_number.c',
++    'getmntopts.c',
++    'humanize_number.c',
++    'pidfile.c',
++    'realhostname.c',
++    'reexec_to_match_kernel.c',
++    'trimdomain.c',
++]
++
++# macOS-only
++if host_machine.system() == 'darwin'
++    sources += [
++        'wipefs.cpp',
++        'tzbootuuid.c',
++        'tzlink.c',
++        'tzlink.h',
++    ]
++endif
++
+ # Libraries
+ libutil = library(
+     'util',
+     darwin_versions : '1',
+     install : true,
+-    sources : [
+-        'ExtentManager.cpp',
+-        'expand_number.c',
+-        'getmntopts.c',
+-        'humanize_number.c',
+-        'pidfile.c',
+-        'realhostname.c',
+-        'reexec_to_match_kernel.c',
+-        'trimdomain.c',
+-        'tzbootuuid.c',
+-        'tzlink.c',
+-        'tzlink.h',
+-        'wipefs.cpp',
+-    ],
++    sources : sources,
+ )
+ install_headers(
+     'libutil.h',
+     'mntopts.h',
+-    'tzlink.h',
+-    'wipefs.h',
+ )
++# wipefs.h / tzlink.h declare symbols not compiled on iOS
++if host_machine.system() == 'darwin'
++    install_headers('wipefs.h', 'tzlink.h')
++endif
+ install_man(
+     'expand_number.3',
+     'getmntopts.3',
