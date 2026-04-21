@@ -1,38 +1,32 @@
-From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] passff-host: 1.2.4 -> 1.2.5
-Date: Tue, 21 Apr 2026 08:42:09 +0000
-Message-ID: <512024.patch.8a6e8ebac697@nixpkgs.nixlore.dev>
-In-Reply-To: <512024@nixpkgs.nixlore.dev>
-References: <512024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --elevate={sudo,run0} and polkit-stdin-agent
+Date: Tue, 21 Apr 2026 08:44:03 +0000
+Message-ID: <512018.rc3116161661@nixpkgs.nixlore.dev>
+In-Reply-To: <512018.patch.0273aad11395@nixpkgs.nixlore.dev>
+References: <512018@nixpkgs.nixlore.dev> <512018.patch.0273aad11395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512024/commits/8a6e8ebac6978a75174d0edf910c3f924ebbd511
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512018#discussion_r3116161661
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/passff-host/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+> @@ -245,16 +261,41 @@ def parser_warn(msg: str) -> None:
+> [...]
+> -        args.sudo = True
+> +        parser_warn(
+> +            "--ask-sudo-password is deprecated, use --ask-elevate-password instead"
+> +        )
+> +        args.ask_elevate_password = True
+> +
+> +    if args.sudo:
+> +        parser_warn("--sudo is deprecated, use --elevate=sudo instead")
 
-diff --git a/pkgs/by-name/pa/passff-host/package.nix b/pkgs/by-name/pa/passff-host/package.nix
-index 35dbe9536198..2e61d58efe72 100644
---- a/pkgs/by-name/pa/passff-host/package.nix
-+++ b/pkgs/by-name/pa/passff-host/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "passff-host";
--  version = "1.2.4";
-+  version = "1.2.5";
- 
-   src = fetchFromCodeberg {
-     owner = "PassFF";
-     repo = "passff-host";
-     tag = finalAttrs.version;
--    hash = "sha256-P5h0B5ilwp3OVyDHIOQ23Zv4eLjN4jFkdZF293FQnNE=";
-+    hash = "sha256-8EThigW6uD5I4YmZYB2uNqdRzqqAHbULNY1UGA0vfAY=";
-   };
- 
-   buildInputs = [ python3 ];
+I am not too sure about deprecating those 2 flags to be honest. The reason I deprecated so many flags in `nixos-rebuild` was because:
+
+- They either do something that is not supported anymore (e.g., `--build-nix`)
+- Or their name was not clear what they do (e.g., `--fast`)
+
+This is not the case of either of those 2 flags. They do exactly what they're saying, so I am pending more to converting them to silent aliases.
