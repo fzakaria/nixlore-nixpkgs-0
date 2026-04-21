@@ -1,15 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] driftwm: init at 0.21.0,nixos/driftwm: init
-Date: Tue, 21 Apr 2026 02:03:21 +0000
-Message-ID: <501860.c4285454722@nixpkgs.nixlore.dev>
-In-Reply-To: <501860@nixpkgs.nixlore.dev>
-References: <501860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frizbee: init at 0.1.10
+Date: Tue, 21 Apr 2026 05:16:29 +0000
+Message-ID: <501834.c4286085569@nixpkgs.nixlore.dev>
+In-Reply-To: <501834@nixpkgs.nixlore.dev>
+References: <501834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501860#issuecomment-4285454722
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501834#issuecomment-4286085569
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like an upstream issue.  Could you please report it?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6774
