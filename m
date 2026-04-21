@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ggml: 0.9.11 -> 0.10.0
-Date: Tue, 21 Apr 2026 15:53:21 +0000
-Message-ID: <512083.c4289951684@nixpkgs.nixlore.dev>
-In-Reply-To: <512083@nixpkgs.nixlore.dev>
-References: <512083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgmq: 1.11.0 -> 1.11.1
+Date: Tue, 21 Apr 2026 16:01:24 +0000
+Message-ID: <512069.c4290006808@nixpkgs.nixlore.dev>
+In-Reply-To: <512069@nixpkgs.nixlore.dev>
+References: <512069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512083#issuecomment-4289951684
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512069#issuecomment-4290006808
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,67 +16,55 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 512083`
-Commit: `98b10a4b9cc54e749b3edca6bfc3a99a201ea89b`
+Command: `nixpkgs-review pr 512069`
+Commit: `42b7c6b49a55664e7727c3c388e7d92dfd5da5b4`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 8 packages built:
 
-- exo
-- exo.dist
-- ggml
-- python313Packages.ggml-python
-- python313Packages.ggml-python.dist
-- python313Packages.tinygrad
-- python313Packages.tinygrad.dist
-- python314Packages.ggml-python
-- python314Packages.ggml-python.dist
-- python314Packages.tinygrad
-- python314Packages.tinygrad.dist
+- haskellPackages.haskell-pgmq
+- haskellPackages.haskell-pgmq.data
+- haskellPackages.haskell-pgmq.doc
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 8 packages built:
 
-- exo
-- exo.dist
-- ggml
-- python313Packages.ggml-python
-- python313Packages.ggml-python.dist
-- python313Packages.tinygrad
-- python313Packages.tinygrad.dist
-- python314Packages.ggml-python
-- python314Packages.ggml-python.dist
-- python314Packages.tinygrad
-- python314Packages.tinygrad.dist
+- haskellPackages.haskell-pgmq
+- haskellPackages.haskell-pgmq.data
+- haskellPackages.haskell-pgmq.doc
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
 
 ---
 ### `x86_64-darwin`
 
   :white_check_mark: 5 packages built:
 
-- ggml
-- python313Packages.ggml-python
-- python313Packages.ggml-python.dist
-- python314Packages.ggml-python
-- python314Packages.ggml-python.dist
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 5 packages built:
 
-- exo
-- exo.dist
-- ggml
-- python313Packages.ggml-python
-- python313Packages.ggml-python.dist
-- python313Packages.tinygrad
-- python313Packages.tinygrad.dist
-- python314Packages.ggml-python
-- python314Packages.ggml-python.dist
-- python314Packages.tinygrad
-- python314Packages.tinygrad.dist
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
+- postgresql18Packages.pgmq
