@@ -1,46 +1,48 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github: Serialize git worktree initialization
-Date: Tue, 21 Apr 2026 00:03:52 +0000
-Message-ID: <511919.patch.09ddb874c108@nixpkgs.nixlore.dev>
-In-Reply-To: <511919@nixpkgs.nixlore.dev>
-References: <511919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.wled: 0.21.0 -> 0.22.0
+Date: Tue, 21 Apr 2026 00:07:23 +0000
+Message-ID: <511920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511919/commits/09ddb874c10822e5470ae314ef73591b50f2cfb0
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511920
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #511286
----
- .github/actions/checkout/action.yml | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+https://github.com/frenck/python-wled/releases/tag/v0.22.0
 
-diff --git a/.github/actions/checkout/action.yml b/.github/actions/checkout/action.yml
-index 1c0ca74cc31a..5b8d2f2d8c65 100644
---- a/.github/actions/checkout/action.yml
-+++ b/.github/actions/checkout/action.yml
-@@ -103,14 +103,14 @@ runs:
-             await run('sudo', 'mount', '-t', 'tmpfs', 'tmpfs', 'nixpkgs')
-           }
- 
--          // Create all worktrees in parallel.
--          await Promise.all(
--            commits.map(async ({ sha, path }) => {
--              await run('git', 'worktree', 'add', join('nixpkgs', path), sha, '--no-checkout')
--              await run('git', '-C', join('nixpkgs', path), 'sparse-checkout', 'disable')
--              await run('git', '-C', join('nixpkgs', path), 'checkout', '--progress')
--            })
--          )
-+          // Git worktree setup can race when multiple worktrees are created and
-+          // initialized at the same time against one repository. See #511286.
-+          // Keep the setup sequential so shared repo config updates cannot contend.
-+          for (const { sha, path } of commits) {
-+            await run('git', 'worktree', 'add', join('nixpkgs', path), sha, '--no-checkout')
-+            await run('git', '-C', join('nixpkgs', path), 'sparse-checkout', 'disable')
-+            await run('git', '-C', join('nixpkgs', path), 'checkout', '--progress')
-+          }
- 
-           // Apply pin bump to untrusted worktree
-           if (pin_bump_sha) {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511920
+base-commit: 43be7c758e948dd3669f4a9bde42406ce7e9e415
