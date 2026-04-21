@@ -1,52 +1,113 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] python3Packages.libbs: 3.3.0 -> 3.4.0
-Date: Tue, 21 Apr 2026 21:16:26 +0000
-Message-ID: <512198@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] python3Packages.libbs: 3.3.0 -> 3.4.0
+Date: Tue, 21 Apr 2026 21:16:27 +0000
+Message-ID: <512198.patch.d00a2b1d8240@nixpkgs.nixlore.dev>
+In-Reply-To: <512198@nixpkgs.nixlore.dev>
+References: <512198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512198/commits/d00a2b1d8240e7c51e5a3b3fc58b12484f204c8c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/binsync/libbs/compare/v3.3.0...v3.4.0
+
 Changelog: https://github.com/binsync/libbs/releases/tag/v3.4.0
-
-cc @spencerpogo
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512198
-base-commit: 6a61d5a655f0458442aed2d25991e61809a98db1
+ .../python-modules/libbs/default.nix          | 36 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/libbs/default.nix b/pkgs/development/python-modules/libbs/default.nix
+index dc7b832bb670..95a49c9e1d55 100644
+--- a/pkgs/development/python-modules/libbs/default.nix
++++ b/pkgs/development/python-modules/libbs/default.nix
+@@ -2,6 +2,11 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
+   filelock,
+   networkx,
+   platformdirs,
+@@ -10,10 +15,12 @@
+   psutil,
+   pycparser,
+   pyghidra,
+-  pytestCheckHook,
+-  setuptools,
++  pyhidra,
+   toml,
+   tqdm,
++
++  # tests
++  pytestCheckHook,
+   writableTmpDirAsHomeHook,
+ }:
+ 
+@@ -28,18 +35,26 @@ let
+ in
+ buildPythonPackage (finalAttrs: {
+   pname = "libbs";
+-  version = "3.3.0";
++  version = "3.4.0";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "binsync";
+     repo = "libbs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Xe47JZPkbROHFlqc2o/htqvZWjknsv5KekJBqXA44O4=";
++    hash = "";
+   };
+ 
+   build-system = [ setuptools ];
+ 
++  env = {
++    TEST_BINARIES_DIR = binaries.outPath;
++  };
++
++  pythonRelaxDeps = [
++    "pycparser"
++  ];
+   dependencies = [
+     filelock
+     networkx
+@@ -49,6 +64,7 @@ buildPythonPackage (finalAttrs: {
+     psutil
+     pycparser
+     pyghidra
++    pyhidra
+     toml
+     tqdm
+   ];
+@@ -58,19 +74,15 @@ buildPythonPackage (finalAttrs: {
+     writableTmpDirAsHomeHook
+   ];
+ 
+-  # Place test binaries in place
+-  preCheck = ''
+-    export HOME=$TMPDIR
+-    mkdir -p $HOME/bs-artifacts/binaries
+-    cp -r ${binaries} $HOME/bs-artifacts/binaries
+-    export TEST_BINARIES_DIR=$HOME/bs-artifacts/binaries
+-  '';
+-
+   pythonImportsCheck = [ "libbs" ];
+ 
+   disabledTests = [
++    # Require running ghidra
+     "test_change_watcher_plugin_cli"
+     "test_ghidra_artifact_watchers"
++
++    # Require decompiler backends (ida, angr, ghidra) and pycparser.ply
++    "TestClientServer"
+     "TestHeadlessInterfaces"
+   ];
+ 
