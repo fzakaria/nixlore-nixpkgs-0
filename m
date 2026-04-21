@@ -1,33 +1,17 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] fixup! fixup! funkwhale: 2.0.17 -> 2.0.18
-Date: Tue, 21 Apr 2026 10:18:24 +0000
-Message-ID: <512046.patch.52725b44b695@nixpkgs.nixlore.dev>
-In-Reply-To: <512046@nixpkgs.nixlore.dev>
-References: <512046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] Firefox: 149.0.2 -> 150.0; 140.9.1esr -> 140.10.0esr
+Date: Tue, 21 Apr 2026 10:20:08 +0000
+Message-ID: <511905.c4287754860@nixpkgs.nixlore.dev>
+In-Reply-To: <511905@nixpkgs.nixlore.dev>
+References: <511905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512046/commits/52725b44b695d1a00d7a50bcc6bbff5424fbd3e3
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511905#issuecomment-4287754860
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/funkwhale/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Tested on aarch64-linux and x86_64-linux, built on aarch64-darwin.
 
-diff --git a/pkgs/by-name/fu/funkwhale/package.nix b/pkgs/by-name/fu/funkwhale/package.nix
-index 1f9ae470d2f1..f06516d337a7 100644
---- a/pkgs/by-name/fu/funkwhale/package.nix
-+++ b/pkgs/by-name/fu/funkwhale/package.nix
-@@ -12,6 +12,10 @@
- 
-   nixosTests,
- }:
-+
-+# TODO funkwhale has a cli too https://dev.funkwhale.audio/funkwhale/cli
-+# But it is unmaintained and doesn't support funkwhale 2.0+
-+# See https://matrix.to/#/!KTdHvWFSZpRmOVSBhN:tchncs.de/$L1Eh-D4OveajI0xDg0GSeTUy53IM_yAlZ94W0bz7K7o
- let
-   # Pin to 3.1.0 to match upstream poetry.lock, with >= 3.4 DB migration required
-   django-oauth-toolkit' = (
+ESR and Rapid.
