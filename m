@@ -1,18 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] p7zip{,-rar}: swap build with symlinks to _7zz{,-rar}
-Date: Tue, 21 Apr 2026 09:52:10 +0000
-Message-ID: <511832.c4287568511@nixpkgs.nixlore.dev>
-In-Reply-To: <511832@nixpkgs.nixlore.dev>
-References: <511832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.53.0 -> 2.54.0
+Date: Tue, 21 Apr 2026 09:54:03 +0000
+Message-ID: <512021.c4287579782@nixpkgs.nixlore.dev>
+In-Reply-To: <512021@nixpkgs.nixlore.dev>
+References: <512021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832#issuecomment-4287568511
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512021#issuecomment-4287579782
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, the biggest blocker here (at least for x86_64-linux) is `python314Packages.extractcode`
-
-I can't seem to get the tests to pass with 7zz even though the upstream updates to `scancode-plugins` suggest it can be used with 7zz.
-I wonder if other distros skip some of these tests or our 7zz needs adjustment.
+Yeah, I'm also rather unsure whether i've addressed darwin properly with this PR. But i also don't really have a good idea how to verify that myself. I've review-requested the author of the last fix ... maybe they have some input. :sweat_smile:
