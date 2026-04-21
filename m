@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixos-rebuild-ng (darwin, sandbox issue)
-Date: Tue, 21 Apr 2026 17:09:43 +0000
-Message-ID: <511860.c4290433522@nixpkgs.nixlore.dev>
-In-Reply-To: <511860@nixpkgs.nixlore.dev>
-References: <511860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dbus: switch default implementation to dbus-broker
+Date: Tue, 21 Apr 2026 17:22:01 +0000
+Message-ID: <512050.merged.1776792121@nixpkgs.nixlore.dev>
+In-Reply-To: <512050@nixpkgs.nixlore.dev>
+References: <512050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511860#issuecomment-4290433522
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512050
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, also using regular nix, not overriding the package or doing anything interesting.
-
-Well, anyway, I can't fix an issue that I can't reproduce. If you want to open a PR to fix this I can review.
+Merged into staging-nixos as a7053228a4aa166f4baef1bb86d8a718436d7e8d.
