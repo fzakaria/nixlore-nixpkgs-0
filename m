@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frizbee: init at 0.1.10
-Date: Tue, 21 Apr 2026 05:16:29 +0000
-Message-ID: <501834.c4286085569@nixpkgs.nixlore.dev>
-In-Reply-To: <501834@nixpkgs.nixlore.dev>
-References: <501834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buck2: unstable-2025-12-01 -> unstable-2026-04-15
+Date: Tue, 21 Apr 2026 13:49:30 +0000
+Message-ID: <501849.r4148165421@nixpkgs.nixlore.dev>
+In-Reply-To: <501849@nixpkgs.nixlore.dev>
+References: <501849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501834#issuecomment-4286085569
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501849#pullrequestreview-4148165421
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6774
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
