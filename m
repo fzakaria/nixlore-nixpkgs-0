@@ -1,15 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-saturn: 0-unstable-2026-01-12 -> 0-unstable-2026-04-20
-Date: Tue, 21 Apr 2026 08:13:18 +0000
-Message-ID: <511956.merged.1776759198@nixpkgs.nixlore.dev>
-In-Reply-To: <511956@nixpkgs.nixlore.dev>
-References: <511956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.gw: 0-unstable-2026-03-31 -> 0-unstable-2026-04-20
+Date: Tue, 21 Apr 2026 08:16:43 +0000
+Message-ID: <511949.merged.1776759403@nixpkgs.nixlore.dev>
+In-Reply-To: <511949@nixpkgs.nixlore.dev>
+References: <511949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511949
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae049e0ae80d752cb02c082f06e8fd2d1e3bce85.
+Merged into master as 9a0c8613542e7b5cb0aa28de3173ffddd7266449.
