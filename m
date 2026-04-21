@@ -1,39 +1,50 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python3Packages.claripy
-Date: Tue, 21 Apr 2026 21:16:36 +0000
-Message-ID: <512198.patch.c7694fd0aab6@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] python3Packages.archinfo:
+Date: Tue, 21 Apr 2026 21:16:37 +0000
+Message-ID: <512198.patch.9ef0b90fc656@nixpkgs.nixlore.dev>
 In-Reply-To: <512198@nixpkgs.nixlore.dev>
 References: <512198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512198/commits/c7694fd0aab6082443a2bdb0f4e1683c33ccb9de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512198/commits/9ef0b90fc6564fe6839012e139a98a0e5974a538
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/claripy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/archinfo/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
-index e48bc9bfa047..cd6045bac684 100644
---- a/pkgs/development/python-modules/claripy/default.nix
-+++ b/pkgs/development/python-modules/claripy/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+index 6a047838ef0b..ddf0248d4fa7 100644
+--- a/pkgs/development/python-modules/archinfo/default.nix
++++ b/pkgs/development/python-modules/archinfo/default.nix
+@@ -1,25 +1,21 @@
+ {
+   lib,
+-  backports-strenum,
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "claripy";
--  version = "9.2.193";
+   pname = "archinfo";
+-  version = "9.2.154";
 +  version = "9.2.212";
    pyproject = true;
  
+-  disabled = pythonOlder "3.12";
+-
    src = fetchFromGitHub {
      owner = "angr";
-     repo = "claripy";
+     repo = "archinfo";
      tag = "v${version}";
--    hash = "sha256-nZ7ORbhi0R79pcHpkx/lRVdfUsoutCqU+zHX8AICTUE=";
-+    hash = "sha256-XXTqbsEqaXkE5U0F/5Fje2rr+jSq7Q4M5ZRDJDQEgnU=";
+-    hash = "sha256-Vks7Rjd8x2zeHnJPs0laH56S4b8pnR1cK82SpK+XOgE=";
++    hash = "sha256-Fh0YBZAxFLjtWtKAY5cEh1MbMlqtxu1OKZrcaYmR2KE=";
    };
  
-   # z3 does not provide a dist-info, so python-runtime-deps-check will fail
+   build-system = [ setuptools ];
