@@ -1,46 +1,33 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emacs: lift withXwidgets constraint
-Date: Tue, 21 Apr 2026 15:49:25 +0000
-Message-ID: <512124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emacs: remove meta.knownVulnerabilities of Emacs <30
+Date: Tue, 21 Apr 2026 15:49:26 +0000
+Message-ID: <512124.patch.e1b49e169133@nixpkgs.nixlore.dev>
+In-Reply-To: <512124@nixpkgs.nixlore.dev>
+References: <512124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512124/commits/e1b49e169133625954b69f0c046406ba9965c358
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Emacs 29 has been removed from Nixpkgs.  This is a small cleanup.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512124
-base-commit: c2bc9ea60ec0e0ce9cca614371fb496aab664188
+ pkgs/applications/editors/emacs/make-emacs.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+index 0c44afee06e7..4f6162b51d59 100644
+--- a/pkgs/applications/editors/emacs/make-emacs.nix
++++ b/pkgs/applications/editors/emacs/make-emacs.nix
+@@ -507,9 +507,6 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     broken =
+       (withNativeCompilation && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) || withWebkitgtk;
+-    knownVulnerabilities = lib.optionals (lib.versionOlder version "30") [
+-      "CVE-2024-53920 CVE-2025-1244, please use newer versions such as emacs30"
+-    ];
+   }
+   // meta;
+ })
