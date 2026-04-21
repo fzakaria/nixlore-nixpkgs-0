@@ -1,33 +1,31 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/26] _3proxy: switch to replace-fail
-Date: Tue, 21 Apr 2026 16:35:09 +0000
-Message-ID: <512135.patch.28f3c32ccf26@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/26] _20kly: switch to replace-fail
+Date: Tue, 21 Apr 2026 16:35:10 +0000
+Message-ID: <512135.patch.2b59baeab777@nixpkgs.nixlore.dev>
 In-Reply-To: <512135@nixpkgs.nixlore.dev>
 References: <512135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512135/commits/28f3c32ccf26c44730b83a632d63476f6615787e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512135/commits/2b59baeab7772592abf6717858600178aa9f721e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/_3/_3proxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/_2/_20kly/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/_3/_3proxy/package.nix b/pkgs/by-name/_3/_3proxy/package.nix
-index 0592f143d9b6..72c98b5bf3e7 100644
---- a/pkgs/by-name/_3/_3proxy/package.nix
-+++ b/pkgs/by-name/_3/_3proxy/package.nix
-@@ -20,8 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
-   # Don't strip binary on install, we strip it on fixup phase anyway.
-   postPatch = ''
-     substituteInPlace Makefile.Linux \
--      --replace "(INSTALL_BIN) -s" "(INSTALL_BIN)" \
--      --replace "/usr" ""
-+      --replace-fail "(INSTALL_BIN) -s" "(INSTALL_BIN)" \
-+      --replace-fail "/usr" ""
-   '';
+diff --git a/pkgs/by-name/_2/_20kly/package.nix b/pkgs/by-name/_2/_20kly/package.nix
+index 605def822c2c..cb5e307ba6fc 100644
+--- a/pkgs/by-name/_2/_20kly/package.nix
++++ b/pkgs/by-name/_2/_20kly/package.nix
+@@ -19,7 +19,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
  
-   makeFlags = [
+   patchPhase = ''
+     substituteInPlace lightyears \
+-      --replace \
++      --replace-fail \
+         "LIGHTYEARS_DIR = \".\"" \
+         "LIGHTYEARS_DIR = \"$out/share\""
+   '';
