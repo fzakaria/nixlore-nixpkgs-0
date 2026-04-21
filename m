@@ -1,31 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Nixos test driver: Use ty and ruff instead of mypy and pyflakes on test scripts
-Date: Tue, 21 Apr 2026 12:02:53 +0000
-Message-ID: <509615.rc3117257738@nixpkgs.nixlore.dev>
-In-Reply-To: <509615.patch.5b78f8515484@nixpkgs.nixlore.dev>
-References: <509615@nixpkgs.nixlore.dev> <509615.patch.5b78f8515484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nexusrpc: 1.3.0 -> 1.4.0, python3Packages.temporalio: 1.23.0 -> 1.25.0
+Date: Tue, 21 Apr 2026 12:32:45 +0000
+Message-ID: <509879.merged.1776774765@nixpkgs.nixlore.dev>
+In-Reply-To: <509879@nixpkgs.nixlore.dev>
+References: <509879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#discussion_r3117257738
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509879
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
-> @@ -17,34 +17,38 @@ let
-> [...]
-> +
-> +      vmMachineNames = lib.attrNames config.driverConfiguration.vms;
-> +      containerMachineNames = lib.attrNames config.driverConfiguration.containers;
-> +
-> +      theOnlyMachine =
-> +        let
-> +          exactlyOneMachine = lib.length (lib.attrValues config.nodes) == 1;
-> +          allMachineNames = map (c: c.system.name) (lib.attrValues config.allMachines);
-
-```suggestion
-          allMachineNames = lib.attrNames config.allMachines;
-```
-
-more context in #512000
+Merged into master as 38b0bb1ac082328d737230f0a881be29d24d0298.
