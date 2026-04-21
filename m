@@ -1,53 +1,43 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-25.11] phpunit: 12.4.3 -> 12.5.8
-Date: Tue, 21 Apr 2026 00:58:28 +0000
-Message-ID: <511940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] phpunit: 12.4.3 -> 12.4.4
+Date: Tue, 21 Apr 2026 00:58:29 +0000
+Message-ID: <511940.patch.05c5e60b22ae@nixpkgs.nixlore.dev>
+In-Reply-To: <511940@nixpkgs.nixlore.dev>
+References: <511940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511940/commits/05c5e60b22ae1928000bd35296206dd921981995
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports:
-* #464796
-* #468738
-* #470620
-* #482366
-* #484656 (fixes CVE-2026-24765/#484639)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit e09eb2ec19beda7e8f2a5dc9b807109d1af699a1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511940
-base-commit: 9aa33b918038204dbb538662e0f35f64d913a8ea
+ pkgs/by-name/ph/phpunit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
+index a8e416a7f962..94870c728d6c 100644
+--- a/pkgs/by-name/ph/phpunit/package.nix
++++ b/pkgs/by-name/ph/phpunit/package.nix
+@@ -10,16 +10,16 @@
+ 
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "phpunit";
+-  version = "12.4.3";
++  version = "12.4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "sebastianbergmann";
+     repo = "phpunit";
+     tag = finalAttrs.version;
+-    hash = "sha256-/a/u9BROv8evGpgbkVkUvSXjgRTxZI4CbepS8lkSy5s=";
++    hash = "sha256-J57kK1wtiNJ54pAwnQNxvqdmA/omVyZKrnRJSeNX0Tg=";
+   };
+ 
+-  vendorHash = "sha256-KMtLfZeIsMkMrA8m8xW2ZMEb0NVs8tmDS5SjGSdCb5k=";
++  vendorHash = "sha256-xaOM6BHaW4aEm5tAv3zFRg4QpV8L3p8y7KoipWtnqKI=";
+ 
+   passthru = {
+     updateScript = nix-update-script { };
