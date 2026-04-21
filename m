@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smithy-cli: init at version 1.68.0
-Date: Tue, 21 Apr 2026 03:32:54 +0000
-Message-ID: <496404.c4285749385@nixpkgs.nixlore.dev>
-In-Reply-To: <496404@nixpkgs.nixlore.dev>
-References: <496404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hstspreload: 2026.3.1 -> 2026.4.1
+Date: Tue, 21 Apr 2026 18:31:55 +0000
+Message-ID: <496313.merged.1776796315@nixpkgs.nixlore.dev>
+In-Reply-To: <496313@nixpkgs.nixlore.dev>
+References: <496313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496404#issuecomment-4285749385
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496313
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2961
+Merged into master as c4c6028dce00c536727011fae58be85169eb43b9.
