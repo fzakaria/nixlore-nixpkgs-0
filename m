@@ -1,32 +1,19 @@
-From: "hamed elfayome" <hamedelfayome@gmail.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Correct platforms array syntax in package.nix
-Date: Tue, 21 Apr 2026 19:59:20 +0000
-Message-ID: <512176.patch.78705ba7a4fc@nixpkgs.nixlore.dev>
-In-Reply-To: <512176@nixpkgs.nixlore.dev>
-References: <512176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 1.41.8 -> 2.2.3
+Date: Tue, 21 Apr 2026 20:00:58 +0000
+Message-ID: <512120.r4150454474@nixpkgs.nixlore.dev>
+In-Reply-To: <512120@nixpkgs.nixlore.dev>
+References: <512120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512176/commits/78705ba7a4fc1db5e35d0a9ae4633bcfc7a27b0f
-X-GitHub-Login: hamed-elfayome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512120#pullrequestreview-4150454474
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix formatting issue in platforms array.
----
- pkgs/by-name/cl/claude-usage-tracker/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/cl/claude-usage-tracker/package.nix b/pkgs/by-name/cl/claude-usage-tracker/package.nix
-index 1e9ff05ea332..71e62e158de1 100644
---- a/pkgs/by-name/cl/claude-usage-tracker/package.nix
-+++ b/pkgs/by-name/cl/claude-usage-tracker/package.nix
-@@ -34,7 +34,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/hamed-elfayome/Claude-Usage-Tracker";
-     changelog = "https://github.com/hamed-elfayome/Claude-Usage-Tracker/releases/tag/v${finalAttrs.version}";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    platforms = [ "aarch64-darwin", "x86_64-darwin" ];
-+    platforms = [ "aarch64-darwin" "x86_64-darwin" ];
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ myzel394 ];
-   };
+Created a small test mo(o)norepo, didn't run into any issues while using `moon`. LGTM  and thanks for the update!
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
