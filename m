@@ -1,52 +1,33 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonschema-cli: 0.46.0 -> 0.46.2
-Date: Tue, 21 Apr 2026 12:33:39 +0000
-Message-ID: <512062.r4147653652@nixpkgs.nixlore.dev>
-In-Reply-To: <512062@nixpkgs.nixlore.dev>
-References: <512062@nixpkgs.nixlore.dev>
+Subject: Re: dotnet-sdk: crashes at startup on macOS 26.4.1 (SIGABRT in ICU locale code)
+Date: Tue, 21 Apr 2026 12:33:44 +0000
+Message-ID: <512070.c4288551303@nixpkgs.nixlore.dev>
+In-Reply-To: <512070@nixpkgs.nixlore.dev>
+References: <512070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512062#pullrequestreview-4147653652
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512070#issuecomment-4288551303
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I only have access to the community builder, which is on 26.4.0 at the moment.  Would you mind confirming that the source-built and binary packages fail in the same way?
 
-## `nixpkgs-review` result
+I'm not sure if the `version` test will reproduce this.  If so, it would be:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+dotnetCorePackages.sdk_8_0.tests.version
+dotnetCorePackages.sdk_8_0-bin.tests.version
+```
 
-Command: `nixpkgs-review pr 512062`
-Commit: `1a26dc157852edddb64181ccfd01cf5570c990d3`
+If not, you could use another test like:
 
----
-### `x86_64-linux`
+```
+dotnetCorePackages.sdk_8_0.tests.console.cs.run
+dotnetCorePackages.sdk_8_0-bin.tests.console.cs.run
+```
 
-  :white_check_mark: 1 package built:
+Assuming they do fail in the same way, could you also test `sdk_9_0`, `sdk_10_0`, `sdk_11_0`?
 
-- jsonschema-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+Thanks
