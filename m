@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcpflow: 1.6.1 -> 1.6.1-unstable-2026-01-29
-Date: Mon, 20 Apr 2026 23:17:18 +0000
-Message-ID: <489586.c4284868630@nixpkgs.nixlore.dev>
-In-Reply-To: <489586@nixpkgs.nixlore.dev>
-References: <489586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nixpkgs.config: make use of the module defined in config.nix
+Date: Tue, 21 Apr 2026 14:18:04 +0000
+Message-ID: <489889.c4289255730@nixpkgs.nixlore.dev>
+In-Reply-To: <489889@nixpkgs.nixlore.dev>
+References: <489889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489586#issuecomment-4284868630
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489889#issuecomment-4289255730
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#492081
++1. I just hit the same limitations. I would like to use imports (external modules) in nixpkgs config.
+
+@roberth maybe we can speak about the concerns? I'm happy to help (i might give the definition forwarding a try later)
