@@ -1,47 +1,27 @@
-From: "cappuccinocosmico" <cappuccinocosmico@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] emissary: include necessary dynamic library guis, and 0.3.1 -> 0.4.0
-Date: Tue, 21 Apr 2026 16:29:17 +0000
-Message-ID: <510027.c4290181910@nixpkgs.nixlore.dev>
-In-Reply-To: <510027@nixpkgs.nixlore.dev>
-References: <510027@nixpkgs.nixlore.dev>
+Date: Tue, 21 Apr 2026 16:32:51 +0000
+Message-ID: <510027.rc3118943917@nixpkgs.nixlore.dev>
+In-Reply-To: <510027.patch.e375f3d7edd3@nixpkgs.nixlore.dev>
+References: <510027@nixpkgs.nixlore.dev> <510027.patch.e375f3d7edd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510027#issuecomment-4290181910
-X-GitHub-Login: cappuccinocosmico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510027#discussion_r3118943917
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also while I was at it @N4CH723HR3R I went ahead and dug around with the webUI and found you need to explicitly enable a cargo feature, during the build step to get the web-ui to have any functionality at all, ie by adding something like:
-```nix
-cargoHash = "sha256-cP1ddtppcSUhl2G2C/Pd4+C/xqlB27/D12t5lFUfChQ=";
-cargoBuildFlags = [ "--features" "web-ui" ];
-# ^^^^^Add this Line ^^^^^^^
-nativeBuildInputs = [
-  pkg-config
-]
-```
-However, its impossible to build the package with both the "web-ui" and the "native" features enabled at the same time:
-```
-   Compiling clap v4.5.40
-   Compiling yosemite v0.7.0
-   Compiling emissary-util v0.4.0 (/build/source/emissary-util)
-   Compiling emissary-cli v0.4.0 (/build/source/emissary-cli)
-error[E0428]: the name `main` is defined multiple times
-   --> emissary-cli/src/main.rs:472:1
-    |
-403 | fn main() -> anyhow::Result<()> {
-    | ------------------------------- previous definition of the value `main` here
-...
-472 | fn main() -> anyhow::Result<()> {
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `main` redefined here
-    |
-    = note: `main` must be defined only once in the value namespace of this module
+> diff --git a/pkgs/by-name/em/emissary/package.nix b/pkgs/by-name/em/emissary/package.nix
+> @@ -2,39 +2,66 @@
+> [...]
+> -  cargoHash = "sha256-ZboA5wO3vitts6L/tQc23z7bIFmFdj1freXHBoDl06k=";
+> +  cargoHash = "sha256-cP1ddtppcSUhl2G2C/Pd4+C/xqlB27/D12t5lFUfChQ=";
+>  
+>    nativeBuildInputs = [
+>      pkg-config
+> +  ]
+> +  ++ lib.optionals stdenv.targetPlatform.isLinux [
+> +    makeWrapper
 
-error: native and web ui cannot be enabled at the same time
-  --> emissary-cli/src/main.rs:59:1
-   |
-59 | compile_error!("native and web ui cannot be enabled at the same time");
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-```
-There are a couple ways we could solve this on our end, maybe by building the 2 versions in a single derivation and shipping them both, or by including 2 deriviations. Although the cleanest solution might just be to submit a PR to emissary to allow switching between both at runtime, since I am sure its going to be annoying for packaging with other distros.
+Shouldn't be necessary now?
