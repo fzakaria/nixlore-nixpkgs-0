@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.timonwong.shellcheck: 0.38.3 -> 0.39.3
-Date: Fri, 17 Apr 2026 12:52:32 +0000
-Message-ID: <463096.merged.1776430352@nixpkgs.nixlore.dev>
-In-Reply-To: <463096@nixpkgs.nixlore.dev>
-References: <463096@nixpkgs.nixlore.dev>
+Subject: Re: image/repart: support overriding system.build.image
+Date: Tue, 21 Apr 2026 09:53:59 +0000
+Message-ID: <463249.c4287579394@nixpkgs.nixlore.dev>
+In-Reply-To: <463249@nixpkgs.nixlore.dev>
+References: <463249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463096
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463249#issuecomment-4287579394
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bb56fcbeebda766dedac281ee4aeefebbf499ca.
+The new `image.repart.image` attribute, introduced in https://github.com/NixOS/nixpkgs/pull/485954 solves this.
