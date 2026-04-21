@@ -1,49 +1,38 @@
-From: "kenshineto" <kenshineto@users.noreply.github.com>
+From: "Freya Murphy" <freya@freyacat.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unofficial-homestuck-collection: 2.8.0 -> 2.8.1
-Date: Tue, 21 Apr 2026 00:51:20 +0000
-Message-ID: <511934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unofficial-homestuck-collection: 2.8.0 -> 2.8.1
+Date: Tue, 21 Apr 2026 00:51:21 +0000
+Message-ID: <511934.patch.3e317113b5b1@nixpkgs.nixlore.dev>
+In-Reply-To: <511934@nixpkgs.nixlore.dev>
+References: <511934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511934/commits/3e317113b5b1c2ac59491b08ac3e3c40e958186f
 X-GitHub-Login: kenshineto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates unofficial-homestuck-collection from 2.8.0 to 2.8.1.
-https://github.com/GiovanH/unofficial-homestuck-collection/releases/tag/v2.8.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511934
-base-commit: f5fc90a5a9f82cd2ec03f69398af2afc868bfd72
+ pkgs/by-name/un/unofficial-homestuck-collection/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/package.nix b/pkgs/by-name/un/unofficial-homestuck-collection/package.nix
+index a791d7313f37..4fc7ebe39741 100644
+--- a/pkgs/by-name/un/unofficial-homestuck-collection/package.nix
++++ b/pkgs/by-name/un/unofficial-homestuck-collection/package.nix
+@@ -14,13 +14,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unofficial-homestuck-collection";
+-  version = "2.8.0";
++  version = "2.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "GiovanH";
+     repo = "unofficial-homestuck-collection";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JHVyg0QIjxPGXf9HsrquV6z6iRCSnw4nHxd+zhNS8H4=";
++    hash = "sha256-xG7pFJnQLsJDsC8e7PJ2lDWsN4p1NtqIgfwnpHBA0Yk=";
+   };
+ 
+   patches = [
