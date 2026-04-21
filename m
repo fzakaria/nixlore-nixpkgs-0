@@ -1,32 +1,41 @@
 From: "Jo" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] itch-dl: simplify license
-Date: Tue, 21 Apr 2026 11:02:57 +0000
-Message-ID: <512053.patch.4f849a074264@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pocketsphinx: make use of compound licenses
+Date: Tue, 21 Apr 2026 11:02:58 +0000
+Message-ID: <512053.patch.e44d4be358d0@nixpkgs.nixlore.dev>
 In-Reply-To: <512053@nixpkgs.nixlore.dev>
 References: <512053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512053/commits/4f849a074264aa9705e5a39a33ffccf757b24573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512053/commits/e44d4be358d038fae028322c8a46c18e7735c5e6
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No need to use a list for a singular license.
 ---
- pkgs/by-name/it/itch-dl/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/po/pocketsphinx/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/it/itch-dl/package.nix b/pkgs/by-name/it/itch-dl/package.nix
-index 73c1c8780216..bb217dc02101 100644
---- a/pkgs/by-name/it/itch-dl/package.nix
-+++ b/pkgs/by-name/it/itch-dl/package.nix
-@@ -43,7 +43,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     mainProgram = "itch-dl";
-     homepage = "https://github.com/DragoonAethis/itch-dl";
-     changelog = "https://github.com/DragoonAethis/itch-dl/releases/tag/${finalAttrs.src.tag}";
--    license = with lib.licenses; [ mit ];
-+    license = lib.licenses.mit;
+diff --git a/pkgs/by-name/po/pocketsphinx/package.nix b/pkgs/by-name/po/pocketsphinx/package.nix
+index 1fbb27762623..2f5e7f162956 100644
+--- a/pkgs/by-name/po/pocketsphinx/package.nix
++++ b/pkgs/by-name/po/pocketsphinx/package.nix
+@@ -66,11 +66,13 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Small speech recognizer";
+     homepage = "https://github.com/cmusphinx/pocketsphinx";
+     changelog = "https://github.com/cmusphinx/pocketsphinx/blob/v${finalAttrs.version}/NEWS";
+-    license = with lib.licenses; [
+-      bsd2
+-      bsd3
+-      mit
+-    ];
++    license =
++      with lib.licenses;
++      AND [
++        bsd2
++        bsd3
++        mit
++      ];
+     pkgConfigModules = [ "pocketsphinx" ];
+     mainProgram = "pocketsphinx";
      maintainers = with lib.maintainers; [ jopejoe1 ];
-   };
- })
