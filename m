@@ -1,19 +1,71 @@
-From: "korken89" <korken89@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad-small: 10.0.0 -> 10.0.1
-Date: Tue, 21 Apr 2026 05:00:38 +0000
-Message-ID: <511074.r4145140187@nixpkgs.nixlore.dev>
-In-Reply-To: <511074@nixpkgs.nixlore.dev>
-References: <511074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-cpp-python: 0.3.16 -> 0.3.22
+Date: Tue, 21 Apr 2026 05:12:46 +0000
+Message-ID: <511276.c4286072318@nixpkgs.nixlore.dev>
+In-Reply-To: <511276@nixpkgs.nixlore.dev>
+References: <511276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511074#pullrequestreview-4145140187
-X-GitHub-Login: korken89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511276#issuecomment-4286072318
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: korken89 <korken89@users.noreply.github.com>
+Command: `nixpkgs-review pr 511276`
+Commit: `433eb1db9e0fe55cfa43fe32ffbb0cbbd96118a1`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- vllm (python313Packages.vllm)
+- vllm.dist (python313Packages.vllm.dist)
+
+  :white_check_mark: 10 packages built:
+
+- python313Packages.llama-cpp-python
+- python313Packages.llama-cpp-python.dist
+- python313Packages.llm-gguf
+- python313Packages.llm-gguf.dist
+- python313Packages.outlines
+- python313Packages.outlines.dist
+- python314Packages.llama-cpp-python
+- python314Packages.llama-cpp-python.dist
+- python314Packages.llm-gguf
+- python314Packages.llm-gguf.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+vllm
+<pre>    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/dist.py&quot;, line 1107, in run_command
+    super().run_command(command)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
+    cmd_obj.run()
+    ~~~~~~~~~~~^^
+  File &quot;&lt;string&gt;&quot;, line 370, in run
+  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/command/build_ext.py&quot;, line 97, in run
+    _build_ext.run(self)
+    ~~~~~~~~~~~~~~^^^^^^
+  File &quot;/nix/store/jldwaqq2p69ms46wpf74aw5rllnhwz6j-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/command/build_ext.py&quot;, line 368, in run
+    self.build_extensions()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File &quot;&lt;string&gt;&quot;, line 339, in build_extensions
+  File &quot;/nix/store/pzdalg368npikvpq4ncz2saxnz19v53k-python3-3.13.12/lib/python3.13/subprocess.py&quot;, line 419, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command &#x27;[&#x27;cmake&#x27;, &#x27;--build&#x27;, &#x27;.&#x27;, &#x27;-j=8&#x27;, &#x27;--target=_C&#x27;]&#x27; returned non-zero exit status 1.
+
+ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
