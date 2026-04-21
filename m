@@ -1,17 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "kivikakk" <kivikakk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitcoin: 30.2 -> 31.0
-Date: Tue, 21 Apr 2026 12:48:52 +0000
-Message-ID: <511775.c4288643769@nixpkgs.nixlore.dev>
-In-Reply-To: <511775@nixpkgs.nixlore.dev>
-References: <511775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-duo: fix build
+Date: Tue, 21 Apr 2026 12:51:11 +0000
+Message-ID: <512001.c4288658067@nixpkgs.nixlore.dev>
+In-Reply-To: <512001@nixpkgs.nixlore.dev>
+References: <512001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511775#issuecomment-4288643769
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512001#issuecomment-4288658067
+X-GitHub-Login: kivikakk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I did rebase on master, but the build broke with #474827: [#474827 (comment)](https://github.com/NixOS/nixpkgs/pull/474827#issuecomment-4287223019)
+Hey @afontaine!
 
-Sigh. Can you please include the revert of 57b26dec73a9f26c301322e4ceec0618a51994aa into this PR (before the version update commit)?
+> the build and upgrade bump should be fixed by #511943 It took so long because I had to get some build modifications merged upstream.
+
+At the very least, we still would need to remove the `meta.broken` line, i.e.
+
+```nix
+    broken = stdenv.hostPlatform.isDarwin;
+```
+
+as at present the package as of #511943 still is not permitted to build on Darwin. I just tried building from your branch with the above line removed and it worked great :v: so I'll submit a suggestion over there!
+
+Closing in favour of #511943.
