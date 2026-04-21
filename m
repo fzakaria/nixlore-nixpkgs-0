@@ -1,283 +1,76 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/26] nixos/tests/funkwhale: add federation test
-Date: Tue, 21 Apr 2026 10:18:09 +0000
-Message-ID: <512046.patch.79a35e005ad4@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/26] fixup! funkwhale: 2.0.17 -> 2.0.18
+Date: Tue, 21 Apr 2026 10:18:10 +0000
+Message-ID: <512046.patch.2c02dcfd3eea@nixpkgs.nixlore.dev>
 In-Reply-To: <512046@nixpkgs.nixlore.dev>
 References: <512046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512046/commits/79a35e005ad4679862574d1a8aa728a7bcee9421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512046/commits/2c02dcfd3eea1c3d62565062ccd31f426af4399d
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- nixos/tests/all-tests.nix                     |   1 +
- nixos/tests/web-apps/funkwhale/federation.nix | 244 ++++++++++++++++++
- 2 files changed, 245 insertions(+)
- create mode 100644 nixos/tests/web-apps/funkwhale/federation.nix
+ .../funkwhale/fix-root-filesystem-tests.patch | 36 -------------------
+ pkgs/by-name/fu/funkwhale/package.nix         |  3 --
+ 2 files changed, 39 deletions(-)
+ delete mode 100644 pkgs/by-name/fu/funkwhale/fix-root-filesystem-tests.patch
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 523648be9884..37ce72ce5016 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -737,6 +737,7 @@ in
-   fscrypt = runTest ./fscrypt.nix;
-   ft2-clone = runTest ./ft2-clone.nix;
-   funkwhale = runTest ./web-apps/funkwhale;
-+  funkwhale-federation = import ./web-apps/funkwhale/federation.nix { inherit pkgs lib; };
-   galene = import ./galene.nix { inherit runTest; };
-   gancio = runTest ./gancio.nix;
-   garage_2 = import ./garage {
-diff --git a/nixos/tests/web-apps/funkwhale/federation.nix b/nixos/tests/web-apps/funkwhale/federation.nix
-new file mode 100644
-index 000000000000..ed464033e055
---- /dev/null
-+++ b/nixos/tests/web-apps/funkwhale/federation.nix
-@@ -0,0 +1,244 @@
-+{
-+  pkgs,
-+  lib,
-+  ...
-+}:
-+let
-+  testCerts =
-+    pkgs.runCommand "funkwhale-test-certs"
-+      {
-+        nativeBuildInputs = [ pkgs.minica ];
-+      }
-+      ''
-+        mkdir -p $out
-+        minica --domains "machine.test,pod2.test"
-+        mv minica.pem $out/ca.pem
-+        mv minica-key.pem $out/ca.key
-+        mv machine.test/cert.pem $out/cert.pem
-+        mv machine.test/key.pem $out/key.pem
-+      '';
-+in
-+pkgs.nixosTests.funkwhale.extend {
-+  modules = [
-+    {
-+      name = lib.mkForce "funkwhale-federation";
-+
-+      nodes.machine =
-+        { lib, ... }:
-+        {
-+          networking.domain = "test";
-+          security.pki.certificateFiles = [ "${testCerts}/ca.pem" ];
-+          services.funkwhale.settings = {
-+            FUNKWHALE_HOSTNAME = lib.mkForce "machine.test";
-+            IGNORE_FORWARDED_HOST_AND_PROTO = false;
-+            DJANGO_ALLOWED_HOSTS = [
-+              "machine.test"
-+              "machine"
-+              "localhost"
-+              "127.0.0.1"
-+              "localhost:5000"
-+              "127.0.0.1:5000"
-+            ];
-+            EXTERNAL_REQUESTS_VERIFY_SSL = false;
-+          };
-+          services.nginx.virtualHosts."machine.test" = {
-+            addSSL = true;
-+            serverAliases = [
-+              "localhost"
-+              "localhost:5000"
-+            ];
-+            sslCertificate = "${testCerts}/cert.pem";
-+            sslCertificateKey = "${testCerts}/key.pem";
-+          };
-+          networking.firewall.allowedTCPPorts = [
-+            80
-+            443
-+          ];
-+        };
-+
-+      nodes.pod2 =
-+        { pkgs, ... }:
-+        {
-+          networking.domain = "test";
-+          security.pki.certificateFiles = [ "${testCerts}/ca.pem" ];
-+          services.funkwhale = {
-+            enable = true;
-+            configureNginx = true;
-+            settings = {
-+              FUNKWHALE_HOSTNAME = "pod2.test";
-+              IGNORE_FORWARDED_HOST_AND_PROTO = false;
-+              DJANGO_ALLOWED_HOSTS = [
-+                "pod2.test"
-+                "pod2"
-+                "localhost"
-+                "127.0.0.1"
-+                "localhost:5000"
-+                "127.0.0.1:5000"
-+              ];
-+              EXTERNAL_REQUESTS_VERIFY_SSL = false;
-+            };
-+          };
-+
-+          services.nginx.virtualHosts."pod2.test" = {
-+            addSSL = true;
-+            serverAliases = [
-+              "localhost"
-+              "localhost:5000"
-+            ];
-+            sslCertificate = "${testCerts}/cert.pem";
-+            sslCertificateKey = "${testCerts}/key.pem";
-+          };
-+
-+          virtualisation.memorySize = 2049;
-+          virtualisation.diskSize = 4096;
-+          networking.firewall.allowedTCPPorts = [
-+            80
-+            443
-+          ];
-+          environment.systemPackages = with pkgs; [
-+            jq
-+            file
-+          ];
-+        };
-+
-+      testScript = lib.mkAfter ''
-+        # Retrieve URLs and IDs from machine
-+        library_fid = machine.succeed(
-+            "funkwhale-manage shell -c '"
-+            "from funkwhale_api.music.models import Library; "
-+            "print(\"FID_MAGIC_\" + Library.objects.get(name=\"test_library\").fid)"
-+            "' | grep -oP 'FID_MAGIC_\\K.*'"
-+        ).strip()
-+
-+        actor_fid = machine.succeed(
-+            "funkwhale-manage shell -c '"
-+            "from funkwhale_api.users.models import User; "
-+            "print(\"ACTOR_MAGIC_\" + User.objects.get(username=\"testinahat\").actor.fid)"
-+            "' | grep -oP 'ACTOR_MAGIC_\\K.*'"
-+        ).strip()
-+
-+        machine.log(f"MACHINE LIBRARY FID: {library_fid}")
-+        machine.log(f"MACHINE ACTOR FID: {actor_fid}")
-+
-+        # Start pod2 and wait for readiness
-+        pod2.wait_for_unit("funkwhale.target")
-+        pod2.wait_for_console_text("Listening at: http://127.0.0.1:5000")
-+
-+        # Create user on pod2
-+        pod2.succeed(
-+            "funkwhale-manage fw users create --superuser "
-+            "--username pod2user --email pod2@example.com --password pod2password"
-+        )
-+
-+        # 1. Test Webfinger discovery from pod2 to machine
-+        pod2.succeed("curl -s -f https://machine.test/.well-known/webfinger?resource=acct:testinahat@machine.test | jq .")
-+
-+        # 2. Test NodeInfo discovery from pod2 to machine
-+        pod2.succeed("curl -s -f https://machine.test/.well-known/nodeinfo | jq .")
-+
-+        # 3. Fetch remote actor from machine onto pod2
-+        pod2.succeed(
-+            f"funkwhale-manage shell -c '"
-+            f"from funkwhale_api.federation.actors import get_actor; "
-+            f"a = get_actor(\"{actor_fid}\"); "
-+            f"assert a.preferred_username == \"testinahat\"; "
-+            f"print(\"FETCHED ACTOR:\", a.fid, a.name)"
-+            f"'"
-+        )
-+
-+        # 4. Fetch remote library from machine onto pod2
-+        pod2.succeed(
-+            f"funkwhale-manage shell -c '"
-+            f"from funkwhale_api.federation import utils, serializers; "
-+            f"from funkwhale_api.music.models import Library; "
-+            f"from funkwhale_api.users.models import User; "
-+            f"user = User.objects.get(username=\"pod2user\"); "
-+            f"lib = utils.retrieve_ap_object(\"{library_fid}\", actor=user.actor, queryset=Library.objects.all(), serializer_class=serializers.LibrarySerializer); "
-+            f"assert lib.name == \"test_library\"; "
-+            f"print(\"FETCHED LIBRARY:\", lib.uuid, lib.fid)"
-+            f"'"
-+        )
-+
-+        # 5. Dispatch follow request from pod2 to machine
-+        pod2.succeed(
-+            f"funkwhale-manage shell -c '"
-+            f"from funkwhale_api.federation import routes, models; "
-+            f"from funkwhale_api.users.models import User; "
-+            f"from funkwhale_api.music.models import Library; "
-+            f"user = User.objects.get(username=\"pod2user\"); "
-+            f"lib = Library.objects.get(fid=\"{library_fid}\"); "
-+            f"follow, _ = models.LibraryFollow.objects.get_or_create(actor=user.actor, target=lib); "
-+            f"routes.outbox.dispatch({{\"type\": \"Follow\"}}, context={{\"follow\": follow}}); "
-+            f"print(\"DISPATCHED FOLLOW:\", follow.uuid)"
-+            f"'"
-+        )
-+
-+        # 6. Wait for machine to receive and auto-approve the follow request
-+        machine.wait_until_succeeds(
-+            "funkwhale-manage shell -c '"
-+            "from funkwhale_api.federation.models import LibraryFollow; "
-+            "follow = LibraryFollow.objects.get(target__name=\"test_library\"); "
-+            "assert follow.approved is True; "
-+            "print(\"MACHINE APPROVED FOLLOW:\", follow.id)"
-+            "'"
-+        )
-+
-+        # 7. Wait for pod2 to receive Accept activity and mark follow as approved
-+        pod2.wait_until_succeeds(
-+            f"funkwhale-manage shell -c '"
-+            f"from funkwhale_api.federation.models import LibraryFollow; "
-+            f"follow = LibraryFollow.objects.get(target__fid=\"{library_fid}\"); "
-+            f"assert follow.approved is True; "
-+            f"print(\"POD2 CONFIRMED FOLLOW:\", follow.id)"
-+            f"'"
-+        )
-+
-+        # 8. Trigger library scan on pod2 to sync tracks from machine
-+        pod2.succeed(
-+            f"funkwhale-manage shell -c '"
-+            f"from funkwhale_api.music.models import Library; "
-+            f"from funkwhale_api.users.models import User; "
-+            f"user = User.objects.get(username=\"pod2user\"); "
-+            f"lib = Library.objects.get(fid=\"{library_fid}\"); "
-+            f"lib.schedule_scan(actor=user.actor); "
-+            f"print(\"SCHEDULED SCAN FOR:\", lib.name)"
-+            f"'"
-+        )
-+
-+        # 9. Verify track Test Music appears in pod2 database
-+        pod2.wait_until_succeeds(
-+            "funkwhale-manage shell -c '"
-+            "from funkwhale_api.music.models import Track; "
-+            "assert Track.objects.filter(title=\"Test Music\").exists(); "
-+            "print(\"POD2 SYNCED TRACK:\", Track.objects.get(title=\"Test Music\").title)"
-+            "'"
-+        )
-+
-+        # 10. Verify remote track playback/stream from pod2
-+        pod2_track_uuid = pod2.succeed(
-+            "funkwhale-manage shell -c '"
-+            "from funkwhale_api.music.models import Track; "
-+            "print(\"POD2_TRACK_\" + str(Track.objects.get(title=\"Test Music\").uuid))"
-+            "' | grep -oP 'POD2_TRACK_\\K.*'"
-+        ).strip()
-+
-+        pod2_token = pod2.succeed(
-+            "funkwhale-manage shell -c '"
-+            "from datetime import timedelta; "
-+            "from django.utils import timezone; "
-+            "from funkwhale_api.users.models import User, AccessToken, Application; "
-+            "user = User.objects.get(username=\"pod2user\"); "
-+            "app = Application.objects.create(name=\"test2\", client_type=\"confidential\", authorization_grant_type=\"password\", user=user, scope=\"read:libraries\"); "
-+            "token = AccessToken.objects.create(user=user, application=app, token=\"pod2_test_token_12345\", expires=timezone.now() + timedelta(days=1), scope=\"read:libraries\"); "
-+            "print(\"TOKEN_MAGIC_\" + token.token)"
-+            "' | grep -oP 'TOKEN_MAGIC_\\K.*'"
-+        ).strip()
-+
-+        pod2.succeed(
-+            f"curl -s -f -H 'Authorization: Bearer {pod2_token}' https://pod2.test/api/v2/listen/{pod2_track_uuid}/?to=mp3 --output /tmp/federated.mp3"
-+        )
-+        pod2.succeed("file /tmp/federated.mp3 | grep -i 'Audio file with ID3'")
-+      '';
-+    }
-+  ];
-+}
+diff --git a/pkgs/by-name/fu/funkwhale/fix-root-filesystem-tests.patch b/pkgs/by-name/fu/funkwhale/fix-root-filesystem-tests.patch
+deleted file mode 100644
+index ee6308d84a02..000000000000
+--- a/pkgs/by-name/fu/funkwhale/fix-root-filesystem-tests.patch
++++ /dev/null
+@@ -1,36 +0,0 @@
+-diff --git a/pyproject.toml b/pyproject.toml
+-index 23453fe10..05c15eeed 100644
+---- a/pyproject.toml
+-+++ b/pyproject.toml
+-@@ -187,7 +187,7 @@ env = [
+- ]
+- 
+- [tool.coverage.run]
+--plugins = ["django_coverage_plugin"]
+-+plugins = ["django_coverage_plugin", "pyfakefs"]
+- source = ["funkwhale_api"]
+- omit = [
+-   "*migrations*",
+-diff --git a/tests/music/test_views.py b/tests/music/test_views.py
+-index 3fb2b3341..1a0fef505 100644
+---- a/tests/music/test_views.py
+-+++ b/tests/music/test_views.py
+-@@ -20,6 +20,10 @@ from funkwhale_api.users import authentication as users_authentication
+- 
+- DATA_DIR = os.path.dirname(os.path.abspath(__file__))
+- 
+-+@pytest.fixture
+-+def fake_fs(fs):
+-+    fs.add_real_directory(DATA_DIR)
+-+    yield fs
+- 
+- def test_artist_list_serializer(api_request, factories, logged_in_api_client):
+-     tags = ["tag1", "tag2"]
+-@@ -290,6 +294,7 @@ def test_serve_file_in_place_utf8(
+-     assert path == expected.encode("utf-8")
+- 
+- 
+-+@pytest.mark.usefixtures("fake_fs")
+- @pytest.mark.parametrize(
+-     "proxy,serve_path,expected",
+-     [
+diff --git a/pkgs/by-name/fu/funkwhale/package.nix b/pkgs/by-name/fu/funkwhale/package.nix
+index 0f5e2e8c70e2..1621054bc378 100644
+--- a/pkgs/by-name/fu/funkwhale/package.nix
++++ b/pkgs/by-name/fu/funkwhale/package.nix
+@@ -50,9 +50,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     # unicode-slugify was dropped from nixpkgs (#448893); replace with python-slugify
+     ./replace-unicode-slugify.patch
+ 
+-    # mock filesystem access in tests to avoid probing / in the build sandbox
+-    ./fix-root-filesystem-tests.patch
+-
+     # compatibility with django-allauth >= 65.18
+     ./django-allauth-compat.patch
+ 
