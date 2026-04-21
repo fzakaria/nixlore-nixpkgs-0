@@ -1,143 +1,100 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] python3Packages.cle: 9.2.154 -> 9.2.212
-Date: Tue, 21 Apr 2026 21:16:33 +0000
-Message-ID: <512198.patch.6ef66944d63f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] python3Packages.pyxdia: init at
+Date: Tue, 21 Apr 2026 21:16:34 +0000
+Message-ID: <512198.patch.2f2e87dc351c@nixpkgs.nixlore.dev>
 In-Reply-To: <512198@nixpkgs.nixlore.dev>
 References: <512198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512198/commits/6ef66944d63f3e1e9fb7abf3b1b69437498e1688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512198/commits/2f2e87dc351c7220fc3940fef8bfbbd9e5628eee
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/cle/compare/v9.2.154...v9.2.212
 ---
- .../python-modules/cle/default.nix            | 61 +++++++++++++++----
- 1 file changed, 49 insertions(+), 12 deletions(-)
+ .../python-modules/pyxdia/default.nix         | 61 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyxdia/default.nix
 
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index fa07d7d0cd77..6986cce62c67 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -1,22 +1,36 @@
- {
-   lib,
--  archinfo,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/pyxdia/default.nix b/pkgs/development/python-modules/pyxdia/default.nix
+new file mode 100644
+index 000000000000..8ba2344e1fd3
+--- /dev/null
++++ b/pkgs/development/python-modules/pyxdia/default.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  buildPythonPackage,
 +  fetchFromGitHub,
-+
-+  # build-system
++  fetchurl,
 +  setuptools,
++  unzip,
++}:
 +
-+  # dependencies
-+  archinfo,
-+  arpy,
-   cart,
-   cffi,
--  fetchFromGitHub,
-+  minidump,
-   pefile,
-   pyelftools,
--  pytestCheckHook,
-   pyvex,
--  setuptools,
-+  pyxbe,
-+  pyxdia,
-   sortedcontainers,
-+  uefi-firmware-parser,
++let
++  version = "0.1.0";
 +
-+  # tests
-+  pytestCheckHook,
-+  writableTmpDirAsHomeHook,
++  xdia-bin = fetchurl {
++    url = "https://github.com/mborgerson/xdia/releases/download/v${version}/xdia.zip";
++    hash = "sha256-rtKcSZoL8OUo2l1B/WJYACIu+DFEqahfTvbjeNsmq8s=";
++  };
 +
-+  # passthru
-   nix-update-script,
- }:
- 
- let
-   # The binaries are following the argr projects release cycle
--  version = "9.2.154";
-+  version = "9.2.212";
- 
-   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
-   binaries = fetchFromGitHub {
-@@ -26,7 +40,7 @@ let
-     hash = "sha256-XXJBySIT3ylK1nd3suP2bq4bVSVah/1XhOmkEONbCoY=";
-   };
- in
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "cle";
-   inherit version;
-   pyproject = true;
-@@ -35,27 +49,37 @@ buildPythonPackage rec {
-     owner = "angr";
-     repo = "cle";
-     tag = "v${version}";
--    hash = "sha256-rWbZzm5hWi/C+te8zeQChxqYHO0S795tJ6Znocq9TTs=";
-+    hash = "sha256-TorjsiMq5femr5lGoKSOYWesd0RbWEZuA9fMwF4F3kA=";
-   };
- 
-   build-system = [ setuptools ];
- 
-+  pythonRelaxDeps = [ "arpy" ];
++  xdialdr-bin = fetchurl {
++    url = "https://github.com/mborgerson/xdia/releases/download/v${version}/xdialdr.tar.xz";
++    hash = "sha256-rXL7uVl+TJYYhKrqzkF7YK0nZ+rwSnGKsTyxAN/mlYQ=";
++  };
++in
++buildPythonPackage {
++  pname = "pyxdia";
++  inherit version;
++  pyproject = true;
 +
-   dependencies = [
-     archinfo
-+    arpy
-     cart
-     cffi
-+    minidump
-     pefile
-     pyelftools
-     pyvex
-+    pyxbe
-+    pyxdia
-     sortedcontainers
-+    uefi-firmware-parser
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
- 
--  # Place test binaries in the right location (location is hard-coded in the tests)
-+  # Place test binaries in the right location (location is hard-coded in the tests
-+  # as ../../binaries relative to the tests/ directory)
-   preCheck = ''
--    export HOME=$TMPDIR
--    cp -r ${binaries} $HOME/binaries
-+    cp -r ${binaries} ../binaries
-   '';
- 
-   disabledTests = [
-@@ -70,6 +94,19 @@ buildPythonPackage rec {
-     "test_x86_64"
-     # The required parts is not present on Nix
-     "test_remote_file_map"
-+    # Missing test binaries
-+    "test_f_finale_extern_size_hints"
-+    "test_load_binary_larger_than_highest_address"
-+    "test_loading_incomplete_pe_file"
-+    "test_tls_directory_address_of_callbacks_null"
-+    "test_tls_x64"
-+  ];
++  src = fetchFromGitHub {
++    owner = "mborgerson";
++    repo = "xdia";
++    tag = "v${version}";
++    hash = "sha256-VfA4xaszdd8ZhPdbEsawDzzl2F4tM4vk8uQIuDpULE0=";
++  };
 +
-+  disabledTestPaths = [
-+    # These tests require PE/macOS test binaries not in the binaries repo
-+    "tests/test_macho_reloc.py"
-+    "tests/test_universal2.py"
-+    "tests/test_pe_meta_regions.py"
-   ];
++  sourceRoot = "source/pyxdia";
++
++  build-system = [ setuptools ];
++
++  nativeBuildInputs = [ unzip ];
++
++  # Pre-place the xdia binaries so the build's check_xdia_install step finds
++  # them and doesn't try to download from the internet.
++  # xdialdr is a statically-linked Linux binary that runs xdia.exe (a Windows
++  # PE binary) via a built-in compatibility layer.
++  preBuild = ''
++    mkdir -p pyxdia/bin
++    unzip ${xdia-bin} -d pyxdia/bin
++    tar -xf ${xdialdr-bin} -C pyxdia/bin
++    chmod +x pyxdia/bin/xdialdr
++  '';
++
++  pythonImportsCheck = [ "pyxdia" ];
++
++  meta = {
++    description = "Extract useful program information from PDB files";
++    homepage = "https://github.com/mborgerson/xdia";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9aff07bb77d4..97a32fdb0660 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17163,6 +17163,8 @@ self: super: with self; {
  
-   pythonImportsCheck = [ "cle" ];
-@@ -82,4 +119,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   pyxbe = callPackage ../development/python-modules/pyxbe { };
+ 
++  pyxdia = callPackage ../development/python-modules/pyxdia { };
++
+   pyxdg = callPackage ../development/python-modules/pyxdg { };
+ 
+   pyxeoma = callPackage ../development/python-modules/pyxeoma { };
