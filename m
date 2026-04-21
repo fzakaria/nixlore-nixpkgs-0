@@ -1,35 +1,18 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmagnify: fix build with gcc15
-Date: Tue, 21 Apr 2026 05:59:57 +0000
-Message-ID: <511990.patch.f77fd13576f1@nixpkgs.nixlore.dev>
-In-Reply-To: <511990@nixpkgs.nixlore.dev>
-References: <511990@nixpkgs.nixlore.dev>
+Subject: Re: neovim-unwrapped: fails to launch on aarch64-linux
+Date: Tue, 21 Apr 2026 06:02:21 +0000
+Message-ID: <511755.c4286254849@nixpkgs.nixlore.dev>
+In-Reply-To: <511755@nixpkgs.nixlore.dev>
+References: <511755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511990/commits/f77fd13576f1446419c7cf35772e444ca869a066
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511755#issuecomment-4286254849
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xm/xmagnify/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> [@mrcjkb](https://github.com/mrcjkb) I have it in use on a day to day base since 2022 including neovim. Imho the readme note is more of an awkward remark than a quality assessment.
 
-diff --git a/pkgs/by-name/xm/xmagnify/package.nix b/pkgs/by-name/xm/xmagnify/package.nix
-index 8e08eb4f0cca..eb9abf8515dc 100644
---- a/pkgs/by-name/xm/xmagnify/package.nix
-+++ b/pkgs/by-name/xm/xmagnify/package.nix
-@@ -17,7 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "1ngnp5f5zl3v35vhbdyjpymy6mwrs0476fm5nd7dzkba7n841jdh";
-   };
- 
--  prePatch = "substituteInPlace ./Makefile --replace /usr $out";
-+  prePatch = ''
-+    substituteInPlace Makefile --replace-fail /usr $out
-+    # gcc15
-+    substituteInPlace main.c --replace-fail 'handler ()' 'handler (int sig)'
-+  '';
- 
-   buildInputs = [
-     libx11
+My point is: If we cannot reproduce it outside of nix-on-droid, it's most likely an issue specific to nix-on-droid (and we cannot officially support nix-on-droid).
+I suggest you open an issue there.
