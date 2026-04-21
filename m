@@ -1,74 +1,143 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] angr-management: 9.2.154 -> 9.2.212
-Date: Tue, 21 Apr 2026 21:16:32 +0000
-Message-ID: <512198.patch.833fb40a82d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] python3Packages.cle: 9.2.154 -> 9.2.212
+Date: Tue, 21 Apr 2026 21:16:33 +0000
+Message-ID: <512198.patch.6ef66944d63f@nixpkgs.nixlore.dev>
 In-Reply-To: <512198@nixpkgs.nixlore.dev>
 References: <512198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512198/commits/833fb40a82d782145e9058c9fbf5c2087245141e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512198/commits/6ef66944d63f3e1e9fb7abf3b1b69437498e1688
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/angr-management/compare/v9.2.154...v9.2.212
-
-Changelog: https://github.com/angr/angr-management/releases/tag/v9.2.212
+Diff: https://github.com/angr/cle/compare/v9.2.154...v9.2.212
 ---
- pkgs/by-name/an/angr-management/package.nix | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ .../python-modules/cle/default.nix            | 61 +++++++++++++++----
+ 1 file changed, 49 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/an/angr-management/package.nix b/pkgs/by-name/an/angr-management/package.nix
-index 28037d583dfd..3f53e62c351b 100644
---- a/pkgs/by-name/an/angr-management/package.nix
-+++ b/pkgs/by-name/an/angr-management/package.nix
-@@ -1,20 +1,20 @@
+diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
+index fa07d7d0cd77..6986cce62c67 100644
+--- a/pkgs/development/python-modules/cle/default.nix
++++ b/pkgs/development/python-modules/cle/default.nix
+@@ -1,22 +1,36 @@
  {
    lib,
-   fetchFromGitHub,
--  python312,
-+  python312Packages,
-   libxcb-cursor,
+-  archinfo,
+   buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  archinfo,
++  arpy,
+   cart,
+   cffi,
+-  fetchFromGitHub,
++  minidump,
+   pefile,
+   pyelftools,
+-  pytestCheckHook,
+   pyvex,
+-  setuptools,
++  pyxbe,
++  pyxdia,
+   sortedcontainers,
++  uefi-firmware-parser,
++
++  # tests
++  pytestCheckHook,
++  writableTmpDirAsHomeHook,
++
++  # passthru
+   nix-update-script,
  }:
  
--python312.pkgs.buildPythonApplication (finalAttrs: {
-+python312Packages.buildPythonApplication (finalAttrs: {
-   pname = "angr-management";
+ let
+   # The binaries are following the argr projects release cycle
 -  version = "9.2.154";
 +  version = "9.2.212";
-   pyproject = true;
  
-   src = fetchFromGitHub {
+   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
+   binaries = fetchFromGitHub {
+@@ -26,7 +40,7 @@ let
+     hash = "sha256-XXJBySIT3ylK1nd3suP2bq4bVSVah/1XhOmkEONbCoY=";
+   };
+ in
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "cle";
+   inherit version;
+   pyproject = true;
+@@ -35,27 +49,37 @@ buildPythonPackage rec {
      owner = "angr";
-     repo = "angr-management";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZaQRXCt6u5FGApiXTToJdIXBnBLv3emo13YG5ip0lJA=";
-+    hash = "sha256-u+VVvWDipjDyOyWMznZrm0lvf+2eB4rWGpABE+YwZP0=";
+     repo = "cle";
+     tag = "v${version}";
+-    hash = "sha256-rWbZzm5hWi/C+te8zeQChxqYHO0S795tJ6Znocq9TTs=";
++    hash = "sha256-TorjsiMq5femr5lGoKSOYWesd0RbWEZuA9fMwF4F3kA=";
    };
  
-   pythonRelaxDeps = [
-@@ -23,12 +23,21 @@ python312.pkgs.buildPythonApplication (finalAttrs: {
-     "qtawesome"
+   build-system = [ setuptools ];
+ 
++  pythonRelaxDeps = [ "arpy" ];
++
+   dependencies = [
+     archinfo
++    arpy
+     cart
+     cffi
++    minidump
+     pefile
+     pyelftools
+     pyvex
++    pyxbe
++    pyxdia
+     sortedcontainers
++    uefi-firmware-parser
    ];
  
-+  # pyside6-essentials is a virtual subset of pyside6 (satisfied by pyside6)
-+  # pyqodeng is the upstream name but the package installs as pyqode.core
-+  # qtconsole is vendorized inside angr-management
-+  pythonRemoveDeps = [
-+    "PySide6-Essentials"
-+    "pyqodeng"
-+    "qtconsole"
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    writableTmpDirAsHomeHook
++  ];
+ 
+-  # Place test binaries in the right location (location is hard-coded in the tests)
++  # Place test binaries in the right location (location is hard-coded in the tests
++  # as ../../binaries relative to the tests/ directory)
+   preCheck = ''
+-    export HOME=$TMPDIR
+-    cp -r ${binaries} $HOME/binaries
++    cp -r ${binaries} ../binaries
+   '';
+ 
+   disabledTests = [
+@@ -70,6 +94,19 @@ buildPythonPackage rec {
+     "test_x86_64"
+     # The required parts is not present on Nix
+     "test_remote_file_map"
++    # Missing test binaries
++    "test_f_finale_extern_size_hints"
++    "test_load_binary_larger_than_highest_address"
++    "test_loading_incomplete_pe_file"
++    "test_tls_directory_address_of_callbacks_null"
++    "test_tls_x64"
 +  ];
 +
-   buildInputs = [ libxcb-cursor ];
++  disabledTestPaths = [
++    # These tests require PE/macOS test binaries not in the binaries repo
++    "tests/test_macho_reloc.py"
++    "tests/test_universal2.py"
++    "tests/test_pe_meta_regions.py"
+   ];
  
--  build-system = with python312.pkgs; [ setuptools ];
-+  build-system = with python312Packages; [ setuptools ];
- 
-   dependencies =
--    with python312.pkgs;
-+    with python312Packages;
-     (
-       [
-         # requirements from setup.cfg
+   pythonImportsCheck = [ "cle" ];
+@@ -82,4 +119,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
