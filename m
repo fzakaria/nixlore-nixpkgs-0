@@ -1,36 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] camunda-modeler: 5.46.0 -> 5.46.1
-Date: Tue, 21 Apr 2026 16:41:25 +0000
-Message-ID: <512136.patch.3d4e9bf91fc5@nixpkgs.nixlore.dev>
-In-Reply-To: <512136@nixpkgs.nixlore.dev>
-References: <512136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deno: skip failing test on hydra
+Date: Tue, 21 Apr 2026 16:42:47 +0000
+Message-ID: <512137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512136/commits/3d4e9bf91fc5cef6b661507139aa48e518c68e1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512137
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/camunda-modeler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The relevant test failed twice on Hydra [1], while local builds work fine. Skipping is the easy fix for now.
 
-diff --git a/pkgs/by-name/ca/camunda-modeler/package.nix b/pkgs/by-name/ca/camunda-modeler/package.nix
-index ddcaa2e1428c..e7a3f9c9ab08 100644
---- a/pkgs/by-name/ca/camunda-modeler/package.nix
-+++ b/pkgs/by-name/ca/camunda-modeler/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "camunda-modeler";
--  version = "5.46.0";
-+  version = "5.46.1";
- 
-   src = fetchurl {
-     url = "https://github.com/camunda/camunda-modeler/releases/download/v${version}/camunda-modeler-${version}-linux-x64.tar.gz";
--    hash = "sha256-uDZYy+Lkvc5YdIdn84l8QbNPcU5EQzOqTTdTezgCudw=";
-+    hash = "sha256-uB+EAZgpll81RifNjKp9AkPLupbDLYHG+zFj0atsXRA=";
-   };
-   sourceRoot = "camunda-modeler-${version}-linux-x64";
- 
+More info at: https://github.com/NixOS/nixpkgs/pull/489526#issuecomment-4288471949
+
+[1] https://hydra.nixos.org/build/326734886
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512137
+base-commit: f61d57aa3f2f71308169bf4077e87ff6e77e9cfc
