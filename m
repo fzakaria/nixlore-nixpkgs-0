@@ -1,40 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypdf: 6.10.0 -> 6.10.2
-Date: Tue, 21 Apr 2026 11:40:40 +0000
-Message-ID: <512060.patch.2d72672d1544@nixpkgs.nixlore.dev>
-In-Reply-To: <512060@nixpkgs.nixlore.dev>
-References: <512060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] claude-code: 2.1.114 -> 2.1.116
+Date: Tue, 21 Apr 2026 11:46:23 +0000
+Message-ID: <512061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512060/commits/2d72672d154424893643ab8999daa3d2df1aaecb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512061
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update claude-code and vscode-extensions.anthropic.claude-code to 2.1.116.
 
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index aa98596c77b0..dc6123994982 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "pypdf";
--  version = "6.10.0";
-+  version = "6.10.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     tag = version;
-     # fetch sample files used in tests
-     fetchSubmodules = true;
--    hash = "sha256-eAbA6vIRJ/wX5r/X218UG2yEqtGTuDAKFpLB702HvM0=";
-+    hash = "sha256-f7U9kZrAnUHv0nBrcHI+Otd49jIJz0d1uWRHymWJnYo=";
-   };
- 
-   outputs = [
+**Stacked on top of #511120**
+
+It will become a clean 2-commit diff once #511120 merges.
+
+https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512061
+base-commit: 7482d9f889454894b6d93c0e38d3faa693384939
