@@ -1,39 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-supergrafx: 0-unstable-2026-03-31 -> 0-unstable-2026-04-20
-Date: Tue, 21 Apr 2026 03:36:33 +0000
-Message-ID: <511967.patch.b60cacf51d6e@nixpkgs.nixlore.dev>
-In-Reply-To: <511967@nixpkgs.nixlore.dev>
-References: <511967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kissfft: 131.1.0 -> 0-unstable-2026-03-07
+Date: Tue, 21 Apr 2026 03:37:35 +0000
+Message-ID: <511963.c4285763836@nixpkgs.nixlore.dev>
+In-Reply-To: <511963@nixpkgs.nixlore.dev>
+References: <511963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511967/commits/b60cacf51d6e17bea54475c9fec4505ac65ad2e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511963#issuecomment-4285763836
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emulators/libretro/cores/beetle-supergrafx.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Not sure I'll be able to run the `nixpkgs-review` but it seems to at least mostly succeed.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/beetle-supergrafx.nix b/pkgs/applications/emulators/libretro/cores/beetle-supergrafx.nix
-index 8706008055ad..bb788174d48e 100644
---- a/pkgs/applications/emulators/libretro/cores/beetle-supergrafx.nix
-+++ b/pkgs/applications/emulators/libretro/cores/beetle-supergrafx.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-supergrafx";
--  version = "0-unstable-2026-03-31";
-+  version = "0-unstable-2026-04-20";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-supergrafx-libretro";
--    rev = "3442f442b112ccf869791600661438804f1dfc51";
--    hash = "sha256-5MJ9IxIL2PX0vxZTSCcAHjxacK5BQZ+Dj5tSxiW+2x8=";
-+    rev = "3c6fcd3deded54ebecd69408f108407ac03d11b5";
-+    hash = "sha256-VO8Bn67n3D9fxbbTxwbf9iKLDueIi98zIso1qMQcrMI=";
-   };
- 
-   makefile = "Makefile";
+~~`musly` was already failing, the last successful build was [six months ago](https://hydra.nixos.org/build/326246379).
+It might be worth marking as broken.~~
