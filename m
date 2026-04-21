@@ -1,15 +1,307 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: 12.3.0 -> 13.2.1
-Date: Tue, 21 Apr 2026 07:58:52 +0000
-Message-ID: <498697.c4286862331@nixpkgs.nixlore.dev>
-In-Reply-To: <498697@nixpkgs.nixlore.dev>
-References: <498697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildFHSEnv, appimageTools: support finalAttrs
+Date: Tue, 21 Apr 2026 09:34:11 +0000
+Message-ID: <498806.c4287454187@nixpkgs.nixlore.dev>
+In-Reply-To: <498806@nixpkgs.nixlore.dev>
+References: <498806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498697#issuecomment-4286862331
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498806#issuecomment-4287454187
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you both for the review and merge. I will continue my work on 14.1.0 then.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 498806`
+Commit: `6f033ca638db7a0e90a899bc65149ca34f56bc24`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- caido
+- cider
+- cisco-packet-tracer_8
+- fspy
+
+  :fast_forward: 2 packages blacklisted:
+
+- appimage-run-tests
+- tests.nixos-functions.nixos-test
+
+  :x: 14 packages failed to build:
+
+- aws-workspaces
+- bitscope.chart
+- bitscope.console
+- bitscope.display
+- bitscope.dso
+- bitscope.logic
+- bitscope.meter
+- bitscope.proto
+- bitscope.server
+- celestegame
+- cisco-packet-tracer_9
+- heptabase
+- jai
+- pureref
+
+  :white_check_mark: 252 packages built:
+
+- acli
+- aja-desktop-software
+- altair
+- altus
+- android-studio (androidStudioPackages.stable)
+- android-studio-for-platform (androidStudioForPlatformPackages.stable)
+- androidStudioForPlatformPackages.canary
+- androidStudioPackages.beta
+- androidStudioPackages.canary
+- androidStudioPackages.dev
+- ankama-launcher
+- anki-bin
+- antigravity-fhs
+- apidog
+- appimage-run
+- arduino
+- arduino-ci
+- arduino-cli
+- arduino-core
+- arduino-ide
+- arma3-unix-launcher
+- artisan
+- artix-games-launcher
+- badlion-client
+- bazecor
+- beeper
+- betterdiscord-installer
+- beyond-all-reason
+- beyond-identity
+- bigpemu
+- bitcomet
+- bloomrpc
+- bolt-launcher
+- bootstrap-studio
+- bottles
+- bs-manager
+- buckets
+- buttercup-desktop
+- c2000-cgt
+- cables
+- caja-dropbox
+- capacities
+- caprine-bin
+- chatbox
+- chatzone-desktop
+- chrysalis
+- clash-nyanpasu
+- clickup
+- clockify
+- cockroachdb
+- code-cursor-fhs
+- codux
+- conda
+- cozy-drive
+- crypto-org-wallet
+- cubelify
+- cura-appimage
+- davinci-resolve
+- davinci-resolve-studio
+- dbgate
+- decent-sampler
+- deskreen
+- dopamine
+- dropbox
+- dropbox-cli
+- dropbox-cli.nautilusExtension
+- electron-fiddle
+- electron-mail
+- envision
+- esphome
+- esphome.dist
+- everdo
+- expressvpn
+- fahclient
+- faugus-launcher
+- fflogs
+- fiddler-everywhere
+- firefly-desktop
+- flexoptix-app
+- fluent-reader
+- framesh
+- freelens-bin
+- ftb-app
+- game-rs
+- gdevelop
+- gearlever
+- golden-cheetah-bin
+- hamrs
+- hamrs-pro
+- hamsket
+- handheld-daemon-ui
+- heroic
+- heroic-unwrapped
+- heynote
+- hifile
+- hoppscotch
+- hover
+- httpie-desktop
+- hydralauncher
+- immersed
+- insomnia
+- insync
+- irccloud
+- itch
+- jan
+- jbrowse
+- jet-pilot
+- jetbrains-toolbox
+- kchat
+- keet
+- kingstvis
+- kirimoto
+- kiro-fhs
+- kmeet
+- kodiPackages.steam-launcher
+- krunker
+- labymod-launcher
+- lbry
+- ldtk
+- ledger-live-desktop
+- left4gore-bin
+- lens
+- lightworks
+- listen1
+- lmath
+- lmstudio
+- losslesscut-bin
+- lunar-client
+- lunatask
+- lutris
+- lutris-free
+- lycheeslicer
+- mathpix-snipping-tool
+- mendeley
+- minigalaxy
+- minigalaxy.dist
+- mobilecoin-wallet
+- mochi
+- mockoon
+- molotov
+- motrix
+- mqttx
+- msecli
+- muffon
+- mycrypto
+- nero-umu
+- nixpkgs-manual
+- nordpass
+- nosql-booster
+- nosql-workbench
+- notable
+- notesnook
+- notion-app-enhanced
+- nuclear
+- nxwitness-client
+- olympus
+- omnissa-horizon-client
+- onlyoffice-desktopeditors
+- osu-lazer-bin
+- p3x-onenote
+- paperlib
+- parsify
+- pdfstudio2021
+- pdfstudio2022
+- pdfstudio2023
+- pdfstudio2024
+- pdfstudioviewer
+- pinokio
+- plasticscm-client-complete
+- plasticscm-client-core
+- plasticscm-client-gui
+- platformio (platformio-chrootenv)
+- playonlinux
+- plex
+- plex-desktop
+- plex-htpc
+- plexamp
+- protontricks
+- protontricks.dist
+- protonup-qt
+- proxyman
+- qidi-slicer-bin
+- qidi-studio
+- quartus-prime-lite
+- quba
+- quiet
+- railway-wallet
+- rambox
+- raven-reader
+- recaf-launcher
+- redact
+- remnote
+- requestly
+- rimsort
+- saleae-logic-2
+- shticker-book-unwritten
+- sidequest
+- simplex-chat-desktop
+- sleek-todo
+- snipaste
+- sonixd
+- sozi
+- ssb-patchwork
+- starc
+- status-im
+- steam
+- steam-art-manager
+- steam-rom-manager
+- steam-run
+- steam-run-free
+- steam-tui
+- steamcmd
+- stm32cubemx
+- sunsama
+- svp
+- sylk
+- sylk.deps
+- sylk.electronDeps
+- teensyduino
+- tests.buildFHSEnv.liblzma
+- tests.buildFHSEnv.libtinfo
+- timeular
+- todesk
+- todoist-electron
+- trezor-suite
+- tusk
+- tutanota-desktop
+- umu-launcher
+- unigine-superposition
+- unityhub
+- unvanquished
+- upscayl
+- via
+- vial
+- vmware-workstation
+- volanta
+- vscode-fhs
+- vscodium-fhs
+- wechat
+- wechat-uos
+- wootility
+- wowup-cf
+- xivlauncher
+- xlights
+- xnconvert
+- xnviewmp
+- xunlei-uos
+- zecwallet-lite
+- zed-editor-fhs
+- zettlr
+- zoho-mail-desktop
+- zoom-us
