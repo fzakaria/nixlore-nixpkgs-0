@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fq: 0.16.0 -> 0.17.0
-Date: Mon, 20 Apr 2026 11:56:44 +0000
-Message-ID: <500191.merged.1776686204@nixpkgs.nixlore.dev>
-In-Reply-To: <500191@nixpkgs.nixlore.dev>
-References: <500191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dploot: 3.1.3 -> 3.2.2
+Date: Tue, 21 Apr 2026 20:51:48 +0000
+Message-ID: <500297.merged.1776804708@nixpkgs.nixlore.dev>
+In-Reply-To: <500297@nixpkgs.nixlore.dev>
+References: <500297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500191
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500297
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83d4675580fc2608792c39aba93ccdc2ddc68349.
+Merged into master as c26ea567b6af8563c6bb6836df4c3185cebf392d.
