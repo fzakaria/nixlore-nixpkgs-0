@@ -1,20 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixos-rebuild-ng (darwin, sandbox issue)
-Date: Tue, 21 Apr 2026 14:32:16 +0000
-Message-ID: <511860.c4289359565@nixpkgs.nixlore.dev>
-In-Reply-To: <511860@nixpkgs.nixlore.dev>
-References: <511860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 3.23.1 -> 3.24.1
+Date: Tue, 21 Apr 2026 14:39:07 +0000
+Message-ID: <511838.c4289411295@nixpkgs.nixlore.dev>
+In-Reply-To: <511838@nixpkgs.nixlore.dev>
+References: <511838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511860#issuecomment-4289359565
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511838#issuecomment-4289411295
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe an issue with the version of nix? Are you running lix or some alternative implementation?
-
-```console
-$ nix --version
-nix (Nix) 2.34.6+1
-```
+@NixOS/nixpkgs-merge-bot merge
