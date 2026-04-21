@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "merrkry" <merrkry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webtunnel: 0.0.3 -> 0.0.4
-Date: Tue, 21 Apr 2026 13:05:21 +0000
-Message-ID: <506601.merged.1776776721@nixpkgs.nixlore.dev>
-In-Reply-To: <506601@nixpkgs.nixlore.dev>
-References: <506601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-lpmd: init at 0.1.0-unstable-2026-09-16
+Date: Tue, 21 Apr 2026 13:06:33 +0000
+Message-ID: <506626.c4288754671@nixpkgs.nixlore.dev>
+In-Reply-To: <506626@nixpkgs.nixlore.dev>
+References: <506626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506601
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506626#issuecomment-4288754671
+X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d016d7c870af9004155d471e17003d12eb946d42.
+- Added `strictDeps` and `__structuredAttrs`
