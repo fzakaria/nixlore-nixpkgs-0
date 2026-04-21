@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/57] ty: 0.0.31 -> 0.0.32
-Date: Tue, 21 Apr 2026 09:00:15 +0000
-Message-ID: <512029.r4146402862@nixpkgs.nixlore.dev>
-In-Reply-To: <512029@nixpkgs.nixlore.dev>
-References: <512029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lasuite-meet{,-frontend}: 1.13.0 -> 1.14.0
+Date: Tue, 21 Apr 2026 09:02:49 +0000
+Message-ID: <512025.merged.1776762169@nixpkgs.nixlore.dev>
+In-Reply-To: <512025@nixpkgs.nixlore.dev>
+References: <512025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512029#pullrequestreview-4146402862
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512025
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Merged into master as cdcb4f59a075a4c8c00e089bf02e950b504a346a.
