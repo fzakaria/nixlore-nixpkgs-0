@@ -1,80 +1,52 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxwave: 0.3.0 -> 0.4.0
-Date: Tue, 21 Apr 2026 15:51:53 +0000
-Message-ID: <512125.patch.171da0951473@nixpkgs.nixlore.dev>
-In-Reply-To: <512125@nixpkgs.nixlore.dev>
-References: <512125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urx: init at 0.9.0
+Date: Tue, 21 Apr 2026 15:53:06 +0000
+Message-ID: <512126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512125/commits/171da0951473c9adbbe6b3d8266cceb9bd00e335
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512126
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/orhun/linuxwave/releases/tag/v0.4.0
-Diff: https://github.com/orhun/linuxwave/compare/v0.3.0...v0.4.0
----
- pkgs/by-name/li/linuxwave/deps.nix    |  6 +++---
- pkgs/by-name/li/linuxwave/package.nix | 16 ++++++++--------
- 2 files changed, 11 insertions(+), 11 deletions(-)
+Extracts URLs from OSINT Archives for Security Insights
 
-diff --git a/pkgs/by-name/li/linuxwave/deps.nix b/pkgs/by-name/li/linuxwave/deps.nix
-index 92f6d397ea1e..a378e6b035c4 100644
---- a/pkgs/by-name/li/linuxwave/deps.nix
-+++ b/pkgs/by-name/li/linuxwave/deps.nix
-@@ -4,10 +4,10 @@
- 
- linkFarm "zig-packages" [
-   {
--    name = "clap-0.10.0-oBajB434AQBDh-Ei3YtoKIRxZacVPF1iSwp3IX_ZB8f0";
-+    name = "clap-0.12.0-oBajB7foAQDqlSwaSG5g0yq7xGbQARUsBk5T64gAOqP5";
-     path = fetchzip {
--      url = "https://github.com/Hejsil/zig-clap/archive/refs/tags/0.10.0.tar.gz";
--      hash = "sha256-leXnA97ITdvmBhD2YESLBZAKjBg+G4R/+PPPRslz/ec=";
-+      url = "https://github.com/Hejsil/zig-clap/archive/refs/tags/0.12.0.tar.gz";
-+      hash = "sha256-HveL7aJBC+/8PNlGYxtNZBrk3ytkM8zuXENO9JpygC0=";
-     };
-   }
- ]
-diff --git a/pkgs/by-name/li/linuxwave/package.nix b/pkgs/by-name/li/linuxwave/package.nix
-index 973924615c96..6e2b1907c16c 100644
---- a/pkgs/by-name/li/linuxwave/package.nix
-+++ b/pkgs/by-name/li/linuxwave/package.nix
-@@ -3,28 +3,28 @@
-   stdenv,
-   fetchFromGitHub,
-   installShellFiles,
--  zig_0_14,
-+  zig_0_16,
-   callPackage,
- }:
- 
- let
--  zig = zig_0_14;
-+  zig = zig_0_16;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "linuxwave";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "linuxwave";
-     tag = "v${finalAttrs.version}";
--    fetchSubmodules = true;
--    hash = "sha256-OuD5U/T3GuCQrzdhx01NXPSXD7pUAvLnNsznttJogz8=";
-+    hash = "sha256-5LcAExNFCsQIeRqLHMCLO+MnK7p2q2qOA1SdMCR4nCw=";
-   };
- 
--  postConfigure = ''
--    ln -s ${callPackage ./deps.nix { }} $ZIG_GLOBAL_CACHE_DIR/p
--  '';
-+  zigBuildFlags = [
-+    "--system"
-+    (callPackage ./deps.nix { })
-+  ];
- 
-   nativeBuildInputs = [
-     installShellFiles
+https://github.com/hahwul/urx
+
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512126
+base-commit: c2bc9ea60ec0e0ce9cca614371fb496aab664188
