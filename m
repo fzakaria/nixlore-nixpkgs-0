@@ -1,78 +1,28 @@
-From: "Lemon Lam" <alemonmk@users.noreply.github.com>
+From: "cowburrs" <cowburrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] nixos/warpgate: align `sso_providers` with config schema
-Date: Tue, 21 Apr 2026 04:38:02 +0000
-Message-ID: <511976.patch.09e9c0110c0b@nixpkgs.nixlore.dev>
-In-Reply-To: <511976@nixpkgs.nixlore.dev>
-References: <511976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2026.418.0 -> 2026.425.0
+Date: Tue, 21 Apr 2026 04:38:11 +0000
+Message-ID: <511950.c4285952805@nixpkgs.nixlore.dev>
+In-Reply-To: <511950@nixpkgs.nixlore.dev>
+References: <511950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511976/commits/09e9c0110c0b8ed78aa9e33198a7323d298c52d1
-X-GitHub-Login: alemonmk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511950#issuecomment-4285952805
+X-GitHub-Login: cowburrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`default_credential_policy` is left out because it's not well defined in schema.
----
- nixos/modules/services/security/warpgate.nix | 37 ++++++++++++++++++--
- 1 file changed, 34 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/security/warpgate.nix b/nixos/modules/services/security/warpgate.nix
-index 4ca994e70f31..3547d199cae0 100644
---- a/nixos/modules/services/security/warpgate.nix
-+++ b/nixos/modules/services/security/warpgate.nix
-@@ -51,7 +51,10 @@ in
-           freeformType = yaml.type;
-           options = {
-             sso_providers = mkOption {
--              description = "Configure OIDC single sign-on providers.";
-+              description = ''
-+                Configure OIDC single sign-on providers.
-+                Main documentation can be found [here](https://warpgate.null.page/sso).
-+              '';
-               default = [ ];
-               type = listOf (submodule {
-                 freeformType = yaml.type;
-@@ -62,12 +65,40 @@ in
-                   };
-                   label = mkOption {
-                     description = "SSO provider name displayed on login page.";
--                    type = str;
-+                    default = null;
-+                    type = nullOr str;
-+                  };
-+                  auto_create_users = mkOption {
-+                    description = "Whether to create user automatically at first SSO login.";
-+                    default = false;
-+                    type = bool;
-                   };
-                   provider = mkOption {
--                    description = "SSO provider configurations.";
-+                    description = ''
-+                      SSO provider configurations.
-+                      See [here](https://github.com/warp-tech/warpgate/blob/ffc755f0137944bd39cf4cbce90f4279da500943/config-schema.json#L430) for all acceptable options.
-+                    '';
-                     type = attrsOf yaml.type;
-                   };
-+                  return_domain_whitelist = mkOption {
-+                    description = ''
-+                      Controls the SSO return URL supplied to SSO provider.
-+                      This will also required you to connect to this instance via whitelisted domain when doing SSO login.
-+                    '';
-+                    default = null;
-+                    type = nullOr (listOf str);
-+                  };
-+                  return_url_prefix = mkOption {
-+                    description = ''
-+                      Controls the SSO return URL supplied to SSO provider.
-+                      Useful for providers that do not allow the @ sign in the URL (e.g. Azure).
-+                    '';
-+                    default = "@";
-+                    type = enum [
-+                      "@"
-+                      "_"
-+                    ];
-+                  };
-                 };
-               });
-               example = literalExpression ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511950`
+Commit: `9da3d14fde3a258321c1cdbf73c4377226ef2e37`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- osu-lazer
+- osu-lazer-bin
