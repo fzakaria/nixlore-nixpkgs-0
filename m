@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinact: 3.8.0 -> 3.9.0
-Date: Tue, 21 Apr 2026 18:07:23 +0000
-Message-ID: <512153.patch.a2dd557503bb@nixpkgs.nixlore.dev>
-In-Reply-To: <512153@nixpkgs.nixlore.dev>
-References: <512153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos-rebuild-ng: fix test_upgrade_channels in aarch64-darwin
+Date: Tue, 21 Apr 2026 18:11:46 +0000
+Message-ID: <512154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512153/commits/a2dd557503bbe72fe1db20e44a518da5fc926910
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512154
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pinact/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/pi/pinact/package.nix b/pkgs/by-name/pi/pinact/package.nix
-index 0b7ed9e18bcf..b2e694c2ef75 100644
---- a/pkgs/by-name/pi/pinact/package.nix
-+++ b/pkgs/by-name/pi/pinact/package.nix
-@@ -13,16 +13,16 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "pinact";
--  version = "3.8.0";
-+  version = "3.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "suzuki-shunsuke";
-     repo = "pinact";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eZHJ1JK0EwjO6zSH2vKCkwQV3NUVqe2I0+QFMO7VHN0=";
-+    hash = "sha256-FbqVf7ANY2wDrQCnDp3pVAT0PyMzwNgdusgNkaNAlKk=";
-   };
- 
--  vendorHash = "sha256-EqfhHy9OUiaoCI/VFjUJlm917un3Lf4/cUmeHG7w9Bg=";
-+  vendorHash = "sha256-ilJ9xhDqojZv6Ie33jDulaLnhoRRaM6AHYIqSbp0OiI=";
- 
-   env.CGO_ENABLED = 0;
- 
+This should avoid an issue where the sandbox is causing a read failure in the `.update-on-nixos-rebuild` file inside the `test_upgrafe_channels`.
+
+Seems to be an issue in a particular setup in `aarch64-darwin` at least, but I can't reproduce.
+
+Also refactor the same test to use a temporary directory instead of mocking `pathlib.Path`. Should be more robust.
+
+Fix: #511860.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512154
+base-commit: a7053228a4aa166f4baef1bb86d8a718436d7e8d
