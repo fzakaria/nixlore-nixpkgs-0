@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] Firefox: 149.0.2 -> 150.0; 140.9.1esr -> 140.10.0esr
-Date: Tue, 21 Apr 2026 10:24:46 +0000
-Message-ID: <511905.merged.1776767086@nixpkgs.nixlore.dev>
-In-Reply-To: <511905@nixpkgs.nixlore.dev>
-References: <511905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zellijPlugins: init
+Date: Tue, 21 Apr 2026 10:27:50 +0000
+Message-ID: <511825.rc3116761188@nixpkgs.nixlore.dev>
+In-Reply-To: <511825.rc3115497439@nixpkgs.nixlore.dev>
+References: <511825@nixpkgs.nixlore.dev> <511825.rc3115497439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511905
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511825#discussion_r3116761188
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 7a08b5e00d78bb2f2e94ac0a53319ab97db053a3.
+> diff --git a/pkgs/applications/terminal-multiplexers/tmux-plugins/tmux-fingers/default.nix b/pkgs/applications/terminal-multiplexers/tmux-plugins/tmux-fingers/default.nix
+
+Ah yes, that's true unfortunately.
