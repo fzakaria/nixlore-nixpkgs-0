@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tuple: init at 3.2.0
-Date: Tue, 21 Apr 2026 01:10:48 +0000
-Message-ID: <495506.rc3114481145@nixpkgs.nixlore.dev>
+Date: Tue, 21 Apr 2026 01:11:14 +0000
+Message-ID: <495506.rc3114482430@nixpkgs.nixlore.dev>
 In-Reply-To: <495506.patch.e651161184c8@nixpkgs.nixlore.dev>
 References: <495506@nixpkgs.nixlore.dev> <495506.patch.e651161184c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495506#discussion_r3114481145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495506#discussion_r3114482430
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tuple/package.nix b/pkgs/by-name/tu/tuple/package.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/by-name/tu/tuple/update.sh b/pkgs/by-name/tu/tuple/update.sh
+> @@ -0,0 +1,111 @@
 > [...]
-> +callPackage (if stdenvNoCC.hostPlatform.isDarwin then ./darwin.nix else ./linux.nix) {
-> +  inherit
-> +    pname
-> +    strictDeps
-> +    __structuredAttrs
-> +    passthru
-> +    meta
-> +    ;
+> +# shellcheck shell=bash
+> +
+> +set -euo pipefail
+> +
+> +cd "$(readlink -e "$(dirname "${BASH_SOURCE[0]}")")"
+> +
+> +# Ensure pager is unset for xq
+> +unset PAGER
 
-Please inline
+Is there no argument to disable that behaviour?
