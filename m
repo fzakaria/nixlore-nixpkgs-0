@@ -1,60 +1,111 @@
-From: "darwin67" <darwin67@users.noreply.github.com>
+From: "Darwin D Wu" <darwin67@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] inngest: init at 1.17.9
-Date: Tue, 21 Apr 2026 07:08:39 +0000
-Message-ID: <512002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] inngest: init at 1.17.9
+Date: Tue, 21 Apr 2026 07:08:40 +0000
+Message-ID: <512002.patch.83add627a8cd@nixpkgs.nixlore.dev>
+In-Reply-To: <512002@nixpkgs.nixlore.dev>
+References: <512002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512002/commits/83add627a8cd04708ca36f39ca1106164bd89316
 X-GitHub-Login: darwin67
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `inngest`, the CLI and dev server for Inngest durable workflows.
+Package the Inngest CLI and dev server from upstream GitHub release
+binaries.
+
+Use the official per-platform release tarballs for x86_64-linux,
+aarch64-linux, x86_64-darwin, and aarch64-darwin, with hashes taken
+from the upstream checksums.txt manifest.
+
+Add ```passthru.updateScript = nix-update-script { }``` so nixpkgs-update
+can track future GitHub releases automatically.
 
 Homepage: https://github.com/inngest/inngest
-
-Packaging notes:
-- Uses the official upstream GitHub release binaries rather than building from source.
-- Packages Linux and Darwin release tarballs for both `amd64` and `arm64`.
-- Hashes are derived from the upstream `checksums.txt` release manifest.
-- Adds `passthru.updateScript = nix-update-script { };` so nixpkgs-update can follow future GitHub releases.
-
-Verified on `x86_64-linux`:
-- `NIXPKGS_ALLOW_UNFREE=1 nix-build -A inngest`
-- `./result/bin/inngest version`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Release: https://github.com/inngest/inngest/releases/tag/v1.17.9
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512002
-base-commit: d0ff583f72a83fe7bf8ad22f2efb3f7b05068143
+ pkgs/by-name/in/inngest/package.nix | 74 +++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/in/inngest/package.nix
+
+diff --git a/pkgs/by-name/in/inngest/package.nix b/pkgs/by-name/in/inngest/package.nix
+new file mode 100644
+index 000000000000..a772036c043a
+--- /dev/null
++++ b/pkgs/by-name/in/inngest/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  nix-update-script,
++}:
++
++let
++  sources = {
++    x86_64-linux = {
++      os = "linux";
++      arch = "amd64";
++      hash = "sha256-Vh9uCOBNzdKfZngrhupWjntWMJvNBzYg/sGPGaBoOeI=";
++    };
++    aarch64-linux = {
++      os = "linux";
++      arch = "arm64";
++      hash = "sha256-iM6sackbdmz6Sbge2Xjx8kNlZ6uyUToE2NiojlSn82s=";
++    };
++    x86_64-darwin = {
++      os = "darwin";
++      arch = "amd64";
++      hash = "sha256-9gbox1f9nABWf/KP7QIJDBqWk6VR+sosJuY7HmwHC9g=";
++    };
++    aarch64-darwin = {
++      os = "darwin";
++      arch = "arm64";
++      hash = "sha256-uk4e0/gOVEJFAr1Z2eVzCf8abR8IPHbYadQKmH5Y97w=";
++    };
++  };
++
++  source =
++    sources.${stdenvNoCC.hostPlatform.system}
++      or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "inngest";
++  version = "1.17.9";
++
++  src = fetchurl {
++    url = "https://github.com/inngest/inngest/releases/download/v${finalAttrs.version}/inngest_${finalAttrs.version}_${source.os}_${source.arch}.tar.gz";
++    inherit (source) hash;
++  };
++
++  sourceRoot = ".";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  dontConfigure = true;
++  dontBuild = true;
++  dontFixup = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 inngest $out/bin/inngest
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "CLI and dev server for Inngest durable workflows";
++    homepage = "https://github.com/inngest/inngest";
++    changelog = "https://github.com/inngest/inngest/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.sspl;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    mainProgram = "inngest";
++    platforms = lib.attrNames sources;
++    maintainers = [ ];
++  };
++})
