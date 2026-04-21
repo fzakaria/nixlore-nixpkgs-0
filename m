@@ -1,15 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-gonest: init at 0-unstable-2025-12-17
-Date: Mon, 20 Apr 2026 21:13:29 +0000
-Message-ID: <505796.c4284327782@nixpkgs.nixlore.dev>
-In-Reply-To: <505796@nixpkgs.nixlore.dev>
-References: <505796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: 3.89.0 -> 3.121.0
+Date: Tue, 21 Apr 2026 01:22:45 +0000
+Message-ID: <505717.merged.1776734565@nixpkgs.nixlore.dev>
+In-Reply-To: <505717@nixpkgs.nixlore.dev>
+References: <505717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505796#issuecomment-4284327782
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505717
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're failing CI on https://github.com/NixOS/nixpkgs/pull/509970
+Merged into master as f8c62400b3edbb2078c970fcba083e76a0693a38.
