@@ -1,21 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyads: restrict update script to stable versions
-Date: Tue, 21 Apr 2026 19:32:27 +0000
-Message-ID: <511978.r4150314702@nixpkgs.nixlore.dev>
-In-Reply-To: <511978@nixpkgs.nixlore.dev>
-References: <511978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Split silverbullet
+Date: Tue, 21 Apr 2026 19:38:54 +0000
+Message-ID: <511573.c4291290354@nixpkgs.nixlore.dev>
+In-Reply-To: <511573@nixpkgs.nixlore.dev>
+References: <511573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511978#pullrequestreview-4150314702
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511573#issuecomment-4291290354
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+There is an older PR https://github.com/NixOS/nixpkgs/pull/510825 that builds `silverbullet-cli` from source.
 
-- Diff LGTM
-- Verified that the update script doesn't update to the current prerelease
-- Verified that the update script correctly updates from 3.5.1 to 3.5.2
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+`silverbullet-server` seems unnecessary since server is assumed, similar to [`jellyfin`](https://search.nixos.org/packages?channel=unstable&query=jellyfin).
