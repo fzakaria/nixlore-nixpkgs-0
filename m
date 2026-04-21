@@ -1,15 +1,16 @@
-From: "hekazu" <hekazu@users.noreply.github.com>
+From: "merrkry" <merrkry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_fflogs_8.17.101_=E2=86=92_9.0.24?=
-Date: Tue, 21 Apr 2026 12:40:20 +0000
-Message-ID: <506617.closed.1776775220@nixpkgs.nixlore.dev>
-In-Reply-To: <506617@nixpkgs.nixlore.dev>
-References: <506617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-lpmd: init at 0.1.0-unstable-2026-09-16
+Date: Tue, 21 Apr 2026 12:48:16 +0000
+Message-ID: <506626.c4288640070@nixpkgs.nixlore.dev>
+In-Reply-To: <506626@nixpkgs.nixlore.dev>
+References: <506626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506617
-X-GitHub-Login: hekazu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506626#issuecomment-4288640070
+X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+- Bumped lpmd to latest master
+- Resolved merge conflict in release notes, adjusted the position a bit.
