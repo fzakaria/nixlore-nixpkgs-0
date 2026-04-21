@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.13.5 -> 1.13.7
-Date: Tue, 21 Apr 2026 10:53:28 +0000
-Message-ID: <509031.closed.1776768808@nixpkgs.nixlore.dev>
-In-Reply-To: <509031@nixpkgs.nixlore.dev>
-References: <509031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeone: 1.12.3 -> 1.13.4
+Date: Tue, 21 Apr 2026 12:55:16 +0000
+Message-ID: <508596.r4147785405@nixpkgs.nixlore.dev>
+In-Reply-To: <508596@nixpkgs.nixlore.dev>
+References: <508596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509031
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508596#pullrequestreview-4147785405
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
