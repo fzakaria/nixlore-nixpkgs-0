@@ -1,63 +1,48 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moon: 1.41.8 -> 2.2.3
-Date: Tue, 21 Apr 2026 16:34:04 +0000
-Message-ID: <512120.c4290210316@nixpkgs.nixlore.dev>
-In-Reply-To: <512120@nixpkgs.nixlore.dev>
-References: <512120@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/26] various: switch from replace to replace-fail
+Date: Tue, 21 Apr 2026 16:35:08 +0000
+Message-ID: <512135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512120#issuecomment-4290210316
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512135
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Switch from replace to replace-fail and fix substitution errors.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 512120`
-Commit: [`cc24c48851f33fc61bee8b79fad75d2689804b93`](https://github.com/NixOS/nixpkgs/commit/cc24c48851f33fc61bee8b79fad75d2689804b93) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc24c48851f33fc61bee8b79fad75d2689804b93..pull/512120/head))
-Merge: [`00cb83468985e08dcf2abf5dd09dd48b1fdaced4`](https://github.com/NixOS/nixpkgs/commit/00cb83468985e08dcf2abf5dd09dd48b1fdaced4)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/24732085826
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- moon
-- nixpkgs-manual
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- moon
-- nixpkgs-manual
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- moon
-- nixpkgs-manual
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- moon
-- nixpkgs-manual
+GitHub: https://github.com/NixOS/nixpkgs/pull/512135
+base-commit: e00c03abd2fd59d8daa8e7072e00f370480c7308
