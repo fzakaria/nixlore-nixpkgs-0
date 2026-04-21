@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {androidenv,android-studio}: ANDROID_SDK_ROOT -> ANDROID_HOME
-Date: Tue, 21 Apr 2026 08:25:43 +0000
-Message-ID: <511602.merged.1776759943@nixpkgs.nixlore.dev>
-In-Reply-To: <511602@nixpkgs.nixlore.dev>
-References: <511602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.53.0 -> 2.54.0
+Date: Tue, 21 Apr 2026 08:26:34 +0000
+Message-ID: <512021.closed.1776759994@nixpkgs.nixlore.dev>
+In-Reply-To: <512021@nixpkgs.nixlore.dev>
+References: <512021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511602
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512021
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 843af0c89991acc6282680020c0507e7d426c859.
+Closed without merging.
