@@ -1,48 +1,31 @@
-From: "hekazu" <hekazu@users.noreply.github.com>
+From: "Henri Peurasaari" <henri.peurasaari@helsinki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: update email for hekazu
-Date: Tue, 21 Apr 2026 21:17:37 +0000
-Message-ID: <512199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update email for hekazu
+Date: Tue, 21 Apr 2026 21:17:38 +0000
+Message-ID: <512199.patch.93783ba3fd26@nixpkgs.nixlore.dev>
+In-Reply-To: <512199@nixpkgs.nixlore.dev>
+References: <512199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512199/commits/93783ba3fd26b03438b5976587cd7494a2fd7a95
 X-GitHub-Login: hekazu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating contact e-mail to one I can also be reached via in the future.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512199
-base-commit: cb34a58e3f195ac5e53ec4625c5cf07d17c31a05
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6bcd9116a8f2..491f0a8fd7b0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10607,7 +10607,7 @@
+   };
+   hekazu = {
+     name = "Henri Peurasaari";
+-    email = "henri.peurasaari@helsinki.fi";
++    email = "henri.peurasaari@alumni.helsinki.fi";
+     github = "hekazu";
+     githubId = 16819092;
+   };
