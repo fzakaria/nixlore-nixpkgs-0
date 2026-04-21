@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whoogle-search: 1.2.3 -> 1.2.4
-Date: Tue, 21 Apr 2026 14:06:07 +0000
-Message-ID: <512054.merged.1776780367@nixpkgs.nixlore.dev>
-In-Reply-To: <512054@nixpkgs.nixlore.dev>
-References: <512054@nixpkgs.nixlore.dev>
+Subject: Re: Neovim: wrapper.nix doesn't check `share/applications` folder before handling
+Date: Tue, 21 Apr 2026 14:06:45 +0000
+Message-ID: <512052.c4289173739@nixpkgs.nixlore.dev>
+In-Reply-To: <512052@nixpkgs.nixlore.dev>
+References: <512052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512054
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512052#issuecomment-4289173739
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e8521efd74659aaea12e3990147addb86d04a22.
+> We still dont know the root intention behind removing that folder.
+
+Having Neovim when you search for applications can be annoying. I would keep this open until @GaetanLepage / @khaneliman respond
