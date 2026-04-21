@@ -1,100 +1,52 @@
-From: "codgician" <15964984+codgician@users.noreply.github.com>
+From: "insipx" <insipx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: 0.8.12 -> 0.9.1
-Date: Tue, 21 Apr 2026 14:20:42 +0000
-Message-ID: <512099.patch.ea18c327cb53@nixpkgs.nixlore.dev>
-In-Reply-To: <512099@nixpkgs.nixlore.dev>
-References: <512099@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] various: add iOS and iOS simulator cross-compilation
+Date: Tue, 21 Apr 2026 14:27:21 +0000
+Message-ID: <512100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512099/commits/ea18c327cb53a99be5c3dded9a8efc8957c1cf27
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512100
+X-GitHub-Login: insipx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/open-webui/open-webui/compare/v0.8.12...v0.9.1
+## Things done
 
-Changelog: https://github.com/open-webui/open-webui/blob/v0.9.1/CHANGELOG.md
+this is my attempt at iOS cross compilation for nixpkgs. this PR contains some ios-specific changes for packages outside of apple-sdk/compiler-rt as well, since they were required for compiling iOS static/dylib for the project I was testing this with. Happy to split those into separate PRs based on preferences of maintainers here, or if it means getting individual changes in faster.
+
+With this stack i was able to cross compile from `aarch64-darwin` to `x86_64-darwin`, `iphone64` and `iphone64 simulator` targets. it bumps gnu-config to a revision which includes ios*-simulator support to make handling `-simulator` targets more idiomatic
+
+resolves https://github.com/NixOS/nixpkgs/issues/171537 https://github.com/NixOS/nixpkgs/issues/361934
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/op/open-webui/package.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index a991041d96ed..3ceff3b61d16 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -9,13 +9,13 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.8.12";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     tag = "v${version}";
--    hash = "sha256-ynWv/X4IBKO09+ira+NUwbzw51MK9aEvGkeaHzCngd0=";
-+    hash = "sha256-INUxpLGN+Jn2oYggA9kkp1zGY+LPQNXuRop4DaOi9Ps=";
-   };
- 
-   frontend = buildNpmPackage rec {
-@@ -32,7 +32,7 @@ let
-       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
-     };
- 
--    npmDepsHash = "sha256-UeoU7UGQ+0ViEIjK/Ze7KazB/JCyFYljHyTmxuza4v8=";
-+    npmDepsHash = "sha256-tn76LGDLRaR87VM0pHgkutsbg4X4Kco04HwgGSS8Uug=";
- 
-     # See https://github.com/open-webui/open-webui/issues/15880
-     npmFlags = [
-@@ -92,12 +92,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       aiocache
-       aiofiles
-       aiohttp
-+      aiosqlite
-       alembic
-       anthropic
-       apscheduler
-       argon2-cffi
-       asgiref
-       async-timeout
-+      asyncpg
-       authlib
-       azure-ai-documentintelligence
-       azure-identity
-@@ -155,7 +157,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       pandas
-       peewee
-       peewee-migrate
--      pgvector
-       pillow
-       psutil
-       pyarrow
-@@ -187,7 +188,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       starsessions
-       tiktoken
-       transformers
--      unstructured
-       uvicorn
-       validators
-       xlrd
-@@ -206,6 +206,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       mariadb
-     ];
- 
-+    unstructured = [
-+      unstructured
-+    ];
-+
-     all = [
-       azure-search-documents
-       colbert-ai
-@@ -223,6 +227,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     ]
-     ++ finalAttrs.passthru.optional-dependencies.mariadb
-     ++ finalAttrs.passthru.optional-dependencies.postgres
-+    ++ finalAttrs.passthru.optional-dependencies.unstructured
-     ++ moto.optional-dependencies.s3;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/512100
+base-commit: 7eec75305ae0caca1029e99c2ca793657d36782f
