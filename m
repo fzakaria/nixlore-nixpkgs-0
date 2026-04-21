@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.ome-zarr: update changelog URL
-Date: Tue, 21 Apr 2026 20:17:30 +0000
-Message-ID: <510933.r4150538364@nixpkgs.nixlore.dev>
-In-Reply-To: <510933@nixpkgs.nixlore.dev>
-References: <510933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove with lib; from meta
+Date: Tue, 21 Apr 2026 20:19:20 +0000
+Message-ID: <511012.r4150548658@nixpkgs.nixlore.dev>
+In-Reply-To: <511012@nixpkgs.nixlore.dev>
+References: <511012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510933#pullrequestreview-4150538364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511012#pullrequestreview-4150548658
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
