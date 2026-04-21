@@ -1,19 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
-Date: Mon, 20 Apr 2026 13:34:42 +0000
-Message-ID: <468378.c4281205234@nixpkgs.nixlore.dev>
-In-Reply-To: <468378@nixpkgs.nixlore.dev>
-References: <468378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysdl3: 0.9.8b9 -> 0.9.11b0
+Date: Tue, 21 Apr 2026 15:37:55 +0000
+Message-ID: <468092.closed.1776785875@nixpkgs.nixlore.dev>
+In-Reply-To: <468092@nixpkgs.nixlore.dev>
+References: <468092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#issuecomment-4281205234
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468092
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this include any breaking changes? The pure additions should be backported to 25.11 so expressions can be portable across Nixpkgs versions.
-
-It should not, but it would probably be good if someone did a double-check on this to make sure I did not miss anything regarding that. 
-
-Edit: Maybe if some did some weird mapping on `lib.licenses`?
+Closed without merging.
