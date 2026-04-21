@@ -1,15 +1,17 @@
-From: "emaiax" <emaiax@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iterm2: 3.6.6 -> 3.6.10
-Date: Tue, 21 Apr 2026 18:24:05 +0000
-Message-ID: <512113.c4290858085@nixpkgs.nixlore.dev>
-In-Reply-To: <512113@nixpkgs.nixlore.dev>
-References: <512113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper: fix cross runtime behavior
+Date: Tue, 21 Apr 2026 18:24:48 +0000
+Message-ID: <512114.c4290862678@nixpkgs.nixlore.dev>
+In-Reply-To: <512114@nixpkgs.nixlore.dev>
+References: <512114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512113#issuecomment-4290858085
-X-GitHub-Login: emaiax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512114#issuecomment-4290862678
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samestep, hey, thanks for your PR! Honestly, I've noticed the update didn't run, but I haven't reached out for help yet.
+> nicer to drop a patched version of that script
+
+@cab404 wdym? Currently the derivation is the same as it ever was, the differences are only applied if building in cross. How else would you do it?
