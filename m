@@ -1,49 +1,34 @@
-From: "dudeofawesome" <dudeofawesome@users.noreply.github.com>
+From: "Louis Orleans" <louis@orleans.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ha-mcp: make updateScript ignore prereleases
-Date: Tue, 21 Apr 2026 20:54:01 +0000
-Message-ID: <512190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ha-mcp: make updateScript ignore prereleases
+Date: Tue, 21 Apr 2026 20:54:02 +0000
+Message-ID: <512190.patch.c17d1cf3fa1d@nixpkgs.nixlore.dev>
+In-Reply-To: <512190@nixpkgs.nixlore.dev>
+References: <512190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512190/commits/c17d1cf3fa1d3e3f8f1dc6ef6fa71e4af20110f3
 X-GitHub-Login: dudeofawesome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation
-The r-ryantm update bot for `ha-mcp` was getting stuck on prerelease tags (e.g. `v7.3.0.dev...`) and reporting no matching version for the existing tag regex, so discovery should be restricted to stable releases.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512190
-base-commit: dffcfb7a8c0d1e672418cb132d7986220c35a6d0
+ pkgs/by-name/ha/ha-mcp/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ha/ha-mcp/package.nix b/pkgs/by-name/ha/ha-mcp/package.nix
+index a70f3b510f09..95b838a89815 100644
+--- a/pkgs/by-name/ha/ha-mcp/package.nix
++++ b/pkgs/by-name/ha/ha-mcp/package.nix
+@@ -39,7 +39,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   doCheck = false;
+ 
+   passthru.updateScript = nix-update-script {
+-    extraArgs = [ "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$" ];
++    extraArgs = [
++      "--version=stable"
++      "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$"
++    ];
+   };
+ 
+   pythonImportsCheck = [ "ha_mcp" ];
