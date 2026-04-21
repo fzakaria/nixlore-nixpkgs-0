@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicetify-cli: 2.43.1 -> 2.43.2
-Date: Tue, 21 Apr 2026 00:56:00 +0000
-Message-ID: <511938.patch.e2b3e0f10dfe@nixpkgs.nixlore.dev>
-In-Reply-To: <511938@nixpkgs.nixlore.dev>
-References: <511938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] qq: 2026-02-05 -> 2026-04-01
+Date: Tue, 21 Apr 2026 00:58:08 +0000
+Message-ID: <511939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511938/commits/e2b3e0f10dfe5fda53f82e0361b5cc0fb1f31371
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511939
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spicetify-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #510135.
 
-diff --git a/pkgs/by-name/sp/spicetify-cli/package.nix b/pkgs/by-name/sp/spicetify-cli/package.nix
-index 1aeb7495b531..3bdaaee15a92 100644
---- a/pkgs/by-name/sp/spicetify-cli/package.nix
-+++ b/pkgs/by-name/sp/spicetify-cli/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "spicetify-cli";
--  version = "2.43.1";
-+  version = "2.43.2";
- 
-   src = fetchFromGitHub {
-     owner = "spicetify";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yAoIHKPN1o0Ls6klPvDodu+uWCYRmbh437KNbNv3F0k=";
-+    hash = "sha256-77OZVDtybkYI5R3tZ7q2cLJ+Ixn8WB4CP4qP6Yp535g=";
-   };
- 
-   vendorHash = "sha256-uuvlu5yocqnDh6OO5a4Ngp5SahqURc/14fcg1Kr9sec=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511939
+base-commit: 9aa33b918038204dbb538662e0f35f64d913a8ea
