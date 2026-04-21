@@ -1,111 +1,54 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlang_27: 27.3.4.10 -> 27.3.4.11, erlang_28: 28.4.2 -> 28.4.3
-Date: Tue, 21 Apr 2026 18:56:46 +0000
-Message-ID: <512144.c4291050998@nixpkgs.nixlore.dev>
-In-Reply-To: <512144@nixpkgs.nixlore.dev>
-References: <512144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] {hister,nixos/hister,nixosTests.hister}: init at 0.17.0
+Date: Tue, 21 Apr 2026 18:57:49 +0000
+Message-ID: <512162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512144#issuecomment-4291050998
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512162
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+[Hister](https://github.com/asciimoo/hister) is a self-hostable web history
+service: it indexes the pages you visit and offers blazing-fast, content-based
+search across them
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I added the package, a NixOS module (freeform YAML `settings`, mutually
+exclusive with `configPath`, hardened systemd unit, optional `environmentFile`
+for secrets), and a VM test that boots the service and curls the root endpoint
 
-Command: `nixpkgs-review pr 512144 --skip-package mercury`
-Commit: `cb4dce2673365ec57060db923c15397cdcc66929`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 85 packages built:
-
-- akkoma
-- elixir (beam27Packages.elixir, elixir_1_18)
-- elixir-ls (beam27Packages.elixir-ls)
-- elixir_1_17 (beam27Packages.elixir_1_17)
-- beam27Packages.elixir_1_19
-- beam27Packages.elixir_1_20
-- beam27Packages.elvis-erlang
-- erlang_27 (beam27Packages.erlang)
-- beam27Packages.erlfmt
-- ex_doc (beam27Packages.ex_doc)
-- beam27Packages.expert
-- beam27Packages.hex
-- lfe (beam27Packages.lfe)
-- beam27Packages.livebook
-- beam27Packages.pc
-- beam27Packages.rebar
-- beam27Packages.rebar3
-- beam27Packages.rebar3-nix
-- beam27Packages.rebar3-proper
-- beam27Packages.webdriver
-- beam28Packages.elixir (beam28Packages.elixir_1_18)
-- beam28Packages.elixir-ls
-- elixir_1_19 (beam28Packages.elixir_1_19)
-- beam28Packages.elixir_1_20
-- elvis-erlang (beam28Packages.elvis-erlang)
-- erlang (beam28Packages.erlang, erlang_28)
-- erlfmt (beam28Packages.erlfmt)
-- beam28Packages.ex_doc
-- beam28Packages.expert
-- beam28Packages.hex
-- beam28Packages.livebook
-- beam28Packages.pc
-- rebar (beam28Packages.rebar)
-- rebar3 (beam28Packages.rebar3)
-- beam28Packages.rebar3-nix
-- beam28Packages.rebar3-proper
-- beam28Packages.webdriver
-- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
-- beamMinimal27Packages.elixir-ls
-- beamMinimal27Packages.elixir_1_17
-- beamMinimal27Packages.elixir_1_19
-- beamMinimal27Packages.elixir_1_20
-- beamMinimal27Packages.elvis-erlang
-- beamMinimal27Packages.erlang
-- beamMinimal27Packages.erlfmt
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.lfe
-- beamMinimal27Packages.livebook
-- beamMinimal27Packages.pc
-- beamMinimal27Packages.rebar
-- beamMinimal27Packages.rebar3
-- beamMinimal27Packages.rebar3-nix
-- beamMinimal27Packages.rebar3-proper
-- beamMinimal27Packages.webdriver
-- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
-- beamMinimal28Packages.elixir-ls
-- beamMinimal28Packages.elixir_1_19
-- beamMinimal28Packages.elixir_1_20
-- beamMinimal28Packages.elvis-erlang
-- beamMinimal28Packages.erlang
-- beamMinimal28Packages.erlfmt
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.expert
-- beamMinimal28Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal28Packages.pc
-- beamMinimal28Packages.rebar
-- beamMinimal28Packages.rebar3
-- beamMinimal28Packages.rebar3-nix
-- beamMinimal28Packages.rebar3-proper
-- beamMinimal28Packages.webdriver
-- couchdb3
-- gleam
-- mix2nix
-- mobilizon
-- pinchflat
-- plausible
-- pleroma
-- protoc-gen-elixir
-- rabbitmq-server
-- rabbitmq-server.doc
-- rabbitmq-server.man
-- tsung
+GitHub: https://github.com/NixOS/nixpkgs/pull/512162
+base-commit: 63c04e95dcceefa61c4b17c6c3fdf43bf8b9b5e6
