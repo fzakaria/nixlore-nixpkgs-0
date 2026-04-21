@@ -1,15 +1,21 @@
-From: "karlbeecken" <karlbeecken@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2026.3.3 -> 2026.4.0
-Date: Tue, 21 Apr 2026 10:01:57 +0000
-Message-ID: <510390.c4287628893@nixpkgs.nixlore.dev>
-In-Reply-To: <510390@nixpkgs.nixlore.dev>
-References: <510390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switchable-system: improve switch-inhibitor pre-check
+Date: Tue, 21 Apr 2026 11:32:13 +0000
+Message-ID: <510514.r4147298433@nixpkgs.nixlore.dev>
+In-Reply-To: <510514@nixpkgs.nixlore.dev>
+References: <510514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510390#issuecomment-4287628893
-X-GitHub-Login: karlbeecken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510514#pullrequestreview-4147298433
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meantime, [2026.4.1](https://esphome.io/changelog/2026.4.0/#release-202641---april-20) was released
+Approved.
+
+LGTM, not even nitpicks from my side. 
+
+`switch-test` and the various activation tests still pass as well (though i think only `switch-test` seems to actually exercise the preSwitchChecks path)
+
+Reviewed-by: phaer <phaer@users.noreply.github.com>
