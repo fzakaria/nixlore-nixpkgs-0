@@ -1,48 +1,35 @@
-From: "Amodio" <Amodio@users.noreply.github.com>
+From: "Amodio" <jacques@boscq.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] labar: init at 1.6.0
-Date: Tue, 21 Apr 2026 05:57:32 +0000
-Message-ID: <511988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add amodio
+Date: Tue, 21 Apr 2026 05:57:33 +0000
+Message-ID: <511988.patch.541d522358b6@nixpkgs.nixlore.dev>
+In-Reply-To: <511988@nixpkgs.nixlore.dev>
+References: <511988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511988/commits/541d522358b6cd7d785a14a1b4a6bac4cfa1e9ec
 X-GitHub-Login: Amodio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Launch bar for Wayland
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511988
-base-commit: bf964d529da175c0aecf12c352ff7a29aa0694dd
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6bcd9116a8f2..34631dac0fff 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1578,6 +1578,12 @@
+     githubId = 5149377;
+     name = "Amine Chikhaoui";
+   };
++  amodio = {
++    name = "Jacques Boscq";
++    github = "Amodio";
++    githubId = 2722398;
++    email = "jacques@boscq.fr";
++  };
+   amozeo = {
+     email = "wroclaw223@outlook.com";
+     github = "amozeo";
