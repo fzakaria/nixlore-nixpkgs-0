@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: set meta.{position,license,teams,identifiers.cpeParts}
-Date: Tue, 21 Apr 2026 21:15:11 +0000
-Message-ID: <512181.rc3120346859@nixpkgs.nixlore.dev>
+Date: Tue, 21 Apr 2026 21:15:56 +0000
+Message-ID: <512181.rc3120350341@nixpkgs.nixlore.dev>
 In-Reply-To: <512181.rc3120254125@nixpkgs.nixlore.dev>
 References: <512181@nixpkgs.nixlore.dev> <512181.rc3120254125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512181#discussion_r3120346859
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512181#discussion_r3120350341
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        let
 > +          pos = builtins.unsafeGetAttrPos "pname" stdenv;
 
-Yeah, that's why I had it use `argsStdenv`.
+Oh sorry, my brain stopped parsing at `pname` -> `name` lol
