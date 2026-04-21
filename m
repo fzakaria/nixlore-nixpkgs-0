@@ -1,15 +1,15 @@
-From: "573" <573@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim-unwrapped: fails to launch on aarch64-linux
-Date: Tue, 21 Apr 2026 20:18:26 +0000
-Message-ID: <511755.c4291509961@nixpkgs.nixlore.dev>
-In-Reply-To: <511755@nixpkgs.nixlore.dev>
-References: <511755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.paddleocr: 3.4.0 -> 3.4.1
+Date: Tue, 21 Apr 2026 20:30:31 +0000
+Message-ID: <511921.merged.1776803431@nixpkgs.nixlore.dev>
+In-Reply-To: <511921@nixpkgs.nixlore.dev>
+References: <511921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511755#issuecomment-4291509961
-X-GitHub-Login: 573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511921
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @teto, proot does not support strace. sudo is also not (yet) supported in nix-on-droid. I guess I'll go the bisect route.
+Merged into master as ea2888f312fc140239fd7b5504bfb4ce74f0a546.
