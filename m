@@ -1,15 +1,60 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.libknot: 3.5.3 -> 3.5.4
-Date: Tue, 21 Apr 2026 00:09:00 +0000
-Message-ID: <511917.merged.1776730140@nixpkgs.nixlore.dev>
-In-Reply-To: <511917@nixpkgs.nixlore.dev>
-References: <511917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wled: 0.21.0 -> 0.22.0
+Date: Tue, 21 Apr 2026 00:13:17 +0000
+Message-ID: <511920.c4285067725@nixpkgs.nixlore.dev>
+In-Reply-To: <511920@nixpkgs.nixlore.dev>
+References: <511920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511920#issuecomment-4285067725
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad9b19d75d69a860519f7ac7572c6d7a19f10817.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511920`
+Commit: `59fc9a5d4089dc2ed151bb592e48d221b90ae931`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.home-assistant-components.wled
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.wled
+- python313Packages.wled.dist
+- python314Packages.wled
+- python314Packages.wled.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+tests.home-assistant-components.wled
+<pre>ERROR tests/components/wled/test_sensor.py::test_no_wifi_support[channel] - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_sensor.py::test_no_wifi_support[rssi] - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_sensor.py::test_no_wifi_support[signal] - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_sensor.py::test_no_current_measurement - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_sensor.py::test_fail_when_other_device - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_switch.py::test_snapshots[rgb_single_segment] - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_switch.py::test_snapshots[rgb] - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_switch.py::test_switch_state[switch.wled_rgb_light_nightlight-nightlight-called_with_on0-called_with_off0] - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_switch.py::test_switch_state[switch.wled_rgb_light_reverse-segment-called_with_on1-called_with_off1] - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_switch.py::test_switch_state[switch.wled_rgb_light_sync_receive-sync-called_with_on2-called_with_off2] - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_switch.py::test_switch_state[switch.wled_rgb_light_sync_send-sync-called_with_on3-called_with_off3] - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_switch.py::test_switch_dynamically_handle_segments[rgb_single_segment] - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_update.py::test_update_available - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_update.py::test_update_information_available - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_update.py::test_no_update_available[rgb_websocket] - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_update.py::test_update_error - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_update.py::test_update_stay_stable - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_update.py::test_update_beta_to_stable[rgbw] - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+ERROR tests/components/wled/test_update.py::test_update_stay_beta[rgb_single_segment] - TypeError: Releases.__init__() missing 2 required keyword-only arguments: &#x27;...
+=================== 2 passed, 2 warnings, 96 errors in 7.63s ===================</pre>
