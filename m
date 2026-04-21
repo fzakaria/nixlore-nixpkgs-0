@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_latest: 25.9.0 -> 26.0.0-rc.1
-Date: Tue, 21 Apr 2026 21:28:20 +0000
-Message-ID: <511783.c4291925279@nixpkgs.nixlore.dev>
-In-Reply-To: <511783@nixpkgs.nixlore.dev>
-References: <511783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.biocutils: 0.3.4 -> 0.4.0
+Date: Tue, 21 Apr 2026 21:30:25 +0000
+Message-ID: <512015.merged.1776807025@nixpkgs.nixlore.dev>
+In-Reply-To: <512015@nixpkgs.nixlore.dev>
+References: <512015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511783#issuecomment-4291925279
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512015
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-vet is it fine to ignore the CI failure here?
+Merged into master as 5b4982a9981b42b75a1e8e3c4525dc3ea5974038.
