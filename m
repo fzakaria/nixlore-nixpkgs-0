@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] croaring: 4.3.1 -> 4.6.1, adopt
-Date: Mon, 20 Apr 2026 16:20:54 +0000
-Message-ID: <501403.merged.1776702054@nixpkgs.nixlore.dev>
-In-Reply-To: <501403@nixpkgs.nixlore.dev>
-References: <501403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openstep-plist: 0.5.1 -> 0.5.2
+Date: Tue, 21 Apr 2026 19:50:13 +0000
+Message-ID: <501214.merged.1776801013@nixpkgs.nixlore.dev>
+In-Reply-To: <501214@nixpkgs.nixlore.dev>
+References: <501214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501403
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501214
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32780767a229aee04a59eec976253c271ba24750.
+Merged into master as f12847b3f5ae46e63effb7fdf81be688f271d8f2.
