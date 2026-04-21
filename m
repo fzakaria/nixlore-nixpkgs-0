@@ -1,43 +1,51 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] aws-c-event-stream: 0.5.7 -> 0.7.0, fixes CVE-2026-5190
-Date: Tue, 21 Apr 2026 07:21:39 +0000
-Message-ID: <511817.c4286633916@nixpkgs.nixlore.dev>
-In-Reply-To: <511817@nixpkgs.nixlore.dev>
-References: <511817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garnet: 1.1.1 -> 1.1.3
+Date: Tue, 21 Apr 2026 07:23:14 +0000
+Message-ID: <511951.c4286641769@nixpkgs.nixlore.dev>
+In-Reply-To: <511951@nixpkgs.nixlore.dev>
+References: <511951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511817#issuecomment-4286633916
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511951#issuecomment-4286641769
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 511817 --checkout commit --package aws-sdk-cpp --package nix --package cachix --package aws-c-event-stream --package aws-crt-cpp --package hercules-ci-agent --package lix`
-Commit: `c2d363f2f2f453c9f85c2cb40d1e1319ff288fa9`
+Command: `nixpkgs-review pr 511951`
+Commit: [`55ac0b095a68d2c4ab568e10bdb101bd878196ab`](https://github.com/NixOS/nixpkgs/commit/55ac0b095a68d2c4ab568e10bdb101bd878196ab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55ac0b095a68d2c4ab568e10bdb101bd878196ab..pull/511951/head))
+Merge: [`77c08395324d999ec750ead27e67e8ec25538b31`](https://github.com/NixOS/nixpkgs/commit/77c08395324d999ec750ead27e67e8ec25538b31)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24705211852
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 17 packages built:
+  :white_check_mark: 1 package built:
 
-- aws-c-event-stream
-- aws-crt-cpp
-- aws-crt-cpp.dev (aws-crt-cpp.dev.dev)
-- aws-sdk-cpp
-- aws-sdk-cpp.dev (aws-sdk-cpp.dev.dev)
-- cachix (cachix.bin, cachix.doc)
-- hercules-ci-agent
-- lix
-- lix.debug (lix.debug.debug, lix.debug.dev, lix.debug.devdoc, lix.debug.doc, lix.debug.man)
-- lix.dev (lix.dev.debug, lix.dev.dev, lix.dev.devdoc, lix.dev.doc, lix.dev.man)
-- lix.devdoc (lix.devdoc.debug, lix.devdoc.dev, lix.devdoc.devdoc, lix.devdoc.doc, lix.devdoc.man)
-- lix.doc (lix.doc.debug, lix.doc.dev, lix.doc.devdoc, lix.doc.doc, lix.doc.man)
-- lix.man (lix.man.debug, lix.man.dev, lix.man.devdoc, lix.man.doc, lix.man.man)
-- nix
-- nix.dev (nix.dev.dev, nix.dev.doc, nix.dev.man)
-- nix.doc (nix.doc.dev, nix.doc.doc, nix.doc.man)
-- nix.man (nix.man.dev, nix.man.doc, nix.man.man)
+- garnet
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- garnet
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- garnet
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- garnet
