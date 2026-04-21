@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sq: 0.48.12 -> 0.50.0
-Date: Tue, 21 Apr 2026 13:12:28 +0000
-Message-ID: <504531.merged.1776777148@nixpkgs.nixlore.dev>
-In-Reply-To: <504531@nixpkgs.nixlore.dev>
-References: <504531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kokkos: 5.0.2 -> 5.1.0
+Date: Tue, 21 Apr 2026 19:34:55 +0000
+Message-ID: <504514.merged.1776800095@nixpkgs.nixlore.dev>
+In-Reply-To: <504514@nixpkgs.nixlore.dev>
+References: <504514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504531
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504514
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 854160f28f5f286a2795a2a5c5350ec894fd4bd4.
+Merged into master as 7acacaae4516704ec99e75b4bae4a13429c40a2d.
