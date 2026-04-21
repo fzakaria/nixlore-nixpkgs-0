@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.py-opensonic: 8.1.3 -> 9.0.1
-Date: Tue, 21 Apr 2026 07:48:53 +0000
-Message-ID: <512009.patch.56de255da58c@nixpkgs.nixlore.dev>
-In-Reply-To: <512009@nixpkgs.nixlore.dev>
-References: <512009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gip: init at 0.7.1
+Date: Tue, 21 Apr 2026 07:50:14 +0000
+Message-ID: <511725.c4286814476@nixpkgs.nixlore.dev>
+In-Reply-To: <511725@nixpkgs.nixlore.dev>
+References: <511725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512009/commits/56de255da58cbccb10a08a27164563db6a3278db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511725#issuecomment-4286814476
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/py-opensonic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/py-opensonic/default.nix b/pkgs/development/python-modules/py-opensonic/default.nix
-index f67b8bfc7c02..4d48cc1435c9 100644
---- a/pkgs/development/python-modules/py-opensonic/default.nix
-+++ b/pkgs/development/python-modules/py-opensonic/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "py-opensonic";
--  version = "8.1.3";
-+  version = "9.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "khers";
-     repo = "py-opensonic";
-     tag = "v${version}";
--    hash = "sha256-p8vcH0rL2ebFzZCouIEJ1EZCJaxpjQeOUtQug3B88T8=";
-+    hash = "sha256-CkOAqeB9p6K3qFf7q/McyTpKte8w4sKo3fuBk6sx6ZE=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511725`
+Commit: `fbfc23da01acd397f380c5eff61c417c1d71eaa9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gip
