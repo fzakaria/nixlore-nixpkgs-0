@@ -1,46 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dokieli: 0-unstable-2026-04-13 -> 0-unstable-2026-04-20
-Date: Tue, 21 Apr 2026 03:30:53 +0000
-Message-ID: <511966.patch.5f088341936f@nixpkgs.nixlore.dev>
-In-Reply-To: <511966@nixpkgs.nixlore.dev>
-References: <511966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-duo: 8.67.0 -> 8.89.0
+Date: Tue, 21 Apr 2026 03:30:54 +0000
+Message-ID: <511943.c4285742982@nixpkgs.nixlore.dev>
+In-Reply-To: <511943@nixpkgs.nixlore.dev>
+References: <511943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511966/commits/5f088341936f331edb87c39558551430bf155fe2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511943#issuecomment-4285742982
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dokieli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@afontaine wants to merge this PR.
 
-diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
-index 2ad85464c592..bb4af11071fb 100644
---- a/pkgs/by-name/do/dokieli/package.nix
-+++ b/pkgs/by-name/do/dokieli/package.nix
-@@ -16,19 +16,19 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dokieli";
--  version = "0-unstable-2026-04-13";
-+  version = "0-unstable-2026-04-20";
- 
-   src = fetchFromGitHub {
-     owner = "dokieli";
-     repo = "dokieli";
--    rev = "6f574408bc914347c3ba27869e61225fabbe6272";
--    hash = "sha256-PSDsV5Gg+JT9qwMBiRkyv/ZiZY9qvqhRuKjEiPMuQDU=";
-+    rev = "01714c999c7b2390ae15f092ef5b7b4d6cc9c3e8";
-+    hash = "sha256-PRU4X3lVRnPvvVPzabJ/J2ly4eyFwCxSsKuL0yuRy2I=";
-   };
- 
-   missingHashes = ./missing-hashes.json;
-   offlineCache = yarn-berry.fetchYarnBerryDeps {
-     inherit (finalAttrs) src missingHashes;
--    hash = "sha256-bO3yEh+P8al/oXXjqNOMOpXc0ggc17Wc00WtahniilE=";
-+    hash = "sha256-3FyctNQ8pDvJ559SJvAJZjn49wptfB5Q5Takk51oqMQ=";
-   };
- 
-   buildPhase = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: afontaine is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: afontaine is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
