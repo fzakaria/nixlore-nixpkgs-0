@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "echozio" <echozio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ppx_mikmatch: 1.3 -> 1.4
-Date: Tue, 21 Apr 2026 20:11:35 +0000
-Message-ID: <512178.patch.29d74d07807e@nixpkgs.nixlore.dev>
-In-Reply-To: <512178@nixpkgs.nixlore.dev>
-References: <512178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ingress2gateway: 0.5.0 -> 1.0.0
+Date: Tue, 21 Apr 2026 20:11:39 +0000
+Message-ID: <512138.c4291472100@nixpkgs.nixlore.dev>
+In-Reply-To: <512138@nixpkgs.nixlore.dev>
+References: <512138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512178/commits/29d74d07807eb6aa3f9d0b8cadafca05ba2a01fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512138#issuecomment-4291472100
+X-GitHub-Login: echozio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ppx_mikmatch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/ppx_mikmatch/default.nix b/pkgs/development/ocaml-modules/ppx_mikmatch/default.nix
-index 2af11e5a6b9d..c77a609606dd 100644
---- a/pkgs/development/ocaml-modules/ppx_mikmatch/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_mikmatch/default.nix
-@@ -10,11 +10,11 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "ppx_mikmatch";
--  version = "1.3";
-+  version = "1.4";
-   src = fetchurl {
-     name = "ppx_mikmatch-${finalAttrs.version}.tar.gz";
-     url = "https://codeload.github.com/ahrefs/ppx_mikmatch/tar.gz/refs/tags/${finalAttrs.version}";
--    hash = "sha256-i97gSyutefbJbDZv/yjaeHfV1CU6j3RSaQ1oPjiz8hg=";
-+    hash = "sha256-KrtE3vyHM/Az6xXrniw9zwiCiqxAVUoTVRRwGSwDczI=";
-   };
- 
-   minimalOCamlVersion = "5.3";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512138`
+Commit: `8a6853bc7435515119f1edf29d37dd91d1f778c1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ingress2gateway
