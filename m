@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rafaelrc7" <contact@rafaelrc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] irpf: 2026-1.0 -> 2026-1.1
-Date: Tue, 21 Apr 2026 21:50:40 +0000
-Message-ID: <512204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] irpf: Remove unnecessary internal file version
+Date: Tue, 21 Apr 2026 21:50:41 +0000
+Message-ID: <512204.patch.23f5fd2f62fd@nixpkgs.nixlore.dev>
+In-Reply-To: <512204@nixpkgs.nixlore.dev>
+References: <512204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512204/commits/23f5fd2f62fd309fe080a9b3a0ec4370fba83127
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #511889.
+Starting in 2026, the upstream package started to include a version in
+the pgd-updater file name. At first I chose to track this version in an
+internal variable. However, I believe this is not necessary, and it is
+simple just to copy the file using a wildcard.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ae6d6010b45aa3c9957c688858c83924b2eead38)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512204
-base-commit: 0efb4ed2d668c791ac3cb511eed34ec0a5096cb5
+ pkgs/by-name/ir/irpf/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ir/irpf/package.nix b/pkgs/by-name/ir/irpf/package.nix
+index 9a3862f1d188..2a62d3245a62 100644
+--- a/pkgs/by-name/ir/irpf/package.nix
++++ b/pkgs/by-name/ir/irpf/package.nix
+@@ -14,9 +14,6 @@
+ let
+   # The officially recommended version is Java 17
+   java = jdk17;
+-
+-  # It's not clear yet if this version follows the app version, further updates will probably solve this question
+-  pgd-updater-version = "1.0.0";
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "irpf";
+@@ -59,7 +56,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     cp --no-preserve=mode -r help lib lib-modulos "$BASEDIR"
+ 
+-    install -Dm644 irpf.jar Leia-me.htm offline.png online.png pgd-updater-${pgd-updater-version}.jar "$BASEDIR"
++    install -Dm644 irpf.jar Leia-me.htm offline.png online.png pgd-updater-*.*.*.jar "$BASEDIR"
+ 
+     # make xdg-open overrideable at runtime
+     makeWrapper ${lib.getExe java} $out/bin/irpf \
