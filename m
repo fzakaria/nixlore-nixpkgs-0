@@ -1,29 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geph: 0.2.93 -> 0.2.99
-Date: Tue, 21 Apr 2026 09:52:03 +0000
-Message-ID: <512032.c4287567933@nixpkgs.nixlore.dev>
-In-Reply-To: <512032@nixpkgs.nixlore.dev>
-References: <512032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] p7zip{,-rar}: swap build with symlinks to _7zz{,-rar}
+Date: Tue, 21 Apr 2026 09:52:10 +0000
+Message-ID: <511832.c4287568511@nixpkgs.nixlore.dev>
+In-Reply-To: <511832@nixpkgs.nixlore.dev>
+References: <511832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512032#issuecomment-4287567933
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832#issuecomment-4287568511
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MCSeekeri wants to merge this PR.
+Ok, the biggest blocker here (at least for x86_64-linux) is `python314Packages.extractcode`
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: MCSeekeri is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: MCSeekeri is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I can't seem to get the tests to pass with 7zz even though the upstream updates to `scancode-plugins` suggest it can be used with 7zz.
+I wonder if other distros skip some of these tests or our 7zz needs adjustment.
