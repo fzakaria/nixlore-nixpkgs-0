@@ -1,15 +1,15 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.packages.linux_6_19.virtualbox
-Date: Tue, 21 Apr 2026 17:47:50 +0000
-Message-ID: <491434.c4290650100@nixpkgs.nixlore.dev>
-In-Reply-To: <491434@nixpkgs.nixlore.dev>
-References: <491434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elasticmq-server-bin: 1.6.15 -> 1.7.1
+Date: Tue, 21 Apr 2026 18:32:42 +0000
+Message-ID: <491063.merged.1776796362@nixpkgs.nixlore.dev>
+In-Reply-To: <491063@nixpkgs.nixlore.dev>
+References: <491063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491434#issuecomment-4290650100
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491063
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened #512148
+Merged into master as b468fcae0da70aab8d36d9ca0cc74bb076ac54a3.
