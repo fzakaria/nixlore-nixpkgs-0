@@ -1,50 +1,43 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] python3Packages.distributed: 2025.11.0 -> 2026.1.1
-Date: Tue, 21 Apr 2026 00:27:41 +0000
-Message-ID: <511923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.distributed: 2025.11.0 -> 2025.12.0
+Date: Tue, 21 Apr 2026 00:27:42 +0000
+Message-ID: <511923.patch.bd7e0cec163c@nixpkgs.nixlore.dev>
+In-Reply-To: <511923@nixpkgs.nixlore.dev>
+References: <511923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511923/commits/bd7e0cec163cf3786dc9b341735525ee183232ef
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports:
-* #470982
-* #481343 (fixes GHSA-c336-7962-wfj2)
+Diff: https://github.com/dask/distributed/compare/2025.11.0...2025.12.0
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/dask/distributed/releases/tag/2025.12.0
+(cherry picked from commit 017eda6f05e83a2662f11f80d566473ee769bbe1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/511923
-base-commit: 9aa33b918038204dbb538662e0f35f64d913a8ea
+ pkgs/development/python-modules/distributed/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
+index cb0bc96793e1..1e6a92692117 100644
+--- a/pkgs/development/python-modules/distributed/default.nix
++++ b/pkgs/development/python-modules/distributed/default.nix
+@@ -27,14 +27,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "distributed";
+-  version = "2025.11.0";
++  version = "2025.12.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "dask";
+     repo = "distributed";
+     tag = version;
+-    hash = "sha256-b6kVrRPGbPyss0Wl56qQFjZOznLH9Y3HQlEHo9d6X9I=";
++    hash = "sha256-srFYbAdlnxpxhSVFqd1geOBoD7bbpLNSlAUWNtefokM=";
+   };
+ 
+   build-system = [
