@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] similarity: 0.3.1 -> 0.5.0
-Date: Tue, 21 Apr 2026 12:06:54 +0000
-Message-ID: <511140.merged.1776773214@nixpkgs.nixlore.dev>
-In-Reply-To: <511140@nixpkgs.nixlore.dev>
-References: <511140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper: fix cross
+Date: Tue, 21 Apr 2026 12:20:36 +0000
+Message-ID: <511549.c4288469093@nixpkgs.nixlore.dev>
+In-Reply-To: <511549@nixpkgs.nixlore.dev>
+References: <511549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511140
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511549#issuecomment-4288469093
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5758d142d154738ed74cb5d718880452f61f5e38.
+> hi!
+> 
+> can this be upstreamed?
+
+https://github.com/Klipper3d/klipper/pull/7254
+
+I don't expect that to be merged any time soon, so I suggest we merge this and keep track.
