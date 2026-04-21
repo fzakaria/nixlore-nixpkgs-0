@@ -1,31 +1,28 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] valgrind: remove pname substitution
-Date: Tue, 21 Apr 2026 21:09:19 +0000
-Message-ID: <512194.patch.b54e4a6c055f@nixpkgs.nixlore.dev>
-In-Reply-To: <512194@nixpkgs.nixlore.dev>
-References: <512194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: set meta.{position,license,teams,identifiers.cpeParts}
+Date: Tue, 21 Apr 2026 21:10:11 +0000
+Message-ID: <512181.rc3120324140@nixpkgs.nixlore.dev>
+In-Reply-To: <512181.rc3120254125@nixpkgs.nixlore.dev>
+References: <512181@nixpkgs.nixlore.dev> <512181.rc3120254125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512194/commits/b54e4a6c055fcc26b8e22d76adf41e344b3aec06
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512181#discussion_r3120324140
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/valgrind/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+> @@ -162,10 +162,15 @@ let
+> [...]
+>  
+> -      meta = {
+> -        description = "The default build environment for Unix packages in Nixpkgs";
+> -        platforms = lib.platforms.all;
+> -      };
+> +      meta =
+> +        let
+> +          pos = builtins.unsafeGetAttrPos "pname" stdenv;
 
-diff --git a/pkgs/by-name/va/valgrind/package.nix b/pkgs/by-name/va/valgrind/package.nix
-index caf76027d8ee..62e1d381fd79 100644
---- a/pkgs/by-name/va/valgrind/package.nix
-+++ b/pkgs/by-name/va/valgrind/package.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   version = "3.27.0";
- 
-   src = fetchurl {
--    url = "https://sourceware.org/pub/${pname}/${pname}-${version}.tar.bz2";
-+    url = "https://sourceware.org/pub/valgrind/valgrind-${version}.tar.bz2";
-     hash = "sha256-W1k33oJX7o9RaY6nG5cRrc6YBhqgfapKaF78OvkhW+8=";
-   };
- 
+Oh wait currently it `pkgs/stdenv/generic/default.nix:107`, why is that not doing it for `name`? :thinking: 
+Line 107 is `inherit name pname version;`
