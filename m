@@ -1,34 +1,34 @@
-From: "Louis Orleans" <louis@orleans.io>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ha-mcp: make updateScript ignore prereleases
-Date: Tue, 21 Apr 2026 20:54:02 +0000
-Message-ID: <512190.patch.c17d1cf3fa1d@nixpkgs.nixlore.dev>
-In-Reply-To: <512190@nixpkgs.nixlore.dev>
-References: <512190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: set meta.{position,license,teams,identifiers.cpeParts}
+Date: Tue, 21 Apr 2026 20:54:46 +0000
+Message-ID: <512181.rc3120254125@nixpkgs.nixlore.dev>
+In-Reply-To: <512181.patch.d6a6df6661ac@nixpkgs.nixlore.dev>
+References: <512181@nixpkgs.nixlore.dev> <512181.patch.d6a6df6661ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512190/commits/c17d1cf3fa1d3e3f8f1dc6ef6fa71e4af20110f3
-X-GitHub-Login: dudeofawesome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512181#discussion_r3120254125
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/ha-mcp/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+> @@ -162,10 +162,15 @@ let
+> [...]
+>  
+> -      meta = {
+> -        description = "The default build environment for Unix packages in Nixpkgs";
+> -        platforms = lib.platforms.all;
+> -      };
+> +      meta =
+> +        let
+> +          pos = builtins.unsafeGetAttrPos "pname" stdenv;
 
-diff --git a/pkgs/by-name/ha/ha-mcp/package.nix b/pkgs/by-name/ha/ha-mcp/package.nix
-index a70f3b510f09..95b838a89815 100644
---- a/pkgs/by-name/ha/ha-mcp/package.nix
-+++ b/pkgs/by-name/ha/ha-mcp/package.nix
-@@ -39,7 +39,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   doCheck = false;
- 
-   passthru.updateScript = nix-update-script {
--    extraArgs = [ "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$" ];
-+    extraArgs = [
-+      "--version=stable"
-+      "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$"
-+    ];
-   };
- 
-   pythonImportsCheck = [ "ha_mcp" ];
+```suggestion
+          pos = builtins.unsafeGetAttrPos "name" argsStdenv;
+```
+
+If you make this change, you can get something like this from `stdenv.meta.position`:
+```
+/nix/store/kw59wh8rb65wm34mc38v49cyffsp8xbb-source/pkgs/stdenv/linux/default.nix:704
+```
