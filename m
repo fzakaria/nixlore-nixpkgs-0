@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildbox: 1.4.0 -> 1.4.4
-Date: Tue, 21 Apr 2026 16:04:56 +0000
-Message-ID: <512130.patch.1db28486453c@nixpkgs.nixlore.dev>
-In-Reply-To: <512130@nixpkgs.nixlore.dev>
-References: <512130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgmq: 1.11.0 -> 1.11.1
+Date: Tue, 21 Apr 2026 16:07:20 +0000
+Message-ID: <512069.merged.1776787640@nixpkgs.nixlore.dev>
+In-Reply-To: <512069@nixpkgs.nixlore.dev>
+References: <512069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512130/commits/1db28486453ce4091f96303bdfda5cc4b0edae84
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512069
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 59d08226c8abb8728d62692fd8a55817f8d50f88)
----
- pkgs/by-name/bu/buildbox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bu/buildbox/package.nix b/pkgs/by-name/bu/buildbox/package.nix
-index cd9ef119ae58..94d57da92c98 100644
---- a/pkgs/by-name/bu/buildbox/package.nix
-+++ b/pkgs/by-name/bu/buildbox/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "buildbox";
--  version = "1.4.0";
-+  version = "1.4.4";
- 
-   src = fetchFromGitLab {
-     owner = "BuildGrid";
-     repo = "buildbox/buildbox";
-     tag = finalAttrs.version;
--    hash = "sha256-yZux8uXjv9kQPGGL+y0p+1pURauFHhLpCAfjvOVMGmg=";
-+    hash = "sha256-QVaREzIkFl/4S8gaDyhkTS5wPL5GpzKlJL70UvqsvU4=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as cbe367fdc78392eaf23824060a82f770f03dce17.
