@@ -1,41 +1,15 @@
-From: "rafaelrc7" <contact@rafaelrc.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] irpf: 2026-1.0 -> 2026-1.1
-Date: Tue, 21 Apr 2026 21:50:42 +0000
-Message-ID: <512204.patch.0a33ee463e5b@nixpkgs.nixlore.dev>
-In-Reply-To: <512204@nixpkgs.nixlore.dev>
-References: <512204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame2003-plus: 0-unstable-2026-04-08 -> 0-unstable-2026-04-14
+Date: Tue, 21 Apr 2026 21:51:12 +0000
+Message-ID: <512197.merged.1776808272@nixpkgs.nixlore.dev>
+In-Reply-To: <512197@nixpkgs.nixlore.dev>
+References: <512197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512204/commits/0a33ee463e5bc867ddadc51f0505154b7ec8efb8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512197
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 23067e84274cd3c16d9b4a5c9bb69ce5fed8fcf0)
----
- pkgs/by-name/ir/irpf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ir/irpf/package.nix b/pkgs/by-name/ir/irpf/package.nix
-index 2a62d3245a62..e76ea4fc4e66 100644
---- a/pkgs/by-name/ir/irpf/package.nix
-+++ b/pkgs/by-name/ir/irpf/package.nix
-@@ -17,7 +17,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "irpf";
--  version = "2026-1.0";
-+  version = "2026-1.1";
- 
-   # https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf
-   # Para outros sistemas operacionais -> Multi
-@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     in
-     fetchzip {
-       url = "https://downloadirpf.receita.fazenda.gov.br/irpf/${year}/irpf/arquivos/IRPF${finalAttrs.version}.zip";
--      hash = "sha256-hePdoDbFPOMjdSzsJqZWyFhHX138bMuocwCNpdOEkKA=";
-+      hash = "sha256-/UB8mWB3yaT+mDa3mqGm2ULqDdNcmQu+cHKNdKQa/ug=";
-     };
- 
-   nativeBuildInputs = [
+Merged into master as 054d6f5fc8ef1dd86a1e7d4ea35cebbef76b4698.
