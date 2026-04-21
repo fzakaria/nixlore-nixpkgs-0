@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlantis: add tebriel as maintainer
-Date: Tue, 21 Apr 2026 20:22:11 +0000
-Message-ID: <512149.merged.1776802931@nixpkgs.nixlore.dev>
-In-Reply-To: <512149@nixpkgs.nixlore.dev>
-References: <512149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hdate: 1.1.2 -> 1.2.1
+Date: Tue, 21 Apr 2026 20:23:13 +0000
+Message-ID: <512163.r4150568029@nixpkgs.nixlore.dev>
+In-Reply-To: <512163@nixpkgs.nixlore.dev>
+References: <512163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512149
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512163#pullrequestreview-4150568029
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32f8da118677fcf5a969c57ce37e27844197b5ac.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
