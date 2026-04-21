@@ -1,33 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.vue.volar: 3.2.6 -> 3.2.7
-Date: Tue, 21 Apr 2026 19:35:31 +0000
-Message-ID: <512171.patch.9f00f21f624a@nixpkgs.nixlore.dev>
-In-Reply-To: <512171@nixpkgs.nixlore.dev>
-References: <512171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 1.41.8 -> 2.2.3
+Date: Tue, 21 Apr 2026 19:37:59 +0000
+Message-ID: <512120.rc3119896455@nixpkgs.nixlore.dev>
+In-Reply-To: <512120.rc3119862873@nixpkgs.nixlore.dev>
+References: <512120@nixpkgs.nixlore.dev> <512120.rc3119862873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512171/commits/9f00f21f624a1d41adb3eca2486f256863063451
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512120#discussion_r3119896455
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+> @@ -137,6 +137,8 @@
+>  
+>  - `lima` has been updated from `1.x` to `2.x`. This major update includes several breaking changes, such as `/tmp/lima` no longer being mounted by default.
+>  
+> +- moon has been updated to `2.x` and needs manual migration. See the [migration guide](https://moonrepo.dev/docs/migrate/2.0) for instructions.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 55013a467a21..d1ec1006d524 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5196,8 +5196,8 @@ let
-         mktplcRef = {
-           name = "volar";
-           publisher = "Vue";
--          version = "3.2.6";
--          hash = "sha256-1R5N3JjJUZ/KPYXGq/VOzbMmQj1fzrK9HrAjA8Ja2a4=";
-+          version = "3.2.7";
-+          hash = "sha256-KLPb4XTm1lD44D4ajdH1Gr0J0JaN5TpaGp+bCpSuo3U=";
-         };
-         meta = {
-           changelog = "https://github.com/vuejs/language-tools/blob/master/CHANGELOG.md";
+done. ignore the one messed up force push
