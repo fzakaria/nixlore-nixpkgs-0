@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/atuin: add system-wide atuin program option
-Date: Tue, 21 Apr 2026 18:44:49 +0000
-Message-ID: <498887.c4290986106@nixpkgs.nixlore.dev>
-In-Reply-To: <498887@nixpkgs.nixlore.dev>
-References: <498887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apitrace: 13.0 -> 14.0
+Date: Tue, 21 Apr 2026 20:27:09 +0000
+Message-ID: <498567.merged.1776803229@nixpkgs.nixlore.dev>
+In-Reply-To: <498567@nixpkgs.nixlore.dev>
+References: <498567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498887#issuecomment-4290986106
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498567
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bittner There's an annying merge conflict in the release notes now. Could you resolve that? Otherwise LGTM!
+Merged into master as 4f5cf190ba86bd77315de5c84e7682fbabc6955d.
