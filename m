@@ -1,15 +1,15 @@
-From: "kdeldycke" <kdeldycke@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] meta-package-manager: init at 8.3.1
-Date: Tue, 21 Apr 2026 14:17:22 +0000
-Message-ID: <506145.c4289251050@nixpkgs.nixlore.dev>
-In-Reply-To: <506145@nixpkgs.nixlore.dev>
-References: <506145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libisofs: 1.5.6.pl01 -> 1.5.8
+Date: Tue, 21 Apr 2026 19:26:25 +0000
+Message-ID: <506298.merged.1776799585@nixpkgs.nixlore.dev>
+In-Reply-To: <506298@nixpkgs.nixlore.dev>
+References: <506298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506145#issuecomment-4289251050
-X-GitHub-Login: kdeldycke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506298
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All workflows passes, this PR is ready to be merged.
+Merged into master as 8e6f1de529dbf406f930870507d21201e626b3ba.
