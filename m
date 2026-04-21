@@ -1,38 +1,33 @@
-From: "mfukuba" <mfukuba@users.noreply.github.com>
+From: "mfukuba" <12195032+mfukuba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruby_4_0: 4.0.2 -> 4.0.3
-Date: Tue, 21 Apr 2026 13:14:40 +0000
-Message-ID: <512089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby_4_0: 4.0.2 -> 4.0.3
+Date: Tue, 21 Apr 2026 13:14:41 +0000
+Message-ID: <512089.patch.5e41e0c46890@nixpkgs.nixlore.dev>
+In-Reply-To: <512089@nixpkgs.nixlore.dev>
+References: <512089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512089/commits/5e41e0c468903562cb53b1b7b3e62e29734b72f8
 X-GitHub-Login: mfukuba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Ruby 4.0 to 4.0.3.
-Release notes: https://github.com/ruby/ruby/releases/tag/v4.0.3
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests
-  - [ ] Package tests
-  - [ ] lib/tests
-- [ ] Ran `nixpkgs-review`
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits CONTRIBUTING.md and relevant READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512089
-base-commit: 5360d47a693db128a1f092d2a9c12083a08ba4bc
+ pkgs/development/interpreters/ruby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 6f90732dc92c..78fd663df99f 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -407,8 +407,8 @@ in
+   };
+ 
+   ruby_4_0 = generic {
+-    version = rubyVersion "4" "0" "2" "";
+-    hash = "sha256-UVArJrULaN9JYzNspB42jN6SySj6+RZU3kxMF5H4Kqw=";
++    version = rubyVersion "4" "0" "3" "";
++    hash = "sha256-d5ZKzDcNXIN1uVAuW6bBPAPvkaueufUhyE+0K5yaaw8=";
+     cargoHash = "sha256-z7NwWc4TaR042hNx0xgRkh/BQEpEJtE53cfrN0qNiE0=";
+   };
+ 
