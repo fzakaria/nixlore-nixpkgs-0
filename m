@@ -1,60 +1,402 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] iptables{,-legacy}: migrate to by-name
-Date: Tue, 21 Apr 2026 16:03:56 +0000
-Message-ID: <512129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] iptables: migrate to by-name
+Date: Tue, 21 Apr 2026 16:03:57 +0000
+Message-ID: <512129.patch.e126b73d5230@nixpkgs.nixlore.dev>
+In-Reply-To: <512129@nixpkgs.nixlore.dev>
+References: <512129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512129/commits/e126b73d5230dd241a0a6e371dfe7b3118eea25a
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request refactors the packaging of `iptables` and introduces a dedicated `iptables-legacy` package with clearer handling of the `nftablesCompat` option. The changes improve maintainability by relocating and simplifying package definitions.
-
-**Refactoring and package relocation:**
-
-* Moved the `iptables` package definition from `pkgs/os-specific/linux/iptables/default.nix` to `pkgs/by-name/ip/iptables/package.nix`, updating the file to use a more standard derivation style and modernizing the `src` attribute to use the `hash` field.
-
-**Introduction of `iptables-legacy` and package override improvements:**
-
-* Added a new `pkgs/by-name/ip/iptables-legacy/package.nix` that creates an `iptables-legacy` package by overriding the standard `iptables` package with `nftablesCompat = false`, and ensures no redundant arguments are passed.
-
-**Cleanup and simplification in package set:**
-
-* Removed the old references to `iptables` and `iptables-legacy` from `pkgs/top-level/all-packages.nix`, reflecting the new package locations and definitions.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512129
-base-commit: fb3ab0ee64cd9b813095e60808b49f344a7791c7
+ pkgs/by-name/ip/iptables/package.nix        | 178 ++++++++++++++++++++
+ pkgs/os-specific/linux/iptables/default.nix | 178 --------------------
+ pkgs/top-level/all-packages.nix             |   1 -
+ 3 files changed, 178 insertions(+), 179 deletions(-)
+ create mode 100644 pkgs/by-name/ip/iptables/package.nix
+ delete mode 100644 pkgs/os-specific/linux/iptables/default.nix
+
+diff --git a/pkgs/by-name/ip/iptables/package.nix b/pkgs/by-name/ip/iptables/package.nix
+new file mode 100644
+index 000000000000..701f906db213
+--- /dev/null
++++ b/pkgs/by-name/ip/iptables/package.nix
+@@ -0,0 +1,178 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoreconfHook,
++  pkg-config,
++  pruneLibtoolFiles,
++  flex,
++  bison,
++  libmnl,
++  libnetfilter_conntrack,
++  libnfnetlink,
++  libnftnl,
++  libpcap,
++  bash,
++  bashNonInteractive,
++  nftablesCompat ? true,
++  gitUpdater,
++
++  # For tests
++  vmTools,
++  python3,
++  util-linux,
++  nftables,
++  strace,
++  iana-etc,
++  shadow,
++  iproute2,
++  iputils,
++}:
++
++let
++  version = "1.8.13";
++  pname = "iptables";
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  inherit pname version;
++
++  __structuredAttrs = true;
++
++  src = fetchurl {
++    url = "https://www.netfilter.org/projects/${pname}/files/${pname}-${version}.tar.xz";
++    sha256 = "GvzTPano+ROs5qISZ4gWLiB+JvXV4pxlc8Dlgf/Fi5k=";
++  };
++
++  outputs = [
++    "out"
++    "lib"
++    "dev"
++    "man"
++  ];
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    pruneLibtoolFiles
++    flex
++    bison
++  ];
++
++  buildInputs = [
++    libmnl
++    libnetfilter_conntrack
++    libnfnetlink
++    libnftnl
++    libpcap
++    bash
++  ];
++
++  configureFlags = [
++    "--enable-bpf-compiler"
++    "--enable-devel"
++    "--enable-libipq"
++    "--enable-nfsynproxy"
++    "--enable-shared"
++  ]
++  ++ lib.optional (!nftablesCompat) "--disable-nftables";
++
++  enableParallelBuilding = true;
++
++  postInstall = lib.optionalString nftablesCompat ''
++    rm $out/sbin/{iptables,iptables-restore,iptables-save,ip6tables,ip6tables-restore,ip6tables-save}
++    ln -sv xtables-nft-multi $out/bin/iptables
++    ln -sv xtables-nft-multi $out/bin/iptables-restore
++    ln -sv xtables-nft-multi $out/bin/iptables-save
++    ln -sv xtables-nft-multi $out/bin/ip6tables
++    ln -sv xtables-nft-multi $out/bin/ip6tables-restore
++    ln -sv xtables-nft-multi $out/bin/ip6tables-save
++  '';
++
++  outputChecks.lib.disallowedRequisites = [
++    bash
++    bashNonInteractive
++  ];
++
++  passthru = {
++    updateScript = gitUpdater {
++      url = "https://git.netfilter.org/iptables";
++      rev-prefix = "v";
++    };
++
++    # Tests are run in a VM because they require access to the kernel (to modify rule chains)
++    tests.withCheck = vmTools.runInLinuxVM (
++      finalAttrs.finalPackage.overrideAttrs (_: {
++        memSize = 4096;
++        nativeCheckInputs = [
++          python3
++          util-linux
++          nftables
++          strace
++          iana-etc
++          shadow
++          iproute2
++          iputils
++        ];
++
++        doCheck = true;
++
++        preCheck = ''
++          # Tests require /etc/{ethertypes,protocols,services}
++          cp etc/ethertypes /etc/ethertypes
++          ln -s ${iana-etc}/protocols /etc/protocols
++          ln -s ${iana-etc}/services /etc/services
++
++          # Some tests specifically require a root group with GID 0
++          groupadd -g 0 root
++
++          # Set up for "unprivileged" test (it tries to runuser -u nobody)
++          groupadd -g 1000 nogroup
++          useradd nobody -u 1000 -g nogroup -d /var/empty
++          mkdir -p /etc/pam.d
++          echo 'auth sufficient pam_permit.so' >> /etc/pam.d/runuser
++          echo 'account required pam_permit.so' >> /etc/pam.d/runuser
++          echo 'password required pam_permit.so' >> /etc/pam.d/runuser
++          echo 'session required pam_permit.so' >> /etc/pam.d/runuser
++
++          # /etc/protocols has an entry for 141/wesp now, which makes three tests fail. Fix the expected output
++          # TODO(balsoft): see if this should be upstreamed
++          sed -i -e 's/protocol 141/protocol wesp/' -e 's/l4proto 141/l4proto wesp/' -e 's/!= 141/!= wesp/' extensions/generic.txlate
++          # Not sure what causes these failures. Just disable the tests for now.
++          # FIXME(balsoft): see if this is fixed in a future release
++          sed -i -e '/^monitorcheck \w*tables -X [^ ]*$/d' iptables/tests/shell/testcases/nft-only/0012-xtables-monitor_0
++
++          ${lib.optionalString (stdenv.system == "aarch64-linux") ''
++            # All SECMARK-related tests fail on aarch64 for some reason
++            rm extensions/*SECMARK.t
++          ''}
++
++          patchShebangs xlate-test.py iptables-test.py iptables/tests
++        '';
++
++        # Save some resources by not installing anything
++        outputs = [ "out" ];
++        postCheck = ''
++          touch "$out"
++        '';
++
++        dontInstall = true;
++        dontFixup = true;
++      })
++    );
++  };
++
++  meta = {
++    description = "Program to configure the Linux IP packet filtering ruleset";
++    homepage = "https://www.netfilter.org/projects/iptables/index.html";
++    platforms = lib.platforms.linux;
++    mainProgram = "iptables";
++    maintainers = with lib.maintainers; [ fpletz ];
++    teams = [ lib.teams.security-review ];
++    license = lib.licenses.gpl2Plus;
++    downloadPage = "https://www.netfilter.org/projects/iptables/files/";
++    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "netfilter" finalAttrs.version;
++  };
++})
+diff --git a/pkgs/os-specific/linux/iptables/default.nix b/pkgs/os-specific/linux/iptables/default.nix
+deleted file mode 100644
+index 701f906db213..000000000000
+--- a/pkgs/os-specific/linux/iptables/default.nix
++++ /dev/null
+@@ -1,178 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  autoreconfHook,
+-  pkg-config,
+-  pruneLibtoolFiles,
+-  flex,
+-  bison,
+-  libmnl,
+-  libnetfilter_conntrack,
+-  libnfnetlink,
+-  libnftnl,
+-  libpcap,
+-  bash,
+-  bashNonInteractive,
+-  nftablesCompat ? true,
+-  gitUpdater,
+-
+-  # For tests
+-  vmTools,
+-  python3,
+-  util-linux,
+-  nftables,
+-  strace,
+-  iana-etc,
+-  shadow,
+-  iproute2,
+-  iputils,
+-}:
+-
+-let
+-  version = "1.8.13";
+-  pname = "iptables";
+-in
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  inherit pname version;
+-
+-  __structuredAttrs = true;
+-
+-  src = fetchurl {
+-    url = "https://www.netfilter.org/projects/${pname}/files/${pname}-${version}.tar.xz";
+-    sha256 = "GvzTPano+ROs5qISZ4gWLiB+JvXV4pxlc8Dlgf/Fi5k=";
+-  };
+-
+-  outputs = [
+-    "out"
+-    "lib"
+-    "dev"
+-    "man"
+-  ];
+-
+-  strictDeps = true;
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-    pruneLibtoolFiles
+-    flex
+-    bison
+-  ];
+-
+-  buildInputs = [
+-    libmnl
+-    libnetfilter_conntrack
+-    libnfnetlink
+-    libnftnl
+-    libpcap
+-    bash
+-  ];
+-
+-  configureFlags = [
+-    "--enable-bpf-compiler"
+-    "--enable-devel"
+-    "--enable-libipq"
+-    "--enable-nfsynproxy"
+-    "--enable-shared"
+-  ]
+-  ++ lib.optional (!nftablesCompat) "--disable-nftables";
+-
+-  enableParallelBuilding = true;
+-
+-  postInstall = lib.optionalString nftablesCompat ''
+-    rm $out/sbin/{iptables,iptables-restore,iptables-save,ip6tables,ip6tables-restore,ip6tables-save}
+-    ln -sv xtables-nft-multi $out/bin/iptables
+-    ln -sv xtables-nft-multi $out/bin/iptables-restore
+-    ln -sv xtables-nft-multi $out/bin/iptables-save
+-    ln -sv xtables-nft-multi $out/bin/ip6tables
+-    ln -sv xtables-nft-multi $out/bin/ip6tables-restore
+-    ln -sv xtables-nft-multi $out/bin/ip6tables-save
+-  '';
+-
+-  outputChecks.lib.disallowedRequisites = [
+-    bash
+-    bashNonInteractive
+-  ];
+-
+-  passthru = {
+-    updateScript = gitUpdater {
+-      url = "https://git.netfilter.org/iptables";
+-      rev-prefix = "v";
+-    };
+-
+-    # Tests are run in a VM because they require access to the kernel (to modify rule chains)
+-    tests.withCheck = vmTools.runInLinuxVM (
+-      finalAttrs.finalPackage.overrideAttrs (_: {
+-        memSize = 4096;
+-        nativeCheckInputs = [
+-          python3
+-          util-linux
+-          nftables
+-          strace
+-          iana-etc
+-          shadow
+-          iproute2
+-          iputils
+-        ];
+-
+-        doCheck = true;
+-
+-        preCheck = ''
+-          # Tests require /etc/{ethertypes,protocols,services}
+-          cp etc/ethertypes /etc/ethertypes
+-          ln -s ${iana-etc}/protocols /etc/protocols
+-          ln -s ${iana-etc}/services /etc/services
+-
+-          # Some tests specifically require a root group with GID 0
+-          groupadd -g 0 root
+-
+-          # Set up for "unprivileged" test (it tries to runuser -u nobody)
+-          groupadd -g 1000 nogroup
+-          useradd nobody -u 1000 -g nogroup -d /var/empty
+-          mkdir -p /etc/pam.d
+-          echo 'auth sufficient pam_permit.so' >> /etc/pam.d/runuser
+-          echo 'account required pam_permit.so' >> /etc/pam.d/runuser
+-          echo 'password required pam_permit.so' >> /etc/pam.d/runuser
+-          echo 'session required pam_permit.so' >> /etc/pam.d/runuser
+-
+-          # /etc/protocols has an entry for 141/wesp now, which makes three tests fail. Fix the expected output
+-          # TODO(balsoft): see if this should be upstreamed
+-          sed -i -e 's/protocol 141/protocol wesp/' -e 's/l4proto 141/l4proto wesp/' -e 's/!= 141/!= wesp/' extensions/generic.txlate
+-          # Not sure what causes these failures. Just disable the tests for now.
+-          # FIXME(balsoft): see if this is fixed in a future release
+-          sed -i -e '/^monitorcheck \w*tables -X [^ ]*$/d' iptables/tests/shell/testcases/nft-only/0012-xtables-monitor_0
+-
+-          ${lib.optionalString (stdenv.system == "aarch64-linux") ''
+-            # All SECMARK-related tests fail on aarch64 for some reason
+-            rm extensions/*SECMARK.t
+-          ''}
+-
+-          patchShebangs xlate-test.py iptables-test.py iptables/tests
+-        '';
+-
+-        # Save some resources by not installing anything
+-        outputs = [ "out" ];
+-        postCheck = ''
+-          touch "$out"
+-        '';
+-
+-        dontInstall = true;
+-        dontFixup = true;
+-      })
+-    );
+-  };
+-
+-  meta = {
+-    description = "Program to configure the Linux IP packet filtering ruleset";
+-    homepage = "https://www.netfilter.org/projects/iptables/index.html";
+-    platforms = lib.platforms.linux;
+-    mainProgram = "iptables";
+-    maintainers = with lib.maintainers; [ fpletz ];
+-    teams = [ lib.teams.security-review ];
+-    license = lib.licenses.gpl2Plus;
+-    downloadPage = "https://www.netfilter.org/projects/iptables/files/";
+-    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "netfilter" finalAttrs.version;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b9d5402e0aee..e407596263d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8444,7 +8444,6 @@ with pkgs;
+   iputils = hiPrio (callPackage ../os-specific/linux/iputils { });
+   # hiPrio for collisions with inetutils (ping)
+ 
+-  iptables = callPackage ../os-specific/linux/iptables { };
+   iptables-legacy = callPackage ../os-specific/linux/iptables { nftablesCompat = false; };
+   iptables-nftables-compat = iptables;
+ 
