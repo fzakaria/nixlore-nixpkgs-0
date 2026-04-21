@@ -1,61 +1,61 @@
-From: "ChaoticLeah" <ChaoticLeah@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_vintagestory_1.21.7_=E2=86=92_1.22.0?=
-Date: Tue, 21 Apr 2026 19:18:32 +0000
-Message-ID: <512165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {hister,nixos/hister,nixosTests.hister}: init at 0.17.0
+Date: Tue, 21 Apr 2026 19:18:54 +0000
+Message-ID: <512162.c4291184006@nixpkgs.nixlore.dev>
+In-Reply-To: <512162@nixpkgs.nixlore.dev>
+References: <512162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512165
-X-GitHub-Login: ChaoticLeah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512162#issuecomment-4291184006
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 512162`
+Commit: [`aa656640e242d1d39b55b255a97f36882cd0ae74`](https://github.com/NixOS/nixpkgs/commit/aa656640e242d1d39b55b255a97f36882cd0ae74) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aa656640e242d1d39b55b255a97f36882cd0ae74..pull/512162/head))
+Merge: [`8d6bbd88791842dc1f54419e65b8b3ac4c48eae8`](https://github.com/NixOS/nixpkgs/commit/8d6bbd88791842dc1f54419e65b8b3ac4c48eae8)
 
-vintagestory
-
-### Upstream version
-
-1.22.0
-
-### Nixpkgs version
-
-1.21.7
-
-### Changelog
-
-https://www.vintagestory.at/blog.html/news/1220-fishing-mechanisms-metalworking-and-more-r441/
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-
+Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/24741485909
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-@Artturin @GiggleSquid @niraethm @dtomvan 
+  :fast_forward: 2 packages blacklisted:
 
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
-### I assert that this issue is relevant for Nixpkgs
+  :white_check_mark: 1 package built:
 
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- hister
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/512165
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- hister
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- hister
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- hister
