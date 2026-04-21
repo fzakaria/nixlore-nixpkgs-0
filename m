@@ -1,40 +1,53 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {linuxPackages.,}drbd: migrate to by-name, modernize derivation
-Date: Tue, 21 Apr 2026 14:37:23 +0000
-Message-ID: <512105.c4289398196@nixpkgs.nixlore.dev>
-In-Reply-To: <512105@nixpkgs.nixlore.dev>
-References: <512105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/acme: fix incorrectly using mkRenamedOptionModule in submodule
+Date: Tue, 21 Apr 2026 14:38:03 +0000
+Message-ID: <512107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512105#issuecomment-4289398196
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512107
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Per https://github.com/NixOS/nixpkgs/issues/96006, this does not work as expected.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+The warning trace will be emitted regardless of whether the option is
+set, rendering it pointless. It does not work at the top-level either
+(i.e. as `"security" "acme" "defaults" "credentialsFile"`), As such,
+remove it entirely.
 
-Command: `nixpkgs-review pr 512105`
-Commit: [`11fc6d6ff931aa5574ede05afbeba607b9b05976`](https://github.com/NixOS/nixpkgs/commit/11fc6d6ff931aa5574ede05afbeba607b9b05976) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11fc6d6ff931aa5574ede05afbeba607b9b05976..pull/512105/head))
-Merge: [`5e79b8b8a27999b7c4f4af524baf1b4cb7493684`](https://github.com/NixOS/nixpkgs/commit/5e79b8b8a27999b7c4f4af524baf1b4cb7493684)
+## Things done
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24728297209
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/512107
+base-commit: 48f3c768d1b3fdeab4f3a9a57f6e34724334a34c
