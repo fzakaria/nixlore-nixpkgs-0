@@ -1,15 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinact: 3.8.0 -> 3.9.0
-Date: Tue, 21 Apr 2026 18:29:25 +0000
-Message-ID: <512153.c4290890888@nixpkgs.nixlore.dev>
-In-Reply-To: <512153@nixpkgs.nixlore.dev>
-References: <512153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper: fix cross runtime behavior
+Date: Tue, 21 Apr 2026 18:31:38 +0000
+Message-ID: <512114.c4290906556@nixpkgs.nixlore.dev>
+In-Reply-To: <512114@nixpkgs.nixlore.dev>
+References: <512114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512153#issuecomment-4290890888
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512114#issuecomment-4290906556
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@cab404 ah the prePatch was not conditional, but it is now, I've also put the check into a variable so it's easier to read
+
+`isCross = (stdenv.hostPlatform != stdenv.buildPlatform);`
