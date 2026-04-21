@@ -1,15 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "MartenBE" <MartenBE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roblox: init at 0.717.0.7170982
-Date: Tue, 21 Apr 2026 13:23:32 +0000
-Message-ID: <491420.c4288865869@nixpkgs.nixlore.dev>
-In-Reply-To: <491420@nixpkgs.nixlore.dev>
-References: <491420@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_6_19.virtualbox
+Date: Tue, 21 Apr 2026 16:13:18 +0000
+Message-ID: <491434.c4290081380@nixpkgs.nixlore.dev>
+In-Reply-To: <491434@nixpkgs.nixlore.dev>
+References: <491434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491420#issuecomment-4288865869
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491434#issuecomment-4290081380
+X-GitHub-Login: MartenBE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was getting a hash-missmatch on `x86_64-darwin` after having replaced that hash with the correct one, the application launched without any issues (I'm stuck on a white screen right now, might be an issue of my setup though).
+VirtualBox 7.2.8 is out, which should address this issue:
+
+https://github.com/VirtualBox/virtualbox/issues/467#issuecomment-4289400927
