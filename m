@@ -1,33 +1,29 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --elevate={sudo,run0} and polkit-stdin-agent
-Date: Tue, 21 Apr 2026 15:51:30 +0000
-Message-ID: <512018.rc3118708390@nixpkgs.nixlore.dev>
-In-Reply-To: <512018.rc3116567677@nixpkgs.nixlore.dev>
-References: <512018@nixpkgs.nixlore.dev> <512018.rc3116567677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbox: 1.4.0 -> 1.4.4
+Date: Tue, 21 Apr 2026 15:55:50 +0000
+Message-ID: <511960.c4289968402@nixpkgs.nixlore.dev>
+In-Reply-To: <511960@nixpkgs.nixlore.dev>
+References: <511960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512018#discussion_r3118708390
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511960#issuecomment-4289968402
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py
-> @@ -8,3 +8,9 @@
-> [...]
->  # `False` or `!= "false"` if the default is `True`
->  WITH_SHELL_FILES: Final[bool] = "@withShellFiles@" == "true"
-> +# Absolute path so the store path is referenced directly on remote hosts
-> +# (which have it via the nixos-rebuild closure) instead of relying on PATH.
-> +# Falls back to the bare name for standalone `python -m nixos_rebuild` runs.
-> +POLKIT_STDIN_AGENT: Final[str] = (
-> +    p if not (p := "@polkitStdinAgent@").startswith("@") else "polkit-stdin-agent"
-> +)
+@shymega wants to merge this PR.
 
-Yeah, the issue is that the eval option doesn't work when someone does either `--rollback` or `--store-path`, in that case we don't have a config to eval.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: shymega is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: shymega is a maintainer of all touched packages.
 
-We can eval an arg from passthrough in all other cases, but we'd need a fallback for the two cases mentioned above.
-
-A better option actually is to not add a new installer tool but to simply add the agent to `systemPackages` whenever polkit is enabled. Without polkit, run0 wouldn't work anyway.
-
-Let me try that and amend the fixup.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
