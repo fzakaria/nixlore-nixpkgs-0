@@ -1,29 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "insipx" <insipx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: set meta.{position,license,teams,identifiers.cpeParts}
-Date: Tue, 21 Apr 2026 21:13:58 +0000
-Message-ID: <512181.rc3120341101@nixpkgs.nixlore.dev>
-In-Reply-To: <512181.rc3120254125@nixpkgs.nixlore.dev>
-References: <512181@nixpkgs.nixlore.dev> <512181.rc3120254125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] various: add iOS and iOS simulator cross-compilation
+Date: Tue, 21 Apr 2026 21:14:49 +0000
+Message-ID: <512100.rc3120345212@nixpkgs.nixlore.dev>
+In-Reply-To: <512100.rc3119736286@nixpkgs.nixlore.dev>
+References: <512100@nixpkgs.nixlore.dev> <512100.rc3119736286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512181#discussion_r3120341101
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512100#discussion_r3120345212
+X-GitHub-Login: insipx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-> @@ -162,10 +162,15 @@ let
-> [...]
->  
-> -      meta = {
-> -        description = "The default build environment for Unix packages in Nixpkgs";
-> -        platforms = lib.platforms.all;
-> -      };
-> +      meta =
-> +        let
-> +          pos = builtins.unsafeGetAttrPos "pname" stdenv;
+> diff --git a/pkgs/by-name/ap/apple-sdk/common/fetch-ios-sdk.nix b/pkgs/by-name/ap/apple-sdk/common/fetch-ios-sdk.nix
 
-Hmm it also report lie 107 for me :thinking:
-
-https://github.com/user-attachments/assets/98ca6963-25c2-41d3-a1b9-988207c6f068
+was able to replace with `buildPackages.darwin.xcode` so no more reference outside `apple-sdk` and still able to x-compile zlib for iphone/ios targets
