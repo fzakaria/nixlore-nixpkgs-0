@@ -1,86 +1,83 @@
-From: "2tefan" <me@2tefan.eu>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mosquitto: 2.0.22 -> 2.1.2
-Date: Tue, 21 Apr 2026 12:28:02 +0000
-Message-ID: <512073.patch.1b76e5a9ce84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/mosquitto: allow 2.1 config keys in freeform settings
+Date: Tue, 21 Apr 2026 12:28:03 +0000
+Message-ID: <512073.patch.0101675dad73@nixpkgs.nixlore.dev>
 In-Reply-To: <512073@nixpkgs.nixlore.dev>
 References: <512073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512073/commits/1b76e5a9ce840f9880ce7d5d1a6076f1ca71713e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512073/commits/0101675dad73660b4f037da356ccc5b00217b512
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Mosquitto 2.1 introduced a number of new listener, bridge and global
+config keys. The module rejects unknown keys via assertKeysValid, so
+these need to be added to the allowlists for users to be able to set
+them.
 ---
- pkgs/by-name/mo/mosquitto/package.nix | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ nixos/modules/services/networking/mosquitto.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/by-name/mo/mosquitto/package.nix b/pkgs/by-name/mo/mosquitto/package.nix
-index 967eade3b7dd..ae3e932a0aa6 100644
---- a/pkgs/by-name/mo/mosquitto/package.nix
-+++ b/pkgs/by-name/mo/mosquitto/package.nix
-@@ -7,11 +7,13 @@
-   libxslt,
-   c-ares,
-   cjson,
-+  libargon2,
-   libuuid,
-   libuv,
-   libwebsockets,
-   openssl,
-   withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
-+  sqlite,
-   systemd,
-   uthash,
-   nixosTests,
-@@ -32,13 +34,17 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mosquitto";
--  version = "2.0.22";
-+  version = "2.1.2";
-+  # Tests disabled: upstream test suite requires additional Python deps,
-+  # uses chown() to fixed UIDs, and relies on signal handling that breaks
-+  # in sandboxed builds. Re-enable once upstream tests are sandbox-friendly.
-+  doCheck = false;
+diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
+index fd16442ad185..36fcc5f752ea 100644
+--- a/nixos/modules/services/networking/mosquitto.nix
++++ b/nixos/modules/services/networking/mosquitto.nix
+@@ -263,6 +263,7 @@ let
+     ++ formatFreeform { prefix = "auth_opt_"; } plugin.options;
  
-   src = fetchFromGitHub {
--    owner = "eclipse";
-+    owner = "eclipse-mosquitto";
-     repo = "mosquitto";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-PCiNxRG2AqVlS2t/u7Cqn8NbTrrYGO1OXl8zvPQRrJM=";
-+    hash = "sha256-Zl55yjuzQY2fyaKs/zLaJ7a3OONKTDQPaT+DpPURdZI=";
+   freeformListenerKeys = {
++    accept_protocol_versions = 1;
+     allow_anonymous = 1;
+     allow_zero_length_clientid = 1;
+     auto_id_prefix = 1;
+@@ -274,13 +275,18 @@ let
+     "ciphers_tls1.3" = 1;
+     crlfile = 1;
+     dhparamfile = 1;
++    disable_client_cert_date_checks = 1;
++    enable_proxy_protocol = 1;
+     http_dir = 1;
+     keyfile = 1;
++    listener_allow_anonymous = 1;
++    listener_auto_id_prefix = 1;
+     max_connections = 1;
+     max_qos = 1;
+     max_topic_alias = 1;
+     mount_point = 1;
+     protocol = 1;
++    proxy_protocol_v2_require_tls = 1;
+     psk_file = 1;
+     psk_hint = 1;
+     require_certificate = 1;
+@@ -292,6 +298,7 @@ let
+     use_identity_as_username = 1;
+     use_subject_as_username = 1;
+     use_username_as_clientid = 1;
++    websockets_origin = 1;
    };
  
-   postPatch = ''
-@@ -63,22 +69,27 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     c-ares
-     cjson
-+    libargon2
-     libuuid
-     libuv
-     libwebsockets'
-     openssl
-+    sqlite
-     uthash
-   ]
-   ++ lib.optional withSystemd systemd;
- 
-+  propagatedBuildInputs = [ cjson ];
-+
-   cmakeFlags = [
-     (lib.cmakeBool "WITH_BUNDLED_DEPS" false)
-     (lib.cmakeBool "WITH_WEBSOCKETS" true)
-     (lib.cmakeBool "WITH_SYSTEMD" withSystemd)
-+    (lib.cmakeBool "WITH_TESTS" finalAttrs.doCheck)
-   ];
- 
-   postFixup = ''
--    sed -i "s|^prefix=.*|prefix=$lib|g" $dev/lib/pkgconfig/*.pc
-+    sed -i "s|^libdir=.*|libdir=$lib/lib|g" $dev/lib/pkgconfig/*.pc
-   '';
- 
-   passthru.tests = {
+   listenerOptions =
+@@ -413,7 +420,11 @@ let
+     bridge_outgoing_retain = 1;
+     bridge_protocol_version = 1;
+     bridge_psk = 1;
++    bridge_receive_maximum = 1;
++    bridge_reload_type = 1;
+     bridge_require_ocsp = 1;
++    bridge_session_expiry_interval = 1;
++    bridge_tls_use_os_certs = 1;
+     bridge_tls_version = 1;
+     cleansession = 1;
+     idle_timeout = 1;
+@@ -512,6 +523,9 @@ let
+     autosave_on_changes = 1;
+     check_retain_source = 1;
+     connection_messages = 1;
++    enable_control_api = 1;
++    global_max_clients = 1;
++    global_max_connections = 1;
+     log_facility = 1;
+     log_timestamp = 1;
+     log_timestamp_format = 1;
