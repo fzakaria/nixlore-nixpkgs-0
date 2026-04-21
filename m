@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Anseryde" <Anseryde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.tombi-toml.tombi: init at 0.7.7
-Date: Fri, 17 Apr 2026 12:34:36 +0000
-Message-ID: <470188.merged.1776429276@nixpkgs.nixlore.dev>
-In-Reply-To: <470188@nixpkgs.nixlore.dev>
-References: <470188@nixpkgs.nixlore.dev>
+Subject: Re: distrobox: other than ubuntu container, all other containers will fail to start when told to utilise nvidia-container-toolkit, and nvidia prime offload does not work in "working" ubuntu container distrobox
+Date: Tue, 21 Apr 2026 12:24:29 +0000
+Message-ID: <470157.closed.1776774269@nixpkgs.nixlore.dev>
+In-Reply-To: <470157@nixpkgs.nixlore.dev>
+References: <470157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470188
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470157
+X-GitHub-Login: Anseryde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d06269ce47c9e32bdaa280ec939100dc9907a87.
+Closed.
