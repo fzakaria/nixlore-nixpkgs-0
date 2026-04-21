@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili-video-downloader: init at 0.2.1
-Date: Tue, 21 Apr 2026 14:39:50 +0000
-Message-ID: <508525.c4289416392@nixpkgs.nixlore.dev>
-In-Reply-To: <508525@nixpkgs.nixlore.dev>
-References: <508525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prism-cli: init at 5.15.6
+Date: Tue, 21 Apr 2026 15:14:40 +0000
+Message-ID: <508088.c4289673311@nixpkgs.nixlore.dev>
+In-Reply-To: <508088@nixpkgs.nixlore.dev>
+References: <508088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508525#issuecomment-4289416392
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508088#issuecomment-4289673311
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6776
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508088`
+Commit: `a90097b74b9f48c1105719ba74c0ffa87291d929`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prism-cli
