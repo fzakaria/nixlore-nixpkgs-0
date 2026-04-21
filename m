@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashmq: 1.26.0 -> 1.26.1
-Date: Tue, 21 Apr 2026 05:25:50 +0000
-Message-ID: <511944.merged.1776749150@nixpkgs.nixlore.dev>
-In-Reply-To: <511944@nixpkgs.nixlore.dev>
-References: <511944@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_stalwart_0.15.5_=E2=86=92_0.16.0_(+ui,spamr?= =?utf-8?q?ules)?=
+Date: Tue, 21 Apr 2026 05:27:51 +0000
+Message-ID: <511880.c4286125373@nixpkgs.nixlore.dev>
+In-Reply-To: <511880@nixpkgs.nixlore.dev>
+References: <511880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511944
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511880#issuecomment-4286125373
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa2451a0f061d0090d8e40a2ce4d6f98f108ade9.
+The upgrade documentation also mentions `If the server is still on a version older than v0.15.x, it must first be upgraded to v0.15.x`, so having 0.15.0 in 26.05 and >=0.16.0 in 26.11 makes this easier for users of the module.
