@@ -1,36 +1,35 @@
-From: "Tristan Ross" <tristan.ross@determinate.systems>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_git: 23.0.0-unstable-2026-04-05 -> 23.0.0-unstable-2026-04-19
-Date: Tue, 21 Apr 2026 14:48:23 +0000
-Message-ID: <512108.patch.2e47d3128eca@nixpkgs.nixlore.dev>
-In-Reply-To: <512108@nixpkgs.nixlore.dev>
-References: <512108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {tor,mullvad}-browser: 15.0.9 -> 15.0.10, add maintainer
+Date: Tue, 21 Apr 2026 14:48:26 +0000
+Message-ID: <512076.r4148610010@nixpkgs.nixlore.dev>
+In-Reply-To: <512076@nixpkgs.nixlore.dev>
+References: <512076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512108/commits/2e47d3128eca631b0617d6eb52cb6bd2032ef9b8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512076#pullrequestreview-4148610010
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 54827df441b08d5b015e968f8af64faa5a879a70)
----
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index 6d090f70cbfd..b85804a87d6a 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -27,9 +27,9 @@ let
-     "20.1.8".officialRelease.sha256 = "sha256-ysyB/EYxi2qE9fD5x/F2zI4vjn8UDoo1Z9ukiIrjFGw=";
-     "21.1.7".officialRelease.sha256 = "sha256-SaRJ7+iZMhhBdcUDuJpMAY4REQVhrvYMqI2aq3Kz08o=";
-     "23.0.0-git".gitRelease = {
--      rev = "26697f4d07eb921aebabdaa7d064c5165c70717e";
--      rev-version = "23.0.0-unstable-2026-04-05";
--      sha256 = "sha256-0TDdZRERXJzSGnKK74+L4taPs0EEKH1hsoRmrGy00Ks=";
-+      rev = "1b2ccf9c6c79d6e57ba6f0a4cf8a3bd1075edebb";
-+      rev-version = "23.0.0-unstable-2026-04-19";
-+      sha256 = "sha256-GLGH/FIwyEf48tRcEAnbs7SZceOexYbZH8hHA34hPIE=";
-     };
-   }
-   // llvmVersions;
+I tested tor-browser and mullvad-browser on x86_64-linux.
+Personally, I see no reason to object to adding another maintainer.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512076`
+Commit: `2677f9eaa50bdc66f9a900560d08e8d1e6f338d8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mullvad-browser
+- tor-browser
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>
