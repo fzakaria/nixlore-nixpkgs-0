@@ -1,27 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gip: init at 0.7.1
-Date: Tue, 21 Apr 2026 07:50:14 +0000
-Message-ID: <511725.c4286814476@nixpkgs.nixlore.dev>
-In-Reply-To: <511725@nixpkgs.nixlore.dev>
-References: <511725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seconlay: 0-unstable-2026-04-10 -> 0-unstable-2026-04-13
+Date: Tue, 21 Apr 2026 07:50:27 +0000
+Message-ID: <511872.c4286815573@nixpkgs.nixlore.dev>
+In-Reply-To: <511872@nixpkgs.nixlore.dev>
+References: <511872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511725#issuecomment-4286814476
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511872#issuecomment-4286815573
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@messemar wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: messemar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: messemar is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 511725`
-Commit: `fbfc23da01acd397f380c5eff61c417c1d71eaa9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gip
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
