@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.17.0 -> 1.17.1
-Date: Tue, 21 Apr 2026 11:37:02 +0000
-Message-ID: <509868.merged.1776771422@nixpkgs.nixlore.dev>
-In-Reply-To: <509868@nixpkgs.nixlore.dev>
-References: <509868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Nixos test driver: Use ty and ruff instead of mypy and pyflakes on test scripts
+Date: Tue, 21 Apr 2026 11:43:44 +0000
+Message-ID: <509615.c4288250815@nixpkgs.nixlore.dev>
+In-Reply-To: <509615@nixpkgs.nixlore.dev>
+References: <509615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509868
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#issuecomment-4288250815
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbd6b798f4d944c18d25317872cf5b5f3b81c92c.
+@Ma27: i reproduced all these problems and fixed them in follow-up commits.
