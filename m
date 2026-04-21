@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] warehouse: 2.1.0 -> 2.2.0
-Date: Tue, 21 Apr 2026 11:28:34 +0000
-Message-ID: <512057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] warehouse: 2.1.0 -> 2.2.0
+Date: Tue, 21 Apr 2026 11:28:35 +0000
+Message-ID: <512057.patch.214009d688d3@nixpkgs.nixlore.dev>
+In-Reply-To: <512057@nixpkgs.nixlore.dev>
+References: <512057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512057/commits/214009d688d3406d4484bf91a384ec722a85e057
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #483208.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2470c5981f04a5844e607a96d5b3488a193fdc12)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512057
-base-commit: 7a08b5e00d78bb2f2e94ac0a53319ab97db053a3
+ pkgs/by-name/wa/warehouse/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wa/warehouse/package.nix b/pkgs/by-name/wa/warehouse/package.nix
+index b07aff78550a..d78541632775 100644
+--- a/pkgs/by-name/wa/warehouse/package.nix
++++ b/pkgs/by-name/wa/warehouse/package.nix
+@@ -20,13 +20,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "warehouse";
+-  version = "2.1.0";
++  version = "2.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "flattool";
+     repo = "warehouse";
+     tag = finalAttrs.version;
+-    hash = "sha256-3xtC6pcZo6MTypeILy+cNMBaPK+PlshIXaeJW6KGyV0=";
++    hash = "sha256-71nFtOLHVfJn8YW8HihoRnywn3fVr7JCO8ohEI3/Mgo=";
+   };
+ 
+   nativeBuildInputs = [
