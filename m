@@ -1,17 +1,50 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --elevate={sudo,run0} and polkit-stdin-agent
-Date: Tue, 21 Apr 2026 08:40:51 +0000
-Message-ID: <512018.c4287114736@nixpkgs.nixlore.dev>
-In-Reply-To: <512018@nixpkgs.nixlore.dev>
-References: <512018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] passff-host: 1.2.4 -> 1.2.5
+Date: Tue, 21 Apr 2026 08:42:05 +0000
+Message-ID: <512024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512018#issuecomment-4287114736
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512024
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @thiagokokada I'd be curious to have your input on this. I've been running it for a couple of weeks now, and it seems to be working well. I think run0 is gaining traction, so it makes sense that we support it so that people have the option to remove sudo from their systems.
+## Things done
+Changed the source code to point to the upstream from which the github repo is mirrored because there are no new tags made on the mirror.
+Added update script
+updated to latest release
+fixed application of patches from the standard patches attribute.
 
-Hey @r-vdp, yes no problem, I will take a look later. Do you think we could push this after the cut-off for 26.05? I think it is coming closer and I want to avoid regression in the next release.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512024
+base-commit: 4f959719ad6a57b112fb60d4ff99494d4ce623a1
