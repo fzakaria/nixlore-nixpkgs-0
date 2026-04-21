@@ -1,12 +1,12 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aperture: 0.3-beta -> 0.5.0
-Date: Tue, 21 Apr 2026 13:10:52 +0000
-Message-ID: <503543.r4147884044@nixpkgs.nixlore.dev>
-In-Reply-To: <503543@nixpkgs.nixlore.dev>
-References: <503543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-jsonnet: 0.21.0 -> 0.22.0
+Date: Tue, 21 Apr 2026 13:14:21 +0000
+Message-ID: <503143.r4147906587@nixpkgs.nixlore.dev>
+In-Reply-To: <503143@nixpkgs.nixlore.dev>
+References: <503143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503543#pullrequestreview-4147884044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503143#pullrequestreview-4147906587
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
