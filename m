@@ -1,50 +1,58 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pocket-tts: 1.1.1 -> 2.0.0
-Date: Tue, 21 Apr 2026 10:47:25 +0000
-Message-ID: <512051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pocket-tts: 1.1.1 -> 2.0.0
+Date: Tue, 21 Apr 2026 10:47:26 +0000
+Message-ID: <512051.patch.d3c143b63fd6@nixpkgs.nixlore.dev>
+In-Reply-To: <512051@nixpkgs.nixlore.dev>
+References: <512051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512051/commits/d3c143b63fd6c31860632021ca18f7b57cf19e74
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/kyutai-labs/pocket-tts/compare/v1.1.1...v2.0.0
+
 Changelog: https://github.com/kyutai-labs/pocket-tts/releases/tag/v2.0.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512051
-base-commit: 0c0c466ceb4b1f4329ea837f0d0afc67a2d657a0
+ pkgs/development/python-modules/pocket-tts/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pocket-tts/default.nix b/pkgs/development/python-modules/pocket-tts/default.nix
+index 12bdc0787598..47da5a38b838 100644
+--- a/pkgs/development/python-modules/pocket-tts/default.nix
++++ b/pkgs/development/python-modules/pocket-tts/default.nix
+@@ -25,18 +25,20 @@
+ 
+   # optional-dependencies
+   soundfile,
++  torchao,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pocket-tts";
+-  version = "1.1.1";
++  version = "2.0.0";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "kyutai-labs";
+     repo = "pocket-tts";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9Y/q/6Ti/oTyOgRzK+UT+LSM/iH3RGey+XojxbPvPS0=";
++    hash = "sha256-NbqL75EOS262L1km89raKXhgQVVOfi5yFP5Y4APH3yw=";
+   };
+ 
+   build-system = [
+@@ -69,6 +71,9 @@ buildPythonPackage (finalAttrs: {
+     audio = [
+       soundfile
+     ];
++    quantize = [
++      torchao
++    ];
+   };
+ 
+   pythonImportsCheck = [ "pocket_tts" ];
