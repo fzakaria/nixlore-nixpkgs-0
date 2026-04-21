@@ -1,15 +1,17 @@
-From: "0xB10C" <0xB10C@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitcoin: 30.2 -> 31.0
-Date: Tue, 21 Apr 2026 08:59:57 +0000
-Message-ID: <511775.c4287233678@nixpkgs.nixlore.dev>
-In-Reply-To: <511775@nixpkgs.nixlore.dev>
-References: <511775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/57] ty: 0.0.31 -> 0.0.32
+Date: Tue, 21 Apr 2026 09:00:15 +0000
+Message-ID: <512029.r4146402862@nixpkgs.nixlore.dev>
+In-Reply-To: <512029@nixpkgs.nixlore.dev>
+References: <512029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511775#issuecomment-4287233678
-X-GitHub-Login: 0xB10C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512029#pullrequestreview-4146402862
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did rebase on master, but the build broke with #474827: https://github.com/NixOS/nixpkgs/pull/474827#issuecomment-4287223019
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
