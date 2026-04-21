@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-dns: 0.36.0 -> 0.36.1
-Date: Tue, 21 Apr 2026 18:33:19 +0000
-Message-ID: <507469.merged.1776796399@nixpkgs.nixlore.dev>
-In-Reply-To: <507469@nixpkgs.nixlore.dev>
-References: <507469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.{ghidra-bridge,jfx-bridge,pyhidra}: drop
+Date: Tue, 21 Apr 2026 18:34:41 +0000
+Message-ID: <507105.r4150014550@nixpkgs.nixlore.dev>
+In-Reply-To: <507105@nixpkgs.nixlore.dev>
+References: <507105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507469
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507105#pullrequestreview-4150014550
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd81c41db8874918c1fc0d573c96222b869ed29e.
+Approved.
+
+- Diff LGTM
+- Verified that the dropped packages are unmaintained
+- Verified that for all of `python3Packages.{ghidra-bridge,jfx-bridge,pyhidra}`, `nix-build -A <package>` throws
+- Verified that `nix-env -qaP -f . --show-trace` still passes
+
+Thanks!
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
