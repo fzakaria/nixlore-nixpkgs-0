@@ -1,54 +1,53 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-rebuild-ng: fix test_upgrade_channels in aarch64-darwin
-Date: Tue, 21 Apr 2026 18:11:46 +0000
-Message-ID: <512154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-rebuild-ng: mock pathlib.Path.exists in test_upgrade_channels
+Date: Tue, 21 Apr 2026 18:11:47 +0000
+Message-ID: <512154.patch.2c7f0d797019@nixpkgs.nixlore.dev>
+In-Reply-To: <512154@nixpkgs.nixlore.dev>
+References: <512154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512154/commits/2c7f0d79701976cc68481e6ed23e245e860da2b1
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This should avoid an issue where the sandbox is causing a read failure in the `.update-on-nixos-rebuild` file inside the `test_upgrafe_channels`.
-
-Seems to be an issue in a particular setup in `aarch64-darwin` at least, but I can't reproduce.
-
-Also refactor the same test to use a temporary directory instead of mocking `pathlib.Path`. Should be more robust.
+This should avoid make it try to call the real path to see if it exists.
+Seems to be an issue in a particular setup in aarch64-darwin at least,
+but I can't reproduce.
 
 Fix: #511860.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512154
-base-commit: a7053228a4aa166f4baef1bb86d8a718436d7e8d
+ pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+index f8c6d75c5290..8fb4d5ef166e 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+@@ -892,11 +892,13 @@ def test_switch_to_configuration_with_systemd_run(
+     ],
+ )
+ @patch("pathlib.Path.is_dir", autospec=True, return_value=True)
++@patch("pathlib.Path.exists", autospec=True, return_value=False)
+ @patch("os.geteuid", autospec=True, return_value=1000)
+ @patch(get_qualified_name(n.run_wrapper, n), autospec=True)
+ def test_upgrade_channels(
+     mock_run: Mock,
+     mock_geteuid: Mock,
++    mock_exists: Mock,
+     mock_is_dir: Mock,
+     mock_glob: Mock,
+ ) -> None:
+@@ -912,7 +914,11 @@ def test_upgrade_channels(
+         ["nix-channel", "--update", "nixos"], check=False, sudo=True
+     )
+ 
++    # root check
+     mock_geteuid.return_value = 0
++    # (channel_path / ".update-on-nixos-rebuild").exists()
++    mock_exists.return_value = True
++
+     n.upgrade_channels(all_channels=True, sudo=False)
+     mock_run.assert_has_calls(
+         [
