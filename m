@@ -1,75 +1,19 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] types.attrList: init
-Date: Tue, 21 Apr 2026 08:12:34 +0000
-Message-ID: <510698.c4286939989@nixpkgs.nixlore.dev>
+Date: Tue, 21 Apr 2026 08:20:13 +0000
+Message-ID: <510698.c4286987515@nixpkgs.nixlore.dev>
 In-Reply-To: <510698@nixpkgs.nixlore.dev>
 References: <510698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510698#issuecomment-4286939989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510698#issuecomment-4286987515
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a demo of the pattern you were looking for, for package modules.
+For context, the `asAttrs = true` use case shifts the tradeoff so that these options are easier to use for end users, at a small cost to the implementation of the built-in module.
 
-`example.nix`
-```nix
-let                                                                                                                                                                                                                                                                                           
-  lib = import ./lib;                                                                                                                                                                                                                                                                         
-  inherit (lib) mkOption types;
+Having to retrieve the unadulterated list through `options.args.valueMeta.attrListValue` is a bit heavy, but in its default configuration (`asAttrs ? false`), that value is simply available in `config`, e.g. `config.args` if you were to adjust the example. (But then users can't retrieve values as easily, having to dig through the list or recombine it themselves.)
 
-  conf = lib.evalModules {
-    modules = [
-      builtin
-      userModule
-    ];
-  };
-
-  builtin =
-    { options, ... }:
-    {
-      options.args = mkOption {
-        type = types.attrListWith {
-          elemType = types.either types.str types.bool;
-          asAttrs = true;
-          # dubious default, might want to customize per attr
-          mergeAttrValues = _name: vs: if lib.length vs == 1 then lib.head vs else vs;
-        };
-      };
-      options.argv = mkOption {
-      };
-      config.argv = lib.concatLists (map (lib.cli.toCommandLineGNU { }) options.args.valueMeta.attrListValue);
-    };
-
-  userModule =
-    { config, ... }:
-    {
-      options.extra = mkOption { };
-      config = {
-        # ad hoc argument access example
-        extra = "something useful involving e.g. " + config.args.config-file;
-
-        args.config-file = "foo.conf";
-        args.verbose = true;
-      };
-    };
-in
-conf.config
-```
-
-`nix eval -f example.nix`
-```nix
-{
-  args = {
-    config-file = "foo.conf";
-    verbose = true;
-  };
-  argv = [
-    "--config-file=foo.conf"
-    "--verbose"
-  ];
-  extra = "something useful involving e.g. foo.conf";
-}
-```
+For a module that goes into the package modules concept, the tradeoff as presented in `example.nix` seems optimal for users, because the `valueMeta` detail is hidden from them. Both options will be documented.
