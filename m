@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --elevate={sudo,run0} and polkit-stdin-agent
-Date: Tue, 21 Apr 2026 15:38:41 +0000
-Message-ID: <512018.rc3118632782@nixpkgs.nixlore.dev>
+Date: Tue, 21 Apr 2026 15:51:30 +0000
+Message-ID: <512018.rc3118708390@nixpkgs.nixlore.dev>
 In-Reply-To: <512018.rc3116567677@nixpkgs.nixlore.dev>
 References: <512018@nixpkgs.nixlore.dev> <512018.rc3116567677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512018#discussion_r3118632782
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512018#discussion_r3118708390
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    p if not (p := "@polkitStdinAgent@").startswith("@") else "polkit-stdin-agent"
 > +)
 
-> Let me know what you think.
+Yeah, the issue is that the eval option doesn't work when someone does either `--rollback` or `--store-path`, in that case we don't have a config to eval.
 
-Huh... I am not sure how I feel about adding even more things to `config.system.build`, especially for something that only works in a few specific situations (e.g., need `security.polkit.enable = true`). I know at least a few people here that would hate seeing this.
+We can eval an arg from passthrough in all other cases, but we'd need a fallback for the two cases mentioned above.
 
-If we are going this way I would prefer us to add `polkit-stdin-agent` to `environment.systemPackages` if `security.polkit.enable = true`, since this is a requirement anyway and just use the `polkit-stdin-agent` from PATH. This seems to me the most straightforward way to do it.
+A better option actually is to not add a new installer tool but to simply add the agent to `systemPackages` whenever polkit is enabled. Without polkit, run0 wouldn't work anyway.
 
-But I still would prefer my suggestion of adding `polkit-stdin-agent` to `nixos-rebuild-ng.passthru.polkit-stdin-agent` and evaluating the path `config.system.build.nixos-rebuild.polkit-stdin-agent` like we do for `reexec`. I think this is the most robust way to do it since it would ensure we always have the correct version of `polkit-stdin-agent` for each host instead of depending in whatever is in `PATH`.
+Let me try that and amend the fixup.
