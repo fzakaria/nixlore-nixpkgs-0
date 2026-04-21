@@ -1,52 +1,127 @@
 From: "Andrew Plaza" <github@andrewplaza.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] gnu-config: bump to 2025-07-09 (a2287c3)
-Date: Tue, 21 Apr 2026 14:27:22 +0000
-Message-ID: <512100.patch.058e1d54ee84@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] lib/systems: add aarch64-apple-ios-simulator
+Date: Tue, 21 Apr 2026 14:27:23 +0000
+Message-ID: <512100.patch.d528a4bc8525@nixpkgs.nixlore.dev>
 In-Reply-To: <512100@nixpkgs.nixlore.dev>
 References: <512100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512100/commits/058e1d54ee847149b05532f12f12e893f2e6fe28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512100/commits/d528a4bc852554c669216b2a1e777a3427d925b4
 X-GitHub-Login: insipx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream 484648c adds the *-apple-ios-simulator triple, needed by
-autotools packages (libiconv, pcre2, gnugrep, sqlcipher).
+New simulator ABI with isiOSSimulator predicate; darwinPlatform,
+xcodePlatform, and rust target inference; refreshed iphone64 examples.
 ---
- pkgs/by-name/gn/gnu-config/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ lib/systems/default.nix  | 17 +++++++++++++++++
+ lib/systems/examples.nix | 12 ++++--------
+ lib/systems/inspect.nix  |  4 ++++
+ lib/systems/parse.nix    |  2 ++
+ 4 files changed, 27 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnu-config/package.nix b/pkgs/by-name/gn/gnu-config/package.nix
-index fc52ff2e9b6d..140e09470fea 100644
---- a/pkgs/by-name/gn/gnu-config/package.nix
-+++ b/pkgs/by-name/gn/gnu-config/package.nix
-@@ -11,23 +11,23 @@
- # files.
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 5b37eb20a874..a4999a94803c 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -259,6 +259,7 @@ let
+               windows = "Windows";
+               cygwin = "CYGWIN_NT";
+               darwin = "Darwin";
++              ios = "Darwin";
+               netbsd = "NetBSD";
+               freebsd = "FreeBSD";
+               openbsd = "OpenBSD";
+@@ -405,10 +406,24 @@ let
+         darwinPlatform =
+           if final.isMacOS then
+             "macos"
++          else if final.isiOSSimulator then
++            "ios-simulator"
+           else if final.isiOS then
+             "ios"
+           else
+             null;
++
++        xcodePlatform =
++          args.xcodePlatform or (
++            if final.isMacOS then
++              "MacOSX"
++            else if final.isiOSSimulator then
++              "iPhoneSimulator"
++            else if final.isiOS then
++              "iPhoneOS"
++            else
++              null
++          );
+         # The canonical name for this attribute is darwinSdkVersion, but some
+         # platforms define the old name "sdkVer".
+         darwinSdkVersion = final.sdkVer or "14.4";
+@@ -543,6 +558,8 @@ let
+                 # TODO: Somehow ensure that Rust actually *uses* the correct ABI, and not just a libc-based default.
+                 if (lib.strings.hasPrefix "powerpc" cpu.name) && (lib.strings.hasPrefix "gnuabielfv" abi.name) then
+                   "gnu"
++                else if abi.name == "simulator" then
++                  "sim"
+                 else
+                   abi.name;
  
- let
--  rev = "948ae97ca5703224bd3eada06b7a69f40dd15a02";
-+  rev = "a2287c3041a3f2a204eb942e09c015eab00dc7dd";
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 88207cb845c1..45df616fe9d4 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -293,21 +293,17 @@ rec {
  
-   # Don't use fetchgit as this is needed during Aarch64 bootstrapping
-   configGuess = fetchurl {
-     name = "config.guess-${builtins.substring 0 7 rev}";
-     url = "https://git.savannah.gnu.org/cgit/config.git/plain/config.guess?id=${rev}";
--    hash = "sha256-ZByuPAx0xJNU0+3gCfP+vYD+vhUBp3wdn6yNQsxFtss=";
-+    hash = "sha256-UCBc8+xcdhWxf5N6Cle6v07FzQqt49ezzMvl8b+Rp+8=";
+   iphone64 = {
+     config = "arm64-apple-ios";
+-    # config = "aarch64-apple-darwin14";
+     darwinSdkVersion = "14.3";
++    darwinMinVersion = "14";
+     xcodeVer = "12.3";
+-    xcodePlatform = "iPhoneOS";
+-    useiOSPrebuilt = true;
++    # useiOSPrebuilt = true;
    };
-   configSub = fetchurl {
-     name = "config.sub-${builtins.substring 0 7 rev}";
-     url = "https://git.savannah.gnu.org/cgit/config.git/plain/config.sub?id=${rev}";
--    hash = "sha256-/jovMvuv9XhIcyVJ9I2YP9ZSYCTsLw9ancdcL0NZo6Y=";
-+    hash = "sha256-JrhS91pjdEg2CpVpMUOffoGL9jFQ6q25uFSENHYo0f0=";
-   };
- in
- stdenv.mkDerivation {
-   pname = "gnu-config";
--  version = "2024-01-01";
-+  version = "2025-07-09";
  
-   unpackPhase = ''
-     runHook preUnpack
+   iphone64-simulator = {
+-    config = "x86_64-apple-ios";
+-    # config = "x86_64-apple-darwin14";
++    config = "aarch64-apple-ios-simulator";
+     darwinSdkVersion = "14.3";
+     xcodeVer = "12.3";
+-    xcodePlatform = "iPhoneSimulator";
+-    darwinPlatform = "ios-simulator";
+-    useiOSPrebuilt = true;
++    # useiOSPrebuilt = true;
+   };
+ 
+   aarch64-darwin = {
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index 9455828b2f9f..ffb198da8bca 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -361,6 +361,10 @@ rec {
+     isiOS = {
+       kernel = kernels.ios;
+     };
++    isiOSSimulator = {
++      kernel = kernels.ios;
++      abi = abis.simulator;
++    };
+     isLinux = {
+       kernel = kernels.linux;
+     };
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index 39539142cb8c..b773687b4d0e 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -755,6 +755,8 @@ rec {
+     };
+     uclibc = { };
+ 
++    simulator = { };
++
+     unknown = { };
+   };
+ 
