@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "frereit" <frereit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {libnvidia-container,envoy-bin}: remove katexochen from maintainers
-Date: Tue, 21 Apr 2026 12:08:12 +0000
-Message-ID: <512064.merged.1776773292@nixpkgs.nixlore.dev>
-In-Reply-To: <512064@nixpkgs.nixlore.dev>
-References: <512064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ollama: update to v0.21.0
+Date: Tue, 21 Apr 2026 12:19:57 +0000
+Message-ID: <512071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512064
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512071
+X-GitHub-Login: frereit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2864d40b17e5467f74bcf32f9d0fa1e85c5c08c.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512071
+base-commit: c7f47036d3df2add644c46d712d14262b7d86c0c
