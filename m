@@ -1,116 +1,51 @@
-From: "cmspam" <cmspam@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vkmark: drop stale vulkan-headers 1.4.333 patch
-Date: Tue, 21 Apr 2026 01:12:17 +0000
-Message-ID: <511942.patch.90a2bf64fe0a@nixpkgs.nixlore.dev>
-In-Reply-To: <511942@nixpkgs.nixlore.dev>
-References: <511942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitlab-duo: 8.67.0 -> 8.89.0
+Date: Tue, 21 Apr 2026 01:16:49 +0000
+Message-ID: <511943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511942/commits/90a2bf64fe0a315c82aaeb105f54cdd806d43875
-X-GitHub-Login: cmspam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511943
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../fix-build-with-newer-vulkan-headers.patch | 73 -------------------
- pkgs/by-name/vk/vkmark/package.nix            |  6 --
- 2 files changed, 79 deletions(-)
- delete mode 100644 pkgs/by-name/vk/vkmark/fix-build-with-newer-vulkan-headers.patch
+- Add ripgrep to the PATH for code search tool path
+- Add SUPPORTED_TARGETS env to only build required package
+- Add nodejs to upgrade script for npm
+- Add --no-ext-diff to upgrade script to ensure well-formed patches
 
-diff --git a/pkgs/by-name/vk/vkmark/fix-build-with-newer-vulkan-headers.patch b/pkgs/by-name/vk/vkmark/fix-build-with-newer-vulkan-headers.patch
-deleted file mode 100644
-index 58a38b39cca1..000000000000
---- a/pkgs/by-name/vk/vkmark/fix-build-with-newer-vulkan-headers.patch
-+++ /dev/null
-@@ -1,73 +0,0 @@
--From abc5fc8495692df968636c29f44719e0999a73b5 Mon Sep 17 00:00:00 2001
--From: Philipp Zabel <p.zabel@pengutronix.de>
--Date: Wed, 10 Dec 2025 10:59:49 +0100
--Subject: [PATCH 1/2] core: Register custom dispatcher with isDispatchLoader
--
--Since Vulkan 1.4.333, custom dispatch loaders must be registered
--with isDispatchLoader to be recognized.
-----
-- src/vulkan_state.cpp | 12 ++++++++++++
-- 1 file changed, 12 insertions(+)
--
--diff --git a/src/vulkan_state.cpp b/src/vulkan_state.cpp
--index a36b2994dbba3e74cb1fb378e4dbb054157ae516..847095147bf5e050e558065623921ac3f06eb7e7 100644
----- a/src/vulkan_state.cpp
--+++ b/src/vulkan_state.cpp
--@@ -65,6 +65,18 @@ class DebugUtilsDispatcher
-- 
-- }
-- 
--+#if VK_HEADER_VERSION >= 333
--+namespace vk::detail {
--+
--+template <>
--+struct isDispatchLoader<::DebugUtilsDispatcher>
--+{
--+    static VULKAN_HPP_CONST_OR_CONSTEXPR bool value = true;
--+};
--+
--+}
--+#endif
--+
-- VulkanState::VulkanState(VulkanWSI& vulkan_wsi, ChoosePhysicalDeviceStrategy const& pd_strategy, bool debug)
--     : debug_enabled(debug)
-- {
--
--From ab3f3d709e2f93859b528b1ace56423675940290 Mon Sep 17 00:00:00 2001
--From: Philipp Zabel <p.zabel@pengutronix.de>
--Date: Wed, 10 Dec 2025 10:59:49 +0100
--Subject: [PATCH 2/2] kms: Register custom dispatcher with isDispatchLoader
--
--Since Vulkan 1.4.333, custom dispatch loaders must be registered
--with isDispatchLoader to be recognized.
-----
-- src/ws/kms_window_system.cpp | 16 ++++++++++++++++
-- 1 file changed, 16 insertions(+)
--
--diff --git a/src/ws/kms_window_system.cpp b/src/ws/kms_window_system.cpp
--index 4bf7838cee0512925ef084b641de3c2a11389c6d..1bc04581eee233f33ad3ea7a719ec4c3894b1104 100644
----- a/src/ws/kms_window_system.cpp
--+++ b/src/ws/kms_window_system.cpp
--@@ -474,6 +474,22 @@ class GetFormatProperties2Dispatcher
--     PFN_vkGetPhysicalDeviceFormatProperties2KHR vkGetPhysicalDeviceFormatProperties2KHR;
-- };
-- 
--+}
--+
--+#if VK_HEADER_VERSION >= 333
--+namespace vk::detail {
--+
--+template <>
--+struct isDispatchLoader<::GetFormatProperties2Dispatcher>
--+{
--+    static VULKAN_HPP_CONST_OR_CONSTEXPR bool value = true;
--+};
--+
--+}
--+#endif
--+
--+namespace {
--+
-- std::vector<uint64_t> vk_get_supported_mods_for_format(VulkanState& vulkan,
--                                                        vk::Format format)
-- {
-diff --git a/pkgs/by-name/vk/vkmark/package.nix b/pkgs/by-name/vk/vkmark/package.nix
-index 3c35f06203ac..bba04b3ba4ad 100644
---- a/pkgs/by-name/vk/vkmark/package.nix
-+++ b/pkgs/by-name/vk/vkmark/package.nix
-@@ -28,12 +28,6 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-Rjpjqe7htwlhDdwELm74MvSzHzXLhRD/P8IES7nz/VY=";
-   };
- 
--  patches = [
--    # Fix build with vulkan-headers >= 1.4.333
--    # Remove once https://github.com/vkmark/vkmark/pull/80 is included in a release
--    ./fix-build-with-newer-vulkan-headers.patch
--  ];
--
-   postPatch = ''
-     substituteInPlace src/meson.build \
-       --replace-fail "vulkan_dep.get_pkgconfig_variable('prefix')" "'${vulkan-headers}'"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511943
+base-commit: 740a0ef1ee6dd86a3ae80cdb8aaf2ed4519d80a5
