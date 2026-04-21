@@ -1,26 +1,24 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deno: build librusty_v8 from source
-Date: Tue, 21 Apr 2026 12:20:58 +0000
-Message-ID: <489526.c4288471949@nixpkgs.nixlore.dev>
-In-Reply-To: <489526@nixpkgs.nixlore.dev>
-References: <489526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] command-not-found: enable and default to channel release's dbPath
+Date: Tue, 21 Apr 2026 14:29:40 +0000
+Message-ID: <489532.c4289338280@nixpkgs.nixlore.dev>
+In-Reply-To: <489532@nixpkgs.nixlore.dev>
+References: <489532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489526#issuecomment-4288471949
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489532#issuecomment-4289338280
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra attempted to build the package, and unfortunately partially failed.
-- ✔️ [x86_64-darwin](https://hydra.nixos.org/build/326734887) succeeded
-- ⌛️ [aarch64-darwin](https://hydra.nixos.org/build/326734883) and [aarch64-linux](https://hydra.nixos.org/build/326734884) somehow timed out on rusty-v8? The build log looks good... Edit: both builds are successfully on cache.nixos.org ✔️
-- ❌ [x86_64-linux](https://hydra.nixos.org/build/326734886) failed a checkphase test on deno. A new local build on master succeeded again. Edit: A rebuild on hydra was triggered.
+This causes eval failure:
+
 ```
-thread 'uv_compat::tests::tty_reset_mode_restores_termios' (55495) panicked at libs/core/uv_compat/tests.rs:2485:7:
-assertion `left == right` failed: ECHO flag should be restored after reset_mode
-  left: 0
- right: 8
+       error: The option `programs.command-not-found.enable' has conflicting definition values:
+       - In `/nix/store/bxi67sbs0rkjzzv3xpj3p76iw5nfnl69-source/nixos/modules/programs/command-not-found/command-not-found.nix': false
+       - In `/nix/store/bxi67sbs0rkjzzv3xpj3p76iw5nfnl69-source/nixos/modules/programs/command-not-found/command-not-found.nix': true
+       Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
 ```
 
-They all might be temporary issues...
+Fix in: https://github.com/NixOS/nixpkgs/pull/512102
