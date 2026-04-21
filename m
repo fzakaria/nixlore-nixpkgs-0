@@ -1,19 +1,27 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zellijPlugins: init
-Date: Tue, 21 Apr 2026 06:34:19 +0000
-Message-ID: <511825.rc3115497439@nixpkgs.nixlore.dev>
-In-Reply-To: <511825.r4145566912@nixpkgs.nixlore.dev>
-References: <511825@nixpkgs.nixlore.dev> <511825.r4145566912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-modules: 0.25.0 -> 0.26.0
+Date: Tue, 21 Apr 2026 06:34:52 +0000
+Message-ID: <511930.c4286399829@nixpkgs.nixlore.dev>
+In-Reply-To: <511930@nixpkgs.nixlore.dev>
+References: <511930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511825#discussion_r3115497439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511930#issuecomment-4286399829
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-multiplexers/tmux-plugins/tmux-fingers/default.nix b/pkgs/applications/terminal-multiplexers/tmux-plugins/tmux-fingers/default.nix
+## `nixpkgs-review` result
 
-Why are the `tmux-plugins` moved?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The commit messages do not indicate anything here.
+Command: `nixpkgs-review pr 511930`
+Commit: `4c69d2b4d6cc928c95512ff0fb6ed344aa57c450`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-modules
