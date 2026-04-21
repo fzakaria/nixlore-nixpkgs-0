@@ -1,47 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amneziawg-go: 0.2.16 -> 0.2.17
-Date: Tue, 21 Apr 2026 14:51:22 +0000
-Message-ID: <512109.patch.88bb1d3b48b8@nixpkgs.nixlore.dev>
-In-Reply-To: <512109@nixpkgs.nixlore.dev>
-References: <512109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {tor,mullvad}-browser: 15.0.9 -> 15.0.10, add maintainer
+Date: Tue, 21 Apr 2026 14:52:12 +0000
+Message-ID: <512076.rc3118318313@nixpkgs.nixlore.dev>
+In-Reply-To: <512076.rc3118286572@nixpkgs.nixlore.dev>
+References: <512076@nixpkgs.nixlore.dev> <512076.rc3118286572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512109/commits/88bb1d3b48b86cfffc832a5a51141295f08fa57c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512076#discussion_r3118318313
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amneziawg-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
+> @@ -291,7 +291,7 @@ stdenv.mkDerivation rec {
+>      inherit sources;
+>      updateScript = callPackage ./update.nix {
+>        inherit pname version meta;
+> -      baseUrl = "https://cdn.mullvad.net/browser/";
+> +      baseUrl = "https://dist.torproject.org/mullvadbrowser/";
 
-diff --git a/pkgs/by-name/am/amneziawg-go/package.nix b/pkgs/by-name/am/amneziawg-go/package.nix
-index 584b70cf0539..5f43cbce15f2 100644
---- a/pkgs/by-name/am/amneziawg-go/package.nix
-+++ b/pkgs/by-name/am/amneziawg-go/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "amneziawg-go";
--  version = "0.2.16";
-+  version = "0.2.17";
- 
-   src = fetchFromGitHub {
-     owner = "amnezia-vpn";
-     repo = "amneziawg-go";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JGmWMPVgereSZmdHUHC7ZqWCwUNfxfj3xBf/XDDHhpo=";
-+    hash = "sha256-3I0rtTgW4rVjdSLEjdpv0+7k9imSAF56d5ZksJBxRLs=";
-   };
- 
-   postPatch = ''
-@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
-     rm -f format_test.go
-   '';
- 
--  vendorHash = "sha256-ZO8sLOaEY3bii9RSxzXDTCcwlsQEYmZDI+X1WPXbE9c=";
-+  vendorHash = "sha256-oqnDK3H+ssgAc1F85OS/qfJRE+LCnfxDy3v7bf4RxUQ=";
- 
-   subPackages = [ "." ];
- 
+Usually, the folks on the applications team publish to dist.torproject.org first. When I was testing this build last night, dist.tpo had the update by 23:00 UTC while the Mullvad CDN didn't have it until well after 06:00 UTC this morning (unsure of exact time). This has been consistently the case over the last few releases. This is thus just a little more convenient to test more quickly.
