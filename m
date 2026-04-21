@@ -1,30 +1,30 @@
 From: "Andrew Plaza" <github@andrewplaza.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] darwin-sdk-setup, bintools-wrapper: iOS platform handling
-Date: Tue, 21 Apr 2026 14:27:29 +0000
-Message-ID: <512100.patch.a3e7e9651a3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] cc-wrapper: iOS platform + deployment target
+Date: Tue, 21 Apr 2026 14:27:30 +0000
+Message-ID: <512100.patch.02ce8ea88808@nixpkgs.nixlore.dev>
 In-Reply-To: <512100@nixpkgs.nixlore.dev>
 References: <512100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512100/commits/a3e7e9651a3adac5062c226cbbbcafd76a93b2dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512100/commits/02ce8ea88808876b8471165ffe8cb1fb0250fbae
 X-GitHub-Login: insipx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Substitute @xcodePlatform@ so SDKROOT resolves the right platform SDK
-instead of hardcoded MacOSX; export the deployment-target variable.
+Pass xcodePlatform and the apple-sdk fallback to the wrapper; export
+IPHONEOS_DEPLOYMENT_TARGET for tools invoking the compiler directly.
 ---
- .../build-support/bintools-wrapper/default.nix |  3 +++
- .../wrapper-common/darwin-sdk-setup.bash       | 18 ++++++++++++++----
- 2 files changed, 17 insertions(+), 4 deletions(-)
+ pkgs/build-support/cc-wrapper/default.nix   | 3 +++
+ pkgs/build-support/cc-wrapper/setup-hook.sh | 6 ++++++
+ 2 files changed, 9 insertions(+)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 69dc6afc9f93..5b5ff45739d6 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -473,6 +473,9 @@ stdenvNoCC.mkDerivation {
-     darwinSdkVersion = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinSdkVersion;
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 0dacd8b93c53..e53f9512bb76 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -1048,6 +1048,9 @@ stdenvNoCC.mkDerivation {
+     # These will become empty strings when not targeting Darwin.
      darwinMinVersion = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinMinVersion;
      darwinMinVersionVariable = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinMinVersionVariable;
 +    xcodePlatform = lib.optionalString targetPlatform.isDarwin (
@@ -33,35 +33,19 @@ index 69dc6afc9f93..5b5ff45739d6 100644
      # Wrapped compilers should do something useful even when no SDK is provided at `DEVELOPER_DIR`.
      ${if stdenvNoCC.targetPlatform.isDarwin && apple-sdk != null then "fallback_sdk" else null} =
        apple-sdk.__spliced.buildTarget or apple-sdk;
-diff --git a/pkgs/build-support/wrapper-common/darwin-sdk-setup.bash b/pkgs/build-support/wrapper-common/darwin-sdk-setup.bash
-index 3b31a4aa6981..786267d7322d 100644
---- a/pkgs/build-support/wrapper-common/darwin-sdk-setup.bash
-+++ b/pkgs/build-support/wrapper-common/darwin-sdk-setup.bash
-@@ -4,13 +4,23 @@ accumulateRoles
- # which is a signal that we're targetting darwin.
- if [[ "@darwinMinVersion@" ]]; then
-     # `DEVELOPER_DIR` is used to dynamically locate libSystem (and the SDK frameworks) based on the SDK at that path.
--    mangleVarSingle DEVELOPER_DIR ${role_suffixes[@]+"${role_suffixes[@]}"}
--
-     # Allow wrapped compilers to do something useful when no `DEVELOPER_DIR` is set, which can happen when
-     # the compiler is run outside of a stdenv or intentionally in an environment with no environment variables set.
--    export DEVELOPER_DIR=${DEVELOPER_DIR_@suffixSalt@:-@fallback_sdk@}
-+    export DEVELOPER_DIR=${DEVELOPER_DIR_@suffixSalt@:-${DEVELOPER_DIR:-@fallback_sdk@}}
-+
-+    # fallback to the hardcoded SDK for this wrapper if expected platform directory does not exist.
-+    if [[ ! -d "$DEVELOPER_DIR/Platforms/@xcodePlatform@.platform" ]]; then
-+        export DEVELOPER_DIR=@fallback_sdk@
-+    fi
-+
-+    # Only mangle DEVELOPER_DIR after resolving the correct value.
-+    # This way mangleVarSingle stores the final platform SDK path, not a
-+    # polluted value from a cross-compilation peer SDK's setup hook.
-+    mangleVarSingle DEVELOPER_DIR ${role_suffixes[@]+"${role_suffixes[@]}"}
+diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
+index 1c8b26061b03..2f8faefb6f2a 100644
+--- a/pkgs/build-support/cc-wrapper/setup-hook.sh
++++ b/pkgs/build-support/cc-wrapper/setup-hook.sh
+@@ -123,5 +123,11 @@ export CXX${role_post}=@named_cxx@
+ : ${NIX_HARDENING_ENABLE="@default_hardening_flags_str@"}
+ export NIX_HARDENING_ENABLE
  
-     # xcbuild needs `SDKROOT` to be the name of the SDK, which it sets in its own wrapper,
-     # but compilers expect it to point to the absolute path.
--    export SDKROOT="$DEVELOPER_DIR/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
-+    export SDKROOT="$DEVELOPER_DIR/Platforms/@xcodePlatform@.platform/Developer/SDKs/@xcodePlatform@.sdk"
-+
++# Export Darwin deployment target like IPHONEOS_DEPLOYMENT_TARGET, so tools
++# invoking the compiler directly see a correct minimum version
++if [[ -n "@darwinMinVersionVariable@" ]]; then
 +    export @darwinMinVersionVariable@=${@darwinMinVersionVariable@:-@darwinMinVersion@}
- fi
++fi
++
+ # No local scope in sourced file
+ unset -v role_post
