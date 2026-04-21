@@ -1,168 +1,67 @@
 From: "Andrew Plaza" <github@andrewplaza.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] compiler-rt: iOS + iOS Simulator support
-Date: Tue, 21 Apr 2026 14:27:28 +0000
-Message-ID: <512100.patch.6d4a6d8ed44a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] darwin-sdk-setup, bintools-wrapper: iOS platform handling
+Date: Tue, 21 Apr 2026 14:27:29 +0000
+Message-ID: <512100.patch.a3e7e9651a3a@nixpkgs.nixlore.dev>
 In-Reply-To: <512100@nixpkgs.nixlore.dev>
 References: <512100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512100/commits/6d4a6d8ed44ad8d9a03c9901716d86d34097ab51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512100/commits/a3e7e9651a3adac5062c226cbbbcafd76a93b2dc
 X-GitHub-Login: insipx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable COMPILER_RT_ENABLE_IOS without sanitizers; key the DARWIN_*
-ARCHS/SYSROOT cmake flags on xcodePlatform (simulator uses iossim).
+Substitute @xcodePlatform@ so SDKROOT resolves the right platform SDK
+instead of hardcoded MacOSX; export the deployment-target variable.
 ---
- .../llvm/common/compiler-rt/default.nix       | 100 ++++++++++++++----
- 1 file changed, 79 insertions(+), 21 deletions(-)
+ .../build-support/bintools-wrapper/default.nix |  3 +++
+ .../wrapper-common/darwin-sdk-setup.bash       | 18 ++++++++++++++----
+ 2 files changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-index 3e051ad2c88e..708a052f2901 100644
---- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-@@ -58,8 +58,24 @@ let
-   # use clean up the `cmakeFlags` rats nest below.
-   haveLibcxx = stdenv.cc.libcxx != null;
-   isDarwinStatic = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic;
--  inherit (stdenv.hostPlatform) isMusl isAarch64 isWindows;
--  noSanitizers = !haveLibc || bareMetal || isMusl || isDarwinStatic || isWindows;
-+  inherit (stdenv.hostPlatform)
-+    isMusl
-+    isAarch64
-+    isWindows
-+    isiOS
-+    isiOSSimulator
-+    ;
-+  # Long form (iphoneos / iphonesimulator / macosx) = lowercased xcodePlatform.
-+  # Short form (ios / iossim / osx) = LLVM's compiler-rt DARWIN_<X>_* vocabulary.
-+  darwinLongPlatform = lib.toLower (stdenv.hostPlatform.xcodePlatform or "MacOSX");
-+  darwinCmakePlatform =
-+    {
-+      iphoneos = "ios";
-+      iphonesimulator = "iossim";
-+      macosx = "osx";
-+    }
-+    .${darwinLongPlatform};
-+  noSanitizers = !haveLibc || bareMetal || isMusl || isDarwinStatic || isWindows || isiOS;
- in
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index 69dc6afc9f93..5b5ff45739d6 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -473,6 +473,9 @@ stdenvNoCC.mkDerivation {
+     darwinSdkVersion = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinSdkVersion;
+     darwinMinVersion = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinMinVersion;
+     darwinMinVersionVariable = lib.optionalString targetPlatform.isDarwin targetPlatform.darwinMinVersionVariable;
++    xcodePlatform = lib.optionalString targetPlatform.isDarwin (
++      targetPlatform.xcodePlatform or "MacOSX"
++    );
+     # Wrapped compilers should do something useful even when no SDK is provided at `DEVELOPER_DIR`.
+     ${if stdenvNoCC.targetPlatform.isDarwin && apple-sdk != null then "fallback_sdk" else null} =
+       apple-sdk.__spliced.buildTarget or apple-sdk;
+diff --git a/pkgs/build-support/wrapper-common/darwin-sdk-setup.bash b/pkgs/build-support/wrapper-common/darwin-sdk-setup.bash
+index 3b31a4aa6981..786267d7322d 100644
+--- a/pkgs/build-support/wrapper-common/darwin-sdk-setup.bash
++++ b/pkgs/build-support/wrapper-common/darwin-sdk-setup.bash
+@@ -4,13 +4,23 @@ accumulateRoles
+ # which is a signal that we're targetting darwin.
+ if [[ "@darwinMinVersion@" ]]; then
+     # `DEVELOPER_DIR` is used to dynamically locate libSystem (and the SDK frameworks) based on the SDK at that path.
+-    mangleVarSingle DEVELOPER_DIR ${role_suffixes[@]+"${role_suffixes[@]}"}
+-
+     # Allow wrapped compilers to do something useful when no `DEVELOPER_DIR` is set, which can happen when
+     # the compiler is run outside of a stdenv or intentionally in an environment with no environment variables set.
+-    export DEVELOPER_DIR=${DEVELOPER_DIR_@suffixSalt@:-@fallback_sdk@}
++    export DEVELOPER_DIR=${DEVELOPER_DIR_@suffixSalt@:-${DEVELOPER_DIR:-@fallback_sdk@}}
++
++    # fallback to the hardcoded SDK for this wrapper if expected platform directory does not exist.
++    if [[ ! -d "$DEVELOPER_DIR/Platforms/@xcodePlatform@.platform" ]]; then
++        export DEVELOPER_DIR=@fallback_sdk@
++    fi
++
++    # Only mangle DEVELOPER_DIR after resolving the correct value.
++    # This way mangleVarSingle stores the final platform SDK path, not a
++    # polluted value from a cross-compilation peer SDK's setup hook.
++    mangleVarSingle DEVELOPER_DIR ${role_suffixes[@]+"${role_suffixes[@]}"}
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -129,9 +145,15 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ jq ];
-   buildInputs =
--    lib.optionals (!stdenv.hostPlatform.useLLVM) [
--      python3 # FIXME: infinite recursion for pkgsLLVM
--    ]
-+    lib.optionals
-+      (
-+        !stdenv.hostPlatform.useLLVM
-+        # avoid llvm when cross compiling from darwin
-+        && !(stdenv.hostPlatform.isDarwin && stdenv.buildPlatform != stdenv.hostPlatform)
-+      )
-+      [
-+        python3 # FIXME: infinite recursion for pkgsLLVM
-+      ]
-     ++ lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders
-     ++ lib.optional (stdenv.hostPlatform.isFreeBSD) freebsd.include;
- 
-@@ -173,12 +195,15 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals noSanitizers [
-     (lib.cmakeBool "COMPILER_RT_BUILD_SANITIZERS" false)
-   ]
--  ++ lib.optionals ((useLLVM && !haveLibcxx) || !haveLibc || bareMetal || isMusl || isDarwinStatic) [
--    (lib.cmakeBool "COMPILER_RT_BUILD_XRAY" false)
--    (lib.cmakeBool "COMPILER_RT_BUILD_LIBFUZZER" false)
--    (lib.cmakeBool "COMPILER_RT_BUILD_MEMPROF" false)
--    (lib.cmakeBool "COMPILER_RT_BUILD_ORC" false) # may be possible to build with musl if necessary
--  ]
-+  ++
-+    lib.optionals
-+      ((useLLVM && !haveLibcxx) || !haveLibc || bareMetal || isMusl || isDarwinStatic || isiOS)
-+      [
-+        (lib.cmakeBool "COMPILER_RT_BUILD_XRAY" false)
-+        (lib.cmakeBool "COMPILER_RT_BUILD_LIBFUZZER" false)
-+        (lib.cmakeBool "COMPILER_RT_BUILD_MEMPROF" false)
-+        (lib.cmakeBool "COMPILER_RT_BUILD_ORC" false) # may be possible to build with musl if necessary
-+      ]
-   ++ lib.optionals (!haveLibc || bareMetal) [
-     (lib.cmakeBool "COMPILER_RT_BUILD_PROFILE" false)
-     (lib.cmakeBool "CMAKE_C_COMPILER_WORKS" true)
-@@ -209,13 +234,25 @@ stdenv.mkDerivation (finalAttrs: {
-       # Darwin support, so force it to be enabled during the first stage of the compiler-rt bootstrap.
-       (lib.cmakeBool "COMPILER_RT_HAS_G_FLAG" true)
-     ]
--    ++ [
-+    ++ lib.optionals stdenv.hostPlatform.isMacOS [
-       (lib.cmakeFeature "DARWIN_osx_ARCHS" stdenv.hostPlatform.darwinArch)
-       (lib.cmakeFeature "DARWIN_osx_BUILTIN_ARCHS" stdenv.hostPlatform.darwinArch)
-       (lib.cmakeFeature "SANITIZER_MIN_OSX_VERSION" stdenv.hostPlatform.darwinMinVersion)
-+    ]
-+    ++ [
-       # `COMPILER_RT_DEFAULT_TARGET_ONLY` does not apply to Darwin:
-       # https://github.com/llvm/llvm-project/blob/27ef42bec80b6c010b7b3729ed0528619521a690/compiler-rt/cmake/base-config-ix.cmake#L153
--      (lib.cmakeBool "COMPILER_RT_ENABLE_IOS" false)
-+      (lib.cmakeBool "COMPILER_RT_ENABLE_IOS" stdenv.hostPlatform.isiOS)
-+      (lib.cmakeBool "COMPILER_RT_ENABLE_TVOS" false)
-+      (lib.cmakeBool "COMPILER_RT_ENABLE_WATCHOS" false)
-+    ]
-+    # for iOS cross compilation set macosx targets to empty to
-+    # avoid building for macos.
-+    ++ lib.optionals stdenv.hostPlatform.isiOS [
-+      (lib.cmakeFeature "DARWIN_osx_ARCHS" "")
-+      (lib.cmakeFeature "DARWIN_osx_BUILTIN_ARCHS" "")
-+      (lib.cmakeFeature "DARWIN_${darwinCmakePlatform}_ARCHS" stdenv.hostPlatform.darwinArch)
-+      (lib.cmakeFeature "DARWIN_${darwinCmakePlatform}_BUILTIN_ARCHS" stdenv.hostPlatform.darwinArch)
-     ]
-   )
-   ++ lib.optionals (noSanitizers && lib.versionAtLeast release_version "19") [
-@@ -288,18 +325,39 @@ stdenv.mkDerivation (finalAttrs: {
-         ''
-           substituteInPlace cmake/Modules/AddCompilerRT.cmake \
-             --replace-fail 'find_program(CODESIGN codesign)' ""
--        '';
-+        ''
-+    + lib.optionalString isiOS ''
-+      substituteInPlace cmake/config-ix.cmake \
-+        --replace-fail 'set(DARWIN_ios_MIN_VER 9.0)' \
-+                       'set(DARWIN_ios_MIN_VER ${stdenv.hostPlatform.darwinMinVersion})'
-+    '';
- 
--  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    cmakeFlagsArray+=(
--      "-DDARWIN_macosx_CACHED_SYSROOT=$SDKROOT"
--      "-DDARWIN_macosx_OVERRIDE_SDK_VERSION=$(jq -r .Version "$SDKROOT/SDKSettings.json")"
--    )
--  '';
-+  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin (
-+    let
-+      sdkVersion = ''$(jq -r .Version "$SDKROOT/SDKSettings.json")'';
-+    in
-+    ''
-+      cmakeFlagsArray+=(
-+        "-DDARWIN_${darwinLongPlatform}_CACHED_SYSROOT=$SDKROOT"
-+        "-DDARWIN_${darwinLongPlatform}_OVERRIDE_SDK_VERSION=${sdkVersion}"
-+    ''
-+    + lib.optionalString isiOS ''
-+      "-DDARWIN_macosx_OVERRIDE_SDK_VERSION=${sdkVersion}"
-+    ''
-+    + lib.optionalString (!isiOSSimulator && isiOS) ''
-+      "-DDARWIN_iphonesimulator_OVERRIDE_SDK_VERSION=${sdkVersion}"
-+    ''
-+    + lib.optionalString isiOSSimulator ''
-+      "-DDARWIN_iphoneos_OVERRIDE_SDK_VERSION=${sdkVersion}"
-+    ''
-+    + ''
-+      )
-+    ''
-+  );
- 
-   # Hack around weird upstream RPATH bug
-   postInstall =
--    lib.optionalString (stdenv.hostPlatform.isDarwin) ''
-+    lib.optionalString stdenv.hostPlatform.isMacOS ''
-       ln -s "$out/lib"/*/* "$out/lib"
-     ''
-     + lib.optionalString (useLLVM && stdenv.hostPlatform.isLinux) ''
+     # xcbuild needs `SDKROOT` to be the name of the SDK, which it sets in its own wrapper,
+     # but compilers expect it to point to the absolute path.
+-    export SDKROOT="$DEVELOPER_DIR/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
++    export SDKROOT="$DEVELOPER_DIR/Platforms/@xcodePlatform@.platform/Developer/SDKs/@xcodePlatform@.sdk"
++
++    export @darwinMinVersionVariable@=${@darwinMinVersionVariable@:-@darwinMinVersion@}
+ fi
