@@ -1,19 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neovim: wrapper.nix doesn't check `share/applications` folder before handling
-Date: Tue, 21 Apr 2026 12:21:51 +0000
-Message-ID: <512052.c4288478397@nixpkgs.nixlore.dev>
-In-Reply-To: <512052@nixpkgs.nixlore.dev>
-References: <512052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailwindcss_4: 4.2.2 -> 4.2.3
+Date: Tue, 21 Apr 2026 12:27:24 +0000
+Message-ID: <511901.merged.1776774444@nixpkgs.nixlore.dev>
+In-Reply-To: <511901@nixpkgs.nixlore.dev>
+References: <511901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512052#issuecomment-4288478397
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511901
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Make it works with
-
-Making work everything with every overlay is unfortunately impossible. I am more interested in how you could solve it properly, without modifying `neovim-unwrapped`
-
-@GaetanLepage and @khaneliman maintain NixVim, so they can help you better
+Merged into master as 9c75c0996a1876e022daad9df68d9b5190474e0d.
