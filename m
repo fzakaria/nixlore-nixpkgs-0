@@ -1,27 +1,58 @@
-From: "echozio" <echozio@users.noreply.github.com>
+From: "hamed-elfayome" <hamed-elfayome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ingress2gateway: 0.5.0 -> 1.0.0
-Date: Tue, 21 Apr 2026 20:11:39 +0000
-Message-ID: <512138.c4291472100@nixpkgs.nixlore.dev>
-In-Reply-To: <512138@nixpkgs.nixlore.dev>
-References: <512138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] claude-usage-tracker: 3.0.3 -> 3.1.1
+Date: Tue, 21 Apr 2026 20:11:40 +0000
+Message-ID: <512179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512138#issuecomment-4291472100
-X-GitHub-Login: echozio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512179
+X-GitHub-Login: hamed-elfayome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update claude-usage-tracker from 3.0.3 to 3.1.1.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+  https://github.com/hamed-elfayome/Claude-Usage-Tracker/blob/main/CHANGELOG.md
 
-Command: `nixpkgs-review pr 512138`
-Commit: `8a6853bc7435515119f1edf29d37dd91d1f778c1`
+  Notable changes:
+
+  v3.1.1:
+  - Add Traditional Chinese (zh-Hant) localization (13 languages total)
+  - Fix sign-in to always show fresh login page (proper Google SSO popup handling)
+  - Fix cross-profile credential contamination
+  - Fix menu bar items disappearing on config changes (stable autosave names)
+  - Fix missing translations for multiprofile icon styles
+  - UI improvements for credential entry views
+
+  v3.1.0:
+  - Right-click context menu on status bar icons
+  - Per-element color customization for statusline
+  - Weekly & extra usage segments in statusline
+  - Active profile indicator
+  - Nix installation option
+  - Peak hours indicator
+  - Multiple bug fixes
+
+  Things done
+
+  - Built on platform:
+    - x86_64-linux
+    - aarch64-linux
+    - x86_64-darwin
+    - aarch64-darwin
+  - Tested, as applicable:
+    - [NixOS tests] in [nixos/tests].
+    - [Package tests] at passthru.tests.
+    - Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - Ran nixpkgs-review on this PR. See [nixpkgs-review usage].
+  - Tested basic functionality of all binary files, usually in ./result/bin/.
+  - Nixpkgs Release Notes
+    - Package update: when the change is major or breaking.
+  - NixOS Release Notes
+    - Module addition: when adding a new NixOS module.
+    - Module update: when the change is significant.
+  - Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ingress2gateway
+GitHub: https://github.com/NixOS/nixpkgs/pull/512179
+base-commit: 18fffe5bf11fdcf7ba5675ced97da4d5aa122526
