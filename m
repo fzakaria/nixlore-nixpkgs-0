@@ -1,27 +1,27 @@
-From: "30350n" <30350n@users.noreply.github.com>
+From: "kevinboulain" <kevinboulain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inventree: 1.2.6 -> 1.3.0
-Date: Tue, 21 Apr 2026 07:39:15 +0000
-Message-ID: <510271.rc3115810771@nixpkgs.nixlore.dev>
-In-Reply-To: <510271.rc3108646287@nixpkgs.nixlore.dev>
-References: <510271@nixpkgs.nixlore.dev> <510271.rc3108646287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/prometheus-exporters: add socketOpts and use for node-exporter & postfix-exporter
+Date: Tue, 21 Apr 2026 08:39:31 +0000
+Message-ID: <510391.c4287106170@nixpkgs.nixlore.dev>
+In-Reply-To: <510391@nixpkgs.nixlore.dev>
+References: <510391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510271#discussion_r3115810771
-X-GitHub-Login: 30350n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510391#issuecomment-4287106170
+X-GitHub-Login: kevinboulain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inventree/package.nix b/pkgs/by-name/in/inventree/package.nix
-> @@ -6,19 +6,21 @@
-> [...]
-> -  version = "1.2.6";
-> +  version = "1.3.0";
->    src = fetchFromGitHub {
->      owner = "inventree";
->      repo = "inventree";
->      tag = "${version}";
-> -    hash = "sha256-JJtjW0PAsGiDnM8vwqrSdDtO6QuzdVoyY4MeEyaSH4w=";
-> +    hash = "sha256-JoU0aNniSs8qtxfjepbQ9ST3DyQamBxKJkrx8XeTs7Y=";
+Also, what was allowed by node-exporter under `--web.listen-address` isn't necessarily what systemd allows under `ListenStream`:
+```
+systemd[1]: /etc/systemd/system/prometheus-node-exporter.socket:4: Failed to parse address value in 'localhost:9100', ignoring: Invalid argument
+systemd[1]: prometheus-node-exporter.socket: Unit has no Listen setting (ListenStream=, ListenDatagram=, ListenFIFO=, ...). Refusing.
+```
 
-I'm using `postCheckout` (https://github.com/NixOS/nixpkgs/pull/465497) now.
+Source:
+```nix
+services.prometheus.exporters.node = {
+  enable = true;
+  listenAddress = "localhost";
+};
+```
