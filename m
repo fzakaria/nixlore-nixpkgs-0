@@ -1,46 +1,31 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "Gaute T. Ravndal" <tnhgrge@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/programs/command-not-found: fix eval
-Date: Tue, 21 Apr 2026 14:28:40 +0000
-Message-ID: <512102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/programs/command-not-found: fix eval
+Date: Tue, 21 Apr 2026 14:28:41 +0000
+Message-ID: <512102.patch.205b28d2ec70@nixpkgs.nixlore.dev>
+In-Reply-To: <512102@nixpkgs.nixlore.dev>
+References: <512102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512102/commits/205b28d2ec70c7f05592b71c3c67a265a89d75a3
 X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512102
-base-commit: be5dc3fc8532f79039ed640d016c8ed39304fa81
+ nixos/modules/programs/command-not-found/command-not-found.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
+index 51ec0922c4f7..e6ea41778172 100644
+--- a/nixos/modules/programs/command-not-found/command-not-found.nix
++++ b/nixos/modules/programs/command-not-found/command-not-found.nix
+@@ -61,7 +61,7 @@ in
+   config = lib.mkMerge [
+     {
+       programs.command-not-found = {
+-        enable = lib.mkOptionDefault (builtins.pathExists cfg.dbPath);
++        enable = lib.mkDefault (builtins.pathExists cfg.dbPath);
+         dbPath = pkgs.path + "/programs.sqlite";
+       };
+     }
