@@ -1,17 +1,17 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notesnook: move icon to spec-compliant location
-Date: Mon, 20 Apr 2026 17:33:21 +0000
-Message-ID: <496392.r4142146215@nixpkgs.nixlore.dev>
-In-Reply-To: <496392@nixpkgs.nixlore.dev>
-References: <496392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smithy-cli: init at version 1.68.0
+Date: Tue, 21 Apr 2026 03:32:54 +0000
+Message-ID: <496404.c4285749385@nixpkgs.nixlore.dev>
+In-Reply-To: <496404@nixpkgs.nixlore.dev>
+References: <496404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496392#pullrequestreview-4142146215
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496404#issuecomment-4285749385
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2961
