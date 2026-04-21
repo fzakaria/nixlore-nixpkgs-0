@@ -1,22 +1,18 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sbb-tui: init at 1.13.4
-Date: Tue, 21 Apr 2026 06:21:23 +0000
-Message-ID: <511553.r4145481564@nixpkgs.nixlore.dev>
-In-Reply-To: <511553@nixpkgs.nixlore.dev>
-References: <511553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trio-websocket: disable test due to race condition (Darwin)
+Date: Tue, 21 Apr 2026 06:30:59 +0000
+Message-ID: <511502.c4286382155@nixpkgs.nixlore.dev>
+In-Reply-To: <511502@nixpkgs.nixlore.dev>
+References: <511502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511553#pullrequestreview-4145481564
-X-GitHub-Login: gabyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511502#issuecomment-4286382155
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Currently (some retry) we have all the binaries in the current `staging-next`:
+https://hydra.nixos.org/eval/1824616?filter=trio-websocket
 
-Looks good to me! Lets goo =)
-
-@tomasriveral: Can you squash into one single commit, then we can merge.
-Thanks a lot, this is great.
-
-Reviewed-by: gabyx <gabyx@users.noreply.github.com>
+So let me defer these nontrivial rebuilds to the next iteration.
