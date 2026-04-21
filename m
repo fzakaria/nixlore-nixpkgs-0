@@ -1,16 +1,17 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wimboot: 2.8.0 -> 2.9.0
-Date: Tue, 21 Apr 2026 07:30:53 +0000
-Message-ID: <506996.c4286682725@nixpkgs.nixlore.dev>
-In-Reply-To: <506996@nixpkgs.nixlore.dev>
-References: <506996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: avoid crashing when fds are closed during switch by using `systemd-run --wait --verbose` instead of `systemd-run --pipe`
+Date: Tue, 21 Apr 2026 08:21:53 +0000
+Message-ID: <506897.c4286997349@nixpkgs.nixlore.dev>
+In-Reply-To: <506897@nixpkgs.nixlore.dev>
+References: <506897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506996#issuecomment-4286682725
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506897#issuecomment-4286997349
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #475479 
-- https://hydra.nixos.org/build/324354230
+> At this point I'm fine with waiting tbh.
+
+Thanks for the good work in this issue BTW. Yes I agree we should wait instead of adding the hack proposed above.
