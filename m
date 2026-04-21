@@ -1,56 +1,53 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-25.11] psysh: unbreak, 0.12.7 -> 0.12.22
-Date: Tue, 21 Apr 2026 22:03:12 +0000
-Message-ID: <512207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] psysh: unbreak, update `vendorHash`
+Date: Tue, 21 Apr 2026 22:03:13 +0000
+Message-ID: <512207.patch.5d9a6478569d@nixpkgs.nixlore.dev>
+In-Reply-To: <512207@nixpkgs.nixlore.dev>
+References: <512207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512207/commits/5d9a6478569d6c745be570a119450ce0ea546cb0
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hashes should be different than on master due to changes to buildComposerProject2.
+The vendorHash here is actually what would result if I ran
+`composer remove roave/security-advisories` in composerVendor's preBuild.
+(I cannot get a vendorHash otherwise, as the security advisory stops me
+from creating it.)
 
-Backport of:
-- #459254 (partial)
-- #488301
-- #488986
-- #491276
-- #499364
-- #504882
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit b42c44d76ca30d1a15ef90ccf31ef652e9f3e24d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512207
-base-commit: 0efb4ed2d668c791ac3cb511eed34ec0a5096cb5
+ pkgs/by-name/ps/psysh/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ps/psysh/package.nix b/pkgs/by-name/ps/psysh/package.nix
+index a286afa171f5..8c77bd196f4f 100644
+--- a/pkgs/by-name/ps/psysh/package.nix
++++ b/pkgs/by-name/ps/psysh/package.nix
+@@ -40,12 +40,12 @@ php.buildComposerProject2 (finalAttrs: {
+ 
+     preBuild = ''
+       composer config platform.php 7.4
+-      composer require --no-update symfony/polyfill-iconv:1.31 symfony/polyfill-mbstring:1.31
+-      composer require --no-update --dev roave/security-advisories:dev-latest
+-      composer update --lock --no-install
++      composer require --no-cache --no-update symfony/polyfill-iconv:1.31 symfony/polyfill-mbstring:1.31
++      composer require --no-cache --no-update --dev roave/security-advisories:dev-latest
++      composer update --no-cache --lock --no-install
+     '';
+ 
+-    vendorHash = "sha256-8l5bQ+VnLOtPUspMN1f+iXo7LldPTuYqyrAeW2aVoH8=";
++    vendorHash = "sha256-jKQyQSg08uDTO2RzQCQlKzNiYtXyqiHNdjO+TwIjeUY=";
+   };
+ 
+   doInstallCheck = true;
+@@ -58,7 +58,5 @@ php.buildComposerProject2 (finalAttrs: {
+     mainProgram = "psysh";
+     license = lib.licenses.mit;
+     homepage = "https://psysh.org/";
+-    # `composerVendor` doesn't build
+-    broken = true;
+   };
+ })
