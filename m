@@ -1,12 +1,12 @@
 From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlf: 1.4.1 -> 1.4.1-unstable-2026-03-27
-Date: Wed, 22 Apr 2026 22:33:39 +0000
-Message-ID: <512561.c4300367792@nixpkgs.nixlore.dev>
-In-Reply-To: <512561@nixpkgs.nixlore.dev>
-References: <512561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wcc: fix build with gcc15
+Date: Wed, 22 Apr 2026 22:33:53 +0000
+Message-ID: <512563.c4300368733@nixpkgs.nixlore.dev>
+In-Reply-To: <512563@nixpkgs.nixlore.dev>
+References: <512563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512561#issuecomment-4300367792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512563#issuecomment-4300368733
 X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 512561`
-Commit: [`37f7b74f067c36784b175f933723536a54a9aa5a`](https://github.com/NixOS/nixpkgs/commit/37f7b74f067c36784b175f933723536a54a9aa5a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37f7b74f067c36784b175f933723536a54a9aa5a..pull/512561/head))
-Merge: [`a10c3895b9da4e9ecae99635fa2e645282f1a238`](https://github.com/NixOS/nixpkgs/commit/a10c3895b9da4e9ecae99635fa2e645282f1a238)
+Command: `nixpkgs-review pr 512563`
+Commit: [`00ab84ebc2f92c7221dced19b2a83203a0440b04`](https://github.com/NixOS/nixpkgs/commit/00ab84ebc2f92c7221dced19b2a83203a0440b04) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/00ab84ebc2f92c7221dced19b2a83203a0440b04..pull/512563/head))
+Merge: [`dc06f4203395526866fc33b18e28b52cbdad631d`](https://github.com/NixOS/nixpkgs/commit/dc06f4203395526866fc33b18e28b52cbdad631d)
 
-Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24805635811
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24805796261
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- tlf
+- wcc
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- tlf
+- wcc
 
 ---
 ### `x86_64-darwin`
