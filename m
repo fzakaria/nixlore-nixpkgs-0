@@ -1,41 +1,33 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] nixos-rebuild-ng: don't assert on exact order of calls
-Date: Wed, 22 Apr 2026 16:08:07 +0000
-Message-ID: <512449.patch.f666e9f83681@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] linux_7_0: 7.0 -> 7.0.1
+Date: Wed, 22 Apr 2026 16:08:08 +0000
+Message-ID: <512449.patch.a9d60f3c4ddd@nixpkgs.nixlore.dev>
 In-Reply-To: <512449@nixpkgs.nixlore.dev>
 References: <512449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512449/commits/f666e9f83681577480b6e04b6a47c2d29e72d4f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512449/commits/a9d60f3c4dddfbba6ec759e5e29a1c32bdf6fa82
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on filesystem ordering semantics.
 ---
- pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-index bccb2f196970..9b225eca4e84 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
-@@ -913,7 +913,8 @@ def test_upgrade_channels(mock_run: Mock, mock_geteuid: Mock, tmpdir: Path) -> N
-                 check=False,
-                 sudo=True,
-             ),
--        ]
-+        ],
-+        any_order=True,
-     )
-     mock_run.reset_mock()
- 
-@@ -938,5 +939,6 @@ def test_upgrade_channels(mock_run: Mock, mock_geteuid: Mock, tmpdir: Path) -> N
-                 check=False,
-                 sudo=False,
-             ),
--        ]
-+        ],
-+        any_order=True,
-     )
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index a6e58099a242..e06aa4ad0c27 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -40,8 +40,8 @@
+         "lts": false
+     },
+     "7.0": {
+-        "version": "7.0",
+-        "hash": "sha256:1w4i705i0nl1xqv7fdhdbhy7j3xrzhl31fabs6vmgiw7nf06szxv",
++        "version": "7.0.1",
++        "hash": "sha256:1gw7v1j0pp2w6fm5y1n0krhnfvgab2jkrvcvwl8hx614dnikbjdj",
+         "lts": false
+     }
+ }
