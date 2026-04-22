@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Automatically configure `amd_pstate` using nixos-facter report
-Date: Wed, 22 Apr 2026 14:43:42 +0000
-Message-ID: <512393.c4297220828@nixpkgs.nixlore.dev>
-In-Reply-To: <512393@nixpkgs.nixlore.dev>
-References: <512393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-oneapi.base: add stdenv / compiler wrapper
+Date: Wed, 22 Apr 2026 14:47:22 +0000
+Message-ID: <512223.r4155609672@nixpkgs.nixlore.dev>
+In-Reply-To: <512223@nixpkgs.nixlore.dev>
+References: <512223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512393#issuecomment-4297220828
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512223#pullrequestreview-4155609672
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to #512275
+Approved.
+
+Reviewed-by: balsoft <balsoft@users.noreply.github.com>
