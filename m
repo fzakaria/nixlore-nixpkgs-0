@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Renna42" <Renna42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] truehdd: init at 0.4.0
-Date: Wed, 22 Apr 2026 12:17:23 +0000
-Message-ID: <511067.r4154573357@nixpkgs.nixlore.dev>
+Date: Wed, 22 Apr 2026 12:25:38 +0000
+Message-ID: <511067.c4296189787@nixpkgs.nixlore.dev>
 In-Reply-To: <511067@nixpkgs.nixlore.dev>
 References: <511067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511067#pullrequestreview-4154573357
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511067#issuecomment-4296189787
+X-GitHub-Login: Renna42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff looks fine, but the package doesn't seem to be actively developed (last commit was 8 months ago).  Is it in a completed state?
+I have used this software a while and it works well in most time. I think it's already completed.
+
+Also Cavernize is using it's library to decode TrueHD media. It's a software with busy updates. So it should work well.
