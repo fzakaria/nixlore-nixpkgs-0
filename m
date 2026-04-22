@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] infrastructure-agent: 1.73.1 -> 1.74.1
-Date: Wed, 22 Apr 2026 22:30:02 +0000
-Message-ID: <512566.patch.2449164f6ae6@nixpkgs.nixlore.dev>
-In-Reply-To: <512566@nixpkgs.nixlore.dev>
-References: <512566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-pages: 6.17 -> 6.18
+Date: Wed, 22 Apr 2026 22:30:40 +0000
+Message-ID: <512562.c4300355794@nixpkgs.nixlore.dev>
+In-Reply-To: <512562@nixpkgs.nixlore.dev>
+References: <512562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512566/commits/2449164f6ae6775abd2c5c1206520503253b854e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512562#issuecomment-4300355794
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/infrastructure-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/infrastructure-agent/package.nix b/pkgs/by-name/in/infrastructure-agent/package.nix
-index c4ef3a8518fe..38babc30309b 100644
---- a/pkgs/by-name/in/infrastructure-agent/package.nix
-+++ b/pkgs/by-name/in/infrastructure-agent/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "infrastructure-agent";
--  version = "1.73.1";
-+  version = "1.74.1";
- 
-   src = fetchFromGitHub {
-     owner = "newrelic";
-     repo = "infrastructure-agent";
-     rev = finalAttrs.version;
--    hash = "sha256-fxOvtMAwCR5Y9VhUsR8BF76+REH39+pyGyjxLXwRx1k=";
-+    hash = "sha256-btvhrVt6xU1IMEyjs873EeErtRKzoD/PvfTRHzBw0UI=";
-   };
- 
-   vendorHash = "sha256-xkoNVXRm8OkVd2f3cSFE1QIF6EHhh8AQh/YZYt22+MU=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512562 --additional-package nixosTests.man-pages`
+Commit: `ae373ae097e0f6413df2a8bac0ef64267a7445c9`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- nixosTests.man-pages
+
+  :white_check_mark: 2 packages built:
+
+- man-pages
+- man-pages.man
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- nixosTests.man-pages
+
+  :white_check_mark: 2 packages built:
+
+- man-pages
+- man-pages.man
