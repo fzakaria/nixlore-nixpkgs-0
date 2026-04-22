@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teip: 2.3.2 -> 2.3.3
-Date: Wed, 22 Apr 2026 19:05:42 +0000
-Message-ID: <512487.patch.9d03cff4d13c@nixpkgs.nixlore.dev>
-In-Reply-To: <512487@nixpkgs.nixlore.dev>
-References: <512487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.15.5 -> 0.15.6
+Date: Wed, 22 Apr 2026 19:05:55 +0000
+Message-ID: <512147.c4299191163@nixpkgs.nixlore.dev>
+In-Reply-To: <512147@nixpkgs.nixlore.dev>
+References: <512147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512487/commits/9d03cff4d13c89a9e39646f8329d06b9aadc34b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512147#issuecomment-4299191163
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/teip/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@RossSmyth wants to merge this PR.
 
-diff --git a/pkgs/by-name/te/teip/package.nix b/pkgs/by-name/te/teip/package.nix
-index a6b39783ca59..c413827e33f6 100644
---- a/pkgs/by-name/te/teip/package.nix
-+++ b/pkgs/by-name/te/teip/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "teip";
--  version = "2.3.2";
-+  version = "2.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "greymd";
-     repo = "teip";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Lr4nlAM2mEKwF3HXso/6FQEKoQK43xxLMgOU7j7orYg=";
-+    hash = "sha256-isdp0EbHsge5vn4h1rKH2LCLFGp33BXew4SU48QKz7g=";
-   };
- 
--  cargoHash = "sha256-FFv/Msx6fXRJuRH8hjhBgc7XCg5EKWantNKQHwXpa4o=";
-+  cargoHash = "sha256-YEgLNfES9ffxwz+mR+fjDONa2M0JxvKtmoYBORDaY8w=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: RossSmyth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RossSmyth is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
