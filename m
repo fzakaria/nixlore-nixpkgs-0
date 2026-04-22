@@ -1,21 +1,52 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.53.0 -> 2.54.0
-Date: Wed, 22 Apr 2026 11:38:10 +0000
-Message-ID: <512021.r4154301207@nixpkgs.nixlore.dev>
-In-Reply-To: <512021@nixpkgs.nixlore.dev>
-References: <512021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] goose-cli: 1.28.0 -> 1.47.0; goose-desktop: init at 1.47.0
+Date: Wed, 22 Apr 2026 11:47:27 +0000
+Message-ID: <511735.c4295890017@nixpkgs.nixlore.dev>
+In-Reply-To: <511735@nixpkgs.nixlore.dev>
+References: <511735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512021#pullrequestreview-4154301207
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735#issuecomment-4295890017
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Build on aarch64, including `passthru.tests` apart from the Buildbot test, has all passed; the missing Buildbot test is due to my aarch64 system not having kvm rather than any bug.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-As I commented, I'd prefer to get someone to run some Darwin tests before merging, but I don't think we should wait indefinitely if that's not forthcoming.
+Command: `nixpkgs-review pr 511735`
+Commit: [`125e63b2f02e8bf308aa90db39ca521fa9eb93bc`](https://github.com/NixOS/nixpkgs/commit/125e63b2f02e8bf308aa90db39ca521fa9eb93bc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/125e63b2f02e8bf308aa90db39ca521fa9eb93bc..pull/511735/head))
+Merge: [`cb0d3640c71c2521c1f04cb4658e0eabb93455d7`](https://github.com/NixOS/nixpkgs/commit/cb0d3640c71c2521c1f04cb4658e0eabb93455d7)
 
-Reviewed-by: me-and <me-and@users.noreply.github.com>
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/24772046836
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- goose-cli
+- goose-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
