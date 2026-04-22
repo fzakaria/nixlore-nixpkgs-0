@@ -1,46 +1,59 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcporter: 0.8.1 -> 0.9.0
-Date: Wed, 22 Apr 2026 17:15:27 +0000
-Message-ID: <512464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mcporter: 0.8.1 -> 0.9.0
+Date: Wed, 22 Apr 2026 17:15:28 +0000
+Message-ID: <512464.patch.72669b903c14@nixpkgs.nixlore.dev>
+In-Reply-To: <512464@nixpkgs.nixlore.dev>
+References: <512464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512464/commits/72669b903c144b196c0ef410413f66059831bbce
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512464
-base-commit: 0726a0ecb6d4e08f6adced58726b95db924cef57
+ pkgs/by-name/mc/mcporter/package.nix | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/mc/mcporter/package.nix b/pkgs/by-name/mc/mcporter/package.nix
+index 3149f7090d7a..899e464198e3 100644
+--- a/pkgs/by-name/mc/mcporter/package.nix
++++ b/pkgs/by-name/mc/mcporter/package.nix
+@@ -13,19 +13,31 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mcporter";
+-  version = "0.8.1";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "steipete";
+     repo = "mcporter";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-I7UqHsi4pw4wQB4bb8XObo4aUOVtYpF17aYzEHzgCrg=";
++    hash = "sha256-IH0jYDkmEPPvy/g5+YfkNBwG2QUMwkuVCnSeSTsNHNw=";
+   };
+ 
++  # Fix lockfile specifier mismatch: package.json overrides vite to exact
++  # "8.0.8" but the lockfile still records specifier as "^8.0.8"
++  postPatch = ''
++    substituteInPlace pnpm-lock.yaml \
++      --replace-fail 'specifier: ^8.0.8' 'specifier: 8.0.8'
++  '';
++
+   pnpmDeps = fetchPnpmDeps {
+-    inherit (finalAttrs) pname version src;
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      postPatch
++      ;
+     fetcherVersion = 2;
+-    hash = "sha256-OJhlpKwRCE7IqstwIzj1dBJMbMyPVA/w3RVnYfjz764=";
++    hash = "sha256-dCue5Id5gcddoqoHKeB3uwxR4jtoBJx/mUzHLnb8o14=";
+   };
+ 
+   nativeBuildInputs = [
