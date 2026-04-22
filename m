@@ -1,45 +1,29 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] speedscope: migrate to finalAttrs
-Date: Wed, 22 Apr 2026 13:51:23 +0000
-Message-ID: <512385.patch.6219ed65ed61@nixpkgs.nixlore.dev>
-In-Reply-To: <512385@nixpkgs.nixlore.dev>
-References: <512385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-oneapi.base: add stdenv / compiler wrapper
+Date: Wed, 22 Apr 2026 13:53:56 +0000
+Message-ID: <512223.rc3124444716@nixpkgs.nixlore.dev>
+In-Reply-To: <512223.rc3123607312@nixpkgs.nixlore.dev>
+References: <512223@nixpkgs.nixlore.dev> <512223.rc3123607312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512385/commits/6219ed65ed610b15796a5fa5ade2c7b05022bfbf
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512223#discussion_r3124444716
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/speedscope/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/intel-oneapi/tests.nix b/pkgs/development/libraries/intel-oneapi/tests.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +      int main() {
+> +        sycl::queue q;
+> +        std::cout << q.get_device().get_info<sycl::info::device::name>() << std::endl;
+> +        return 0;
+> +      }
+> +    '';
+> +    dontUnpack = true;
+> +    buildPhase = "icpx -fsycl $src -o test";
 
-diff --git a/pkgs/by-name/sp/speedscope/package.nix b/pkgs/by-name/sp/speedscope/package.nix
-index fc31a0af31b8..3c59e76b7a5b 100644
---- a/pkgs/by-name/sp/speedscope/package.nix
-+++ b/pkgs/by-name/sp/speedscope/package.nix
-@@ -5,14 +5,14 @@
-   versionCheckHook,
- }:
- 
--buildNpmPackage rec {
-+buildNpmPackage (finalAttrs: {
-   pname = "speedscope";
-   version = "1.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "jlfwong";
-     repo = "speedscope";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-2kBgOMWSr3XEkcfzetA4njIE2co+mHoPPUFmKn0tMVk=";
- 
-     # scripts/prepack.sh wants to extract the git commit from .git
-@@ -50,4 +50,4 @@ buildNpmPackage rec {
-     mainProgram = "speedscope";
-     maintainers = with lib.maintainers; [ thomasjm ];
-   };
--}
-+})
+As is, this'll fail in the nix sandbox, because it wont find any SYCL devices in it
+
+Changed the test code to guard against that
