@@ -1,48 +1,31 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mattermost-desktop: disable update checking
-Date: Wed, 22 Apr 2026 12:04:29 +0000
-Message-ID: <512364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermost-desktop: disable update checking
+Date: Wed, 22 Apr 2026 12:04:30 +0000
+Message-ID: <512364.patch.c3e216bd2786@nixpkgs.nixlore.dev>
+In-Reply-To: <512364@nixpkgs.nixlore.dev>
+References: <512364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512364/commits/c3e216bd2786782fa611979a33bb131661002500
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the package is not updated in Nixpkgs, users cannot upgrade themselves, so it does not make sense to show update notifications.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512364
-base-commit: 336f17028a62f9509f171b8cc48501261fb6b11f
+ pkgs/by-name/ma/mattermost-desktop/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ma/mattermost-desktop/package.nix b/pkgs/by-name/ma/mattermost-desktop/package.nix
+index 7dc24b53521e..14911d6e4cb6 100644
+--- a/pkgs/by-name/ma/mattermost-desktop/package.nix
++++ b/pkgs/by-name/ma/mattermost-desktop/package.nix
+@@ -37,6 +37,8 @@ buildNpmPackage rec {
+       --replace-fail \
+         "const VERSION = childProcess.execSync('git rev-parse --short HEAD', {cwd: __dirname}).toString();" \
+         "const VERSION = process.env.version;"
++    substituteInPlace src/common/config/buildConfig.ts \
++      --replace-fail 'enableUpdateNotifications: true,' 'enableUpdateNotifications: false,'
+   '';
+ 
+   postBuild = ''
