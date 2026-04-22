@@ -1,50 +1,87 @@
-From: "Scandiravian" <Scandiravian@users.noreply.github.com>
+From: "Scandiravian" <nixos@scandiravian.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Automatically configure `amd_pstate` using nixos-facter report
-Date: Wed, 22 Apr 2026 14:38:57 +0000
-Message-ID: <512393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/amd-pstate: init module
+Date: Wed, 22 Apr 2026 14:38:58 +0000
+Message-ID: <512393.patch.3b5d559484cd@nixpkgs.nixlore.dev>
+In-Reply-To: <512393@nixpkgs.nixlore.dev>
+References: <512393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512393/commits/3b5d559484cd4e8b206559e15f1c109461f11bee
 X-GitHub-Login: Scandiravian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've moved from nixos-hardware to using factor for configuring the hardware of my systems and I noticed that `amd_pstate` was not automatically configured. I've made a quick implementation based on the [one in nixos-hardware](https://github.com/NixOS/nixos-hardware/blob/72674a6b5599e844c045ae7449ba91f803d44ebc/common/cpu/amd/pstate.nix#L16) and configured it to be enabled if the required feature is detected by facter.
-
-I've tested it on my own machine where it works as expected.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Allows configuring the performance control profile for AMD systems
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512393
-base-commit: e9b71dc3c4e8555083d28ca9b0b1cd7a52123590
+ nixos/modules/hardware/cpu/amd-pstate.nix | 48 +++++++++++++++++++++++
+ nixos/modules/module-list.nix             |  1 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 nixos/modules/hardware/cpu/amd-pstate.nix
+
+diff --git a/nixos/modules/hardware/cpu/amd-pstate.nix b/nixos/modules/hardware/cpu/amd-pstate.nix
+new file mode 100644
+index 000000000000..f6edc10153fe
+--- /dev/null
++++ b/nixos/modules/hardware/cpu/amd-pstate.nix
+@@ -0,0 +1,48 @@
++{ lib, config, ... }:
++let
++  inherit (lib) types;
++  cfg = config.hardware.cpu.amd.pstate;
++  kver = config.boot.kernelPackages.kernel.version;
++
++  kernel6_1To6_3 = (lib.versionAtLeast kver "6.1") && (lib.versionOlder kver "6.3");
++  kernel6_3OrLater = lib.versionAtLeast kver "6.3";
++in
++{
++  options.hardware.cpu.amd.pstate = {
++    enable = lib.mkEnableOption "AMD CPU performance control";
++
++    mode = lib.mkOption {
++      type = types.nullOr (
++        types.enum [
++          "active"
++          "passive"
++          "guided"
++        ]
++      );
++      default =
++        if kernel6_3OrLater then
++          "active"
++        else if kernel6_1To6_3 then
++          "passive"
++        else
++          null;
++
++      defaultText = "Dependent on the Linux kernel version";
++      description = ''
++        The different performance characteristics of `amd_pstate` modes are described here: https://www.kernel.org/doc/html/latest/admin-guide/pm/amd-pstate.html#amd-pstate-driver-operation-modes
++      '';
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    boot = lib.mkMerge [
++      (lib.mkIf (cfg.mode == null) {
++        kernelParams = [ "initcall_blacklist=acpi_cpufreq_init" ];
++        kernelModules = [ "amd-pstate" ];
++      })
++      (lib.mkIf (cfg.mode != null) {
++        kernelParams = [ "amd_pstate=${cfg.mode}" ];
++      })
++    ];
++  };
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 774140f86d92..773a07588422 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -58,6 +58,7 @@
+   ./hardware/coral.nix
+   ./hardware/corectrl.nix
+   ./hardware/cpu/amd-microcode.nix
++  ./hardware/cpu/amd-pstate.nix
+   ./hardware/cpu/amd-ryzen-smu.nix
+   ./hardware/cpu/amd-sev.nix
+   ./hardware/cpu/intel-microcode.nix
