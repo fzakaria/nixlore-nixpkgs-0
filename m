@@ -1,23 +1,29 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merge-bot: add `no ci errors` to checklist
-Date: Wed, 22 Apr 2026 23:33:30 +0000
-Message-ID: <512554.c4300616579@nixpkgs.nixlore.dev>
-In-Reply-To: <512554@nixpkgs.nixlore.dev>
-References: <512554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 1.42.4 -> 1.43.0
+Date: Wed, 22 Apr 2026 23:35:13 +0000
+Message-ID: <512488.c4300623469@nixpkgs.nixlore.dev>
+In-Reply-To: <512488@nixpkgs.nixlore.dev>
+References: <512488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512554#issuecomment-4300616579
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512488#issuecomment-4300623469
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The purpose of auto merge is to let GitHub merge the PR once rulesets (like `no PR failure` status check) are satisfied.
+@kashw2 wants to merge this PR.
 
-We already document:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages.
 
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
-
-in the bot comment when it uses Auto Merge. And we already use a direct enqueue when possible.
-
-I'm not sure there's anything more to do?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
