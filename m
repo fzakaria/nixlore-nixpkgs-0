@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-supafaust: 0-unstable-2026-03-31 -> 0-unstable-2026-04-20
-Date: Wed, 22 Apr 2026 18:23:42 +0000
-Message-ID: <512442.merged.1776882222@nixpkgs.nixlore.dev>
-In-Reply-To: <512442@nixpkgs.nixlore.dev>
-References: <512442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad-testing: 10.0-2026-04-06 -> 10.0-2026-04-22
+Date: Wed, 22 Apr 2026 18:26:16 +0000
+Message-ID: <512298.c4298932307@nixpkgs.nixlore.dev>
+In-Reply-To: <512298@nixpkgs.nixlore.dev>
+References: <512298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512442
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512298#issuecomment-4298932307
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fbed93b0839faedc03546850891225e6b00528a.
+@NixOS/nixpkgs-merge-bot merge
