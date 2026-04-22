@@ -1,17 +1,15 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "83noit" <83noit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ejabberd:_26.02_=E2=86=92_26.04?=
-Date: Wed, 22 Apr 2026 05:37:08 +0000
-Message-ID: <504293.r4152266794@nixpkgs.nixlore.dev>
-In-Reply-To: <504293@nixpkgs.nixlore.dev>
-References: <504293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ttdl: 4.25.1 -> 6.1.1
+Date: Wed, 22 Apr 2026 10:02:57 +0000
+Message-ID: <504369.c4295299583@nixpkgs.nixlore.dev>
+In-Reply-To: <504369@nixpkgs.nixlore.dev>
+References: <504369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504293#pullrequestreview-4152266794
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504369#issuecomment-4295299583
+X-GitHub-Login: 83noit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: chuangzhu <chuangzhu@users.noreply.github.com>
+Friendly ping — the two ofborg darwin checks have been queued since March 28 with no movement. nixpkgs-review-gha already confirmed successful darwin builds on both aarch64 and x86_64 (see comment above). Happy to do anything on my end to help this move forward.
