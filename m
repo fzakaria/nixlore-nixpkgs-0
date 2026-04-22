@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mfukuba" <12195032+mfukuba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ruby_4_0: 4.0.2 -> 4.0.3
-Date: Wed, 22 Apr 2026 03:51:13 +0000
-Message-ID: <512247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby_4_0: 4.0.2 -> 4.0.3
+Date: Wed, 22 Apr 2026 03:51:14 +0000
+Message-ID: <512247.patch.ab33b178b8c2@nixpkgs.nixlore.dev>
+In-Reply-To: <512247@nixpkgs.nixlore.dev>
+References: <512247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512247/commits/ab33b178b8c29b21923d2db08ee51e4561562975
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #512089.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5e41e0c468903562cb53b1b7b3e62e29734b72f8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512247
-base-commit: c054ce50193416763a4110065ac1a3a456d029a7
+ pkgs/development/interpreters/ruby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index d539a987b264..5535afdff4d2 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -413,8 +413,8 @@ in
+   };
+ 
+   ruby_4_0 = generic {
+-    version = rubyVersion "4" "0" "2" "";
+-    hash = "sha256-UVArJrULaN9JYzNspB42jN6SySj6+RZU3kxMF5H4Kqw=";
++    version = rubyVersion "4" "0" "3" "";
++    hash = "sha256-d5ZKzDcNXIN1uVAuW6bBPAPvkaueufUhyE+0K5yaaw8=";
+     cargoHash = "sha256-z7NwWc4TaR042hNx0xgRkh/BQEpEJtE53cfrN0qNiE0=";
+   };
+ 
