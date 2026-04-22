@@ -1,29 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js-ui: 11.16.0 -> 11.16.1
-Date: Wed, 22 Apr 2026 19:05:56 +0000
-Message-ID: <512481.c4299191269@nixpkgs.nixlore.dev>
-In-Reply-To: <512481@nixpkgs.nixlore.dev>
-References: <512481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.0
+Date: Wed, 22 Apr 2026 19:06:04 +0000
+Message-ID: <512341.rc3126311766@nixpkgs.nixlore.dev>
+In-Reply-To: <512341.patch.22ef52fdc90b@nixpkgs.nixlore.dev>
+References: <512341@nixpkgs.nixlore.dev> <512341.patch.22ef52fdc90b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512481#issuecomment-4299191269
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512341#discussion_r3126311766
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdombroski wants to merge this PR.
+> diff --git a/pkgs/by-name/st/stalwart/package.nix b/pkgs/by-name/st/stalwart/package.nix
+> @@ -173,6 +177,38 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      # thread 'store::search_tests' (912386) panicked at tests/src/store/mod.rs:116:10:
+>      # Missing store type. Try running `STORE=<store_type> cargo test`: NotPresent
+>      "store::search_tests"
+> +    # Missing or invalid store type. Try running `STORE=<store_type> cargo test`: NotPresent
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: cdombroski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: cdombroski is a maintainer of all touched packages.
+What about adding
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
+preCheck = ''
+  export STORE=Sqlite
+'';
+```
+
+or `env.STORE = "Sqlite"`
+
+(or whatever is needed to have it use the sqlite store)
