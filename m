@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-checks: fix eval error
-Date: Wed, 22 Apr 2026 15:05:48 +0000
-Message-ID: <512356.c4297386770@nixpkgs.nixlore.dev>
-In-Reply-To: <512356@nixpkgs.nixlore.dev>
-References: <512356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usage: 3.2.0 -> 3.2.1
+Date: Wed, 22 Apr 2026 15:06:49 +0000
+Message-ID: <512255.merged.1776870409@nixpkgs.nixlore.dev>
+In-Reply-To: <512255@nixpkgs.nixlore.dev>
+References: <512255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512356#issuecomment-4297386770
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512255
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found this one: https://github.com/NixOS/nixpkgs/pull/510385#issuecomment-4297383973
+Merged into master as 68c013565572a59a974cdc6eee7b41f419f94302.
