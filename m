@@ -1,31 +1,31 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/50] regexploit: fix changelog
-Date: Wed, 22 Apr 2026 21:48:55 +0000
-Message-ID: <512551.patch.d2888dc2904b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/50] sequoia-sop: fix changelog
+Date: Wed, 22 Apr 2026 21:48:56 +0000
+Message-ID: <512551.patch.c712f23e0363@nixpkgs.nixlore.dev>
 In-Reply-To: <512551@nixpkgs.nixlore.dev>
 References: <512551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512551/commits/d2888dc2904b3ab70baa8dadde89d870d4f1aa80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512551/commits/c712f23e0363a0cb535871c3e515dbe946ec09bf
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/regexploit/package.nix | 2 +-
+ pkgs/by-name/se/sequoia-sop/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/re/regexploit/package.nix b/pkgs/by-name/re/regexploit/package.nix
-index 00afe1b51696..bed39f091464 100644
---- a/pkgs/by-name/re/regexploit/package.nix
-+++ b/pkgs/by-name/re/regexploit/package.nix
-@@ -27,7 +27,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+diff --git a/pkgs/by-name/se/sequoia-sop/package.nix b/pkgs/by-name/se/sequoia-sop/package.nix
+index 976c2334d062..ec64a9a8a39d 100644
+--- a/pkgs/by-name/se/sequoia-sop/package.nix
++++ b/pkgs/by-name/se/sequoia-sop/package.nix
+@@ -54,7 +54,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
    meta = {
-     description = "Tool to find regular expressions which are vulnerable to ReDoS";
-     homepage = "https://github.com/doyensec/regexploit";
--    changelog = "https://github.com/doyensec/regexploit/releases/tag/v${finalAttrs.src.tag}";
-+    changelog = "https://github.com/doyensec/regexploit/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
+     description = "Implementation of the Stateless OpenPGP Command Line Interface using Sequoia";
+     homepage = "https://gitlab.com/sequoia-pgp/sequoia-sop";
+-    changelog = "https://gitlab.com/sequoia-pgp/sequoia-sop/-/blob/v${finalAttrs.src.tag}/NEWS";
++    changelog = "https://gitlab.com/sequoia-pgp/sequoia-sop/-/blob/${finalAttrs.src.tag}/NEWS";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ doronbehar ];
+     mainProgram = "sqop";
