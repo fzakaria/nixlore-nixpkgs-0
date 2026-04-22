@@ -1,15 +1,15 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "tomcumming" <tomcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gowall: 0.2.3 -> 0.2.4
-Date: Wed, 22 Apr 2026 20:25:11 +0000
-Message-ID: <508622.c4299715520@nixpkgs.nixlore.dev>
-In-Reply-To: <508622@nixpkgs.nixlore.dev>
-References: <508622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update Purescript to v0.15.16
+Date: Wed, 22 Apr 2026 20:33:11 +0000
+Message-ID: <508691.c4299763655@nixpkgs.nixlore.dev>
+In-Reply-To: <508691@nixpkgs.nixlore.dev>
+References: <508691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508622#issuecomment-4299715520
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508691#issuecomment-4299763655
+X-GitHub-Login: tomcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@cdepillabout @justinwoo @mbbx6spp could you take a look, please?
