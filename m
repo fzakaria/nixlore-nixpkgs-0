@@ -1,46 +1,43 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] COSMIC stable 1.0.11
-Date: Wed, 22 Apr 2026 05:54:36 +0000
-Message-ID: <512264@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/25] cosmic-applets: 1.0.10 -> 1.0.11
+Date: Wed, 22 Apr 2026 05:54:37 +0000
+Message-ID: <512264.patch.0c7bc506fdac@nixpkgs.nixlore.dev>
+In-Reply-To: <512264@nixpkgs.nixlore.dev>
+References: <512264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512264/commits/0c7bc506fdac6f839a0cd638cfd847ed674e30b2
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512264
-base-commit: c7770b178a7a476028305dface3476680eb4eb04
+ pkgs/by-name/co/cosmic-applets/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/cosmic-applets/package.nix b/pkgs/by-name/co/cosmic-applets/package.nix
+index acb6ab6403a9..8db4ab449bad 100644
+--- a/pkgs/by-name/co/cosmic-applets/package.nix
++++ b/pkgs/by-name/co/cosmic-applets/package.nix
+@@ -20,17 +20,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosmic-applets";
+-  version = "1.0.10";
++  version = "1.0.11";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "cosmic-applets";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-+E7d8I9xKaTzJzVlJhPb23ak8M9wgjnB6rwYFdpnjcs=";
++    hash = "sha256-ONt+2bxjaPr2WOlcMmPesG7EwG8unEcSI0g/AySgYuo=";
+   };
+ 
+-  cargoHash = "sha256-uxz6kMuxhDTehHxDcA43iO+zVHBofbtO6HZoWEf3E30=";
++  cargoHash = "sha256-jRG1G/GXMals/IkDsMSIx6rwDQ+HxINPm0jsat1jjC0=";
+ 
+   nativeBuildInputs = [
+     just
