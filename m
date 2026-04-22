@@ -1,43 +1,27 @@
-From: "nescias" <nescias@posteo.de>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sequoia-git: 0.5.0 -> 0.6.0
-Date: Wed, 22 Apr 2026 14:32:46 +0000
-Message-ID: <512392.patch.9c2d68b46a13@nixpkgs.nixlore.dev>
-In-Reply-To: <512392@nixpkgs.nixlore.dev>
-References: <512392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-oneapi.base: add stdenv / compiler wrapper
+Date: Wed, 22 Apr 2026 14:33:30 +0000
+Message-ID: <512223.rc3124717752@nixpkgs.nixlore.dev>
+In-Reply-To: <512223.rc3123607312@nixpkgs.nixlore.dev>
+References: <512223@nixpkgs.nixlore.dev> <512223.rc3123607312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512392/commits/9c2d68b46a131c9b2155d110b1bf9a268838cfe0
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512223#discussion_r3124717752
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/by-name/se/sequoia-git/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/intel-oneapi/tests.nix b/pkgs/development/libraries/intel-oneapi/tests.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +      int main() {
+> +        sycl::queue q;
+> +        std::cout << q.get_device().get_info<sycl::info::device::name>() << std::endl;
+> +        return 0;
+> +      }
+> +    '';
+> +    dontUnpack = true;
+> +    buildPhase = "icpx -fsycl $src -o test";
 
-diff --git a/pkgs/by-name/se/sequoia-git/package.nix b/pkgs/by-name/se/sequoia-git/package.nix
-index 47ef3dcee3a9..c28836c7c00b 100644
---- a/pkgs/by-name/se/sequoia-git/package.nix
-+++ b/pkgs/by-name/se/sequoia-git/package.nix
-@@ -14,16 +14,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "sequoia-git";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchFromGitLab {
-     owner = "sequoia-pgp";
-     repo = "sequoia-git";
-     rev = "v${version}";
--    hash = "sha256-7ynaz48j/ebQAZ2QxeWwkf7kFP70HKtHCv4/wGxxaVY=";
-+    hash = "sha256-1nSFzpz0Rl9uoE59teP3o7PduSmA20QEhe+fvTM6JGA=";
-   };
- 
--  cargoHash = "sha256-+sIH4zFLewNNkpd42co2B0rLrIsde5gsBDsqSSc0HZQ=";
-+  cargoHash = "sha256-/9/nTqCRi74TMToWQjtnnzQ8en+nqKT8gUipNcHTxvs=";
- 
-   buildInputs = [
-     openssl.dev
+Oh, my bad, I thought I tried to build all three of them on my machine, guess not
