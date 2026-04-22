@@ -1,51 +1,53 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] nixos/systemd/initrd: fix modprobe
-Date: Wed, 22 Apr 2026 16:08:01 +0000
-Message-ID: <512449.patch.7fed7a400d36@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] nixos-rebuild-ng: mock pathlib.Path.exists in test_upgrade_channels
+Date: Wed, 22 Apr 2026 16:08:02 +0000
+Message-ID: <512449.patch.2c7f0d797019@nixpkgs.nixlore.dev>
 In-Reply-To: <512449@nixpkgs.nixlore.dev>
 References: <512449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512449/commits/7fed7a400d3605d8a390607eaabda0fba00d900f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512449/commits/2c7f0d79701976cc68481e6ed23e245e860da2b1
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Contains the same fix as in d36077c0b686c91cea9d20edd58da632d4f28318 but
-now for the initrd.
----
- nixos/modules/system/boot/systemd/initrd.nix | 4 ++++
- nixos/tests/systemd-initrd-modprobe.nix      | 4 ++++
- 2 files changed, 8 insertions(+)
+This should avoid make it try to call the real path to see if it exists.
+Seems to be an issue in a particular setup in aarch64-darwin at least,
+but I can't reproduce.
 
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index 370fceb94844..3dd954a526bb 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -640,6 +640,10 @@ in
-           ) cfg.automounts
-         );
+Fix: #511860.
+---
+ pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+index f8c6d75c5290..8fb4d5ef166e 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+@@ -892,11 +892,13 @@ def test_switch_to_configuration_with_systemd_run(
+     ],
+ )
+ @patch("pathlib.Path.is_dir", autospec=True, return_value=True)
++@patch("pathlib.Path.exists", autospec=True, return_value=False)
+ @patch("os.geteuid", autospec=True, return_value=1000)
+ @patch(get_qualified_name(n.run_wrapper, n), autospec=True)
+ def test_upgrade_channels(
+     mock_run: Mock,
+     mock_geteuid: Mock,
++    mock_exists: Mock,
+     mock_is_dir: Mock,
+     mock_glob: Mock,
+ ) -> None:
+@@ -912,7 +914,11 @@ def test_upgrade_channels(
+         ["nix-channel", "--update", "nixos"], check=False, sudo=True
+     )
  
-+      services."modprobe@" = lib.mkIf (config.system.build.kernel.config.isYes "MODULES") {
-+        serviceConfig.ExecSearchPath = lib.makeBinPath [ cfg.package.kmod ];
-+      };
++    # root check
+     mock_geteuid.return_value = 0
++    # (channel_path / ".update-on-nixos-rebuild").exists()
++    mock_exists.return_value = True
 +
-       services.initrd-find-nixos-closure = lib.mkIf (!config.system.nixos-init.enable) {
-         description = "Find NixOS closure";
- 
-diff --git a/nixos/tests/systemd-initrd-modprobe.nix b/nixos/tests/systemd-initrd-modprobe.nix
-index 88237f5ab801..894de6e29ffd 100644
---- a/nixos/tests/systemd-initrd-modprobe.nix
-+++ b/nixos/tests/systemd-initrd-modprobe.nix
-@@ -18,6 +18,10 @@
-     rtt = machine.succeed("cat /sys/module/tcp_hybla/parameters/rtt0")
-     assert int(rtt) == 42, "Parameter should be respected for initrd kernel modules"
- 
-+    with subtest("modprobe@ services work"):
-+      modprobe_service_status = machine.succeed("systemctl show --property ExecMainStatus modprobe@9pnet_virtio.service")
-+      t.assertEqual("ExecMainStatus=0\n", modprobe_service_status)
-+
-     # Make sure it sticks in stage 2
-     machine.switch_root()
-     machine.wait_for_unit("multi-user.target")
+     n.upgrade_channels(all_channels=True, sudo=False)
+     mock_run.assert_has_calls(
+         [
