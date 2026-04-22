@@ -1,52 +1,40 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glances: 4.5.3.2 -> 4.5.4
-Date: Wed, 22 Apr 2026 17:02:44 +0000
-Message-ID: <512458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glances: 4.5.3.2 -> 4.5.4
+Date: Wed, 22 Apr 2026 17:02:45 +0000
+Message-ID: <512458.patch.422e4e905000@nixpkgs.nixlore.dev>
+In-Reply-To: <512458@nixpkgs.nixlore.dev>
+References: <512458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512458/commits/422e4e905000021b0ca2a0555049e11fda344f18
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nicolargo/glances/releases/tag/v4.5.4
-
-Resolves #512402 (CVE-2026-35587, SSRF in IP plugin)
-Resolves #512400 (CVE-2026-35588, CQL injection in Cassandra export)
-Resolves #512426 (CVE-2026-34839, unauthenticated REST API CORS)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512458
-base-commit: fe5d6c30270c004681694d1142efa4eaeb0780ce
+ pkgs/by-name/gl/glances/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gl/glances/package.nix b/pkgs/by-name/gl/glances/package.nix
+index 82dacd9c4d04..8c01c74e54da 100644
+--- a/pkgs/by-name/gl/glances/package.nix
++++ b/pkgs/by-name/gl/glances/package.nix
+@@ -11,7 +11,7 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "glances";
+-  version = "4.5.3.2";
++  version = "4.5.4";
+   pyproject = true;
+ 
+   disabled = python3Packages.isPyPy;
+@@ -20,7 +20,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "nicolargo";
+     repo = "glances";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QMKi37+uuRkZxK1qcRIUDAElLU7njjGYUoSecBdbCO0=";
++    hash = "sha256-oIuvVI1vXPrtJjWie/iDoCBM++Z7i4IQ5DPE6Yi3npA=";
+   };
+ 
+   build-system = with python3Packages; [ setuptools ];
