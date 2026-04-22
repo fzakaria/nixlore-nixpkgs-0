@@ -1,30 +1,29 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] kmscon: 9.3.3 -> 9.3.4, nixos/kmscon: remove dependency on agetty
-Date: Wed, 22 Apr 2026 13:53:23 +0000
-Message-ID: <508807.c4296777212@nixpkgs.nixlore.dev>
-In-Reply-To: <508807@nixpkgs.nixlore.dev>
-References: <508807@nixpkgs.nixlore.dev>
+Date: Wed, 22 Apr 2026 14:01:37 +0000
+Message-ID: <508807.rc3124495985@nixpkgs.nixlore.dev>
+In-Reply-To: <508807.patch.54f2c962004d@nixpkgs.nixlore.dev>
+References: <508807@nixpkgs.nixlore.dev> <508807.patch.54f2c962004d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508807#issuecomment-4296777212
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508807#discussion_r3124495985
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
+> @@ -25,50 +25,29 @@ let
+> [...]
+> -
+> -  loginScript = pkgs.writers.writeDash "kmscon-login" ''
+> -    kms_tty=
+> -    active_tty_file=/sys/class/tty/tty0/active
+> -    if [ -f "$active_tty_file" ]; then
+> -      read -r kms_tty < "$active_tty_file"
+> -    fi
+> +    "${toString gettyCfg.loginProgram} ${baseLoginOptions} ${lib.optionalString enableAutologin "-f -- ${gettyCfg.autologinUser}"}";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 508807 -p nixosTests.kmscon`
-Commit: [`5b0a6d7af7031a506ae7721fcd71788b3144b644`](https://github.com/NixOS/nixpkgs/commit/5b0a6d7af7031a506ae7721fcd71788b3144b644) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5b0a6d7af7031a506ae7721fcd71788b3144b644..pull/508807/head))
-Merge: [`895c46ee4ae3fffac7fef4f0104c432b6a773211`](https://github.com/NixOS/nixpkgs/commit/895c46ee4ae3fffac7fef4f0104c432b6a773211)
-
-Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/24782031820
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.kmscon
+```suggestion
+    "${gettyCfg.loginProgram} ${baseLoginOptions}${lib.optionalString enableAutologin " -f -- ${gettyCfg.autologinUser}"}";
+```
