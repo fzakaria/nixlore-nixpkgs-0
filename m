@@ -1,13 +1,13 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yq-go: 4.52.5 -> 4.53.2
-Date: Wed, 22 Apr 2026 13:28:10 +0000
-Message-ID: <512293.c4296592204@nixpkgs.nixlore.dev>
-In-Reply-To: <512293@nixpkgs.nixlore.dev>
-References: <512293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] welle-io: fix permission error creating /Applications folder
+Date: Wed, 22 Apr 2026 13:28:37 +0000
+Message-ID: <512380.c4296595154@nixpkgs.nixlore.dev>
+In-Reply-To: <512380@nixpkgs.nixlore.dev>
+References: <512380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512293#issuecomment-4296592204
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512380#issuecomment-4296595154
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,64 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 512293`
-Commit: [`0b6942cecb98edc60263f00934f0060688f208f3`](https://github.com/NixOS/nixpkgs/commit/0b6942cecb98edc60263f00934f0060688f208f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0b6942cecb98edc60263f00934f0060688f208f3..pull/512293/head))
-Merge: [`341632b8b57a33374bf02fb433fa409c31422169`](https://github.com/NixOS/nixpkgs/commit/341632b8b57a33374bf02fb433fa409c31422169)
+Command: `nixpkgs-review pr 512380`
+Commit: [`39367eb75c7c3c80790512ffa4a4856941870003`](https://github.com/NixOS/nixpkgs/commit/39367eb75c7c3c80790512ffa4a4856941870003) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/39367eb75c7c3c80790512ffa4a4856941870003..pull/512380/head))
+Merge: [`19b5fe118fbedc9b9fe101f9c0035e37367e3e84`](https://github.com/NixOS/nixpkgs/commit/19b5fe118fbedc9b9fe101f9c0035e37367e3e84)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24767883846
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24780506639
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 1 package built:
 
-- dorion
-- k3s (k3s_1_35)
-- k3s_1_33
-- k3s_1_34
-- kata-runtime
-- kubernetes-helmPlugins.helm-unittest
-- renovate
-- serverpod_cli
-- serverpod_cli.pubcache
-- yq-go
+- welle-io
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- dorion
-- k3s (k3s_1_35)
-- k3s_1_33
-- k3s_1_34
-- kata-runtime
-- kubernetes-helmPlugins.helm-unittest
-- renovate
-- serverpod_cli
-- serverpod_cli.pubcache
-- yq-go
+:white_check_mark: *No rebuilds*
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- dorion
-- kubernetes-helmPlugins.helm-unittest
-- renovate
-- serverpod_cli
-- serverpod_cli.pubcache
-- yq-go
+- welle-io
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- dorion
-- kubernetes-helmPlugins.helm-unittest
-- renovate
-- serverpod_cli
-- serverpod_cli.pubcache
-- yq-go
+- welle-io
