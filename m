@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] itgmania: add new package scope for themes, update to 1.2.1
-Date: Wed, 22 Apr 2026 05:03:02 +0000
-Message-ID: <501591.merged.1776834182@nixpkgs.nixlore.dev>
-In-Reply-To: <501591@nixpkgs.nixlore.dev>
-References: <501591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg_8: 8.0.1 -> 8.1
+Date: Wed, 22 Apr 2026 06:25:45 +0000
+Message-ID: <501631.c4294045539@nixpkgs.nixlore.dev>
+In-Reply-To: <501631@nixpkgs.nixlore.dev>
+References: <501631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501591
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501631#issuecomment-4294045539
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 277a35d0438bc58dd895d02766074cda86dc4ff3.
+I'd like to get this into the next release. @ProxyVT can you implemented the changes that have been requested? Otherwise I'll open a new PR.
