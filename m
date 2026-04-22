@@ -1,39 +1,17 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodejs: provide fallback passthru values on the symlink variant
-Date: Wed, 22 Apr 2026 17:50:03 +0000
-Message-ID: <503386.rc3125893587@nixpkgs.nixlore.dev>
-In-Reply-To: <503386.rc3125280049@nixpkgs.nixlore.dev>
-References: <503386@nixpkgs.nixlore.dev> <503386.rc3125280049@nixpkgs.nixlore.dev>
+Date: Wed, 22 Apr 2026 17:50:19 +0000
+Message-ID: <503386.r4156813994@nixpkgs.nixlore.dev>
+In-Reply-To: <503386@nixpkgs.nixlore.dev>
+References: <503386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503386#discussion_r3125893587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503386#pullrequestreview-4156813994
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/symlink.nix b/pkgs/development/web/nodejs/symlink.nix
-> @@ -3,12 +3,47 @@
-> [...]
-> +}).overrideAttrs
-> +  (nodejs: {
-> +    passthru =
-> +      (builtins.listToAttrs (
-> +        map
-> +          (name: {
-> +            inherit name;
-> +            value = lib.warn "Use nodejs-slim.${name} instead of nodejs.${name}" nodejs-slim.${name};
+Approved.
 
-> The value of the warning is to let folks know they are being affected by the breaking change.
-
-But with this change it's not breaking anymore, right? or are you planning to remove the fallback eventually?
-
-> I think this PR offers a solution to unbreak most users, without introducing "magic" behavior to try to hide the breaking change, so I don't really understand what would be the reason not to do it.
-
-Yes, let's do it.
-
->> Are you really proposing that derivation should be changed to depend on both nodejs and nodejs-slim
->
-> More likely it should depend on nodejs-slim and nodejs-slim.npm, nodejs is a nice utility for end users, not so much for derivation authors IMO
-
-Aha, that was not clear to me.
+Reviewed-by: raboof <raboof@users.noreply.github.com>
