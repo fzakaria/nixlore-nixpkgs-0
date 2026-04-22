@@ -1,33 +1,48 @@
-From: "Cheng Shao" <terrorjack@type.dance>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/thelounge: add network-online.target to after & wants
-Date: Wed, 22 Apr 2026 09:32:43 +0000
-Message-ID: <512315.patch.8e831eb02be7@nixpkgs.nixlore.dev>
-In-Reply-To: <512315@nixpkgs.nixlore.dev>
-References: <512315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sendspin-go: 1.2.0 -> 1.5.0
+Date: Wed, 22 Apr 2026 09:32:52 +0000
+Message-ID: <512316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512315/commits/8e831eb02be74984e5e8f89cb05779f78e481a1b
-X-GitHub-Login: TerrorJack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512316
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds network-online.target to after & wants of
-thelounge.service. Fixes #512314.
----
- nixos/modules/services/networking/thelounge.nix | 2 ++
- 1 file changed, 2 insertions(+)
+closes https://github.com/NixOS/nixpkgs/issues/511903
 
-diff --git a/nixos/modules/services/networking/thelounge.nix b/nixos/modules/services/networking/thelounge.nix
-index a9d4447cda32..d46aef2f32e5 100644
---- a/nixos/modules/services/networking/thelounge.nix
-+++ b/nixos/modules/services/networking/thelounge.nix
-@@ -112,6 +112,8 @@ in
-     systemd.services.thelounge = {
-       description = "The Lounge web IRC client";
-       wantedBy = [ "multi-user.target" ];
-+      after = [ "network-online.target" ];
-+      wants = [ "network-online.target" ];
-       preStart = "ln -sf ${pkgs.writeText "config.js" configJsData} ${dataDir}/config.js";
-       environment.THELOUNGE_PACKAGES = mkIf (cfg.plugins != [ ]) "${plugins}";
-       serviceConfig = {
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512316
+base-commit: 022e19fa47802ff50c071f461a9aa08855a7de6e
