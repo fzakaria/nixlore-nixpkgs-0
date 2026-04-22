@@ -1,55 +1,93 @@
-From: "chrisportela" <chrisportela@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.14.19 -> 1.14.20
-Date: Wed, 22 Apr 2026 20:22:28 +0000
-Message-ID: <512466.rc3126698108@nixpkgs.nixlore.dev>
-In-Reply-To: <512466.rc3126319431@nixpkgs.nixlore.dev>
-References: <512466@nixpkgs.nixlore.dev> <512466.rc3126319431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jaeger: init at 2.17.0
+Date: Wed, 22 Apr 2026 20:22:51 +0000
+Message-ID: <512257.c4299691719@nixpkgs.nixlore.dev>
+In-Reply-To: <512257@nixpkgs.nixlore.dev>
+References: <512257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512466#discussion_r3126698108
-X-GitHub-Login: chrisportela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512257#issuecomment-4299691719
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -94,6 +94,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
-> +    # prettier is a root workspace devDependency dynamically imported by the
-> +    # `opencode generate` dev command (src/cli/cmd/generate.ts).  Bun's
-> +    # single-file compiler cannot resolve dynamic imports that live outside
-> +    # the package's own node_modules.  Marking them external lets the binary
-> +    # compile; the generate sub-command is not shipped to end-users.
-> +    substituteInPlace packages/opencode/script/build.ts \
-> +      --replace-fail 'external: ["node-gyp"]' \
-> +        'external: ["node-gyp", "prettier", "prettier/plugins/babel", "prettier/plugins/estree"]'
+## `nixpkgs-review` result
 
-Okay, I've confirmed that it does build for me without this change. 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I had originally got _the following_ which was the reason for the change.
+Command: `nixpkgs-review pr 512257`
+Commit: [`2e8a64a5a16b9df2e003e46ac822362bb26bf4cc`](https://github.com/NixOS/nixpkgs/commit/2e8a64a5a16b9df2e003e46ac822362bb26bf4cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e8a64a5a16b9df2e003e46ac822362bb26bf4cc..pull/512257/head))
+Merge: [`6effc1b5ab5097abedbb969e81f4c9ea0eb09fd1`](https://github.com/NixOS/nixpkgs/commit/6effc1b5ab5097abedbb969e81f4c9ea0eb09fd1)
+
+Logs: https://github.com/jonhermansen/nixpkgs-review-gha/actions/runs/24799740958
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-512257-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:qr03m1ASykrCFP9VVzC6ZBzOvAU6IkuAYzMqsEky2jM=
+  ' \
+  /nix/store/l3i6ilxhah3kgwblhcizkwp4qgl3rg7q-jaeger-2.17.0
 ```
-(!) Some chunks are larger than 500 kB after minification. Consider:
-- Using dynamic import() to code-split the application
-- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
-- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 5.83s
-building opencode-linux-x64
-32 |     const prettier = await import("prettier")
-                                       ^
-error: Could not resolve: "prettier". Maybe you need to "bun install"?
-    at /build/source/packages/opencode/src/cli/cmd/generate.ts:32:35
-
-33 |     const babel = await import("prettier/plugins/babel")
-                                    ^
-error: Could not resolve: "prettier/plugins/babel". Maybe you need to "bun install"?
-    at /build/source/packages/opencode/src/cli/cmd/generate.ts:33:32
-
-34 |     const estree = await import("prettier/plugins/estree")
-                                     ^
-error: Could not resolve: "prettier/plugins/estree". Maybe you need to "bun install"?
-    at /build/source/packages/opencode/src/cli/cmd/generate.ts:34:33
-
-Bun v1.3.11 (Linux x64)
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-512257-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:qr03m1ASykrCFP9VVzC6ZBzOvAU6IkuAYzMqsEky2jM=
+  ' \
+  /nix/store/1n1s0xjg9mlwam5pkk9l4fr457qx9wgw-jaeger-2.17.0
 ```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-512257-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:qr03m1ASykrCFP9VVzC6ZBzOvAU6IkuAYzMqsEky2jM=
+  ' \
+  /nix/store/jf173wcqi8y31s0blj98vcbv3ibniwk8-jaeger-2.17.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-512257-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:qr03m1ASykrCFP9VVzC6ZBzOvAU6IkuAYzMqsEky2jM=
+  ' \
+  /nix/store/bvmhwdwx0fys3s18bddk6hz562vrgfhy-jaeger-2.17.0
+```
+---
+### `x86_64-linux`
 
-I was overriding the existing package in another repo. I am guessing my version of nixpkgs there is too old or a hash wasn't being updated in the right order and something was cached.
+  :white_check_mark: 1 package built:
+
+- jaeger
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jaeger
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jaeger
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jaeger
