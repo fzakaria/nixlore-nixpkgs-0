@@ -1,23 +1,31 @@
-From: "kajusnau" <kajusnau@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/i18n: allow imperative locale management via localectl
-Date: Wed, 22 Apr 2026 11:37:41 +0000
-Message-ID: <502971.c4295834037@nixpkgs.nixlore.dev>
-In-Reply-To: <502971@nixpkgs.nixlore.dev>
-References: <502971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prover9: 2009-11A -> 2026-3K
+Date: Wed, 22 Apr 2026 12:57:23 +0000
+Message-ID: <502667.rc3124088906@nixpkgs.nixlore.dev>
+In-Reply-To: <502667.r4154816281@nixpkgs.nixlore.dev>
+References: <502667@nixpkgs.nixlore.dev> <502667.r4154816281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502971#issuecomment-4295834037
-X-GitHub-Login: kajusnau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502667#discussion_r3124088906
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Adjusting tests
+> diff --git a/pkgs/by-name/pr/prover9/package.nix b/pkgs/by-name/pr/prover9/package.nix
+> @@ -1,74 +1,77 @@
+> [...]
+>      for f in Makefile */Makefile; do
+> -      substituteInPlace $f --replace-quiet "/bin/rm" "$RM" \
+> -        --replace-quiet "/bin/mv" "$MV" \
+> -        --replace-quiet "/bin/cp" "$CP";
+> +      substituteInPlace $f \
+> +        --replace-quiet "/bin/rm" "rm" \
+> +        --replace-quiet "/bin/mv" "mv" \
+> +        --replace-quiet "/bin/cp" "cp"
 
-Done.
-
-Since the static setting blocking is no longer working through a patch in systemd, the tests had to be adjusted:
-- instead of verifying the contents of `/etc/vconsole.conf` and `/etc/locale.conf`, we check the output of `localectl status`, which more closely resembles real world use, as `systemd-localed` is queried directly via DBus
-- It seems like there may be a bug in systemd's vconsole write handler - `systemd-localed` respects `SYSTEMD_ETC_VCONSOLE_CONF` for (some?) reads but ignores it for writes - [vconsole_write_data() in localed-util.c](https://github.com/systemd/systemd/blob/main/src/locale/localed-util.c#L322) hardcodes `/etc/vconsole.conf` as the write target, bypassing the configured path.
-   Due to this, the console static config test had to be adjusted to accept runtime changes, but also expect the `VC Keymap` value to be reset on reboot, based on the declarative setting.
-   Upstream PR created - https://github.com/systemd/systemd/pull/41766
+```suggestion
+        --replace-quiet "/bin/rm" ${lib.getExe' coreutils "rm"} \
+        --replace-quiet "/bin/mv" ${lib.getExe' coreutils "mv"} \
+        --replace-quiet "/bin/cp" ${lib.getExe' coreutils "cp"}
+```
