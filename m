@@ -1,15 +1,17 @@
-From: "kohane27" <kohane27@users.noreply.github.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proton-vpn-cli: 1.0.0 -> 1.0.1, python3Packages.proton-vpn-api-core: 4.19.1 -> 5.0.1, proton-vpn: 4.15.2 -> 4.15.3
-Date: Wed, 22 Apr 2026 09:54:36 +0000
-Message-ID: <509227.c4295241263@nixpkgs.nixlore.dev>
-In-Reply-To: <509227@nixpkgs.nixlore.dev>
-References: <509227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs-replicate: add pkgs.zfs to PATH
+Date: Wed, 22 Apr 2026 10:04:27 +0000
+Message-ID: <509297.r4153777907@nixpkgs.nixlore.dev>
+In-Reply-To: <509297@nixpkgs.nixlore.dev>
+References: <509297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509227#issuecomment-4295241263
-X-GitHub-Login: kohane27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509297#pullrequestreview-4153777907
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also using this fix and can confirm it's working for me. Thank you again!
+Approved.
+
+Reviewed-by: alunduil <alunduil@users.noreply.github.com>
