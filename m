@@ -1,17 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 10.2.2 -> 11.0.0
-Date: Wed, 22 Apr 2026 06:29:26 +0000
-Message-ID: <502485.rc3121978675@nixpkgs.nixlore.dev>
-In-Reply-To: <502485.patch.734846393f8c@nixpkgs.nixlore.dev>
-References: <502485@nixpkgs.nixlore.dev> <502485.patch.734846393f8c@nixpkgs.nixlore.dev>
+Subject: Re: gethostbyaddr and gethostbyaddr_r return invalid DNS hostnames
+Date: Wed, 22 Apr 2026 13:21:54 +0000
+Message-ID: <502536.closed.1776864114@nixpkgs.nixlore.dev>
+In-Reply-To: <502536@nixpkgs.nixlore.dev>
+References: <502536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502485#discussion_r3121978675
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502536
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
-
-Maybe these should be in `nativeCheckInputs`?
+Closed.
