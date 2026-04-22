@@ -1,169 +1,46 @@
-From: "Lucas Savva" <lucas@m1cr0man.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/logrotate: Copy configFile to /etc, remove option
-Date: Wed, 22 Apr 2026 23:07:49 +0000
-Message-ID: <512581.patch.7271b8c9577a@nixpkgs.nixlore.dev>
-In-Reply-To: <512581@nixpkgs.nixlore.dev>
-References: <512581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.kde-material-you-colors: remove sigmanificient as maintainers
+Date: Wed, 22 Apr 2026 23:08:12 +0000
+Message-ID: <512582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512581/commits/7271b8c9577a57f9475d0e04e0529387c4ee37cc
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512582
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running logrotate in a user namespaced environment, such as
-an nspawn container with PrivateUsers=pick, logrotate may refuse to
-start as its config file is not owned by root.
+## Things done
 
-Using environment.etc we can copy the file from the store and
-set the proper permissions during activation.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-As such, there is much less utility in being able to configure the
-configFile path now, and `include` directives supported in the
-program's own config schema would suffice for including extra config
-outside of the NixOS module.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../manual/release-notes/rl-2611.section.md   |  2 +
- nixos/modules/services/logging/logrotate.nix  | 42 +++++++++----------
- nixos/tests/logrotate.nix                     | 26 ++++--------
- 3 files changed, 29 insertions(+), 41 deletions(-)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index ffcb25c42725..faad7de7442f 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -211,6 +211,8 @@
- 
- - `matrix-appservice-discord` was removed from nixpkgs along with its NixOS module (`services.matrix-appservice-discord`) as it is no longer actively maintained upstream. Use the actively-maintained puppeting bridge [`mautrix-discord`](#opt-services.mautrix-discord.enable) instead.
- 
-+- `services.logrotate.configFile` has been removed. If you still need to load a config from another directory, use `include` directives within `services.logrotate.settings`.
-+
- - Home Assistant 2026.8.0 migrated its HTTP configuration from YAML into the frontend. After upgrading, any options configured under `services.home-assistant.config.http` can be removed. HTTP settings can now be configured from the Home Assistant frontend under [Settings → System → Network](https://my.home-assistant.io/redirect/network). If no HTTP settings were previously configured, Home Assistant will default to listening on all interfaces on port 8123.
- 
- - `services.timesyncd.extraConfig` has been removed in favor of the structured [](#opt-services.timesyncd.settings.Time) option. Use `services.timesyncd.settings.Time` to set any `timesyncd.conf(5)` option directly. For example, replace `services.timesyncd.extraConfig = "PollIntervalMaxSec=180";` with `services.timesyncd.settings.Time.PollIntervalMaxSec = 180;`.
-diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
-index caaecb7bc0ee..14e70998c90e 100644
---- a/nixos/modules/services/logging/logrotate.nix
-+++ b/nixos/modules/services/logging/logrotate.nix
-@@ -141,6 +141,11 @@ in
-       "logrotate"
-       "paths"
-     ] "Add attributes to services.logrotate.settings instead")
-+    (lib.mkRemovedOptionModule [
-+      "services"
-+      "logrotate"
-+      "configFile"
-+    ] "Use services.logrotate.settings instead to specify extra configuration")
-   ];
- 
-   options = {
-@@ -255,27 +260,6 @@ in
-         );
-       };
- 
--      configFile = lib.mkOption {
--        type = lib.types.path;
--        default = configFile;
--        defaultText = ''
--          A configuration file automatically generated by NixOS.
--        '';
--        description = ''
--          Override the configuration file used by logrotate. By default,
--          NixOS generates one automatically from [](#opt-services.logrotate.settings).
--        '';
--        example = lib.literalExpression ''
--          pkgs.writeText "logrotate.conf" '''
--            missingok
--            "/var/log/*.log" {
--              rotate 4
--              weekly
--            }
--          ''';
--        '';
--      };
--
-       checkConfig = lib.mkOption {
-         type = lib.types.bool;
-         default = true;
-@@ -306,6 +290,18 @@ in
-   };
- 
-   config = lib.mkIf cfg.enable {
-+    # logrotate config has an include directive. As such, always generate the built-in config
-+    # in case it is useful to the user.
-+    # Users could choose to disable it with environment.etc."logrotate.conf".enable = false;
-+    environment.etc."logrotate.conf" = {
-+      source = configFile;
-+      # logrotate mandates that its config is always owned by root.
-+      # Copy into /etc to avoid user namespacing issues.
-+      mode = "0644";
-+      user = "root";
-+      group = "root";
-+    };
-+
-     systemd.services.logrotate = {
-       description = "Logrotate Service";
-       documentation = [
-@@ -316,7 +312,7 @@ in
- 
-       serviceConfig = {
-         Type = "oneshot";
--        ExecStart = "${lib.getExe pkgs.logrotate} ${utils.escapeSystemdExecArgs cfg.extraArgs} ${mailOption} ${cfg.configFile}";
-+        ExecStart = "${lib.getExe pkgs.logrotate} ${utils.escapeSystemdExecArgs cfg.extraArgs} ${mailOption} /etc/logrotate.conf";
- 
-         # performance
-         Nice = 19;
-@@ -370,7 +366,7 @@ in
-       serviceConfig = {
-         Type = "oneshot";
-         RemainAfterExit = true;
--        ExecStart = "${pkgs.logrotate}/sbin/logrotate ${utils.escapeSystemdExecArgs cfg.extraArgs} --debug ${cfg.configFile}";
-+        ExecStart = "${pkgs.logrotate}/sbin/logrotate ${utils.escapeSystemdExecArgs cfg.extraArgs} --debug /etc/logrotate.conf";
-       };
-     };
-   };
-diff --git a/nixos/tests/logrotate.nix b/nixos/tests/logrotate.nix
-index 1e9cdfd45614..62d6c3b37303 100644
---- a/nixos/tests/logrotate.nix
-+++ b/nixos/tests/logrotate.nix
-@@ -28,10 +28,7 @@ in
-       {
-         services.logrotate = {
-           enable = true;
--          configFile = pkgs.writeText "logrotate.conf" ''
--            # self-written config file
--            su notarealuser notagroupeither
--          '';
-+          settings.header.su = "notarealuser notagroupeither";
-         };
-       };
-     machine =
-@@ -115,20 +112,13 @@ in
-         machine.succeed("systemctl cat logrotate.service | grep -- --mail")
-     with subtest("check generated config matches expectation"):
-         machine.succeed(
--            # copy conf to /tmp/logrotate.conf for easy grep
--            "conf=$(systemctl cat logrotate | grep -oE '/nix/store[^ ]*logrotate.conf'); cp $conf /tmp/logrotate.conf",
--            "! grep weekly /tmp/logrotate.conf",
--            "grep -E '^delaycompress' /tmp/logrotate.conf",
--            "tail -n 1 /tmp/logrotate.conf | grep shred",
--            "sed -ne '/\"sendmail\" {/,/}/p' /tmp/logrotate.conf | grep 'mail user@domain.tld'",
--            "sed -ne '/\"postrotate\" {/,/}/p' /tmp/logrotate.conf | grep endscript",
--            "grep '\"file1\"\n\"file2\" {' /tmp/logrotate.conf",
--            "sed -ne '/\"import\" {/,/}/p' /tmp/logrotate.conf | grep noolddir",
--        )
--        # also check configFile option
--        failingMachine.succeed(
--            "conf=$(systemctl cat logrotate | grep -oE '/nix/store[^ ]*logrotate.conf'); cp $conf /tmp/logrotate.conf",
--            "grep 'self-written config' /tmp/logrotate.conf",
-+            "! grep weekly /etc/logrotate.conf",
-+            "grep -E '^delaycompress' /etc/logrotate.conf",
-+            "tail -n 1 /etc/logrotate.conf | grep shred",
-+            "sed -ne '/\"sendmail\" {/,/}/p' /etc/logrotate.conf | grep 'mail user@domain.tld'",
-+            "sed -ne '/\"postrotate\" {/,/}/p' /etc/logrotate.conf | grep endscript",
-+            "grep '\"file1\"\n\"file2\" {' /etc/logrotate.conf",
-+            "sed -ne '/\"import\" {/,/}/p' /etc/logrotate.conf | grep noolddir",
-         )
-     with subtest("Check logrotate-checkconf service"):
-         machine.wait_for_unit("logrotate-checkconf.service")
+GitHub: https://github.com/NixOS/nixpkgs/pull/512582
+base-commit: 412c3994d32d175664026434d09ef53e5f789cc0
