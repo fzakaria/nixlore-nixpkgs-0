@@ -1,15 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sequoia-chameleon-gnupg: add wrappers to mimic gpg
-Date: Wed, 22 Apr 2026 19:46:02 +0000
-Message-ID: <507547.merged.1776887162@nixpkgs.nixlore.dev>
-In-Reply-To: <507547@nixpkgs.nixlore.dev>
-References: <507547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syntaqlite: init at 0.7.1
+Date: Wed, 22 Apr 2026 20:00:09 +0000
+Message-ID: <507147.rc3126579223@nixpkgs.nixlore.dev>
+In-Reply-To: <507147.patch.b98290ef02f6@nixpkgs.nixlore.dev>
+References: <507147@nixpkgs.nixlore.dev> <507147.patch.b98290ef02f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507547
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507147#discussion_r3126579223
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 585bc6f89bee6ba0b4456f5354bdd68ae436354f.
+> diff --git a/pkgs/by-name/sy/syntaqlite/package.nix b/pkgs/by-name/sy/syntaqlite/package.nix
+
+Actually, also not sure if this is required
+I don't get any `diff` on the resulting binary
