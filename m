@@ -1,25 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hs-opentelemetry-{exporter-handle,exporter-in-memory,instrumentation-{conduit,hspec,persistent,postgresql-simple,tasty,wai},utils-exceptions}: unbreak
-Date: Wed, 22 Apr 2026 19:43:33 +0000
-Message-ID: <512285.rc3126495245@nixpkgs.nixlore.dev>
-In-Reply-To: <512285.patch.3b986f928178@nixpkgs.nixlore.dev>
-References: <512285@nixpkgs.nixlore.dev> <512285.patch.3b986f928178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.github.vscode-github-actions: 0.31.3 -> 0.31.5
+Date: Wed, 22 Apr 2026 19:44:16 +0000
+Message-ID: <512331.merged.1776887056@nixpkgs.nixlore.dev>
+In-Reply-To: <512331@nixpkgs.nixlore.dev>
+References: <512331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512285#discussion_r3126495245
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512331
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -274744,9 +274744,7 @@ self: {
->        ];
->        description = "Wiki using happstack, git or darcs, and pandoc";
->        license = "GPL";
-> -      maintainers = [
-> -        lib.maintainers.sternenseemann
-> -      ];
-> +      maintainers = [ lib.maintainers.sternenseemann ];
-
-Did nixfmt change?
+Merged into master as 76d137c3003774476b5b88805f39c13f73958c19.
