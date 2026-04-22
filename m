@@ -1,52 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pmilic021" <pmilic021@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] windsurf: 1.9600.41 -> 2.0.67
-Date: Wed, 22 Apr 2026 11:39:05 +0000
-Message-ID: <512358.patch.d8ed0dac72d4@nixpkgs.nixlore.dev>
-In-Reply-To: <512358@nixpkgs.nixlore.dev>
-References: <512358@nixpkgs.nixlore.dev>
+Subject: Re: dotnet-sdk: crashes at startup on macOS 26.4.1 (SIGABRT in ICU locale code)
+Date: Wed, 22 Apr 2026 11:39:38 +0000
+Message-ID: <512070.c4295845025@nixpkgs.nixlore.dev>
+In-Reply-To: <512070@nixpkgs.nixlore.dev>
+References: <512070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512358/commits/d8ed0dac72d4bc1dff141dc869484cbdfde1d717
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512070#issuecomment-4295845025
+X-GitHub-Login: pmilic021
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/windsurf/info.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Thanks! Ran the tests you suggested but got confused results. Instead of failing, your tests pass actually, but the crash reproduces every time interactively. The crash report though shows two different ICUs loaded in the same process.
 
-diff --git a/pkgs/by-name/wi/windsurf/info.json b/pkgs/by-name/wi/windsurf/info.json
-index cfc9d0c7d9ed..0be77d11b2df 100644
---- a/pkgs/by-name/wi/windsurf/info.json
-+++ b/pkgs/by-name/wi/windsurf/info.json
-@@ -1,20 +1,20 @@
- {
-   "aarch64-darwin": {
--    "version": "1.9600.41",
-+    "version": "2.0.67",
-     "vscodeVersion": "1.110.1",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/f90ca8311d630b9b77e7537222ecfce0a0ac990b/Windsurf-darwin-arm64-1.9600.41.zip",
--    "sha256": "db935596cf4f27018eca94529c807f1d3e42fb040b75ee99726a0bd9089fcf0b"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/08b5de9bae1728a5ad46386c9b8903192a125c51/Windsurf-darwin-arm64-2.0.67.zip",
-+    "sha256": "1be5a36addf99211aa4deed9476184defb94d6fe58ba30e7f84833834915961f"
-   },
-   "x86_64-darwin": {
--    "version": "1.9600.41",
-+    "version": "2.0.67",
-     "vscodeVersion": "1.110.1",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/f90ca8311d630b9b77e7537222ecfce0a0ac990b/Windsurf-darwin-x64-1.9600.41.zip",
--    "sha256": "6b7403b6405b9961f5a5d004120da7991ca3b35f140437b6b4ee4ac8d3e72795"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/08b5de9bae1728a5ad46386c9b8903192a125c51/Windsurf-darwin-x64-2.0.67.zip",
-+    "sha256": "2186862bf20f5968837ea777b171f05a65320259063b1343117c53ceef8cdc97"
-   },
-   "x86_64-linux": {
--    "version": "1.9600.41",
-+    "version": "2.0.67",
-     "vscodeVersion": "1.110.1",
--    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/f90ca8311d630b9b77e7537222ecfce0a0ac990b/Windsurf-linux-x64-1.9600.41.tar.gz",
--    "sha256": "b8c9e9dad0bc51e40e393f5a16e8c20cedefcd91d0bd879c15200039f0933962"
-+    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/08b5de9bae1728a5ad46386c9b8903192a125c51/Windsurf-linux-x64-2.0.67.tar.gz",
-+    "sha256": "f2f10ef446096bc77c6d0513ea7ceb8a59398d5119a93f5b88a7c77a59727b67"
-   }
- }
+| Attribute | Result |
+|---|---|
+| `dotnetCorePackages.sdk_8_0.tests.version` | ✅ `8.0.415` |
+| `dotnetCorePackages.sdk_8_0-bin.tests.version` | ✅ `8.0.415` |
+| `dotnetCorePackages.sdk_9_0.tests.version` | ✅ `9.0.306` |
+| `dotnetCorePackages.sdk_10_0.tests.version` | ✅ `10.0.100-rc.2.25502.107` |
+| `dotnetCorePackages.sdk_11_0.tests.version` | ❌ attribute not found in 25.11 |
+| `dotnetCorePackages.sdk_8_0-bin.tests.console.cs.run` | ✅ builds and runs a console app |
+
+All tests pass inside the Nix build sandbox (including `console.cs.run`, which actually builds and executes a C# app).
+
+I double checked again interactively and it still crashes:
+```
+$ dotnet --version   (SIGABRT)
+$ dotnet --info      (SIGABRT)
+$ dotnet --list-sdks (works: 8.0.416 [/nix/store/.../share/dotnet/sdk])
+```
+btw crash is deterministic and reproduces with:
+- Locale unset / `LC_ALL=C` / `LC_ALL=en_US.UTF-8` / `LC_ALL=hr_HR.UTF-8` (all abort identically)
+- Stripped environment (`env -i HOME=/tmp PATH=... dotnet --info`) (still aborts)
+- Empty `HOME` (`HOME=/tmp/empty-home`) (still aborts)
+- `~/.dotnet` moved aside (not sure why  have it even - still aborts)
+
+So it's not environment, locale, or user config. I was mislead by the workaround tbh, and the crash report mentioning the ICU.
+
+------------------
+
+Digging further with help from AI, seems like two ICUs loaded simultaneously
+
+`~/Library/Logs/DiagnosticReports/dotnet-*.ips` image map for the frames involved:
+
+| imageIndex | name | path |
+|---|---|---|
+| 3 | `libcoreclr.dylib` | `/Volumes/VOLUME/*/libcoreclr.dylib` (Nix) |
+| 7 | `libicuuc.76.1.dylib` | `/Volumes/VOLUME/*/libicuuc.76.1.dylib` (Nix) |
+| 9 | `libicui18n.76.1.dylib` | `/Volumes/VOLUME/*/libicui18n.76.1.dylib` (Nix) |
+| 14 | `libicucore.A.dylib` | `/usr/lib/libicucore.A.dylib` (Apple system) |
+
+Crashed thread (top frames):
+```
+__pthread_kill
+pthread_kill
+__abort
+abort
+icu::Locale::Payload::move(icu::Locale::Payload&&)                         [img 14 — Apple libicucore]
+icu::Locale::Locale(icu::Locale&&)                                         [img 14 — Apple libicucore]
+icu::number::UnlocalizedNumberFormatter::UnlocalizedNumberFormatter(...)   [img 14 — Apple libicucore]
+icu::number::NumberFormatterSettings<...>::macros(...)                     [img 14 — Apple libicucore]
+icu::number::impl::NumberPropertyMapper::create(...)                       [img  9 — Nix ICU 76.1]
+icu::DecimalFormat::touch(UErrorCode&)                                     [img  9 — Nix ICU 76.1]
+icu::DecimalFormat::DecimalFormat(...)                                     [img  9 — Nix ICU 76.1]
+icu::NumberFormat::makeInstance(...)                                       [img  9 — Nix ICU 76.1]
+icu::LocaleCacheKey<...>::createObject(...)                                [img  9 — Nix ICU 76.1]
+icu::UnifiedCache::_get(...)                                               [img  7 — Nix ICU 76.1]
+...
+unum_open                                                                  [img  9 — Nix ICU 76.1]
+GetLocaleInfoDecimalFormatSymbol                                           [img  3 — libcoreclr]
+GlobalizationNative_GetLocaleInfoString                                    [img  3 — libcoreclr]
+<managed frames>                                                           [img 15]
+CallDescrWorkerInternal / RunMain / ExecuteMainMethod / ...                [img  3 — libcoreclr]
+```
+So both Nix-provided ICU 76.1 (`libicuuc`, `libicui18n`) AND Apple's system `libicucore.A.dylib` are loaded into the process. My guess is that the handover/mismatch happens at some point where apple lib would tolerate it before latest update, now it is strickter about it and crashes instead?
