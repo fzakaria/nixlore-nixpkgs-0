@@ -1,60 +1,19 @@
-From: "ptweety" <ptweety@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_bun_1.3.11_=E2=86=92_1.3.13?=
-Date: Wed, 22 Apr 2026 08:41:38 +0000
-Message-ID: <512300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: skip failing test on hydra
+Date: Wed, 22 Apr 2026 08:44:23 +0000
+Message-ID: <512137.c4294797777@nixpkgs.nixlore.dev>
+In-Reply-To: <512137@nixpkgs.nixlore.dev>
+References: <512137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512300
-X-GitHub-Login: ptweety
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512137#issuecomment-4294797777
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+We have unfortunately triggered two additional build failures:
+- [ofborg x86_64-linux](https://logs.ofborg.org/?key=nixos/nixpkgs.512137&attempt_id=9c8373c3-2851-45b3-9542-57a268fe2c97) on this PR: `(signal: 11, SIGSEGV: invalid memory reference)` with `malloc(): unaligned tcache chunk detected`
+- [hydra aarch64-linux](https://hydra.nixos.org/build/326614946): `(signal: 11, SIGSEGV: invalid memory reference)`
 
-- Unstable (26.05)
-
-### Package name
-
-bun
-
-### Upstream version
-
-1.3.13
-
-### Nixpkgs version
-
-1.3.11
-
-### Changelog
-
-https://github.com/oven-sh/bun/releases/tag/bun-v1.3.13
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/512300
+On both I have no idea what test caused that.
