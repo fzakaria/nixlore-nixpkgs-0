@@ -1,48 +1,62 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitbutler: 0.19.7 -> 0.19.9
-Date: Wed, 22 Apr 2026 16:56:41 +0000
-Message-ID: <512457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitbutler: 0.19.7 -> 0.19.9
+Date: Wed, 22 Apr 2026 16:56:42 +0000
+Message-ID: <512457.patch.48432ffec54c@nixpkgs.nixlore.dev>
+In-Reply-To: <512457@nixpkgs.nixlore.dev>
+References: <512457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512457/commits/48432ffec54c4f66524b8b2797dcd6c178b64233
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gitbutlerapp/gitbutler/releases/tag/release/0.19.9
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512457
-base-commit: e5f6e833c17a8cf59ea189664a1bea0b23e78d48
+ pkgs/by-name/gi/gitbutler/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitbutler/package.nix b/pkgs/by-name/gi/gitbutler/package.nix
+index 8acddb6fb185..49f3f934d1ef 100644
+--- a/pkgs/by-name/gi/gitbutler/package.nix
++++ b/pkgs/by-name/gi/gitbutler/package.nix
+@@ -30,13 +30,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gitbutler";
+-  version = "0.19.7";
++  version = "0.19.9";
+ 
+   src = fetchFromGitHub {
+     owner = "gitbutlerapp";
+     repo = "gitbutler";
+     tag = "release/${finalAttrs.version}";
+-    hash = "sha256-ppl1noikPwTvG/XT7iYG41+9ZZO8i0x2L+odeEzRP1s=";
++    hash = "sha256-hUxtvCxLB++33gKc+UNOAns3UFozWTETYJvEr+HcOgU=";
+   };
+ 
+   # Let Tauri know what version we're building and deactivate the built-in updater
+@@ -54,12 +54,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail 'checkUpdate = tauriCheck;' 'checkUpdate = () => null;'
+   '';
+ 
+-  cargoHash = "sha256-xW/eO+AQQUBN2MrixNx3LKhwMookkKuX5LF4DSWQKKY=";
++  cargoHash = "sha256-7dF865YPcVp/g6PUs5QRaU3wZ0UmlAgaPGhHsIjIZPY=";
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     fetcherVersion = 3;
+-    hash = "sha256-eRiFA5lXpPHQwlyFmKMx1zmHH2zLCHB+3s708g6srg4=";
++    hash = "sha256-hC4e0xgbGrOpO2pQGPIULlNyP/Kh5+A8+61taxM2DQ0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -112,6 +112,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "gitbutler-branch-actions"
+     "gitbutler-stack"
+     "gitbutler-edit-mode"
++    "gitbutler-operating-modes"
++    "gitbutler-project"
+     "but-cherry-apply"
+     "but-worktrees"
+   ]
