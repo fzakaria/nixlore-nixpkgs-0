@@ -1,29 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "ern775" <ern775@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.0
-Date: Wed, 22 Apr 2026 18:49:32 +0000
-Message-ID: <512341.c4299096364@nixpkgs.nixlore.dev>
-In-Reply-To: <512341@nixpkgs.nixlore.dev>
-References: <512341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solidtime-desktop: fix build
+Date: Wed, 22 Apr 2026 18:52:05 +0000
+Message-ID: <512338.c4299110570@nixpkgs.nixlore.dev>
+In-Reply-To: <512338@nixpkgs.nixlore.dev>
+References: <512338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512341#issuecomment-4299096364
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512338#issuecomment-4299110570
+X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I honestly have no clue why you might be getting that error but it looks like it could be an upstream issue to me. It might be a good idea to test the release deb/rpm packages (or build from source normally) and make an issue about it upstream.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 512341`
-Commit: `00b84fd139970c0303436a461a9bc27e584407ae`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- stalwart
-- stalwart-cli
-- stalwart-enterprise
+Other than that, if you believe that this is okay as it is right now, it should be good to merge after hensoko reviews this as well.
