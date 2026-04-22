@@ -1,24 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.yalms: init at 0.0.2
-Date: Wed, 22 Apr 2026 09:59:53 +0000
-Message-ID: <512253.rc3123115799@nixpkgs.nixlore.dev>
-In-Reply-To: <512253.patch.90570dade99f@nixpkgs.nixlore.dev>
-References: <512253@nixpkgs.nixlore.dev> <512253.patch.90570dade99f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.38.1 -> 0.38.2
+Date: Wed, 22 Apr 2026 10:00:00 +0000
+Message-ID: <512318.r4153753050@nixpkgs.nixlore.dev>
+In-Reply-To: <512318@nixpkgs.nixlore.dev>
+References: <512318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512253#discussion_r3123115799
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512318#pullrequestreview-4153753050
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-> @@ -174,4 +174,5 @@ utf8,,,,,,
->  tree-sitter-teal,,,,,,
->  vstruct,,,,,,
->  vusted,,,,,,
-> +yalms,,,,,,
+Approved.
 
-```suggestion
-yalms,,,,,,ar-at-localhost
-```
+LGTM
+
+Reviewed-by: 4evy <4evy@users.noreply.github.com>
