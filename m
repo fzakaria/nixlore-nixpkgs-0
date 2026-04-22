@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poutine: 1.1.3 -> 1.1.4
-Date: Wed, 22 Apr 2026 19:57:59 +0000
-Message-ID: <512470.merged.1776887879@nixpkgs.nixlore.dev>
-In-Reply-To: <512470@nixpkgs.nixlore.dev>
-References: <512470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hs-opentelemetry-{exporter-handle,exporter-in-memory,instrumentation-{conduit,hspec,persistent,postgresql-simple,tasty,wai},utils-exceptions}: unbreak
+Date: Wed, 22 Apr 2026 19:58:09 +0000
+Message-ID: <512285.r4157476046@nixpkgs.nixlore.dev>
+In-Reply-To: <512285@nixpkgs.nixlore.dev>
+References: <512285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512470
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512285#pullrequestreview-4157476046
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b867b5ad0d3d1027cb3bb6e5ad2d9031cdaffe23.
+The additions to broken.yaml seem to be partially unrelated (i.e. no (indirect) dependency on the changed packages). Couldn't really make sense of it.
