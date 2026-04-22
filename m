@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-checks: fix eval error
-Date: Wed, 22 Apr 2026 13:14:18 +0000
-Message-ID: <512356.c4296498117@nixpkgs.nixlore.dev>
-In-Reply-To: <512356@nixpkgs.nixlore.dev>
-References: <512356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hueble: 2.2.1 -> 2.2.2
+Date: Wed, 22 Apr 2026 13:14:54 +0000
+Message-ID: <512317.merged.1776863694@nixpkgs.nixlore.dev>
+In-Reply-To: <512317@nixpkgs.nixlore.dev>
+References: <512317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512356#issuecomment-4296498117
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512317
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly, this isn't the only issue breaking that job anymore 😢
+Merged into master as 7635588fd42d03e54e6ccf9c01e92da35d9100de.
