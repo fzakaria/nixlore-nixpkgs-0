@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] various: clean up licenses for packages i maintain
-Date: Wed, 22 Apr 2026 06:34:55 +0000
-Message-ID: <512053.c4294092787@nixpkgs.nixlore.dev>
-In-Reply-To: <512053@nixpkgs.nixlore.dev>
-References: <512053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ly: populate $out/etc directory with relevant files
+Date: Wed, 22 Apr 2026 06:46:33 +0000
+Message-ID: <512045.merged.1776840393@nixpkgs.nixlore.dev>
+In-Reply-To: <512045@nixpkgs.nixlore.dev>
+References: <512045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512053#issuecomment-4294092787
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512045
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, got merged recently https://github.com/NixOS/nixpkgs/pull/468378
+Merged into master as d64a0dfdd07585832815565943915f09e705331d.
