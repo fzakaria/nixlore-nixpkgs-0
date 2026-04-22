@@ -1,44 +1,89 @@
-From: "Jack Rosenberg" <mail@jackr.eu>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sendspin-go: 1.2.0 -> 1.5.0
-Date: Wed, 22 Apr 2026 09:32:53 +0000
-Message-ID: <512316.patch.a6d58044b192@nixpkgs.nixlore.dev>
-In-Reply-To: <512316@nixpkgs.nixlore.dev>
-References: <512316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencc: 1.2.0 -> 1.3.0
+Date: Wed, 22 Apr 2026 09:36:07 +0000
+Message-ID: <512311.c4295130979@nixpkgs.nixlore.dev>
+In-Reply-To: <512311@nixpkgs.nixlore.dev>
+References: <512311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512316/commits/a6d58044b192d2ca2835c8d5979cf222eca22f4f
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512311#issuecomment-4295130979
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sendspin-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/sendspin-go/package.nix b/pkgs/by-name/se/sendspin-go/package.nix
-index 03574853b331..74f681f663b2 100644
---- a/pkgs/by-name/se/sendspin-go/package.nix
-+++ b/pkgs/by-name/se/sendspin-go/package.nix
-@@ -12,18 +12,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "sendspin-go";
--  version = "1.2.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "Sendspin";
-     repo = "sendspin-go";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hhUUtqtQZ48b/1nRcoUoY7H3cmzTfXdF239u7mKIopY=";
-+    hash = "sha256-vywxcGCDwJbOnQA4hW4SNxaRauokyGJbZA7u1UzKpWk=";
-   };
- 
-   __structuredAttrs = true;
- 
--  vendorHash = "sha256-OfomzW2kbkSdkDhie529IbRUNXWM3lqmq/bCGzaWXG4=";
-+  vendorHash = "sha256-g2u3kkP6FUtHoCnY4PxqTp/d1wYQuz0uFZkeuobtl7U=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 512311`
+Commit: [`7ad76d650f55f13b8b65a62ed6071e2f4b48da10`](https://github.com/NixOS/nixpkgs/commit/7ad76d650f55f13b8b65a62ed6071e2f4b48da10) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ad76d650f55f13b8b65a62ed6071e2f4b48da10..pull/512311/head))
+Merge: [`d9af1d9a539c2d835a2f9ba11a53004f25a292b1`](https://github.com/NixOS/nixpkgs/commit/d9af1d9a539c2d835a2f9ba11a53004f25a292b1)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24770357744
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- goldendict
+
+  :white_check_mark: 10 packages built:
+
+- brise
+- fcitx5-rime
+- goldendict-ng
+- ibus-engines.libpinyin
+- ibus-engines.rime
+- kdePackages.fcitx5-chinese-addons (qt6Packages.fcitx5-chinese-addons)
+- librime
+- opencc
+- rime-data
+- rime-ls
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- goldendict
+
+  :white_check_mark: 10 packages built:
+
+- brise
+- fcitx5-rime
+- goldendict-ng
+- ibus-engines.libpinyin
+- ibus-engines.rime
+- kdePackages.fcitx5-chinese-addons (qt6Packages.fcitx5-chinese-addons)
+- librime
+- opencc
+- rime-data
+- rime-ls
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- goldendict
+
+  :white_check_mark: 3 packages built:
+
+- librime
+- opencc
+- rime-data
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- goldendict
+
+  :white_check_mark: 3 packages built:
+
+- librime
+- opencc
+- rime-data
