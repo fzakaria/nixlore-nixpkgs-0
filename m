@@ -1,27 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eskytthe" <eskytthe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sendspin-go: 1.2.0 -> 1.5.0
-Date: Wed, 22 Apr 2026 11:03:37 +0000
-Message-ID: <512316.c4295646927@nixpkgs.nixlore.dev>
-In-Reply-To: <512316@nixpkgs.nixlore.dev>
-References: <512316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheKafka_4_1: 4.1.1 -> 4.1.2
+Date: Wed, 22 Apr 2026 11:04:19 +0000
+Message-ID: <512332.c4295650594@nixpkgs.nixlore.dev>
+In-Reply-To: <512332@nixpkgs.nixlore.dev>
+References: <512332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512316#issuecomment-4295646927
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512332#issuecomment-4295650594
+X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 512316`
-Commit: `a6d58044b192d2ca2835c8d5979cf222eca22f4f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sendspin-go
+Did run from result:
+``` 
+$ /nix/store/hra0qwnik8mmbx1d6v3h60j433zjj34d-apache-kafka-2.13-4.1.2/bin/kafka-jmx.sh --help
+Dump JMX values to standard output.
+Option                                   Description                           
+------                                   -----------                           
+--attributes <String: name>              The list of attributes to include in  
+                                           the query. This is a comma-separated
+                                           list. If no attributes are specified
+                                           all objects will be queried.        
+...
+```
