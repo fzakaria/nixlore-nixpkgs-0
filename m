@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: fix incorrectly using mkRenamedOptionModule in submodule
-Date: Wed, 22 Apr 2026 11:35:29 +0000
-Message-ID: <512107.merged.1776857729@nixpkgs.nixlore.dev>
-In-Reply-To: <512107@nixpkgs.nixlore.dev>
-References: <512107@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_sqlite_3.51.2_=E2=86=92_3.53.0?=
+Date: Wed, 22 Apr 2026 11:35:56 +0000
+Message-ID: <512347.c4295824549@nixpkgs.nixlore.dev>
+In-Reply-To: <512347@nixpkgs.nixlore.dev>
+References: <512347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512107
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512347#issuecomment-4295824549
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fbd9aa057c57a83783e217e8f52ea8006efff1c.
+Please check open PRs in the future, as per the checklist in the issue template.
