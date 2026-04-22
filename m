@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whistle: 2.10.0 -> 2.10.2
-Date: Tue, 21 Apr 2026 19:39:57 +0000
-Message-ID: <491450.merged.1776800397@nixpkgs.nixlore.dev>
-In-Reply-To: <491450@nixpkgs.nixlore.dev>
-References: <491450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-mcp: init at 3.0.0-beta.10
+Date: Wed, 22 Apr 2026 19:45:05 +0000
+Message-ID: <491453.c4299422182@nixpkgs.nixlore.dev>
+In-Reply-To: <491453@nixpkgs.nixlore.dev>
+References: <491453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491450
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491453#issuecomment-4299422182
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d7bbcf5918d87faa6c588a4ebfcd4614926a10a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6783
