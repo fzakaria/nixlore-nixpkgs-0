@@ -1,21 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: avoid crashing when fds are closed during switch by using `systemd-run --wait --verbose` instead of `systemd-run --pipe`
-Date: Wed, 22 Apr 2026 02:52:30 +0000
-Message-ID: <506897.c4293214823@nixpkgs.nixlore.dev>
-In-Reply-To: <506897@nixpkgs.nixlore.dev>
-References: <506897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnparser: init at 1.14.2
+Date: Wed, 22 Apr 2026 08:22:55 +0000
+Message-ID: <506869.c4294669732@nixpkgs.nixlore.dev>
+In-Reply-To: <506869@nixpkgs.nixlore.dev>
+References: <506869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506897#issuecomment-4293214823
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506869#issuecomment-4294669732
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am not sure where my activation script gave idea to you that it is not fast or idempotent, or that it is interactive. It is fast and idempotent, also it is not interactive at all, it just relies being connected to the TTY to get the current shell capabilities (but this is not against any of the 3 things you said).
+## `nixpkgs-review` result
 
-I was not referring to your activation script, but rather the part where you said:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> but I am sure people rely on the TTY being connected for other things too
+Command: `nixpkgs-review pr 506869`
+Commit: `5e9b494b809cbc2e901eb8914c788043bfc346a4`
 
-which I took to mean others might use the full range of things that can be done with a TTY, where user interactivity is the primary sticking point that can't be recovered by connecting stc to the journal.
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gnparser
