@@ -1,17 +1,24 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: remove taranarmo from maintainers
-Date: Wed, 22 Apr 2026 21:19:29 +0000
-Message-ID: <512528.r4158007038@nixpkgs.nixlore.dev>
-In-Reply-To: <512528@nixpkgs.nixlore.dev>
-References: <512528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] google-chrome: 147.0.7727.101 -> 147.0.7727.116
+Date: Wed, 22 Apr 2026 21:19:32 +0000
+Message-ID: <512532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512528#pullrequestreview-4158007038
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512532
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #512530.
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512532
+base-commit: 70ef39a2ae1d1ff9d84590b3b83b74eb2018bac3
