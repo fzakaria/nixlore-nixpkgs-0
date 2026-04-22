@@ -1,32 +1,46 @@
-From: "Bouke van der Bijl" <i@bou.ke>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx: add X-Real-Port to recommended proxy config
-Date: Wed, 22 Apr 2026 09:11:09 +0000
-Message-ID: <512309.patch.64766fe39584@nixpkgs.nixlore.dev>
-In-Reply-To: <512309@nixpkgs.nixlore.dev>
-References: <512309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] {lomiri,lomiri-qt6}: Fix failures on staging-next
+Date: Wed, 22 Apr 2026 09:15:19 +0000
+Message-ID: <512310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512309/commits/64766fe39584df3ca0d2b2939068d7d1a239ee3d
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512310
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes the remote port available for all applications proxied
-through nginx.
----
- nixos/modules/services/web-servers/nginx/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Things done
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 6be3703d91da..d255e43e42fe 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -105,6 +105,7 @@ let
-   recommendedProxyConfig = pkgs.writeText "nginx-recommended-proxy_set_header-headers.conf" ''
-     proxy_set_header        Host $host;
-     proxy_set_header        X-Real-IP $remote_addr;
-+    proxy_set_header        X-Real-Port $remote_port;
-     proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
-     proxy_set_header        X-Forwarded-Proto $scheme;
-     proxy_set_header        X-Forwarded-Host $host;
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512310
+base-commit: 959615c04fb450347923ce27ac05a264701ad301
