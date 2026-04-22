@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ozturkkl" <ozturkkl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extism-js: build from source
-Date: Wed, 22 Apr 2026 02:13:32 +0000
-Message-ID: <500048.r4151688394@nixpkgs.nixlore.dev>
-In-Reply-To: <500048@nixpkgs.nixlore.dev>
-References: <500048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] framework-control: init at 0.5.2
+Date: Wed, 22 Apr 2026 17:07:56 +0000
+Message-ID: <499988.c4298351248@nixpkgs.nixlore.dev>
+In-Reply-To: <499988@nixpkgs.nixlore.dev>
+References: <499988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500048#pullrequestreview-4151688394
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499988#issuecomment-4298351248
+X-GitHub-Login: ozturkkl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it's smarter to inherit from `extism-js-core` because that one has all hashes that need to be updated?
+@SuperSandro2000 @TornaxO7 I'm awaiting for an approval to get this going. Would love to get a response from either of you.
