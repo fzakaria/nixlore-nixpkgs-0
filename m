@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] dioxus-cli: update version of wasm-bindgen-cli
-Date: Wed, 22 Apr 2026 12:42:04 +0000
-Message-ID: <512371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wasm-bindgen-cli_0_2_118: init
+Date: Wed, 22 Apr 2026 12:42:05 +0000
+Message-ID: <512371.patch.3da18ad29e45@nixpkgs.nixlore.dev>
+In-Reply-To: <512371@nixpkgs.nixlore.dev>
+References: <512371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512371/commits/3da18ad29e457038d4d17353bafd51c65301fe33
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #511667.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c532e06d496da4ee447dc2362be5c2d768780a50)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512371
-base-commit: f6e701f756f3ab1258dc103e3d0cf124cb6ff6e7
+ .../wa/wasm-bindgen-cli_0_2_118/package.nix   | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+ create mode 100644 pkgs/by-name/wa/wasm-bindgen-cli_0_2_118/package.nix
+
+diff --git a/pkgs/by-name/wa/wasm-bindgen-cli_0_2_118/package.nix b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_118/package.nix
+new file mode 100644
+index 000000000000..fecd0e919564
+--- /dev/null
++++ b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_118/package.nix
+@@ -0,0 +1,19 @@
++{
++  buildWasmBindgenCli,
++  fetchCrate,
++  rustPlatform,
++}:
++
++buildWasmBindgenCli rec {
++  src = fetchCrate {
++    pname = "wasm-bindgen-cli";
++    version = "0.2.118";
++    hash = "sha256-ve783oYH0TGv8Z8lIPdGjItzeLDQLOT5uv/jbFOlZpI=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src;
++    inherit (src) pname version;
++    hash = "sha256-EYDfuBlH3zmTxACBL+sjicRna84CvoesKSQVcYiG9P0=";
++  };
++}
