@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agent-of-empires: init at 1.4.5
-Date: Tue, 21 Apr 2026 23:34:06 +0000
-Message-ID: <498713.c4292541635@nixpkgs.nixlore.dev>
-In-Reply-To: <498713@nixpkgs.nixlore.dev>
-References: <498713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/nvidia, linuxPackages.nvidia-x11: split proprietary kernel modules, use source-built ICDs, write params via modprobe
+Date: Wed, 22 Apr 2026 08:07:19 +0000
+Message-ID: <498612.c4294575722@nixpkgs.nixlore.dev>
+In-Reply-To: <498612@nixpkgs.nixlore.dev>
+References: <498612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498713#issuecomment-4292541635
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498612#issuecomment-4294575722
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6781
+I'll rebase this PR as soon as #511778 gets merged.
