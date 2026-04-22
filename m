@@ -1,58 +1,34 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "Xiangyan Sun" <wishstudio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wcc: fix build with gcc15
-Date: Wed, 22 Apr 2026 22:23:50 +0000
-Message-ID: <512563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wcc: fix build with gcc15
+Date: Wed, 22 Apr 2026 22:23:51 +0000
+Message-ID: <512563.patch.00ab84ebc2f9@nixpkgs.nixlore.dev>
+In-Reply-To: <512563@nixpkgs.nixlore.dev>
+References: <512563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512563/commits/00ab84ebc2f92c7221dced19b2a83203a0440b04
 X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #475479 
-- https://hydra.nixos.org/build/324353907
-
-```
-wsh.c: In function 'libcall':
-wsh.c:2423:23: error: too many arguments to function 'f'; expected 0, have 8
- 2423 |                 ret = f(arg[1], arg[2], arg[3], arg[4], arg[5], arg[6], arg[7], arg[8]);
-      |                       ^ ~~~~~~
-```
-
-Used an upstream patch to fix the problem.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512563
-base-commit: a555573b090e4631a17f3b86212386880220fac3
+ pkgs/by-name/wc/wcc/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/wc/wcc/package.nix b/pkgs/by-name/wc/wcc/package.nix
+index a4a49c179ba8..7f81b18f57a0 100644
+--- a/pkgs/by-name/wc/wcc/package.nix
++++ b/pkgs/by-name/wc/wcc/package.nix
+@@ -46,6 +46,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/endrazine/wcc/commit/4bea2dac8b49d82e4f72e42027d74fc654380f7b.patch?full_index=1";
+       hash = "sha256-RK0ue8hdK/G+njwGmWpaewclRHprO8aBdZ9vBGQIQOc=";
+     })
++    # Fix build with gcc 15: function pointer requires explicit arguments
++    (fetchpatch2 {
++      url = "https://github.com/endrazine/wcc/commit/3dfd28cb53b4766032e1113cf508bf2f5dce87d5.patch?full_index=1";
++      hash = "sha256-7RsU3XJvJ2gvNsB1O/pvOrmd+3/wNfoOZj0JVlgJA8o=";
++    })
+   ];
+ 
+   postPatch = ''
