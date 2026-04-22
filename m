@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenBao allows SQL Injection in PostgreSQL database secrets engine
-Date: Wed, 22 Apr 2026 14:55:39 +0000
-Message-ID: <512424.closed.1776869739@nixpkgs.nixlore.dev>
-In-Reply-To: <512424@nixpkgs.nixlore.dev>
-References: <512424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-init: fix example of extraBin
+Date: Wed, 22 Apr 2026 14:58:18 +0000
+Message-ID: <512387.r4155695279@nixpkgs.nixlore.dev>
+In-Reply-To: <512387@nixpkgs.nixlore.dev>
+References: <512387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512424
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512387#pullrequestreview-4155695279
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
