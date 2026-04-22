@@ -1,21 +1,24 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Check request] Add check verifying change log url.
-Date: Wed, 22 Apr 2026 22:07:42 +0000
-Message-ID: <512542.c4300262473@nixpkgs.nixlore.dev>
-In-Reply-To: <512542@nixpkgs.nixlore.dev>
-References: <512542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nbconvert: 7.16.6 -> 7.17.1
+Date: Wed, 22 Apr 2026 22:10:17 +0000
+Message-ID: <512543.rc3127174836@nixpkgs.nixlore.dev>
+In-Reply-To: <512543.patch.814e47066891@nixpkgs.nixlore.dev>
+References: <512543@nixpkgs.nixlore.dev> <512543.patch.814e47066891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512542#issuecomment-4300262473
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512543#discussion_r3127174836
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it make sense to add it as a CI test or maybe in `nixpkgs-review` ?
-(I'd be more in favor of CI test)
+> diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
+> @@ -23,21 +22,14 @@
+>    pytestCheckHook,
+>  }:
+>  
+> -let
+> -  # see https://github.com/jupyter/nbconvert/issues/1896
+> -  style-css = fetchurl {
 
-> I don’t know if other url fields such as ‘homepage’ verify the validity of the url
-
-`changelog` and `downloadPage` from `meta` would be good to check too
-From https://ryantm.github.io/nixpkgs/stdenv/meta/
+Why is this change part of the upgrade? I see the linked issue was closed in 2022. But I don't see anything relevant in the changelog.
