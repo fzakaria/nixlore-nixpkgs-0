@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.modelsearch: 1.2.0 -> 1.3
-Date: Wed, 22 Apr 2026 09:05:03 +0000
-Message-ID: <512308.patch.81cc811be505@nixpkgs.nixlore.dev>
-In-Reply-To: <512308@nixpkgs.nixlore.dev>
-References: <512308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: skip failing test on hydra
+Date: Wed, 22 Apr 2026 09:05:33 +0000
+Message-ID: <512137.c4294941224@nixpkgs.nixlore.dev>
+In-Reply-To: <512137@nixpkgs.nixlore.dev>
+References: <512137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512308/commits/81cc811be505b6a8c468d716dd68b2d0fdcdc877
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512137#issuecomment-4294941224
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/modelsearch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+At least all the nixos-unstable and nixpkgs-unstable builds succeeded eventually, partially due to restarts (their output path is on the official cache).
+- https://hydra.nixos.org/build/326614948#tabs-details
+- https://hydra.nixos.org/build/326614946#tabs-details
+- https://hydra.nixos.org/build/326734883#tabs-details
+- https://hydra.nixos.org/build/326734884#tabs-details
+- https://hydra.nixos.org/build/326734887#tabs-details
+- https://hydra.nixos.org/build/326734886#tabs-details
 
-diff --git a/pkgs/development/python-modules/modelsearch/default.nix b/pkgs/development/python-modules/modelsearch/default.nix
-index c79c336e1405..9a084e475d65 100644
---- a/pkgs/development/python-modules/modelsearch/default.nix
-+++ b/pkgs/development/python-modules/modelsearch/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "modelsearch";
--  version = "1.2.0";
-+  version = "1.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "wagtail";
-     repo = "django-modelsearch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zmurjjiJO6A/9XuGsGQcBWRX4NW9xVCFkCVRUk0Ziro=";
-+    hash = "sha256-eQ0ZWUR9xXm0RkBpZ3Z+ruxlWvJdWed2sX6XkZIAZBk=";
-   };
- 
-   build-system = [
+So I'm not sure if we should skip this test if it only fails in rare cases.
