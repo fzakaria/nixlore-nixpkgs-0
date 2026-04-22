@@ -1,44 +1,29 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dioxus-cli: use wasm-bindgen-cli_0_2_118
-Date: Wed, 22 Apr 2026 12:42:06 +0000
-Message-ID: <512371.patch.0fe43b17fe56@nixpkgs.nixlore.dev>
-In-Reply-To: <512371@nixpkgs.nixlore.dev>
-References: <512371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.12.7 -> 0.12.8
+Date: Wed, 22 Apr 2026 12:44:12 +0000
+Message-ID: <512328.c4296304556@nixpkgs.nixlore.dev>
+In-Reply-To: <512328@nixpkgs.nixlore.dev>
+References: <512328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512371/commits/0fe43b17fe56b5ea3f0d01ac91fb5831fe5c1303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512328#issuecomment-4296304556
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Else `dx serve` on a new project complains about wasm-bindgen-cli not
-having the correct version.
+@phanirithvij wants to merge this PR.
 
-(cherry picked from commit a29edb93624a8e63fe7124088a65bf8f234a962d)
----
- pkgs/by-name/di/dioxus-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages.
 
-diff --git a/pkgs/by-name/di/dioxus-cli/package.nix b/pkgs/by-name/di/dioxus-cli/package.nix
-index 95acb9ec4a4b..7781c2c965ef 100644
---- a/pkgs/by-name/di/dioxus-cli/package.nix
-+++ b/pkgs/by-name/di/dioxus-cli/package.nix
-@@ -8,7 +8,7 @@
-   rustfmt,
-   makeWrapper,
-   esbuild,
--  wasm-bindgen-cli_0_2_114,
-+  wasm-bindgen-cli_0_2_118,
-   testers,
-   dioxus-cli,
-   withTelemetry ? false,
-@@ -72,7 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --suffix PATH : ${
-         lib.makeBinPath [
-           esbuild
--          wasm-bindgen-cli_0_2_114
-+          wasm-bindgen-cli_0_2_118
-         ]
-       }
-   '';
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
