@@ -1,23 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] p7zip{,-rar}: swap build with symlinks to _7zz{,-rar}
-Date: Wed, 22 Apr 2026 07:54:40 +0000
-Message-ID: <511832.c4294506670@nixpkgs.nixlore.dev>
-In-Reply-To: <511832@nixpkgs.nixlore.dev>
-References: <511832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrcvideocacher: 2026.4.4 -> 2026.4.6
+Date: Wed, 22 Apr 2026 07:56:56 +0000
+Message-ID: <511700.c4294518844@nixpkgs.nixlore.dev>
+In-Reply-To: <511700@nixpkgs.nixlore.dev>
+References: <511700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511832#issuecomment-4294506670
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511700#issuecomment-4294518844
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed `aboutcode-org/scancode-plugins` used for `extractcode-7z` has a `extractcode_7z_system_provided` "builtin" that should be superior to `extractcode_7z-linux`.
-I did adjust it to have a nix path shortcircuit rather than looking at `/usr/whatever` paths from other distros first. That path can be easily substituted as part of our build.
+> Hm..., alright, lets just wait for the bot to be fixed ^^.
+> 
+> Also, what normally happens to merge package updates btw? (ie, if I'm the maintainer of a package, is there any way for me to add stuff to the merge queue? Could I just ping `@ NixOS/nixpkgs-merge-bot merge`?) Sorry if this is a common question, I'm new to doing anything with upstream nixpkgs and couldn't find anything relating to it in the docs.
 
-Even with the change the tests still fail (I believe the same ones but I've not cross referenced)
-For the filename differences I'm not massively bothered, if someone really has super weird filenames and needs them extracted the `p7zip` way they'll need to go back to `p7zip`.
-There are 2 assertion errors and 2 typeerrors that I'd like to investigate a bit more but I'm also not against doing full review and maybe merging now.
-The tests that are failing are still specific weird edge-cases and shouldn't impact most users.
-The other matter is extractcode may not be used much as the pypi releases are very stale, the source in GH is a bit more up-to-date but still not super healthy. There's no nixpkgs maintainer listed and the packages aren't used by any other packages within nixpkgs other than `scancode-toolkit` which is from the same team.
-Maybe extractcode sees wide use by nixpkgs dependents but it's very hard to say.
+If the autoupdate script works as intended, @r-ryantm will automatically create a PR for it a few minutes to hours after a new release. This PR you can merge with the comment but AFAIK manual PRs need to be reviewed.
