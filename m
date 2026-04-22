@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.230.0 -> 3.231.0
-Date: Wed, 22 Apr 2026 19:23:56 +0000
-Message-ID: <512065.r4157379652@nixpkgs.nixlore.dev>
-In-Reply-To: <512065@nixpkgs.nixlore.dev>
-References: <512065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfr: 0.9.6 -> 0.9.9
+Date: Wed, 22 Apr 2026 19:26:13 +0000
+Message-ID: <512079.merged.1776885973@nixpkgs.nixlore.dev>
+In-Reply-To: <512079@nixpkgs.nixlore.dev>
+References: <512079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512065#pullrequestreview-4157379652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512079
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 0757813cddbc220b0dab2211d1b57bc8ac265f88.
