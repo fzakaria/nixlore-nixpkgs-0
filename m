@@ -1,31 +1,31 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/50] gonzo: fix changelog
-Date: Wed, 22 Apr 2026 21:48:50 +0000
-Message-ID: <512551.patch.666b4a56d23c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/50] jj-pre-push: fix changelog
+Date: Wed, 22 Apr 2026 21:48:51 +0000
+Message-ID: <512551.patch.d85098582666@nixpkgs.nixlore.dev>
 In-Reply-To: <512551@nixpkgs.nixlore.dev>
 References: <512551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512551/commits/666b4a56d23c64bb3fda84b5470273e8b676c7f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512551/commits/d850985826666b52987bb2ea9c6851dda262bee9
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/gonzo/package.nix | 2 +-
+ pkgs/by-name/jj/jj-pre-push/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/go/gonzo/package.nix b/pkgs/by-name/go/gonzo/package.nix
-index 52d953fa9aed..499706db3437 100644
---- a/pkgs/by-name/go/gonzo/package.nix
-+++ b/pkgs/by-name/go/gonzo/package.nix
-@@ -38,7 +38,7 @@ buildGoModule (finalAttrs: {
-     description = "TUI log analysis tool";
-     homepage = "https://gonzo.controltheory.com/";
-     downloadPage = "https://github.com/control-theory/gonzo";
--    changelog = "https://github.com/control-theory/gonzo/releases/tag/v${finalAttrs.src.tag}";
-+    changelog = "https://github.com/control-theory/gonzo/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ kpbaks ];
-     mainProgram = "gonzo";
+diff --git a/pkgs/by-name/jj/jj-pre-push/package.nix b/pkgs/by-name/jj/jj-pre-push/package.nix
+index 1ff5b8512f3a..d5c7ac94e86d 100644
+--- a/pkgs/by-name/jj/jj-pre-push/package.nix
++++ b/pkgs/by-name/jj/jj-pre-push/package.nix
+@@ -51,7 +51,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   meta = {
+     description = "Run pre-commit.com before `jj git push`";
+     homepage = "https://github.com/acarapetis/jj-pre-push";
+-    changelog = "https://github.com/acarapetis/jj-pre-push/releases/tag/v${finalAttrs.src.tag}";
++    changelog = "https://github.com/acarapetis/jj-pre-push/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ xanderio ];
+     mainProgram = "jj-pre-push";
