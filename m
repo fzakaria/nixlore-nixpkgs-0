@@ -1,44 +1,38 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxPackages.xpadneo: skip pre-releases in updateScript
-Date: Wed, 22 Apr 2026 23:39:27 +0000
-Message-ID: <512591.patch.0a140ed66bf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackages.xpadneo: 0.10.1 -> 0.10.2
+Date: Wed, 22 Apr 2026 23:39:28 +0000
+Message-ID: <512591.patch.6851ced685f3@nixpkgs.nixlore.dev>
 In-Reply-To: <512591@nixpkgs.nixlore.dev>
 References: <512591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512591/commits/0a140ed66bf4bbb0d1faa0e844b6660016673cf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512591/commits/6851ced685f3b0b16b75fc91bd96c3869fddb0db
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/xpadneo/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/xpadneo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/xpadneo/default.nix b/pkgs/os-specific/linux/xpadneo/default.nix
-index 713708d4a0ae..6a4ba6b51f56 100644
+index 6a4ba6b51f56..fbe1aad2053a 100644
 --- a/pkgs/os-specific/linux/xpadneo/default.nix
 +++ b/pkgs/os-specific/linux/xpadneo/default.nix
-@@ -36,12 +36,17 @@ stdenv.mkDerivation (finalAttrs: {
-   installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
-   installTargets = [ "modules_install" ];
+@@ -10,13 +10,13 @@
  
--  passthru.tests = {
--    xpadneo = nixosTests.xpadneo;
-+  passthru = {
-+    tests.xpadneo = nixosTests.xpadneo;
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        # Skips pre-releases
-+        "--version-regex"
-+        "^v([\\d.]+)$"
-+      ];
-+    };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xpadneo";
+-  version = "0.10.1";
++  version = "0.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "atar-axis";
+     repo = "xpadneo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rMNgKhve76OXr2ha/Sqpw8sy/FWqxDm/bKF4YPlpVlc=";
++    hash = "sha256-GeQls+DeJrzduBRQw0rc9hf58Ncd5fRmn6Xwn0kMaXs=";
    };
  
--  passthru.updateScript = nix-update-script { };
--
-   meta = {
-     description = "Advanced Linux driver for Xbox One wireless controllers";
-     homepage = "https://atar-axis.github.io/xpadneo";
+   setSourceRoot = ''
