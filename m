@@ -1,72 +1,81 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openclaw: 2026.4.12 -> 2026.4.15
-Date: Wed, 22 Apr 2026 17:10:25 +0000
-Message-ID: <512462.patch.9bfac49312e8@nixpkgs.nixlore.dev>
-In-Reply-To: <512462@nixpkgs.nixlore.dev>
-References: <512462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glances: 4.5.3.2 -> 4.5.4
+Date: Wed, 22 Apr 2026 17:11:04 +0000
+Message-ID: <512458.c4298389077@nixpkgs.nixlore.dev>
+In-Reply-To: <512458@nixpkgs.nixlore.dev>
+References: <512458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512462/commits/9bfac49312e808102fc730528b2b504e6e2b247d
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512458#issuecomment-4298389077
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
----
- pkgs/by-name/op/openclaw/package.nix | 26 ++++++++++++++------------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openclaw/package.nix b/pkgs/by-name/op/openclaw/package.nix
-index 5ec51c738910..de6996b274a1 100644
---- a/pkgs/by-name/op/openclaw/package.nix
-+++ b/pkgs/by-name/op/openclaw/package.nix
-@@ -11,7 +11,7 @@
-   versionCheckHook,
-   rolldown,
-   installShellFiles,
--  version ? "2026.4.12",
-+  version ? "2026.4.15",
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "openclaw";
-@@ -21,10 +21,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "openclaw";
-     repo = "openclaw";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-d0/Y3s+MQFaG1lZr9nk00KU7bJhglApFZFLRCLJ4Hc4=";
-+    hash = "sha256-QsoiV52a0rcTL4fvF6c/aC1/Krq4qKptYOwlW4N6/4c=";
-   };
- 
--  pnpmDepsHash = "sha256-Tkraoxlux/lUS1ilpAIvSl5VUT0ZA9DWptNXRNl8B8o=";
-+  pnpmDepsHash = "sha256-9a+cW5KkUE6V35XqpsRZGvZrKxnmKra2FalDcoQTJMM=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-@@ -70,15 +70,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-           continue;
-         }' \
-       --replace-fail \
--        'stageInstalledRootRuntimeDeps({ fingerprint, packageJson, pluginDir, repoRoot })
--      ) {
--        return;
--      }' \
--        'stageInstalledRootRuntimeDeps({ fingerprint, packageJson, pluginDir, repoRoot })
--      ) {
--        return;
--      }
--      return; // nix: sandbox has no npm'
-+        '    ) {
-+          continue;
-+        }
-+        try {
-+          installPluginRuntimeDepsWithRetries' \
-+        '    ) {
-+          continue;
-+        }
-+        continue; // nix: sandbox has no npm
-+        try {
-+          installPluginRuntimeDepsWithRetries'
-     pnpm build
-     pnpm ui:build
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 512458`
+Commit: [`422e4e905000021b0ca2a0555049e11fda344f18`](https://github.com/NixOS/nixpkgs/commit/422e4e905000021b0ca2a0555049e11fda344f18) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/422e4e905000021b0ca2a0555049e11fda344f18..pull/512458/head))
+Merge: [`b28238481a0face8d7798eb565365b01c049d711`](https://github.com/NixOS/nixpkgs/commit/b28238481a0face8d7798eb565365b01c049d711)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24791622300
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- glances
+- glances.dist
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- glances
+- glances.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+glances
+<pre>self = &lt;test_plugin_load.TestLoadHelperFunctions object at 0xffffe3be3c50&gt;
+
+    def test_phys_core_returns_int(self):
+        &quot;&quot;&quot;Test that phys_core returns an integer.&quot;&quot;&quot;
+        cores = phys_core()
+&gt;       assert isinstance(cores, int)
+E       assert False
+E        +  where False = isinstance(None, int)
+
+tests/test_plugin_load.py:235: AssertionError
+=============================== warnings summary ===============================
+tests/test_webui_template_response.py::test_index_renders_with_installed_jinja2_templates
+  /nix/store/cdqd6r55s0xnl79wwdpgrhxd8l6x23r1-python3.13-starlette-0.52.1/lib/python3.13/site-packages/starlette/templating.py:162: DeprecationWarning: The `name` is not the first parameter anymore. The first parameter should be the `Request` instance.
+  Replace `TemplateResponse(name, {&quot;request&quot;: request})` by `TemplateResponse(request, name)`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_plugin_load.py::TestLoadHelperFunctions::test_phys_core_returns_int - assert False
+===== 1 failed, 546 passed, 14 skipped, 13 deselected, 1 warning in 47.94s =====</pre>
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- glances
+- glances.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- glances
+- glances.dist
