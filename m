@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firebird_3: 3.0.13 -> 3.0.14; firebird_4: 4.0.6 -> 4.0.7; firebird_5: init at 5.0.4
-Date: Wed, 22 Apr 2026 22:09:50 +0000
-Message-ID: <511515.c4300272642@nixpkgs.nixlore.dev>
-In-Reply-To: <511515@nixpkgs.nixlore.dev>
-References: <511515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/44] darwin.sourceRelease: 14.4/15.4/15.6 -> 26.3
+Date: Wed, 22 Apr 2026 22:33:52 +0000
+Message-ID: <511211.c4300368626@nixpkgs.nixlore.dev>
+In-Reply-To: <511211@nixpkgs.nixlore.dev>
+References: <511211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511515#issuecomment-4300272642
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211#issuecomment-4300368626
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6786
+I rebased on staging to resolve the conflict created by https://github.com/NixOS/nixpkgs/pull/512356.
