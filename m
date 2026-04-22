@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/50] various: remove duplicated `v` prefix in changelog url
-Date: Wed, 22 Apr 2026 21:57:32 +0000
-Message-ID: <512551.c4300217494@nixpkgs.nixlore.dev>
-In-Reply-To: <512551@nixpkgs.nixlore.dev>
-References: <512551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildBazelPackage: support __structuredAttrs = true
+Date: Wed, 22 Apr 2026 21:58:46 +0000
+Message-ID: <512134.r4158165263@nixpkgs.nixlore.dev>
+In-Reply-To: <512134@nixpkgs.nixlore.dev>
+References: <512134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512551#issuecomment-4300217494
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512134#pullrequestreview-4158165263
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested by opening the links in my browser.
+Approved.
+
+LGTM, thanks
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
