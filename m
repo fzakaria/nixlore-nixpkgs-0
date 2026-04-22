@@ -1,85 +1,46 @@
-From: "Chris Portela" <chris@chrisportela.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openclaw: 2026.4.12 -> 2026.4.21
-Date: Wed, 22 Apr 2026 17:04:20 +0000
-Message-ID: <512459.patch.79e9ef66e862@nixpkgs.nixlore.dev>
-In-Reply-To: <512459@nixpkgs.nixlore.dev>
-References: <512459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-hass-agent: 14.10.3 -> 14.10.5
+Date: Wed, 22 Apr 2026 17:05:26 +0000
+Message-ID: <512460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512459/commits/79e9ef66e862ea9fc52b0ec19c991d33b8f84490
-X-GitHub-Login: chrisportela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512460
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openclaw/package.nix | 40 +++++++++++++++++++---------
- 1 file changed, 28 insertions(+), 12 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/op/openclaw/package.nix b/pkgs/by-name/op/openclaw/package.nix
-index 5ec51c738910..6804b61651ac 100644
---- a/pkgs/by-name/op/openclaw/package.nix
-+++ b/pkgs/by-name/op/openclaw/package.nix
-@@ -11,7 +11,7 @@
-   versionCheckHook,
-   rolldown,
-   installShellFiles,
--  version ? "2026.4.12",
-+  version ? "2026.4.21",
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "openclaw";
-@@ -21,10 +21,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "openclaw";
-     repo = "openclaw";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-d0/Y3s+MQFaG1lZr9nk00KU7bJhglApFZFLRCLJ4Hc4=";
-+    hash = "sha256-K1Pl9lXzGKfoq/fXWxYX5PoY3IBzJr0PPstUDGET/gs=";
-   };
- 
--  pnpmDepsHash = "sha256-Tkraoxlux/lUS1ilpAIvSl5VUT0ZA9DWptNXRNl8B8o=";
-+  pnpmDepsHash = "sha256-FDajXHs4s0+QDRPq4ZxQWWW9rqeSJVYACAl/5Mw2Agc=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-@@ -70,15 +70,31 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-           continue;
-         }' \
-       --replace-fail \
--        'stageInstalledRootRuntimeDeps({ fingerprint, packageJson, pluginDir, repoRoot })
--      ) {
--        return;
--      }' \
--        'stageInstalledRootRuntimeDeps({ fingerprint, packageJson, pluginDir, repoRoot })
--      ) {
--        return;
--      }
--      return; // nix: sandbox has no npm'
-+        '    if (
-+          stageInstalledRootRuntimeDeps({
-+            directDependencyPackageRoot,
-+            fingerprint,
-+            packageJson,
-+            pluginDir,
-+            pruneConfig,
-+            repoRoot,
-+          })
-+        ) {
-+          continue;
-+        }' \
-+        '    if (
-+          stageInstalledRootRuntimeDeps({
-+            directDependencyPackageRoot,
-+            fingerprint,
-+            packageJson,
-+            pluginDir,
-+            pruneConfig,
-+            repoRoot,
-+          })
-+        ) {
-+          continue;
-+        }
-+        continue; // nix: sandbox has no npm'
-     pnpm build
-     pnpm ui:build
- 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512460
+base-commit: fe5d6c30270c004681694d1142efa4eaeb0780ce
