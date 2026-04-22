@@ -1,17 +1,15 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghost-complete: init at 0.9.1
-Date: Wed, 22 Apr 2026 00:08:02 +0000
-Message-ID: <512030.r4151388087@nixpkgs.nixlore.dev>
-In-Reply-To: <512030@nixpkgs.nixlore.dev>
-References: <512030@nixpkgs.nixlore.dev>
+Subject: Re: nixos/postgresql: services.postgresql.dataDir must already exist
+Date: Wed, 22 Apr 2026 01:51:34 +0000
+Message-ID: <511937.c4293011293@nixpkgs.nixlore.dev>
+In-Reply-To: <511937@nixpkgs.nixlore.dev>
+References: <511937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512030#pullrequestreview-4151388087
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511937#issuecomment-4293011293
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lafrenierejm <lafrenierejm@users.noreply.github.com>
+This is expected behavior. Feel free to make a PR that updates the option's description making this explicit.
