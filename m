@@ -1,13 +1,13 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiddlywiki: 5.3.8 -> 5.4.0
-Date: Wed, 22 Apr 2026 08:12:55 +0000
-Message-ID: <512289.c4294609356@nixpkgs.nixlore.dev>
-In-Reply-To: <512289@nixpkgs.nixlore.dev>
-References: <512289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.232.2 -> 0.232.3
+Date: Wed, 22 Apr 2026 08:13:05 +0000
+Message-ID: <512115.c4294610352@nixpkgs.nixlore.dev>
+In-Reply-To: <512115@nixpkgs.nixlore.dev>
+References: <512115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512289#issuecomment-4294609356
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512115#issuecomment-4294610352
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,34 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 512289`
-Commit: [`41022d99893e657c01eb3cb2461dc38653da1e59`](https://github.com/NixOS/nixpkgs/commit/41022d99893e657c01eb3cb2461dc38653da1e59) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41022d99893e657c01eb3cb2461dc38653da1e59..pull/512289/head))
-Merge: [`d4797b58930d90eb6c01039225c6edd06be67c2b`](https://github.com/NixOS/nixpkgs/commit/d4797b58930d90eb6c01039225c6edd06be67c2b)
+Command: `nixpkgs-review pr 512115`
+Commit: [`c9561198f9ed6b91c801940eed4285cfca7dcb79`](https://github.com/NixOS/nixpkgs/commit/c9561198f9ed6b91c801940eed4285cfca7dcb79) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9561198f9ed6b91c801940eed4285cfca7dcb79..pull/512115/head))
+Merge: [`bc8bbfcf30ee3ab51104801dd92db59301b7e840`](https://github.com/NixOS/nixpkgs/commit/bc8bbfcf30ee3ab51104801dd92db59301b7e840)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24767012443
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/24762099637
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- tiddlywiki
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- tiddlywiki
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tiddlywiki
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- tiddlywiki
+- zed-editor
+- zed-editor.remote_server
