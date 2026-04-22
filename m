@@ -1,33 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux_6_12: 6.12.82 -> 6.12.83
-Date: Wed, 22 Apr 2026 15:32:53 +0000
-Message-ID: <512436.patch.7138b26451e6@nixpkgs.nixlore.dev>
-In-Reply-To: <512436@nixpkgs.nixlore.dev>
-References: <512436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dprint-plugins.dprint-plugin-biome: 0.12.7 -> 0.12.8
+Date: Wed, 22 Apr 2026 15:33:03 +0000
+Message-ID: <512374.merged.1776871983@nixpkgs.nixlore.dev>
+In-Reply-To: <512374@nixpkgs.nixlore.dev>
+References: <512374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512436/commits/7138b26451e6ccb06b62884ce76edb46e358df75
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512374
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 21e09362052f..b6e78ceacaa9 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -25,8 +25,8 @@
-         "lts": true
-     },
-     "6.12": {
--        "version": "6.12.82",
--        "hash": "sha256:1a8r1wzfssrnqbf4yvbcfynf5w6la4vy1w5wlns1p63krl2hnmqf",
-+        "version": "6.12.83",
-+        "hash": "sha256:0cfzvhm876jm61cy023apwmi5axjilwfc0xnag9jd9fzs4n1gqrr",
-         "lts": true
-     },
-     "6.18": {
+Merged into release-25.11 as a41192b9aba1a48b70b834ebac2f8975f8939d2a.
