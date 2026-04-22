@@ -1,15 +1,38 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 147.0.7727.101 -> 147.0.7727.116
+Subject: [PATCH 1/1] otus-lisp: 2.6 -> 2.7
 Date: Wed, 22 Apr 2026 21:36:42 +0000
-Message-ID: <512532.merged.1776893802@nixpkgs.nixlore.dev>
-In-Reply-To: <512532@nixpkgs.nixlore.dev>
-References: <512532@nixpkgs.nixlore.dev>
+Message-ID: <512540.patch.52fa04e6a200@nixpkgs.nixlore.dev>
+In-Reply-To: <512540@nixpkgs.nixlore.dev>
+References: <512540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512532
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512540/commits/52fa04e6a200e5ee4bbb465212bbd90e40f03ccc
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 3e33dad99b6b2fe7189f8b129fd987637d3c1c4c.
+---
+ pkgs/by-name/ot/otus-lisp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ot/otus-lisp/package.nix b/pkgs/by-name/ot/otus-lisp/package.nix
+index 1de3f09f8f05..bf5d62c0f378 100644
+--- a/pkgs/by-name/ot/otus-lisp/package.nix
++++ b/pkgs/by-name/ot/otus-lisp/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "otus-lisp";
+-  version = "2.6";
++  version = "2.7";
+ 
+   src = fetchFromGitHub {
+     owner = "yuriy-chumak";
+     repo = "ol";
+     rev = finalAttrs.version;
+-    hash = "sha256-5ixpTTXwJbLM2mJ/nwzjz0aKG/QGVLPScY8EaG7swGU=";
++    hash = "sha256-7QUyfA9aEZ0VJO4Un2jCyXIxl98tsW4/KjW7LWDnMtU=";
+   };
+ 
+   nativeBuildInputs = [ xxd ];
