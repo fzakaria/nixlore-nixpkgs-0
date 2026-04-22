@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment.evisum: 1.2.2 -> 1.2.3
-Date: Wed, 22 Apr 2026 10:55:29 +0000
-Message-ID: <512037.merged.1776855329@nixpkgs.nixlore.dev>
-In-Reply-To: <512037@nixpkgs.nixlore.dev>
-References: <512037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.dc_5{7,8,9}0: add open kernel modules
+Date: Wed, 22 Apr 2026 11:15:43 +0000
+Message-ID: <511778.r4154168735@nixpkgs.nixlore.dev>
+In-Reply-To: <511778@nixpkgs.nixlore.dev>
+References: <511778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512037
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511778#pullrequestreview-4154168735
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42cd3e51637b177b256812e399af7c8556475797.
+Approved.
+
+LGTM!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
