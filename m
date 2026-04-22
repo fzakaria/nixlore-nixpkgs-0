@@ -1,17 +1,15 @@
-From: "ern775" <ern775@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solidtime-desktop: fix build
-Date: Wed, 22 Apr 2026 18:52:05 +0000
-Message-ID: <512338.c4299110570@nixpkgs.nixlore.dev>
-In-Reply-To: <512338@nixpkgs.nixlore.dev>
-References: <512338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: 0.12.1 -> 0.12.2
+Date: Wed, 22 Apr 2026 18:52:32 +0000
+Message-ID: <512445.c4299113240@nixpkgs.nixlore.dev>
+In-Reply-To: <512445@nixpkgs.nixlore.dev>
+References: <512445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512338#issuecomment-4299110570
-X-GitHub-Login: ern775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512445#issuecomment-4299113240
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I honestly have no clue why you might be getting that error but it looks like it could be an upstream issue to me. It might be a good idea to test the release deb/rpm packages (or build from source normally) and make an issue about it upstream.
-
-Other than that, if you believe that this is okay as it is right now, it should be good to merge after hensoko reviews this as well.
+Huh. `vimPlugins.orgmode` doesn't seem to be broken to me: https://github.com/dtomvan/nixpkgs-review-gha/actions/runs/24796016211/job/72565900354
