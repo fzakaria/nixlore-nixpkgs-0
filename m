@@ -1,13 +1,13 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pdudaemon: init at 1.1.1
-Date: Wed, 22 Apr 2026 12:30:51 +0000
-Message-ID: <499230.rc3123938092@nixpkgs.nixlore.dev>
+Date: Wed, 22 Apr 2026 14:43:40 +0000
+Message-ID: <499230.rc3124785482@nixpkgs.nixlore.dev>
 In-Reply-To: <499230.rc3122358927@nixpkgs.nixlore.dev>
 References: <499230@nixpkgs.nixlore.dev> <499230.rc3122358927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499230#discussion_r3123938092
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499230#discussion_r3124785482
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,20 @@ Content-Transfer-Encoding: 8bit
 > +    systemd.services.pdudaemon = {
 > +      after = [ "network-online.target" ];
 
-Yes, it needs network connectivity for most PDUs. But from what i gather there are also cases where this wouldn't be the case like the localcmdline driver from the example or drivers using a serial connection.
-For those it would be nice to start it regardless. Especially since this service might be needed to resolve any network not beeing properly online problems? :sweat_smile:
+Thanks for your concern.
 
-But the important question is IMHO more so whether pdudaemon can handle the network not beeing online and less about it's usefulness in that situation.
-A network interruption can always happen at a later point too or the network is up but the PDUs aren't reachable or whatever. As long as that's handled somewhat gracefully and it doesn't result in a failure state which can only be resolved by restarting (or the like) i would expect the service to be started regardless.
+> Especially since this service might be needed to resolve any network not beeing properly online problems?
+
+I think its important not to mix the _devices under test_ (DUT) with the helpers for the `test harness` (in this case pdudaemon) here.
+While your assessment is right that one could use pdudaemon to verify network problems in the DUT, this does not imply it would be okay to run pdudaemon in an environment with unreliable network access.
+
+> But the important question is IMHO more so whether pdudaemon can handle the network not beeing online and less about it's usefulness in that situation.
+
+I think this is getting a little too far, but sure.
+In its current version pdudaemon implements an asynchronous queue of (network-)requests against all sorts of APIs of PDUs.
+A configured PDU not being available silently stalls the whole service, while it waits for each request to timeout one after another.
+
+There is no reporting to the user of the pdudaemon API that something went wrong and with a series of retries you can easily render the whole API useless until a restart.
+
+In my professional opinion: this software was not designed to handle network outages yet and I think network-online is the right choice for the time being.
+Once the software matures I'll gladly reduce the systemd-target to the passive one.
