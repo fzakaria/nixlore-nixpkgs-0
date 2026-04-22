@@ -1,54 +1,63 @@
-From: "sepointon" <sepointon@users.noreply.github.com>
+From: "Sam Pointon" <sampointon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pam: allow disabling entirely
-Date: Wed, 22 Apr 2026 21:40:03 +0000
-Message-ID: <512541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pam: allow disabling entirely
+Date: Wed, 22 Apr 2026 21:40:04 +0000
+Message-ID: <512541.patch.2c636c761602@nixpkgs.nixlore.dev>
+In-Reply-To: <512541@nixpkgs.nixlore.dev>
+References: <512541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512541/commits/2c636c7616026704d4790a0d370051972ee691e6
 X-GitHub-Login: sepointon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In containers, it can be reasonable to have no interactive logins at all  and to run the container entirely 'lights out'. In this setting, PAM is  dead weight, and adds considerably to container image size (mostly by  bringing other things in to the closure). However, presently, there's no  way to get rid of it.
+In containers, it can be reasonable to have no interactive logins at all
+and to run the container entirely 'lights out'. In this setting, PAM is
+dead weight, and adds considerably to container image size (mostly by
+bringing other things in to the closure). However, presently, there's no
+way to get rid of it.
 
-This change adds the coarse tool of entirely disabling PAM. Because  other settings (desktops and servers) likely don't want to be twiddling  this, a warning is added. That _could_ be an assertion, but I reasoned  that there might be odd cases where it's desired - and not having PAM is  not something that entirely disables the system, so a hard assertion  feels wrong. I am also trying not to get sucked in to the morass of  reforming pam.nix more broadly to make it less cumbersome, hence the  coarsity of the setting.
-
-The diff is slightly annoying to read due to a formatting change caused by the extra layers of wrapping, but there aren't any semantic changes in the config payload.
-
-I don't know how to predict if this ought to be targetting master or staging-nixos. I'm happy to retarget if master is wrong!
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This change adds the coarse tool of entirely disabling PAM. There
+_could_ be a warning or even an assertion, but I reasoned that there
+might be odd cases where it's desired - and not having PAM is not
+something that entirely disables the system, so a hard assertion feels
+wrong, and there are plenty of other ways to misconfigure a system if
+you go looking for trouble. I am also trying not to get sucked in to the
+morass of reforming pam.nix more broadly to make it less cumbersome,
+hence the coarsity of the setting.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512541
-base-commit: 489e18c60c1f2b26014b652abac918910c19cd5f
+ nixos/modules/security/pam.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index 5130987bed1c..4b02ba4f59eb 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -1854,6 +1854,17 @@ in
+ 
+   options = {
+ 
++    security.pam.enable = lib.mkOption {
++      default = true;
++      type = lib.types.bool;
++
++      description = ''
++        Whether to enable PAM, or entirely disable it.
++
++        Unless you're building a container image, you probably don't want to disable PAM.
++      '';
++    };
++
+     security.pam.package = lib.mkPackageOption pkgs "pam" { };
+ 
+     security.pam.loginLimits = lib.mkOption {
+@@ -2475,7 +2486,7 @@ in
+ 
+   ###### implementation
+ 
+-  config = {
++  config = lib.mkIf config.security.pam.enable {
+     assertions = [
+       {
+         assertion = config.users.motd == "" || config.users.motdFile == null;
