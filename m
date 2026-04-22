@@ -1,75 +1,41 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pkgs-lib/formats: add regression tests for toml generator
-Date: Wed, 22 Apr 2026 09:47:02 +0000
-Message-ID: <512319.patch.32c7a5e0469e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] go-toml: drop erroneous allowGoReference
+Date: Wed, 22 Apr 2026 09:47:03 +0000
+Message-ID: <512319.patch.d5551849a5cc@nixpkgs.nixlore.dev>
 In-Reply-To: <512319@nixpkgs.nixlore.dev>
 References: <512319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512319/commits/32c7a5e0469e220b716188d4cc16aff7f143a7d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512319/commits/d5551849a5cc759afc706f87feef4a3f28d3ac6a
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add two shouldPass tests that catch known yj regressions:
+allowGoReference was added in 5a69b0b3c4a (2024-04-29) with the
+comment 'allowGoReference adds the flag -trimpath'.  This is
+backwards: allowGoReference = true *disables* -trimpath and *allows*
+the Go compiler to remain in the runtime closure (257 MiB).
 
-- tomlHeterogeneousArray: arrays mixing scalars and attrsets crash yj
-  with 'unexpected primitive type' (NixOS/nixpkgs#511970)
-
-- tomlCommaInKey: keys containing commas are silently truncated
-  because yj stores TOML keys in Go struct tags where commas are
-  option separators (sclevine/yj#52)
-
-Expected values are taken from go-toml's jsontoml output.
-Both tests fail under the current yj backend.
+The package builds and passes all tests without it.  Dropping it
+re-enables -trimpath and shrinks the runtime closure from 263.6 MiB
+to 8.6 MiB.
 ---
- pkgs/pkgs-lib/tests/formats.nix | 35 +++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
+ pkgs/by-name/go/go-toml/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
-index d51b5d2f272b..40c096bd88f7 100644
---- a/pkgs/pkgs-lib/tests/formats.nix
-+++ b/pkgs/pkgs-lib/tests/formats.nix
-@@ -708,6 +708,41 @@ runBuildTests {
-     '';
-   };
+diff --git a/pkgs/by-name/go/go-toml/package.nix b/pkgs/by-name/go/go-toml/package.nix
+index e18ac104f70d..5ea5e58c51ea 100644
+--- a/pkgs/by-name/go/go-toml/package.nix
++++ b/pkgs/by-name/go/go-toml/package.nix
+@@ -25,10 +25,6 @@ buildGoModule {
+     "cmd/tomltestgen"
+   ];
  
-+  # Regression test for https://github.com/NixOS/nixpkgs/issues/511970
-+  # yj crashes on arrays mixing scalars and attrsets (heterogeneous arrays),
-+  # e.g. Helix language-server configs like ["bash-ls", {name = "ts-ls"; ...}].
-+  # TOML 1.0 allows mixed-type arrays; the converter must emit them as
-+  # inline arrays with inline tables.
-+  tomlHeterogeneousArray = shouldPass {
-+    format = formats.toml { };
-+    input = {
-+      language-server = [
-+        "bash-language-server"
-+        {
-+          name = "typescript-language-server";
-+          except-features = [ "diagnostics" ];
-+        }
-+      ];
-+    };
-+    expected = ''
-+      language-server = ['bash-language-server', {except-features = ['diagnostics'], name = 'typescript-language-server'}]
-+    '';
-+  };
-+
-+  # Regression test for https://github.com/sclevine/yj/issues/52
-+  # yj truncates keys at the first comma because it stores TOML keys in Go
-+  # struct tags, where commas are option separators.
-+  # e.g. "stack(x,n)" is emitted as "stack(x" — silently losing data.
-+  tomlCommaInKey = shouldPass {
-+    format = formats.toml { };
-+    input = {
-+      "stack(x,n)" = "foobar";
-+    };
-+    expected = ''
-+      'stack(x,n)' = 'foobar'
-+    '';
-+  };
-+
-   cdnAtoms = shouldPass {
-     format = formats.cdn { };
-     input = {
+-  # allowGoReference adds the flag `-trimpath` which is also denoted by, go-toml's goreleaser config
+-  #  <https://github.com/pelletier/go-toml/blob/a3d5a0bb530b5206c728eed9cb57323061922bcb/.goreleaser.yaml#L13>
+-  allowGoReference = true;
+-
+   ldflags = [
+     "-s"
+     "-w"
