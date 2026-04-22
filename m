@@ -1,42 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.meilisearch: 0.40.0 -> 0.41.0
-Date: Wed, 22 Apr 2026 11:15:50 +0000
-Message-ID: <512344.patch.3311656df635@nixpkgs.nixlore.dev>
-In-Reply-To: <512344@nixpkgs.nixlore.dev>
-References: <512344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sendspin-go: 1.2.0 -> 1.5.0
+Date: Wed, 22 Apr 2026 11:16:26 +0000
+Message-ID: <512316.r4154172702@nixpkgs.nixlore.dev>
+In-Reply-To: <512316@nixpkgs.nixlore.dev>
+References: <512316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512344/commits/3311656df635ba451b328db454271b6cab00e4da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512316#pullrequestreview-4154172702
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/meilisearch/meilisearch-python/compare/v0.40.0...v0.41.0
+Approved.
 
-Changelog: https://github.com/meilisearch/meilisearch-python/releases/tag/v0.41.0
----
- pkgs/development/python-modules/meilisearch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Change looks good to me.
 
-diff --git a/pkgs/development/python-modules/meilisearch/default.nix b/pkgs/development/python-modules/meilisearch/default.nix
-index fec556a7d413..339dbad67522 100644
---- a/pkgs/development/python-modules/meilisearch/default.nix
-+++ b/pkgs/development/python-modules/meilisearch/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "meilisearch";
--  version = "0.40.0";
-+  version = "0.41.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "meilisearch";
-     repo = "meilisearch-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mxIE2/gZhV8geE0UJ2ModGKs0TPjJLyp38Wvcs59wz8=";
-+    hash = "sha256-05N77HOFmuy73my4ndq7yKJl4SD3OEX36heFsXNx358=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
