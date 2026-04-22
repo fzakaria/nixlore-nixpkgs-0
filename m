@@ -1,15 +1,24 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbao: 2.5.2 -> 2.5.3
-Date: Wed, 22 Apr 2026 12:18:54 +0000
-Message-ID: <512067.merged.1776860334@nixpkgs.nixlore.dev>
-In-Reply-To: <512067@nixpkgs.nixlore.dev>
-References: <512067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] openbao: 2.5.2 -> 2.5.3
+Date: Wed, 22 Apr 2026 12:19:31 +0000
+Message-ID: <512365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512067
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512365
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae3803233d8c8dcc524862ab39ac41723c3dd21b.
+Bot-based backport to `release-25.11`, triggered by a label in #512067.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512365
+base-commit: f6e701f756f3ab1258dc103e3d0cf124cb6ff6e7
