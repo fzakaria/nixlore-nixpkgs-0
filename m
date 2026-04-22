@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-gyp: 12.2.0 -> 12.3.0
-Date: Wed, 22 Apr 2026 16:27:11 +0000
-Message-ID: <512428.merged.1776875231@nixpkgs.nixlore.dev>
-In-Reply-To: <512428@nixpkgs.nixlore.dev>
-References: <512428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qlever: init at 0.5.46
+Date: Wed, 22 Apr 2026 16:30:45 +0000
+Message-ID: <512128.rc3125456317@nixpkgs.nixlore.dev>
+In-Reply-To: <512128.rc3122005633@nixpkgs.nixlore.dev>
+References: <512128@nixpkgs.nixlore.dev> <512128.rc3122005633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512428
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512128#discussion_r3125456317
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7813b0e410d3023444e84870c3e2736c6a4f46b.
+> diff --git a/pkgs/by-name/ql/qlever/package.nix b/pkgs/by-name/ql/qlever/package.nix
+> @@ -0,0 +1,162 @@
+> [...]
+> +    s2 = fetchFromGitHub {
+> +      owner = "google";
+> +      repo = "s2geometry";
+> +      rev = "5b5eccd54a08ae03b4467e79ffbb076d0b5f221e";
+> +      hash = "sha256-VjgGcGgQlKmjUq+JU0JpyhOZ9pqwPcBUFEPGV9XoHc0=";
+> +    };
+> +  };
+> +
+
+Are you planning to package the UI too with nix?
