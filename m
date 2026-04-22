@@ -1,31 +1,31 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/50] python313Packages.dotwiz: fix changelog
-Date: Wed, 22 Apr 2026 21:49:10 +0000
-Message-ID: <512551.patch.812b5ba4578a@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/50] python313Packages.emoji-country-flag: fix changelog
+Date: Wed, 22 Apr 2026 21:49:11 +0000
+Message-ID: <512551.patch.9332b20da97b@nixpkgs.nixlore.dev>
 In-Reply-To: <512551@nixpkgs.nixlore.dev>
 References: <512551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512551/commits/812b5ba4578a24cd1953feea1018a106d845faa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512551/commits/9332b20da97bce6741127d75da9bf54896010acc
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dotwiz/default.nix | 2 +-
+ pkgs/development/python-modules/emoji-country-flag/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/dotwiz/default.nix b/pkgs/development/python-modules/dotwiz/default.nix
-index 03c135cde365..f48073117402 100644
---- a/pkgs/development/python-modules/dotwiz/default.nix
-+++ b/pkgs/development/python-modules/dotwiz/default.nix
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/emoji-country-flag/default.nix b/pkgs/development/python-modules/emoji-country-flag/default.nix
+index 074a3a64c0c3..36161f8d16bc 100644
+--- a/pkgs/development/python-modules/emoji-country-flag/default.nix
++++ b/pkgs/development/python-modules/emoji-country-flag/default.nix
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
    meta = {
-     description = "Dict subclass that supports dot access notation";
-     homepage = "https://github.com/rnag/dotwiz";
--    changelog = "https://github.com/rnag/dotwiz/blob/v${src.tag}/HISTORY.rst";
-+    changelog = "https://github.com/rnag/dotwiz/blob/${src.tag}/HISTORY.rst";
+     description = "Flag emoji from country codes for Python";
+     homepage = "https://github.com/cvzi/flag";
+-    changelog = "https://github.com/cvzi/flag/releases/tag/v${src.tag}";
++    changelog = "https://github.com/cvzi/flag/releases/tag/${src.tag}";
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
+     maintainers = with lib.maintainers; [
+       skohtv
