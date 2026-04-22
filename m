@@ -1,52 +1,90 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "HHR2020" <76608828+HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.otter-grader: init at 6.1.6; python3Packages.fica: init at 0.4.1
-Date: Wed, 22 Apr 2026 07:11:39 +0000
-Message-ID: <512278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.fica: init at 0.4.1
+Date: Wed, 22 Apr 2026 07:11:40 +0000
+Message-ID: <512278.patch.dde7586eb40c@nixpkgs.nixlore.dev>
+In-Reply-To: <512278@nixpkgs.nixlore.dev>
+References: <512278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512278/commits/dde7586eb40cf1773cc8b31786a37232cb44bad1
 X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `python3Packages.otter-grader`, a Python and R autograder.
-Added `python3Packages.fica`, which is a dependency of `otter-grader`
-
-https://github.com/ucbds-infra/otter-grader
-https://github.com/chrispyles/fica
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512278
-base-commit: 81b6b2dc56f2a08f851be34f4e396fcea50b1683
+ .../python-modules/fica/default.nix           | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fica/default.nix
+
+diff --git a/pkgs/development/python-modules/fica/default.nix b/pkgs/development/python-modules/fica/default.nix
+new file mode 100644
+index 000000000000..73719ab51654
+--- /dev/null
++++ b/pkgs/development/python-modules/fica/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  docutils,
++  pyyaml,
++  sphinx,
++  pytestCheckHook,
++  numpy,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "fica";
++  version = "0.4.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "chrispyles";
++    repo = "fica";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-A13xC8BGsPddsk8ZN2DeMCYc0phy/B4JD9shuoorOwg=";
++  };
++
++  build-system = [
++    poetry-core
++  ];
++
++  dependencies = [
++    docutils
++    pyyaml
++    sphinx
++  ];
++
++  pythonImportsCheck = [
++    "fica"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    numpy
++  ];
++
++  meta = {
++    description = "Library for managing and documenting user configurations";
++    homepage = "https://github.com/chrispyles/fica";
++    changelog = "https://github.com/chrispyles/fica/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hhr2020 ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f24b0a29d716..aeec278f7112 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5507,6 +5507,8 @@ self: super: with self; {
+ 
+   fiblary3-fork = callPackage ../development/python-modules/fiblary3-fork { };
+ 
++  fica = callPackage ../development/python-modules/fica { };
++
+   fickling = callPackage ../development/python-modules/fickling { };
+ 
+   fido2 = callPackage ../development/python-modules/fido2 { };
