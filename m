@@ -1,13 +1,13 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.116 -> 2.1.117
-Date: Wed, 22 Apr 2026 06:05:30 +0000
-Message-ID: <512267.c4293960579@nixpkgs.nixlore.dev>
-In-Reply-To: <512267@nixpkgs.nixlore.dev>
-References: <512267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usage: 3.2.0 -> 3.2.1
+Date: Wed, 22 Apr 2026 06:05:42 +0000
+Message-ID: <512255.c4293961360@nixpkgs.nixlore.dev>
+In-Reply-To: <512255@nixpkgs.nixlore.dev>
+References: <512255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512267#issuecomment-4293960579
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512255#issuecomment-4293961360
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,52 +16,40 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 512267`
-Commit: [`712d51657eb722aa5ac3819d321d5c8422bf7094`](https://github.com/NixOS/nixpkgs/commit/712d51657eb722aa5ac3819d321d5c8422bf7094) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/712d51657eb722aa5ac3819d321d5c8422bf7094..pull/512267/head))
-Merge: [`5c76601d133668fd85a99137fcf5f28af9330dbd`](https://github.com/NixOS/nixpkgs/commit/5c76601d133668fd85a99137fcf5f28af9330dbd)
+Command: `nixpkgs-review pr 512255`
+Commit: [`347c91efe7187f37a6ff948977c76e30d3084e7a`](https://github.com/NixOS/nixpkgs/commit/347c91efe7187f37a6ff948977c76e30d3084e7a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/347c91efe7187f37a6ff948977c76e30d3084e7a..pull/512255/head))
+Merge: [`62da9b817ac876199cb424fe9954e6a2e0df43be`](https://github.com/NixOS/nixpkgs/commit/62da9b817ac876199cb424fe9954e6a2e0df43be)
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/24762814686
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/24760796365
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 2 packages built:
 
-- vscode-extensions.anthropic.claude-code
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+- mise
+- usage
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 2 packages built:
 
-- vscode-extensions.anthropic.claude-code
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+- mise
+- usage
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 2 packages built:
 
-- vscode-extensions.anthropic.claude-code
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+- mise
+- usage
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 2 packages built:
 
-- vscode-extensions.anthropic.claude-code
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+- mise
+- usage
