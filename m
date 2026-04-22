@@ -1,46 +1,44 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages.xpadneo: 0.10.1 -> 0.10.2
-Date: Wed, 22 Apr 2026 23:39:26 +0000
-Message-ID: <512591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.xpadneo: skip pre-releases in updateScript
+Date: Wed, 22 Apr 2026 23:39:27 +0000
+Message-ID: <512591.patch.0a140ed66bf4@nixpkgs.nixlore.dev>
+In-Reply-To: <512591@nixpkgs.nixlore.dev>
+References: <512591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512591/commits/0a140ed66bf4bbb0d1faa0e844b6660016673cf4
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512591
-base-commit: 24a041c36e8a42b5df91d48078a433c669c184ae
+ pkgs/os-specific/linux/xpadneo/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/xpadneo/default.nix b/pkgs/os-specific/linux/xpadneo/default.nix
+index 713708d4a0ae..6a4ba6b51f56 100644
+--- a/pkgs/os-specific/linux/xpadneo/default.nix
++++ b/pkgs/os-specific/linux/xpadneo/default.nix
+@@ -36,12 +36,17 @@ stdenv.mkDerivation (finalAttrs: {
+   installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
+   installTargets = [ "modules_install" ];
+ 
+-  passthru.tests = {
+-    xpadneo = nixosTests.xpadneo;
++  passthru = {
++    tests.xpadneo = nixosTests.xpadneo;
++    updateScript = nix-update-script {
++      extraArgs = [
++        # Skips pre-releases
++        "--version-regex"
++        "^v([\\d.]+)$"
++      ];
++    };
+   };
+ 
+-  passthru.updateScript = nix-update-script { };
+-
+   meta = {
+     description = "Advanced Linux driver for Xbox One wireless controllers";
+     homepage = "https://atar-axis.github.io/xpadneo";
