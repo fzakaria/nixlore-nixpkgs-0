@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenFGA has Improper Policy Enforcement
-Date: Wed, 22 Apr 2026 14:51:17 +0000
-Message-ID: <512410@nixpkgs.nixlore.dev>
+Subject: BACnet Stack: Undefined-behavior signed left shift in `decode_signed32()`
+Date: Wed, 22 Apr 2026 14:51:19 +0000
+Message-ID: <512411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512411
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-41131](https://nvd.nist.gov/vuln/detail/CVE-2026-41131)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1207)
-- affected package maintainers: cc @jlesquembre
+- [CVE-2026-40279](https://nvd.nist.gov/vuln/detail/CVE-2026-40279)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1208)
+- affected package maintainers: cc @WhittlesJr
 
 ## Description
 
-OpenFGA is an authorization/permission engine built for developers. Prior to version 1.14.1, in specific scenarios, models using conditions with caching enabled can result in two different check requests producing the same cache key. This could result in OpenFGA reusing an earlier cached result for a subsequent request. The preconditions for vulnerability are the model having relations which rely on condition evaluation and the user having caching enabled. OpenFGA v1.14.1 contains a fix.
+BACnet Stack is a BACnet open source protocol stack C library for embedded systems. Prior to 1.4.3, decode_signed32() in src/bacnet/bacint.c reconstructs a 32-bit signed integer from four APDU bytes using signed left shifts. When any of the four bytes has bit 7 set (value ≥ 0x80), the left-shift operation overflows a signed int32_t, which is undefined behavior per the C standard. This is flagged thousands of times per minute by UndefinedBehaviorSanitizer on any BACnet input containing signed-integer property values with high-bit-set bytes. This vulnerability is fixed in 1.4.3.
 
 ## References
 
-- [https://github.com/openfga/openfga/security/advisories/GHSA-57j5-qwp2-vqp6](https://github.com/openfga/openfga/security/advisories/GHSA-57j5-qwp2-vqp6) (`x_refsource_CONFIRM`)
+- [https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-326g-j95f-gmxv](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-326g-j95f-gmxv) (`x_refsource_CONFIRM`)
 
-**5.0 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:L
+**3.7 LOW** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): High (H)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): Low (L)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
 - Availability (A): Low (L)
 
 Affected packages
-- `openfga` (1.11.1@nixos-25.11, 1.13.1@nixos-unstable)
+- `bacnet-stack` (1.3.5@nixos-25.11, 1.3.5@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/512410
+GitHub: https://github.com/NixOS/nixpkgs/issues/512411
