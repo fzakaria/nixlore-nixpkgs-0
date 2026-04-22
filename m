@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/thelounge: missing dependency on network-online.target
-Date: Wed, 22 Apr 2026 12:15:37 +0000
-Message-ID: <512314.c4296129266@nixpkgs.nixlore.dev>
-In-Reply-To: <512314@nixpkgs.nixlore.dev>
-References: <512314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vivaldi: 7.9.3970.50 -> 7.9.3970.55
+Date: Wed, 22 Apr 2026 12:18:19 +0000
+Message-ID: <512352.merged.1776860299@nixpkgs.nixlore.dev>
+In-Reply-To: <512352@nixpkgs.nixlore.dev>
+References: <512352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512314#issuecomment-4296129266
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512352
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You don't need to create an extra issue if you already have a proposed solution. Just put the context in your PR / commit description :)
+Merged into release-25.11 as f6e701f756f3ab1258dc103e3d0cf124cb6ff6e7.
