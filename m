@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proton-vpn-cli: 1.0.0 -> 1.0.1, python3Packages.proton-vpn-api-core: 4.19.1 -> 5.0.1, proton-vpn: 4.15.2 -> 4.15.3
-Date: Wed, 22 Apr 2026 15:39:36 +0000
-Message-ID: <509227.r4155975432@nixpkgs.nixlore.dev>
-In-Reply-To: <509227@nixpkgs.nixlore.dev>
-References: <509227@nixpkgs.nixlore.dev>
+Subject: Re: vscode: COSMIC desktop launches VSCode without new privileges
+Date: Wed, 22 Apr 2026 17:45:46 +0000
+Message-ID: <509500.c4298683632@nixpkgs.nixlore.dev>
+In-Reply-To: <509500@nixpkgs.nixlore.dev>
+References: <509500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509227#pullrequestreview-4155975432
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509500#issuecomment-4298683632
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could clean up the commit history and the PR title/description. As I understand, the last commit is reverting some changes.
+Possibly related to #508829. Though needs further investigation.
