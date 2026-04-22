@@ -1,22 +1,51 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.attrs-strict: fix tests
-Date: Wed, 22 Apr 2026 19:23:10 +0000
-Message-ID: <508956.r4157375645@nixpkgs.nixlore.dev>
-In-Reply-To: <508956@nixpkgs.nixlore.dev>
-References: <508956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gowall: 0.2.3 -> 0.2.4
+Date: Wed, 22 Apr 2026 20:24:49 +0000
+Message-ID: <508622.c4299712341@nixpkgs.nixlore.dev>
+In-Reply-To: <508622@nixpkgs.nixlore.dev>
+References: <508622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508956#pullrequestreview-4157375645
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508622#issuecomment-4299712341
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result for [#508622](https://github.com/NixOS/nixpkgs/pull/508622)
 
-- Diff LGTM
-- Verified that all of `python3{12,13,14}Packages.attrs-strict` build on `x86_64-linux` (see the nixpkgs-review result for other platforms)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Thanks!
+Command: `nixpkgs-review pr 508622`
+Commit: [`aab433c379fbff226e260a74864302e0955432e8`](https://github.com/NixOS/nixpkgs/commit/aab433c379fbff226e260a74864302e0955432e8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aab433c379fbff226e260a74864302e0955432e8..pull/508622/head))
+Merge: [`8e7890247ef1c64e356a7f7b11c5af84794e2664`](https://github.com/NixOS/nixpkgs/commit/8e7890247ef1c64e356a7f7b11c5af84794e2664)
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/24800370311
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gowall
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gowall
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gowall
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gowall
