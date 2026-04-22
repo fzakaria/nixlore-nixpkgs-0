@@ -1,31 +1,15 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost-desktop: disable update checking
-Date: Wed, 22 Apr 2026 12:04:30 +0000
-Message-ID: <512364.patch.c3e216bd2786@nixpkgs.nixlore.dev>
-In-Reply-To: <512364@nixpkgs.nixlore.dev>
-References: <512364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scooby: 0.11.0 -> 0.11.1
+Date: Wed, 22 Apr 2026 12:05:54 +0000
+Message-ID: <512313.merged.1776859554@nixpkgs.nixlore.dev>
+In-Reply-To: <512313@nixpkgs.nixlore.dev>
+References: <512313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512364/commits/c3e216bd2786782fa611979a33bb131661002500
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512313
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mattermost-desktop/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/ma/mattermost-desktop/package.nix b/pkgs/by-name/ma/mattermost-desktop/package.nix
-index 7dc24b53521e..14911d6e4cb6 100644
---- a/pkgs/by-name/ma/mattermost-desktop/package.nix
-+++ b/pkgs/by-name/ma/mattermost-desktop/package.nix
-@@ -37,6 +37,8 @@ buildNpmPackage rec {
-       --replace-fail \
-         "const VERSION = childProcess.execSync('git rev-parse --short HEAD', {cwd: __dirname}).toString();" \
-         "const VERSION = process.env.version;"
-+    substituteInPlace src/common/config/buildConfig.ts \
-+      --replace-fail 'enableUpdateNotifications: true,' 'enableUpdateNotifications: false,'
-   '';
- 
-   postBuild = ''
+Merged into master as 39a29850aea9938dda7c6457c30470e606af87d2.
