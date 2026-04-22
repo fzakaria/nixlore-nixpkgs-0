@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gemini-cli: 0.38.1 -> 0.38.2
-Date: Wed, 22 Apr 2026 09:42:35 +0000
-Message-ID: <512318.patch.0c46d3dedbab@nixpkgs.nixlore.dev>
-In-Reply-To: <512318@nixpkgs.nixlore.dev>
-References: <512318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pesde: init at 0.7.3
+Date: Wed, 22 Apr 2026 09:43:10 +0000
+Message-ID: <512280.rc3123025264@nixpkgs.nixlore.dev>
+In-Reply-To: <512280.patch.1021584703a5@nixpkgs.nixlore.dev>
+References: <512280@nixpkgs.nixlore.dev> <512280.patch.1021584703a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512318/commits/0c46d3dedbab873954355487c045363ea16b96ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512280#discussion_r3123025264
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pe/pesde/package.nix b/pkgs/by-name/pe/pesde/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  pname = "pesde";
+> +  version = "0.7.3";
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "pesde-pkg";
+> +    repo = "pesde";
+> +    rev = "e57b4c2db9eaf295c8af998212f427ea039ed46e";
 
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index 68bd5414b94a..43f9e5ab6d0a 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -15,18 +15,18 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "gemini-cli";
--  version = "0.38.1";
-+  version = "0.38.2";
- 
-   src = fetchFromGitHub {
-     owner = "google-gemini";
-     repo = "gemini-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Iq/KxQ8rbLtXDbGzcZxspfFwar189H3mBWwOD4hO7HU=";
-+    hash = "sha256-DPJMpm+hOQQxG87/NyrCrlomeR4AD1WNfNoIsdaakaE=";
-   };
- 
-   nodejs = nodejs_22;
- 
--  npmDepsHash = "sha256-T3fxNFvkLR7f49GQjzzTnl3VM+VUUgJfFF5d2GGe7L4=";
-+  npmDepsHash = "sha256-6UnLSmKdnXwEXgGcyRTibDkEqvlRr75e3fRld0v6T2s=";
- 
-   dontPatchElf = stdenv.isDarwin;
- 
+Can we pin this relative to the version?
