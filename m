@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.seatonjiang.gitmoji-vscode: 1.3.0 -> 2026.3.6
-Date: Fri, 17 Apr 2026 12:52:32 +0000
-Message-ID: <462493.merged.1776430352@nixpkgs.nixlore.dev>
-In-Reply-To: <462493@nixpkgs.nixlore.dev>
-References: <462493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] license-cli: add update script, 3.1.0 -> 3.2.1
+Date: Wed, 22 Apr 2026 15:20:03 +0000
+Message-ID: <462337.r4155852158@nixpkgs.nixlore.dev>
+In-Reply-To: <462337@nixpkgs.nixlore.dev>
+References: <462337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462493
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462337#pullrequestreview-4155852158
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4244a17122dc3961bcc83cf33440353a84ab6a3e.
+Approved.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
