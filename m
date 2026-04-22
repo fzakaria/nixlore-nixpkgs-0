@@ -1,110 +1,106 @@
-From: "Armel Cloarec" <armel@armelclo.fr>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] phosh: 0.51.0 -> 0.54.0
+Subject: [PATCH 03/11] electron-source.electron_40: 40.8.5 -> 40.9.2
 Date: Wed, 22 Apr 2026 20:20:24 +0000
-Message-ID: <512512.patch.9ba420f4f894@nixpkgs.nixlore.dev>
-In-Reply-To: <512512@nixpkgs.nixlore.dev>
-References: <512512@nixpkgs.nixlore.dev>
+Message-ID: <512513.patch.c7fc3ffe0569@nixpkgs.nixlore.dev>
+In-Reply-To: <512513@nixpkgs.nixlore.dev>
+References: <512513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512512/commits/9ba420f4f894676e202b5ab1a8741e5976766a1b
-X-GitHub-Login: ArmelClo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512513/commits/c7fc3ffe0569f5638fa97b334afb01a136331d3c
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Changelog: https://github.com/electron/electron/releases/tag/v40.9.2
+- Diff: https://github.com/electron/electron/compare/refs/tags/v40.8.5...v40.9.2
+- Fixes CVE-2026-6296
+- Fixes CVE-2026-6297
+- Fixes CVE-2026-6298
+- Fixes CVE-2026-6299
+- Fixes CVE-2026-6300
+- Fixes CVE-2026-6301
+- Fixes CVE-2026-6302
+- Fixes CVE-2026-6303
+- Fixes CVE-2026-6304
+- Fixes CVE-2026-6305
+- Fixes CVE-2026-6306
+- Fixes CVE-2026-6307
+- Fixes CVE-2026-6308
+- Fixes CVE-2026-6309
+- Fixes CVE-2026-6311
+- Fixes CVE-2026-6313
+- Fixes CVE-2026-6314
+- Fixes CVE-2026-6316
+- Fixes CVE-2026-6318
+- Fixes CVE-2026-6358
+- Fixes CVE-2026-6359
+- Fixes CVE-2026-6360
+- Fixes CVE-2026-6361
+- Fixes CVE-2026-6362
+- Fixes CVE-2026-6363
+- Fixes CVE-2026-6364
 ---
- .../window-managers/phosh/default.nix         | 28 +++++++++++++++----
- 1 file changed, 23 insertions(+), 5 deletions(-)
+ .../tools/electron/40-angle-patchdir.patch         |  6 ++++--
+ pkgs/development/tools/electron/info.json          | 14 +++++++-------
+ 2 files changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
-index cb482e0b577f..d1e466f63464 100644
---- a/pkgs/applications/window-managers/phosh/default.nix
-+++ b/pkgs/applications/window-managers/phosh/default.nix
-@@ -40,6 +40,10 @@
-   nixosTests,
-   gmobile,
-   appstream,
-+  qrcodegen,
-+  gobject-introspection,
-+  docutils,
-+  gi-docgen,
- }:
- 
- let
-@@ -51,6 +55,8 @@ let
-     repo = "libcall-ui";
-     tag = "v0.1.5";
-     hash = "sha256-4lSTwSRZditK51N/4s3tmIOgffe5+WyKxVq2IGqWRn4=";
-+    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
-+    forceFetchGit = true;
-   };
- 
-   # Derived from subprojects/gvc.wrap
-@@ -58,13 +64,15 @@ let
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = "libgnome-volume-control";
--    rev = "5f9768a2eac29c1ed56f1fbb449a77a3523683b6";
--    hash = "sha256-gdgTnxzH8BeYQAsvv++Yq/8wHi7ISk2LTBfU8hk12NM=";
-+    rev = "d2442f455844e5292cb4a74ffc66ecc8d7595a9f";
-+    hash = "sha256-10n441b7m/mvQRdrmEsxGxqjKUWzjGvnzJy256NZN5s=";
-+    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
-+    forceFetchGit = true;
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "phosh";
--  version = "0.51.0";
-+  version = "0.54.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-@@ -72,7 +80,9 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "Phosh";
-     repo = "phosh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bM1eKa5/aBjAHOFYyqjs6pLmr3R/WoK3590yGiLVNM4=";
-+    hash = "sha256-gByZRyUe17JY5imgtRdubJl1VH1JxlzmDQkHOtEIvj8=";
-+    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
-+    forceFetchGit = true;
-   };
- 
-   nativeBuildInputs = [
-@@ -83,6 +93,8 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-     wayland-scanner
-     wrapGAppsHook4
-+    docutils
-+    gi-docgen
-   ];
- 
-   buildInputs = [
-@@ -111,6 +123,8 @@ stdenv.mkDerivation (finalAttrs: {
-     wayland
-     feedbackd
-     appstream
-+    qrcodegen
-+    gobject-introspection
-   ];
- 
-   nativeCheckInputs = [
-@@ -131,6 +145,10 @@ stdenv.mkDerivation (finalAttrs: {
-     # Save some time building if tests are disabled
-     "-Dtests=${lib.boolToString finalAttrs.finalPackage.doCheck}"
-     "-Dc_args=-I${glib.dev}/include/gio-unix-2.0/"
-+    "-Dsearchd=true"
-+    "-Dbindings-lib=true"
-+    "-Dgtk_doc=true"
-+    "-Dman=true"
-   ];
- 
-   checkPhase = ''
-@@ -157,7 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   meta = {
--    description = "Pure Wayland shell prototype for GNOME on mobile devices";
-+    description = "Pure Wayland shell for mobile devices";
-     homepage = "https://gitlab.gnome.org/World/Phosh/phosh";
-     changelog = "https://gitlab.gnome.org/World/Phosh/phosh/-/blob/v${finalAttrs.version}/debian/changelog";
-     license = lib.licenses.gpl3Plus;
+diff --git a/pkgs/development/tools/electron/40-angle-patchdir.patch b/pkgs/development/tools/electron/40-angle-patchdir.patch
+index 595d93b35891..82a3b7f40eca 100644
+--- a/pkgs/development/tools/electron/40-angle-patchdir.patch
++++ b/pkgs/development/tools/electron/40-angle-patchdir.patch
+@@ -6,6 +6,8 @@ index f5dbe8600f..9e1e5e0704 100644
+    { "patch_dir": "src/electron/patches/reclient-configs", "repo": "src/third_party/engflow-reclient-configs" },
+    { "patch_dir": "src/electron/patches/sqlite", "repo": "src/third_party/sqlite/src" },
+    { "patch_dir": "src/electron/patches/skia", "repo": "src/third_party/skia" },
+--  { "patch_dir": "src/electron/patches/angle", "repo": "src/third_party/angle/src" }
+-+  { "patch_dir": "src/electron/patches/angle", "repo": "src/third_party/angle" }
++-  { "patch_dir": "src/electron/patches/angle", "repo": "src/third_party/angle/src" },
+++  { "patch_dir": "src/electron/patches/angle", "repo": "src/third_party/angle" },
++   { "patch_dir": "src/electron/patches/pdfium", "repo": "src/third_party/pdfium" },
++   { "patch_dir": "src/electron/patches/libaom", "repo": "src/third_party/libaom/source/libaom" }
+  ]
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index dace7d81da38..5e66ac65c5f8 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -1404,10 +1404,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-Uvgjmq/xfD1IjYMC2CSmNHGWtsV9V2RJmtKhhRKITyM=",
++                    "hash": "sha256-wTKT4XA0ylL5uUZWfp9XhxiGUkfXrtEzw3Pw+nGwr4w=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v40.8.5"
++                    "tag": "v40.9.2"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -1741,10 +1741,10 @@
+             },
+             "src/third_party/electron_node": {
+                 "args": {
+-                    "hash": "sha256-UvFXQgkp60pQ6K0/ifXq1BX1HzFHCXrseascaQ7rmW0=",
++                    "hash": "sha256-WJSNbXox5oT6WQXARbl9B+DcEaHrCpu96s5Pvq48bfE=",
+                     "owner": "nodejs",
+                     "repo": "node",
+-                    "tag": "v24.14.0"
++                    "tag": "v24.14.1"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -2690,10 +2690,10 @@
+                 "fetcher": "fetchFromGitiles"
+             }
+         },
+-        "electron_yarn_hash": "sha256-+7UFFBC4awv3Eg7aB5fKgIysAA2QIpds7s7xN2DuoP8=",
++        "electron_yarn_hash": "sha256-0P2Kt1uJA0lmZjIOr4Bpu6NDl4CwEKEgRz/B92oCs9M=",
+         "modules": "143",
+-        "node": "24.14.0",
+-        "version": "40.8.5"
++        "node": "24.14.1",
++        "version": "40.9.2"
+     },
+     "41": {
+         "chrome": "146.0.7680.179",
