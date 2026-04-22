@@ -1,33 +1,52 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "Armel Cloarec" <armel@armelclo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] gclient2nix: update depot-tools
-Date: Wed, 22 Apr 2026 20:20:22 +0000
-Message-ID: <512513.patch.e33fa3a3326f@nixpkgs.nixlore.dev>
-In-Reply-To: <512513@nixpkgs.nixlore.dev>
-References: <512513@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] qrcodegen: add pkg-config .pc file
+Date: Wed, 22 Apr 2026 20:20:23 +0000
+Message-ID: <512512.patch.70a9cd660b98@nixpkgs.nixlore.dev>
+In-Reply-To: <512512@nixpkgs.nixlore.dev>
+References: <512512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512513/commits/e33fa3a3326f7e808d43b316cc27ca6083d2cca1
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512512/commits/70a9cd660b984ee062384221124d9be1f482e9a4
+X-GitHub-Login: ArmelClo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gc/gclient2nix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/qr/qrcodegen/package.nix  | 6 ++++++
+ pkgs/by-name/qr/qrcodegen/qrcodegen.pc | 9 +++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/by-name/qr/qrcodegen/qrcodegen.pc
 
-diff --git a/pkgs/by-name/gc/gclient2nix/package.nix b/pkgs/by-name/gc/gclient2nix/package.nix
-index 660062a0c3b1..b683352b3664 100644
---- a/pkgs/by-name/gc/gclient2nix/package.nix
-+++ b/pkgs/by-name/gc/gclient2nix/package.nix
-@@ -68,8 +68,8 @@ runCommand "gclient2nix"
-     # substitutions
-     depot_tools_checkout = fetchgit {
-       url = "https://chromium.googlesource.com/chromium/tools/depot_tools";
--      rev = "fa63ec7437108dcb3a611c6a6c5f3d96771e9581";
--      hash = "sha256-hRIwhIdRF2GbyXbpOdi/lla+/XYM+gKosoK+T+kYYu0=";
-+      rev = "977d597d75def6781f890cdce459969a9568ea07";
-+      hash = "sha256-OCIay+a+DHvKKIbDMSjTf6CbHHVfp8k0n1AO3E4yx1U=";
-     };
+diff --git a/pkgs/by-name/qr/qrcodegen/package.nix b/pkgs/by-name/qr/qrcodegen/package.nix
+index 09c176cb98e8..67cd166ca256 100644
+--- a/pkgs/by-name/qr/qrcodegen/package.nix
++++ b/pkgs/by-name/qr/qrcodegen/package.nix
+@@ -38,6 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
+     install -Dt $out/lib/ libqrcodegen.a
+     install -Dt $out/include/qrcodegen/ qrcodegen.h
  
-     passthru = {
++    mkdir -p $out/lib/pkgconfig
++    substitute ${./qrcodegen.pc} $out/lib/pkgconfig/qrcodegen.pc \
++      --subst-var out \
++      --subst-var pname \
++      --subst-var version
++
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/by-name/qr/qrcodegen/qrcodegen.pc b/pkgs/by-name/qr/qrcodegen/qrcodegen.pc
+new file mode 100644
+index 000000000000..d59dd0945b2d
+--- /dev/null
++++ b/pkgs/by-name/qr/qrcodegen/qrcodegen.pc
+@@ -0,0 +1,9 @@
++prefix=@out@
++libdir=${prefix}/lib
++includedir=${prefix}/include
++
++Name: @pname@
++Description: High-quality QR Code generator library in many languages
++Version: @version@
++Cflags: -I${includedir}/qrcodegen
++Libs: -L${libdir} -lqrcodegen
