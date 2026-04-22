@@ -1,93 +1,26 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.3.11 -> 1.3.13
-Date: Wed, 22 Apr 2026 15:14:01 +0000
-Message-ID: <508770.c4297454544@nixpkgs.nixlore.dev>
-In-Reply-To: <508770@nixpkgs.nixlore.dev>
-References: <508770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kmscon: 9.3.3 -> 9.3.4, nixos/kmscon: remove dependency on agetty
+Date: Wed, 22 Apr 2026 17:19:24 +0000
+Message-ID: <508807.rc3125729485@nixpkgs.nixlore.dev>
+In-Reply-To: <508807.patch.54f2c962004d@nixpkgs.nixlore.dev>
+References: <508807@nixpkgs.nixlore.dev> <508807.patch.54f2c962004d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508770#issuecomment-4297454544
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508807#discussion_r3125729485
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpks-review-gha` is unable to finish the build for `aarch64-linux`. So, I'm pasting the results for the other platforms manually:
+> diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
+> @@ -25,50 +25,29 @@ let
+>      text = cfg.extraConfig;
+>    };
+>  
+> -  baseLoginOptions = "-p -- \\u";
+> +  baseLoginOptions =
+> +    "-p" + lib.optionalString (gettyCfg.loginOptions != null) (" " + gettyCfg.loginOptions);
 
-### `aarch64-darwin`
+Is this actually correct? Because `config.services.getty.loginOptions` follows the agetty spec, with specifiers like `\u`, but AFAIK, kmscon does not support those.
 
-﻿2026-04-20T12:48:18.8883400Z   :white_check_mark: 10 packages built:
-
-- atuin-desktop
-- bun
-- duplicati
-- filen-cli
-- gleam
-- gowebly
-- home-assistant-custom-lovelace-modules.navbar-card
-- models-dev
-- opencode
-- opencode-desktop
-
-### `x86_64-darwin`
-
-  :white_check_mark: 7 packages built:
-
-- atuin-desktop
-- duplicati
-- filen-cli
-- gleam
-- gowebly
-- home-assistant-custom-lovelace-modules.navbar-card
-- models-dev
-
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- gitlab-duo
-- swagger-typescript-api
-
-  :white_check_mark: 15 packages built:
-
-- atuin-desktop
-- balatro-mod-manager
-- bun
-- convertx
-- duplicati
-- equibop
-- filen-cli
-- gleam
-- gowebly
-- home-assistant-custom-lovelace-modules.navbar-card
-- models-dev
-- opencode
-- opencode-desktop
-- surrealist
-- windmill
-
----
-
-Error logs: `x86_64-linux`
-
-gitlab-duo
-<pre>shrinking RPATHs of ELF executables and libraries in /nix/store/apswddqpzvfxq75pqj0kf0p440f3vfrh-gitlab-duo-8.67.0
-shrinking /nix/store/apswddqpzvfxq75pqj0kf0p440f3vfrh-gitlab-duo-8.67.0/bin/duo
-checking for references to /build/ in /nix/store/apswddqpzvfxq75pqj0kf0p440f3vfrh-gitlab-duo-8.67.0...
-patching script interpreter paths in /nix/store/apswddqpzvfxq75pqj0kf0p440f3vfrh-gitlab-duo-8.67.0
-Running phase: installCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
-Executing versionCheckPhase
-Did not find version 8.67.0 in the output of the command /nix/store/apswddqpzvfxq75pqj0kf0p440f3vfrh-gitlab-duo-8.67.0/bin/duo --version
-323003 |   }
-323004 |   enhanceDscWithOpenTelemetryRootSpanName(client);
-323005 |   setupEventContextTrace(client);
-323006 |   return client;
-323007 | }
-323008 | function validateOpenTelemetrySetup() {
-         ^
-SyntaxError: Cannot declare a function that shadows a let/const/class/function variable &#x27;_init&#x27;.
-      at &lt;parse&gt; (/$bunfs/root/duo-linux-x64:323008:1)
-      at native:11:43
-
-Bun v1.3.13 (Linux x64)</pre>
+So this may lead to confusing errors when such specifiers are passed verbatim to `login` instead of being replaced with actual values by agetty.
