@@ -1,27 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qlever: init at 0.5.46
-Date: Wed, 22 Apr 2026 16:44:10 +0000
-Message-ID: <512128.rc3125525407@nixpkgs.nixlore.dev>
-In-Reply-To: <512128.rc3122005633@nixpkgs.nixlore.dev>
-References: <512128@nixpkgs.nixlore.dev> <512128.rc3122005633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdk-ciel: 2.4.0 -> 2.4.1
+Date: Wed, 22 Apr 2026 16:45:27 +0000
+Message-ID: <512446.merged.1776876327@nixpkgs.nixlore.dev>
+In-Reply-To: <512446@nixpkgs.nixlore.dev>
+References: <512446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512128#discussion_r3125525407
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512446
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ql/qlever/package.nix b/pkgs/by-name/ql/qlever/package.nix
-> @@ -0,0 +1,162 @@
-> [...]
-> +    s2 = fetchFromGitHub {
-> +      owner = "google";
-> +      repo = "s2geometry";
-> +      rev = "5b5eccd54a08ae03b4467e79ffbb076d0b5f221e";
-> +      hash = "sha256-VjgGcGgQlKmjUq+JU0JpyhOZ9pqwPcBUFEPGV9XoHc0=";
-> +    };
-> +  };
-> +
-
-I may, but probably not in this PR.
+Merged into master as 88512444c8e8854349f6f445122e3708f5de03db.
