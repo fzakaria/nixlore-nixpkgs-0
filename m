@@ -1,53 +1,50 @@
-From: "Armel Cloarec" <armel@armelclo.fr>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] stevia: 0.52.1 -> 0.54.0
+Subject: [PATCH 00/11] electron_{39,40,41}: updates
 Date: Wed, 22 Apr 2026 20:20:21 +0000
-Message-ID: <512512.patch.d48d890bf6b4@nixpkgs.nixlore.dev>
-In-Reply-To: <512512@nixpkgs.nixlore.dev>
-References: <512512@nixpkgs.nixlore.dev>
+Message-ID: <512513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512512/commits/d48d890bf6b4e0eed535918a9b6b72b0af0f2685
-X-GitHub-Login: ArmelClo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512513
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stevia/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/st/stevia/package.nix b/pkgs/by-name/st/stevia/package.nix
-index 04cc43d48785..7b06e656e1ff 100644
---- a/pkgs/by-name/st/stevia/package.nix
-+++ b/pkgs/by-name/st/stevia/package.nix
-@@ -22,17 +22,20 @@
-   libxkbcommon,
-   systemd,
-   nix-update-script,
-+  dconf,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "stevia";
--  version = "0.52.1";
-+  version = "0.54.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World/Phosh";
-     repo = "stevia";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GdAKy7F8SRGtfmN6as6AAg6p/WJrcDPp338OHUXoORM=";
-+    hash = "sha256-eCM2PSn0sDnL7iDbgt6phQsGmdeBfkVjOkxt42WxyXo=";
-+    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
-+    forceFetchGit = true;
-   };
- 
-   mesonFlags = [
-@@ -67,6 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libhandy
-     libxkbcommon
-     systemd
-+    dconf
-   ];
- 
-   passthru.updateScript = nix-update-script { };
+https://github.com/electron/electron/releases/tag/v39.8.9
+https://github.com/electron/electron/releases/tag/v40.9.2
+https://github.com/electron/electron/releases/tag/v41.2.2
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512513
+base-commit: 2dbd332e722cf666666eb0449a3c1d29a93bba90
