@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.11] matrix-continuwuity: 0.5.6 -> 0.5.7
-Date: Wed, 22 Apr 2026 07:49:36 +0000
-Message-ID: <512287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add bartoostveen
+Date: Wed, 22 Apr 2026 07:49:37 +0000
+Message-ID: <512287.patch.d7fb10861a69@nixpkgs.nixlore.dev>
+In-Reply-To: <512287@nixpkgs.nixlore.dev>
+References: <512287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512287/commits/d7fb10861a695935a61930edc5707d36a807caff
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #510990.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512287
-base-commit: f0992d330153d25ef88978c0cbecdb9c707b6f53
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0a5c13c0ac99..92faad43fa52 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2954,6 +2954,14 @@
+     githubId = 75235;
+     name = "Michael Walker";
+   };
++  bartoostveen = {
++    name = "Bart Oostveen";
++    github = "bartoostveen";
++    githubId = 50515369;
++    email = "bart@bartoostveen.nl";
++    matrix = "@bart:bartoostveen.nl";
++    keys = [ { fingerprint = "81FF AB19 BAA5 6FFD 6571  890B 992D 94B5 7AC4 3430"; } ];
++  };
+   bartuka = {
+     email = "wand@hey.com";
+     github = "wandersoncferreira";
