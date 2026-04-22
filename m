@@ -1,17 +1,29 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_mesa_25.2.6_=E2=86=92_25.3.6?=
-Date: Wed, 22 Apr 2026 08:19:43 +0000
-Message-ID: <512226.c4294650381@nixpkgs.nixlore.dev>
-In-Reply-To: <512226@nixpkgs.nixlore.dev>
-References: <512226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1776125492-g5cb0c2 -> 0.0.1776834056-gfb3ba0
+Date: Wed, 22 Apr 2026 08:21:01 +0000
+Message-ID: <512269.c4294658036@nixpkgs.nixlore.dev>
+In-Reply-To: <512269@nixpkgs.nixlore.dev>
+References: <512269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512226#issuecomment-4294650381
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512269#issuecomment-4294658036
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We generally don't backport Mesa versions, though there have been some suggestions to revisit that policy.
+@keegancsmith wants to merge this PR.
 
-Where would this be discussed? One thing to consider is that [mesa only releases stable releases for the last release](https://docs.mesa3d.org/releasing.html#stable-releases), which means that since around December version 25.2.x is EOL, I guess. In any case we could update to 25.2.8, which is the latest 25.2 release, but I don't know if that contains the bugfixes mentioned.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: keegancsmith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: keegancsmith is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
