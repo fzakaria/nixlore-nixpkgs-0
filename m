@@ -1,34 +1,93 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.frictionless: exclude datasette from nativeCheckInputs
-Date: Wed, 22 Apr 2026 21:51:24 +0000
-Message-ID: <512553.patch.ba2df560b675@nixpkgs.nixlore.dev>
-In-Reply-To: <512553@nixpkgs.nixlore.dev>
-References: <512553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eslint: 10.2.0 -> 10.2.1
+Date: Wed, 22 Apr 2026 21:51:30 +0000
+Message-ID: <512545.c4300191070@nixpkgs.nixlore.dev>
+In-Reply-To: <512545@nixpkgs.nixlore.dev>
+References: <512545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512553/commits/ba2df560b675f7f17843675cfce3422fb758745f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512545#issuecomment-4300191070
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Datasette depends on asgi-csrf which was broken by updating
-python-multipart past version 0.0.26.
----
- pkgs/development/python-modules/frictionless/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/frictionless/default.nix b/pkgs/development/python-modules/frictionless/default.nix
-index 80013e731fd4..68edce923de3 100644
---- a/pkgs/development/python-modules/frictionless/default.nix
-+++ b/pkgs/development/python-modules/frictionless/default.nix
-@@ -195,7 +195,8 @@ buildPythonPackage rec {
-     openpyxl
-     xlrd
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  # datasette is transitively broken by asgi-csrf
-+  ++ lib.concatAttrValues (lib.removeAttrs optional-dependencies [ "datasette" ]);
- 
-   disabledTestPaths = [
-     # Requires optional dependencies that have not been packaged (commented out above)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 512545`
+Commit: [`bad6683192cd4e69611f162367c3a90dc65a8290`](https://github.com/NixOS/nixpkgs/commit/bad6683192cd4e69611f162367c3a90dc65a8290) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bad6683192cd4e69611f162367c3a90dc65a8290..pull/512545/head))
+Merge: [`6e4b90d7a07228b9977da84f94f0ffacbadec941`](https://github.com/NixOS/nixpkgs/commit/6e4b90d7a07228b9977da84f94f0ffacbadec941)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/24804226828
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-512545-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/93fbqc210d34914yxzpf3sqldmlfqwsr-eslint-10.2.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-512545-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/4qnkl660l9a9xd81lr246b63gzy0g7wj-eslint-10.2.1
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-512545-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/y8fqmjq6sfvi1vf19zjdc027c3p64jj9-eslint-10.2.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-512545-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/zc9smdbjhcji7smwjw9yh5vkfxb0ajr2-eslint-10.2.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eslint
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eslint
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- eslint
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- eslint
