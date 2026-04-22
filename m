@@ -1,17 +1,20 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.83.1 -> 0.83.2
-Date: Wed, 22 Apr 2026 20:39:56 +0000
-Message-ID: <511705.r4157806864@nixpkgs.nixlore.dev>
-In-Reply-To: <511705@nixpkgs.nixlore.dev>
-References: <511705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-llvm: disable __structuredAttrs on symlinkJoin
+Date: Wed, 22 Apr 2026 22:01:26 +0000
+Message-ID: <511852.c4300234648@nixpkgs.nixlore.dev>
+In-Reply-To: <511852@nixpkgs.nixlore.dev>
+References: <511852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511705#pullrequestreview-4157806864
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511852#issuecomment-4300234648
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+You need to fix the CI failure:
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+> - Attribute `pkgs.intel-llvm` previously evaluated with `__structuredAttrs = true`, but now evaluates with `__structuredAttrs = false`.
+>   Please re-enable `__structuredAttrs = true;` in pkgs/by-name/in/intel-llvm/package.nix.
+
+EDIT: Ignore, I should have read the PR description first.
