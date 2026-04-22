@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] dprint-plugins.dprint-plugin-biome: 0.12.7 -> 0.12.8
-Date: Wed, 22 Apr 2026 12:50:15 +0000
-Message-ID: <512374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.12.7 -> 0.12.8
+Date: Wed, 22 Apr 2026 12:50:16 +0000
+Message-ID: <512328.c4296342008@nixpkgs.nixlore.dev>
+In-Reply-To: <512328@nixpkgs.nixlore.dev>
+References: <512328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512328#issuecomment-4296342008
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #512328.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/512374
-base-commit: f6e701f756f3ab1258dc103e3d0cf124cb6ff6e7
+Successfully created backport PR for `release-25.11`:
+- #512374
