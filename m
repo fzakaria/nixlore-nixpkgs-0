@@ -1,32 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nadiaholmquist" <nadiaholmquist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-llvm: disable __structuredAttrs on symlinkJoin
-Date: Wed, 22 Apr 2026 19:05:57 +0000
-Message-ID: <511852.c4299191371@nixpkgs.nixlore.dev>
-In-Reply-To: <511852@nixpkgs.nixlore.dev>
-References: <511852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2026-04-10 -> 0-unstable-2026-04-17
+Date: Wed, 22 Apr 2026 19:15:31 +0000
+Message-ID: <511631.c4299248142@nixpkgs.nixlore.dev>
+In-Reply-To: <511631@nixpkgs.nixlore.dev>
+References: <511631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511852#issuecomment-4299191371
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511631#issuecomment-4299248142
+X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kilyanni wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: kilyanni is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kilyanni is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+@NixOS/nixpkgs-merge-bot merge
