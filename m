@@ -1,43 +1,31 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/25] cosmic-files: 1.0.10 -> 1.0.11
-Date: Wed, 22 Apr 2026 05:54:42 +0000
-Message-ID: <512264.patch.b21aa21e5fa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/25] cosmic-greeter: 1.0.10 -> 1.0.11
+Date: Wed, 22 Apr 2026 05:54:43 +0000
+Message-ID: <512264.patch.12e309c3c6e4@nixpkgs.nixlore.dev>
 In-Reply-To: <512264@nixpkgs.nixlore.dev>
 References: <512264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512264/commits/b21aa21e5fa25e653443c67e858b29c8bdcc7675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512264/commits/12e309c3c6e4c8a4479d39dee0e1bdd484bc280e
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-files/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-greeter/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
-index 166ae96b3d89..19e7e6293a5f 100644
---- a/pkgs/by-name/co/cosmic-files/package.nix
-+++ b/pkgs/by-name/co/cosmic-files/package.nix
-@@ -12,17 +12,17 @@
+diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
+index a7c47b818d02..8023224b1cde 100644
+--- a/pkgs/by-name/co/cosmic-greeter/package.nix
++++ b/pkgs/by-name/co/cosmic-greeter/package.nix
+@@ -19,7 +19,7 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-files";
+   pname = "cosmic-greeter";
 -  version = "1.0.10";
 +  version = "1.0.11";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-files";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-cPnsnn9VLyTFA9htsovboDygt7NEAr9XdrJsP45bE08=";
-+    hash = "sha256-jzEiyYjWIo8bXcMl3ycORJ9GjFbyCL3mFlB25FwMG3A=";
-   };
- 
--  cargoHash = "sha256-DB5u0MSdrxYIGcndbyUUeNPuXXN0OScd519XBxB1lLg=";
-+  cargoHash = "sha256-bnG9Fm2gP5EoMLRy8/MwntuyjXHoV6DhVQ5x3UhiqEs=";
- 
-   nativeBuildInputs = [
-     just
