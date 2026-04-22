@@ -1,60 +1,17 @@
-From: "ToRRent1812" <ToRRent1812@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_cantata_3.3.1_=E2=86=92_3.4.0?=
-Date: Wed, 22 Apr 2026 13:55:16 +0000
-Message-ID: <512386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usbvfiod: fix links for homepage and changelog
+Date: Wed, 22 Apr 2026 13:57:49 +0000
+Message-ID: <512367.r4155230592@nixpkgs.nixlore.dev>
+In-Reply-To: <512367@nixpkgs.nixlore.dev>
+References: <512367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512386
-X-GitHub-Login: ToRRent1812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512367#pullrequestreview-4155230592
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (26.05)
-
-### Package name
-
-cantata
-
-### Upstream version
-
-3.4.0
-
-### Nixpkgs version
-
-3.3.1
-
-### Changelog
-
-https://github.com/nullobsi/cantata/releases/tag/v3.4.0
-
-### Additional context
-
-Nullobsi updated cantata few months ago. Nix repo is still at 3.3.1
-
-### Notify maintainers
-
-@peterhoeg
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/512386
+Reviewed-by: snue <snue@users.noreply.github.com>
