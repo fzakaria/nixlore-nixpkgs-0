@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.fbneo: 0-unstable-2026-04-14 -> 0-unstable-2026-04-21
-Date: Wed, 22 Apr 2026 22:23:39 +0000
-Message-ID: <512521.r4158252115@nixpkgs.nixlore.dev>
-In-Reply-To: <512521@nixpkgs.nixlore.dev>
-References: <512521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrkflw: 0.7.3 -> 0.8.0
+Date: Wed, 22 Apr 2026 22:25:21 +0000
+Message-ID: <512536.c4300335383@nixpkgs.nixlore.dev>
+In-Reply-To: <512536@nixpkgs.nixlore.dev>
+References: <512536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512521#pullrequestreview-4158252115
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512536#issuecomment-4300335383
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm not sure why it's only failing on the [`wiremock-rs`](https://github.com/LukeMathWalker/wiremock-rs) test. It succeeded on the Linux build, so it's probably not a Nix sandboxing issue.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Is this a GitHub Actions-specific issue? Or maybe a macOS-specific issue?
