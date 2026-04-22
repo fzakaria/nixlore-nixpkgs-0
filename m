@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plopp: 26.4.0 -> 26.4.1
-Date: Wed, 22 Apr 2026 18:07:42 +0000
-Message-ID: <512326.closed.1776881262@nixpkgs.nixlore.dev>
-In-Reply-To: <512326@nixpkgs.nixlore.dev>
-References: <512326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmk-udev-rules: 0.27.13 -> 0.1.20
+Date: Wed, 22 Apr 2026 18:10:36 +0000
+Message-ID: <512473.r4156937550@nixpkgs.nixlore.dev>
+In-Reply-To: <512473@nixpkgs.nixlore.dev>
+References: <512473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512326
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512473#pullrequestreview-4156937550
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
