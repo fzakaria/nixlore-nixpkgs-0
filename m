@@ -1,41 +1,55 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxpm: 3.5.18 -> 3.5.19
-Date: Wed, 22 Apr 2026 20:22:26 +0000
-Message-ID: <512515.patch.bdef44dfe971@nixpkgs.nixlore.dev>
-In-Reply-To: <512515@nixpkgs.nixlore.dev>
-References: <512515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.14.19 -> 1.14.20
+Date: Wed, 22 Apr 2026 20:22:28 +0000
+Message-ID: <512466.rc3126698108@nixpkgs.nixlore.dev>
+In-Reply-To: <512466.rc3126319431@nixpkgs.nixlore.dev>
+References: <512466@nixpkgs.nixlore.dev> <512466.rc3126319431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512515/commits/bdef44dfe971d60387aa20b51e56168ad05936ad
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512466#discussion_r3126698108
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.freedesktop.org/xorg/lib/libxpm/-/compare/libXpm-3.5.18...libXpm-3.5.19?from_project_id=724
----
- pkgs/by-name/li/libxpm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -94,6 +94,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> +    # prettier is a root workspace devDependency dynamically imported by the
+> +    # `opencode generate` dev command (src/cli/cmd/generate.ts).  Bun's
+> +    # single-file compiler cannot resolve dynamic imports that live outside
+> +    # the package's own node_modules.  Marking them external lets the binary
+> +    # compile; the generate sub-command is not shipped to end-users.
+> +    substituteInPlace packages/opencode/script/build.ts \
+> +      --replace-fail 'external: ["node-gyp"]' \
+> +        'external: ["node-gyp", "prettier", "prettier/plugins/babel", "prettier/plugins/estree"]'
 
-diff --git a/pkgs/by-name/li/libxpm/package.nix b/pkgs/by-name/li/libxpm/package.nix
-index 2fa6270c2155..09336f30f930 100644
---- a/pkgs/by-name/li/libxpm/package.nix
-+++ b/pkgs/by-name/li/libxpm/package.nix
-@@ -15,7 +15,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libxpm";
--  version = "3.5.18";
-+  version = "3.5.19";
- 
-   outputs = [
-     "bin"
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/lib/libXpm-${finalAttrs.version}.tar.xz";
--    hash = "sha256-tO15v8cYAA7e6DfVUcNShvC4RXbbDOB7u+vmCkr/oeQ=";
-+    hash = "sha256-rTV21okiGjncco8ODcAsp7tqDXJMmnf9G/oemvg76QA=";
-   };
- 
-   strictDeps = true;
+Okay, I've confirmed that it does build for me without this change. 
+
+I had originally got _the following_ which was the reason for the change.
+```
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.83s
+building opencode-linux-x64
+32 |     const prettier = await import("prettier")
+                                       ^
+error: Could not resolve: "prettier". Maybe you need to "bun install"?
+    at /build/source/packages/opencode/src/cli/cmd/generate.ts:32:35
+
+33 |     const babel = await import("prettier/plugins/babel")
+                                    ^
+error: Could not resolve: "prettier/plugins/babel". Maybe you need to "bun install"?
+    at /build/source/packages/opencode/src/cli/cmd/generate.ts:33:32
+
+34 |     const estree = await import("prettier/plugins/estree")
+                                     ^
+error: Could not resolve: "prettier/plugins/estree". Maybe you need to "bun install"?
+    at /build/source/packages/opencode/src/cli/cmd/generate.ts:34:33
+
+Bun v1.3.11 (Linux x64)
+```
+
+I was overriding the existing package in another repo. I am guessing my version of nixpkgs there is too old or a hash wasn't being updated in the right order and something was cached.
