@@ -1,12 +1,12 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] linux_6_19: 6.19.13 -> 6.19.14
-Date: Wed, 22 Apr 2026 16:08:09 +0000
-Message-ID: <512449.patch.28ed039c78a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] linux_6_18: 6.18.23 -> 6.18.24
+Date: Wed, 22 Apr 2026 16:08:10 +0000
+Message-ID: <512449.patch.0b01c28e67a1@nixpkgs.nixlore.dev>
 In-Reply-To: <512449@nixpkgs.nixlore.dev>
 References: <512449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512449/commits/28ed039c78a6feb946d5111f9e40f72ac3418221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512449/commits/0b01c28e67a1a33bf0e13db453a0563c4fc56f49
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index e06aa4ad0c27..d3eb3a1617bd 100644
+index d3eb3a1617bd..21e09362052f 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -35,8 +35,8 @@
+@@ -30,8 +30,8 @@
+         "lts": true
+     },
+     "6.18": {
+-        "version": "6.18.23",
+-        "hash": "sha256:0d2ihdz5hdy1ywhck76y9rnzzvkl2lhrb5xvc6w5l4ydpxv8wb9a",
++        "version": "6.18.24",
++        "hash": "sha256:0pr5s7hkmn7n17bm7p6sqrkq8g9z42jnvqihv96kn42qrrbwa1y2",
          "lts": true
      },
      "6.19": {
--        "version": "6.19.13",
--        "hash": "sha256:0j2ncikwi4mkx9v33ahzmi2qq2bx5f82701nnha1grs0lzzb2n85",
-+        "version": "6.19.14",
-+        "hash": "sha256:11giqsz9qa7s9lm94nn4h1bcb2411crsbfyvzrvhfjmy75kvzs6d",
-         "lts": false
-     },
-     "7.0": {
