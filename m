@@ -1,45 +1,52 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyq: 13.0.0 -> 15.0.0
-Date: Wed, 22 Apr 2026 18:30:02 +0000
-Message-ID: <507326.c4298957829@nixpkgs.nixlore.dev>
-In-Reply-To: <507326@nixpkgs.nixlore.dev>
-References: <507326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sequoia-chameleon-gnupg: add wrappers to mimic gpg
+Date: Wed, 22 Apr 2026 18:33:13 +0000
+Message-ID: <507547.c4298985851@nixpkgs.nixlore.dev>
+In-Reply-To: <507547@nixpkgs.nixlore.dev>
+References: <507547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507326#issuecomment-4298957829
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507547#issuecomment-4298985851
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 507326`
-Commit: [`01ab695f6fb756d2cec6f526e759caa8d6d177be`](https://github.com/NixOS/nixpkgs/commit/01ab695f6fb756d2cec6f526e759caa8d6d177be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01ab695f6fb756d2cec6f526e759caa8d6d177be..pull/507326/head))
-Merge: [`a3098b5c9d13f9864e0aa319fe9a80759c039156`](https://github.com/NixOS/nixpkgs/commit/a3098b5c9d13f9864e0aa319fe9a80759c039156)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24795155111
+Command: `nixpkgs-review pr 507547`
+Commit: `f195e55daba05e71f2a34b1b9cf556a6c9691f43`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 26 packages built:
 
-- copyq
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- copyq
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- backintime (backintime-qt)
+- git-credential-manager
+- pass
+- pass-nodmenu
+- pass-wayland
+- passExtensions.pass-audit
+- passExtensions.pass-audit.dist
+- passExtensions.pass-audit.man
+- passExtensions.pass-import
+- passExtensions.pass-import.dist
+- passff-host
+- python313Packages.bundlewrap-pass
+- python313Packages.bundlewrap-pass.dist
+- python313Packages.keyring-pass
+- python313Packages.keyring-pass.dist
+- python314Packages.bundlewrap-pass
+- python314Packages.bundlewrap-pass.dist
+- python314Packages.keyring-pass
+- python314Packages.keyring-pass.dist
+- qtpass
+- rofi-pass
+- rofi-pass-wayland
+- sequoia-chameleon-gnupg
+- tessen
+- tmuxPlugins.pass
+- wofi-pass
