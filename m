@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-datastore: 2.23.0 -> 2.24.0
-Date: Tue, 21 Apr 2026 19:44:59 +0000
-Message-ID: <505500.merged.1776800699@nixpkgs.nixlore.dev>
-In-Reply-To: <505500@nixpkgs.nixlore.dev>
-References: <505500@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/10]_[Backport_release-25.11]_GNOME:_49.3_?= =?utf-8?q?=E2=86=92_49.4?=
+Date: Wed, 22 Apr 2026 09:45:04 +0000
+Message-ID: <505099.c4295184722@nixpkgs.nixlore.dev>
+In-Reply-To: <505099@nixpkgs.nixlore.dev>
+References: <505099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505500
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505099#issuecomment-4295184722
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59a9565da31e6a9cb053b9378d7e2cf4958632a0.
+closed in favor of https://github.com/NixOS/nixpkgs/pull/495324
