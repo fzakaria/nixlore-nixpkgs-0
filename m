@@ -1,17 +1,19 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] intel-oneapi.base: add stdenv / compiler wrapper
-Date: Wed, 22 Apr 2026 10:59:00 +0000
-Message-ID: <512223.c4295622754@nixpkgs.nixlore.dev>
-In-Reply-To: <512223@nixpkgs.nixlore.dev>
-References: <512223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.agentic-threat-hunting-framework: 0.11.1 -> 0.11.2
+Date: Wed, 22 Apr 2026 10:59:21 +0000
+Message-ID: <512216.r4154084027@nixpkgs.nixlore.dev>
+In-Reply-To: <512216@nixpkgs.nixlore.dev>
+References: <512216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512223#issuecomment-4295622754
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512216#pullrequestreview-4154084027
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Bugfix: mkl-libs would previously pass silently if pkg-config couldn't find any MKL libraries. Added a guard that fails loudly when none are found.
+Approved.
 
-This is quite interesting; the `grep mkl-` should fail if no libs are found, thus aborting the entire build process. It's pretty weird that this is not the case
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
