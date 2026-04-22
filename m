@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libxklavier: enable strictDeps, modernize
-Date: Wed, 22 Apr 2026 09:37:59 +0000
-Message-ID: <509583.merged.1776850679@nixpkgs.nixlore.dev>
-In-Reply-To: <509583@nixpkgs.nixlore.dev>
-References: <509583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: reenable darwin build
+Date: Wed, 22 Apr 2026 10:53:11 +0000
+Message-ID: <509838.c4295587897@nixpkgs.nixlore.dev>
+In-Reply-To: <509838@nixpkgs.nixlore.dev>
+References: <509838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509583
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509838#issuecomment-4295587897
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9681f23e1dcb633f89e83383fac986277d89b1a1.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 509838`
+Commit: `2359cbd2b79d1648ae098c5cadde1b1f5221f372`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- blender
