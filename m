@@ -1,32 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenEXR has integer overflow in DWA setupChannelData planarUncRle pointer arithmetic (missed variant of CVE-2026-34589)
-Date: Wed, 22 Apr 2026 14:51:31 +0000
-Message-ID: <512415@nixpkgs.nixlore.dev>
+Subject: pyLoad: Session Cookie Security Downgrade via Untrusted X-Forwarded-Proto Header Spoofing (Global State Race Condition)
+Date: Wed, 22 Apr 2026 14:51:33 +0000
+Message-ID: <512416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512416
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-40244](https://nvd.nist.gov/vuln/detail/CVE-2026-40244)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1212)
-- affected package maintainers: cc @paperdigits
+- [CVE-2026-40594](https://nvd.nist.gov/vuln/detail/CVE-2026-40594)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1213)
+- affected package maintainers: cc @ruby0b
 
 ## Description
 
-OpenEXR provides the specification and reference implementation of the EXR file format, an image storage format for the motion picture industry. In versions 3.4.0 through 3.4.9, 3.3.0 through 3.3.9, and 3.2.0 through 3.2.7, `internal_dwa_compressor.h:1722` performs `curc->width * curc->height` in `int32` arithmetic without a `(size_t)` cast. This is the same overflow pattern fixed in other locations by the recent CVE-2026-34589 batch, but this line was missed. Versions 3.4.10, 3.3.10, and 3.2.8 contain a fix that addresses `internal_dwa_compressor.h:1722`.
+pyLoad is a free and open-source download manager written in Python. Prior to 0.5.0b3.dev98, the set_session_cookie_secure before_request handler in src/pyload/webui/app/__init__.py reads the X-Forwarded-Proto header from any HTTP request without validating that the request originates from a trusted proxy, then mutates the global Flask configuration SESSION_COOKIE_SECURE on every request. Because pyLoad uses the multi-threaded Cheroot WSGI server (request_queue_size=512), this creates a race condition where an attacker's request can influence the Secure flag on other users' session cookies — either downgrading cookie security behind a TLS proxy or causing a session denial-of-service on plain HTTP deployments. This vulnerability is fixed in 0.5.0b3.dev98.
 
 ## References
 
-- [https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-j526-66f6-fxhx](https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-j526-66f6-fxhx) (`x_refsource_CONFIRM`)
-- [https://github.com/AcademySoftwareFoundation/openexr/releases/tag/v3.2.8](https://github.com/AcademySoftwareFoundation/openexr/releases/tag/v3.2.8) (`x_refsource_MISC`)
-- [https://github.com/AcademySoftwareFoundation/openexr/releases/tag/v3.3.10](https://github.com/AcademySoftwareFoundation/openexr/releases/tag/v3.3.10) (`x_refsource_MISC`)
-- [https://github.com/AcademySoftwareFoundation/openexr/releases/tag/v3.4.10](https://github.com/AcademySoftwareFoundation/openexr/releases/tag/v3.4.10) (`x_refsource_MISC`)
+- [https://github.com/pyload/pyload/security/advisories/GHSA-mp82-fmj6-f22v](https://github.com/pyload/pyload/security/advisories/GHSA-mp82-fmj6-f22v) (`x_refsource_CONFIRM`)
+- https://github.com/pyload/pyload/security/advisories/GHSA-mp82-fmj6-f22v (`exploit`)
+
+**4.8 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:L
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
 
 Affected packages
-- `openexr` (3.3.8@nixos-25.11, 3.3.5@nixos-unstable)
+- `pyload-ng` (0.5.0b3.dev88@nixos-25.11)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/512415
+GitHub: https://github.com/NixOS/nixpkgs/issues/512416
