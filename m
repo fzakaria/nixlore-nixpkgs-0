@@ -1,27 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qlever: init at 0.5.46
-Date: Wed, 22 Apr 2026 16:30:45 +0000
-Message-ID: <512128.rc3125456317@nixpkgs.nixlore.dev>
-In-Reply-To: <512128.rc3122005633@nixpkgs.nixlore.dev>
-References: <512128@nixpkgs.nixlore.dev> <512128.rc3122005633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.9600.41 -> 2.0.67
+Date: Wed, 22 Apr 2026 16:33:58 +0000
+Message-ID: <512358.r4156336342@nixpkgs.nixlore.dev>
+In-Reply-To: <512358@nixpkgs.nixlore.dev>
+References: <512358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512128#discussion_r3125456317
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512358#pullrequestreview-4156336342
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ql/qlever/package.nix b/pkgs/by-name/ql/qlever/package.nix
-> @@ -0,0 +1,162 @@
-> [...]
-> +    s2 = fetchFromGitHub {
-> +      owner = "google";
-> +      repo = "s2geometry";
-> +      rev = "5b5eccd54a08ae03b4467e79ffbb076d0b5f221e";
-> +      hash = "sha256-VjgGcGgQlKmjUq+JU0JpyhOZ9pqwPcBUFEPGV9XoHc0=";
-> +    };
-> +  };
-> +
+Approved.
 
-Are you planning to package the UI too with nix?
+Approved automatically following the successful run of `nixpkgs-review`.
+
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
