@@ -1,15 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boinc: 8.2.8 -> 8.2.10
-Date: Wed, 22 Apr 2026 19:42:01 +0000
-Message-ID: <500716.c4299405219@nixpkgs.nixlore.dev>
-In-Reply-To: <500716@nixpkgs.nixlore.dev>
-References: <500716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubiswitch: init at 0.18
+Date: Wed, 22 Apr 2026 19:45:06 +0000
+Message-ID: <500994.c4299422268@nixpkgs.nixlore.dev>
+In-Reply-To: <500994@nixpkgs.nixlore.dev>
+References: <500994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500716#issuecomment-4299405219
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500994#issuecomment-4299422268
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6783
