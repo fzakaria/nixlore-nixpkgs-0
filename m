@@ -1,22 +1,15 @@
 From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib/modules: expanded error message when no options defined
-Date: Wed, 22 Apr 2026 07:24:23 +0000
-Message-ID: <512256.rc3122231687@nixpkgs.nixlore.dev>
-In-Reply-To: <512256.rc3122152468@nixpkgs.nixlore.dev>
-References: <512256@nixpkgs.nixlore.dev> <512256.rc3122152468@nixpkgs.nixlore.dev>
+Date: Wed, 22 Apr 2026 07:26:10 +0000
+Message-ID: <512256.c4294352101@nixpkgs.nixlore.dev>
+In-Reply-To: <512256@nixpkgs.nixlore.dev>
+References: <512256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512256#discussion_r3122231687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512256#issuecomment-4294352101
 X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -361,6 +361,8 @@ let
->                  ${baseMsg}
->  
->                  It seems as if you're trying to declare an option by placing it into `config' rather than `options'!
-> +                You may also be trying to define a configs value without declaring its option, or importing a module that does so.
-
-I made a formatting fix and a minor addition.
+Resolved the previous suggestion, and added a third list entry to the message. The new third list entry is currently unreviewed so I'm gonna rerequest review on it.
