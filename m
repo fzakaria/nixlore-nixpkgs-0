@@ -1,20 +1,31 @@
-From: "choreutes" <choreutes@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vikunja: add user/group, allow secret management
-Date: Wed, 22 Apr 2026 09:41:09 +0000
-Message-ID: <499488.c4295161141@nixpkgs.nixlore.dev>
-In-Reply-To: <499488@nixpkgs.nixlore.dev>
-References: <499488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdudaemon: init at 1.1.1
+Date: Wed, 22 Apr 2026 12:30:51 +0000
+Message-ID: <499230.rc3123938092@nixpkgs.nixlore.dev>
+In-Reply-To: <499230.rc3122358927@nixpkgs.nixlore.dev>
+References: <499230@nixpkgs.nixlore.dev> <499230.rc3122358927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499488#issuecomment-4295161141
-X-GitHub-Login: choreutes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499230#discussion_r3123938092
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be a little off-topic here, but having a static user could also help in communicating with external databases (e.g. mysql). I'm trying to setup vikunja on my server this way because there is a mysql instance running anyway and I can't get the CLI to setup a user for me (`vikunja user list` or `vikunja user create`).
+> diff --git a/nixos/modules/services/hardware/pdudaemon.nix b/nixos/modules/services/hardware/pdudaemon.nix
+> @@ -0,0 +1,144 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
+> +
+> +    systemd.services.pdudaemon = {
+> +      after = [ "network-online.target" ];
 
-- If I run the command under my normal user then it can't access the state directory under `/var/lib/vikunja` because systemd relocates that to `/var/lib/private/vikunja` owned by `nobody:nogroup` which my user can't access.
-- If I run the command as root then it can't access the mysql database anymore since it is trying to socket authenticate the mysql user `vikunja` which `root` does not qualify for.
+Yes, it needs network connectivity for most PDUs. But from what i gather there are also cases where this wouldn't be the case like the localcmdline driver from the example or drivers using a serial connection.
+For those it would be nice to start it regardless. Especially since this service might be needed to resolve any network not beeing properly online problems? :sweat_smile:
 
-I didn't manage yet to run the command as the temporary systemd user because I frankly don't know enough about systemd to pull that off. Thus a static user would make things at least more accessible. This i roughly where I'm at, see also the discourse discussion above. If there is a way to make this work without changing the package then all the better, any help is appreciated!
+But the important question is IMHO more so whether pdudaemon can handle the network not beeing online and less about it's usefulness in that situation.
+A network interruption can always happen at a later point too or the network is up but the PDUs aren't reachable or whatever. As long as that's handled somewhat gracefully and it doesn't result in a failure state which can only be resolved by restarting (or the like) i would expect the service to be started regardless.
