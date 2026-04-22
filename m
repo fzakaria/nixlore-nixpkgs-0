@@ -1,87 +1,61 @@
 From: "Scandiravian" <nixos@scandiravian.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/amd-pstate: init module
-Date: Wed, 22 Apr 2026 14:38:58 +0000
-Message-ID: <512393.patch.3b5d559484cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/facter: set amd_pstate when cppc is available
+Date: Wed, 22 Apr 2026 14:38:59 +0000
+Message-ID: <512393.patch.ef0a3add6225@nixpkgs.nixlore.dev>
 In-Reply-To: <512393@nixpkgs.nixlore.dev>
 References: <512393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512393/commits/3b5d559484cd4e8b206559e15f1c109461f11bee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512393/commits/ef0a3add6225400be4b0d489876849e8ebf290cb
 X-GitHub-Login: Scandiravian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows configuring the performance control profile for AMD systems
 ---
- nixos/modules/hardware/cpu/amd-pstate.nix | 48 +++++++++++++++++++++++
- nixos/modules/module-list.nix             |  1 +
- 2 files changed, 49 insertions(+)
- create mode 100644 nixos/modules/hardware/cpu/amd-pstate.nix
+ nixos/modules/hardware/facter/cpu.nix     | 23 +++++++++++++++++++++++
+ nixos/modules/hardware/facter/default.nix |  1 +
+ 2 files changed, 24 insertions(+)
+ create mode 100644 nixos/modules/hardware/facter/cpu.nix
 
-diff --git a/nixos/modules/hardware/cpu/amd-pstate.nix b/nixos/modules/hardware/cpu/amd-pstate.nix
+diff --git a/nixos/modules/hardware/facter/cpu.nix b/nixos/modules/hardware/facter/cpu.nix
 new file mode 100644
-index 000000000000..f6edc10153fe
+index 000000000000..fb622f5b29e9
 --- /dev/null
-+++ b/nixos/modules/hardware/cpu/amd-pstate.nix
-@@ -0,0 +1,48 @@
++++ b/nixos/modules/hardware/facter/cpu.nix
+@@ -0,0 +1,23 @@
 +{ lib, config, ... }:
 +let
-+  inherit (lib) types;
-+  cfg = config.hardware.cpu.amd.pstate;
-+  kver = config.boot.kernelPackages.kernel.version;
++  facterLib = import ./lib.nix lib;
 +
-+  kernel6_1To6_3 = (lib.versionAtLeast kver "6.1") && (lib.versionOlder kver "6.3");
-+  kernel6_3OrLater = lib.versionAtLeast kver "6.3";
++  cfg = config.hardware.facter;
 +in
 +{
-+  options.hardware.cpu.amd.pstate = {
-+    enable = lib.mkEnableOption "AMD CPU performance control";
++  options.hardware.facter.detected.cpu.amd = {
++    enable = lib.mkEnableOption "Enable the Facter AMD CPU module" // {
++      default = lib.hasAttrByPath [ "hardware" "cpu" ] cfg.report -> facterLib.hasAmdCpu cfg.report;
++      defaultText = "Enabled if the CPU vendor is `AuthenticAMD`.";
++    };
 +
-+    mode = lib.mkOption {
-+      type = types.nullOr (
-+        types.enum [
-+          "active"
-+          "passive"
-+          "guided"
-+        ]
-+      );
-+      default =
-+        if kernel6_3OrLater then
-+          "active"
-+        else if kernel6_1To6_3 then
-+          "passive"
-+        else
-+          null;
-+
-+      defaultText = "Dependent on the Linux kernel version";
-+      description = ''
-+        The different performance characteristics of `amd_pstate` modes are described here: https://www.kernel.org/doc/html/latest/admin-guide/pm/amd-pstate.html#amd-pstate-driver-operation-modes
-+      '';
++    cppc = lib.mkEnableOption "Collaborative Processor Performance Control" // {
++      default = lib.all (cpu: lib.elem "cppc" cpu.features) cfg.report.hardware.cpu;
++      defaultText = "Enabled if the cpu supports Collaborative Processor Performance Control (`cppc`).";
 +    };
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    boot = lib.mkMerge [
-+      (lib.mkIf (cfg.mode == null) {
-+        kernelParams = [ "initcall_blacklist=acpi_cpufreq_init" ];
-+        kernelModules = [ "amd-pstate" ];
-+      })
-+      (lib.mkIf (cfg.mode != null) {
-+        kernelParams = [ "amd_pstate=${cfg.mode}" ];
-+      })
-+    ];
++  config.hardware.cpu.amd = lib.mkIf cfg.detected.cpu.amd.enable {
++    pstate.enable = lib.mkDefault cfg.detected.cpu.amd.cppc;
 +  };
 +}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 774140f86d92..773a07588422 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -58,6 +58,7 @@
-   ./hardware/coral.nix
-   ./hardware/corectrl.nix
-   ./hardware/cpu/amd-microcode.nix
-+  ./hardware/cpu/amd-pstate.nix
-   ./hardware/cpu/amd-ryzen-smu.nix
-   ./hardware/cpu/amd-sev.nix
-   ./hardware/cpu/intel-microcode.nix
+diff --git a/nixos/modules/hardware/facter/default.nix b/nixos/modules/hardware/facter/default.nix
+index a748be44d411..d8a4d0cf81ee 100644
+--- a/nixos/modules/hardware/facter/default.nix
++++ b/nixos/modules/hardware/facter/default.nix
+@@ -8,6 +8,7 @@
+     ./boot.nix
+     ./bluetooth.nix
+     ./camera
++    ./cpu.nix
+     ./debug.nix
+     ./disk.nix
+     ./fingerprint
