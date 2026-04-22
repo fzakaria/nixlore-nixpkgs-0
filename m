@@ -1,31 +1,15 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] intel-oneapi.base: add stdenv / compiler wrapper
-Date: Wed, 22 Apr 2026 11:32:36 +0000
-Message-ID: <512223.rc3123607337@nixpkgs.nixlore.dev>
-In-Reply-To: <512223.patch.dee374ebea96@nixpkgs.nixlore.dev>
-References: <512223@nixpkgs.nixlore.dev> <512223.patch.dee374ebea96@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivify: fix changelog
+Date: Wed, 22 Apr 2026 11:32:42 +0000
+Message-ID: <512354.c4295806651@nixpkgs.nixlore.dev>
+In-Reply-To: <512354@nixpkgs.nixlore.dev>
+References: <512354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512223#discussion_r3123607337
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512354#issuecomment-4295806651
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/intel-oneapi/tests.nix b/pkgs/development/libraries/intel-oneapi/tests.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +      int main() {
-> +        #pragma omp parallel
-> +        { printf("Hello from thread %d\n", omp_get_thread_num()); }
-> +        return 0;
-> +      }
-> +    '';
-> +    dontUnpack = true;
-> +    buildPhase = "icx -fiopenmp $src -o test";
-
-```suggestion
-    buildPhase = "icx -fiopenmp $src -o test";
-    doCheck = true;
-    checkPhase = "./test";
-```
+Didn't really know how to name the pr. If someone has a better idea say so
