@@ -1,48 +1,59 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vector: 0.54.0 -> 0.55.0
-Date: Wed, 22 Apr 2026 16:13:33 +0000
-Message-ID: <512451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vector: 0.54.0 -> 0.55.0
+Date: Wed, 22 Apr 2026 16:13:34 +0000
+Message-ID: <512451.patch.5cd5b9f46e41@nixpkgs.nixlore.dev>
+In-Reply-To: <512451@nixpkgs.nixlore.dev>
+References: <512451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512451/commits/5cd5b9f46e4117bfa6d3f6e442f03d89e0c45c11
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/vectordotdev/vector/releases/tag/v0.55.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512451
-base-commit: fe5d6c30270c004681694d1142efa4eaeb0780ce
+ pkgs/by-name/ve/vector/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
+index c4adecf71110..675de6c2e71c 100644
+--- a/pkgs/by-name/ve/vector/package.nix
++++ b/pkgs/by-name/ve/vector/package.nix
+@@ -16,6 +16,7 @@
+   coreutils,
+   tzdata,
+   cmake,
++  cyrus_sasl,
+   perl,
+   git,
+   nixosTests,
+@@ -27,16 +28,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "vector";
+-  version = "0.54.0";
++  version = "0.55.0";
+ 
+   src = fetchFromGitHub {
+     owner = "vectordotdev";
+     repo = "vector";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XEQN6Dk72Yn3FZoqvQk4mj+ME68hJuN7zHpiSLY9iNo=";
++    hash = "sha256-1t0fHBYBBfG8oFbo1QPXb5y8+lyIPPve4bDtry+KF5Q=";
+   };
+ 
+-  cargoHash = "sha256-Jlw8mCPV5TU85VHN8UTXPsxvoSlxTfYzL7k/5Sb3U/M=";
++  cargoHash = "sha256-/a/KnZEXBeAtYS0yXCmI+07acol0/UBwauIKTi/QF1k=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -49,6 +50,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # Provides the mig command used by the build scripts
+   ++ lib.optional stdenv.hostPlatform.isDarwin darwin.bootstrap_cmds;
+   buildInputs = [
++    cyrus_sasl
+     oniguruma
+     openssl
+     protobuf
