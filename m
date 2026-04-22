@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] openbao: 2.5.2 -> 2.5.3
-Date: Wed, 22 Apr 2026 12:19:31 +0000
-Message-ID: <512365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openbao: 2.5.2 -> 2.5.3
+Date: Wed, 22 Apr 2026 12:19:32 +0000
+Message-ID: <512365.patch.03c5205c99cf@nixpkgs.nixlore.dev>
+In-Reply-To: <512365@nixpkgs.nixlore.dev>
+References: <512365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512365/commits/03c5205c99cf1a8072c7ba5cc2e446dded9d577a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #512067.
+https://github.com/openbao/openbao/releases/tag/v2.5.3
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+diff: https://github.com/openbao/openbao/compare/v2.5.2...v2.5.3
+(cherry picked from commit f9573cd5a4c2dedf36e7812834ef5e8bf6406d53)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512365
-base-commit: f6e701f756f3ab1258dc103e3d0cf124cb6ff6e7
+ pkgs/by-name/op/openbao/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
+index 7fe8b2aa5d89..ce257386f9da 100644
+--- a/pkgs/by-name/op/openbao/package.nix
++++ b/pkgs/by-name/op/openbao/package.nix
+@@ -14,16 +14,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "openbao";
+-  version = "2.5.2";
++  version = "2.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "openbao";
+     repo = "openbao";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fqsCQf9wFlzMWC4XV1BclWlYG649VhhZBKlGrdsbqKc=";
++    hash = "sha256-VpW27vWKtqabJiNxuyx3PGDThHF6MOlxxfzD1UksX6I=";
+   };
+ 
+-  vendorHash = "sha256-0L+0U4tM7/ObNjXcSZcvIw7Y/RwYs2iRsLA2zSYmexU=";
++  vendorHash = "sha256-imP8GJjm8udJ1RXfGhVJX7YZ9J47p/vdKjKjMfMgTXA=";
+ 
+   proxyVendor = true;
+ 
