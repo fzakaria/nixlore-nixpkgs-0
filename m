@@ -1,15 +1,15 @@
-From: "tomcumming" <tomcumming@users.noreply.github.com>
+From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update Purescript to v0.15.16
-Date: Wed, 22 Apr 2026 20:33:11 +0000
-Message-ID: <508691.c4299763655@nixpkgs.nixlore.dev>
-In-Reply-To: <508691@nixpkgs.nixlore.dev>
-References: <508691@nixpkgs.nixlore.dev>
+Subject: Re: COSMIC - Wallpaper page in `cosmic-settings` is black
+Date: Wed, 22 Apr 2026 20:35:21 +0000
+Message-ID: <508831.c4299775516@nixpkgs.nixlore.dev>
+In-Reply-To: <508831@nixpkgs.nixlore.dev>
+References: <508831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508691#issuecomment-4299763655
-X-GitHub-Login: tomcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508831#issuecomment-4299775516
+X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout @justinwoo @mbbx6spp could you take a look, please?
+Should be fixed by https://github.com/pop-os/cosmic-settings/pull/1960.
