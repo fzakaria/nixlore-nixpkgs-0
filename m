@@ -1,49 +1,34 @@
-From: "vokinn" <vokinn@users.noreply.github.com>
+From: "vokin" <blud@chud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pesde: init at 0.7.3
-Date: Wed, 22 Apr 2026 07:23:56 +0000
-Message-ID: <512280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add vokinn
+Date: Wed, 22 Apr 2026 07:23:57 +0000
+Message-ID: <512280.patch.18ab73a29291@nixpkgs.nixlore.dev>
+In-Reply-To: <512280@nixpkgs.nixlore.dev>
+References: <512280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512280/commits/18ab73a2929154273e7f4ba5615532e39d4f9d4d
 X-GitHub-Login: vokinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds pesde, a package manager for the Luau programming language supporting multiple runtimes including Roblox and Lune.
-Homepage: https://github.com/pesde-pkg/pesde
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512280
-base-commit: 7de8a47790ed83d9a76f4f5aeb34c0a0daf8e555
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 491f0a8fd7b0..5331eb91526f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28883,6 +28883,11 @@
+     githubId = 7038383;
+     name = "Vojta Káně";
+   };
++  vokinn = {
++    github = "vokinn";
++    githubId = 113241287;
++    name = "vokin";
++  };
+   volfyd = {
+     email = "lb.nix@lisbethmail.com";
+     github = "volfyd";
