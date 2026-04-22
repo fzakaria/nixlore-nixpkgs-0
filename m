@@ -1,48 +1,48 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roswell: 24.10.115 -> 26.02.116
-Date: Wed, 22 Apr 2026 22:47:01 +0000
-Message-ID: <512574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roswell: 24.10.115 -> 26.02.116
+Date: Wed, 22 Apr 2026 22:47:02 +0000
+Message-ID: <512574.patch.828d758a2ec6@nixpkgs.nixlore.dev>
+In-Reply-To: <512574@nixpkgs.nixlore.dev>
+References: <512574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512574/commits/828d758a2ec6b3929c32a0cee5ea804849d36b2d
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: #511329
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512574
-base-commit: 63f4389955a92011dae33860f58d024c6aac1c43
+ pkgs/by-name/ro/roswell/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ro/roswell/package.nix b/pkgs/by-name/ro/roswell/package.nix
+index 9d545119ac26..3b6ab6e7a958 100644
+--- a/pkgs/by-name/ro/roswell/package.nix
++++ b/pkgs/by-name/ro/roswell/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "roswell";
+-  version = "24.10.115";
++  version = "26.02.116";
+ 
+   src = fetchFromGitHub {
+     owner = "roswell";
+     repo = "roswell";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-2aYA1AzRPXaM82Sh+dMiQJcOAD0rzwV09VyLy0oS6as=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-saKCLr1Nmzl+zcPbYSXt7o82hh6vYhACCfUUzEs/31E=";
+   };
+ 
+   patches = [
+@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [ hiro98 ];
+     platforms = lib.platforms.unix;
+     homepage = "https://github.com/roswell/roswell";
+-    changelog = "https://github.com/roswell/roswell/blob/v${finalAttrs.version}/ChangeLog";
++    changelog = "https://github.com/roswell/roswell/blob/${finalAttrs.src.tag}/ChangeLog";
+     mainProgram = "ros";
+   };
+ })
