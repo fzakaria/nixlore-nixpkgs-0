@@ -1,49 +1,48 @@
-From: "nicknb" <nicknb@posteo.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmk-udev-rules: 0.27.13 -> 0.1.20
-Date: Wed, 22 Apr 2026 17:59:23 +0000
-Message-ID: <512473.patch.b15920b42f9a@nixpkgs.nixlore.dev>
-In-Reply-To: <512473@nixpkgs.nixlore.dev>
-References: <512473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-editor: 0.232.3 -> 0.233.5
+Date: Wed, 22 Apr 2026 18:00:00 +0000
+Message-ID: <512474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512473/commits/b15920b42f9a6b88e9feb307af2173f60f1b1a70
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512474
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qm/qmk-udev-rules/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Changelog: https://github.com/zed-industries/zed/releases/tag/v0.233.5
 
-diff --git a/pkgs/by-name/qm/qmk-udev-rules/package.nix b/pkgs/by-name/qm/qmk-udev-rules/package.nix
-index a724a0e1daf0..dd9e920069a7 100644
---- a/pkgs/by-name/qm/qmk-udev-rules/package.nix
-+++ b/pkgs/by-name/qm/qmk-udev-rules/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qmk-udev-rules";
--  version = "0.27.13";
-+  version = "0.1.20";
- 
-   src = fetchFromGitHub {
-     owner = "qmk";
--    repo = "qmk_firmware";
--    tag = finalAttrs.version;
--    hash = "sha256-Zs508OQ0RYCg0f9wqR+VXUmVvhP/jCA3piwRq2ZpR84=";
-+    repo = "qmk_udev";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-sxwvyMniEXTnmHEs8ldsBjwReKUT5FlqYxcUULV0cpI=";
-   };
- 
-   dontBuild = true;
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
--    install -D util/udev/50-qmk.rules $out/lib/udev/rules.d/50-qmk.rules
-+    install -D 50-qmk.rules $out/lib/udev/rules.d/50-qmk.rules
- 
-     runHook postInstall
-   '';
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. (Currently running: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/24794412999)
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512474
+base-commit: 6645ac050c6e5b3b97698abe0ecbbf3d5da34ae1
