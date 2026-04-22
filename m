@@ -1,16 +1,29 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 147.0.7727.101 -> 147.0.7727.116
-Date: Wed, 22 Apr 2026 21:19:35 +0000
-Message-ID: <512530.c4300037630@nixpkgs.nixlore.dev>
-In-Reply-To: <512530@nixpkgs.nixlore.dev>
-References: <512530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: use electron 41
+Date: Wed, 22 Apr 2026 21:19:44 +0000
+Message-ID: <512497.c4300038310@nixpkgs.nixlore.dev>
+In-Reply-To: <512497@nixpkgs.nixlore.dev>
+References: <512497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512530#issuecomment-4300037630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512497#issuecomment-4300038310
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #512532
+@tebriel wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tebriel is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
