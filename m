@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fbneo: 0-unstable-2026-04-14 -> 0-unstable-2026-04-21
-Date: Wed, 22 Apr 2026 20:33:45 +0000
-Message-ID: <512521.patch.f7de8ec88d56@nixpkgs.nixlore.dev>
-In-Reply-To: <512521@nixpkgs.nixlore.dev>
-References: <512521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hubble: 1.18.6 -> 1.19.3
+Date: Wed, 22 Apr 2026 20:35:37 +0000
+Message-ID: <512507.c4299776920@nixpkgs.nixlore.dev>
+In-Reply-To: <512507@nixpkgs.nixlore.dev>
+References: <512507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512521/commits/f7de8ec88d5615bab49a5adf58210188a37adbd6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512507#issuecomment-4299776920
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/fbneo.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@FKouhai wants to merge this PR.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/fbneo.nix b/pkgs/applications/emulators/libretro/cores/fbneo.nix
-index 9c6d23f2df54..446ddad877a8 100644
---- a/pkgs/applications/emulators/libretro/cores/fbneo.nix
-+++ b/pkgs/applications/emulators/libretro/cores/fbneo.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "fbneo";
--  version = "0-unstable-2026-04-14";
-+  version = "0-unstable-2026-04-21";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "fbneo";
--    rev = "e869c6a2033b135e7fcbea4a50695e97755feae1";
--    hash = "sha256-YIva50UWylsDmAaJZI85LCphrgjh7jDYQZkpAlQr1HM=";
-+    rev = "5cd2221d04fef37ef2f99793acc100b445691612";
-+    hash = "sha256-uv7MKLlHzTWSeGd0SRCfF+4S+SiJeZny0OerU1MbWOI=";
-   };
- 
-   makefile = "Makefile";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: FKouhai is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: FKouhai is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
