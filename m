@@ -1,55 +1,40 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdrangel: fix macOS linker flag for flac
-Date: Wed, 22 Apr 2026 14:51:55 +0000
-Message-ID: <512422.patch.420ec0e65fa9@nixpkgs.nixlore.dev>
-In-Reply-To: <512422@nixpkgs.nixlore.dev>
-References: <512422@nixpkgs.nixlore.dev>
+Subject: goshs: Empty-username SFTP password authentication bypass in goshs
+Date: Wed, 22 Apr 2026 14:51:56 +0000
+Message-ID: <512423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512422/commits/420ec0e65fa94dd0117ce10c2812f73bebed686c
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512423
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdrangel/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+- [CVE-2026-40884](https://nvd.nist.gov/vuln/detail/CVE-2026-40884)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1219)
+- affected package maintainers: cc @matthiasbeyer, @SEIAROTg, @fabaff
 
-diff --git a/pkgs/by-name/sd/sdrangel/package.nix b/pkgs/by-name/sd/sdrangel/package.nix
-index 203ac01b72c9..f9dcd3133f1a 100644
---- a/pkgs/by-name/sd/sdrangel/package.nix
-+++ b/pkgs/by-name/sd/sdrangel/package.nix
-@@ -101,7 +101,6 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6Packages.qtspeech
-     qt6Packages.qttools
-     qt6Packages.qtwebsockets
--    qt6Packages.qtwebengine
-     rtl-sdr
-     serialdv
-     sgp4
-@@ -109,7 +108,13 @@ stdenv.mkDerivation (finalAttrs: {
-     uhd
-     zlib
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [ qt6Packages.qtwayland ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    qt6Packages.qtwayland
-+  ]
-+  # FIX: Conditionally include WebEngine only on non-Darwin systems
-+  ++ lib.optionals (!stdenv.isDarwin) [
-+    qt6Packages.qtwebengine
-+  ]
-   ++ lib.optionals withSDRplay [ sdrplay ];
- 
-   cmakeFlags = [
-@@ -121,6 +126,9 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DENABLE_QT6=ON"
-   ];
- 
-+  # FIX: Force macOS linker to globally resolve FLAC symbols for all compiled plugins
-+  NIX_LDFLAGS = lib.optionalString stdenv.isDarwin "-lFLAC";
-+
-   meta = {
-     description = "Software defined radio (SDR) software";
-     homepage = "https://github.com/f4exb/sdrangel";
+## Description
+
+goshs is a SimpleHTTPServer written in Go. Prior to 2.0.0-beta.6, goshs contains an SFTP authentication bypass when the documented empty-username basic-auth syntax is used. If the server is started with -b ':pass' together with -sftp, goshs accepts that configuration but does not install any SFTP password handler. As a result, an unauthenticated network attacker can connect to the SFTP service and access files without a password. This vulnerability is fixed in 2.0.0-beta.6.
+
+## References
+
+- [https://github.com/patrickhener/goshs/security/advisories/GHSA-c29w-qq4m-2gcv](https://github.com/patrickhener/goshs/security/advisories/GHSA-c29w-qq4m-2gcv) (`x_refsource_CONFIRM`)
+
+**9.8 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+
+Affected packages
+- `goshs` (2.0.0-beta.3@nixos-25.11, 2.0.1@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/512423
