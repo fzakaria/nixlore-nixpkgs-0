@@ -1,53 +1,46 @@
-From: "ArmelClo" <ArmelClo@users.noreply.github.com>
+From: "Armel Cloarec" <armel@armelclo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] phosh: 0.51.0 -> 0.54.0
-Date: Wed, 22 Apr 2026 20:20:19 +0000
-Message-ID: <512512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] phoc: 0.53.0 -> 0.54.0
+Date: Wed, 22 Apr 2026 20:20:20 +0000
+Message-ID: <512512.patch.53fbc163fef7@nixpkgs.nixlore.dev>
+In-Reply-To: <512512@nixpkgs.nixlore.dev>
+References: <512512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512512/commits/53fbc163fef711ec3bc5f631760c4b0faabd8f74
 X-GitHub-Login: ArmelClo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just smalls updates to the Phosh DE.
-
-Notable changes:
-
-- Added `forceFetchGit = true;` for every `fetchFromGitLab` because of #485701
-- Added a pkg-config .pc file for qrcodegen because it is now a dependency of Phosh, and there is no .pc file for it to simplify the linking process.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512512
-base-commit: 3e31a6814da0b119a9be8824d5125d35c7afe24b
+ pkgs/by-name/ph/phoc/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ph/phoc/package.nix b/pkgs/by-name/ph/phoc/package.nix
+index 069b10d4f281..a2b75c128f72 100644
+--- a/pkgs/by-name/ph/phoc/package.nix
++++ b/pkgs/by-name/ph/phoc/package.nix
+@@ -36,11 +36,13 @@ let
+     repo = "gvdb";
+     rev = "4758f6fb7f889e074e13df3f914328f3eecb1fd3";
+     hash = "sha256-4mqoHPlrMPenoGPwDqbtv4/rJ/uq9Skcm82pRvOxNIk=";
++    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
++    forceFetchGit = true;
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "phoc";
+-  version = "0.53.0";
++  version = "0.54.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+@@ -48,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "Phosh";
+     repo = "phoc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qBeOsHxdcJjAx/KGJEQKuqkexp1lGWeEaJPBjAy1Yxw=";
++    hash = "sha256-P81D3gCC4Q1JQPUlAtLbMZdlVOPpJJ1/rLX7zijFcc0=";
+     # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
+     forceFetchGit = true;
+   };
