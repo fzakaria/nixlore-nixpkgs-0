@@ -1,22 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.yalms: init at 0.0.2
-Date: Wed, 22 Apr 2026 18:44:23 +0000
-Message-ID: <512253.rc3126191556@nixpkgs.nixlore.dev>
-In-Reply-To: <512253.patch.90570dade99f@nixpkgs.nixlore.dev>
-References: <512253@nixpkgs.nixlore.dev> <512253.patch.90570dade99f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.15.5 -> 0.15.6
+Date: Wed, 22 Apr 2026 18:45:21 +0000
+Message-ID: <512147.c4299071908@nixpkgs.nixlore.dev>
+In-Reply-To: <512147@nixpkgs.nixlore.dev>
+References: <512147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512253#discussion_r3126191556
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512147#issuecomment-4299071908
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-> @@ -6304,6 +6304,38 @@ final: prev: {
->      }
->    ) { };
->  
-> +  yalms =
-
-Seems like you forgot a `callPackage` here
+@NixOS/nixpkgs-merge-bot merge
