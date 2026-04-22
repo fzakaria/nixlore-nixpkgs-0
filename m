@@ -1,448 +1,117 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "staslyakhov" <staslyakhov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ruby_4_0: 4.0.2 -> 4.0.3
-Date: Wed, 22 Apr 2026 03:59:53 +0000
-Message-ID: <512247.c4293408909@nixpkgs.nixlore.dev>
-In-Reply-To: <512247@nixpkgs.nixlore.dev>
-References: <512247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipsec: 1.13.20 -> 2.0.8
+Date: Wed, 22 Apr 2026 04:01:11 +0000
+Message-ID: <512244.c4293412733@nixpkgs.nixlore.dev>
+In-Reply-To: <512244@nixpkgs.nixlore.dev>
+References: <512244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512247#issuecomment-4293408909
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512244#issuecomment-4293412733
+X-GitHub-Login: staslyakhov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 512247`
-Commit: `ab33b178b8c29b21923d2db08ee51e4561562975`
+Command: `nixpkgs-review pr 512244`
+Commit: [`6b7339c0ceb86c3c2108de0a92c69cde2f23c355`](https://github.com/NixOS/nixpkgs/commit/6b7339c0ceb86c3c2108de0a92c69cde2f23c355) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b7339c0ceb86c3c2108de0a92c69cde2f23c355..pull/512244/head))
+Merge: [`3f134e862ca79fc0af0c80ae3bf4ecf47362188e`](https://github.com/NixOS/nixpkgs/commit/3f134e862ca79fc0af0c80ae3bf4ecf47362188e)
+
+Logs: https://github.com/staslyakhov/nixpkgs-review-gha/actions/runs/24758799099
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 422 packages built:
+  :white_check_mark: 48 packages built:
 
-- rubyPackages_4_0.CFPropertyList
-- rubyPackages_4_0.actioncable
-- rubyPackages_4_0.actionmailbox
-- rubyPackages_4_0.actionmailer
-- rubyPackages_4_0.actionpack
-- rubyPackages_4_0.actiontext
-- rubyPackages_4_0.actionview
-- rubyPackages_4_0.activejob
-- rubyPackages_4_0.activemodel
-- rubyPackages_4_0.activerecord
-- rubyPackages_4_0.activestorage
-- rubyPackages_4_0.activesupport
-- rubyPackages_4_0.addressable
-- rubyPackages_4_0.algoliasearch
-- rubyPackages_4_0.ansi
-- rubyPackages_4_0.ast
-- rubyPackages_4_0.atk
-- rubyPackages_4_0.atomos
-- rubyPackages_4_0.awesome_print
-- rubyPackages_4_0.backport
-- rubyPackages_4_0.bacon
-- rubyPackages_4_0.base64
-- rubyPackages_4_0.benchmark
-- rubyPackages_4_0.bigdecimal
-- rubyPackages_4_0.bindata
-- rubyPackages_4_0.builder
-- rubyPackages_4_0.byebug
-- rubyPackages_4_0.cairo
-- rubyPackages_4_0.cairo-gobject
-- rubyPackages_4_0.camping
-- rubyPackages_4_0.certified
-- rubyPackages_4_0.cf-uaa-lib
-- rubyPackages_4_0.cf-uaac
-- rubyPackages_4_0.cgi
-- rubyPackages_4_0.charlock_holmes
-- rubyPackages_4_0.childprocess
-- rubyPackages_4_0.claide
-- rubyPackages_4_0.clamp
-- rubyPackages_4_0.cld3
-- rubyPackages_4_0.cocoapods
-- rubyPackages_4_0.cocoapods-acknowledgements
-- rubyPackages_4_0.cocoapods-art
-- rubyPackages_4_0.cocoapods-browser
-- rubyPackages_4_0.cocoapods-clean
-- rubyPackages_4_0.cocoapods-clean_build_phases_scripts
-- rubyPackages_4_0.cocoapods-core
-- rubyPackages_4_0.cocoapods-coverage
-- rubyPackages_4_0.cocoapods-deintegrate
-- rubyPackages_4_0.cocoapods-dependencies
-- rubyPackages_4_0.cocoapods-deploy
-- rubyPackages_4_0.cocoapods-disable-podfile-validations
-- rubyPackages_4_0.cocoapods-downloader
-- rubyPackages_4_0.cocoapods-expert-difficulty
-- rubyPackages_4_0.cocoapods-fix-react-native
-- rubyPackages_4_0.cocoapods-generate
-- rubyPackages_4_0.cocoapods-git_url_rewriter
-- rubyPackages_4_0.cocoapods-keys
-- rubyPackages_4_0.cocoapods-open
-- rubyPackages_4_0.cocoapods-plugins
-- rubyPackages_4_0.cocoapods-search
-- rubyPackages_4_0.cocoapods-testing
-- rubyPackages_4_0.cocoapods-trunk
-- rubyPackages_4_0.cocoapods-try
-- rubyPackages_4_0.cocoapods-try-release-fix
-- rubyPackages_4_0.cocoapods-update-if-you-dare
-- rubyPackages_4_0.cocoapods-whitelist
-- rubyPackages_4_0.cocoapods-wholemodule
-- rubyPackages_4_0.coderay
-- rubyPackages_4_0.coffee-script
-- rubyPackages_4_0.coffee-script-source
-- rubyPackages_4_0.colorator
-- rubyPackages_4_0.colored2
-- rubyPackages_4_0.commonmarker
-- rubyPackages_4_0.concurrent-ruby
-- rubyPackages_4_0.connection_pool
-- rubyPackages_4_0.cookiejar
-- rubyPackages_4_0.crabstone
-- rubyPackages_4_0.crass
-- rubyPackages_4_0.csv
-- rubyPackages_4_0.curb
-- rubyPackages_4_0.curses
-- rubyPackages_4_0.daemons
-- rubyPackages_4_0.data_objects
-- rubyPackages_4_0.date
-- rubyPackages_4_0.dentaku
-- rubyPackages_4_0.dep-selector-libgecode
-- rubyPackages_4_0.diff-lcs
-- rubyPackages_4_0.differ
-- rubyPackages_4_0.digest-sha3
-- rubyPackages_4_0.dip
-- rubyPackages_4_0.dnsruby
-- rubyPackages_4_0.do_sqlite3
-- rubyPackages_4_0.docile
-- rubyPackages_4_0.domain_name
-- rubyPackages_4_0.dotenv
-- rubyPackages_4_0.drb
-- rubyPackages_4_0.elftools
-- rubyPackages_4_0.em-http-request
-- rubyPackages_4_0.em-socksify
-- rubyPackages_4_0.em-websocket
-- rubyPackages_4_0.erb
-- rubyPackages_4_0.erb-formatter
-- rubyPackages_4_0.erubi
-- rubyPackages_4_0.escape
-- rubyPackages_4_0.ethon
-- rubyPackages_4_0.eventmachine
-- rubyPackages_4_0.excon
-- rubyPackages_4_0.execjs
-- rubyPackages_4_0.faraday
-- rubyPackages_4_0.faraday-net_http
-- rubyPackages_4_0.ffi
-- rubyPackages_4_0.ffi-compiler
-- rubyPackages_4_0.ffi-rzmq-core
-- rubyPackages_4_0.fiddle
-- rubyPackages_4_0.fog-core
-- rubyPackages_4_0.fog-dnsimple
-- rubyPackages_4_0.fog-json
-- rubyPackages_4_0.formatador
-- rubyPackages_4_0.forwardable
-- rubyPackages_4_0.forwardable-extended
-- rubyPackages_4_0.fourflusher
-- rubyPackages_4_0.fuzzy_match
-- rubyPackages_4_0.gdk3
-- rubyPackages_4_0.gdk_pixbuf2
-- rubyPackages_4_0.gemoji
-- rubyPackages_4_0.gettext
-- rubyPackages_4_0.gh_inspector
-- rubyPackages_4_0.gio2
-- rubyPackages_4_0.git
-- rubyPackages_4_0.github-pages
-- rubyPackages_4_0.github-pages-health-check
-- rubyPackages_4_0.gitlab-markup
-- rubyPackages_4_0.glib2
-- rubyPackages_4_0.globalid
-- rubyPackages_4_0.gobject-introspection
-- rubyPackages_4_0.gpgme
-- rubyPackages_4_0.gtk3
-- rubyPackages_4_0.haml
-- rubyPackages_4_0.hashie
-- rubyPackages_4_0.highline
-- rubyPackages_4_0.hike
-- rubyPackages_4_0.hitimes
-- rubyPackages_4_0.hpricot
-- rubyPackages_4_0.html-pipeline
-- rubyPackages_4_0.htmlbeautifier
-- rubyPackages_4_0.http
-- rubyPackages_4_0.http-accept
-- rubyPackages_4_0.http-cookie
-- rubyPackages_4_0.http-form_data
-- rubyPackages_4_0.httpclient
-- rubyPackages_4_0.i18n
-- rubyPackages_4_0.iconv
-- rubyPackages_4_0.idn-ruby
-- rubyPackages_4_0.indieweb-endpoints
-- rubyPackages_4_0.io-console
-- rubyPackages_4_0.irb
-- rubyPackages_4_0.jaro_winkler
-- rubyPackages_4_0.jbuilder
-- rubyPackages_4_0.jekyll
-- rubyPackages_4_0.jekyll-archives
-- rubyPackages_4_0.jekyll-avatar
-- rubyPackages_4_0.jekyll-coffeescript
-- rubyPackages_4_0.jekyll-commonmark
-- rubyPackages_4_0.jekyll-commonmark-ghpages
-- rubyPackages_4_0.jekyll-default-layout
-- rubyPackages_4_0.jekyll-favicon
-- rubyPackages_4_0.jekyll-feed
-- rubyPackages_4_0.jekyll-gist
-- rubyPackages_4_0.jekyll-github-metadata
-- rubyPackages_4_0.jekyll-include-cache
-- rubyPackages_4_0.jekyll-mentions
-- rubyPackages_4_0.jekyll-optional-front-matter
-- rubyPackages_4_0.jekyll-paginate
-- rubyPackages_4_0.jekyll-readme-index
-- rubyPackages_4_0.jekyll-redirect-from
-- rubyPackages_4_0.jekyll-relative-links
-- rubyPackages_4_0.jekyll-remote-theme
-- rubyPackages_4_0.jekyll-sass-converter
-- rubyPackages_4_0.jekyll-seo-tag
-- rubyPackages_4_0.jekyll-sitemap
-- rubyPackages_4_0.jekyll-spaceship
-- rubyPackages_4_0.jekyll-swiss
-- rubyPackages_4_0.jekyll-theme-architect
-- rubyPackages_4_0.jekyll-theme-cayman
-- rubyPackages_4_0.jekyll-theme-dinky
-- rubyPackages_4_0.jekyll-theme-hacker
-- rubyPackages_4_0.jekyll-theme-leap-day
-- rubyPackages_4_0.jekyll-theme-merlot
-- rubyPackages_4_0.jekyll-theme-midnight
-- rubyPackages_4_0.jekyll-theme-minimal
-- rubyPackages_4_0.jekyll-theme-modernist
-- rubyPackages_4_0.jekyll-theme-primer
-- rubyPackages_4_0.jekyll-theme-slate
-- rubyPackages_4_0.jekyll-theme-tactile
-- rubyPackages_4_0.jekyll-theme-time-machine
-- rubyPackages_4_0.jekyll-titles-from-headings
-- rubyPackages_4_0.jekyll-watch
-- rubyPackages_4_0.jekyll-webmention_io
-- rubyPackages_4_0.jemoji
-- rubyPackages_4_0.jmespath
-- rubyPackages_4_0.json
-- rubyPackages_4_0.json-schema
-- rubyPackages_4_0.json_pure
-- rubyPackages_4_0.jsonpath
-- rubyPackages_4_0.jwt
-- rubyPackages_4_0.keystone-engine
-- rubyPackages_4_0.kramdown
-- rubyPackages_4_0.kramdown-parser-gfm
-- rubyPackages_4_0.kramdown-rfc2629
-- rubyPackages_4_0.language_server-protocol
-- rubyPackages_4_0.launchy
-- rubyPackages_4_0.libxml-ruby
-- rubyPackages_4_0.link-header-parser
-- rubyPackages_4_0.lint_roller
-- rubyPackages_4_0.liquid
-- rubyPackages_4_0.listen
-- rubyPackages_4_0.llhttp-ffi
-- rubyPackages_4_0.locale
-- rubyPackages_4_0.logger
-- rubyPackages_4_0.loofah
-- rubyPackages_4_0.mab
-- rubyPackages_4_0.magic
-- rubyPackages_4_0.mail
-- rubyPackages_4_0.marcel
-- rubyPackages_4_0.markaby
-- rubyPackages_4_0.matrix
-- rubyPackages_4_0.mercenary
-- rubyPackages_4_0.method_source
-- rubyPackages_4_0.mime-types
-- rubyPackages_4_0.mime-types-data
-- rubyPackages_4_0.mini_magick
-- rubyPackages_4_0.mini_mime
-- rubyPackages_4_0.mini_portile2
-- rubyPackages_4_0.minima
-- rubyPackages_4_0.minitest
-- rubyPackages_4_0.molinillo
-- rubyPackages_4_0.msgpack
-- rubyPackages_4_0.multi_json
-- rubyPackages_4_0.mustermann
-- rubyPackages_4_0.mutex_m
-- rubyPackages_4_0.mysql2
-- rubyPackages_4_0.nanaimo
-- rubyPackages_4_0.nap
-- rubyPackages_4_0.native-package-installer
-- rubyPackages_4_0.ncursesw
-- rubyPackages_4_0.net-http
-- rubyPackages_4_0.net-http-persistent
-- rubyPackages_4_0.net-imap
-- rubyPackages_4_0.net-pop
-- rubyPackages_4_0.net-protocol
-- rubyPackages_4_0.net-scp
-- rubyPackages_4_0.net-smtp
-- rubyPackages_4_0.net-ssh
-- rubyPackages_4_0.netrc
-- rubyPackages_4_0.nio4r
-- rubyPackages_4_0.nokogiri
-- rubyPackages_4_0.observer
-- rubyPackages_4_0.octokit
-- rubyPackages_4_0.og-corefoundation
-- rubyPackages_4_0.one_gadget
-- rubyPackages_4_0.openssl
-- rubyPackages_4_0.optimist
-- rubyPackages_4_0.opus-ruby
-- rubyPackages_4_0.os
-- rubyPackages_4_0.ostruct
-- rubyPackages_4_0.ovirt-engine-sdk
-- rubyPackages_4_0.pandocomatic
-- rubyPackages_4_0.pango
-- rubyPackages_4_0.parallel
-- rubyPackages_4_0.parser
-- rubyPackages_4_0.paru
-- rubyPackages_4_0.pastel
-- rubyPackages_4_0.pathutil
-- rubyPackages_4_0.patron
-- rubyPackages_4_0.pcaprub
-- rubyPackages_4_0.pg
-- rubyPackages_4_0.pkg-config
-- rubyPackages_4_0.polyglot
-- rubyPackages_4_0.pp
-- rubyPackages_4_0.prettier
-- rubyPackages_4_0.prettier_print
-- rubyPackages_4_0.prettyprint
-- rubyPackages_4_0.prime
-- rubyPackages_4_0.prism
-- rubyPackages_4_0.process_executer
-- rubyPackages_4_0.pry
-- rubyPackages_4_0.pry-byebug
-- rubyPackages_4_0.pry-doc
-- rubyPackages_4_0.psych
-- rubyPackages_4_0.public_suffix
-- rubyPackages_4_0.puma
-- rubyPackages_4_0.pwntools
-- rubyPackages_4_0.racc
-- rubyPackages_4_0.rack
-- rubyPackages_4_0.rack-protection
-- rubyPackages_4_0.rack-session
-- rubyPackages_4_0.rack-test
-- rubyPackages_4_0.rackup
-- rubyPackages_4_0.rails
-- rubyPackages_4_0.rails-dom-testing
-- rubyPackages_4_0.rails-html-sanitizer
-- rubyPackages_4_0.railties
-- rubyPackages_4_0.rainbow
-- rubyPackages_4_0.rake
-- rubyPackages_4_0.rb-fsevent
-- rubyPackages_4_0.rb-inotify
-- rubyPackages_4_0.rb-readline
-- rubyPackages_4_0.rbnacl
-- rubyPackages_4_0.rbs
-- rubyPackages_4_0.rchardet
-- rubyPackages_4_0.rdoc
-- rubyPackages_4_0.re2
-- rubyPackages_4_0.red-colors
-- rubyPackages_4_0.redcarpet
-- rubyPackages_4_0.redis
-- rubyPackages_4_0.redis-client
-- rubyPackages_4_0.redis-rack
-- rubyPackages_4_0.redis-store
-- rubyPackages_4_0.regexp_parser
-- rubyPackages_4_0.reline
-- rubyPackages_4_0.rest-client
-- rubyPackages_4_0.reverse_markdown
-- rubyPackages_4_0.rexml
-- rubyPackages_4_0.rmagick
-- rubyPackages_4_0.rouge
-- rubyPackages_4_0.rpam2
-- rubyPackages_4_0.rspec
-- rubyPackages_4_0.rspec-core
-- rubyPackages_4_0.rspec-expectations
-- rubyPackages_4_0.rspec-mocks
-- rubyPackages_4_0.rspec-support
-- rubyPackages_4_0.rubocop
-- rubyPackages_4_0.rubocop-ast
-- rubyPackages_4_0.rubocop-performance
-- rubyPackages_4_0.ruby-graphviz
-- rubyPackages_4_0.ruby-keychain
-- rubyPackages_4_0.ruby-libvirt
-- rubyPackages_4_0.ruby-lsp
-- rubyPackages_4_0.ruby-lxc
-- rubyPackages_4_0.ruby-macho
-- rubyPackages_4_0.ruby-progressbar
-- rubyPackages_4_0.ruby-terminfo
-- rubyPackages_4_0.ruby-vips
-- rubyPackages_4_0.ruby2_keywords
-- rubyPackages_4_0.ruby2ruby
-- rubyPackages_4_0.ruby_parser
-- rubyPackages_4_0.rubyserial
-- rubyPackages_4_0.rubyzip
-- rubyPackages_4_0.rugged
-- rubyPackages_4_0.safe_yaml
-- rubyPackages_4_0.sass
-- rubyPackages_4_0.sass-listen
-- rubyPackages_4_0.sassc
-- rubyPackages_4_0.sawyer
-- rubyPackages_4_0.scrypt
-- rubyPackages_4_0.seccomp-tools
-- rubyPackages_4_0.securerandom
-- rubyPackages_4_0.semian
-- rubyPackages_4_0.sequel
-- rubyPackages_4_0.sequel_pg
-- rubyPackages_4_0.sexp_processor
-- rubyPackages_4_0.simplecov
-- rubyPackages_4_0.simplecov-html
-- rubyPackages_4_0.simplecov_json_formatter
-- rubyPackages_4_0.simpleidn
-- rubyPackages_4_0.sinatra
-- rubyPackages_4_0.singleton
-- rubyPackages_4_0.slather
-- rubyPackages_4_0.slop
-- rubyPackages_4_0.snappy
-- rubyPackages_4_0.snmp
-- rubyPackages_4_0.solargraph
-- rubyPackages_4_0.sqlite3
-- rubyPackages_4_0.standard
-- rubyPackages_4_0.standard-custom
-- rubyPackages_4_0.standard-performance
-- rubyPackages_4_0.stringio
-- rubyPackages_4_0.syntax_tree
-- rubyPackages_4_0.syntax_tree-haml
-- rubyPackages_4_0.syntax_tree-rbs
-- rubyPackages_4_0.taglib-ruby
-- rubyPackages_4_0.temple
-- rubyPackages_4_0.terminal-table
-- rubyPackages_4_0.text
-- rubyPackages_4_0.thor
-- rubyPackages_4_0.thrift
-- rubyPackages_4_0.tilt
-- rubyPackages_4_0.timeout
-- rubyPackages_4_0.tiny_tds
-- rubyPackages_4_0.track_open_instances
-- rubyPackages_4_0.treetop
-- rubyPackages_4_0.tsort
-- rubyPackages_4_0.tty-color
-- rubyPackages_4_0.tty-command
-- rubyPackages_4_0.tty-option
-- rubyPackages_4_0.typhoeus
-- rubyPackages_4_0.tzinfo
-- rubyPackages_4_0.uglifier
-- rubyPackages_4_0.unf_ext
-- rubyPackages_4_0.unicode-blocks
-- rubyPackages_4_0.unicode-display_width
-- rubyPackages_4_0.unicode-emoji
-- rubyPackages_4_0.unicode-name
-- rubyPackages_4_0.unicode-scripts
-- rubyPackages_4_0.unicode-types
-- rubyPackages_4_0.uri
-- rubyPackages_4_0.useragent
-- rubyPackages_4_0.uuid4r
-- rubyPackages_4_0.webmention
-- rubyPackages_4_0.webrick
-- rubyPackages_4_0.websocket-driver
-- rubyPackages_4_0.websocket-extensions
-- rubyPackages_4_0.whois
-- rubyPackages_4_0.xcodeproj
-- rubyPackages_4_0.xctasks
-- rubyPackages_4_0.yard
-- rubyPackages_4_0.yard-activesupport-concern
-- rubyPackages_4_0.yard-solargraph
-- rubyPackages_4_0.zeitwerk
-- rubyPackages_4_0.zookeeper
-- ruby_4_0
-- ruby_4_0.devdoc
+- chipsec
+- chipsec.dist
+- chipsec1
+- chipsec1.dist
+- linuxKernel.packages.linux_5_10.chipsec
+- linuxKernel.packages.linux_5_10.chipsec.dist
+- linuxKernel.packages.linux_5_10.chipsec1
+- linuxKernel.packages.linux_5_10.chipsec1.dist
+- linuxKernel.packages.linux_5_15.chipsec
+- linuxKernel.packages.linux_5_15.chipsec.dist
+- linuxKernel.packages.linux_5_15.chipsec1
+- linuxKernel.packages.linux_5_15.chipsec1.dist
+- linuxKernel.packages.linux_6_1.chipsec
+- linuxKernel.packages.linux_6_1.chipsec.dist
+- linuxKernel.packages.linux_6_1.chipsec1
+- linuxKernel.packages.linux_6_1.chipsec1.dist
+- linuxKernel.packages.linux_6_12.chipsec
+- linuxKernel.packages.linux_6_12.chipsec.dist
+- linuxKernel.packages.linux_6_12.chipsec1
+- linuxKernel.packages.linux_6_12.chipsec1.dist
+- linuxPackages.chipsec (linuxKernel.packages.linux_6_18.chipsec)
+- linuxPackages.chipsec.dist (linuxKernel.packages.linux_6_18.chipsec.dist)
+- linuxPackages.chipsec1 (linuxKernel.packages.linux_6_18.chipsec1)
+- linuxPackages.chipsec1.dist (linuxKernel.packages.linux_6_18.chipsec1.dist)
+- linuxKernel.packages.linux_6_19.chipsec
+- linuxKernel.packages.linux_6_19.chipsec.dist
+- linuxKernel.packages.linux_6_19.chipsec1
+- linuxKernel.packages.linux_6_19.chipsec1.dist
+- linuxKernel.packages.linux_6_6.chipsec
+- linuxKernel.packages.linux_6_6.chipsec.dist
+- linuxKernel.packages.linux_6_6.chipsec1
+- linuxKernel.packages.linux_6_6.chipsec1.dist
+- linuxPackages_latest.chipsec (linuxKernel.packages.linux_7_0.chipsec)
+- linuxPackages_latest.chipsec.dist (linuxKernel.packages.linux_7_0.chipsec.dist)
+- linuxPackages_latest.chipsec1 (linuxKernel.packages.linux_7_0.chipsec1)
+- linuxPackages_latest.chipsec1.dist (linuxKernel.packages.linux_7_0.chipsec1.dist)
+- linuxPackages_xanmod.chipsec (linuxKernel.packages.linux_xanmod.chipsec)
+- linuxPackages_xanmod.chipsec.dist (linuxKernel.packages.linux_xanmod.chipsec.dist)
+- linuxPackages_xanmod.chipsec1 (linuxKernel.packages.linux_xanmod.chipsec1)
+- linuxPackages_xanmod.chipsec1.dist (linuxKernel.packages.linux_xanmod.chipsec1.dist)
+- linuxPackages_xanmod_latest.chipsec (linuxKernel.packages.linux_xanmod_latest.chipsec, linuxPackages_xanmod_stable.chipsec)
+- linuxPackages_xanmod_latest.chipsec.dist (linuxKernel.packages.linux_xanmod_latest.chipsec.dist, linuxPackages_xanmod_stable.chipsec.dist)
+- linuxPackages_xanmod_latest.chipsec1 (linuxKernel.packages.linux_xanmod_latest.chipsec1, linuxPackages_xanmod_stable.chipsec1)
+- linuxPackages_xanmod_latest.chipsec1.dist (linuxKernel.packages.linux_xanmod_latest.chipsec1.dist, linuxPackages_xanmod_stable.chipsec1.dist)
+- linuxPackages_zen.chipsec (linuxKernel.packages.linux_zen.chipsec)
+- linuxPackages_zen.chipsec.dist (linuxKernel.packages.linux_zen.chipsec.dist)
+- linuxPackages_zen.chipsec1 (linuxKernel.packages.linux_zen.chipsec1)
+- linuxPackages_zen.chipsec1.dist (linuxKernel.packages.linux_zen.chipsec1.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- chipsec
+- chipsec.dist
+- chipsec1
+- chipsec1.dist
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 512244 --build-arg="-j1"`
+Commit: [`6b7339c0ceb86c3c2108de0a92c69cde2f23c355`](https://github.com/NixOS/nixpkgs/commit/6b7339c0ceb86c3c2108de0a92c69cde2f23c355) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b7339c0ceb86c3c2108de0a92c69cde2f23c355..pull/512244/head))
+Merge: [`3f134e862ca79fc0af0c80ae3bf4ecf47362188e`](https://github.com/NixOS/nixpkgs/commit/3f134e862ca79fc0af0c80ae3bf4ecf47362188e)
+
+Logs: https://github.com/staslyakhov/nixpkgs-review-gha/actions/runs/24758832549
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- chipsec
+- chipsec.dist
+- chipsec1
+- chipsec1.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- chipsec
+- chipsec.dist
+- chipsec1
+- chipsec1.dist
