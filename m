@@ -1,51 +1,89 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "emilioziniades" <emilioziniades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel: fix macOS linker flag for flac
-Date: Wed, 22 Apr 2026 15:59:44 +0000
-Message-ID: <512422.c4297820589@nixpkgs.nixlore.dev>
-In-Reply-To: <512422@nixpkgs.nixlore.dev>
-References: <512422@nixpkgs.nixlore.dev>
+Subject: teams-for-linux: Appears as electron after launch
+Date: Wed, 22 Apr 2026 16:02:30 +0000
+Message-ID: <512444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512422#issuecomment-4297820589
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512444
+X-GitHub-Login: emilioziniades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 512422`
-Commit: [`c58b6970bf472d5f1d219341243926d536bc0afb`](https://github.com/NixOS/nixpkgs/commit/c58b6970bf472d5f1d219341243926d536bc0afb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c58b6970bf472d5f1d219341243926d536bc0afb..pull/512422/head))
-Merge: [`628a3d116d9f5bcfc807bf0d8e33d90d22be9572`](https://github.com/NixOS/nixpkgs/commit/628a3d116d9f5bcfc807bf0d8e33d90d22be9572)
+### Describe the bug
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24785274760
+I am using Gnome with wayland on NixOS. After launching teams-for-linux, the incorrect icon is used for Teams in the system tray, and the application is named 'electron'.
+
+This is sort of related to #505078, but it's slightly different because it's not a version mismatch. Both nixpkgs and upstream use electron v41. Rather, I believe it is because upstream is missing `desktopName` in its `package.json`. 
+
+Unlike the obsidian case, where upstream refused to fix (and rightly so because it was a packaging issue), here the solution might be to fix it upstream.
+
+Alternatively we could go the route of #505535 and patch the package.json when we package the application.
+
+
+
+### Steps to reproduce
+
+`nix run nixpkgs#teams-for-linux`. Observe the icon and app name in the system tray.
+
+### Expected behaviour
+
+there should be the teams logo and the application should be named 'Teams for Linux'.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.22, NixOS, 26.05 (Yarara), 26.05.20260414.4bd9165`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.6`
+ - nixpkgs: `/nix/store/0d1kf07ph2ply64i1y247f9q2an9cw00-source`
+
+
+
+### Notify maintainers
+
+@muscaln 
+@qjoly 
+@chvp 
+@khaneliman 
+@HarisDotParis 
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- sdrangel
 
----
-### `aarch64-linux`
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 1 package built:
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- sdrangel
+### Is this issue important to you?
 
----
-### `x86_64-darwin` (sandbox = relaxed)
+Add a :+1: [reaction] to [issues you find important].
 
-  :x: 1 package failed to build:
-
-- sdrangel
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- sdrangel
+GitHub: https://github.com/NixOS/nixpkgs/issues/512444
