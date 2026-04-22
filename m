@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] raphael-xiv: init at 0.28.6
-Date: Tue, 21 Apr 2026 21:06:47 +0000
-Message-ID: <498518.c4291780558@nixpkgs.nixlore.dev>
+Date: Wed, 22 Apr 2026 00:06:50 +0000
+Message-ID: <498518.r4151384314@nixpkgs.nixlore.dev>
 In-Reply-To: <498518@nixpkgs.nixlore.dev>
 References: <498518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498518#issuecomment-4291780558
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498518#pullrequestreview-4151384314
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6780
+Reviewed-by: lafrenierejm <lafrenierejm@users.noreply.github.com>
