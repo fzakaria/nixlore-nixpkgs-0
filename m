@@ -1,29 +1,29 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/25] cosmic-idle: 1.0.10 -> 1.0.11
-Date: Wed, 22 Apr 2026 05:54:45 +0000
-Message-ID: <512264.patch.7abab31a8673@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/25] cosmic-initial-setup: 1.0.10 -> 1.0.11
+Date: Wed, 22 Apr 2026 05:54:46 +0000
+Message-ID: <512264.patch.7e83ad76b628@nixpkgs.nixlore.dev>
 In-Reply-To: <512264@nixpkgs.nixlore.dev>
 References: <512264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512264/commits/7abab31a8673dbab536a544cf9c5befb1e7ec7b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512264/commits/7e83ad76b628dae6bd930d4b12d6ff2c8e01879f
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-idle/package.nix | 2 +-
+ pkgs/by-name/co/cosmic-initial-setup/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-idle/package.nix b/pkgs/by-name/co/cosmic-idle/package.nix
-index e09dca350c55..55128c3e822a 100644
---- a/pkgs/by-name/co/cosmic-idle/package.nix
-+++ b/pkgs/by-name/co/cosmic-idle/package.nix
-@@ -16,7 +16,7 @@
- 
+diff --git a/pkgs/by-name/co/cosmic-initial-setup/package.nix b/pkgs/by-name/co/cosmic-initial-setup/package.nix
+index ab06d9cd4256..e8ace81f54d3 100644
+--- a/pkgs/by-name/co/cosmic-initial-setup/package.nix
++++ b/pkgs/by-name/co/cosmic-initial-setup/package.nix
+@@ -14,7 +14,7 @@
+ }:
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-idle";
+   pname = "cosmic-initial-setup";
 -  version = "1.0.10";
 +  version = "1.0.11";
  
