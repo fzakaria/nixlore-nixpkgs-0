@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddns-go: 6.16.6 -> 6.16.10
-Date: Wed, 22 Apr 2026 22:31:20 +0000
-Message-ID: <512568.patch.2d0f40fcbbfa@nixpkgs.nixlore.dev>
-In-Reply-To: <512568@nixpkgs.nixlore.dev>
-References: <512568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlf: 1.4.1 -> 1.4.1-unstable-2026-03-27
+Date: Wed, 22 Apr 2026 22:33:39 +0000
+Message-ID: <512561.c4300367792@nixpkgs.nixlore.dev>
+In-Reply-To: <512561@nixpkgs.nixlore.dev>
+References: <512561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512568/commits/2d0f40fcbbfa2d7865a3b6f813a0e4d8145439ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512561#issuecomment-4300367792
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddns-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dd/ddns-go/package.nix b/pkgs/by-name/dd/ddns-go/package.nix
-index 72f3fe621af5..57732a549b22 100644
---- a/pkgs/by-name/dd/ddns-go/package.nix
-+++ b/pkgs/by-name/dd/ddns-go/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ddns-go";
--  version = "6.16.6";
-+  version = "6.16.10";
- 
-   src = fetchFromGitHub {
-     owner = "jeessy2";
-     repo = "ddns-go";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-t6sxGucolqjDGSkzJUqO0NDeK4oRqq7oG+WD/brh4NA=";
-+    hash = "sha256-P9jc3MSMzHWQSi5rqaqAlX5/lgF8cNvvZXnsZ/yo5Fk=";
-   };
- 
-   vendorHash = "sha256-MbITJ2MxyTNE6LS9rQZ10IVgQuXpmbPf5HQgoy2OuOc=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 512561`
+Commit: [`37f7b74f067c36784b175f933723536a54a9aa5a`](https://github.com/NixOS/nixpkgs/commit/37f7b74f067c36784b175f933723536a54a9aa5a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37f7b74f067c36784b175f933723536a54a9aa5a..pull/512561/head))
+Merge: [`a10c3895b9da4e9ecae99635fa2e645282f1a238`](https://github.com/NixOS/nixpkgs/commit/a10c3895b9da4e9ecae99635fa2e645282f1a238)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24805635811
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tlf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tlf
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
