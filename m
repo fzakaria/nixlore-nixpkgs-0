@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meilisearch: 0.40.0 -> 0.41.0
-Date: Wed, 22 Apr 2026 11:35:21 +0000
-Message-ID: <512344.c4295821450@nixpkgs.nixlore.dev>
-In-Reply-To: <512344@nixpkgs.nixlore.dev>
-References: <512344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: fix incorrectly using mkRenamedOptionModule in submodule
+Date: Wed, 22 Apr 2026 11:35:29 +0000
+Message-ID: <512107.merged.1776857729@nixpkgs.nixlore.dev>
+In-Reply-To: <512107@nixpkgs.nixlore.dev>
+References: <512107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512344#issuecomment-4295821450
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512107
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 512344`
-Commit: `3311656df635ba451b328db454271b6cab00e4da`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.meilisearch
-- python313Packages.meilisearch.dist
-- python314Packages.meilisearch
-- python314Packages.meilisearch.dist
+Merged into master as 7fbd9aa057c57a83783e217e8f52ea8006efff1c.
