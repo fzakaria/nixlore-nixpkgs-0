@@ -1,43 +1,24 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] halloy: 2026.5 -> 2026.6
-Date: Wed, 22 Apr 2026 16:07:21 +0000
-Message-ID: <512447.patch.33cf02a0d3cb@nixpkgs.nixlore.dev>
-In-Reply-To: <512447@nixpkgs.nixlore.dev>
-References: <512447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] Kernel updates for 2026-04-22
+Date: Wed, 22 Apr 2026 16:07:52 +0000
+Message-ID: <512448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512447/commits/33cf02a0d3cb100fdb7b3d2836359ba4df4bf233
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512448
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/squidowl/halloy/blob/2026.6/CHANGELOG.md
----
- pkgs/by-name/ha/halloy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #512436.
 
-diff --git a/pkgs/by-name/ha/halloy/package.nix b/pkgs/by-name/ha/halloy/package.nix
-index 55305f07c8e3..bf5a7d8a54e9 100644
---- a/pkgs/by-name/ha/halloy/package.nix
-+++ b/pkgs/by-name/ha/halloy/package.nix
-@@ -21,16 +21,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "halloy";
--  version = "2026.5";
-+  version = "2026.6";
- 
-   src = fetchFromGitHub {
-     owner = "squidowl";
-     repo = "halloy";
-     tag = finalAttrs.version;
--    hash = "sha256-K+kNn7GPNZWXkXS+hfOjdmaWEjina6Vy4FfAJGZ5cPE=";
-+    hash = "sha256-5lgsZnjoajYQi7y+ZWhNSc2x9IpxkGEEDTnQC8NJaP4=";
-   };
- 
--  cargoHash = "sha256-ij08oI0IIihVoHY4RS1FGpkvsWLcjCv2fp8voAae+DI=";
-+  cargoHash = "sha256-9EVJGXWE4kfTWs+Ekr13rweH/mcSNG7jmXOMjEMn4hM=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512448
+base-commit: 1093bfec3c6668845addafd0b66992cf9c97f4d2
