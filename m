@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbom-tool: 4.1.9 -> 4.1.10
-Date: Wed, 22 Apr 2026 21:03:07 +0000
-Message-ID: <512477.c4299952854@nixpkgs.nixlore.dev>
-In-Reply-To: <512477@nixpkgs.nixlore.dev>
-References: <512477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: use electron 41
+Date: Wed, 22 Apr 2026 21:03:52 +0000
+Message-ID: <512497.c4299956873@nixpkgs.nixlore.dev>
+In-Reply-To: <512497@nixpkgs.nixlore.dev>
+References: <512497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512477#issuecomment-4299952854
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512497#issuecomment-4299956873
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JamieMagee wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: JamieMagee is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: JamieMagee is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 512497`
+Commit: `f465de17904481efe6e26ca8a3aeb6c8b7fe135e`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- super-productivity
