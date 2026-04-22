@@ -1,15 +1,15 @@
-From: "tobil4sk" <tobil4sk@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_haxe_4.3.6_=E2=86=92_4.3.7?=
-Date: Sat, 11 Apr 2026 10:11:36 +0000
-Message-ID: <457643.c4229247749@nixpkgs.nixlore.dev>
-In-Reply-To: <457643@nixpkgs.nixlore.dev>
-References: <457643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysdl3: 0.9.8b9 -> 0.9.9b0
+Date: Wed, 22 Apr 2026 13:15:05 +0000
+Message-ID: <457815.closed.1776863705@nixpkgs.nixlore.dev>
+In-Reply-To: <457815@nixpkgs.nixlore.dev>
+References: <457815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457643#issuecomment-4229247749
-X-GitHub-Login: tobil4sk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457815
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone interested, there is a PR open for this update which you could help test if you like: #508350
+Closed without merging.
