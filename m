@@ -1,40 +1,117 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soupault: 5.2.1 -> 5.3.0
-Date: Wed, 22 Apr 2026 02:36:35 +0000
-Message-ID: <512237.patch.ce96be4e8d24@nixpkgs.nixlore.dev>
-In-Reply-To: <512237@nixpkgs.nixlore.dev>
-References: <512237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] erlang_27: 27.3.4.10 -> 27.3.4.11, erlang_28: 28.4.2 -> 28.4.3
+Date: Wed, 22 Apr 2026 02:39:46 +0000
+Message-ID: <512232.c4293178205@nixpkgs.nixlore.dev>
+In-Reply-To: <512232@nixpkgs.nixlore.dev>
+References: <512232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512237/commits/ce96be4e8d24dc3da9e6355bb7dc58241dd60283
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512232#issuecomment-4293178205
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/soupault/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/soupault/package.nix b/pkgs/by-name/so/soupault/package.nix
-index 67dbfd29f629..5e45df5959d4 100644
---- a/pkgs/by-name/so/soupault/package.nix
-+++ b/pkgs/by-name/so/soupault/package.nix
-@@ -12,7 +12,7 @@
- 
- ocamlPackages.buildDunePackage (finalAttrs: {
-   pname = "soupault";
--  version = "5.2.1";
-+  version = "5.3.0";
- 
-   minimalOCamlVersion = "5.3";
- 
-@@ -21,7 +21,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
-       "https://github.com/PataphysicalSociety/soupault/archive/${finalAttrs.version}.tar.gz"
-       "https://codeberg.org/PataphysicalSociety/soupault/archive/${finalAttrs.version}.tar.gz"
-     ];
--    hash = "sha256-jwVos7KeQ6fBuBWUslFyvrwDuJ3Wgb7pieERm9+b3Zg=";
-+    hash = "sha256-HrvLQQdjTISMO+9KPhRuEGyajFaOLGEevnaGUYzgz6M=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512232 --skip-package mercury`
+Commit: `44a778d4126ab4963d2526d889073b65b433ac43`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 91 packages built:
+
+- elixir (beam27Packages.elixir, elixir_1_18)
+- elixir-ls (beam27Packages.elixir-ls)
+- elixir_1_17 (beam27Packages.elixir_1_17)
+- beam27Packages.elixir_1_19
+- beam27Packages.elvis-erlang
+- erlang_27 (beam27Packages.erlang)
+- beam27Packages.erlfmt
+- ex_doc (beam27Packages.ex_doc)
+- beam27Packages.expert
+- beam27Packages.hex
+- lfe (beam27Packages.lfe)
+- beam27Packages.livebook
+- beam27Packages.pc
+- beam27Packages.rebar
+- beam27Packages.rebar3
+- beam27Packages.rebar3-nix
+- beam27Packages.rebar3-proper
+- beam27Packages.webdriver
+- beam28Packages.elixir (beam28Packages.elixir_1_18)
+- beam28Packages.elixir-ls
+- elixir_1_19 (beam28Packages.elixir_1_19)
+- elvis-erlang (beam28Packages.elvis-erlang)
+- erlang (beam28Packages.erlang, erlang_28)
+- erlfmt (beam28Packages.erlfmt)
+- beam28Packages.ex_doc
+- beam28Packages.expert
+- beam28Packages.hex
+- beam28Packages.livebook
+- beam28Packages.pc
+- rebar (beam28Packages.rebar)
+- rebar3 (beam28Packages.rebar3)
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beam28Packages.webdriver
+- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
+- beamMinimal27Packages.elixir-ls
+- beamMinimal27Packages.elixir_1_17
+- beamMinimal27Packages.elixir_1_19
+- beamMinimal27Packages.elvis-erlang
+- beamMinimal27Packages.erlang
+- beamMinimal27Packages.erlfmt
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.expert
+- beamMinimal27Packages.hex
+- beamMinimal27Packages.lfe
+- beamMinimal27Packages.livebook
+- beamMinimal27Packages.pc
+- beamMinimal27Packages.rebar
+- beamMinimal27Packages.rebar3
+- beamMinimal27Packages.rebar3-nix
+- beamMinimal27Packages.rebar3-proper
+- beamMinimal27Packages.webdriver
+- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
+- beamMinimal28Packages.elixir-ls
+- beamMinimal28Packages.elixir_1_19
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.erlang
+- beamMinimal28Packages.erlfmt
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.expert
+- beamMinimal28Packages.hex
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar
+- beamMinimal28Packages.rebar3
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+- beamMinimal28Packages.webdriver
+- cl
+- couchdb3
+- ejabberd
+- firezone-server (firezone-server-domain)
+- firezone-server-api
+- firezone-server-web
+- gleam
+- lexical
+- mix2nix
+- mobilizon
+- next-ls
+- notmuch-bower
+- pinchflat
+- plausible
+- pleroma
+- protoc-gen-elixir
+- rabbitmq-server
+- rabbitmq-server.doc
+- rabbitmq-server.man
+- sonic-pi
+- tsung
+- wings
+- yaws
