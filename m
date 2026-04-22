@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] zvm: 0.8.8 -> 0.8.14
-Date: Wed, 22 Apr 2026 14:29:49 +0000
-Message-ID: <511909.merged.1776868189@nixpkgs.nixlore.dev>
-In-Reply-To: <511909@nixpkgs.nixlore.dev>
-References: <511909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.dc_5{7,8,9}0: add open kernel modules
+Date: Wed, 22 Apr 2026 14:30:31 +0000
+Message-ID: <511778.r4155483174@nixpkgs.nixlore.dev>
+In-Reply-To: <511778@nixpkgs.nixlore.dev>
+References: <511778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511909
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511778#pullrequestreview-4155483174
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 2f3e967d5b5906d9286675482db69554aef9997d.
+Approved.
+
+Reviewed-by: Kiskae <Kiskae@users.noreply.github.com>
