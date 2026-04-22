@@ -1,48 +1,39 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "Jack Rosenberg" <mail@jackr.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kde-material-you-colors: 2.0.2 -> 2.2.0
-Date: Wed, 22 Apr 2026 11:49:04 +0000
-Message-ID: <512361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kde-material-you-colors: 2.0.2 -> 2.2.0
+Date: Wed, 22 Apr 2026 11:49:05 +0000
+Message-ID: <512361.patch.131523140176@nixpkgs.nixlore.dev>
+In-Reply-To: <512361@nixpkgs.nixlore.dev>
+References: <512361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512361/commits/13152314017615967c91b01e2f80dcadfa47882e
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes: https://github.com/NixOS/nixpkgs/issues/506561
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512361
-base-commit: 389fa126e6602756cd7c573e4e5e5781873709b4
+ .../python-modules/kde-material-you-colors/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/kde-material-you-colors/default.nix b/pkgs/development/python-modules/kde-material-you-colors/default.nix
+index 6d7289051550..fc8b13390f02 100644
+--- a/pkgs/development/python-modules/kde-material-you-colors/default.nix
++++ b/pkgs/development/python-modules/kde-material-you-colors/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "kde-material-you-colors";
+-  version = "2.0.2";
++  version = "2.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "luisbocanegra";
+     repo = "kde-material-you-colors";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fvDWBcXCIviCXMlLFPowJttNmpX1JO1OZsnSPyNhLv8=";
++    hash = "sha256-sN7u3jePevJnTHhQL6eAYKU2AD2QNW7VYuEHLN5RsK8=";
+   };
+ 
+   build-system = [ setuptools ];
