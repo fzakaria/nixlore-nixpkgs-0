@@ -1,17 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins.fish-scripting: init at 0-unstable-2024-09-19
-Date: Wed, 22 Apr 2026 21:54:32 +0000
-Message-ID: <512482.r4158149362@nixpkgs.nixlore.dev>
-In-Reply-To: <512482@nixpkgs.nixlore.dev>
-References: <512482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/50] various: remove duplicated `v` prefix in changelog url
+Date: Wed, 22 Apr 2026 21:55:04 +0000
+Message-ID: <512551.c4300206868@nixpkgs.nixlore.dev>
+In-Reply-To: <512551@nixpkgs.nixlore.dev>
+References: <512551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512482#pullrequestreview-4158149362
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512551#issuecomment-4300206868
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dtomvan <dtomvan@users.noreply.github.com>
+`https://https://` :eyes:
