@@ -1,15 +1,15 @@
-From: "nicolas-guichard" <nicolas-guichard@users.noreply.github.com>
+From: "staslyakhov" <staslyakhov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] livegrep: init at 0-unstable-2026-01-06
-Date: Tue, 21 Apr 2026 16:27:05 +0000
-Message-ID: <510423.c4290166550@nixpkgs.nixlore.dev>
-In-Reply-To: <510423@nixpkgs.nixlore.dev>
-References: <510423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipsec1,chipsec: archive chipsec1; chipsec 1.13.20 -> 2.0.2
+Date: Wed, 22 Apr 2026 03:13:44 +0000
+Message-ID: <510210.closed.1776827624@nixpkgs.nixlore.dev>
+In-Reply-To: <510210@nixpkgs.nixlore.dev>
+References: <510210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510423#issuecomment-4290166550
-X-GitHub-Login: nicolas-guichard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510210
+X-GitHub-Login: staslyakhov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I split the `buildBazelPackage` changes to https://github.com/NixOS/nixpkgs/pull/512134, marking this one as draft until it lands.
+Closed without merging.
