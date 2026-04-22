@@ -1,17 +1,18 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lexbor: 2.6.0-unstable-2025-11-24 -> 2.7.0; python3Packages.selectolax: 0.4.6 -> 0.4.7
-Date: Wed, 22 Apr 2026 14:33:47 +0000
-Message-ID: <504769.c4297137713@nixpkgs.nixlore.dev>
-In-Reply-To: <504769@nixpkgs.nixlore.dev>
-References: <504769@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Wed, 22 Apr 2026 16:30:37 +0000
+Message-ID: <504935.c4298037716@nixpkgs.nixlore.dev>
+In-Reply-To: <504935@nixpkgs.nixlore.dev>
+References: <504935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504769#issuecomment-4297137713
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504935#issuecomment-4298037716
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know what it is, but the maintainer (me) would appreciate at least a ping, ideally a review request when the packages I maintain are being touched. I guess other maintainers would also appreciate this. 
+Tcl: I'd like to get these improvements merged before branch-off:
 
-FYI: I already had a pull request for this open but apparently no one cared ...
+* #508586
+* #512443
