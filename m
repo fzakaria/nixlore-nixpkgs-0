@@ -1,21 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins.fish-scripting: init at 0-unstable-2024-09-19
-Date: Wed, 22 Apr 2026 20:00:07 +0000
-Message-ID: <512482.c4299511867@nixpkgs.nixlore.dev>
-In-Reply-To: <512482@nixpkgs.nixlore.dev>
-References: <512482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teip: 2.3.2 -> 2.3.3
+Date: Wed, 22 Apr 2026 20:00:42 +0000
+Message-ID: <512487.merged.1776888042@nixpkgs.nixlore.dev>
+In-Reply-To: <512487@nixpkgs.nixlore.dev>
+References: <512487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512482#issuecomment-4299511867
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512487
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay yeah... well it isn't up to me whether this package gets accepted or not, but up to a committer. So disregarding that: you squash the commits into 2:
-```
-maintainers: add ui-1
-fishPlugins.fish-scripting: init at 0-unstable-2024-09-19
-```
-
-and rename the PR title to that last message. Then it'd LGTM :p
+Merged into master as 9f96fe2ff140cddc7d49aa944e2e4cbe3f4b3023.
