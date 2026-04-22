@@ -1,31 +1,31 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/50] python313Packages.yaxmldiff: fix changelog
-Date: Wed, 22 Apr 2026 21:49:33 +0000
-Message-ID: <512551.patch.01e3a52cb13f@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/50] statping-ng: fix changelog
+Date: Wed, 22 Apr 2026 21:49:34 +0000
+Message-ID: <512551.patch.0c3d37050da6@nixpkgs.nixlore.dev>
 In-Reply-To: <512551@nixpkgs.nixlore.dev>
 References: <512551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512551/commits/01e3a52cb13f7cfec9c58c5274040aa38a7d38e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512551/commits/0c3d37050da685cd7be51980d7b4747c9a652b5c
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yaxmldiff/default.nix | 2 +-
+ pkgs/by-name/st/statping-ng/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/yaxmldiff/default.nix b/pkgs/development/python-modules/yaxmldiff/default.nix
-index 5ffae301df62..a321c78e15d6 100644
---- a/pkgs/development/python-modules/yaxmldiff/default.nix
-+++ b/pkgs/development/python-modules/yaxmldiff/default.nix
-@@ -34,7 +34,7 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/by-name/st/statping-ng/package.nix b/pkgs/by-name/st/statping-ng/package.nix
+index 589ed1c9f6d1..c132dcf640d8 100644
+--- a/pkgs/by-name/st/statping-ng/package.nix
++++ b/pkgs/by-name/st/statping-ng/package.nix
+@@ -93,7 +93,7 @@ buildGoModule rec {
    meta = {
-     description = "Yet Another XML Differ";
-     homepage = "https://github.com/latk/yaxmldiff.py";
--    changelog = "https://https://github.com/latk/yaxmldiff.py/blob/v${finalAttrs.src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/latk/yaxmldiff.py/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ sigmanificient ];
-   };
+     description = "Status Page for monitoring your websites and applications with beautiful graphs, analytics, and plugins";
+     homepage = "https://github.com/statping-ng/statping-ng";
+-    changelog = "https://github.com/statping-ng/statping-ng/releases/tag/v${src.tag}";
++    changelog = "https://github.com/statping-ng/statping-ng/releases/tag/${src.tag}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [
+       FKouhai
