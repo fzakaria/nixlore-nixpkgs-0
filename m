@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memogram: 0.4.2 -> 0.5.0
-Date: Wed, 22 Apr 2026 18:03:59 +0000
-Message-ID: <512322.merged.1776881039@nixpkgs.nixlore.dev>
-In-Reply-To: <512322@nixpkgs.nixlore.dev>
-References: <512322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmk-udev-rules: 0.27.13 -> 0.1.20
+Date: Wed, 22 Apr 2026 18:04:20 +0000
+Message-ID: <512473.c4298790429@nixpkgs.nixlore.dev>
+In-Reply-To: <512473@nixpkgs.nixlore.dev>
+References: <512473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512322
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512473#issuecomment-4298790429
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad34fbf74ea18b6d60050d38033bf43fce475e1e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512473`
+Commit: `b15920b42f9a6b88e9feb307af2173f60f1b1a70`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qmk-udev-rules
