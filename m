@@ -1,15 +1,29 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] corepack: 0.34.6 -> 0.34.7
-Date: Wed, 22 Apr 2026 18:49:26 +0000
-Message-ID: <512286.merged.1776883766@nixpkgs.nixlore.dev>
-In-Reply-To: <512286@nixpkgs.nixlore.dev>
-References: <512286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.0
+Date: Wed, 22 Apr 2026 18:49:32 +0000
+Message-ID: <512341.c4299096364@nixpkgs.nixlore.dev>
+In-Reply-To: <512341@nixpkgs.nixlore.dev>
+References: <512341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512286
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512341#issuecomment-4299096364
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec8f2e36e974cc60254900fd09f4be491b40f590.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512341`
+Commit: `00b84fd139970c0303436a461a9bc27e584407ae`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- stalwart
+- stalwart-cli
+- stalwart-enterprise
