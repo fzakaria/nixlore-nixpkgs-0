@@ -1,48 +1,41 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbomnix: fix JSON issue with recent nix
-Date: Wed, 22 Apr 2026 21:43:20 +0000
-Message-ID: <512547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbomnix: fix JSON issue with recent nix
+Date: Wed, 22 Apr 2026 21:43:21 +0000
+Message-ID: <512547.patch.bb7c7273641d@nixpkgs.nixlore.dev>
+In-Reply-To: <512547@nixpkgs.nixlore.dev>
+References: <512547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512547/commits/bb7c7273641dabcbf3f5939bb871dd74832e15f8
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sbomnix is incompatible with recent nix versions, see https://github.com/tiiuae/sbomnix/issues/267
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512547
-base-commit: dfaa40e6a4455ff09bb1c9e0f59a5b6b161ea334
+ pkgs/by-name/sb/sbomnix/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/sb/sbomnix/package.nix b/pkgs/by-name/sb/sbomnix/package.nix
+index 74b432f452cf..b5144204eb48 100644
+--- a/pkgs/by-name/sb/sbomnix/package.nix
++++ b/pkgs/by-name/sb/sbomnix/package.nix
+@@ -4,6 +4,7 @@
+   git,
+   grype,
+   nix,
++  nixVersions,
+   nix-visualize,
+   python3,
+   vulnix,
+@@ -30,7 +31,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     "--prefix PATH : ${
+       lib.makeBinPath [
+         git
+-        nix
++        # nix
++        # TODO: remove once sbomnix support new JSON format: https://github.com/tiiuae/sbomnix/issues/267
++        nixVersions.nix_2_31
+         python3.pkgs.graphviz
+         nix-visualize
+         vulnix
