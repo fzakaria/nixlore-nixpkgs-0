@@ -1,43 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BlueDrink9" <BlueDrink9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firebase-tools: 15.14.0 -> 15.15.0
-Date: Wed, 22 Apr 2026 00:18:27 +0000
-Message-ID: <512225.patch.b492fa6e4248@nixpkgs.nixlore.dev>
-In-Reply-To: <512225@nixpkgs.nixlore.dev>
-References: <512225@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Backport_to_Stable:_mesa_25.2.6_=E2=86=92_25.3.6?=
+Date: Wed, 22 Apr 2026 00:21:37 +0000
+Message-ID: <512226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512225/commits/b492fa6e4248758c303d05ed9c642f10e1cb61a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512226
+X-GitHub-Login: BlueDrink9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firebase-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Package name
 
-diff --git a/pkgs/by-name/fi/firebase-tools/package.nix b/pkgs/by-name/fi/firebase-tools/package.nix
-index 819485de8af4..9d861588f074 100644
---- a/pkgs/by-name/fi/firebase-tools/package.nix
-+++ b/pkgs/by-name/fi/firebase-tools/package.nix
-@@ -11,17 +11,17 @@
- 
- buildNpmPackage rec {
-   pname = "firebase-tools";
--  version = "15.14.0";
-+  version = "15.15.0";
-   nodejs = nodejs_22;
- 
-   src = fetchFromGitHub {
-     owner = "firebase";
-     repo = "firebase-tools";
-     tag = "v${version}";
--    hash = "sha256-0jkeO8S47kxxnBLwaaeoc5QJobZpZjTR85kgkCZyIiQ=";
-+    hash = "sha256-lY52YRT+DIV8DTIEtquRuB6Q6TY0mi4I4+E+o1usQrM=";
-   };
- 
--  npmDepsHash = "sha256-T2tB+kOYYdt048Y6ONrRDWUd4OLJGdOd59LdNIhVLMQ=";
-+  npmDepsHash = "sha256-7XYgjoKEHXi26utNECCjqaDXoWYcyblt7rGgklWbmX8=";
- 
-   # No more package-lock.json in upstream src
-   postPatch = ''
+mesa
+
+### Version in unstable
+
+26.0.5
+
+### Version in stable
+
+25.2.6
+
+### Reasoning for backport
+
+Bugfixes that affect plasmashell, blender and probably other graphical applications. Note the request is not for the latest unstable mesa, but for this one:
+
+https://github.com/NixOS/nixpkgs/pull/487870/changes
+
+### Notify maintainers
+
+
+@K900 @vcunat 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+port+to+stable%22+).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/512226
