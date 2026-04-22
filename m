@@ -1,54 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.nbconvert: use upstream's style.css
+Subject: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 147.0.7727.101 -> 147.0.7727.116
 Date: Wed, 22 Apr 2026 21:42:37 +0000
-Message-ID: <512543.patch.814e47066891@nixpkgs.nixlore.dev>
-In-Reply-To: <512543@nixpkgs.nixlore.dev>
-References: <512543@nixpkgs.nixlore.dev>
+Message-ID: <512544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512543/commits/814e47066891f8e36978709a954de359cf7770df
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512544
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jupyter/nbconvert/issues/1896 has been fixed
----
- pkgs/development/python-modules/nbconvert/default.nix | 11 -----------
- 1 file changed, 11 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #512492.
 
-diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
-index acae7431277d..529fc3193fcd 100644
---- a/pkgs/development/python-modules/nbconvert/default.nix
-+++ b/pkgs/development/python-modules/nbconvert/default.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  fetchurl,
-   buildPythonPackage,
-   fetchPypi,
-   hatchling,
-@@ -23,13 +22,6 @@
-   pytestCheckHook,
- }:
- 
--let
--  # see https://github.com/jupyter/nbconvert/issues/1896
--  style-css = fetchurl {
--    url = "https://cdn.jupyter.org/notebook/5.4.0/style/style.min.css";
--    hash = "sha256-WGWmCfRDewRkvBIc1We2GQdOVAoFFaO4LyIvdk61HgE=";
--  };
--in
- buildPythonPackage rec {
-   pname = "nbconvert";
-   version = "7.17.1";
-@@ -46,9 +38,6 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteAllInPlace ./nbconvert/exporters/templateexporter.py
--
--    mkdir -p share/templates/classic/static
--    cp ${style-css} share/templates/classic/static/style.css
-   '';
- 
-   build-system = [ hatchling ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512544
+base-commit: 3e33dad99b6b2fe7189f8b129fd987637d3c1c4c
