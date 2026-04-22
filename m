@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddev: 1.25.1 -> 1.25.2
-Date: Wed, 22 Apr 2026 12:36:21 +0000
-Message-ID: <512369.patch.53580a05545c@nixpkgs.nixlore.dev>
-In-Reply-To: <512369@nixpkgs.nixlore.dev>
-References: <512369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dioxus-cli: 0.7.5 -> 0.7.6
+Date: Wed, 22 Apr 2026 12:38:34 +0000
+Message-ID: <512370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512369/commits/53580a05545c1773f429657a991bb2fb80c39ab1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512370
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddev/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Should be the last v0.7 release:
 
-diff --git a/pkgs/by-name/dd/ddev/package.nix b/pkgs/by-name/dd/ddev/package.nix
-index 865b4fb33021..36ffba5f1a09 100644
---- a/pkgs/by-name/dd/ddev/package.nix
-+++ b/pkgs/by-name/dd/ddev/package.nix
-@@ -20,13 +20,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "ddev";
--  version = "1.25.1";
-+  version = "1.25.2";
- 
-   src = fetchFromGitHub {
-     owner = "ddev";
-     repo = "ddev";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-kHGGUFX/xlmQsYxKPxSuRJHk2na9gU1Kd2jhNclAp5s=";
-+    hash = "sha256-JcZTKGjYTvrUT6IAKfVJsJj3e4Q60uiIdK3Y9GzeIVw=";
-   };
- 
-   postPatch = ''
+https://github.com/DioxusLabs/dioxus/releases/tag/v0.7.6
+
+One new feature is shell completion support.
+
+Will need https://github.com/NixOS/nixpkgs/pull/512371 to be backported first.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512370
+base-commit: 1575b0d62bdf6199fca4435d91f67150af598fe4
