@@ -1,63 +1,22 @@
-From: "vokin" <blud@chud.com>
+From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pesde: init at 0.7.3
-Date: Wed, 22 Apr 2026 07:23:58 +0000
-Message-ID: <512280.patch.1021584703a5@nixpkgs.nixlore.dev>
-In-Reply-To: <512280@nixpkgs.nixlore.dev>
-References: <512280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: expanded error message when no options defined
+Date: Wed, 22 Apr 2026 07:24:23 +0000
+Message-ID: <512256.rc3122231687@nixpkgs.nixlore.dev>
+In-Reply-To: <512256.rc3122152468@nixpkgs.nixlore.dev>
+References: <512256@nixpkgs.nixlore.dev> <512256.rc3122152468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512280/commits/1021584703a5f6231b0d2a9eb0eac6214f031773
-X-GitHub-Login: vokinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512256#discussion_r3122231687
+X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/pesde/package.nix | 38 +++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/pe/pesde/package.nix
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -361,6 +361,8 @@ let
+>                  ${baseMsg}
+>  
+>                  It seems as if you're trying to declare an option by placing it into `config' rather than `options'!
+> +                You may also be trying to define a configs value without declaring its option, or importing a module that does so.
 
-diff --git a/pkgs/by-name/pe/pesde/package.nix b/pkgs/by-name/pe/pesde/package.nix
-new file mode 100644
-index 000000000000..8a40ec39b732
---- /dev/null
-+++ b/pkgs/by-name/pe/pesde/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
-+  dbus,
-+}:
-+
-+rustPlatform.buildRustPackage {
-+  pname = "pesde";
-+  version = "0.7.3";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pesde-pkg";
-+    repo = "pesde";
-+    rev = "e57b4c2db9eaf295c8af998212f427ea039ed46e";
-+    hash = "sha256-+8SneWw3UQwXg1IV1zn0OM1ySAJpcvMqyoQd7eYAarE=";
-+  };
-+
-+  cargoHash = "sha256-1k7bmH4ocF9JK15C7YonCmwDKVh639Nropuzm62roDA=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [
-+    openssl
-+    dbus
-+  ];
-+  buildFeatures = [ "bin" ];
-+
-+  meta = {
-+    description = "Package manager for the Luau programming language, supporting multiple runtimes including Roblox and Lune.";
-+    homepage = "https://github.com/pesde-pkg/pesde";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ vokinn ];
-+    mainProgram = "pesde";
-+  };
-+}
+I made a formatting fix and a minor addition.
