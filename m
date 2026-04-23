@@ -1,78 +1,92 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bitwarden-cli: raising awareness of 2026.4.0 compromise (not in nixpkgs)
-Date: Thu, 23 Apr 2026 14:56:45 +0000
-Message-ID: <512804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-httpd: 0.24.0 -> 0.25.0
+Date: Thu, 23 Apr 2026 14:56:51 +0000
+Message-ID: <512795.c4305446434@nixpkgs.nixlore.dev>
+In-Reply-To: <512795@nixpkgs.nixlore.dev>
+References: <512795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512804
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512795#issuecomment-4305446434
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 512795 -a radicle-httpd.tests`
+Commit: [`1963376e688115a5564d09a1ac2f605274f4b0a5`](https://github.com/NixOS/nixpkgs/commit/1963376e688115a5564d09a1ac2f605274f4b0a5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1963376e688115a5564d09a1ac2f605274f4b0a5..pull/512795/head))
+Merge: [`7cd04dfe5ddfc6961a0406b5e95c5aab84c00357`](https://github.com/NixOS/nixpkgs/commit/7cd04dfe5ddfc6961a0406b5e95c5aab84c00357)
 
-Hello,
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/24841199727
 
-I'm opening this issue just to raise awareness of the `2026.4.0` release of `@bitwarden/cli` which was compromised.
+Download packages from cache:
 
-https://socket.dev/npm/package/@bitwarden/cli/overview/2026.4.0
-
-From looking at current master and a blame I can see we're on `2026.3.0` and haven't updated past that or reverted back from `2026.4.0` to `2026.3.0` which is great.
-
-I've not found an update PR to comment on and `2026.4.0` appears to have been removed with `2026.4.1` just being raised in the last 10 mins (a re-release of `2026.3.0` just to get people moved off any bad `2026.4.0` release) we should only see updates go to that safe version.
-
-### Steps to reproduce
-
-None
-
-### Expected behaviour
-
-None
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-512795-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/g2ca6jj4bnza8616m6j1fbj77sz7hcwi-radicle-explorer-0.25.0 \
+  /nix/store/gq4iyaaij7f4w6p1vgpvzrvh1qcaq05p-radicle-httpd-0.25.0 \
+  /nix/store/fxa4z1dpvvx8ard74zy14gr835q76x0b-vm-test-run-radicle
 ```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-512795-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/ay4zrnkqjy6abwjnryb2xdqp3ga55i0g-radicle-explorer-0.25.0 \
+  /nix/store/c7qvd53bkwsl4zlv8m82il0jr8h4jz3j-radicle-httpd-0.25.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-512795-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/g569mbhprdmmq432aphy8fvixdsfmvr9-radicle-explorer-0.25.0 \
+  /nix/store/dxgvhvsf7cbaz5qyzpkbrsn6169ykwdl-radicle-httpd-0.25.0
+```
+---
+### `x86_64-linux`
 
-### Additional context
+  :white_check_mark: 3 packages built:
 
-_No response_
-
-### System metadata
-
-None
-
-### Notify maintainers
-
-@xiaoxiangmoe @dotlambda
+- radicle-explorer
+- radicle-httpd
+- radicle-httpd.tests.radicle
 
 ---
+### `aarch64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 2 packages built:
 
+- radicle-explorer
+- radicle-httpd
 
-### I assert that this issue is relevant for Nixpkgs
+  :grey_question: 1 package not supported by the current system:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- radicle-httpd.tests.radicle
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/512804
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- radicle-explorer
+- radicle-httpd
+
+  :grey_question: 1 package not supported by the current system:
+
+- radicle-httpd.tests.radicle
