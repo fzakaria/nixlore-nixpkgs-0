@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Insufficient input validation of internal webserver
-Date: Thu, 23 Apr 2026 17:58:58 +0000
-Message-ID: <512722.closed.1776967138@nixpkgs.nixlore.dev>
-In-Reply-To: <512722@nixpkgs.nixlore.dev>
-References: <512722@nixpkgs.nixlore.dev>
+Date: Thu, 23 Apr 2026 17:59:00 +0000
+Message-ID: <512721.closed.1776967140@nixpkgs.nixlore.dev>
+In-Reply-To: <512721@nixpkgs.nixlore.dev>
+References: <512721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512721
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
