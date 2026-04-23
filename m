@@ -1,52 +1,30 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] folly: disable flaky AsyncFileWriter.discard test
-Date: Thu, 23 Apr 2026 14:54:26 +0000
-Message-ID: <512802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] folly: disable flaky AsyncFileWriter.discard test
+Date: Thu, 23 Apr 2026 14:54:27 +0000
+Message-ID: <512802.patch.47856f732338@nixpkgs.nixlore.dev>
+In-Reply-To: <512802@nixpkgs.nixlore.dev>
+References: <512802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512802/commits/47856f732338aef177fe58b9487ed7d4c54ce2e7
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #512186
-
-[![](https://hydra-banner.harinn.dev/build/326608210)](https://hydra.nixos.org/build/326608210)
-
-Not reproduced locally; based on Hydra's log.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512802
-base-commit: 4f6ef08cb5df6ba454e0fd582f40500b9e9577ed
+ pkgs/by-name/fo/folly/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
+index 9a956c41eeb0..61654fc99c7b 100644
+--- a/pkgs/by-name/fo/folly/package.nix
++++ b/pkgs/by-name/fo/folly/package.nix
+@@ -174,6 +174,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "singleton_thread_local_test.SingletonThreadLocalDeathTest.Overload"
+ 
+     # very strict timing constraints, will fail under load
++    "logging_async_file_writer_test.AsyncFileWriter.discard"
+     "io_async_hh_wheel_timer_test.HHWheelTimerTest.CancelTimeout"
+     "io_async_hh_wheel_timer_test.HHWheelTimerTest.DefaultTimeout"
+     "io_async_hh_wheel_timer_test.HHWheelTimerTest.DeleteWheelInTimeout"
