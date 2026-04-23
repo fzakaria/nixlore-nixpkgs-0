@@ -1,15 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.beets: 2.9.0 -> 2.10.0
-Date: Thu, 23 Apr 2026 07:20:44 +0000
-Message-ID: <511663.merged.1776928844@nixpkgs.nixlore.dev>
-In-Reply-To: <511663@nixpkgs.nixlore.dev>
-References: <511663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitcoin: 30.2 -> 31.0
+Date: Thu, 23 Apr 2026 07:27:56 +0000
+Message-ID: <511775.c4302486867@nixpkgs.nixlore.dev>
+In-Reply-To: <511775@nixpkgs.nixlore.dev>
+References: <511775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511663
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511775#issuecomment-4302486867
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b1259fa2fa288fce6285b2933d035aa787a4bd8.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-511775-to-release-25.11 origin/release-25.11
+cd .worktree/backport-511775-to-release-25.11
+git switch --create backport-511775-to-release-25.11
+git cherry-pick -x 193e6decd7a92dcf3a880f7bb9fcde8d45e36202 8a06b6413e7480ca9d79dca3439ab3632e102614
+```
