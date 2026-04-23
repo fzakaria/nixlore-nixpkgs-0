@@ -1,15 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/44] darwin.sourceRelease: 14.4/15.4/15.6 -> 26.3
-Date: Wed, 22 Apr 2026 22:33:52 +0000
-Message-ID: <511211.c4300368626@nixpkgs.nixlore.dev>
-In-Reply-To: <511211@nixpkgs.nixlore.dev>
-References: <511211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workmux: init at 0.1.184
+Date: Thu, 23 Apr 2026 02:41:43 +0000
+Message-ID: <511317.rc3128023323@nixpkgs.nixlore.dev>
+In-Reply-To: <511317.patch.5f304eaa0ebb@nixpkgs.nixlore.dev>
+References: <511317@nixpkgs.nixlore.dev> <511317.patch.5f304eaa0ebb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211#issuecomment-4300368626
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511317#discussion_r3128023323
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased on staging to resolve the conflict created by https://github.com/NixOS/nixpkgs/pull/512356.
+> diff --git a/pkgs/by-name/wo/workmux/package.nix b/pkgs/by-name/wo/workmux/package.nix
+
+you could replace this with `writableTmpDirAsHomeHook`
