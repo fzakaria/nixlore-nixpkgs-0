@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] do-agent: 3.18.10 -> 3.18.12
-Date: Thu, 23 Apr 2026 21:00:47 +0000
-Message-ID: <512765.merged.1776978047@nixpkgs.nixlore.dev>
-In-Reply-To: <512765@nixpkgs.nixlore.dev>
-References: <512765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-view-secret: 0.15.1 -> 0.16.0
+Date: Thu, 23 Apr 2026 21:01:58 +0000
+Message-ID: <512668.merged.1776978118@nixpkgs.nixlore.dev>
+In-Reply-To: <512668@nixpkgs.nixlore.dev>
+References: <512668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512668
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7596bc577fa27c93b662acf72b25ca7b012cc593.
+Merged into master as 8ecc08804f925c3bc80882073b16e188849bf0f2.
