@@ -1,95 +1,100 @@
 From: "Lucas Ransan" <lucas@ransan.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.quickjs-ng: init at 0.13.0.1
-Date: Thu, 23 Apr 2026 12:36:30 +0000
-Message-ID: <512760.patch.3071f501404e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] px: init at 0.11.0
+Date: Thu, 23 Apr 2026 12:36:31 +0000
+Message-ID: <512760.patch.bfbcb5d62a65@nixpkgs.nixlore.dev>
 In-Reply-To: <512760@nixpkgs.nixlore.dev>
 References: <512760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512760/commits/3071f501404e3cecbce209b4e0218c291a425096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512760/commits/bfbcb5d62a65900365bf1dc4f8abf62915068814
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/quickjs-ng/default.nix     | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/quickjs-ng/default.nix
+ pkgs/by-name/px/px/package.nix | 75 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/px/px/package.nix
 
-diff --git a/pkgs/development/python-modules/quickjs-ng/default.nix b/pkgs/development/python-modules/quickjs-ng/default.nix
+diff --git a/pkgs/by-name/px/px/package.nix b/pkgs/by-name/px/px/package.nix
 new file mode 100644
-index 000000000000..ba2c451158ae
+index 000000000000..5532b90a476c
 --- /dev/null
-+++ b/pkgs/development/python-modules/quickjs-ng/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/by-name/px/px/package.nix
+@@ -0,0 +1,75 @@
 +{
 +  lib,
-+  stdenv,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  setuptools,
-+  pytestCheckHook,
++  writableTmpDirAsHomeHook,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "quickjs-ng";
-+  version = "0.13.0.1";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "px";
++  version = "0.11.0";
 +  pyproject = true;
 +
-+  # Pypi version broken, missing upstream-quickjs files
++  __structuredAttrs = true;
++
 +  src = fetchFromGitHub {
 +    owner = "genotrance";
-+    repo = "quickjs-ng";
++    repo = "px";
 +    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-PdPQRnU+v+wdzhSL3JBuuEW8ihEMnKZJYzPQs5cHyS8=";
++    hash = "sha256-Iv2B21XMrvDba4XaaD0B7g4wDfDIfKwRuWBpo1RyH1k=";
 +  };
 +
-+  build-system = [
++  build-system = with python3Packages; [
 +    setuptools
 +  ];
 +
-+  buildInputs = [
-+    stdenv
++  dependencies = with python3Packages; [
++    h11
++    keyring
++    keyrings-alt
++    netaddr
++    psutil
++    pymcurl
++    pyspnego
++    python-dotenv
++    quickjs-ng
 +  ];
 +
-+  nativeCheckInputs = [
++  nativeCheckInputs = with python3Packages; [
++    writableTmpDirAsHomeHook
 +    pytestCheckHook
++    pytest-xdist
++    pytest-httpbin
 +  ];
 +
-+  pythonImportsCheck = [
-+    "quickjs"
-+  ];
++  # Makes tests fail in all sorts of ways
++  dontUsePytestXdist = true;
++
++  preCheck = ''
++    export PXBIN=$out/bin/px
++    substituteInPlace tests/helpers.py tests/test_network.py \
++      --replace-fail 'cmd = f"px' "cmd = f\"$out/bin/px"
++  '';
 +
 +  meta = {
-+    description = "Thin Python wrapper of quickjs-ng";
++    description = "HTTP proxy server to automatically authenticate through an NTLM proxy";
 +    longDescription = ''
-+      Python wrapper around [quickjs-ng](https://github.com/quickjs-ng/quickjs),
-+      the actively maintained fork of the
-+      [QuickJS](https://bellard.org/quickjs/) JavaScript engine.
++      An HTTP(s) proxy server that allows applications to authenticate
++      through an NTLM or Kerberos proxy server, typically used in
++      corporate deployments, without having to deal with the actual
++      handshake. Px leverages Windows SSPI or single sign-on and
++      automatically authenticates using the currently logged in
++      Windows user account. It is also possible to run Px on Windows,
++      Linux and MacOS without single sign-on by configuring the
++      domain, username and password to authenticate with.
 +
-+      Drop-in replacement for the archived
-+      [quickjs](https://github.com/PetterS/quickjs) package —
-+      `import quickjs` works unchanged.
++      Px uses libcurl and supports all the authentication mechanisms
++      supported by [libcurl](https://curl.se/libcurl/c/CURLOPT_HTTPAUTH.html).
 +    '';
-+    homepage = "https://github.com/genotrance/quickjs-ng";
++    mainProgram = "px";
++    homepage = "https://github.com/genotrance/px";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ luc65r ];
 +    platforms = lib.platforms.all;
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1b2490a2b9c6..3d49281a2de2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16685,6 +16685,8 @@ self: super: with self; {
- 
-   quickjs = callPackage ../development/python-modules/quickjs { };
- 
-+  quickjs-ng = callPackage ../development/python-modules/quickjs-ng { };
-+
-   quil = callPackage ../development/python-modules/quil { };
- 
-   quixote = callPackage ../development/python-modules/quixote { };
