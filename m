@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dudeofawesome" <dudeofawesome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goreleaser: 2.15.2 -> 2.15.4
-Date: Thu, 23 Apr 2026 22:43:22 +0000
-Message-ID: <512938.patch.a9e1a0c81e8b@nixpkgs.nixlore.dev>
-In-Reply-To: <512938@nixpkgs.nixlore.dev>
-References: <512938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes-mcp-server: init at 0.0.60
+Date: Thu, 23 Apr 2026 22:44:01 +0000
+Message-ID: <512939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512938/commits/a9e1a0c81e8b1b439ef53361b0e9fc30555a2a63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512939
+X-GitHub-Login: dudeofawesome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goreleaser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adds `kubernetes-mcp-server`, a Go-based Model Context Protocol (MCP) server for Kubernetes and OpenShift.
 
-diff --git a/pkgs/by-name/go/goreleaser/package.nix b/pkgs/by-name/go/goreleaser/package.nix
-index c42e60715a49..d520eaedfb4e 100644
---- a/pkgs/by-name/go/goreleaser/package.nix
-+++ b/pkgs/by-name/go/goreleaser/package.nix
-@@ -10,16 +10,16 @@
- }:
- buildGo126Module (finalAttrs: {
-   pname = "goreleaser";
--  version = "2.15.2";
-+  version = "2.15.4";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = "goreleaser";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-oRKOgqj5TKoD+BygDNjEc4vEN88WoTLAPJVxDfjWMPs=";
-+    hash = "sha256-KpOttfnlVB+4YHg/SHqJHjQtK7DDO2yh6WH1kQFe/tE=";
-   };
- 
--  vendorHash = "sha256-u0xZpajnTlGi8i/LfJ9JVHOKFs2SUA6RSrR4MlRhZv4=";
-+  vendorHash = "sha256-I4y+0yT6/SFvJbJTByHn/EPQ3rNzpUEb4/7gtF+i80o=";
- 
-   ldflags = [
-     "-s"
+Upstream: https://github.com/containers/kubernetes-mcp-server
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+Additional verification:
+- `nix-build -A kubernetes-mcp-server`
+- Upstream Go tests ran successfully during `checkPhase`.
+- `./result/bin/kubernetes-mcp-server --help`
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512939
+base-commit: 09dc97cb0ac7efa0006516ba1394c202dc5c7c70
