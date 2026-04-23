@@ -1,38 +1,29 @@
-From: "Jack Rosenberg" <mail@jackr.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pangolin-cli: 0.6.0 -> 0.6.1
-Date: Thu, 23 Apr 2026 09:02:34 +0000
-Message-ID: <512686.patch.e3948855a8bd@nixpkgs.nixlore.dev>
-In-Reply-To: <512686@nixpkgs.nixlore.dev>
-References: <512686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcodegen: fix changelog
+Date: Thu, 23 Apr 2026 09:04:37 +0000
+Message-ID: <512592.c4303124762@nixpkgs.nixlore.dev>
+In-Reply-To: <512592@nixpkgs.nixlore.dev>
+References: <512592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512686/commits/e3948855a8bdece737d709cdfeeb642df322b6a3
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512592#issuecomment-4303124762
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pangolin-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Samasaur1 wants to merge this PR.
 
-diff --git a/pkgs/by-name/pa/pangolin-cli/package.nix b/pkgs/by-name/pa/pangolin-cli/package.nix
-index 3671e2371131..e9e533f00a1a 100644
---- a/pkgs/by-name/pa/pangolin-cli/package.nix
-+++ b/pkgs/by-name/pa/pangolin-cli/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pangolin-cli";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "fosrl";
-     repo = "cli";
-     tag = finalAttrs.version;
--    hash = "sha256-9uQLCSH7LLl8I/LgsgTo6w808iwmH1FF0GYNn5xyVuc=";
-+    hash = "sha256-WKwoQIE3ibIJKiEGM8kWJ/7O+HjSyRJkLF1qyaVshOE=";
-   };
- 
-   ldflags = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Samasaur1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Samasaur1 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
