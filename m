@@ -1,19 +1,30 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ibm-plex: use installFonts hook
-Date: Thu, 23 Apr 2026 13:34:43 +0000
-Message-ID: <512780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ibm-plex: add ners as maintainer
+Date: Thu, 23 Apr 2026 13:34:44 +0000
+Message-ID: <512780.patch.4cf561b5d3e0@nixpkgs.nixlore.dev>
+In-Reply-To: <512780@nixpkgs.nixlore.dev>
+References: <512780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512780/commits/4cf561b5d3e076fcfe4f0420d1aad723bf8e7cc5
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous iteration of the package only installed the OTF files, and was not explicit about whether they were hinted, unhinted, or split.
-
-This new version emits all the supported font types, as well as explicitly removes hinted, unhinted, and split files, as they have colliding names. `installFonts` helpfully errors out when colliding names are detected.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512780
-base-commit: c7d8e00b1a6b905113c51bf1aba32f847ef5a097
+ pkgs/by-name/ib/ibm-plex/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ib/ibm-plex/package.nix b/pkgs/by-name/ib/ibm-plex/package.nix
+index b1f48169c21d..92c0f3c5355e 100644
+--- a/pkgs/by-name/ib/ibm-plex/package.nix
++++ b/pkgs/by-name/ib/ibm-plex/package.nix
+@@ -44,6 +44,7 @@ stdenvNoCC.mkDerivation {
+     license = lib.licenses.ofl;
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [
++      ners
+       romildo
+       ryanccn
+     ];
