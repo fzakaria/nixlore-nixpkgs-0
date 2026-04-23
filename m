@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.docformatter: 1.7.7 -> 1.7.8
-Date: Thu, 23 Apr 2026 21:19:05 +0000
-Message-ID: <512916.patch.ff92c65bc485@nixpkgs.nixlore.dev>
-In-Reply-To: <512916@nixpkgs.nixlore.dev>
-References: <512916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: set a custom User-Agent
+Date: Thu, 23 Apr 2026 21:19:13 +0000
+Message-ID: <512735.rc3133912525@nixpkgs.nixlore.dev>
+In-Reply-To: <512735.rc3131585992@nixpkgs.nixlore.dev>
+References: <512735@nixpkgs.nixlore.dev> <512735.rc3131585992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512916/commits/ff92c65bc485d8d43139154d5ba5f88bae70d65f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512735#discussion_r3133912525
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/docformatter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util-v2.py b/pkgs/build-support/rust/fetch-cargo-vendor-util-v2.py
+> @@ -0,0 +1,416 @@
+> +import functools
 
-diff --git a/pkgs/development/python-modules/docformatter/default.nix b/pkgs/development/python-modules/docformatter/default.nix
-index 8a912144d29f..8a1ab1cf8dab 100644
---- a/pkgs/development/python-modules/docformatter/default.nix
-+++ b/pkgs/development/python-modules/docformatter/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "docformatter";
--  version = "1.7.7";
-+  version = "1.7.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PyCQA";
-     repo = "docformatter";
-     tag = "v${version}";
--    hash = "sha256-eLjaHso1p/nD9K0E+HkeBbnCnvjZ1sdpfww9tzBh0TI=";
-+    hash = "sha256-Z1ZW5ljWRDnS2mlAmbQyAcE97nU+PrpKaP1aox3VQtQ=";
-   };
- 
-   patches = [ ./test-path.patch ];
+I think we shouldn’t hardcode this:
+
+> for completeness, the technically correct path for downloading crates is: load https://index.crates.io/config.json, look at the `dl` key in the JSON file, build the download URL via `{dl}/{name}/{version}/download`.
+
+Let’s perhaps stick to the minimal change for now to reduce risk on unstable and 25.11 and unblock crates.io amins ASAP, and follow up with further improvements on `staging`? (Also, please split the copy into a separate commit to the other changes so that the diff is readable directly.)
