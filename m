@@ -1,15 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] electron_{39,40,41}: updates
-Date: Thu, 23 Apr 2026 08:04:02 +0000
-Message-ID: <512513.c4302687433@nixpkgs.nixlore.dev>
-In-Reply-To: <512513@nixpkgs.nixlore.dev>
-References: <512513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmix: ensure build info pointing to dev outputs is removed
+Date: Thu, 23 Apr 2026 08:04:13 +0000
+Message-ID: <512074.rc3129245745@nixpkgs.nixlore.dev>
+In-Reply-To: <512074.rc3129028811@nixpkgs.nixlore.dev>
+References: <512074@nixpkgs.nixlore.dev> <512074.rc3129028811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512513#issuecomment-4302687433
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512074#discussion_r3129245745
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for taking care of the updates. Do we want to include https://github.com/electron/electron/releases/tag/v41.3.0 or do we leave it for the next round of updates?
+> diff --git a/pkgs/by-name/pm/pmix/package.nix b/pkgs/by-name/pm/pmix/package.nix
+> @@ -91,8 +91,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    # into the library. This clears all references to $dev/include.
+> +    # into the library. This clears all references to $dev/include
+> +    # and the dev inputs recorded from build depencies and gcc.
+>      remove-references-to -t "''${!outputDev}" $(readlink -f $out/lib/libpmix.so)
+> +    remove-references-to -t "${stdenv.cc}" $(readlink -f $out/lib/libpmix.so)
+> +    remove-references-to ${
+> +      lib.concatStringsSep " " (
+> +        map (x: "-t \"${x.dev}\"") (lib.filter (x: x ? dev) finalAttrs.buildInputs)
+
+I can look it up, but in general it records `configureFlags`.
