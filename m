@@ -1,13 +1,13 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.114 -> 2.1.118
-Date: Thu, 23 Apr 2026 06:21:08 +0000
-Message-ID: <512648.c4302153789@nixpkgs.nixlore.dev>
-In-Reply-To: <512648@nixpkgs.nixlore.dev>
-References: <512648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucblogo: 6.2.4 -> 6.2.5
+Date: Thu, 23 Apr 2026 06:22:11 +0000
+Message-ID: <512642.c4302159844@nixpkgs.nixlore.dev>
+In-Reply-To: <512642@nixpkgs.nixlore.dev>
+References: <512642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512648#issuecomment-4302153789
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512642#issuecomment-4302159844
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,52 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 512648`
-Commit: [`c4f76d68d4bc27d6555d7a1d2ba9c957a029211e`](https://github.com/NixOS/nixpkgs/commit/c4f76d68d4bc27d6555d7a1d2ba9c957a029211e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c4f76d68d4bc27d6555d7a1d2ba9c957a029211e..pull/512648/head))
-Merge: [`b0a4be2751e95734c874514f4ddf512477a3244d`](https://github.com/NixOS/nixpkgs/commit/b0a4be2751e95734c874514f4ddf512477a3244d)
+Command: `nixpkgs-review pr 512642`
+Commit: [`64b8e41f48aaee2ac3aebe607a2aeb346a757731`](https://github.com/NixOS/nixpkgs/commit/64b8e41f48aaee2ac3aebe607a2aeb346a757731) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64b8e41f48aaee2ac3aebe607a2aeb346a757731..pull/512642/head))
+Merge: [`8a006fdb4be759e6e9ee5fa4bd6b36f791d7ed8f`](https://github.com/NixOS/nixpkgs/commit/8a006fdb4be759e6e9ee5fa4bd6b36f791d7ed8f)
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/24819985076
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24819940231
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
-
-- vscode-extensions.anthropic.claude-code
-
   :white_check_mark: 1 package built:
 
-- claude-code
+- ucblogo
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
-
-- vscode-extensions.anthropic.claude-code
-
   :white_check_mark: 1 package built:
 
-- claude-code
+- ucblogo
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
-
-- vscode-extensions.anthropic.claude-code
-
   :white_check_mark: 1 package built:
 
-- claude-code
+- ucblogo
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
-
-- vscode-extensions.anthropic.claude-code
-
   :white_check_mark: 1 package built:
 
-- claude-code
+- ucblogo
