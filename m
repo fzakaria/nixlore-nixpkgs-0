@@ -1,70 +1,58 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python314Packages.audio-hotplug: init at 0.1.0
-Date: Thu, 23 Apr 2026 01:18:56 +0000
-Message-ID: <512613.patch.16dfcd3e0ffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python314Packages.pyfastnoiselite: init at 0.0.7
+Date: Thu, 23 Apr 2026 01:18:57 +0000
+Message-ID: <512613.patch.2db9058c303e@nixpkgs.nixlore.dev>
 In-Reply-To: <512613@nixpkgs.nixlore.dev>
 References: <512613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512613/commits/16dfcd3e0ffa89f8d7e41199e6bb22ab7f90a14b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512613/commits/2db9058c303e903e7f1b2a2af2903143729ae104
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/audio-hotplug/default.nix  | 49 +++++++++++++++++++
+ .../pyfastnoiselite/default.nix               | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/audio-hotplug/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyfastnoiselite/default.nix
 
-diff --git a/pkgs/development/python-modules/audio-hotplug/default.nix b/pkgs/development/python-modules/audio-hotplug/default.nix
+diff --git a/pkgs/development/python-modules/pyfastnoiselite/default.nix b/pkgs/development/python-modules/pyfastnoiselite/default.nix
 new file mode 100644
-index 000000000000..efe5a48a3659
+index 000000000000..04d49c62a0f6
 --- /dev/null
-+++ b/pkgs/development/python-modules/audio-hotplug/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/pyfastnoiselite/default.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  pyobjc-framework-CoreAudio,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  pyudev,
-+  stdenv,
-+  uv-build,
++  numpy,
++  setuptools,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "audio-hotplug";
-+  version = "0.1.0";
++  pname = "pyfastnoiselite";
++  version = "0.0.7";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "LedFx";
-+    repo = "audio-hotplug";
++    owner = "tizilogic";
++    repo = "PyFastNoiseLite";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Xq81AfJ5E8lAk1JohD7/RlEDVRrbi/ScX80nMiRd+dY=";
++    fetchSubmodules = true;
++    hash = "sha256-Dyi7FeNnlX3EA8qSylapvZJ4/02ayQC5EBtRY6KBJRA=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.9.13,<0.10.0" "uv_build"
-+  '';
++  build-system = [ setuptools ];
 +
-+  build-system = [ uv-build ];
++  dependencies = [ numpy ];
 +
-+  dependencies =
-+    lib.optionals stdenv.hostPlatform.isLinux [ pyudev ]
-+    ++ lib.optional stdenv.hostPlatform.isDarwin pyobjc-framework-CoreAudio;
++  # has no tests
++  doCheck = false;
 +
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "audio_hotplug" ];
++  pythonImportsCheck = [ "pyfastnoiselite" ];
 +
 +  meta = {
 +    description = "Wrapper for Auburns' FastNoise Lite noise generation library";
@@ -74,15 +62,15 @@ index 000000000000..efe5a48a3659
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 06b74847ddc9..adcfa285fd91 100644
+index adcfa285fd91..dd249d189c54 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1224,6 +1224,8 @@ self: super: with self; {
+@@ -13840,6 +13840,8 @@ self: super: with self; {
  
-   audible = callPackage ../development/python-modules/audible { };
+   pyfakewebcam = callPackage ../development/python-modules/pyfakewebcam { };
  
-+  audio-hotplug = callPackage ../development/python-modules/audio-hotplug { };
++  pyfastnoiselite = callPackage ../development/python-modules/pyfastnoiselite { };
 +
-   audioop-lts =
-     if pythonAtLeast "3.13" then callPackage ../development/python-modules/audioop-lts { } else null;
+   pyfatfs = callPackage ../development/python-modules/pyfatfs { };
  
+   pyfcm = callPackage ../development/python-modules/pyfcm { };
