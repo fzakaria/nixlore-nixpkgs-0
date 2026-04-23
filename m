@@ -1,22 +1,15 @@
-From: "SystematicError" <SystematicError@users.noreply.github.com>
+From: "peret" <peret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.emailthreads: drop
-Date: Thu, 23 Apr 2026 19:51:01 +0000
-Message-ID: <508866.rc3133412582@nixpkgs.nixlore.dev>
-In-Reply-To: <508866.rc3133280961@nixpkgs.nixlore.dev>
-References: <508866@nixpkgs.nixlore.dev> <508866.rc3133280961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hey-mail: 1.3.1 -> 1.3.3
+Date: Thu, 23 Apr 2026 19:52:33 +0000
+Message-ID: <509028.c4307453943@nixpkgs.nixlore.dev>
+In-Reply-To: <509028@nixpkgs.nixlore.dev>
+References: <509028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508866#discussion_r3133412582
-X-GitHub-Login: SystematicError
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509028#issuecomment-4307453943
+X-GitHub-Login: peret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -191,6 +191,7 @@ mapAliases {
->    editdistance-s = throw "editdistance-s has been removed since it was added solely for the identity package, which has moved on to ukkonen"; # added 2025-08-04
->    elegy = throw "elegy has been removed because it has transitively been marked as broken since 2023."; # Added 2025-10-11
->    email_validator = throw "'email_validator' has been renamed to/replaced by 'email-validator'"; # Converted to throw 2025-10-29
-> +  emailthreads = throw "emailthreads has been removed because the upstream repository was archived in 2024"; # Added 2026-04-09
-
-Thanks!
+@NixOS/nixpkgs-merge-bot merge
