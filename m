@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost-desktop: 6.1.1 -> 6.1.2
-Date: Thu, 23 Apr 2026 06:10:20 +0000
-Message-ID: <512646.merged.1776924620@nixpkgs.nixlore.dev>
-In-Reply-To: <512646@nixpkgs.nixlore.dev>
-References: <512646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livekit-ingress: 1.4.3 -> 1.5.0
+Date: Thu, 23 Apr 2026 06:12:41 +0000
+Message-ID: <512617.merged.1776924761@nixpkgs.nixlore.dev>
+In-Reply-To: <512617@nixpkgs.nixlore.dev>
+References: <512617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512646
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512617
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e617003b10902319c661c695c2ba78445e462f4.
+Merged into master as caaff25c33f944352fe61d1d6fb24686b08298ac.
