@@ -1,39 +1,39 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/32] lxqt.lxqt-wayland-session: 0.3.0 -> 0.4.0
-Date: Thu, 23 Apr 2026 02:00:06 +0000
-Message-ID: <512621.patch.ad0446e42583@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/32] lxqt.pavucontrol-qt: 2.3.0 -> 2.4.0
+Date: Thu, 23 Apr 2026 02:00:07 +0000
+Message-ID: <512621.patch.6b420ccda2af@nixpkgs.nixlore.dev>
 In-Reply-To: <512621@nixpkgs.nixlore.dev>
 References: <512621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512621/commits/ad0446e4258388f7c91fc3b59e56b4d2684f013f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512621/commits/6b420ccda2af87c3142ac3506e4eb7fb6b94510a
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lxqt/lxqt-wayland-session/compare/0.3.0...0.4.0
+Diff: https://github.com/lxqt/pavucontrol-qt/compare/2.3.0...2.4.0
 ---
- pkgs/desktops/lxqt/lxqt-wayland-session/default.nix | 4 ++--
+ pkgs/desktops/lxqt/pavucontrol-qt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-wayland-session/default.nix b/pkgs/desktops/lxqt/lxqt-wayland-session/default.nix
-index 20ba7d6d4426..2f08d2cb4800 100644
---- a/pkgs/desktops/lxqt/lxqt-wayland-session/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-wayland-session/default.nix
-@@ -20,13 +20,13 @@
+diff --git a/pkgs/desktops/lxqt/pavucontrol-qt/default.nix b/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
+index 35de208fb41c..58d438e4260a 100644
+--- a/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
++++ b/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "lxqt-wayland-session";
--  version = "0.3.0";
-+  version = "0.4.0";
+   pname = "pavucontrol-qt";
+-  version = "2.3.0";
++  version = "2.4.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
-     repo = "lxqt-wayland-session";
+     repo = "pavucontrol-qt";
      rev = version;
--    hash = "sha256-MmiYPclMW8Y9VMZsY8wx52S3fN3RzUVrhQAGs5qSTfI=";
-+    hash = "sha256-QmknSFJLmAy3OxU9jv6xMAAxQXlWuUcuPNHDs8r2/ls=";
+-    hash = "sha256-6t7nbuC/13S+Q9mINP1WuyaDqZUKp4s9LObcbSRuJ1c=";
++    hash = "sha256-Ja+9Tb88SxdvsJPiQadeziCgFtOnInTBSHcisNjrSpA=";
    };
  
    nativeBuildInputs = [
