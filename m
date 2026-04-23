@@ -1,15 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] govulncheck: 1.2.0 -> 1.3.0
-Date: Thu, 23 Apr 2026 13:44:15 +0000
-Message-ID: <512773.merged.1776951855@nixpkgs.nixlore.dev>
-In-Reply-To: <512773@nixpkgs.nixlore.dev>
-References: <512773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-bin-unwrapped: 149.0.2-2 -> 150.0-1
+Date: Thu, 23 Apr 2026 13:45:47 +0000
+Message-ID: <512779.r4162947401@nixpkgs.nixlore.dev>
+In-Reply-To: <512779@nixpkgs.nixlore.dev>
+References: <512779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512773
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512779#pullrequestreview-4162947401
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c01d54b99e48c4c84e230560d7f6e92224ec9fb.
+Approved.
+
+LGTM. Works.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
