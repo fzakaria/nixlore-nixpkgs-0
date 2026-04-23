@@ -1,99 +1,105 @@
-From: "reedkrantz" <reedkrantz@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gokapi: E2E encryption stuck at generating
-Date: Thu, 23 Apr 2026 19:23:33 +0000
-Message-ID: <512879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tacacsplus: 4.0.4.28 -> 4.0.4.31
+Date: Thu, 23 Apr 2026 19:27:52 +0000
+Message-ID: <512880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512879
-X-GitHub-Login: reedkrantz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512880
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+- #475479 
+- https://hydra.nixos.org/build/324333965
 
-- Unstable (26.05)
-
-### Describe the bug
-
-This is similar to the upstream issue https://github.com/Forceu/Gokapi/issues/229 where after login in on an instance with the encryption mode set to level 3 (e2e encryption), the site tries to generate an encryption key and gets stuck soft locking your user. The browser console complains about a missing js file which seems to not be compiled in. This issue is fixed upstream and the missing files is a packaging bug not an upstream problem.
-
-### Steps to reproduce
-
-To reproduce run gokapi using the latest nixos-unstable at the time of writing. Note that this will create `config` and `data` directories in your working directory.
-``` bash
-nix run github:nixos/nixpkgs/b12141ef619e0a9c1c84dc8c684040326f27cdcc#gokapi
+Changelog:
 ```
-Then go through the setup in your browser with all the defaults except using Level 3 Encryption Level. After you are done just login and watch the E2E encryption generator hang.
+F4.0.4.29
+	- spec file update - from Sten Spans
+	- add SHA512 support to tac_pwd - from Sten Spans
+	  XXX needs a configure test to check for sha512 support.
+	- fix libtacacs link - from Gentoo via Ruben Farrelly
+	- fix -U decription in manpage
+	- call correct function for host key look-up by hostname - Adam Dyess
+	- GC regeerror() from the private regex lib.  Causing segfault
+	- a bug with quoted strings was that whitespace was not handled
+	  reasonably.  since quoted strings may also be used for regex, it also
+	  needs to handle regex atoms.  so, quoted string parsing has been
+	  changed to only treat \" specially, all other backslash-quoted
+	  characters are simply copied, including the backslash.  add test
+	  example to the sample configuration.
+	- fdes.c: add parens to make OoO explicit and shut-up compiler warnings
 
-### Expected behaviour
+F4.0.4.30
+	- pull do_auth 2.0 and the example config file from github, with
+	  python3 updates and more.
+	  https://github.com/helpdeskdan/do_auth
+	- SafeConfigParser class has been renamed to ConfigParser
+	- Misc C99 prototype clean-up
 
-Like it does with the docker container, you should see a base64 string that you can download instead of `Generating.......`.
-
-I was able to get the expected behavior when using the module by overriding the package like so
-``` nix
-      # use nixos-unstable to avoid vulnerability errors
-      package = pkgs.gokapi.overrideAttrs (oldAttrs: {
-        preBuild = ''
-          # Some steps expect GOROOT to be set.
-          export GOROOT="$(go env GOROOT)"
-          # Go generate runs from this working dir upstream
-          cd ./cmd/gokapi/
-          go run ../../build/go-generate/updateVersionNumbers.go
-          # Tries to download "golang.org/x/exp/slices", and fails
-          go run ../../build/go-generate/updateProtectedUrls.go # I uncommented this line
-          go run ../../build/go-generate/buildWasm.go
-          go run ../../build/go-generate/copyStaticFiles.go
-          # Attempts to download program to minify content, and fails
-          go run ../../build/go-generate/minifyStaticContent.go # I uncommented this line
-          go run ../../build/go-generate/updateApiRouting.go
-          cd ../..
-        '';
-      });
+F4.0.4.31
+	- update autoconf to search for libnsl instead of assume.  Debian
+	  no longer has one, at least not by default.
 ```
-But the lines that I uncommented have comments that say they will make the build fail, but they don't.
 
-### Screenshots
-
-https://github.com/user-attachments/assets/9875d061-f557-4867-ba53-b5cde114e6b1
-
-### Relevant log output
-```console
-
+Fixes gcc15 prototype errors:
 ```
-### Additional context
+tac_pwd.c: In function 'main':
+tac_pwd.c:139:26: error: conflicting types for 'crypt'; have 'char *(void)'
+  139 |     char                *crypt();
+      |                          ^~~~~
+In file included from tac_pwd.c:52:
+/nix/store/g01r8955ar8skb2ngly2sqf8f1vj9yck-libxcrypt-4.5.2/include/crypt.h:63:14: note: previous declaration of 'crypt' with type 'char *(const char *, const char *)'
+   63 | extern char *crypt (const char *__phrase, const char *__setting)
+      |              ^~~~~
+tac_pwd.c:182:5: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+  182 |     write(1, prompt, strlen(prompt));
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+tac_pwd.c:187:9: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+  187 |         write(1, "\n", strlen("\n"));
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+tac_pwd.c:197:5: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+  197 |     write(1, result, strlen(result));
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+tac_pwd.c:198:5: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+  198 |     write(1, "\n", 1);
+      |     ^~~~~~~~~~~~~~~~~
+```
 
-_No response_
+`withLibWrap=true` seems to build fine now so I reenabled it. I have no idea how to use this so no actual testing has been done.
 
-### System metadata
+## Things done
 
-- system: `"x86_64-linux"`
- - host os: `Linux 6.12.81, NixOS, 25.11 (Xantusia), 25.11.20260415.1766437`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.4`
- - nixpkgs: `/nix/store/654mkmajc9fi15jiidxwidicjk0c6id4-source`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Notify maintainers
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-@delliottxyz
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/512879
+GitHub: https://github.com/NixOS/nixpkgs/pull/512880
+base-commit: b4ecb3644ba49c40d6930796a49caf9ff86ba870
