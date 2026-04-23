@@ -1,22 +1,46 @@
-From: "lunagl" <lunagl@users.noreply.github.com>
+From: "yamashitax" <yamashitax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: set a custom User-Agent
-Date: Thu, 23 Apr 2026 11:18:16 +0000
-Message-ID: <512735.c4303935095@nixpkgs.nixlore.dev>
-In-Reply-To: <512735@nixpkgs.nixlore.dev>
-References: <512735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-pkgs-forge: init at 0.4.0
+Date: Thu, 23 Apr 2026 11:20:44 +0000
+Message-ID: <512747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512735#issuecomment-4303935095
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512747
+X-GitHub-Login: yamashitax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm this is an issue for me too (thank you so much for submitting this PR, I just spent a while desperately trying to figure out what's going on lol)
+## Things done
 
-For some reason it doesn't block all requests, maybe it's still being rolled out or something somewhere is doing caching?
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Oh just so people can find here when searching for the error message:
-```
- Exception: Failed to fetch file from https://crates.io/api/v1/crates/<name>/<version>/download. Status code: 403
- ```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512747
+base-commit: 80e2deac6ae165f12c5c963eb793372c2e0193d2
