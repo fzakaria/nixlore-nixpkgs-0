@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supercronic: 0.2.44 -> 0.2.45
-Date: Thu, 23 Apr 2026 20:36:25 +0000
-Message-ID: <512783.r4165765391@nixpkgs.nixlore.dev>
-In-Reply-To: <512783@nixpkgs.nixlore.dev>
-References: <512783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibtool: 1.1.4 -> 1.2.0
+Date: Thu, 23 Apr 2026 20:37:28 +0000
+Message-ID: <512784.r4165772269@nixpkgs.nixlore.dev>
+In-Reply-To: <512784@nixpkgs.nixlore.dev>
+References: <512784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512783#pullrequestreview-4165765391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512784#pullrequestreview-4165772269
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
