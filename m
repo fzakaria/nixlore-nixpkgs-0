@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stash: 0.29.1 -> 0.31.1
-Date: Thu, 23 Apr 2026 12:44:59 +0000
-Message-ID: <510274.c4304452702@nixpkgs.nixlore.dev>
-In-Reply-To: <510274@nixpkgs.nixlore.dev>
-References: <510274@nixpkgs.nixlore.dev>
+Subject: Re: nixos/test-driver: allow seeing the display for nspawn container tests in interactive mode
+Date: Thu, 23 Apr 2026 12:54:20 +0000
+Message-ID: <510228.c4304513420@nixpkgs.nixlore.dev>
+In-Reply-To: <510228@nixpkgs.nixlore.dev>
+References: <510228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510274#issuecomment-4304452702
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510228#issuecomment-4304513420
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6788
+this may not actually be possible
