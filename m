@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Out-of-bounds read in cache inspection via Lua
-Date: Thu, 23 Apr 2026 09:34:19 +0000
-Message-ID: <512708@nixpkgs.nixlore.dev>
+Subject: Concurrent modification of RPZ data can lead to denial of servce
+Date: Thu, 23 Apr 2026 09:34:21 +0000
+Message-ID: <512709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512709
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-33598](https://nvd.nist.gov/vuln/detail/CVE-2026-33598)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1237)
-- affected package maintainers: cc @jojosch
+- [CVE-2026-33259](https://nvd.nist.gov/vuln/detail/CVE-2026-33259)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1238)
+- affected package maintainers: cc @rnhmjoj
 
 ## Description
 
-A cached crafted response can cause an out-of-bounds read if custom Lua code calls getDomainListByAddress() or getAddressListByDomain() on a packet cache.
+Having many concurrent transfers of the same RPZ can lead to inconsistent RPZ data, use after free and/or a crash of the recursor. Normally concurrent transfers of the same RPZ zone can only occur with a malfunctioning RPZ provider.
 
 ## References
 
-- https://www.dnsdist.org/security-advisories/powerdns-advisory-for-dnsdist-2026-04.html
+- https://docs.powerdns.com/recursor/security-advisories/powerdns-advisory-powerdns-2026-03.html
 
-**4.8 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:L
+**5.0 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:L/A:H
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): High (H)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): None (N)
-- Availability (A): Low (L)
+- Confidentiality (C): None (N)
+- Integrity (I): Low (L)
+- Availability (A): High (H)
 
 Affected packages
-- `dnsdist` (1.9.12@nixos-25.11, 2.0.3@nixos-unstable)
+- `pdns-recursor` (5.2.8@nixos-25.11, 5.4.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/512708
+GitHub: https://github.com/NixOS/nixpkgs/issues/512709
