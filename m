@@ -1,66 +1,50 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dotenvx: migrate to finalAttrs
-Date: Thu, 23 Apr 2026 10:26:38 +0000
-Message-ID: <512739.patch.5f009043f658@nixpkgs.nixlore.dev>
-In-Reply-To: <512739@nixpkgs.nixlore.dev>
-References: <512739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/nixpkgs.config: make config a proper submodule receiving all module arguments
+Date: Thu, 23 Apr 2026 10:30:47 +0000
+Message-ID: <512740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512739/commits/5f009043f6580873764a009f4aae413ed09efc75
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512740
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dotenvx/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+Makes nixpkgs config a proper module.
 
-diff --git a/pkgs/by-name/do/dotenvx/package.nix b/pkgs/by-name/do/dotenvx/package.nix
-index 0d816ee4cec4..5a2c7ca5a3ae 100644
---- a/pkgs/by-name/do/dotenvx/package.nix
-+++ b/pkgs/by-name/do/dotenvx/package.nix
-@@ -3,17 +3,16 @@
-   buildNpmPackage,
-   fetchFromGitHub,
-   testers,
--  dotenvx,
- }:
- 
--buildNpmPackage rec {
-+buildNpmPackage (finalAttrs: {
-   pname = "dotenvx";
-   version = "1.61.5";
- 
-   src = fetchFromGitHub {
-     owner = "dotenvx";
-     repo = "dotenvx";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-yyAlEgIbPQocPnZvDbmK2MIYpglESkQGMYE7PmJDdEM=";
-   };
- 
-@@ -23,7 +22,7 @@ buildNpmPackage rec {
- 
-   passthru.tests = {
-     version = testers.testVersion {
--      package = dotenvx;
-+      package = finalAttrs.finalPackage;
-       # access to the home directory
-       command = "HOME=$TMPDIR dotenvx --version";
-     };
-@@ -32,7 +31,7 @@ buildNpmPackage rec {
-   meta = {
-     description = "Better dotenv–from the creator of `dotenv`";
-     homepage = "https://github.com/dotenvx/dotenvx";
--    changelog = "https://github.com/dotenvx/dotenvx/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/dotenvx/dotenvx/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [
-       natsukium
-@@ -40,4 +39,4 @@ buildNpmPackage rec {
-     ];
-     mainProgram = "dotenvx";
-   };
--}
-+})
+Based on  #489889
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512740
+base-commit: 0d0687e63ece6c5edd0d96f025447d7125fedd4a
