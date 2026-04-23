@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigenwallet: 4.2.4 -> 4.4.1
-Date: Thu, 23 Apr 2026 14:06:20 +0000
-Message-ID: <509052.merged.1776953180@nixpkgs.nixlore.dev>
-In-Reply-To: <509052@nixpkgs.nixlore.dev>
-References: <509052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kmscon: 9.3.3 -> 9.3.4, nixos/kmscon: remove dependency on agetty
+Date: Thu, 23 Apr 2026 14:37:02 +0000
+Message-ID: <508807.r4163370555@nixpkgs.nixlore.dev>
+In-Reply-To: <508807@nixpkgs.nixlore.dev>
+References: <508807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509052
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508807#pullrequestreview-4163370555
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7940ff97671682eec390129ddb9cebe3008f4cc3.
+Approved.
+
+Booted my laptop with this, everything went well. Diff looks fine too.
+
+aarch64 test failure seems to be due to ofBorg not having kvm, the test is really slow and then times out.
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
