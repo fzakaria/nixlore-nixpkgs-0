@@ -1,33 +1,74 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] witness: fix changelog and homepage
-Date: Thu, 23 Apr 2026 00:01:59 +0000
-Message-ID: <512593.patch.cb9b2f5d8a4f@nixpkgs.nixlore.dev>
-In-Reply-To: <512593@nixpkgs.nixlore.dev>
-References: <512593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bigquery-emulator: fix changelog
+Date: Thu, 23 Apr 2026 00:07:43 +0000
+Message-ID: <512594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512593/commits/cb9b2f5d8a4f30d9215da5934f52cb590f2fbf23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512594
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/witness/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixed `pname` -> `${pname}` (as hardcoded string)
 
-diff --git a/pkgs/by-name/wi/witness/package.nix b/pkgs/by-name/wi/witness/package.nix
-index 7d218c133b93..020621f69297 100644
---- a/pkgs/by-name/wi/witness/package.nix
-+++ b/pkgs/by-name/wi/witness/package.nix
-@@ -75,8 +75,8 @@ buildGoModule (finalAttrs: {
-       attack vectors and can be used as a framework for automated governance.
-     '';
-     mainProgram = "witness";
--    homepage = "https://github.com/testifysec/witness";
--    changelog = "https://github.com/testifysec/witness/releases/tag/${finalAttrs.src.tag}";
-+    homepage = "https://github.com/in-toto/witness";
-+    changelog = "https://github.com/in-toto/witness/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       fkautz
+Found with:
+```nix
+  # packagesWith borrowed from maintainers/scripts/check-hydra-by-maintainer.nix
+  packages = packagesWith
+    (
+      name: pkg: (
+        with builtins; (hasAttr "meta" pkg)
+        && (hasAttr "position" pkg.meta)
+        && (hasAttr "changelog" pkg.meta)
+        && (hasAttr "src" pkg)
+        && !(isNull pkg.src)
+        && !(isPath pkg.src)
+        && !(isString pkg.src)
+        && !(isList pkg.src)
+        && (hasAttr "gitRepoUrl" pkg.src)
+        && (hasAttr "githubBase" pkg.src)
+        && (
+          with lib.strings; lib.isString pkg.meta.changelog
+          && (hasPrefix "https://github.com" pkg.meta.changelog)
+          && !(hasPrefix (toLower (removeSuffix ".git" pkg.src.gitRepoUrl)) (toLower pkg.meta.changelog))
+        )
+      )
+    )
+    ""
+    pkgs;
+```
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512594
+base-commit: 674214a87bee55db868d625db188d5bba2605894
