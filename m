@@ -1,34 +1,24 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui-beta: 8.12.0-11.BETA -> 8.12.12-43.BETA
-Date: Thu, 23 Apr 2026 18:30:07 +0000
-Message-ID: <512844.c4306827394@nixpkgs.nixlore.dev>
-In-Reply-To: <512844@nixpkgs.nixlore.dev>
-References: <512844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gitlab-runner: 18.10.1 -> 18.11.1
+Date: Thu, 23 Apr 2026 18:32:46 +0000
+Message-ID: <512859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512844#issuecomment-4306827394
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512859
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #512055.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 512844`
-Commit: `372ff84d1b7c2f6d2c1f89bbfc84a14f68317625`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- _1password-gui-beta
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- _1password-gui-beta
+GitHub: https://github.com/NixOS/nixpkgs/pull/512859
+base-commit: 7dc25eb6f47179ae29a67f3d5c2d9f2e96615edf
