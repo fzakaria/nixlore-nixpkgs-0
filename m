@@ -1,30 +1,45 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folly: disable flaky AsyncFileWriter.discard test
-Date: Thu, 23 Apr 2026 14:54:27 +0000
-Message-ID: <512802.patch.47856f732338@nixpkgs.nixlore.dev>
-In-Reply-To: <512802@nixpkgs.nixlore.dev>
-References: <512802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typora: fix wayland support
+Date: Thu, 23 Apr 2026 14:54:30 +0000
+Message-ID: <512797.c4305427730@nixpkgs.nixlore.dev>
+In-Reply-To: <512797@nixpkgs.nixlore.dev>
+References: <512797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512802/commits/47856f732338aef177fe58b9487ed7d4c54ce2e7
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512797#issuecomment-4305427730
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/folly/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 9a956c41eeb0..61654fc99c7b 100644
---- a/pkgs/by-name/fo/folly/package.nix
-+++ b/pkgs/by-name/fo/folly/package.nix
-@@ -174,6 +174,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "singleton_thread_local_test.SingletonThreadLocalDeathTest.Overload"
- 
-     # very strict timing constraints, will fail under load
-+    "logging_async_file_writer_test.AsyncFileWriter.discard"
-     "io_async_hh_wheel_timer_test.HHWheelTimerTest.CancelTimeout"
-     "io_async_hh_wheel_timer_test.HHWheelTimerTest.DefaultTimeout"
-     "io_async_hh_wheel_timer_test.HHWheelTimerTest.DeleteWheelInTimeout"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 512797`
+Commit: [`e109a96749772e60527a3521fda77b59bd81e2da`](https://github.com/NixOS/nixpkgs/commit/e109a96749772e60527a3521fda77b59bd81e2da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e109a96749772e60527a3521fda77b59bd81e2da..pull/512797/head))
+Merge: [`38218e7cb339c2cf7ab0ad4aa223f59a1d6648f8`](https://github.com/NixOS/nixpkgs/commit/38218e7cb339c2cf7ab0ad4aa223f59a1d6648f8)
+
+Logs: https://github.com/CHN-beta/nixpkgs-review-gha/actions/runs/24841410735
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typora
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typora
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
