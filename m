@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legcord: 1.2.2 -> 1.2.4
-Date: Thu, 23 Apr 2026 17:41:59 +0000
-Message-ID: <512840.c4306522944@nixpkgs.nixlore.dev>
-In-Reply-To: <512840@nixpkgs.nixlore.dev>
-References: <512840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20260322 -> 20260422
+Date: Thu, 23 Apr 2026 17:42:19 +0000
+Message-ID: <512845.rc3132679024@nixpkgs.nixlore.dev>
+In-Reply-To: <512845.patch.3c2ecc0e87dd@nixpkgs.nixlore.dev>
+References: <512845@nixpkgs.nixlore.dev> <512845.patch.3c2ecc0e87dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512840#issuecomment-4306522944
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512845#discussion_r3132679024
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wrmilling wants to merge this PR.
+> diff --git a/pkgs/by-name/pa/parallel/package.nix b/pkgs/by-name/pa/parallel/package.nix
+> @@ -56,6 +56,13 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> +  # Force run `check` instead of the `tests` target, because the `test` target depends on a private testsuite.
+> +  # The reason `check` isn't used by default is due to it failing when selecting the target to run. (due to stdenv not overriding the Makefiles SHELL variable from `/bin/bash`).
+> +  #
+> +  # See:
+> +  #   https://github.com/NixOS/nixpkgs/blob/ef4f672aa2be8b268a4280e8e2a68cd97a4cf67b/pkgs/stdenv/generic/setup.sh#L1541
+> +  #   https://github.com/NixOS/nixpkgs/blob/ef4f672aa2be8b268a4280e8e2a68cd97a4cf67b/pkgs/stdenv/generic/setup.sh#L1555
+> +  checkTarget = "check";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: wrmilling is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: wrmilling is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+This is only needed now because they only set `SHELL = /bin/bash` inside the Makefile since this version.
