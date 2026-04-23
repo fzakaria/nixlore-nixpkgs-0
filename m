@@ -1,48 +1,43 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tzdata: 2026a -> 2026b
-Date: Thu, 23 Apr 2026 21:11:39 +0000
-Message-ID: <512911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tzdata: 2026a -> 2026b
+Date: Thu, 23 Apr 2026 21:11:40 +0000
+Message-ID: <512911.patch.28f2c00b1431@nixpkgs.nixlore.dev>
+In-Reply-To: <512911@nixpkgs.nixlore.dev>
+References: <512911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512911/commits/28f2c00b143150689ef0220a07bca5b02c754797
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://lists.iana.org/hyperkitty/list/tz-announce@iana.org/thread/VX2Z3CBO6KHTYZNBBKFFWM7ZCI6TVCXP/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512911
-base-commit: 10fd9327c8874dca240edc61a389e597c71a2c1a
+ pkgs/by-name/tz/tzdata/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
+index ea9457183064..ad04029c4b80 100644
+--- a/pkgs/by-name/tz/tzdata/package.nix
++++ b/pkgs/by-name/tz/tzdata/package.nix
+@@ -8,16 +8,16 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tzdata";
+-  version = "2026a";
++  version = "2026b";
+ 
+   srcs = [
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzdata${finalAttrs.version}.tar.gz";
+-      hash = "sha256-d7VBclk3u1O9kr1ITAtDvshUXi00Me4B8E748iA7orc=";
++      hash = "sha256-EUVD2fGaa/61vKQ2hq6hc9OHVaPbHy7sESZHrpLG9UQ=";
+     })
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzcode${finalAttrs.version}.tar.gz";
+-      hash = "sha256-+AoXou3dK1QEH5yY11sKqAOLAW18XecokqFG2ZOHQOE=";
++      hash = "sha256-N+nthCf101IcIvxY4pPL+wQ9cO7fEAOHCzPzY/Yco0Q=";
+     })
+   ];
+ 
