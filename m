@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pint: don't depend on pytest-benchmark
-Date: Thu, 23 Apr 2026 07:27:27 +0000
-Message-ID: <512558.merged.1776929247@nixpkgs.nixlore.dev>
-In-Reply-To: <512558@nixpkgs.nixlore.dev>
-References: <512558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-25.11] Revert "zellij: 0.43.1 -> 0.44.1"
+Date: Thu, 23 Apr 2026 07:27:34 +0000
+Message-ID: <512626.r4160456415@nixpkgs.nixlore.dev>
+In-Reply-To: <512626@nixpkgs.nixlore.dev>
+References: <512626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512558
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512626#pullrequestreview-4160456415
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 072e0ca9418bcc3664b40a369b20598cfb15d12d.
+Approved.
+
+😢
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
