@@ -1,140 +1,29 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixseparatedebuginfod2: 1.0.1 -> 2.0.0
-Date: Thu, 23 Apr 2026 17:41:33 +0000
-Message-ID: <512851.patch.6b33c9dcfb21@nixpkgs.nixlore.dev>
-In-Reply-To: <512851@nixpkgs.nixlore.dev>
-References: <512851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam-devices-udev-rules: 1.0.0.61-unstable-2026-04-14 -> 1.0.0.61-unstable-2026-04-16
+Date: Thu, 23 Apr 2026 17:41:49 +0000
+Message-ID: <512787.c4306521998@nixpkgs.nixlore.dev>
+In-Reply-To: <512787@nixpkgs.nixlore.dev>
+References: <512787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512851/commits/6b33c9dcfb21123b0337e00bac72965e6a14ba0f
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512787#issuecomment-4306521998
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/symphorien/nixseparatedebuginfod2/blob/master/CHANGELOG.md
+@yuannan wants to merge this PR.
 
-Modify the module to use systemd activation.
----
- .../development/nixseparatedebuginfod2.nix    | 13 +++++++------
- nixos/tests/nixseparatedebuginfod2.nix        |  3 +--
- .../ni/nixseparatedebuginfod2/package.nix     | 19 ++++++++++++++++---
- 3 files changed, 24 insertions(+), 11 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: yuannan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yuannan is a maintainer of all touched packages.
 
-diff --git a/nixos/modules/services/development/nixseparatedebuginfod2.nix b/nixos/modules/services/development/nixseparatedebuginfod2.nix
-index b91af7bf3c3d..01b0f302b662 100644
---- a/nixos/modules/services/development/nixseparatedebuginfod2.nix
-+++ b/nixos/modules/services/development/nixseparatedebuginfod2.nix
-@@ -7,7 +7,7 @@
- }:
- let
-   cfg = config.services.nixseparatedebuginfod2;
--  url = "127.0.0.1:${toString cfg.port}";
-+  address = "127.0.0.1:${toString cfg.port}";
- in
- {
-   imports = [
-@@ -40,16 +40,16 @@ in
-     };
-   };
-   config = lib.mkIf cfg.enable {
--    systemd.services.nixseparatedebuginfod2 = {
-+    systemd.sockets.nixseparatedebuginfod2 = {
-       wantedBy = [ "multi-user.target" ];
--      path = [ config.nix.package ];
-+      socketConfig.ListenStream = [ address ];
-+    };
-+    systemd.services.nixseparatedebuginfod2 = {
-       serviceConfig = {
-         ExecStart = [
-           (utils.escapeSystemdExecArgs (
-             [
-               (lib.getExe cfg.package)
--              "--listen-address"
--              url
-               "--expiration"
-               cfg.cacheExpirationDelay
-             ]
-@@ -59,6 +59,7 @@ in
-             ]) cfg.substituters)
-           ))
-         ];
-+        Type = "notify";
-         Restart = "on-failure";
-         CacheDirectory = "nixseparatedebuginfod2";
-         DynamicUser = true;
-@@ -101,7 +102,7 @@ in
-       };
-     };
- 
--    environment.debuginfodServers = [ "http://${url}" ];
-+    environment.debuginfodServers = [ "http://${address}" ];
- 
-   };
- }
-diff --git a/nixos/tests/nixseparatedebuginfod2.nix b/nixos/tests/nixseparatedebuginfod2.nix
-index aa35a91971e8..054e0bba5689 100644
---- a/nixos/tests/nixseparatedebuginfod2.nix
-+++ b/nixos/tests/nixseparatedebuginfod2.nix
-@@ -44,8 +44,7 @@
-     start_all()
-     cache.wait_for_unit("nginx.service")
-     cache.wait_for_open_port(80)
--    machine.wait_for_unit("nixseparatedebuginfod2.service")
--    machine.wait_for_open_port(1949)
-+    machine.wait_for_unit("nixseparatedebuginfod2.socket")
- 
-     with subtest("check that the binary cache works"):
-       machine.succeed("nix-store --extra-substituters http://cache --option require-sigs false -r ${pkgs.sl}")
-diff --git a/pkgs/by-name/ni/nixseparatedebuginfod2/package.nix b/pkgs/by-name/ni/nixseparatedebuginfod2/package.nix
-index ef8992be225e..143c4ae6558a 100644
---- a/pkgs/by-name/ni/nixseparatedebuginfod2/package.nix
-+++ b/pkgs/by-name/ni/nixseparatedebuginfod2/package.nix
-@@ -10,24 +10,30 @@
-   elfutils,
-   nix,
-   nixosTests,
-+  systemd,
-+  util-linux,
-+  cacert,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nixseparatedebuginfod2";
--  version = "1.0.1";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "symphorien";
-     repo = "nixseparatedebuginfod2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-INY9mLJ+7i3BoShqFZMELm9aXiDbZkuLyokgm42kEbo=";
-+    hash = "sha256-D327Pz3oHOHgfekXnDRQ0l+GrIcFUK1zcIqzR2Y3zqU=";
-   };
- 
--  cargoHash = "sha256-6JyC0CLGnkbQWp8l27DXZ04Gt0nsNNSBFfcvAQtllE4=";
-+  cargoHash = "sha256-iAhm54jb+5Nv/XG6GYpoEgPjYmBTHvEnnmynFF8D8n4=";
- 
-   buildInputs = [
-     libarchive
-     openssl
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    systemd
-   ];
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -37,6 +43,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     bubblewrap
-     elfutils
-     nix
-+    util-linux
-+    cacert
-+  ];
-+
-+  # disable systemd feature on non linux
-+  cargoBuildFlags = lib.optionals (!stdenv.hostPlatform.isLinux) [
-+    "--no-default-features"
-   ];
- 
-   env.OPENSSL_NO_VENDOR = "1";
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
