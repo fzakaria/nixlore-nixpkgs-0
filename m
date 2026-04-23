@@ -1,31 +1,61 @@
-From: "merrkry" <merrkry@users.noreply.github.com>
+From: "TesseractCat" <TesseractCat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] intel-lpmd: init at 0.1.0-unstable-2026-09-16
-Date: Thu, 23 Apr 2026 00:41:09 +0000
-Message-ID: <506626.c4300890572@nixpkgs.nixlore.dev>
+Date: Thu, 23 Apr 2026 22:07:27 +0000
+Message-ID: <506626.c4308594511@nixpkgs.nixlore.dev>
 In-Reply-To: <506626@nixpkgs.nixlore.dev>
 References: <506626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506626#issuecomment-4300890572
-X-GitHub-Login: merrkry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506626#issuecomment-4308594511
+X-GitHub-Login: TesseractCat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Added missing `wantedBy` for systemd service. My bad.
-- Added `passthru.patchedConfigs` to package
-- Added `overrideDefaults` option
+Installed and tested on my Lenovo Yoga 9i 2-in-1, with the Intel Core Ultra 258V CPU, running on Linux 7.0.0. Seems to work, but it's hard to tell if it's having any effect.
 
-Notes on configurations management:
+Config:
+```
+  services.intel-lpmd = {
+    enable = true;
+    overrideDefaults = {
+      PerformanceDef = -1;
+      BalancedDef = 0;
+      PowersaverDef = 1;
+    };
+  };
+```
 
-I realized that `PerformanceDef` `BalancedDef` `PowersaverDef` reflects `ActiveProfile` of power-profiles-daemon / tlp-pd, not ACPI platform_profile. LPMD changes profile according to D-BUS updates, otherwise fallback to `AUTO` (value `0`).
+```
+[tesseractcat@yoga-nixos:~/Desktop/Software/nix]$ sudo intel_lpmd_control STATUS
+ON
+```
 
-In upstream config, all three `XXXDef` are set to `-1`, meaning that by default it does effectively nothing. This is not desired because we don't want an `enable` option that does nothing.
+I am still getting the errors mentioned above:
+```
+[tesseractcat@yoga-nixos:~/Desktop/Software/nix]$ sudo systemctl status intel_lpmd.service 
+● intel_lpmd.service - Intel Linux Energy Optimizer (lpmd) Service
+     Loaded: loaded (/etc/systemd/system/intel_lpmd.service; enabled; preset: ignored)
+    Drop-In: /nix/store/m004m805csswk91bqhhxhsczam3dzcki-system-units/intel_lpmd.service.d
+             └─overrides.conf
+     Active: active (running) since Thu 2026-04-23 18:03:00 EDT; 2min 0s ago
+ Invocation: b81954484c4c4995876416677d537d62
+       Docs: man:intel_lpmd(8)
+   Main PID: 23194 (intel_lpmd)
+         IP: 0B in, 0B out
+         IO: 0B read, 0B written
+      Tasks: 5 (limit: 37863)
+     Memory: 1.4M (peak: 2.5M)
+        CPU: 137ms
+     CGroup: /system.slice/intel_lpmd.service
+             └─23194 /nix/store/mqsi18v5shax8n7frad8czp3k90w5bzp-intel-lpmd-0.1.0-unstable-2026-04-13/sbin/intel_lpmd --systemd --dbus-enable
 
-I added `overrideDefaults` `patchedConfigs` to easily override these three values. It should now be trivial to actually enable "templates of best practices" configs provided by upstream. Default values are not touched though.
+Apr 23 18:03:00 yoga-nixos systemd[1]: Starting Intel Linux Energy Optimizer (lpmd) Service...
+Apr 23 18:03:00 yoga-nixos intel_lpmd[23194]: Looking for config file /etc/intel_lpmd/intel_lpmd_config_F6_M189_T17.xml
+Apr 23 18:03:00 yoga-nixos intel_lpmd[23194]: Looking for config file /etc/intel_lpmd/intel_lpmd_config_F6_M189.xml
+Apr 23 18:03:00 yoga-nixos intel_lpmd[23194]: Open /sys/kernel/debug/x86/sched_itmt_enabled failed
+Apr 23 18:03:00 yoga-nixos intel_lpmd[23194]: Open /proc/sys/kernel/sched_itmt_enabled failed
+Apr 23 18:03:00 yoga-nixos systemd[1]: Started Intel Linux Energy Optimizer (lpmd) Service.
+```
 
-For further configuration, currently the only way is copy the config files and edit manually. For reasons explained above I am hesistant to add per-config-filed options. Hope someone more experienced could give me some suggestions.
-
-I see posts from Omarchy and CachyOS about Panther Lake and LPMD, but didn't find any new config in their repos. If there are in the future, we can consider ship them as default or as a standalone package similar to `ananicy-rules-cachyos`.
-
-Honestly I think Intel is absolutely responsible to provide OOTB config, yet they let us tune ourselves.
+Thanks for the PR!
