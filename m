@@ -1,104 +1,89 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python314Packages.samplerate-ledfx: init at 0.2.6
-Date: Thu, 23 Apr 2026 01:18:59 +0000
-Message-ID: <512613.patch.1d08d405a0a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python314Packages.lifx-emulator-core: init at 3.6.3
+Date: Thu, 23 Apr 2026 01:19:00 +0000
+Message-ID: <512613.patch.d295473de08e@nixpkgs.nixlore.dev>
 In-Reply-To: <512613@nixpkgs.nixlore.dev>
 References: <512613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512613/commits/1d08d405a0a6dedce89d4e1f6732eb726bccfeee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512613/commits/d295473de08ee150a78ce2e21a9dbbcf52461e7f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../samplerate-ledfx/default.nix              | 63 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/samplerate-ledfx/default.nix
+ .../lifx-emulator-core/default.nix            | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lifx-emulator-core/default.nix
 
-diff --git a/pkgs/development/python-modules/samplerate-ledfx/default.nix b/pkgs/development/python-modules/samplerate-ledfx/default.nix
+diff --git a/pkgs/development/python-modules/lifx-emulator-core/default.nix b/pkgs/development/python-modules/lifx-emulator-core/default.nix
 new file mode 100644
-index 000000000000..cd95073ca359
+index 000000000000..7079f9770ca1
 --- /dev/null
-+++ b/pkgs/development/python-modules/samplerate-ledfx/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/lifx-emulator-core/default.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  cmake,
 +  fetchFromGitHub,
-+  libsamplerate,
-+  numpy,
-+  pybind11,
++  hatchling,
++  pydantic,
 +  pytest-asyncio,
 +  pytestCheckHook,
-+  pythonAtLeast,
-+  setuptools,
-+  setuptools-scm,
++  pyyaml,
++  writableTmpDirAsHomeHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "samplerate-ledfx";
-+  version = "0.2.6";
++  pname = "lifx-emulator-core";
++  version = "3.6.3";
 +  pyproject = true;
 +
-+  disabled = pythonAtLeast "3.14";
-+
 +  src = fetchFromGitHub {
-+    owner = "LedFx";
-+    repo = "python-samplerate-ledfx";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-SLmaWSq/Ou23BfdWKlzE9gIfORgF9skUVEw1Tzpd5b4=";
++    owner = "Djelibeybi";
++    repo = "lifx-emulator";
++    tag = "core-v${finalAttrs.version}";
++    hash = "sha256-bZ+u/OKFDYV0kQLeVQPDyLKC9KCTJydbl0xnuOsrh+0=";
 +  };
 +
-+  # unvendor pybind11, libsamplerate
-+  postPatch = ''
-+    rm -r external
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "add_subdirectory(external)" "find_package(pybind11 REQUIRED)"
-+  '';
++  sourceRoot = "${finalAttrs.src.name}/packages/lifx-emulator-core";
 +
-+  build-system = [
-+    cmake
-+    pybind11
-+    setuptools
-+    setuptools-scm
++  build-system = [ hatchling ];
++
++  dependencies = [
++    pydantic
++    pyyaml
 +  ];
 +
-+  dontUseCmakeConfigure = true;
-+
-+  buildInputs = [ libsamplerate ];
-+
-+  dependencies = [ numpy ];
++  __darwinAllowLocalNetworking = true;
 +
 +  nativeCheckInputs = [
 +    pytest-asyncio
 +    pytestCheckHook
++    writableTmpDirAsHomeHook
 +  ];
 +
-+  pythonImportsCheck = [ "samplerate" ];
++  pythonImportsCheck = [ "lifx_emulator" ];
 +
 +  meta = {
-+    description = "Bindings for libsamplerate based on CFFI and NumPy";
-+    homepage = "https://github.com/LedFx/python-samplerate-ledfx";
-+    license = lib.licenses.mit;
++    description = "Core Python library for emulating LIFX devices using the LAN protocol";
++    homepage = "https://github.com/Djelibeybi/lifx-emulator/tree/main/packages/lifx-emulator-core";
++    license = lib.licenses.upl;
 +    maintainers = with lib.maintainers; [ SuperSandro2000 ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1a12878ebcf6..215bfb2f5329 100644
+index 215bfb2f5329..8292f6470614 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17316,6 +17316,10 @@ self: super: with self; {
+@@ -8985,6 +8985,8 @@ self: super: with self; {
  
-   samplerate = callPackage ../development/python-modules/samplerate { inherit (pkgs) libsamplerate; };
+   lifelines = callPackage ../development/python-modules/lifelines { };
  
-+  samplerate-ledfx = callPackage ../development/python-modules/samplerate-ledfx {
-+    inherit (pkgs) libsamplerate;
-+  };
++  lifx-emulator-core = callPackage ../development/python-modules/lifx-emulator-core { };
 +
-   samsungctl = callPackage ../development/python-modules/samsungctl { };
+   lightgbm = callPackage ../development/python-modules/lightgbm { };
  
-   samsungtvws = callPackage ../development/python-modules/samsungtvws { };
+   lightify = callPackage ../development/python-modules/lightify { };
