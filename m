@@ -1,76 +1,92 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python314Packages.pyfastnoiselite: init at 0.0.7
-Date: Thu, 23 Apr 2026 01:18:57 +0000
-Message-ID: <512613.patch.2db9058c303e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python314Packages.pyflac: init at 3.0.0
+Date: Thu, 23 Apr 2026 01:18:58 +0000
+Message-ID: <512613.patch.4a792e7f4e6a@nixpkgs.nixlore.dev>
 In-Reply-To: <512613@nixpkgs.nixlore.dev>
 References: <512613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512613/commits/2db9058c303e903e7f1b2a2af2903143729ae104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512613/commits/4a792e7f4e6abbed6d70dd61b4eb52e047ab0d08
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyfastnoiselite/default.nix               | 37 +++++++++++++++++++
+ .../python-modules/pyflac/default.nix         | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyfastnoiselite/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyflac/default.nix
 
-diff --git a/pkgs/development/python-modules/pyfastnoiselite/default.nix b/pkgs/development/python-modules/pyfastnoiselite/default.nix
+diff --git a/pkgs/development/python-modules/pyflac/default.nix b/pkgs/development/python-modules/pyflac/default.nix
 new file mode 100644
-index 000000000000..04d49c62a0f6
+index 000000000000..599fd0573f13
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyfastnoiselite/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/pyflac/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  cffi,
 +  fetchFromGitHub,
 +  numpy,
++  pytestCheckHook,
 +  setuptools,
++  soundfile,
++  stdenv,
++  unixtools,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pyfastnoiselite";
-+  version = "0.0.7";
++  pname = "pyflac";
++  version = "3.0.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "tizilogic";
-+    repo = "PyFastNoiseLite";
++    owner = "sonos";
++    repo = "pyFLAC";
 +    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-Dyi7FeNnlX3EA8qSylapvZJ4/02ayQC5EBtRY6KBJRA=";
++    hash = "sha256-PA9ARch1MwBhLlTIIM+pXHc10pg0PM/uEHfwQ5e5MNI=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ numpy ];
++  dependencies = [
++    cffi
++    numpy
++    soundfile
++  ];
 +
-+  # has no tests
-+  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    unixtools.procps # for sysctl
++  ];
 +
-+  pythonImportsCheck = [ "pyfastnoiselite" ];
++  preCheck = ''
++    rm -r pyflac
++  '';
++
++  pythonImportsCheck = [ "pyflac" ];
 +
 +  meta = {
-+    description = "Wrapper for Auburns' FastNoise Lite noise generation library";
-+    homepage = "https://github.com/tizilogic/PyFastNoiseLite";
++    description = "Wrapper for libFLAC";
++    homepage = "https://github.com/sonos/pyFLAC/";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ SuperSandro2000 ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index adcfa285fd91..dd249d189c54 100644
+index dd249d189c54..1a12878ebcf6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13840,6 +13840,8 @@ self: super: with self; {
+@@ -13858,6 +13858,8 @@ self: super: with self; {
  
-   pyfakewebcam = callPackage ../development/python-modules/pyfakewebcam { };
+   pyfireservicerota = callPackage ../development/python-modules/pyfireservicerota { };
  
-+  pyfastnoiselite = callPackage ../development/python-modules/pyfastnoiselite { };
++  pyflac = callPackage ../development/python-modules/pyflac { };
 +
-   pyfatfs = callPackage ../development/python-modules/pyfatfs { };
+   pyflakes = callPackage ../development/python-modules/pyflakes { };
  
-   pyfcm = callPackage ../development/python-modules/pyfcm { };
+   pyflexit = callPackage ../development/python-modules/pyflexit { };
