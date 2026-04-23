@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sub-store: 2.21.98 -> 2.22.6
-Date: Thu, 23 Apr 2026 16:35:13 +0000
-Message-ID: <512832.patch.1d09e41a2939@nixpkgs.nixlore.dev>
-In-Reply-To: <512832@nixpkgs.nixlore.dev>
-References: <512832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: set a custom User-Agent
+Date: Thu, 23 Apr 2026 16:37:00 +0000
+Message-ID: <512735.rc3132309303@nixpkgs.nixlore.dev>
+In-Reply-To: <512735.rc3131588404@nixpkgs.nixlore.dev>
+References: <512735@nixpkgs.nixlore.dev> <512735.rc3131588404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512832/commits/1d09e41a293978ac6838beb7f557c21df70db9ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512735#discussion_r3132309303
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/sub-store/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util-v2.py b/pkgs/build-support/rust/fetch-cargo-vendor-util-v2.py
+> @@ -0,0 +1,416 @@
+> [...]
+> +def create_http_session() -> requests.Session:
+> +    retries = Retry(
+> +        total=5,
+> +        backoff_factor=0.5,
+> +        status_forcelist=[500, 502, 503, 504]
+> +    )
+> +    session = requests.Session()
+> +    session.headers["User-Agent"] = "nixpkgs fetchCargoVendor/2 (https://github.com/NixOS/nixpkgs)"
 
-diff --git a/pkgs/by-name/su/sub-store/package.nix b/pkgs/by-name/su/sub-store/package.nix
-index b6314d4dce56..effe58a1a440 100644
---- a/pkgs/by-name/su/sub-store/package.nix
-+++ b/pkgs/by-name/su/sub-store/package.nix
-@@ -15,13 +15,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "sub-store";
--  version = "2.21.98";
-+  version = "2.22.6";
- 
-   src = fetchFromGitHub {
-     owner = "sub-store-org";
-     repo = "Sub-Store";
-     tag = finalAttrs.version;
--    hash = "sha256-r2zlOZQ6pPxm/zjtaJkMMaG3vM/05xvS+hTDg4bydo8=";
-+    hash = "sha256-bK9N1/HodME8XEHA07h8IEMXDtnBKzBf8waMBQsEYbA=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/backend";
+The UA is technically valid but parses oddly against [RFC 9110 section 10.1.5](https://www.rfc-editor.org/rfc/rfc9110.html#name-user-agent).
+
+The current format is parsed as two separate products: `nixpkgs` with no version, and `fetchCargoVendor/2`, rather than one. Replacing the space with a dash would combine them into a single product token, something like this: `nixpkgs-fetchCargoVendor/2 (...)`.
+
+We should revisit this when we do the cleanup on staging with proper separation between the FOD stage and the input-addressed stage.
+
+This is just a suggestion though, and not meant to block if this needs to land fast (since rust builds are currently broken).
