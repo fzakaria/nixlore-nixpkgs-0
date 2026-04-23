@@ -1,54 +1,46 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-helm: fix build in Darwin sandbox
-Date: Thu, 23 Apr 2026 18:12:57 +0000
-Message-ID: <512854.patch.f59882096e06@nixpkgs.nixlore.dev>
-In-Reply-To: <512854@nixpkgs.nixlore.dev>
-References: <512854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: fix build in Darwin sandbox
+Date: Thu, 23 Apr 2026 18:13:10 +0000
+Message-ID: <512855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512854/commits/f59882096e06dfbccc8ca0cbd788a9e5d45a991c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512855
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/helm/default.nix       | 22 +++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-index 66a2eb178b16..976dbf760db4 100644
---- a/pkgs/applications/networking/cluster/helm/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/default.nix
-@@ -52,13 +52,27 @@ buildGoModule (finalAttrs: {
- 
-     # skipping version tests because they require dot git directory
-     substituteInPlace cmd/helm/version_test.go \
--      --replace "TestVersion" "SkipVersion"
-+      --replace-fail "TestVersion" "SkipVersion"
-     # skipping plugin tests
-     substituteInPlace cmd/helm/plugin_test.go \
--      --replace "TestPluginDynamicCompletion" "SkipPluginDynamicCompletion" \
--      --replace "TestLoadPlugins" "SkipLoadPlugins"
-+      --replace-fail "TestPluginDynamicCompletion" "SkipPluginDynamicCompletion" \
-+      --replace-fail "TestLoadPlugins" "SkipLoadPlugins"
-     substituteInPlace cmd/helm/helm_test.go \
--      --replace "TestPluginExitCode" "SkipPluginExitCode"
-+      --replace-fail "TestPluginExitCode" "SkipPluginExitCode"
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # skipping as test fails in sandbox
-+    substituteInPlace cmd/helm/dependency_build_test.go \
-+      --replace-fail "TestDependencyBuildCmd" "SkipDependencyBuildCmd"
-+    substituteInPlace cmd/helm/dependency_update_test.go \
-+      --replace-fail "TestDependencyUpdateCmd" "SkipDependencyUpdateCmd"
-+    # skipping as test fails in sandbox
-+    substituteInPlace cmd/helm/install_test.go \
-+      --replace-fail "TestInstall" "SkipInstall"
-+    # skipping as test fails in sandbox
-+    substituteInPlace cmd/helm/pull_test.go \
-+      --replace-fail "TestPullCmd" "SkipPullCmd" \
-+      --replace-fail "TestPullWithCredentialsCmd" "SkipPullWithCredentialsCmd"
-   '';
- 
-   nativeBuildInputs = [ installShellFiles ];
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512855
+base-commit: 4367441274c44cd66548fec9c29e2b551bfe8f08
