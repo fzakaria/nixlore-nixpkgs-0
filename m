@@ -1,18 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-04-22
-Date: Thu, 23 Apr 2026 09:29:22 +0000
-Message-ID: <512693.r4161260878@nixpkgs.nixlore.dev>
-In-Reply-To: <512693@nixpkgs.nixlore.dev>
-References: <512693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shogihome, html2pdf: make use of compound licenses
+Date: Thu, 23 Apr 2026 09:31:27 +0000
+Message-ID: <512688.merged.1776936687@nixpkgs.nixlore.dev>
+In-Reply-To: <512688@nixpkgs.nixlore.dev>
+References: <512688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512693#pullrequestreview-4161260878
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512688
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `release-25.11`, and this PR causes 722 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-25.11`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into master as db82a65c397bfc2dc4cad0ae2b77bab29714a479.
