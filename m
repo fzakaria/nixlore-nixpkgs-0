@@ -1,19 +1,15 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syntaqlite: init at 0.7.1
-Date: Wed, 22 Apr 2026 23:31:09 +0000
-Message-ID: <507147.r4158488887@nixpkgs.nixlore.dev>
-In-Reply-To: <507147@nixpkgs.nixlore.dev>
-References: <507147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: Fix signing on Darwin
+Date: Thu, 23 Apr 2026 00:25:16 +0000
+Message-ID: <507139.c4300820632@nixpkgs.nixlore.dev>
+In-Reply-To: <507139@nixpkgs.nixlore.dev>
+References: <507139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507147#pullrequestreview-4158488887
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507139#issuecomment-4300820632
+X-GitHub-Login: dzmitry-lahoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
+works for me. can we merge it? seem like 0.4.9-1 is < current 0.4.12 - so we updates could proceed.
