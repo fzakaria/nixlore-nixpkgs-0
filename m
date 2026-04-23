@@ -1,39 +1,41 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/32] lxqt.libdbusmenu-lxqt: 0.3.0 -> 0.4.0
-Date: Thu, 23 Apr 2026 01:59:44 +0000
-Message-ID: <512621.patch.9978830573bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/32] lxqt.libfm-qt: 2.3.1 -> 2.4.0
+Date: Thu, 23 Apr 2026 01:59:45 +0000
+Message-ID: <512621.patch.2736632a4c78@nixpkgs.nixlore.dev>
 In-Reply-To: <512621@nixpkgs.nixlore.dev>
 References: <512621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512621/commits/9978830573bb4b5207ebea5af1ce278ffad5ecfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512621/commits/2736632a4c78ebd0de0ae1bbcc2559eedd799295
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lxqt/libdbusmenu-lxqt/compare/0.3.0...0.4.0
+Diff: https://github.com/lxqt/libfm-qt/compare/2.3.1...2.4.0
 ---
- pkgs/desktops/lxqt/libdbusmenu-lxqt/default.nix | 4 ++--
+ pkgs/desktops/lxqt/libfm-qt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/libdbusmenu-lxqt/default.nix b/pkgs/desktops/lxqt/libdbusmenu-lxqt/default.nix
-index deb47bc956a8..8d016f8ba767 100644
---- a/pkgs/desktops/lxqt/libdbusmenu-lxqt/default.nix
-+++ b/pkgs/desktops/lxqt/libdbusmenu-lxqt/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/desktops/lxqt/libfm-qt/default.nix b/pkgs/desktops/lxqt/libfm-qt/default.nix
+index f0c2c46d9c87..e1f25909741b 100644
+--- a/pkgs/desktops/lxqt/libfm-qt/default.nix
++++ b/pkgs/desktops/lxqt/libfm-qt/default.nix
+@@ -15,7 +15,7 @@
+   qttools,
+   wrapQtAppsHook,
+   gitUpdater,
+-  version ? "2.3.1",
++  version ? "2.4.0",
+   qtx11extras ? null,
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "libdbusmenu-lxqt";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "lxqt";
-     repo = "libdbusmenu-lxqt";
-     rev = version;
--    hash = "sha256-PqX8ShSu3CYN9XIRp6IjVmr/eKH+oLNhXvwiudUH660=";
-+    hash = "sha256-5X73kRUtOYeqBEIw2ctUnwXnWKPHDaoT489yT5nugZw=";
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash =
+       {
+         "1.4.0" = "sha256-QxPYSA7537K+/dRTxIYyg+Q/kj75rZOdzlUsmSdQcn4=";
+-        "2.3.1" = "sha256-2PDVNMBwzDpUOkZ7GnrWDMlXBeUgCyZ6vHXurW6fr4s=";
++        "2.4.0" = "sha256-gfyskv/TpAdBES0+O1MrrkQqTDqtAGtDMIwv3NF7pnE=";
+       }
+       ."${finalAttrs.version}";
    };
- 
-   nativeBuildInputs = [
