@@ -1,17 +1,22 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nbconvert: 7.16.6 -> 7.17.1
-Date: Thu, 23 Apr 2026 09:18:59 +0000
-Message-ID: <512543.r4161197436@nixpkgs.nixlore.dev>
-In-Reply-To: <512543@nixpkgs.nixlore.dev>
-References: <512543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildBazelPackage: support __structuredAttrs = true
+Date: Thu, 23 Apr 2026 09:37:26 +0000
+Message-ID: <512134.c4303328444@nixpkgs.nixlore.dev>
+In-Reply-To: <512134@nixpkgs.nixlore.dev>
+References: <512134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512543#pullrequestreview-4161197436
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512134#issuecomment-4303328444
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sounds good to have the proper expansion of the `bazelFlags`.
+However, I wonder how that worked before ?
 
-Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>
+In bant for instance, we have `bazelFlags` set, with two arguments; the compilation would not work if there was only one argument passed (as then `bazel` would complain about the missing argument to `--registry`)
+
+https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/ba/bant/package.nix#L32-L35
+
+... or am I misunderstanding what the goal is here ?
