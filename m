@@ -1,17 +1,29 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_mesa_25.2.6_=E2=86=92_25.3.6?=
-Date: Thu, 23 Apr 2026 08:30:39 +0000
-Message-ID: <512226.c4302917465@nixpkgs.nixlore.dev>
-In-Reply-To: <512226@nixpkgs.nixlore.dev>
-References: <512226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmix: ensure build info pointing to dev outputs is removed
+Date: Thu, 23 Apr 2026 08:30:51 +0000
+Message-ID: <512074.rc3129429073@nixpkgs.nixlore.dev>
+In-Reply-To: <512074.rc3129028811@nixpkgs.nixlore.dev>
+References: <512074@nixpkgs.nixlore.dev> <512074.rc3129028811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512226#issuecomment-4302917465
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512074#discussion_r3129429073
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I erroneously assumed semantic versioning when I opened this request but looking at that release page it looks like I should have requested the latest 25.2.x rather than 25.3.x, since I didn't expect an increase in the stable branch (X.Y for mesa, not just X) to be accepted as a request.
+> diff --git a/pkgs/by-name/pm/pmix/package.nix b/pkgs/by-name/pm/pmix/package.nix
+> @@ -91,8 +91,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    # into the library. This clears all references to $dev/include.
+> +    # into the library. This clears all references to $dev/include
+> +    # and the dev inputs recorded from build depencies and gcc.
+>      remove-references-to -t "''${!outputDev}" $(readlink -f $out/lib/libpmix.so)
+> +    remove-references-to -t "${stdenv.cc}" $(readlink -f $out/lib/libpmix.so)
+> +    remove-references-to ${
+> +      lib.concatStringsSep " " (
+> +        map (x: "-t \"${x.dev}\"") (lib.filter (x: x ? dev) finalAttrs.buildInputs)
 
-Yes, Mesa version numbers are not following semantic versioning. It is `<release year>.<release counter for release year>.<patch version counter>`. There is no semantic difference between 25.2->25.3 and 25.3->26.0. From an API perspective probably most of their releases would count as minor releases in semantic versioning, but changes in the drivers can break applications.
+> I can look it up, but in general it records `configureFlags`.
+
+Perhaps we can even patch this behavior before build, seems it would not be too hard to catch it.
