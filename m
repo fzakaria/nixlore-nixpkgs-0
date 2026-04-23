@@ -1,43 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tzdata: 2026a -> 2026b
-Date: Thu, 23 Apr 2026 21:11:40 +0000
-Message-ID: <512911.patch.28f2c00b1431@nixpkgs.nixlore.dev>
-In-Reply-To: <512911@nixpkgs.nixlore.dev>
-References: <512911@nixpkgs.nixlore.dev>
+Subject: Re: Null pointer accces in aggressive NSEC(3) cache
+Date: Thu, 23 Apr 2026 21:11:47 +0000
+Message-ID: <512717.c4308133918@nixpkgs.nixlore.dev>
+In-Reply-To: <512717@nixpkgs.nixlore.dev>
+References: <512717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512911/commits/28f2c00b143150689ef0220a07bca5b02c754797
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512717#issuecomment-4308133918
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.iana.org/hyperkitty/list/tz-announce@iana.org/thread/VX2Z3CBO6KHTYZNBBKFFWM7ZCI6TVCXP/
----
- pkgs/by-name/tz/tzdata/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
-index ea9457183064..ad04029c4b80 100644
---- a/pkgs/by-name/tz/tzdata/package.nix
-+++ b/pkgs/by-name/tz/tzdata/package.nix
-@@ -8,16 +8,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tzdata";
--  version = "2026a";
-+  version = "2026b";
- 
-   srcs = [
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzdata${finalAttrs.version}.tar.gz";
--      hash = "sha256-d7VBclk3u1O9kr1ITAtDvshUXi00Me4B8E748iA7orc=";
-+      hash = "sha256-EUVD2fGaa/61vKQ2hq6hc9OHVaPbHy7sESZHrpLG9UQ=";
-     })
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzcode${finalAttrs.version}.tar.gz";
--      hash = "sha256-+AoXou3dK1QEH5yY11sKqAOLAW18XecokqFG2ZOHQOE=";
-+      hash = "sha256-N+nthCf101IcIvxY4pPL+wQ9cO7fEAOHCzPzY/Yco0Q=";
-     })
-   ];
- 
+Fixed by https://github.com/NixOS/nixpkgs/pull/512793 https://github.com/NixOS/nixpkgs/pull/512849.
