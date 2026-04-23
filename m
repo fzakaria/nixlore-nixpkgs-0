@@ -1,95 +1,101 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] config.nix: add optional docPrefix
-Date: Thu, 23 Apr 2026 10:30:49 +0000
-Message-ID: <512740.patch.21d282bacd0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/nixpkgs.config: make use of the module defined in `config.nix`
+Date: Thu, 23 Apr 2026 10:30:50 +0000
+Message-ID: <512740.patch.d8d2005c1d35@nixpkgs.nixlore.dev>
 In-Reply-To: <512740@nixpkgs.nixlore.dev>
 References: <512740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512740/commits/21d282bacd0e5dbc347a591c9712074dbfaf990c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512740/commits/d8d2005c1d35d2c2a1235086295fcb6280221cbc
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes it possible to render it in the NixOS manual,
-as that one does not contain the Nixpkgs manual specific ones.
----
- pkgs/top-level/config.nix | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+This makes it so that the `nixpkgs.config` options can be merged with the module system
 
-diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-index 03cf2579d79e..b16b381307ee 100644
---- a/pkgs/top-level/config.nix
-+++ b/pkgs/top-level/config.nix
-@@ -6,9 +6,14 @@
- #     nix-build -A tests.config
- #
- 
--{ config, lib, ... }:
-+{
-+  config,
-+  lib,
-+  ...
-+}@args:
- 
+It also makes the defined options show up in search and the manual.
+---
+ nixos/modules/misc/nixpkgs.nix | 49 ++++++----------------------------
+ 1 file changed, 8 insertions(+), 41 deletions(-)
+
+diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+index dcb05e349197..5427b5f3308b 100644
+--- a/nixos/modules/misc/nixpkgs.nix
++++ b/nixos/modules/misc/nixpkgs.nix
+@@ -2,51 +2,12 @@
+   config,
+   options,
+   lib,
+-  pkgs,
+   ...
+ }:
  let
-+  docPrefix = args.docPrefix or "";
-   inherit (lib)
-     literalExpression
-     mapAttrsToList
-@@ -108,13 +113,13 @@ let
-     gitConfig = mkOption {
-       type = types.attrsOf (types.attrsOf types.anything);
-       description = ''
--        The default [git configuration](https://git-scm.com/docs/git-config#_variables) for all [`pkgs.fetchgit`](#fetchgit) calls.
-+        The default [git configuration](https://git-scm.com/docs/git-config#_variables) for all [`pkgs.fetchgit`](${docPrefix}#fetchgit) calls.
+   cfg = config.nixpkgs;
+   opt = options.nixpkgs;
  
-         Among many other potential uses, this can be used to override URLs to point to local mirrors.
- 
-         Changing this will not cause any rebuilds because `pkgs.fetchgit` produces a [fixed-output derivation](https://nix.dev/manual/nix/stable/glossary.html?highlight=fixed-output%20derivation#gloss-fixed-output-derivation).
- 
--        To set the configuration file directly, use the [`gitConfigFile`](#opt-gitConfigFile) option instead.
-+        To set the configuration file directly, use the [`gitConfigFile`](${docPrefix}#opt-gitConfigFile) option instead.
- 
-         To set the configuration file for individual calls, use `fetchgit { gitConfigFile = "..."; }`.
+-  isConfig = x: builtins.isAttrs x || lib.isFunction x;
+-
+-  optCall = f: x: if lib.isFunction f then f x else f;
+-
+-  mergeConfig =
+-    lhs_: rhs_:
+-    let
+-      lhs = optCall lhs_ { inherit lib pkgs; };
+-      rhs = optCall rhs_ { inherit lib pkgs; };
+-    in
+-    lib.recursiveUpdate lhs rhs
+-    // lib.optionalAttrs (lhs ? allowUnfreePackages) {
+-      allowUnfreePackages = lhs.allowUnfreePackages ++ (lib.attrByPath [ "allowUnfreePackages" ] [ ] rhs);
+-    }
+-    // lib.optionalAttrs (lhs ? packageOverrides) {
+-      packageOverrides =
+-        pkgs:
+-        optCall lhs.packageOverrides pkgs // optCall (lib.attrByPath [ "packageOverrides" ] { } rhs) pkgs;
+-    }
+-    // lib.optionalAttrs (lhs ? perlPackageOverrides) {
+-      perlPackageOverrides =
+-        pkgs:
+-        optCall lhs.perlPackageOverrides pkgs
+-        // optCall (lib.attrByPath [ "perlPackageOverrides" ] { } rhs) pkgs;
+-    };
+-
+-  configType = lib.mkOptionType {
+-    name = "nixpkgs-config";
+-    description = "nixpkgs config";
+-    check =
+-      x:
+-      let
+-        traceXIfNot = c: if c x then true else lib.traceSeqN 1 x false;
+-      in
+-      traceXIfNot isConfig;
+-    merge = args: lib.foldr (def: mergeConfig def.value) { };
+-  };
+-
+   overlayType = lib.mkOptionType {
+     name = "nixpkgs-overlay";
+     description = "nixpkgs overlay";
+@@ -165,7 +126,13 @@ in
+       example = lib.literalExpression ''
+         { allowBroken = true; allowUnfree = true; }
        '';
-@@ -128,9 +133,9 @@ let
-     gitConfigFile = mkOption {
-       type = types.nullOr types.path;
+-      type = configType;
++      type = lib.types.submoduleWith {
++        modules = [ ../../../pkgs/top-level/config.nix ];
++        specialArgs = {
++          docPrefix = "https://nixos.org/manual/nixpkgs/unstable/";
++        };
++        shorthandOnlyDefinesConfig = true;
++      };
        description = ''
--        A path to a [git configuration](https://git-scm.com/docs/git-config#_variables) file, to be used for all [`pkgs.fetchgit`](#fetchgit) calls.
-+        A path to a [git configuration](https://git-scm.com/docs/git-config#_variables) file, to be used for all [`pkgs.fetchgit`](${docPrefix}#fetchgit) calls.
- 
--        This overrides the [`gitConfig`](#opt-gitConfig) option, see its documentation for more details.
-+        This overrides the [`gitConfig`](${docPrefix}#opt-gitConfig) option, see its documentation for more details.
-       '';
-       default =
-         if config.gitConfig != { } then
-@@ -148,7 +153,7 @@ let
- 
-         For example, an override like `"registry.npmjs.org" = "my-mirror.local/registry.npmjs.org"` will replace a URL like `https://registry.npmjs.org/foo.tar.gz` with `https://my-mirror.local/registry.npmjs.org/foo.tar.gz`.
- 
--        To set the string directly, see [`npmRegistryOverridesString`](#opt-npmRegistryOverridesString).
-+        To set the string directly, see [`npmRegistryOverridesString`](${docPrefix}#opt-npmRegistryOverridesString).
-       '';
-       default = { };
-       example = {
-@@ -167,7 +172,7 @@ let
-       description = ''
-         A string containing a string with a JSON representation of NPM registry overrides for `fetchNpmDeps`.
- 
--        This overrides the [`npmRegistryOverrides`](#opt-npmRegistryOverrides) option, see its documentation for more details.
-+        This overrides the [`npmRegistryOverrides`](${docPrefix}#opt-npmRegistryOverrides) option, see its documentation for more details.
-       '';
-       default = builtins.toJSON config.npmRegistryOverrides;
-     };
-@@ -390,7 +395,7 @@ let
-       type = types.listOf types.str;
-       default = [ "https://tarballs.nixos.org" ];
-       description = ''
--        The set of content-addressed/hashed mirror URLs used by [`pkgs.fetchurl`](#sec-pkgs-fetchers-fetchurl).
-+        The set of content-addressed/hashed mirror URLs used by [`pkgs.fetchurl`](${docPrefix}#sec-pkgs-fetchers-fetchurl).
-         In case `pkgs.fetchurl` can't download from the given URLs,
-         it will try the hashed mirrors based on the expected output hash.
- 
+         Global configuration for Nixpkgs.
+         The complete list of [Nixpkgs configuration options](https://nixos.org/manual/nixpkgs/unstable/#sec-config-options-reference) is in the [Nixpkgs manual section on global configuration](https://nixos.org/manual/nixpkgs/unstable/#chap-packageconfig).
+@@ -406,7 +373,7 @@ in
+           '';
+         }
+         {
+-          assertion = opt.pkgs.isDefined -> cfg.config == { };
++          assertion = opt.pkgs.isDefined -> opt.config.highestPrio == 1500;
+           message = ''
+             Your system configures nixpkgs with an externally created instance.
+             `nixpkgs.config` options should be passed when creating the instance instead.
