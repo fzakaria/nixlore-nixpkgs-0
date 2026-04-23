@@ -1,27 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "zstg" <zstg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: set a custom User-Agent
-Date: Thu, 23 Apr 2026 14:35:09 +0000
-Message-ID: <512735.rc3131588404@nixpkgs.nixlore.dev>
-In-Reply-To: <512735.patch.46c595257818@nixpkgs.nixlore.dev>
-References: <512735@nixpkgs.nixlore.dev> <512735.patch.46c595257818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [25.11] {tor,mullvad}-browser: 15.0.9 -> 15.0.10, add maintainer
+Date: Thu, 23 Apr 2026 14:36:40 +0000
+Message-ID: <512781.r4163368452@nixpkgs.nixlore.dev>
+In-Reply-To: <512781@nixpkgs.nixlore.dev>
+References: <512781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512735#discussion_r3131588404
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512781#pullrequestreview-4163368452
+X-GitHub-Login: zstg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util-v2.py b/pkgs/build-support/rust/fetch-cargo-vendor-util-v2.py
-> @@ -0,0 +1,416 @@
-> [...]
-> +def create_http_session() -> requests.Session:
-> +    retries = Retry(
-> +        total=5,
-> +        backoff_factor=0.5,
-> +        status_forcelist=[500, 502, 503, 504]
-> +    )
-> +    session = requests.Session()
-> +    session.headers["User-Agent"] = "nixpkgs fetchCargoVendor/2 (https://github.com/NixOS/nixpkgs)"
+Approved.
 
-Maybe we can create an issue on nixpkgs for reports and just link to it here? WDYT @emilazy?
+Reviewed-by: zstg <zstg@users.noreply.github.com>
