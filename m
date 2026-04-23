@@ -1,51 +1,31 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrkflw: 0.7.3 -> 0.8.0
-Date: Thu, 23 Apr 2026 12:59:23 +0000
-Message-ID: <512536.c4304546639@nixpkgs.nixlore.dev>
-In-Reply-To: <512536@nixpkgs.nixlore.dev>
-References: <512536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: expanded error message when no options defined
+Date: Thu, 23 Apr 2026 13:09:03 +0000
+Message-ID: <512256.rc3131000779@nixpkgs.nixlore.dev>
+In-Reply-To: <512256.patch.2488c0d414f9@nixpkgs.nixlore.dev>
+References: <512256@nixpkgs.nixlore.dev> <512256.patch.2488c0d414f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512536#issuecomment-4304546639
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512256#discussion_r3131000779
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -361,6 +361,12 @@ let
+> [...]
+>  
+>                  It seems as if you're trying to declare an option by placing it into `config' rather than `options'!
+> +                This can also occur when a `config` value is defined without a corresponding option declaration.
+> +
+> +                To resolve this, verify that:
+> +                - The option is declared in `options', not `config'.
+> +                - All modules that declare the option are included in `imports'.
+> +                - You have defined the necessary option.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 512536`
-Commit: [`aed855597c6e717422a6a760202e69d6ee816e61`](https://github.com/NixOS/nixpkgs/commit/aed855597c6e717422a6a760202e69d6ee816e61) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aed855597c6e717422a6a760202e69d6ee816e61..pull/512536/head))
-Merge: [`ecae5964c452d51b24256892dfca08570f1ec716`](https://github.com/NixOS/nixpkgs/commit/ecae5964c452d51b24256892dfca08570f1ec716)
-
-Logs: https://github.com/musjj/nixpkgs-review-gha/actions/runs/24836263158
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- wrkflw
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- wrkflw
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- wrkflw
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- wrkflw
+Maybe this? 
+```suggestion
+                - Check for typos in the option path..
+```
+How do i check if the necessary option is defined?
