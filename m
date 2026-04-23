@@ -1,23 +1,31 @@
-From: "TerrorJack" <TerrorJack@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/thelounge: add network-online.target to after & wants
-Date: Thu, 23 Apr 2026 10:08:53 +0000
-Message-ID: <512315.rc3129991522@nixpkgs.nixlore.dev>
-In-Reply-To: <512315.rc3125002518@nixpkgs.nixlore.dev>
-References: <512315@nixpkgs.nixlore.dev> <512315.rc3125002518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon-child-fe: init at 1.0.5
+Date: Thu, 23 Apr 2026 10:09:32 +0000
+Message-ID: <512550.r4161523619@nixpkgs.nixlore.dev>
+In-Reply-To: <512550@nixpkgs.nixlore.dev>
+References: <512550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512315#discussion_r3129991522
-X-GitHub-Login: TerrorJack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512550#pullrequestreview-4161523619
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/thelounge.nix b/nixos/modules/services/networking/thelounge.nix
-> @@ -112,6 +112,8 @@ in
->      systemd.services.thelounge = {
->        description = "The Lounge web IRC client";
->        wantedBy = [ "multi-user.target" ];
-> +      after = [ "network-online.target" ];
-> +      wants = [ "network-online.target" ];
+Approved.
 
-we want both `after`/`wants` as explained above, and almost all nixos service modules that require `network-online.target` has both.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512550`
+Commit: `4f74d94df132ffb362bad5e5f1976ec097d1460e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- moon-child-fe
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
