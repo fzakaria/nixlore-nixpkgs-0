@@ -1,100 +1,48 @@
-From: "Lucas Ransan" <lucas@ransan.fr>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] px: init at 0.11.0
-Date: Thu, 23 Apr 2026 12:36:31 +0000
-Message-ID: <512760.patch.bfbcb5d62a65@nixpkgs.nixlore.dev>
-In-Reply-To: <512760@nixpkgs.nixlore.dev>
-References: <512760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] itsycal: 0.15.10 -> 0.15.12
+Date: Thu, 23 Apr 2026 12:39:01 +0000
+Message-ID: <512761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512760/commits/bfbcb5d62a65900365bf1dc4f8abf62915068814
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512761
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/px/px/package.nix | 75 ++++++++++++++++++++++++++++++++++
- 1 file changed, 75 insertions(+)
- create mode 100644 pkgs/by-name/px/px/package.nix
+https://github.com/user-attachments/assets/7b920b48-203c-4197-83d8-90444c7ed1b5
 
-diff --git a/pkgs/by-name/px/px/package.nix b/pkgs/by-name/px/px/package.nix
-new file mode 100644
-index 000000000000..5532b90a476c
---- /dev/null
-+++ b/pkgs/by-name/px/px/package.nix
-@@ -0,0 +1,75 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "px";
-+  version = "0.11.0";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "genotrance";
-+    repo = "px";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Iv2B21XMrvDba4XaaD0B7g4wDfDIfKwRuWBpo1RyH1k=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    h11
-+    keyring
-+    keyrings-alt
-+    netaddr
-+    psutil
-+    pymcurl
-+    pyspnego
-+    python-dotenv
-+    quickjs-ng
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    writableTmpDirAsHomeHook
-+    pytestCheckHook
-+    pytest-xdist
-+    pytest-httpbin
-+  ];
-+
-+  # Makes tests fail in all sorts of ways
-+  dontUsePytestXdist = true;
-+
-+  preCheck = ''
-+    export PXBIN=$out/bin/px
-+    substituteInPlace tests/helpers.py tests/test_network.py \
-+      --replace-fail 'cmd = f"px' "cmd = f\"$out/bin/px"
-+  '';
-+
-+  meta = {
-+    description = "HTTP proxy server to automatically authenticate through an NTLM proxy";
-+    longDescription = ''
-+      An HTTP(s) proxy server that allows applications to authenticate
-+      through an NTLM or Kerberos proxy server, typically used in
-+      corporate deployments, without having to deal with the actual
-+      handshake. Px leverages Windows SSPI or single sign-on and
-+      automatically authenticates using the currently logged in
-+      Windows user account. It is also possible to run Px on Windows,
-+      Linux and MacOS without single sign-on by configuring the
-+      domain, username and password to authenticate with.
-+
-+      Px uses libcurl and supports all the authentication mechanisms
-+      supported by [libcurl](https://curl.se/libcurl/c/CURLOPT_HTTPAUTH.html).
-+    '';
-+    mainProgram = "px";
-+    homepage = "https://github.com/genotrance/px";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ luc65r ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512761
+base-commit: f9c37073440ad7b9fa30b3c5380e8a59b7adf2e0
