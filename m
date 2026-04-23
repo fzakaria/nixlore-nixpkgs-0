@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "0xB10C" <0xB10C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitcoin: 30.2 -> 31.0
-Date: Thu, 23 Apr 2026 15:38:10 +0000
-Message-ID: <511775.c4305760067@nixpkgs.nixlore.dev>
+Date: Thu, 23 Apr 2026 15:46:41 +0000
+Message-ID: <511775.c4305821127@nixpkgs.nixlore.dev>
 In-Reply-To: <511775@nixpkgs.nixlore.dev>
 References: <511775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511775#issuecomment-4305760067
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511775#issuecomment-4305821127
+X-GitHub-Login: 0xB10C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-511775-to-release-25.11 origin/release-25.11
-cd .worktree/backport-511775-to-release-25.11
-git switch --create backport-511775-to-release-25.11
-git cherry-pick -x 193e6decd7a92dcf3a880f7bb9fcde8d45e36202 8a06b6413e7480ca9d79dca3439ab3632e102614
-```
+Doing a manual backport to 25.11 here: https://github.com/NixOS/nixpkgs/pull/512820
