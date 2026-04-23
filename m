@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x42-plugins: 20260125 -> 20260420
-Date: Thu, 23 Apr 2026 07:35:38 +0000
-Message-ID: <512601.c4302525980@nixpkgs.nixlore.dev>
-In-Reply-To: <512601@nixpkgs.nixlore.dev>
-References: <512601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x42-avldrums: 0.7.3 -> 0.7.4
+Date: Thu, 23 Apr 2026 07:35:39 +0000
+Message-ID: <512602.c4302526094@nixpkgs.nixlore.dev>
+In-Reply-To: <512602@nixpkgs.nixlore.dev>
+References: <512602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512601#issuecomment-4302525980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512602#issuecomment-4302526094
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
