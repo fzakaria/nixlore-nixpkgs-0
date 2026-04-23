@@ -1,48 +1,31 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek@applicative.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-test-driver: don't assert on vhost_vsock
-Date: Thu, 23 Apr 2026 09:44:39 +0000
-Message-ID: <512730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-test-driver: don't assert on vhost_vsock as tests without VMs would be just fine without it
+Date: Thu, 23 Apr 2026 09:44:40 +0000
+Message-ID: <512730.patch.b35551e8388c@nixpkgs.nixlore.dev>
+In-Reply-To: <512730@nixpkgs.nixlore.dev>
+References: <512730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512730/commits/b35551e8388c5cbf048704a4c7958ed4110a6047
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR solves the problem that the removed assertion fires on tests that don't have VMS but only containers in interactive mode.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512730
-base-commit: 8cf389d2e46b782ad9ab2c82361dd3679f656022
+ nixos/lib/test-driver/src/test_driver/driver.py | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
+index 91d38b7e1828..9ee11ff41ea0 100644
+--- a/nixos/lib/test-driver/src/test_driver/driver.py
++++ b/nixos/lib/test-driver/src/test_driver/driver.py
+@@ -360,8 +360,6 @@ class Driver:
+         if not self.config.enable_ssh_backdoor:
+             return
+ 
+-        assert self.vhost_vsock is not None
+-
+         if self.machines:
+             print("SSH backdoor enabled, the machines can be accessed like this:")
+             print(
