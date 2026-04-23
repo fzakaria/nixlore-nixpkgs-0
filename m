@@ -1,18 +1,20 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: minio: package abandoned by upstream
-Date: Thu, 23 Apr 2026 09:19:16 +0000
-Message-ID: <490996.c4303217002@nixpkgs.nixlore.dev>
+Date: Thu, 23 Apr 2026 09:55:11 +0000
+Message-ID: <490996.c4303436999@nixpkgs.nixlore.dev>
 In-Reply-To: <490996@nixpkgs.nixlore.dev>
 References: <490996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490996#issuecomment-4303217002
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490996#issuecomment-4303436999
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minio upstream published some CVE so we now have 2 confirmed vulnerabilities that we cannot patch.
+It's even worse. There are more:
 
-https://github.com/minio/minio/security/advisories/GHSA-9c4q-hq6p-c237 / https://github.com/NixOS/nixpkgs/issues/512663
-https://github.com/minio/minio/security/advisories/GHSA-hv4r-mvr4-25vw / https://github.com/NixOS/nixpkgs/issues/512664
+https://github.com/minio/minio/security/advisories/GHSA-5cx5-wh4m-82fh
+https://github.com/minio/minio/security/advisories/GHSA-jv87-32hw-hh99
+https://github.com/minio/minio/security/advisories/GHSA-3rh2-v3gr-35p9
+https://github.com/minio/minio/security/advisories/GHSA-h749-fxx7-pwpg
