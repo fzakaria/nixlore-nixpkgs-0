@@ -1,15 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui-beta: 8.12.0-11.BETA -> 8.12.12-43.BETA
-Date: Thu, 23 Apr 2026 18:35:52 +0000
-Message-ID: <512844.merged.1776969352@nixpkgs.nixlore.dev>
-In-Reply-To: <512844@nixpkgs.nixlore.dev>
-References: <512844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tidal-for-mac: Add native macOS Tidal client
+Date: Thu, 23 Apr 2026 18:36:27 +0000
+Message-ID: <512749.rc3132988117@nixpkgs.nixlore.dev>
+In-Reply-To: <512749.rc3132805496@nixpkgs.nixlore.dev>
+References: <512749@nixpkgs.nixlore.dev> <512749.rc3132805496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512844
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512749#discussion_r3132988117
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 170e67ce64fb1a7f0a6af4884f1e7ba59fb225fa.
+> diff --git a/pkgs/by-name/ti/tidal-for-mac/package.nix b/pkgs/by-name/ti/tidal-for-mac/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  dontBuild = true;
+> +  dontUnpack = true;
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p "$out/Applications"
+> +    cp -a "$src" "$out/Applications/Tidal.app"
+
+It affects anyone who would try to override the package, and it will cause headaches in the future to anyone trying to make changes if they don't catch this. Using `$src` is a bad practice.
