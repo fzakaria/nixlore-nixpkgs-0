@@ -1,46 +1,68 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pumpkin: init at 0-unstable-2026-03-05
-Date: Thu, 23 Apr 2026 03:03:54 +0000
-Message-ID: <512627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pumpkin: init at 0-unstable-2026-05-30
+Date: Thu, 23 Apr 2026 03:03:55 +0000
+Message-ID: <512627.patch.ccaab80168aa@nixpkgs.nixlore.dev>
+In-Reply-To: <512627@nixpkgs.nixlore.dev>
+References: <512627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512627/commits/ccaab80168aabc1e42abebdfd68f18aaf7005de9
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+pumpkin: fix version string
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Acid Bong <acidbong@tilde.club>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512627
-base-commit: e489c67b04e268feeb521f18a2fca52757370853
+ pkgs/by-name/pu/pumpkin/package.nix | 40 +++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/pu/pumpkin/package.nix
+
+diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
+new file mode 100644
+index 000000000000..d9bebe62e583
+--- /dev/null
++++ b/pkgs/by-name/pu/pumpkin/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "pumpkin";
++  version = "0-unstable-2026-06-02";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Pumpkin-MC";
++    repo = "Pumpkin";
++    rev = "24e3b597121eda31cf25cc94e42cc4d823a94123";
++    hash = "sha256-SQpsYI2YZ93xsDMr69vnuGwH+GsXMeEtZFacDmWsSHY=";
++  };
++
++  cargoHash = "sha256-9C90MdGbFEhminPvrZIqQ0o6nJPdO42Lqrxpl/sKUbs=";
++
++  meta = {
++    description = "Modern OSS Minecraft server in Rust";
++    longDescription = ''
++      Pumpkin is a server built from the ground-up. Its plugin system uses WebAssembly
++      as a sandboxed plugin runtime. Unlike traditional JVM-based servers such as Vanilla, Spigot, or Paper,
++      Pumpkin compiles to a single native executable with no Java runtime
++      dependency, achieving startup times around 5 milliseconds, idle memory
++      usage around 100MB, and near-zero CPU overhead at idle. It is fully
++      multi-threaded, and supports both Java Edition and Bedrock Edition clients
++      natively.
++    '';
++    homepage = "https://pumpkinmc.org/";
++    changelog = "https://github.com/Pumpkin-MC/Pumpkin/commit/${finalAttrs.src.rev}";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "pumpkin";
++    maintainers = with lib.maintainers; [ philocalyst ];
++    platforms = lib.platforms.all;
++  };
++})
