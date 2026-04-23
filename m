@@ -1,24 +1,27 @@
-From: "cromachina" <cromachina@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blender 5.1.0: segfault on startup due to LLVM version mismatch (LLVM 19 via OSL + LLVM 21)
-Date: Thu, 23 Apr 2026 20:39:39 +0000
-Message-ID: <508671.c4307873313@nixpkgs.nixlore.dev>
-In-Reply-To: <508671@nixpkgs.nixlore.dev>
-References: <508671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] surfpool: init at 1.2.0
+Date: Thu, 23 Apr 2026 22:06:40 +0000
+Message-ID: <509048.rc3134187343@nixpkgs.nixlore.dev>
+In-Reply-To: <509048.patch.033e82448a28@nixpkgs.nixlore.dev>
+References: <509048@nixpkgs.nixlore.dev> <509048.patch.033e82448a28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508671#issuecomment-4307873313
-X-GitHub-Login: cromachina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509048#discussion_r3134187343
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm experiencing this same crash with LLVM mismatches, except only when explicitly running Cycles with my AMD GPU.
-This happens in `blender 5.1.1` as well.
+> diff --git a/pkgs/by-name/su/surfpool/package.nix b/pkgs/by-name/su/surfpool/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    hash = "sha256-PGCzlnu7YxueQ16uae2818I9vXWdMRFRGaFzg2DIIgo=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  cargoHash = "sha256-ephKNAJ9PtTz/EN9dGFn6LnIySU0g/GNz8Jg9JDKTSI=";
+> +
+> +  postPatch = ''
+> +    # instead of downloading the surfpool-web-ui at build time, we fetch it beforehand and use it
 
-[blender.crash.txt](https://github.com/user-attachments/files/27026496/blender.crash.txt)
-
-Notifying maintainers: @amarshall @veprbl
-
-System Info:
- - host os: `Linux 6.19.11-zen1, NixOS, 26.05 (Yarara), 26.05.20260418.b12141e`
- - gpu: `AMD Radeon RX 7900 XTX`
+add a link to https://github.com/solana-foundation/surfpool/pull/628 in comment
