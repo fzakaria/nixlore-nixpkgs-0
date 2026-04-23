@@ -1,48 +1,38 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ocamlnet: don't use stringy license
-Date: Thu, 23 Apr 2026 09:35:12 +0000
-Message-ID: <512727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ocamlnet: don't use stringy license
+Date: Thu, 23 Apr 2026 09:35:13 +0000
+Message-ID: <512727.patch.6aa17ff4eba5@nixpkgs.nixlore.dev>
+In-Reply-To: <512727@nixpkgs.nixlore.dev>
+References: <512727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512727/commits/6aa17ff4eba50c2f4fa9e3aefa096f065726348c
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is mit bsd3 and gpl2 according to https://gitlab.com/gerdstolpmann/lib-ocamlnet3/-/blob/master/README.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is mit bsd3 and gpl3 according to https://gitlab.com/gerdstolpmann/lib-ocamlnet3/-/blob/master/README.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512727
-base-commit: 39c0de0d26c592ddc844d4c1f768663167bef2d2
+ pkgs/development/ocaml-modules/ocamlnet/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocamlnet/default.nix b/pkgs/development/ocaml-modules/ocamlnet/default.nix
+index a7d0e734b990..1591aeea6494 100644
+--- a/pkgs/development/ocaml-modules/ocamlnet/default.nix
++++ b/pkgs/development/ocaml-modules/ocamlnet/default.nix
+@@ -64,7 +64,13 @@ stdenv.mkDerivation rec {
+   meta = {
+     homepage = "http://projects.camlcity.org/projects/ocamlnet.html";
+     description = "Library implementing Internet protocols (http, cgi, email, etc.) for OCaml";
+-    license = "Most Ocamlnet modules are released under the zlib/png license. The HTTP server module Nethttpd is, however, under the GPL.";
++    license =
++      with lib.licenses;
++      AND [
++        mit
++        bsd3
++        gpl2Only
++      ];
+     inherit (ocaml.meta) platforms;
+     broken = lib.versionOlder ocaml.version "4.02" || lib.versionAtLeast ocaml.version "5.0";
+   };
