@@ -1,29 +1,103 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] crystal: 1.19.2 -> 1.20.3
-Date: Thu, 23 Apr 2026 19:32:52 +0000
-Message-ID: <512881.patch.456f4a6060e3@nixpkgs.nixlore.dev>
-In-Reply-To: <512881@nixpkgs.nixlore.dev>
-References: <512881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] urweb: fix build with gcc15; migrate to by-name
+Date: Thu, 23 Apr 2026 19:34:35 +0000
+Message-ID: <512673.c4307302696@nixpkgs.nixlore.dev>
+In-Reply-To: <512673@nixpkgs.nixlore.dev>
+References: <512673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512881/commits/456f4a6060e387a453d6a22e2def39af624722c2
-X-GitHub-Login: Fijxu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512673#issuecomment-4307302696
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/crystal/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index 730212b5d441..3fb917cb20d7 100644
---- a/pkgs/development/compilers/crystal/default.nix
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -366,5 +366,5 @@ rec {
-     doCheck = false;
-   };
- 
--  crystal = crystal_1_19;
-+  crystal = crystal_1_20;
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 512673`
+Commit: [`5400e6227809beffcfe5c03d6958708316afc5e4`](https://github.com/NixOS/nixpkgs/commit/5400e6227809beffcfe5c03d6958708316afc5e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5400e6227809beffcfe5c03d6958708316afc5e4..pull/512673/head))
+Merge: [`a24c263aba91bd7dceba1bc0980efdb4c4d9547a`](https://github.com/NixOS/nixpkgs/commit/a24c263aba91bd7dceba1bc0980efdb4c4d9547a)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24824774633
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- urweb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- urweb
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- urweb
+
+---
+
+Error logs: `x86_64-darwin`
+
+urweb
+<pre>Undefined symbols for architecture x86_64:
+  &quot;_uw_copy_client_data&quot;, referenced from:
+      _uw_set_client_data in urweb.o
+      _uw_login in urweb.o
+  &quot;_uw_do_expunge&quot;, referenced from:
+      _uw_expunge in urweb.o
+  &quot;_uw_free_client_data&quot;, referenced from:
+      _uw_free in urweb.o
+  &quot;_uw_global_custom&quot;, referenced from:
+      _uw_global_init in urweb.o
+  &quot;_uw_init_client_data&quot;, referenced from:
+      _uw_init in urweb.o
+      _uw_login in urweb.o
+  &quot;_uw_post_expunge&quot;, referenced from:
+      _uw_expunge in urweb.o
+ld: symbol(s) not found for architecture x86_64
+collect2: error: ld returned 1 exit status
+make[1]: *** [Makefile:479: liburweb.la] Error 1
+make[1]: Leaving directory &#x27;/nix/build/nix-6537-3775103967/urweb-20200209/src/c&#x27;
+make: *** [Makefile:431: all-recursive] Error 1</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- urweb
+
+---
+
+Error logs: `aarch64-darwin`
+
+urweb
+<pre>Undefined symbols for architecture arm64:
+  &quot;_uw_copy_client_data&quot;, referenced from:
+      _uw_set_client_data in urweb.o
+      _uw_login in urweb.o
+  &quot;_uw_do_expunge&quot;, referenced from:
+      _uw_expunge in urweb.o
+  &quot;_uw_free_client_data&quot;, referenced from:
+      _uw_free in urweb.o
+  &quot;_uw_global_custom&quot;, referenced from:
+      _uw_global_init in urweb.o
+  &quot;_uw_init_client_data&quot;, referenced from:
+      _uw_init in urweb.o
+      _uw_login in urweb.o
+  &quot;_uw_post_expunge&quot;, referenced from:
+      _uw_expunge in urweb.o
+ld: symbol(s) not found for architecture arm64
+collect2: error: ld returned 1 exit status
+make[1]: *** [Makefile:479: liburweb.la] Error 1
+make[1]: Leaving directory &#x27;/nix/build/nix-5257-2084294753/urweb-20200209/src/c&#x27;
+make: *** [Makefile:431: all-recursive] Error 1</pre>
