@@ -1,16 +1,29 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] zellij: 0.43.1 -> 0.44.0
-Date: Thu, 23 Apr 2026 02:21:18 +0000
-Message-ID: <511674.c4301314164@nixpkgs.nixlore.dev>
-In-Reply-To: <511674@nixpkgs.nixlore.dev>
-References: <511674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bravado: init at 12.0.1
+Date: Thu, 23 Apr 2026 02:38:31 +0000
+Message-ID: <511895.rc3128014504@nixpkgs.nixlore.dev>
+In-Reply-To: <511895.patch.7f3c12488ccf@nixpkgs.nixlore.dev>
+References: <511895@nixpkgs.nixlore.dev> <511895.patch.7f3c12488ccf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511674#issuecomment-4301314164
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511895#discussion_r3128014504
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related issue:
-- https://github.com/NixOS/nixpkgs/issues/512616
+> diff --git a/pkgs/development/python-modules/bravado/default.nix b/pkgs/development/python-modules/bravado/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  pname = "bravado";
+> +  version = "12.0.1";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Yelp";
+> +    repo = "bravado";
+> +    rev = "v${version}";
+
+```suggestion
+    tag = "v${version}";
+```
