@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledger-live-desktop: 4.0.0 -> 4.2.0
-Date: Thu, 23 Apr 2026 12:53:27 +0000
-Message-ID: <512769.patch.5304e908bff5@nixpkgs.nixlore.dev>
-In-Reply-To: <512769@nixpkgs.nixlore.dev>
-References: <512769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] {tor,mullvad}-browser: 15.0.9 -> 15.0.10, add maintainer
+Date: Thu, 23 Apr 2026 12:54:39 +0000
+Message-ID: <512770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512769/commits/5304e908bff5a4f992da2ff2b1399a4a8b85771f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512770
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/ledger-live-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #512076.
 
-diff --git a/pkgs/by-name/le/ledger-live-desktop/package.nix b/pkgs/by-name/le/ledger-live-desktop/package.nix
-index 22db281973b8..f18b6425b766 100644
---- a/pkgs/by-name/le/ledger-live-desktop/package.nix
-+++ b/pkgs/by-name/le/ledger-live-desktop/package.nix
-@@ -8,11 +8,11 @@
- 
- let
-   pname = "ledger-live-desktop";
--  version = "4.0.0";
-+  version = "4.2.0";
- 
-   src = fetchurl {
-     url = "https://download.live.ledger.com/${pname}-${version}-linux-x86_64.AppImage";
--    hash = "sha256-aM6hHOJ3ZlBEoTDfHxb37WqqyCfHJRaeqg14w/jQLvg=";
-+    hash = "sha256-gJ/5/bCNBkNmKgsIxoOvkbE1FLY9KX6TFVOQe/wAVGM=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512770
+base-commit: 6ea81a59ced133851d02042d2ba8c2911fd54546
