@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rostby" <rostby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ipu7: init
-Date: Thu, 23 Apr 2026 04:00:07 +0000
-Message-ID: <479283.c4301641805@nixpkgs.nixlore.dev>
-In-Reply-To: <479283@nixpkgs.nixlore.dev>
-References: <479283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
+Date: Thu, 23 Apr 2026 16:53:00 +0000
+Message-ID: <479368.c4306229278@nixpkgs.nixlore.dev>
+In-Reply-To: <479368@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479283#issuecomment-4301641805
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#issuecomment-4306229278
+X-GitHub-Login: rostby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/ipu7-webcam-support/71373/6
+Are we gonna get GTA 6 before hytale-launcher in nixpkgs?
