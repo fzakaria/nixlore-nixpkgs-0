@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nim: huge refactor of packages
-Date: Wed, 22 Apr 2026 01:04:48 +0000
-Message-ID: <496960.c4292853797@nixpkgs.nixlore.dev>
-In-Reply-To: <496960@nixpkgs.nixlore.dev>
-References: <496960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc: 0.9.3 -> 0.9.6
+Date: Thu, 23 Apr 2026 10:14:55 +0000
+Message-ID: <496751.merged.1776939295@nixpkgs.nixlore.dev>
+In-Reply-To: <496751@nixpkgs.nixlore.dev>
+References: <496751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496960#issuecomment-4292853797
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496751
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2965
+Merged into master as 0d0687e63ece6c5edd0d96f025447d7125fedd4a.
