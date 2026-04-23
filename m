@@ -1,27 +1,15 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdudaemon: init at 1.1.1
-Date: Wed, 22 Apr 2026 16:03:49 +0000
-Message-ID: <499230.rc3125298125@nixpkgs.nixlore.dev>
-In-Reply-To: <499230.rc3125142823@nixpkgs.nixlore.dev>
-References: <499230@nixpkgs.nixlore.dev> <499230.rc3125142823@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_watchexec_2.3.2_=E2=86=92_2.5.0?=
+Date: Thu, 23 Apr 2026 03:07:56 +0000
+Message-ID: <499178.c4301477695@nixpkgs.nixlore.dev>
+In-Reply-To: <499178@nixpkgs.nixlore.dev>
+References: <499178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499230#discussion_r3125298125
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499178#issuecomment-4301477695
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/pdudaemon.nix b/nixos/modules/services/hardware/pdudaemon.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +  config = lib.mkIf cfg.enable {
-> +    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
-> +
-> +    systemd.services.pdudaemon = {
-> +      after = [ "network-online.target" ];
-> +      description = "Control and Queueing daemon for PDUs";
-> +      serviceConfig = {
-> +        ExecStart = "${lib.getExe pkgs.pdudaemon} --conf ${configFile}";
-
-resolved in 9508002438eb2b843baa092127df693b6d05b6a8
+Closing as completed. Package `watchexec` is now at version `2.5.1` in nixpkgs-unstable (requested `2.5.0`).
