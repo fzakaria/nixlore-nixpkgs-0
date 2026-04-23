@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 149.0.2-2 -> 150.0-1
-Date: Thu, 23 Apr 2026 13:22:46 +0000
-Message-ID: <512214.c4304714968@nixpkgs.nixlore.dev>
-In-Reply-To: <512214@nixpkgs.nixlore.dev>
-References: <512214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrkflw: 0.7.3 -> 0.8.0
+Date: Thu, 23 Apr 2026 13:24:58 +0000
+Message-ID: <512536.c4304733046@nixpkgs.nixlore.dev>
+In-Reply-To: <512536@nixpkgs.nixlore.dev>
+References: <512536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512214#issuecomment-4304714968
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512536#issuecomment-4304733046
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #512779
+> I wonder if it's a rate-limit thing
+
+possibly, seems like zed is having similar issues (in nixpkgs)
+
+#512774
