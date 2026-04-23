@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bubylou" <bubylou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.netbox-qrcode: fix build failure
-Date: Thu, 23 Apr 2026 20:25:02 +0000
-Message-ID: <512525.r4165694738@nixpkgs.nixlore.dev>
-In-Reply-To: <512525@nixpkgs.nixlore.dev>
-References: <512525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vintagestory: 1.21.7 -> 1.22.2
+Date: Thu, 23 Apr 2026 20:26:08 +0000
+Message-ID: <512160.r4165701184@nixpkgs.nixlore.dev>
+In-Reply-To: <512160@nixpkgs.nixlore.dev>
+References: <512160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512525#pullrequestreview-4165694738
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512160#pullrequestreview-4165701184
+X-GitHub-Login: bubylou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Built, ran, and flew around a bit.
+
+Reviewed-by: bubylou <bubylou@users.noreply.github.com>
