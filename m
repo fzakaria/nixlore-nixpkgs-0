@@ -1,17 +1,27 @@
-From: "BlueDrink9" <BlueDrink9@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_mesa_25.2.6_=E2=86=92_25.3.6?=
-Date: Thu, 23 Apr 2026 01:14:13 +0000
-Message-ID: <512226.c4301042827@nixpkgs.nixlore.dev>
-In-Reply-To: <512226@nixpkgs.nixlore.dev>
-References: <512226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.4.106 -> 6.4.128
+Date: Thu, 23 Apr 2026 01:15:30 +0000
+Message-ID: <512461.rc3127771994@nixpkgs.nixlore.dev>
+In-Reply-To: <512461.patch.0f954232f573@nixpkgs.nixlore.dev>
+References: <512461@nixpkgs.nixlore.dev> <512461.patch.0f954232f573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512226#issuecomment-4301042827
-X-GitHub-Login: BlueDrink9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512461#discussion_r3127771994
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did see a Nix OS discussion about making it easier to switch between different versions of Mesa, but I imagine that's a complex and far down the line change… 
+> diff --git a/pkgs/tools/security/metasploit/default.nix b/pkgs/tools/security/metasploit/default.nix
+> @@ -18,13 +18,13 @@ let
+> [...]
+> +  version = "6.4.128";
+>  
+>    src = fetchFromGitHub {
+>      owner = "rapid7";
+>      repo = "metasploit-framework";
+>      tag = finalAttrs.version;
+> -    hash = "sha256-FpSx6CuVa2fOCoJesQcK+Nft+6k8iPDKyGvTec8TMbo=";
+> +    hash = "sha256-rIWk5lkPtwIrCF/JmyvZgkeX6vM81Rl4edJWAloOksU=";
 
-If there were a security critical bug fix introduced, I presume that would be sufficient criteria for backporting Mesa? So the question seems to be what risk-reward threshold below that upper limit becomes worth taking
+PR description still contains the template text but doesn’t include a changelog link or a summary of notable upstream changes for the 6.4.106 → 6.4.128 update. Please add a brief summary and link to upstream release notes / compare view (or highlight any breaking changes), since this update pulls in multiple dependency bumps (e.g., Rails patchlevel, Puma 8).
