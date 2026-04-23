@@ -1,48 +1,38 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ipa: Exclude common virtual interfaces from dyndns defaults
-Date: Thu, 23 Apr 2026 15:34:06 +0000
-Message-ID: <512816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ipa: Exclude common virtual interfaces from dyndns defaults
+Date: Thu, 23 Apr 2026 15:34:07 +0000
+Message-ID: <512816.patch.51d7f40ca914@nixpkgs.nixlore.dev>
+In-Reply-To: <512816@nixpkgs.nixlore.dev>
+References: <512816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512816/commits/51d7f40ca91480a50fd465a6a4cefb964e7ee34c
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #512743
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512816
-base-commit: ec17a7780675d2a6897c41d41b9913d8d6f1b621
+ nixos/modules/security/ipa.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/security/ipa.nix b/nixos/modules/security/ipa.nix
+index 71406d28cb12..539c92ad5515 100644
+--- a/nixos/modules/security/ipa.nix
++++ b/nixos/modules/security/ipa.nix
+@@ -131,8 +131,12 @@ in
+         interface = lib.mkOption {
+           type = lib.types.str;
+           example = "eth0";
+-          default = "*";
+-          description = "Network interface to perform hostname updates through.";
++          default = "!docker0, !podman0, !veth*, *";
++          description = ''
++            Network interface or list of interfaces whose IP addresses should be
++            used for dynamic DNS updates. See `man sssd-ipa` for a full
++            explanation of the dyndns_iface option.
++          '';
+         };
+       };
+ 
