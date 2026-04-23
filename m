@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add sempiternal-aurora email
-Date: Thu, 23 Apr 2026 13:26:42 +0000
-Message-ID: <512755.merged.1776950802@nixpkgs.nixlore.dev>
-In-Reply-To: <512755@nixpkgs.nixlore.dev>
-References: <512755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: set a custom User-Agent
+Date: Thu, 23 Apr 2026 13:27:59 +0000
+Message-ID: <512735.c4304757303@nixpkgs.nixlore.dev>
+In-Reply-To: <512735@nixpkgs.nixlore.dev>
+References: <512735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512755
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512735#issuecomment-4304757303
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68296308fdfd5fa3fda96b9df11d280b22489cb0.
+For now we can copy the Python file, fix the user agent in only one of them, and use that one in the FOD. That should avoid rebuilds and can be cleaned up on `staging`.
