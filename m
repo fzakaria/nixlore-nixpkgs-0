@@ -1,19 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "0xB10C" <0xB10C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: update radicle domains
-Date: Thu, 23 Apr 2026 15:43:39 +0000
-Message-ID: <512757.rc3132025277@nixpkgs.nixlore.dev>
-In-Reply-To: <512757.rc3131929760@nixpkgs.nixlore.dev>
-References: <512757@nixpkgs.nixlore.dev> <512757.rc3131929760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] bitcoin: 30.2 -> 31.0
+Date: Thu, 23 Apr 2026 15:46:08 +0000
+Message-ID: <512820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512757#discussion_r3132025277
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512820
+X-GitHub-Login: 0xB10C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typst/typst-packages-from-universe.toml b/pkgs/by-name/ty/typst/typst-packages-from-universe.toml
+This [manually](https://github.com/NixOS/nixpkgs/pull/511775#issuecomment-4302486867) backports 4a7e14bf851605d35468a37b635bdff5d2fd94bb from #474827 and 8a06b6413e7480ca9d79dca3439ab3632e102614 from https://github.com/NixOS/nixpkgs/pull/511775 to 25.11.
 
-Probably also needs to be updated in the upstream repo here: https://radicle.network/nodes/iris.radicle.network/rad%3Az3bYXx6FurPtAURke7sUV8ktrtFNt/tree/typst.toml
-
-cc @rwmpelstilzchen who submitted this in https://github.com/typst/packages/pull/2155
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512820
+base-commit: 3f05c8657c7016fb8cfec9ca06dac066cdeddb91
