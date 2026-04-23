@@ -1,15 +1,15 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "kashu-02" <kashu-02@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xsimd: 13.2.0 -> 14.2.0
-Date: Wed, 22 Apr 2026 23:21:55 +0000
-Message-ID: <472110.c4300575998@nixpkgs.nixlore.dev>
-In-Reply-To: <472110@nixpkgs.nixlore.dev>
-References: <472110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/snmptrapd: init
+Date: Thu, 23 Apr 2026 06:50:28 +0000
+Message-ID: <472280.closed.1776927028@nixpkgs.nixlore.dev>
+In-Reply-To: <472280@nixpkgs.nixlore.dev>
+References: <472280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472110#issuecomment-4300575998
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472280
+X-GitHub-Login: kashu-02
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still waiting for upstream fixes given that 14.1.0 has been out for a month?
+Closed without merging.
