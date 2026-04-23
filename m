@@ -1,29 +1,40 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minio: mark package as insecure
-Date: Thu, 23 Apr 2026 18:22:55 +0000
-Message-ID: <491337.rc3132916192@nixpkgs.nixlore.dev>
-In-Reply-To: <491337.patch.e9d5e30aaf95@nixpkgs.nixlore.dev>
-References: <491337@nixpkgs.nixlore.dev> <491337.patch.e9d5e30aaf95@nixpkgs.nixlore.dev>
+Date: Thu, 23 Apr 2026 19:59:16 +0000
+Message-ID: <491337.c4307512067@nixpkgs.nixlore.dev>
+In-Reply-To: <491337@nixpkgs.nixlore.dev>
+References: <491337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491337#discussion_r3132916192
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491337#issuecomment-4307512067
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/minio/package.nix b/pkgs/by-name/mi/minio/package.nix
-> @@ -74,5 +74,8 @@ buildGoModule (finalAttrs: {
->      ];
->      license = lib.licenses.agpl3Plus;
->      mainProgram = "minio";
-> +    knownVulnerabilities = [
-> +      "minio has been abandoned by upstream and will be removed for 26.05. Users should migrate to alternatives such as Garage, SeaweedFS, or Ceph. S3-compatible clients such as rclone can be used to move data."
+## `nixpkgs-review` result
 
-```suggestion
-      "minio has been abandoned by upstream and there are multiple unresolved security issues which won't be fixed. Users should migrate to alternatives such as Garage, SeaweedFS, or Ceph. S3-compatible clients such as rclone can be used to move data."
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Plans have changed and it won't be removed until after 26.05: https://github.com/NixOS/nixpkgs/issues/490996#issuecomment-4239723636
+Command: `nixpkgs-review pr 491337`
+Commit: [`6b41747c3a5d2ba1745f4493dce35c10ff681a1c`](https://github.com/NixOS/nixpkgs/commit/6b41747c3a5d2ba1745f4493dce35c10ff681a1c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b41747c3a5d2ba1745f4493dce35c10ff681a1c..pull/491337/head))
+Merge: [`7c83d896d1c8c2f67fbe1d9ea8d365b875d57154`](https://github.com/NixOS/nixpkgs/commit/7c83d896d1c8c2f67fbe1d9ea8d365b875d57154)
 
-Also i think it's good to mention that there are active unresolved security issues and this isn't just a precautionary measure.
+Logs: https://github.com/bachp/nixpkgs-review-gha/actions/runs/24855753449
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
