@@ -1,32 +1,32 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Insufficient validation of zonemd record
-Date: Thu, 23 Apr 2026 09:34:28 +0000
-Message-ID: <512712@nixpkgs.nixlore.dev>
+Subject: Denial of service via crafted DNSCrypt query
+Date: Thu, 23 Apr 2026 09:34:30 +0000
+Message-ID: <512713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512713
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-33601](https://nvd.nist.gov/vuln/detail/CVE-2026-33601)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1241)
-- affected package maintainers: cc @rnhmjoj
+- [CVE-2026-33593](https://nvd.nist.gov/vuln/detail/CVE-2026-33593)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1242)
+- affected package maintainers: cc @jojosch
 
 ## Description
 
-If you use the zoneToCache function with a malicious authoritative server, an attacker can send a zone that result in a null pointer dereference, caused by a missing consistency check and leading to a denial of service.
+A client can trigger a divide by zero error leading to crash by sending a crafted DNSCrypt query.
 
 ## References
 
-- https://docs.powerdns.com/recursor/security-advisories/powerdns-advisory-powerdns-2026-03.html
+- https://www.dnsdist.org/security-advisories/powerdns-advisory-for-dnsdist-2026-04.html
 
-**4.4 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:N/A:H
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): High (H)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): None (N)
@@ -34,7 +34,7 @@ If you use the zoneToCache function with a malicious authoritative server, an at
 - Availability (A): High (H)
 
 Affected packages
-- `pdns-recursor` (5.2.8@nixos-25.11, 5.4.0@nixos-unstable)
+- `dnsdist` (1.9.12@nixos-25.11, 2.0.3@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/512712
+GitHub: https://github.com/NixOS/nixpkgs/issues/512713
