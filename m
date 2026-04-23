@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam-devices-udev-rules: 1.0.0.61-unstable-2026-04-14 -> 1.0.0.61-unstable-2026-04-16
-Date: Thu, 23 Apr 2026 17:41:49 +0000
-Message-ID: <512787.c4306521998@nixpkgs.nixlore.dev>
-In-Reply-To: <512787@nixpkgs.nixlore.dev>
-References: <512787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghciwatch: 1.2.0 -> 1.3.2
+Date: Thu, 23 Apr 2026 17:41:54 +0000
+Message-ID: <512806.c4306522430@nixpkgs.nixlore.dev>
+In-Reply-To: <512806@nixpkgs.nixlore.dev>
+References: <512806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512787#issuecomment-4306521998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512806#issuecomment-4306522430
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yuannan wants to merge this PR.
+@MangoIV wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: yuannan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: yuannan is a maintainer of all touched packages.
+- :white_check_mark: MangoIV is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MangoIV is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
