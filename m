@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bubblewrap: 0.11.1 -> 0.11.2
-Date: Thu, 23 Apr 2026 21:23:08 +0000
-Message-ID: <512918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bubblewrap: 0.11.1 -> 0.11.2
+Date: Thu, 23 Apr 2026 21:23:09 +0000
+Message-ID: <512918.patch.82d41811a596@nixpkgs.nixlore.dev>
+In-Reply-To: <512918@nixpkgs.nixlore.dev>
+References: <512918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512918/commits/82d41811a596b74461f9bdeeb3d131dadf1e5011
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/containers/bubblewrap/compare/v0.11.1...v0.11.2
 
 Changelog: https://github.com/containers/bubblewrap/releases/tag/v0.11.2
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512918
-base-commit: 10fd9327c8874dca240edc61a389e597c71a2c1a
+ pkgs/by-name/bu/bubblewrap/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bu/bubblewrap/package.nix b/pkgs/by-name/bu/bubblewrap/package.nix
+index 925037321863..9bef0440e177 100644
+--- a/pkgs/by-name/bu/bubblewrap/package.nix
++++ b/pkgs/by-name/bu/bubblewrap/package.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bubblewrap";
+-  version = "0.11.1";
++  version = "0.11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "bubblewrap";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-sp5XYkTuoL778p5xQRDtFbX0ocdJuRbVxJCkKbEUgZs=";
++    hash = "sha256-MUjJMhJ8Q9sYQyGqA7zfMutYjMSZNmEHXs2H3WN4mbE=";
+   };
+ 
+   outputs = [
