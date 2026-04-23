@@ -1,48 +1,58 @@
-From: "nemeott" <nemeott@users.noreply.github.com>
+From: "nemeott" <123220311+nemeott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] turm: init at 0.14.0
-Date: Thu, 23 Apr 2026 17:13:04 +0000
-Message-ID: <512842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] turm: init at 0.14.0
+Date: Thu, 23 Apr 2026 17:13:05 +0000
+Message-ID: <512842.patch.b436c5d0bcdf@nixpkgs.nixlore.dev>
+In-Reply-To: <512842@nixpkgs.nixlore.dev>
+References: <512842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512842/commits/b436c5d0bcdf96daae75c7a50f87a3f53c3f8b35
 X-GitHub-Login: nemeott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `turm`, a TUI for SLURM. Seems useful for HPC users that use SLURM. [https://github.com/karimknaebel/turm](https://github.com/karimknaebel/turm).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512842
-base-commit: 1c1a2a32236d94d81c597fdecbf0489394f2e8d6
+ pkgs/by-name/tu/turm/package.nix | 33 ++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/tu/turm/package.nix
+
+diff --git a/pkgs/by-name/tu/turm/package.nix b/pkgs/by-name/tu/turm/package.nix
+new file mode 100644
+index 000000000000..7ceb8a6f6f4f
+--- /dev/null
++++ b/pkgs/by-name/tu/turm/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  __structuredAttrs = true;
++
++  pname = "turm";
++  version = "0.14.0";
++
++  src = fetchFromGitHub {
++    owner = "karimknaebel";
++    repo = "turm";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-K83jfPQORE0MQiyeHfWxtp1BhVAS15o3sbd5Vp75GCU=";
++  };
++
++  cargoHash = "sha256-G9CeueyNB+jJ1veAb80m3uRBHhJ15jc0y4rxO2Rvuhs=";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "TUI for the Slurm Workload Manager";
++    homepage = "https://github.com/karimknaebel/turm";
++    changelog = "https://github.com/karimknaebel/turm/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ nemeott ];
++    mainProgram = "turm";
++  };
++})
