@@ -1,48 +1,70 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radicle-httpd: 0.24.0 -> 0.25.0
-Date: Thu, 23 Apr 2026 14:39:14 +0000
-Message-ID: <512795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicle-httpd: 0.24.0 -> 0.25.0
+Date: Thu, 23 Apr 2026 14:39:15 +0000
+Message-ID: <512795.patch.1963376e6881@nixpkgs.nixlore.dev>
+In-Reply-To: <512795@nixpkgs.nixlore.dev>
+References: <512795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512795/commits/1963376e688115a5564d09a1ac2f605274f4b0a5
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://radicle.network/nodes/seed.radicle.dev/rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5/tree/radicle-httpd/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512795
-base-commit: 068eff723b5800af68a505a6df034f6b8578c0a4
+ pkgs/by-name/ra/radicle-explorer/package.nix | 4 ++--
+ pkgs/by-name/ra/radicle-httpd/package.nix    | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
+index f11e26d9af52..8eb318f90ad6 100644
+--- a/pkgs/by-name/ra/radicle-explorer/package.nix
++++ b/pkgs/by-name/ra/radicle-explorer/package.nix
+@@ -62,7 +62,7 @@ lib.fix (
+   self:
+   lib.makeOverridable (
+     {
+-      npmDepsHash ? "sha256-nVfFeJXSPO1GVkBkWflARZl2Geyt5ARTn0HVglnPlc0=",
++      npmDepsHash ? "sha256-8vmAs788PjdUTaQ5E8YLX0KiIPymJbH51oNaGZACe6I=",
+       patches ? [ ],
+     }@args:
+     buildNpmPackage {
+@@ -75,7 +75,7 @@ lib.fix (
+       # radicle-httpd using a more limited sparse checkout we need to carry a
+       # separate hash.
+       src = radicle-httpd.src.override {
+-        hash = "sha256-8lMUPt2eVlspMlRxUjOvjtCsd/EXg0IDSVjXxMVzbe4=";
++        hash = "sha256-cnQsPWkRChC8yPrICRoUpGW2GGLB2TK9+3v8ZRGe3x0=";
+         sparseCheckout = [ ];
+       };
+ 
+diff --git a/pkgs/by-name/ra/radicle-httpd/package.nix b/pkgs/by-name/ra/radicle-httpd/package.nix
+index 852e76731b55..f248387f5b9c 100644
+--- a/pkgs/by-name/ra/radicle-httpd/package.nix
++++ b/pkgs/by-name/ra/radicle-httpd/package.nix
+@@ -15,7 +15,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "radicle-httpd";
+-  version = "0.24.0";
++  version = "0.25.0";
+ 
+   env.RADICLE_VERSION = finalAttrs.version;
+ 
+@@ -25,12 +25,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
+     tag = "releases/${finalAttrs.version}";
+     sparseCheckout = [ "radicle-httpd" ];
+-    hash = "sha256-749hFe7GJz/YUmocW5MO7uKWLTo3W4wJYSXdIURcRtg=";
++    hash = "sha256-gejNiCQ511OGGItmqXoyB+TmsUw+ozoEmOWooBXBkQ8=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/radicle-httpd";
+ 
+-  cargoHash = "sha256-6uHukSsNnnk11tudFnNvNd+ZXmwGxMSYArsiaCaabWk=";
++  cargoHash = "sha256-Oawin/2R5dZ46pf3SarwNgILF9dXSkw02Z4gYQ4HtzE=";
+ 
+   nativeBuildInputs = [
+     asciidoctor
