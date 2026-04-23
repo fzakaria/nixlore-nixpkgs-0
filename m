@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Daniel McCarney" <daniel@binaryparadox.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] rustls-ffi: 0.15.2 -> 0.15.3
-Date: Thu, 23 Apr 2026 15:54:11 +0000
-Message-ID: <512821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustls-ffi: 0.15.2 -> 0.15.3
+Date: Thu, 23 Apr 2026 15:54:12 +0000
+Message-ID: <512821.patch.27de5f750856@nixpkgs.nixlore.dev>
+In-Reply-To: <512821@nixpkgs.nixlore.dev>
+References: <512821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512821/commits/27de5f7508565939ae6d0d82c8ee95d76a089d02
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #512812.
+This addresses RUSTSEC-2026-0104 by updating rustls-ffi from 0.15.2 to
+0.15.3.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 98a1646429fa02ad23625af6cdf22624cb413e90)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512821
-base-commit: 6ea81a59ced133851d02042d2ba8c2911fd54546
+ pkgs/by-name/ru/rustls-ffi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rustls-ffi/package.nix b/pkgs/by-name/ru/rustls-ffi/package.nix
+index 4255847c1324..4d13a8ae531c 100644
+--- a/pkgs/by-name/ru/rustls-ffi/package.nix
++++ b/pkgs/by-name/ru/rustls-ffi/package.nix
+@@ -15,18 +15,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rustls-ffi";
+-  version = "0.15.2";
++  version = "0.15.3";
+ 
+   src = fetchFromGitHub {
+     owner = "rustls";
+     repo = "rustls-ffi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OrseS6PxAGhO+mdlRrjQAZ5L5GbNekeVg+IW5VyL928=";
++    hash = "sha256-ayD9A9ZiQX3pkRJ4T+EyDsNroGuTdR2xEXcfz6D3MY8=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-eNY6mpEFFJEdaJyHY8RHOerg/cDa3QbPjsNj3iZNqJ0=";
++    hash = "sha256-5FJb6cuQMT2NWQvbxip+medxcEUtSnZaKu8QR2YFKzc=";
+   };
+ 
+   propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
