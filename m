@@ -1,17 +1,15 @@
-From: "tarantoj" <tarantoj@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bigquery-emulator: fix changelog
-Date: Thu, 23 Apr 2026 07:29:03 +0000
-Message-ID: <512594.r4160463846@nixpkgs.nixlore.dev>
-In-Reply-To: <512594@nixpkgs.nixlore.dev>
-References: <512594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-25.11] Revert "zellij: 0.43.1 -> 0.44.1"
+Date: Thu, 23 Apr 2026 07:29:58 +0000
+Message-ID: <512626.c4302496945@nixpkgs.nixlore.dev>
+In-Reply-To: <512626@nixpkgs.nixlore.dev>
+References: <512626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512594#pullrequestreview-4160463846
-X-GitHub-Login: tarantoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512626#issuecomment-4302496945
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tarantoj <tarantoj@users.noreply.github.com>
+Thank you 🫶
