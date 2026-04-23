@@ -1,15 +1,17 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: 13.3.0 -> 14.0rc1
-Date: Thu, 23 Apr 2026 14:47:08 +0000
-Message-ID: <507424.c4305372101@nixpkgs.nixlore.dev>
-In-Reply-To: <507424@nixpkgs.nixlore.dev>
-References: <507424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openshot-qt: 3.3.0 -> 3.5.0
+Date: Thu, 23 Apr 2026 14:47:58 +0000
+Message-ID: <507466.c4305378080@nixpkgs.nixlore.dev>
+In-Reply-To: <507466@nixpkgs.nixlore.dev>
+References: <507466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507424#issuecomment-4305372101
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507466#issuecomment-4305378080
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the update. I'll set up an i3 environment and see if I can come up with a working solution.
+> Since Openshot is currently on version 3.5.1, would it be better to bump the version here rn or wait till the PR is merged
+
+Il update it, thanks for letting me know
