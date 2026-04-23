@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/test-driver: allow seeing the display for nspawn container tests in interactive mode
-Date: Thu, 23 Apr 2026 12:54:20 +0000
-Message-ID: <510228.closed.1776948860@nixpkgs.nixlore.dev>
-In-Reply-To: <510228@nixpkgs.nixlore.dev>
-References: <510228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: use configuration file instead of scattered env vars
+Date: Thu, 23 Apr 2026 13:15:18 +0000
+Message-ID: <510385.c4304659516@nixpkgs.nixlore.dev>
+In-Reply-To: <510385@nixpkgs.nixlore.dev>
+References: <510385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510228
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510385#issuecomment-4304659516
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks a lot for the fix 🙂
