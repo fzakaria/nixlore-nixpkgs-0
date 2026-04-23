@@ -1,40 +1,26 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustls-ffi: 0.15.2 -> 0.15.3
-Date: Thu, 23 Apr 2026 15:48:03 +0000
-Message-ID: <512812.r4163901077@nixpkgs.nixlore.dev>
-In-Reply-To: <512812@nixpkgs.nixlore.dev>
-References: <512812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs30: add a patch to fix upstream bug 80851
+Date: Thu, 23 Apr 2026 15:49:16 +0000
+Message-ID: <512745.rc3132059842@nixpkgs.nixlore.dev>
+In-Reply-To: <512745.rc3131967477@nixpkgs.nixlore.dev>
+References: <512745@nixpkgs.nixlore.dev> <512745.rc3131967477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512812#pullrequestreview-4163901077
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512745#discussion_r3132059842
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -111,6 +111,11 @@ in
+>      rev = "emacs-30.2";
+>      hash = "sha256-W2eZ+cNQhi/fMeRkwOqSKU7Vzvp43WUOpiwaLLNEXtg=";
+>      patches = fetchpatch: [
+> +      (fetchpatch {
+> +        name = "fix-off-by-one-mistake-80851-CVE-2026-6861.patch";
+> +        url = "https://github.com/emacs-mirror/emacs/commit/8f535370b9efbc91673b20c6987a5cae4f6dc562.patch";
 
-Looks good.
+Done.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 512812 --additional-package rustls-ffi.tests`
-Commit: `98a1646429fa02ad23625af6cdf22624cb413e90`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- rustls-ffi
-- rustls-ffi.tests.curl
-- rustls-ffi.tests.curl.bin
-- rustls-ffi.tests.curl.debug
-- rustls-ffi.tests.curl.dev
-- rustls-ffi.tests.curl.devdoc
-- rustls-ffi.tests.curl.man
-- rustls-ffi.tests.pkg-config
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+For future reference, we have also https://github.com/emacsmirror/emacs, maintained by Jonas Bernoulli (@ tarsius) since 2016.
