@@ -1,17 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treemd: 0.5.9 -> 0.5.10
-Date: Thu, 23 Apr 2026 20:14:35 +0000
-Message-ID: <512599.r4165619929@nixpkgs.nixlore.dev>
-In-Reply-To: <512599@nixpkgs.nixlore.dev>
-References: <512599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datasets_3: 3.6.0 -> 5.2.0
+Date: Thu, 23 Apr 2026 20:15:24 +0000
+Message-ID: <512605.c4307657364@nixpkgs.nixlore.dev>
+In-Reply-To: <512605@nixpkgs.nixlore.dev>
+References: <512605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512599#pullrequestreview-4165619929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512605#issuecomment-4307657364
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> How can we prevent automatic version bumps for now?
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Add the `# nixpkgs-update: no auto update` magic comment to the file.
