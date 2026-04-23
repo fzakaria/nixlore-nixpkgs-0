@@ -1,50 +1,39 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/32] Update LXQt to version 2.4.0
-Date: Thu, 23 Apr 2026 01:59:43 +0000
-Message-ID: <512621@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/32] lxqt.libdbusmenu-lxqt: 0.3.0 -> 0.4.0
+Date: Thu, 23 Apr 2026 01:59:44 +0000
+Message-ID: <512621.patch.9978830573bb@nixpkgs.nixlore.dev>
+In-Reply-To: <512621@nixpkgs.nixlore.dev>
+References: <512621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512621/commits/9978830573bb4b5207ebea5af1ce278ffad5ecfe
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to LXQt 2.4.0
-
-[Release notes](https://lxqt-project.org/release/2026/04/20/release-lxqt-2-4-0/)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/lxqt/libdbusmenu-lxqt/compare/0.3.0...0.4.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512621
-base-commit: 79ea52a87123e16d66023d373a54490dfb8a70ff
+ pkgs/desktops/lxqt/libdbusmenu-lxqt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/libdbusmenu-lxqt/default.nix b/pkgs/desktops/lxqt/libdbusmenu-lxqt/default.nix
+index deb47bc956a8..8d016f8ba767 100644
+--- a/pkgs/desktops/lxqt/libdbusmenu-lxqt/default.nix
++++ b/pkgs/desktops/lxqt/libdbusmenu-lxqt/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libdbusmenu-lxqt";
+-  version = "0.3.0";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxqt";
+     repo = "libdbusmenu-lxqt";
+     rev = version;
+-    hash = "sha256-PqX8ShSu3CYN9XIRp6IjVmr/eKH+oLNhXvwiudUH660=";
++    hash = "sha256-5X73kRUtOYeqBEIw2ctUnwXnWKPHDaoT489yT5nugZw=";
+   };
+ 
+   nativeBuildInputs = [
