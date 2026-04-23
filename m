@@ -1,44 +1,51 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stacktile: fix build with gcc15
-Date: Thu, 23 Apr 2026 19:14:38 +0000
-Message-ID: <512874.patch.6c6e575888f3@nixpkgs.nixlore.dev>
-In-Reply-To: <512874@nixpkgs.nixlore.dev>
-References: <512874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typical: 0.12.1 -> 0.15.0
+Date: Thu, 23 Apr 2026 19:14:45 +0000
+Message-ID: <512871.c4307148885@nixpkgs.nixlore.dev>
+In-Reply-To: <512871@nixpkgs.nixlore.dev>
+References: <512871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512874/commits/6c6e575888f3bfadcba95874205d25d5c400203b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512871#issuecomment-4307148885
 X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stacktile/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stacktile/package.nix b/pkgs/by-name/st/stacktile/package.nix
-index d51cfcb08b1e..7796617df9cb 100644
---- a/pkgs/by-name/st/stacktile/package.nix
-+++ b/pkgs/by-name/st/stacktile/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromSourcehut,
-+  fetchpatch,
-   wayland,
-   wayland-scanner,
- }:
-@@ -17,6 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-IOFxgYMjh92jx2CPfBRZDL/1ucgfHtUyAL5rS2EG+Gc=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://aur.archlinux.org/cgit/aur.git/plain/fix-compilation.patch?h=stacktile&id=388a522b69e34c01cc5d57341d8578470a7dccfb";
-+      hash = "sha256-y5ArQyjIqT2ICmm8ZYDHZ04DwGgw2d7wsgoH5XJPZf0=";
-+    })
-+  ];
-+
-   outputs = [
-     "out"
-     "man"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 512871`
+Commit: [`177b2522b5e6d56b70ee60cc1709f811742eb3ab`](https://github.com/NixOS/nixpkgs/commit/177b2522b5e6d56b70ee60cc1709f811742eb3ab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/177b2522b5e6d56b70ee60cc1709f811742eb3ab..pull/512871/head))
+Merge: [`21d53b76b7173979ac8e037df5dd02c19f083e5f`](https://github.com/NixOS/nixpkgs/commit/21d53b76b7173979ac8e037df5dd02c19f083e5f)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24853554368
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typical
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typical
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- typical
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- typical
