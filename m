@@ -1,27 +1,17 @@
-From: "lykaz" <lykaz@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tidal-for-mac: Add native macOS Tidal client
-Date: Thu, 23 Apr 2026 12:31:04 +0000
-Message-ID: <512749.rc3130771657@nixpkgs.nixlore.dev>
-In-Reply-To: <512749.rc3130606139@nixpkgs.nixlore.dev>
-References: <512749@nixpkgs.nixlore.dev> <512749.rc3130606139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: update radicle domains
+Date: Thu, 23 Apr 2026 12:32:23 +0000
+Message-ID: <512757.r4162360105@nixpkgs.nixlore.dev>
+In-Reply-To: <512757@nixpkgs.nixlore.dev>
+References: <512757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512749#discussion_r3130771657
-X-GitHub-Login: lykaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512757#pullrequestreview-4162360105
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tidal-for-mac/package.nix b/pkgs/by-name/ti/tidal-for-mac/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  version = "2.41.3";
-> +
-> +  src = fetchurl {
-> +    url = "https://download.tidal.com/desktop/mac/TIDAL.arm64.${finalAttrs.version}.zip";
-> +    hash = "sha256-dO1HLdwkPZx4T2BmFQpebl1oFyoc9GM/0LfD93hO43M=";
-> +  };
-> +
-> +  nativeBuildInputs = [ unzip ];
+Approved.
 
-Ah! Thanks, already updated and verified 🙃
+Reviewed-by: faukah <faukah@users.noreply.github.com>
