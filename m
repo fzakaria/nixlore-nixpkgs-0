@@ -1,43 +1,45 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns-recursor: 5.4.0 -> 5.4.1
-Date: Thu, 23 Apr 2026 14:28:12 +0000
-Message-ID: <512793.patch.30137d93b3eb@nixpkgs.nixlore.dev>
-In-Reply-To: <512793@nixpkgs.nixlore.dev>
-References: <512793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantata: 3.3.1 -> 3.4.0
+Date: Thu, 23 Apr 2026 14:34:06 +0000
+Message-ID: <512788.c4305285689@nixpkgs.nixlore.dev>
+In-Reply-To: <512788@nixpkgs.nixlore.dev>
+References: <512788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512793/commits/30137d93b3ebf0ae67c8c3acb665313ced775e35
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512788#issuecomment-4305285689
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pd/pdns-recursor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pd/pdns-recursor/package.nix b/pkgs/by-name/pd/pdns-recursor/package.nix
-index daf35691373b..1fc443fc526b 100644
---- a/pkgs/by-name/pd/pdns-recursor/package.nix
-+++ b/pkgs/by-name/pd/pdns-recursor/package.nix
-@@ -21,17 +21,17 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pdns-recursor";
--  version = "5.4.0";
-+  version = "5.4.1";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${finalAttrs.version}.tar.xz";
--    hash = "sha256-L2nvdYatyAW8T1A+FaNPDG3Pu/2rfZWf8TLY4s2/JQo=";
-+    hash = "sha256-k/I+6T+w06n9SIFyZWMezkdYuAAa9ybDWO46+2ZFtjo=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
-     sourceRoot = "pdns-recursor-${finalAttrs.version}/rec-rust-lib/rust";
--    hash = "sha256-OBC6x1yL+kVpiBittZVvwMSCAsSyS0U9853x3TBGGkc=";
-+    hash = "sha256-PxnLv1VbZgyQl83Bcvxyf7REsbTKI1MBV4RllHcyJyc=";
-   };
- 
-   cargoRoot = "rec-rust-lib/rust";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 512788`
+Commit: [`bd67210ad907e3adc402640d77eb8321ad03db1c`](https://github.com/NixOS/nixpkgs/commit/bd67210ad907e3adc402640d77eb8321ad03db1c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd67210ad907e3adc402640d77eb8321ad03db1c..pull/512788/head))
+Merge: [`3cebb7ccc671c5c8603a3a86c12448980d7f0579`](https://github.com/NixOS/nixpkgs/commit/3cebb7ccc671c5c8603a3a86c12448980d7f0579)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/24840431580
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cantata
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cantata
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
