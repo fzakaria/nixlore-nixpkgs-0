@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] legcord: 1.2.2 -> 1.2.4
-Date: Thu, 23 Apr 2026 17:47:38 +0000
-Message-ID: <512840.merged.1776966458@nixpkgs.nixlore.dev>
+Date: Thu, 23 Apr 2026 17:48:11 +0000
+Message-ID: <512840.c4306562021@nixpkgs.nixlore.dev>
 In-Reply-To: <512840@nixpkgs.nixlore.dev>
 References: <512840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512840#issuecomment-4306562021
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5db50cbc6405e9f4303c747695d6d7b3c9bcd87b.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-512840-to-release-25.11 origin/release-25.11
+cd .worktree/backport-512840-to-release-25.11
+git switch --create backport-512840-to-release-25.11
+git cherry-pick -x 3e229b7b5b40aaf9d689bb8b73191db259fb1fe7
+```
