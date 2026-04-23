@@ -1,92 +1,104 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python314Packages.pyflac: init at 3.0.0
-Date: Thu, 23 Apr 2026 01:18:58 +0000
-Message-ID: <512613.patch.4a792e7f4e6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python314Packages.samplerate-ledfx: init at 0.2.6
+Date: Thu, 23 Apr 2026 01:18:59 +0000
+Message-ID: <512613.patch.1d08d405a0a6@nixpkgs.nixlore.dev>
 In-Reply-To: <512613@nixpkgs.nixlore.dev>
 References: <512613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512613/commits/4a792e7f4e6abbed6d70dd61b4eb52e047ab0d08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512613/commits/1d08d405a0a6dedce89d4e1f6732eb726bccfeee
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyflac/default.nix         | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyflac/default.nix
+ .../samplerate-ledfx/default.nix              | 63 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/samplerate-ledfx/default.nix
 
-diff --git a/pkgs/development/python-modules/pyflac/default.nix b/pkgs/development/python-modules/pyflac/default.nix
+diff --git a/pkgs/development/python-modules/samplerate-ledfx/default.nix b/pkgs/development/python-modules/samplerate-ledfx/default.nix
 new file mode 100644
-index 000000000000..599fd0573f13
+index 000000000000..cd95073ca359
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyflac/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/samplerate-ledfx/default.nix
+@@ -0,0 +1,63 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  cffi,
++  cmake,
 +  fetchFromGitHub,
++  libsamplerate,
 +  numpy,
++  pybind11,
++  pytest-asyncio,
 +  pytestCheckHook,
++  pythonAtLeast,
 +  setuptools,
-+  soundfile,
-+  stdenv,
-+  unixtools,
++  setuptools-scm,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pyflac";
-+  version = "3.0.0";
++  pname = "samplerate-ledfx";
++  version = "0.2.6";
 +  pyproject = true;
 +
++  disabled = pythonAtLeast "3.14";
++
 +  src = fetchFromGitHub {
-+    owner = "sonos";
-+    repo = "pyFLAC";
++    owner = "LedFx";
++    repo = "python-samplerate-ledfx";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-PA9ARch1MwBhLlTIIM+pXHc10pg0PM/uEHfwQ5e5MNI=";
++    hash = "sha256-SLmaWSq/Ou23BfdWKlzE9gIfORgF9skUVEw1Tzpd5b4=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    cffi
-+    numpy
-+    soundfile
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    unixtools.procps # for sysctl
-+  ];
-+
-+  preCheck = ''
-+    rm -r pyflac
++  # unvendor pybind11, libsamplerate
++  postPatch = ''
++    rm -r external
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "add_subdirectory(external)" "find_package(pybind11 REQUIRED)"
 +  '';
 +
-+  pythonImportsCheck = [ "pyflac" ];
++  build-system = [
++    cmake
++    pybind11
++    setuptools
++    setuptools-scm
++  ];
++
++  dontUseCmakeConfigure = true;
++
++  buildInputs = [ libsamplerate ];
++
++  dependencies = [ numpy ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "samplerate" ];
 +
 +  meta = {
-+    description = "Wrapper for libFLAC";
-+    homepage = "https://github.com/sonos/pyFLAC/";
++    description = "Bindings for libsamplerate based on CFFI and NumPy";
++    homepage = "https://github.com/LedFx/python-samplerate-ledfx";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ SuperSandro2000 ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dd249d189c54..1a12878ebcf6 100644
+index 1a12878ebcf6..215bfb2f5329 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13858,6 +13858,8 @@ self: super: with self; {
+@@ -17316,6 +17316,10 @@ self: super: with self; {
  
-   pyfireservicerota = callPackage ../development/python-modules/pyfireservicerota { };
+   samplerate = callPackage ../development/python-modules/samplerate { inherit (pkgs) libsamplerate; };
  
-+  pyflac = callPackage ../development/python-modules/pyflac { };
++  samplerate-ledfx = callPackage ../development/python-modules/samplerate-ledfx {
++    inherit (pkgs) libsamplerate;
++  };
 +
-   pyflakes = callPackage ../development/python-modules/pyflakes { };
+   samsungctl = callPackage ../development/python-modules/samsungctl { };
  
-   pyflexit = callPackage ../development/python-modules/pyflexit { };
+   samsungtvws = callPackage ../development/python-modules/samsungtvws { };
