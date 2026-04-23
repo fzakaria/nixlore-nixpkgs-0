@@ -1,40 +1,46 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] materialgram: 6.4.0.1 -> 6.7.7.1
-Date: Thu, 23 Apr 2026 22:24:59 +0000
-Message-ID: <512931.patch.efbc4105c932@nixpkgs.nixlore.dev>
-In-Reply-To: <512931@nixpkgs.nixlore.dev>
-References: <512931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Modules.mlflow: 3.8.1 -> 3.11.1
+Date: Thu, 23 Apr 2026 22:25:24 +0000
+Message-ID: <512929.c4308687476@nixpkgs.nixlore.dev>
+In-Reply-To: <512929@nixpkgs.nixlore.dev>
+References: <512929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512931/commits/efbc4105c932d540f5f9c3f8ca432c75f36de442
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512929#issuecomment-4308687476
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kukuruzka165/materialgram/compare/v6.4.0.1...v6.7.7.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/kukuruzka165/materialgram/releases/tag/v6.7.7.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512929`
+Commit: `035dccab4f696dc9fae57cc72564645bbccbffd8`
+
 ---
- pkgs/by-name/ma/materialgram/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/ma/materialgram/package.nix b/pkgs/by-name/ma/materialgram/package.nix
-index c84e123cb96d..d63199543aac 100644
---- a/pkgs/by-name/ma/materialgram/package.nix
-+++ b/pkgs/by-name/ma/materialgram/package.nix
-@@ -11,12 +11,12 @@ telegram-desktop.override {
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
-     finalAttrs: previousAttrs: {
-       pname = "materialgram-unwrapped";
--      version = "6.4.0.1";
-+      version = "6.7.7.1";
- 
-       src = fetchFromGitHub {
-         owner = "kukuruzka165";
-         repo = "materialgram";
--        hash = "sha256-aNgvuuowyhEYUm5ie2vxCsdpaDuuZ/3xZJqWA0bN5Lc=";
-+        hash = "sha256-Cy0ooQZOhfE+QBaRDblKXhmqYsKJ0TfeHsfJaVLVn8o=";
-         tag = "v${finalAttrs.version}";
-         fetchSubmodules = true;
-       };
+  :white_check_mark: 20 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.mlflow
+- python314Packages.mlflow.dist
+- python314Packages.mmcv
+- python314Packages.mmcv.dist
+- python314Packages.mmengine
+- python314Packages.mmengine.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
