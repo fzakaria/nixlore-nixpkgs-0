@@ -1,32 +1,17 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] altermime: set license to sendmail
-Date: Thu, 23 Apr 2026 12:58:39 +0000
-Message-ID: <512772.patch.a90b198644e4@nixpkgs.nixlore.dev>
-In-Reply-To: <512772@nixpkgs.nixlore.dev>
-References: <512772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: add `shell_interact()` support for nspawn containers
+Date: Thu, 23 Apr 2026 13:01:02 +0000
+Message-ID: <512771.r4162546891@nixpkgs.nixlore.dev>
+In-Reply-To: <512771@nixpkgs.nixlore.dev>
+References: <512771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512772/commits/a90b198644e42d3974216cbd3c453f80e7c17bfd
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512771#pullrequestreview-4162546891
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-altermime uses the sendmail license
----
- pkgs/by-name/al/altermime/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/al/altermime/package.nix b/pkgs/by-name/al/altermime/package.nix
-index 67b4e2382d39..02bf3fd7c373 100644
---- a/pkgs/by-name/al/altermime/package.nix
-+++ b/pkgs/by-name/al/altermime/package.nix
-@@ -32,7 +32,7 @@ gccStdenv.mkDerivation rec {
-     description = "MIME alteration tool";
-     maintainers = [ lib.maintainers.raskin ];
-     platforms = lib.platforms.all;
--    license.fullName = "alterMIME LICENSE";
-+    license = lib.licenses.sendmail;
-     downloadPage = "https://pldaniels.com/altermime/";
-     mainProgram = "altermime";
-   };
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
