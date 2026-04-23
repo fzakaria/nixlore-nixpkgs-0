@@ -1,15 +1,17 @@
-From: "nicolas-guichard" <nicolas-guichard@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildBazelPackage: support __structuredAttrs = true
-Date: Thu, 23 Apr 2026 21:53:30 +0000
-Message-ID: <512134.c4308479873@nixpkgs.nixlore.dev>
-In-Reply-To: <512134@nixpkgs.nixlore.dev>
-References: <512134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskflow: add pkg-config config file
+Date: Thu, 23 Apr 2026 22:01:30 +0000
+Message-ID: <512193.r4166366367@nixpkgs.nixlore.dev>
+In-Reply-To: <512193@nixpkgs.nixlore.dev>
+References: <512193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512134#issuecomment-4308479873
-X-GitHub-Login: nicolas-guichard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512193#pullrequestreview-4166366367
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually new packages _must_ opt-in, or nixpkgs-vet complains, see [NPV-166](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-166).
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
