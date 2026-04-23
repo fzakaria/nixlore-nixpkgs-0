@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.13.5 -> 1.13.9
-Date: Thu, 23 Apr 2026 22:14:58 +0000
-Message-ID: <511777.merged.1776982498@nixpkgs.nixlore.dev>
-In-Reply-To: <511777@nixpkgs.nixlore.dev>
-References: <511777@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nixos-rebuild-ng (darwin, sandbox issue)
+Date: Thu, 23 Apr 2026 22:32:54 +0000
+Message-ID: <511860.c4308719316@nixpkgs.nixlore.dev>
+In-Reply-To: <511860@nixpkgs.nixlore.dev>
+References: <511860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511777
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511860#issuecomment-4308719316
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3eb64a344600b791f53ff3d1962610a3f515378e.
+Should be fixed by https://github.com/NixOS/nixpkgs/pull/512154
