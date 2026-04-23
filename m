@@ -1,17 +1,17 @@
-From: "rcoder" <rcoder@users.noreply.github.com>
+From: "bittner" <bittner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/netbird: exit node broken, when `clients.*.hardened = true;`
-Date: Wed, 22 Apr 2026 19:05:01 +0000
-Message-ID: <506156.c4299185432@nixpkgs.nixlore.dev>
-In-Reply-To: <506156@nixpkgs.nixlore.dev>
-References: <506156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluetooth: add "auto" option to powerOnBoot for persisting power state
+Date: Thu, 23 Apr 2026 08:08:21 +0000
+Message-ID: <506168.c4302728648@nixpkgs.nixlore.dev>
+In-Reply-To: <506168@nixpkgs.nixlore.dev>
+References: <506168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506156#issuecomment-4299185432
-X-GitHub-Login: rcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506168#issuecomment-4302728648
+X-GitHub-Login: bittner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that the `clients.default.hardened` setting appears to break internal Netbird DNS on unstable. Removing the flag fixed the issue.
+This PR is ready for review. :pray: 
 
-My 25.11 systems can resolve VPN hosts just fine with `hardened = true`.
+Pinging developers who worked on bluetooth earlier. @rnhmjoj @pennae @peterhoeg :bell:
