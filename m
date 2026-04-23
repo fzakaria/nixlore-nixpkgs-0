@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-rabbitmq: 2.20.0 -> 2.20.1
-Date: Thu, 23 Apr 2026 20:20:53 +0000
-Message-ID: <512588.merged.1776975653@nixpkgs.nixlore.dev>
-In-Reply-To: <512588@nixpkgs.nixlore.dev>
-References: <512588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddns-go: 6.16.6 -> 6.16.10
+Date: Thu, 23 Apr 2026 20:21:08 +0000
+Message-ID: <512568.r4165666474@nixpkgs.nixlore.dev>
+In-Reply-To: <512568@nixpkgs.nixlore.dev>
+References: <512568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512568#pullrequestreview-4165666474
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 596434c06100187ab82391a15cf0a6a75b53856e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
