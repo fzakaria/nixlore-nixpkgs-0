@@ -1,46 +1,46 @@
-From: "Daniel McCarney" <daniel@binaryparadox.net>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustls-ffi: 0.15.2 -> 0.15.3
+Subject: [PATCH 0/1] dnsdist: 2.0.3 -> 2.0.5
 Date: Thu, 23 Apr 2026 15:19:31 +0000
-Message-ID: <512812.patch.98a1646429fa@nixpkgs.nixlore.dev>
-In-Reply-To: <512812@nixpkgs.nixlore.dev>
-References: <512812@nixpkgs.nixlore.dev>
+Message-ID: <512813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512812/commits/98a1646429fa02ad23625af6cdf22624cb413e90
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512813
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This addresses RUSTSEC-2026-0104 by updating rustls-ffi from 0.15.2 to
-0.15.3.
----
- pkgs/by-name/ru/rustls-ffi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ru/rustls-ffi/package.nix b/pkgs/by-name/ru/rustls-ffi/package.nix
-index 4255847c1324..4d13a8ae531c 100644
---- a/pkgs/by-name/ru/rustls-ffi/package.nix
-+++ b/pkgs/by-name/ru/rustls-ffi/package.nix
-@@ -15,18 +15,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rustls-ffi";
--  version = "0.15.2";
-+  version = "0.15.3";
- 
-   src = fetchFromGitHub {
-     owner = "rustls";
-     repo = "rustls-ffi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OrseS6PxAGhO+mdlRrjQAZ5L5GbNekeVg+IW5VyL928=";
-+    hash = "sha256-ayD9A9ZiQX3pkRJ4T+EyDsNroGuTdR2xEXcfz6D3MY8=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-eNY6mpEFFJEdaJyHY8RHOerg/cDa3QbPjsNj3iZNqJ0=";
-+    hash = "sha256-5FJb6cuQMT2NWQvbxip+medxcEUtSnZaKu8QR2YFKzc=";
-   };
- 
-   propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512813
+base-commit: 8fa452bddcf24272907639bc3b374c3988c8ef25
