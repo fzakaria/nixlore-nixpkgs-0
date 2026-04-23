@@ -1,17 +1,27 @@
-From: "bdd" <bdd@users.noreply.github.com>
+From: "lykaz" <lykaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui-beta: 8.12.0-11.BETA -> 8.12.12-43.BETA
-Date: Thu, 23 Apr 2026 18:26:46 +0000
-Message-ID: <512844.r4164872375@nixpkgs.nixlore.dev>
-In-Reply-To: <512844@nixpkgs.nixlore.dev>
-References: <512844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tidal-for-mac: Add native macOS Tidal client
+Date: Thu, 23 Apr 2026 18:29:08 +0000
+Message-ID: <512749.rc3132948689@nixpkgs.nixlore.dev>
+In-Reply-To: <512749.rc3132805496@nixpkgs.nixlore.dev>
+References: <512749@nixpkgs.nixlore.dev> <512749.rc3132805496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512844#pullrequestreview-4164872375
-X-GitHub-Login: bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512749#discussion_r3132948689
+X-GitHub-Login: lykaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ti/tidal-for-mac/package.nix b/pkgs/by-name/ti/tidal-for-mac/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  dontBuild = true;
+> +  dontUnpack = true;
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p "$out/Applications"
+> +    cp -a "$src" "$out/Applications/Tidal.app"
 
-Reviewed-by: bdd <bdd@users.noreply.github.com>
+Thanks for the notice. But as far as I understood, this would only affect me if I would actually apply custom phases here right ?
