@@ -1,37 +1,50 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "oskarwires" <oskarwires@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linyaps: 1.12.1 -> 1.12.2
-Date: Thu, 23 Apr 2026 08:47:08 +0000
-Message-ID: <512672.c4303013821@nixpkgs.nixlore.dev>
-In-Reply-To: <512672@nixpkgs.nixlore.dev>
-References: <512672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librechat: 0.8.4 -> 0.8.5
+Date: Thu, 23 Apr 2026 08:48:01 +0000
+Message-ID: <512677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512672#issuecomment-4303013821
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512677
+X-GitHub-Login: oskarwires
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://www.librechat.ai/changelog/v0.8.5
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+NixOS test passes!
 
-Command: `nixpkgs-review pr 512672`
-Commit: [`018f1329c518eb6bc964e1ac3728157b7d834145`](https://github.com/NixOS/nixpkgs/commit/018f1329c518eb6bc964e1ac3728157b7d834145) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/018f1329c518eb6bc964e1ac3728157b7d834145..pull/512672/head))
-Merge: [`fe1707457dc5630775eeeb3bf4314a542cb09cb1`](https://github.com/NixOS/nixpkgs/commit/fe1707457dc5630775eeeb3bf4314a542cb09cb1)
+## Things done
 
-Logs: https://github.com/HHR2020/nixpkgs-review-gha/actions/runs/24825375793
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- linyaps
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- linyaps
+GitHub: https://github.com/NixOS/nixpkgs/pull/512677
+base-commit: 30ce84d61fe13798ce09b7602510b1e49ffddc55
