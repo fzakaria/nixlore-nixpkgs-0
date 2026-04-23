@@ -1,47 +1,91 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tones111" <tones111@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] govulncheck: 1.2.0 -> 1.3.0
-Date: Thu, 23 Apr 2026 13:01:24 +0000
-Message-ID: <512773.patch.21315fb78697@nixpkgs.nixlore.dev>
-In-Reply-To: <512773@nixpkgs.nixlore.dev>
-References: <512773@nixpkgs.nixlore.dev>
+Subject: Build failure: zed-editor
+Date: Thu, 23 Apr 2026 13:03:24 +0000
+Message-ID: <512774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512773/commits/21315fb78697d3e5a86eaa3362d9689e9df96850
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512774
+X-GitHub-Login: tones111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/govulncheck/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/go/govulncheck/package.nix b/pkgs/by-name/go/govulncheck/package.nix
-index 15d6a566b196..41906263741d 100644
---- a/pkgs/by-name/go/govulncheck/package.nix
-+++ b/pkgs/by-name/go/govulncheck/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoLatestModule (finalAttrs: {
-   pname = "govulncheck";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "vuln";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-15DTxzlK7mkUt7KCwsV5+E5dPopCwFylI0fmVB0LDEo=";
-+    hash = "sha256-Xe2H0vF4CNDm1Xw7OD6m5NkqWrFtK/AXzZjqJ5SeoV8=";
-   };
- 
-   patches = [
-@@ -24,7 +24,7 @@ buildGoLatestModule (finalAttrs: {
-     })
-   ];
- 
--  vendorHash = "sha256-+hJtGG9GGDb3D9Cgm7hreySjOlXXsc7HxHcoS2Cxfbs=";
-+  vendorHash = "sha256-yGaD/jAfT0/YV2ZE8H5++p6CM5qgm+oRtlhgOojX6Zo=";
- 
-   subPackages = [
-     "cmd/govulncheck"
+- Unstable (26.05)
+
+### Steps to reproduce
+
+My NixOS flake configuration is pointing at `nixos-unstable-small` and contains
+```
+home-manager.users.xxx.programs.zed-editor.enable = true;
+```
+
+If I `nix flake update` followed by `nixos-rebuild build` I get an error while trying to build `zed-editor`.
+
+My flake.lock is pointing at nixpkgs rev fec2c46cca5bf9767486a290abae51200b656d69
+
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/326948859
+
+### Relevant log output
+
+```console
+Exception: Failed to fetch file from https://crates.io/api/v1/crates/cached_proc_macro_types/0.1.1/download. Status code: 403
+```
+
+### Additional context
+
+The 403 error code is surprising.  I'm able to download the file locally.
+
+```
+$ curl -L -w "%{http_code}\n" https://crates.io/api/v1/crates/cached_proc_macro_types/0.1.1/download -O
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0
+100   1813 100   1813   0      0   2156      0                              0
+200
+
+$ md5sum download
+d24391818bb2ad50a532b8f9d676d21a  download
+```
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.21, NixOS, 26.05 (Yarara), 26.05.20260409.0c33d38`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.4`
+ - nixpkgs: `/nix/store/8h0aqffan2np6f28n8mz6rbkq4ndnhbn-source`
+
+### Notify maintainers
+
+@GaetanLepage @niklaskorz
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/512774
