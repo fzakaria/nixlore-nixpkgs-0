@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nvibrant: 1.1.0 -> 1.2.0-unstable-595.58.03
-Date: Thu, 23 Apr 2026 23:31:03 +0000
-Message-ID: <498407.rc3134539331@nixpkgs.nixlore.dev>
+Date: Thu, 23 Apr 2026 23:31:37 +0000
+Message-ID: <498407.rc3134541464@nixpkgs.nixlore.dev>
 In-Reply-To: <498407.patch.43ec7b801e04@nixpkgs.nixlore.dev>
 References: <498407@nixpkgs.nixlore.dev> <498407.patch.43ec7b801e04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498407#discussion_r3134539331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498407#discussion_r3134541464
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/nv/nvibrant/package.nix b/pkgs/by-name/nv/nvibrant/package.nix
 > @@ -1,38 +1,152 @@
 > [...]
+> -    rev = "v${finalAttrs.version}";
+> -    hash = "sha256-RZIi1V3hcwZdaI84Nd0YSQOjDng9/ZDg7aqfTL7GJIU=";
+> -    fetchSubmodules = true;
+> +  version = finalAttrs.passthru._version;
+> +  pyproject = true;
 > +
-> +    _version = lib.concatStringsSep "-" [
-> +      finalAttrs.passthru.nvibrantVersion
-> +      "unstable"
-> +      finalAttrs.passthru.latestDriverVersion
-> +    ];
-> +
-> +    srcAttrs = {
+> +  passthru = {
+> +    nvibrantVersion = "1.2.0";
 
-```suggestion
-    srcs = {
-```
+Having version in passhtru is kinda ugly. Please place it at the usual location.
