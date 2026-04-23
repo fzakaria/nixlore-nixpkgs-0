@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "TureBentzin" <TureBentzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-04-22
-Date: Thu, 23 Apr 2026 09:35:22 +0000
-Message-ID: <512693.merged.1776936922@nixpkgs.nixlore.dev>
-In-Reply-To: <512693@nixpkgs.nixlore.dev>
-References: <512693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: 1.5.1 -> 1.5.2
+Date: Thu, 23 Apr 2026 09:35:57 +0000
+Message-ID: <512695.c4303319592@nixpkgs.nixlore.dev>
+In-Reply-To: <512695@nixpkgs.nixlore.dev>
+References: <512695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512693
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512695#issuecomment-4303319592
+X-GitHub-Login: TureBentzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as b12b175b24a34a264b94202ca0ddb012f15b0b6d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512695`
+Commit: `f79c5ab1968ced90337f14c77d7b388697d03292`
