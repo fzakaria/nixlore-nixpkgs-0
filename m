@@ -1,40 +1,40 @@
-From: "Andreas02-dev" <Andreas02-dev@users.noreply.github.com>
+From: "Elec3137" <Elec3137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docbook_xml*: fix source not found
-Date: Thu, 16 Apr 2026 14:44:08 +0000
-Message-ID: <477039.c4260973638@nixpkgs.nixlore.dev>
-In-Reply-To: <477039@nixpkgs.nixlore.dev>
-References: <477039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: enable by default
+Date: Thu, 23 Apr 2026 21:09:10 +0000
+Message-ID: <477049.c4308115020@nixpkgs.nixlore.dev>
+In-Reply-To: <477049@nixpkgs.nixlore.dev>
+References: <477049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477039#issuecomment-4260973638
-X-GitHub-Login: Andreas02-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477049#issuecomment-4308115020
+X-GitHub-Login: Elec3137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm, I would expect that this needs backporting to 25.11, I see failures there right now on head of that branch.
+## `nixpkgs-review` result
 
-Currently running into this issue on my SD. What's needed to decide on backporting?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-nix log /nix/store/w5cpkahs6ch7gwv9fip2m36hqgwgjcia-catalog.xml.drv
+Command: `nixpkgs-review pr 477049`
+Commit: `6714c618d6cf248b52f332ae20482d93d571c246`
 
-trying https://docbook.org/xml/4.2/catalog.xml
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-^M  0      0   0      0   0      0      0      0                              0
-curl: (22) The requested URL returned error: 404
-Warning: Problem (retrying all errors). Will retry in 1 second. 3 retries left.
-^M  0      0   0      0   0      0      0      0                              0
-curl: (22) The requested URL returned error: 404
-Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries 
-Warning: left.
-^M  0      0   0      0   0      0      0      0                              0
-curl: (22) The requested URL returned error: 404
-Warning: Problem (retrying all errors). Will retry in 4 seconds. 1 retry left.
-^M  0      0   0      0   0      0      0      0                              0
-curl: (22) The requested URL returned error: 404
-error: cannot download catalog.xml from any mirror
-```
+---
+### `x86_64-linux`
 
-This is from revision `7e495b747b51f95ae15e74377c5ce1fe69c1765f`.
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.simple
+
+  :white_check_mark: 5 packages built:
+
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
