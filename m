@@ -1,19 +1,16 @@
-From: "Janrupf" <Janrupf@users.noreply.github.com>
+From: "CodedNil" <CodedNil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
-Date: Thu, 23 Apr 2026 20:00:01 +0000
-Message-ID: <479368.c4307518609@nixpkgs.nixlore.dev>
+Date: Thu, 23 Apr 2026 20:29:08 +0000
+Message-ID: <479368.c4307771240@nixpkgs.nixlore.dev>
 In-Reply-To: <479368@nixpkgs.nixlore.dev>
 References: <479368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#issuecomment-4307518609
-X-GitHub-Login: Janrupf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#issuecomment-4307771240
+X-GitHub-Login: CodedNil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So, I feel like ensuring that older builds do not fail for an `unfree` package could be asking too much? But I do not have any experience with that other than my very recent experience with enpass on my system.
-
-While I agree, the hytale launcher updates so often (at least right now), that this becomes less of a "could" and more of a "will".
-
-That being said, this has absolutely turned into bikeshedding at this point. I still stand by the fact that a runtime download makes sense: If you have an outdated launcher version, it will/might not let you play either way. So that helps you exactly not at all with rolling back
+I agree runtime download makes the most sense, but wonder how that works in implementation. Would it download the launcher every time you run the run the desktop shortcut? I think the launcher is only about 20mb or something right, but how could it be cached with that strategy. Would it download it on launch only if it doesn't exist locally then let the launcher self update somehow after that without nix managing it?
+Sorry if silly questions just not sure about these after reading all this thread.
