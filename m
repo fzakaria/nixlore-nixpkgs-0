@@ -1,27 +1,21 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "skiinganchor" <skiinganchor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyq: 13.0.0 -> 15.0.0
-Date: Thu, 23 Apr 2026 05:49:51 +0000
-Message-ID: <507326.rc3128603971@nixpkgs.nixlore.dev>
-In-Reply-To: <507326.rc3126127715@nixpkgs.nixlore.dev>
-References: <507326@nixpkgs.nixlore.dev> <507326.rc3126127715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jellyfin{,-web}: 10.11.7 -> 10.11.8
+Date: Thu, 23 Apr 2026 06:35:22 +0000
+Message-ID: <507426.c4302216535@nixpkgs.nixlore.dev>
+In-Reply-To: <507426@nixpkgs.nixlore.dev>
+References: <507426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507326#discussion_r3128603971
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507426#issuecomment-4302216535
+X-GitHub-Login: skiinganchor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/copyq/package.nix b/pkgs/by-name/co/copyq/package.nix
-> @@ -37,27 +38,27 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -  patches = [
-> -    # https://github.com/hluk/CopyQ/pull/3268
-> -    (fetchpatch2 {
-> -      url = "https://github.com/hluk/CopyQ/commit/103903593c37c9db5406d276e0097fbf18d2a8c4.patch?full_index=1";
-> -      hash = "sha256-zywE6ntMw+WvTyilXwvd4lfQRAAB9R/AGpwtwwPFZZE=";
-> -    })
-> -  ];
-> +  NIX_LDFLAGS = "-lX11";
+@whispersofthedawn @niklaskorz @nyanloutre something strage happened. I am using release-25.11, when I did a flake update and rebuild switch my jellyfin is on
 
-Actually, reading through upstream's `CMakeLists` again, I realise we don't need any X11 `cmakeFlags`/`LDFLAGS` here. `find_package(X11)` in upstream's `platform.cmake` auto-detects X11 via our `libx11` build input, and `WITH_X11` defaults to `ON` inside `x11platform.cmake`.
+https://github.com/user-attachments/assets/7ffc5dd2-18ae-46ee-84b2-de73da9c27f8
+
+I even tried to put to add on `environment.systemPackages` pkgs-unstable.jellyfin-web or pkgs-master, but still shows 10.11.6.
+
+But I don't get to see version of web updated to 10.11.8. Do you see the same? Or do you have any idea of why? This is leading to some problems when I try to manage libraries on the dashboard.
