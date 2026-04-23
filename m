@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openmoji-black: 16.0.0 -> 17.0.0
-Date: Thu, 23 Apr 2026 09:23:55 +0000
-Message-ID: <512691.patch.599720a98a11@nixpkgs.nixlore.dev>
-In-Reply-To: <512691@nixpkgs.nixlore.dev>
-References: <512691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-04-22
+Date: Thu, 23 Apr 2026 09:24:25 +0000
+Message-ID: <512653.merged.1776936265@nixpkgs.nixlore.dev>
+In-Reply-To: <512653@nixpkgs.nixlore.dev>
+References: <512653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512691/commits/599720a98a11aaf37dcf6c1f2dc994709f9174f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512653
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/openmoji/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/fonts/openmoji/default.nix b/pkgs/data/fonts/openmoji/default.nix
-index f8def2919da2..7ae29579bdb8 100644
---- a/pkgs/data/fonts/openmoji/default.nix
-+++ b/pkgs/data/fonts/openmoji/default.nix
-@@ -42,13 +42,13 @@ assert lib.asserts.assertOneOf "buildMaximumColorFonts" buildMaximumColorFonts [
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "openmoji";
--  version = "16.0.0";
-+  version = "17.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "hfg-gmuend";
-     repo = "openmoji";
-     rev = version;
--    hash = "sha256-4dYtLaABu88z25Ud/cuOECajxSJWR01qcTIZNWN7Fhw=";
-+    hash = "sha256-mE34l94C/jc7Fd4v7opMeneFZAou5w9KhjLSVxw0s/0=";
-   };
- 
-   patches = [
+Merged into master as f8ecf0341c4194ae8271bcd8f604c0b26928fb15.
