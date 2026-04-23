@@ -1,41 +1,36 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dexter: 0.5.3 -> 0.6.0
-Date: Thu, 23 Apr 2026 13:06:24 +0000
-Message-ID: <512775.patch.be13742312c5@nixpkgs.nixlore.dev>
-In-Reply-To: <512775@nixpkgs.nixlore.dev>
-References: <512775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] px: init at 0.11.0
+Date: Thu, 23 Apr 2026 13:08:22 +0000
+Message-ID: <512760.c4304609942@nixpkgs.nixlore.dev>
+In-Reply-To: <512760@nixpkgs.nixlore.dev>
+References: <512760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512775/commits/be13742312c5ca435177907fd904c2bd2f70d409
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512760#issuecomment-4304609942
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/remoteoss/dexter/compare/v0.5.3...v0.6.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/remoteoss/dexter/blob/refs/tags/v0.6.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512760`
+Commit: `b68182e0ecd02e657a264902e9ed2217a265548d`
+
 ---
- pkgs/by-name/de/dexter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/de/dexter/package.nix b/pkgs/by-name/de/dexter/package.nix
-index eada6fe45cca..e2c8aed27e32 100644
---- a/pkgs/by-name/de/dexter/package.nix
-+++ b/pkgs/by-name/de/dexter/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dexter";
--  version = "0.5.3";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "remoteoss";
-     repo = "dexter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8JjxR7Q+4OgBSIgODxIEU/0mC+bPp9Nz7uCAjfn4HiY=";
-+    hash = "sha256-BmWzrbC9ka8L1/mrPOXJqnoi1YVXxRcg6tSkb8tI88Q=";
-   };
- 
-   vendorHash = "sha256-1mJ4HdDCsZl/g8F+L+NrW2ACuiHe2aSheJO/1XfKAb4=";
+  :white_check_mark: 10 packages built:
+
+- px
+- px.dist
+- python313Packages.mcurl
+- python313Packages.mcurl.dist
+- python313Packages.quickjs-ng
+- python313Packages.quickjs-ng.dist
+- python314Packages.mcurl
+- python314Packages.mcurl.dist
+- python314Packages.quickjs-ng
+- python314Packages.quickjs-ng.dist
