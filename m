@@ -1,46 +1,50 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] veroroute: Use qt6 instead of qt5
-Date: Thu, 23 Apr 2026 01:58:56 +0000
-Message-ID: <512620.patch.2956794a0118@nixpkgs.nixlore.dev>
-In-Reply-To: <512620@nixpkgs.nixlore.dev>
-References: <512620@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/32] Update LXQt to version 2.4.0
+Date: Thu, 23 Apr 2026 01:59:43 +0000
+Message-ID: <512621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512620/commits/2956794a011867a1b67db5cf4fc8195539222729
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512621
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/veroroute/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Update to LXQt 2.4.0
 
-diff --git a/pkgs/by-name/ve/veroroute/package.nix b/pkgs/by-name/ve/veroroute/package.nix
-index 9b24b9b30edd..17f0b92dda9a 100644
---- a/pkgs/by-name/ve/veroroute/package.nix
-+++ b/pkgs/by-name/ve/veroroute/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
--  libsForQt5,
-+  qt6,
-   nixosTests,
- }:
- 
-@@ -16,11 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   nativeBuildInputs = [
--    libsForQt5.qmake
--    libsForQt5.wrapQtAppsHook
-+    qt6.qmake
-+    qt6.wrapQtAppsHook
-   ];
-   buildInputs = [
--    libsForQt5.qtbase
-+    qt6.qtbase
-   ];
- 
-   preConfigure = ''
+[Release notes](https://lxqt-project.org/release/2026/04/20/release-lxqt-2-4-0/)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512621
+base-commit: 79ea52a87123e16d66023d373a54490dfb8a70ff
