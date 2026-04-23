@@ -1,15 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "krishnans2006" <krishnans2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itgmaniaPackages.itg3encore: 0-unstable-2026-04-21 -> 0-unstable-2026-04-22
-Date: Thu, 23 Apr 2026 04:20:53 +0000
-Message-ID: <512604.merged.1776918053@nixpkgs.nixlore.dev>
-In-Reply-To: <512604@nixpkgs.nixlore.dev>
-References: <512604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logic2-automation: init at 1.0.11
+Date: Thu, 23 Apr 2026 04:24:18 +0000
+Message-ID: <512633.c4301716956@nixpkgs.nixlore.dev>
+In-Reply-To: <512633@nixpkgs.nixlore.dev>
+References: <512633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512604
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512633#issuecomment-4301716956
+X-GitHub-Login: krishnans2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f44ad7201ec5948f751e34084ba4fa843f946f66.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512633`
+Commit: `b7768ac146903c7130cfb50555a3f118da462f10`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.logic2-automation
+- python313Packages.logic2-automation.dist
+- python314Packages.logic2-automation
+- python314Packages.logic2-automation.dist
