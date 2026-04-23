@@ -1,34 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_latest: 3.123 -> 3.123.1
-Date: Thu, 23 Apr 2026 20:38:15 +0000
-Message-ID: <512904.patch.89465d57a124@nixpkgs.nixlore.dev>
-In-Reply-To: <512904@nixpkgs.nixlore.dev>
-References: <512904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inframap: 0.8.0 -> 0.8.1
+Date: Thu, 23 Apr 2026 20:39:10 +0000
+Message-ID: <512798.r4165783185@nixpkgs.nixlore.dev>
+In-Reply-To: <512798@nixpkgs.nixlore.dev>
+References: <512798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512904/commits/89465d57a12480e799a9f8976d0b72f2ae84890c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512798#pullrequestreview-4165783185
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_123_1.rst
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index e047a0c7e5a6..234ef4809cd2 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,8 +5,8 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.123";
--  hash = "sha256-Ue98HQIvVWcn42xrbheOAdZmvfAdOTWp83VhHSGuAVc=";
-+  version = "3.123.1";
-+  hash = "sha256-SwgcOG0nl1oCOhy7Supxz1KigPozSrDCloypVaFMSOc=";
-   filename = "latest.nix";
-   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
- }
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
