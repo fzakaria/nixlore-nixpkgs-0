@@ -1,39 +1,39 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/32] lxqt.lxqt-session: 2.3.0 -> 2.4.0
-Date: Thu, 23 Apr 2026 02:00:03 +0000
-Message-ID: <512621.patch.4c298cf17e08@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/32] lxqt.lxqt-sudo: 2.3.0 -> 2.4.0
+Date: Thu, 23 Apr 2026 02:00:04 +0000
+Message-ID: <512621.patch.c15afa73df49@nixpkgs.nixlore.dev>
 In-Reply-To: <512621@nixpkgs.nixlore.dev>
 References: <512621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512621/commits/4c298cf17e0886a5f77e7dabb9fa05a6305405f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512621/commits/c15afa73df499c90176383a11dc958d0245e45f8
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lxqt/lxqt-session/compare/2.3.0...2.4.0
+Diff: https://github.com/lxqt/lxqt-sudo/compare/2.3.0...2.4.0
 ---
- pkgs/desktops/lxqt/lxqt-session/default.nix | 4 ++--
+ pkgs/desktops/lxqt/lxqt-sudo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-session/default.nix b/pkgs/desktops/lxqt/lxqt-session/default.nix
-index 1026c8fbdb98..7cb99f3a24e6 100644
---- a/pkgs/desktops/lxqt/lxqt-session/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-session/default.nix
-@@ -24,13 +24,13 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-sudo/default.nix b/pkgs/desktops/lxqt/lxqt-sudo/default.nix
+index 494b71ea57ca..ef5e31beccdc 100644
+--- a/pkgs/desktops/lxqt/lxqt-sudo/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-sudo/default.nix
+@@ -18,13 +18,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "lxqt-session";
+   pname = "lxqt-sudo";
 -  version = "2.3.0";
 +  version = "2.4.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
-     repo = "lxqt-session";
+     repo = "lxqt-sudo";
      rev = version;
--    hash = "sha256-5VJxRho6qdPvBFr0RkYaajvVZRwhc1emzqpII+lUyOQ=";
-+    hash = "sha256-CV0g553V4qxq9Cj/RUbr5jxESrrzFjAwR80NKhwNgDU=";
+-    hash = "sha256-skxPI6KEHXJReadxQinBArkCx/FjpTYDFdEpRRiqx8E=";
++    hash = "sha256-wPkIvm6U/dZvf3sE/IsWfK1D647DmVZPV/JZbsRl/HI=";
    };
  
    nativeBuildInputs = [
