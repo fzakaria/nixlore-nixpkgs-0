@@ -1,29 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ucblogo: 6.2.4 -> 6.2.5
-Date: Thu, 23 Apr 2026 06:03:55 +0000
-Message-ID: <512642.rc3128662204@nixpkgs.nixlore.dev>
-In-Reply-To: <512642.patch.64b8e41f48aa@nixpkgs.nixlore.dev>
-References: <512642@nixpkgs.nixlore.dev> <512642.patch.64b8e41f48aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost-desktop: 6.1.1 -> 6.1.2
+Date: Thu, 23 Apr 2026 06:04:01 +0000
+Message-ID: <512646.c4302074583@nixpkgs.nixlore.dev>
+In-Reply-To: <512646@nixpkgs.nixlore.dev>
+References: <512646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512642#discussion_r3128662204
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512646#issuecomment-4302074583
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uc/ucblogo/package.nix b/pkgs/by-name/uc/ucblogo/package.nix
-> @@ -12,13 +12,13 @@
-> [...]
-> +  version = "6.2.5";
->  
->    src = fetchFromGitHub {
->      owner = "jrincayc";
->      repo = "ucblogo-code";
-> -    rev = "ca23b30a62eaaf03ea203ae71d00dc45a046514e";
-> -    hash = "sha256-BVNKkT0YUqI/z5W6Y/u3WbrHmaw7Z165vFt/mlzjd+8=";
-> +    rev = "a0215433f07384e4c42fe247525867f11e6f32f7";
-
-```suggestion
-    tag = "version_${finalAttrs.version}";
-```
+@NixOS/nixpkgs-merge-bot merge
