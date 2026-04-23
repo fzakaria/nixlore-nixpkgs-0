@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MuPDF mutool ANSI Injection via Metadata
-Date: Thu, 23 Apr 2026 03:21:13 +0000
-Message-ID: <510875.reopened.1776914473@nixpkgs.nixlore.dev>
-In-Reply-To: <510875@nixpkgs.nixlore.dev>
-References: <510875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owncast: 0.2.4 -> 0.2.5
+Date: Thu, 23 Apr 2026 07:45:28 +0000
+Message-ID: <510934.c4302576682@nixpkgs.nixlore.dev>
+In-Reply-To: <510934@nixpkgs.nixlore.dev>
+References: <510934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510875
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510934#issuecomment-4302576682
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6787
