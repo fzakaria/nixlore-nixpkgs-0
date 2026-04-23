@@ -1,15 +1,29 @@
-From: "lveneris" <lveneris@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] helium: init at 0.20.3
-Date: Thu, 23 Apr 2026 15:38:47 +0000
-Message-ID: <498572.c4305764547@nixpkgs.nixlore.dev>
-In-Reply-To: <498572@nixpkgs.nixlore.dev>
-References: <498572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agent-of-empires: init at 1.4.5
+Date: Thu, 23 Apr 2026 23:32:33 +0000
+Message-ID: <498713.rc3134545541@nixpkgs.nixlore.dev>
+In-Reply-To: <498713.patch.64e0487263a5@nixpkgs.nixlore.dev>
+References: <498713@nixpkgs.nixlore.dev> <498713.patch.64e0487263a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#issuecomment-4305764547
-X-GitHub-Login: lveneris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498713#discussion_r3134545541
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not currently have access to a system that I can test the desktop entry on, so let me know if I missed anything. To the best of my knowledge, though, the latest commit should be correct.
+> diff --git a/pkgs/by-name/ag/agent-of-empires/package.nix b/pkgs/by-name/ag/agent-of-empires/package.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +  commonArgs = {
+> +    inherit version src;
+> +    cargoHash = "sha256-Ic0QncAIcWPMpfYAfEx3x8m41pZcbWyQJJ/2dVu/WMQ=";
+> +    nativeBuildInputs = [
+> +      pkg-config
+> +      installShellFiles
+> +    ];
+> +    nativeCheckInputs = [ git ];
+
+```suggestion
+    nativeCheckInputs = [ gitMinimal ];
+```
