@@ -1,39 +1,39 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/32] lxqt.lxqt-openssh-askpass: 2.3.0 -> 2.4.0
-Date: Thu, 23 Apr 2026 01:59:57 +0000
-Message-ID: <512621.patch.fad4bef5cdda@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/32] lxqt.lxqt-panel: 2.3.2 -> 2.4.0
+Date: Thu, 23 Apr 2026 01:59:58 +0000
+Message-ID: <512621.patch.00d440312ee7@nixpkgs.nixlore.dev>
 In-Reply-To: <512621@nixpkgs.nixlore.dev>
 References: <512621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512621/commits/fad4bef5cdda0d39ede7a871e19d2b58048365d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512621/commits/00d440312ee7f910a26b3e85ee538f15d638fce2
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lxqt/lxqt-openssh-askpass/compare/2.3.0...2.4.0
+Diff: https://github.com/lxqt/lxqt-panel/compare/2.3.2...2.4.0
 ---
- pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix | 4 ++--
+ pkgs/desktops/lxqt/lxqt-panel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix b/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix
-index 06bf0e17053c..cec884533e6c 100644
---- a/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-panel/default.nix b/pkgs/desktops/lxqt/lxqt-panel/default.nix
+index 04a62049fd8d..9cbfd76e52ae 100644
+--- a/pkgs/desktops/lxqt/lxqt-panel/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-panel/default.nix
+@@ -35,13 +35,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "lxqt-openssh-askpass";
--  version = "2.3.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lxqt-panel";
+-  version = "2.3.2";
 +  version = "2.4.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
-     repo = "lxqt-openssh-askpass";
-     rev = version;
--    hash = "sha256-f8v9HBuL78YOauipCnMRIEydudFilpFJz+KgMlnJWGU=";
-+    hash = "sha256-87soVKVcC3B6Wm7iRy15k/rjLb9OX/2se0btIOyKA6Q=";
+     repo = "lxqt-panel";
+     tag = finalAttrs.version;
+-    hash = "sha256-n/U2EgEZfh8mJWtEX+HByqHqtm9NqIXnURqUzSOcvns=";
++    hash = "sha256-6A22/zBeR04KQXfEMOHefNABB//qWhFSZ8c+6CA3Ni4=";
    };
  
    nativeBuildInputs = [
