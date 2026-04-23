@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docformatter: 1.7.7 -> 1.7.8
-Date: Thu, 23 Apr 2026 23:10:12 +0000
-Message-ID: <512916.merged.1776985812@nixpkgs.nixlore.dev>
-In-Reply-To: <512916@nixpkgs.nixlore.dev>
-References: <512916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages.cuda_crt: patch math_functions.h signatures, python3Packages.deep-ep: cleanup, fix build on CUDA>=13.0
+Date: Thu, 23 Apr 2026 23:17:49 +0000
+Message-ID: <512796.c4308988834@nixpkgs.nixlore.dev>
+In-Reply-To: <512796@nixpkgs.nixlore.dev>
+References: <512796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512916
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512796#issuecomment-4308988834
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ae1451db45c34242d7e01ac06421ec545c3b78c.
+All good!
+https://hydra.nixos-cuda.org/eval/6751
