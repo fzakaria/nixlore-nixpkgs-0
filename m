@@ -1,50 +1,41 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/eval/compare: set NixOS test rebuild label on all PRs that do so
-Date: Thu, 23 Apr 2026 21:16:58 +0000
-Message-ID: <512914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/eval/compare: set NixOS test rebuild label on all PRs that do so
+Date: Thu, 23 Apr 2026 21:16:59 +0000
+Message-ID: <512914.patch.02bda2c4cf98@nixpkgs.nixlore.dev>
+In-Reply-To: <512914@nixpkgs.nixlore.dev>
+References: <512914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512914/commits/02bda2c4cf983648268f3461a9a204dc1e594ac7
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think the worry about confusion applies anymore because nowadays CI will tell you if you target staging-nixos when you should be targeting staging.
+I don't think the worry about confusion applies anymore because nowadays CI
+will tell you if you target staging-nixos when you should be targeting staging.
 
-On the other hand, I was confused why kernel updates didn't show up as NixOS test rebuilds...
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+On the other hand, I was confused why kernel updates didn't show up as
+NixOS test rebuilds...
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512914
-base-commit: e55e5f4aca43f22a36cd8ecb51553fb0774feed7
+ ci/eval/compare/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+index 2ed6c577ecb4..4d651afe092e 100644
+--- a/ci/eval/compare/default.nix
++++ b/ci/eval/compare/default.nix
+@@ -188,12 +188,7 @@ let
+             kernel: rebuilds: lib.nameValuePair "10.rebuild-${kernel}-stdenv" (lib.elem "stdenv" rebuilds)
+           ) rebuildsByKernel
+           // {
+-            "10.rebuild-nixos-tests" =
+-              lib.elem "nixosTests.simple" (extractPackageNames diffAttrs.rebuilds)
+-              &&
+-                # Only set this label when no other label with indication for staging has been set.
+-                # This avoids confusion whether to target staging or batch this with kernel updates.
+-                lib.last (lib.sort lib.lessThan (lib.attrValues rebuildCountByKernel)) <= 500;
++            "10.rebuild-nixos-tests" = lib.elem "nixosTests.simple" (extractPackageNames diffAttrs.rebuilds);
+           };
+       }
+     );
