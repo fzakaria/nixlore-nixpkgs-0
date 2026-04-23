@@ -1,41 +1,39 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Arian van Putten" <arian@arianvp.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] systemd: 258.5 -> 258.7
-Date: Thu, 23 Apr 2026 16:24:07 +0000
-Message-ID: <512827.patch.6df8b971dd4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libgudev: disable test-gudevdevice
+Date: Thu, 23 Apr 2026 16:24:08 +0000
+Message-ID: <512827.patch.ad206845cc35@nixpkgs.nixlore.dev>
 In-Reply-To: <512827@nixpkgs.nixlore.dev>
 References: <512827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512827/commits/6df8b971dd4ee39a3da70eb7218f7401fb779a0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512827/commits/ad206845cc359efc1eef48f36ad29ddefe01ab87
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/508870 / CVE-2026-40225
+Works around https://gitlab.gnome.org/GNOME/libgudev/-/issues/10
 
-Not-cherry-picked-because: unstable is using 260
+This is (partial)  backport of e01ab042879d3baf93072080a3339e6b2aa8213f
+
+Not-cherry-picked-because:  258.7 is a backported version of 259.5
 ---
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libgudev/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index acb4c053438c..ba7fdacb2fe6 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -207,13 +207,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   inherit pname;
--  version = "258.5";
-+  version = "258.7";
+diff --git a/pkgs/by-name/li/libgudev/package.nix b/pkgs/by-name/li/libgudev/package.nix
+index 1db56931abc0..5a673586c483 100644
+--- a/pkgs/by-name/li/libgudev/package.nix
++++ b/pkgs/by-name/li/libgudev/package.nix
+@@ -74,6 +74,11 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "tests" finalAttrs.finalPackage.doCheck)
+   ];
  
-   src = fetchFromGitHub {
-     owner = "systemd";
-     repo = "systemd";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-3xz8q0R0gMAwRDV2QmYO0r/0Fw+9LOyR3O3XuMrTpgY=";
-+    hash = "sha256-ehxf7szijCJGZ1lqZsvoDrahGp8P3IgWH6mUJ2Yx9S0=";
-   };
- 
-   # On major changes, or when otherwise required, you *must* :
++  # https://gitlab.gnome.org/GNOME/libgudev/-/issues/10
++  preCheck = ''
++    mesonCheckFlagsArray=( $(meson test --list | grep -v test-gudevdevice) )
++  '';
++
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = "libgudev";
