@@ -1,48 +1,39 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "Daniel Woffinden" <daw@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.setuptools: 80.10.1 -> 82.0.1
-Date: Thu, 23 Apr 2026 20:35:43 +0000
-Message-ID: <512903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.setuptools: 80.10.1 -> 82.0.1
+Date: Thu, 23 Apr 2026 20:35:44 +0000
+Message-ID: <512903.patch.1218fb6c802a@nixpkgs.nixlore.dev>
+In-Reply-To: <512903@nixpkgs.nixlore.dev>
+References: <512903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512903/commits/1218fb6c802a0334c14691a337ba668253a72292
 X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I was trying to bump types-regex and ran into this error, bumping setuptools fixes it: https://github.com/python/typeshed/issues/15517
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512903
-base-commit: 10fd9327c8874dca240edc61a389e597c71a2c1a
+ pkgs/development/python-modules/setuptools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index 14448351f538..b7ced695515e 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "setuptools";
+-  version = "80.10.1";
++  version = "82.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = "setuptools";
+     tag = "v${version}";
+-    hash = "sha256-s/gfJc3yxvCE6cjP03vtIZqNFmoZKR3d7+4gTPk1hQg=";
++    hash = "sha256-M4fB+R4UNla2VlcWNhfDLvExQMpjLkPkgVsU4vg6ImU=";
+   };
+ 
+   # Drop dependency on coherent.license, which in turn requires coherent.build
