@@ -1,48 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman-desktop: 1.26.2 -> 1.27.2
-Date: Thu, 23 Apr 2026 16:21:13 +0000
-Message-ID: <512826.patch.c2927d8e3d20@nixpkgs.nixlore.dev>
-In-Reply-To: <512826@nixpkgs.nixlore.dev>
-References: <512826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: don't assert on vhost_vsock
+Date: Thu, 23 Apr 2026 16:21:14 +0000
+Message-ID: <512730.r4164109107@nixpkgs.nixlore.dev>
+In-Reply-To: <512730@nixpkgs.nixlore.dev>
+References: <512730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512826/commits/c2927d8e3d207b73bd15aa54f59a96468c0cb44d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512730#pullrequestreview-4164109107
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/podman-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
-index f96534cab492..857f70d59974 100644
---- a/pkgs/by-name/po/podman-desktop/package.nix
-+++ b/pkgs/by-name/po/podman-desktop/package.nix
-@@ -28,7 +28,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "podman-desktop";
--  version = "1.26.2";
-+  version = "1.27.2";
- 
-   passthru.updateScript = _experimental-update-script-combinators.sequence [
-     (nix-update-script { })
-@@ -68,14 +68,14 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "podman-desktop";
-     repo = "podman-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VVyKC1z7YECZlbTaFaq2OwGg0k22qBbn/HEOYiJ8fcw=";
-+    hash = "sha256-HcT33KjWnoY/pGuolt0BZurxdaWgUTF0tuACE9flfCM=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-k/2ya08JaTEt+dr5xfw1ordwENGm17YFyfKGFej5fdc=";
-+    hash = "sha256-FD5lXAgA6uJLRLbaiZDbmow6BEiF6DWCzryAzyMGKe8=";
-   };
- 
-   patches = [
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
