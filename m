@@ -1,103 +1,50 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "oati" <oati@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] urweb: fix build with gcc15; migrate to by-name
-Date: Thu, 23 Apr 2026 19:34:35 +0000
-Message-ID: <512673.c4307302696@nixpkgs.nixlore.dev>
-In-Reply-To: <512673@nixpkgs.nixlore.dev>
-References: <512673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nibbler: init at 2.5.8
+Date: Thu, 23 Apr 2026 19:35:26 +0000
+Message-ID: <512882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512673#issuecomment-4307302696
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512882
+X-GitHub-Login: oati
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Add Nibbler, a real-time analysis GUI for Leela Chess Zero.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Resolves #233181 and #402676.
 
-Command: `nixpkgs-review pr 512673`
-Commit: [`5400e6227809beffcfe5c03d6958708316afc5e4`](https://github.com/NixOS/nixpkgs/commit/5400e6227809beffcfe5c03d6958708316afc5e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5400e6227809beffcfe5c03d6958708316afc5e4..pull/512673/head))
-Merge: [`a24c263aba91bd7dceba1bc0980efdb4c4d9547a`](https://github.com/NixOS/nixpkgs/commit/a24c263aba91bd7dceba1bc0980efdb4c4d9547a)
+## Things done
 
-Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24824774633
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 1 package built:
-
-- urweb
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- urweb
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- urweb
-
----
-
-Error logs: `x86_64-darwin`
-
-urweb
-<pre>Undefined symbols for architecture x86_64:
-  &quot;_uw_copy_client_data&quot;, referenced from:
-      _uw_set_client_data in urweb.o
-      _uw_login in urweb.o
-  &quot;_uw_do_expunge&quot;, referenced from:
-      _uw_expunge in urweb.o
-  &quot;_uw_free_client_data&quot;, referenced from:
-      _uw_free in urweb.o
-  &quot;_uw_global_custom&quot;, referenced from:
-      _uw_global_init in urweb.o
-  &quot;_uw_init_client_data&quot;, referenced from:
-      _uw_init in urweb.o
-      _uw_login in urweb.o
-  &quot;_uw_post_expunge&quot;, referenced from:
-      _uw_expunge in urweb.o
-ld: symbol(s) not found for architecture x86_64
-collect2: error: ld returned 1 exit status
-make[1]: *** [Makefile:479: liburweb.la] Error 1
-make[1]: Leaving directory &#x27;/nix/build/nix-6537-3775103967/urweb-20200209/src/c&#x27;
-make: *** [Makefile:431: all-recursive] Error 1</pre>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- urweb
-
----
-
-Error logs: `aarch64-darwin`
-
-urweb
-<pre>Undefined symbols for architecture arm64:
-  &quot;_uw_copy_client_data&quot;, referenced from:
-      _uw_set_client_data in urweb.o
-      _uw_login in urweb.o
-  &quot;_uw_do_expunge&quot;, referenced from:
-      _uw_expunge in urweb.o
-  &quot;_uw_free_client_data&quot;, referenced from:
-      _uw_free in urweb.o
-  &quot;_uw_global_custom&quot;, referenced from:
-      _uw_global_init in urweb.o
-  &quot;_uw_init_client_data&quot;, referenced from:
-      _uw_init in urweb.o
-      _uw_login in urweb.o
-  &quot;_uw_post_expunge&quot;, referenced from:
-      _uw_expunge in urweb.o
-ld: symbol(s) not found for architecture arm64
-collect2: error: ld returned 1 exit status
-make[1]: *** [Makefile:479: liburweb.la] Error 1
-make[1]: Leaving directory &#x27;/nix/build/nix-5257-2084294753/urweb-20200209/src/c&#x27;
-make: *** [Makefile:431: all-recursive] Error 1</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/512882
+base-commit: 13881b890b75fe03fc2bead99dcbdd75ea3a3201
