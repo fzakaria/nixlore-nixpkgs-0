@@ -1,15 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-httpd: 0.24.0 -> 0.25.0
-Date: Thu, 23 Apr 2026 20:09:30 +0000
-Message-ID: <512795.merged.1776974970@nixpkgs.nixlore.dev>
-In-Reply-To: <512795@nixpkgs.nixlore.dev>
-References: <512795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] radicle-httpd: 0.24.0 -> 0.25.0
+Date: Thu, 23 Apr 2026 20:10:13 +0000
+Message-ID: <512896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512795
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512896
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db484daef554f3a6b518fe1091aa7906d9b95ec9.
+Bot-based backport to `release-25.11`, triggered by a label in #512795.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512896
+base-commit: 7dc25eb6f47179ae29a67f3d5c2d9f2e96615edf
