@@ -1,26 +1,26 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Resource exhaustion via DoQ/DoH3 connections
-Date: Thu, 23 Apr 2026 09:34:31 +0000
-Message-ID: <512714@nixpkgs.nixlore.dev>
+Subject: Crafted zones can cause increased resource usage
+Date: Thu, 23 Apr 2026 09:34:33 +0000
+Message-ID: <512715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512715
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-33254](https://nvd.nist.gov/vuln/detail/CVE-2026-33254)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1243)
-- affected package maintainers: cc @jojosch
+- [CVE-2026-33258](https://nvd.nist.gov/vuln/detail/CVE-2026-33258)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1244)
+- affected package maintainers: cc @rnhmjoj
 
 ## Description
 
-An attacker can create a large number of concurrent DoQ or DoH3 connections, causing unlimited memory allocation in DNSdist and leading to a denial of service. DOQ and DoH3 are disabled by default.
+By publishing and querying a crafted zone an attacker can cause allocation of large entries in the negative and aggressive NSEC(3) caches.
 
 ## References
 
-- https://www.dnsdist.org/security-advisories/powerdns-advisory-for-dnsdist-2026-04.html
+- https://docs.powerdns.com/recursor/security-advisories/powerdns-advisory-powerdns-2026-03.html
 
 **5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L
 - CVSS version: 3.1
@@ -34,7 +34,7 @@ An attacker can create a large number of concurrent DoQ or DoH3 connections, cau
 - Availability (A): Low (L)
 
 Affected packages
-- `dnsdist` (1.9.12@nixos-25.11, 2.0.3@nixos-unstable)
+- `pdns-recursor` (5.2.8@nixos-25.11, 5.4.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/512714
+GitHub: https://github.com/NixOS/nixpkgs/issues/512715
