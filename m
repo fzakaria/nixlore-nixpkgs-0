@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nicolas-guichard" <nicolas-guichard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: remove meta.changelog
-Date: Thu, 23 Apr 2026 21:15:21 +0000
-Message-ID: <512552.merged.1776978921@nixpkgs.nixlore.dev>
-In-Reply-To: <512552@nixpkgs.nixlore.dev>
-References: <512552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildBazelPackage: support __structuredAttrs = true
+Date: Thu, 23 Apr 2026 21:28:42 +0000
+Message-ID: <512134.c4308280589@nixpkgs.nixlore.dev>
+In-Reply-To: <512134@nixpkgs.nixlore.dev>
+References: <512134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512552
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512134#issuecomment-4308280589
+X-GitHub-Login: nicolas-guichard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e55e5f4aca43f22a36cd8ecb51553fb0774feed7.
+My understanding is that everything should move to `__structuredAttrs` eventually, so I'd say yes?
+Note this is my first PR in nixpkgs so definitely not my call to make.
