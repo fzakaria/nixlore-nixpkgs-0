@@ -1,17 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.matplotlib: fix 64 bit -> 32 bit cross
-Date: Thu, 23 Apr 2026 15:10:57 +0000
-Message-ID: <511517.c4305559268@nixpkgs.nixlore.dev>
-In-Reply-To: <511517@nixpkgs.nixlore.dev>
-References: <511517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brave-origin: init at 1.91.157
+Date: Thu, 23 Apr 2026 16:53:48 +0000
+Message-ID: <511131.rc3132386556@nixpkgs.nixlore.dev>
+In-Reply-To: <511131.patch.2b8106a310a3@nixpkgs.nixlore.dev>
+References: <511131@nixpkgs.nixlore.dev> <511131.patch.2b8106a310a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511517#issuecomment-4305559268
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511131#discussion_r3132386556
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't exactly know why this works, but figured it's better to post the PR so someone can either come up with a better solution or comment on why it works
+> diff --git a/pkgs/by-name/br/brave-origin/make-brave.nix b/pkgs/by-name/br/brave-origin/make-brave.nix
+> @@ -0,0 +1,314 @@
+> [...]
+> +      runHook postInstall
+> +    ''
+> +    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +      runHook preInstall
+> +
+> +      mkdir -p $out/{Applications,bin}
+> +
+> +      cp -r "${appName}.app" "$out/Applications/"
 
-build-system maps to `nativeBuildInputs`, so what you're doing here is moving it from `nativeBuildInputs` to `buildInputs`.  So seems like a pretty normal cross fix.  Generally we don't use `buildInputs` for Python dependencies for this, rather `dependencies`, which maps to `propagatedBuildInputs`.  So as long as using `dependencies` makes sense semantically here, understandable fix.
+This breaks the Darwin install. stdenv's default `unpackPhase` cd's into the single top-level directory inside the zip (verified against upstream, the archive is `Brave Origin Nightly.app/…`), so cwd **is** `${appName}.app`; there's no child by that name to copy.
+
+Mirror `brave/make-brave.nix`:
+
+```suggestion
+      cp -r . "$out/Applications/${appName}.app"
+```
