@@ -1,86 +1,44 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sd: build leaks (presumably) build tool "xtask"
-Date: Thu, 23 Apr 2026 08:55:21 +0000
-Message-ID: <512682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] databricks-cli: 0.290.1 -> 0.290.2
+Date: Thu, 23 Apr 2026 08:58:39 +0000
+Message-ID: <512666.c4303087134@nixpkgs.nixlore.dev>
+In-Reply-To: <512666@nixpkgs.nixlore.dev>
+References: <512666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512682
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512666#issuecomment-4303087134
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 512666`
+Commit: [`fe38f9405ddaecceaf1047c828b7844768fd6947`](https://github.com/NixOS/nixpkgs/commit/fe38f9405ddaecceaf1047c828b7844768fd6947) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe38f9405ddaecceaf1047c828b7844768fd6947..pull/512666/head))
+Merge: [`98e72aee11927b7ef2e4d348ff0c0ac889d45cb6`](https://github.com/NixOS/nixpkgs/commit/98e72aee11927b7ef2e4d348ff0c0ac889d45cb6)
 
-The sd package build result contains a utility named xtask that does nothing interesting when run because it expects to be run during build
-
-### Steps to reproduce
-
-Build sd
-
-### Expected behaviour
-
-No xtask
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.0.0, NixOS, 26.05 (Yarara), 26.05.20260414.4bd9165`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.94.1
-System type: x86_64-linux
-Additional system types: aarch64-linux, i686-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/anselmschueler/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/anselmschueler/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/anselmschueler/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/anselmschueler/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/anselmschueler/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf:/nix/store/zh9bq7ndr6gxx6hagc57c8mdrpdjp0v0-gnome-settings-daemon-49.1/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/cqjj9b94nqgp5vbjcc6s1f0bv7dxrrjp-lix-2.94.1/share`
- - channels(root): `"nixos-24.11"`
- - nixpkgs: `/nix/store/0d1kf07ph2ply64i1y247f9q2an9cw00-source`
-
-
-
-### Notify maintainers
-
-@Amar1729 
+Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/24825943990
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- databricks-cli
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/512682
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- databricks-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- databricks-cli
