@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "petertrotman" <petertrotman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.gcsfs: 2026.1.0 -> 2026.3.0
-Date: Fri, 24 Apr 2026 06:11:42 +0000
-Message-ID: <504196.c4311078825@nixpkgs.nixlore.dev>
-In-Reply-To: <504196@nixpkgs.nixlore.dev>
-References: <504196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flow5: init at 7.55
+Date: Fri, 24 Apr 2026 08:49:51 +0000
+Message-ID: <504152.c4311864986@nixpkgs.nixlore.dev>
+In-Reply-To: <504152@nixpkgs.nixlore.dev>
+References: <504152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504196#issuecomment-4311078825
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504152#issuecomment-4311864986
+X-GitHub-Login: petertrotman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly this is now broken:
+I tried to use this package and it opened but would crash when trying to calculate anything. It seems like flow5 assumes LP64 but openblas in nixos-unstable defaults to ILP64. Changing the openblas import to openblasCompat fixed the problem for me.
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/i7w2hm3ly068k5gc2yn8ayc2n87qk2dk-source.drv':
-           likely URL: (unknown)
-            specified: sha256-eTIAGPin7Ej+aar5ZXATeYfqQJrGnyWfUdBIfq5eq/c=
-                  got: sha256-RLh3xFW/0qX5labJeUDsRRmQtnTdkvBS+gzJUJ1IP7k=
-        expected path: /nix/store/wf0hkxj1i09h1wi09cr5gpckpi59b0sp-source
-             got path: /nix/store/h6y26yjzafs0apr039kwymcqbz936z82-source
-error: 1 dependencies of derivation '/nix/store/0is5vd85sywqq7l15na8xc6mn60ngda4-python3.13-gcsfs-2026.3.0.drv' failed to build
-```
+Could you sanity check that please, and change the package definition here before it gets merged?
 
-* https://github.com/fsspec/gcsfs/issues/823
+Thanks
