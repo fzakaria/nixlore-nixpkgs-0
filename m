@@ -1,17 +1,22 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: update radicle domains
-Date: Fri, 24 Apr 2026 10:20:56 +0000
-Message-ID: <512757.r4169727458@nixpkgs.nixlore.dev>
-In-Reply-To: <512757@nixpkgs.nixlore.dev>
-References: <512757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qalculate-gtk: fixing mac integration
+Date: Fri, 24 Apr 2026 10:22:12 +0000
+Message-ID: <512556.c4312446799@nixpkgs.nixlore.dev>
+In-Reply-To: <512556@nixpkgs.nixlore.dev>
+References: <512556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512757#pullrequestreview-4169727458
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512556#issuecomment-4312446799
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'd make the commit titles be:
 
-Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
+```
+qalculate-gtk: formatting for code clarity
+qalculate-gtk: fix Darwin theming
+```
+
+And the latter should include all the Darwin specific changes you suggest here.
