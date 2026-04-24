@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 1.6.6 -> 1.6.7
-Date: Fri, 24 Apr 2026 02:00:31 +0000
-Message-ID: <507969.merged.1776996031@nixpkgs.nixlore.dev>
-In-Reply-To: <507969@nixpkgs.nixlore.dev>
-References: <507969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] arf: init at 0.6.0
+Date: Fri, 24 Apr 2026 05:13:36 +0000
+Message-ID: <507808.c4310822868@nixpkgs.nixlore.dev>
+In-Reply-To: <507808@nixpkgs.nixlore.dev>
+References: <507808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507969
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507808#issuecomment-4310822868
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7ae8702aa93ef08fe8a251bebca613fe94be2dc.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6793
