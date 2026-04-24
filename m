@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdalMinimal: 3.12.3 -> 3.12.4
-Date: Fri, 24 Apr 2026 17:36:26 +0000
-Message-ID: <513127.patch.86eaf52583ba@nixpkgs.nixlore.dev>
-In-Reply-To: <513127@nixpkgs.nixlore.dev>
-References: <513127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixbit: 0.8.1 -> 0.9.0
+Date: Fri, 24 Apr 2026 17:36:28 +0000
+Message-ID: <513087.c4315129977@nixpkgs.nixlore.dev>
+In-Reply-To: <513087@nixpkgs.nixlore.dev>
+References: <513087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513127/commits/86eaf52583bae676f033a89b5ab04f6ac310f3fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513087#issuecomment-4315129977
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gd/gdal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@pbek wants to merge this PR.
 
-diff --git a/pkgs/by-name/gd/gdal/package.nix b/pkgs/by-name/gd/gdal/package.nix
-index 9d0c5f6f103b..353b44e4ed0d 100644
---- a/pkgs/by-name/gd/gdal/package.nix
-+++ b/pkgs/by-name/gd/gdal/package.nix
-@@ -83,13 +83,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gdal" + lib.optionalString useMinimalFeatures "-minimal";
--  version = "3.12.3";
-+  version = "3.12.4";
- 
-   src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "gdal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tGyZB0e2DNyi3OpiOb1Mk8R8SdQRwhxCy8fOQrauVso=";
-+    hash = "sha256-sD/ZAOvMWK2+AGw6wgziDsheH+hwUwhd7i2f65cjFKg=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pbek is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
