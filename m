@@ -1,34 +1,15 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atmos: 1.194.1 -> 1.212.0
-Date: Fri, 24 Apr 2026 16:27:31 +0000
-Message-ID: <503719.r4172000801@nixpkgs.nixlore.dev>
-In-Reply-To: <503719@nixpkgs.nixlore.dev>
-References: <503719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/grub: re-install grub on package change
+Date: Fri, 24 Apr 2026 19:50:30 +0000
+Message-ID: <503690.merged.1777060230@nixpkgs.nixlore.dev>
+In-Reply-To: <503690@nixpkgs.nixlore.dev>
+References: <503690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503719#pullrequestreview-4172000801
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503690
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 503719`
-Commit: `0f0f4fa42cfdc24ad936256b1b9f55b2c386bc2d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- atmos
-- nixpkgs-manual
-
-Also basic functionality verified working.
-
-Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>
+Merged into staging-25.11 as d75a938889cd6c9549ad747524f893cda02db296.
