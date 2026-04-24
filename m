@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcl.mkTclDerivation: use extendMkDerivation
-Date: Fri, 24 Apr 2026 10:31:21 +0000
-Message-ID: <512443.merged.1777026681@nixpkgs.nixlore.dev>
-In-Reply-To: <512443@nixpkgs.nixlore.dev>
-References: <512443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.11] nuclei: 3.5.1 -> 3.8.0
+Date: Fri, 24 Apr 2026 10:33:44 +0000
+Message-ID: <512431.c4312509822@nixpkgs.nixlore.dev>
+In-Reply-To: <512431@nixpkgs.nixlore.dev>
+References: <512431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512443
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512431#issuecomment-4312509822
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 280a3d4350552262c5988a2914af55b6f3b8d0a3.
+@fabaff Could you please review and merge this PR? Thank you.
