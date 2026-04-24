@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rain: 1.24.3 -> 1.24.4
-Date: Fri, 24 Apr 2026 12:41:00 +0000
-Message-ID: <512878.c4313217025@nixpkgs.nixlore.dev>
-In-Reply-To: <512878@nixpkgs.nixlore.dev>
-References: <512878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossplane-cli: 2.2.0 -> 2.2.1
+Date: Fri, 24 Apr 2026 12:41:03 +0000
+Message-ID: <512965.c4313217261@nixpkgs.nixlore.dev>
+In-Reply-To: <512965@nixpkgs.nixlore.dev>
+References: <512965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512878#issuecomment-4313217025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512965#issuecomment-4313217261
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jiegec wants to merge this PR.
+@selfuryon wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: jiegec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jiegec is a maintainer of all touched packages.
+- :white_check_mark: selfuryon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: selfuryon is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
