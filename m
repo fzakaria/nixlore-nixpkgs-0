@@ -1,31 +1,50 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wimboot: Add changelog link
-Date: Fri, 24 Apr 2026 00:53:17 +0000
-Message-ID: <512951.patch.eb4b202a7c1f@nixpkgs.nixlore.dev>
-In-Reply-To: <512951@nixpkgs.nixlore.dev>
-References: <512951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/usbguard: packages, audit options
+Date: Fri, 24 Apr 2026 00:54:40 +0000
+Message-ID: <512952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512951/commits/eb4b202a7c1f930f5d587c8b190567d8f8a60dd3
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512952
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
----
- pkgs/by-name/wi/wimboot/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+While we don't have packages providing usbguard rules at this moment, they are required for nixos-qubes
 
-diff --git a/pkgs/by-name/wi/wimboot/package.nix b/pkgs/by-name/wi/wimboot/package.nix
-index 5929a4fcb94c..c11713aceda5 100644
---- a/pkgs/by-name/wi/wimboot/package.nix
-+++ b/pkgs/by-name/wi/wimboot/package.nix
-@@ -40,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     homepage = "https://ipxe.org/wimboot";
-     description = "Windows Imaging Format bootloader";
-+    changelog = "https://github.com/ipxe/wimboot/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [
-       das_j
+Audit backend option is useful in general
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512952
+base-commit: ef661c0bdf3e5b1c7cd8871fd72ab128a13286b0
