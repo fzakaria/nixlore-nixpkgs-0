@@ -1,55 +1,37 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [25.11] nghttp3: 1.12.0 -> 1.15.0; ngtcp2: 1.17.0 -> 1.22.1
-Date: Fri, 24 Apr 2026 12:02:15 +0000
-Message-ID: <513064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nghttp3: 1.12.0 -> 1.13.0
+Date: Fri, 24 Apr 2026 12:02:16 +0000
+Message-ID: <513064.patch.653402a32768@nixpkgs.nixlore.dev>
+In-Reply-To: <513064@nixpkgs.nixlore.dev>
+References: <513064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513064/commits/653402a327680a4271a85dd5b98e732660c10247
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports #445771
-Backports #465692
-Backports #467611
-Backports #478944
-Backports #474554
-Backports #495630
-Backports #493447
-Backports #511009
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 49b9b8c0b5e5bcc698ffef5ea22f83c259fdb39a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513064
-base-commit: 82c1dbabe2054010ba6e43bb99cbd75b27ee8e41
+ pkgs/by-name/ng/nghttp3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ng/nghttp3/package.nix b/pkgs/by-name/ng/nghttp3/package.nix
+index cff35f454d3a..3885fc9b8ab7 100644
+--- a/pkgs/by-name/ng/nghttp3/package.nix
++++ b/pkgs/by-name/ng/nghttp3/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nghttp3";
+-  version = "1.12.0";
++  version = "1.13.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/ngtcp2/nghttp3/releases/download/v${finalAttrs.version}/nghttp3-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-KFl4NTevIT1npc5Cd923nIlBrUXtv6XM3VLZz0/6Qi0=";
++    hash = "sha256-hl22uuyA5zo7cXIJVgajvK85I0iQbhBBGtaQb6SfRy4=";
+   };
+ 
+   outputs = [
