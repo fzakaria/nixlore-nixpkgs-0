@@ -1,28 +1,35 @@
-From: "FraioVeio" <FraioVeio@users.noreply.github.com>
+From: "FraioVeio" <fraiomobile@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] anydesk: add missing aarch64 dependencies (wayland, libepoxy, libxkbcommon)
-Date: Fri, 24 Apr 2026 09:39:52 +0000
-Message-ID: <513036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add fraioveio
+Date: Fri, 24 Apr 2026 09:39:53 +0000
+Message-ID: <513036.patch.ad1871a22315@nixpkgs.nixlore.dev>
+In-Reply-To: <513036@nixpkgs.nixlore.dev>
+References: <513036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513036/commits/ad1871a22315f5bd9e5dfd26096d8e0287310e30
 X-GitHub-Login: FraioVeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The aarch64 binary of AnyDesk requires wayland, libepoxy and libxkbcommon,
-which are not present in the x86_64 binary. Without these the package failed
-to start on aarch64-linux. Also added myself as maintainer.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-- Tested, as applicable:
-  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513036
-base-commit: 3627c80ba2f36f8eb68957076980cb9c7eb31903
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1bfba6ada308..6eed3c97d815 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9162,6 +9162,12 @@
+     githubId = 119691;
+     name = "Michael Gough";
+   };
++  fraioveio = {
++    email = "francesco@vecchia.lol";
++    github = "FraioVeio";
++    githubId = 181361445;
++    name = "Francesco Vecchia";
++  };
+   franciscod = {
+     github = "franciscod";
+     githubId = 726447;
