@@ -1,15 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build-support/vm: enable structuredAttrs for runInLinuxVM broke VMtesting
-Date: Fri, 24 Apr 2026 11:32:18 +0000
-Message-ID: <505925.c4312813245@nixpkgs.nixlore.dev>
-In-Reply-To: <505925@nixpkgs.nixlore.dev>
-References: <505925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-gonest: init at 0-unstable-2025-12-17
+Date: Fri, 24 Apr 2026 14:34:45 +0000
+Message-ID: <505796.rc3138389946@nixpkgs.nixlore.dev>
+In-Reply-To: <505796.patch.eeea15fbf324@nixpkgs.nixlore.dev>
+References: <505796@nixpkgs.nixlore.dev> <505796.patch.eeea15fbf324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505925#issuecomment-4312813245
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505796#discussion_r3138389946
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding the removal of `__structuredAttrs = true;`: I can't seem to get the env variables to work in a 2-way compatible manner: `QEMU_OPTS` should live in `env`, but if I then disable `__structuredAttrs` I get eval errors `error: cannot coerce a set to a string: { QEMU_OPTS = «thunk»; }` - probably something to do with `overrideDerivation`?
+> diff --git a/pkgs/by-name/gh/gh-gonest/package.nix b/pkgs/by-name/gh/gh-gonest/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  # picked up first.
+> +  postFixup = ''
+> +    wrapProgram "$out"/bin/gh-gonest \
+> +      --suffix PATH : ${lib.makeBinPath finalAttrs.buildInputs}
+> +  '';
+> +
+> +  meta = {
+> +    inherit (finalAttrs.src.meta) homepage;
+
+Using this pattern makes it hard for reviewers to visit the homepage to research things. Please just write the URL out.
