@@ -1,17 +1,22 @@
-From: "Dreaming-Codes" <Dreaming-Codes@users.noreply.github.com>
+From: "nadja-y" <nadja-y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brave-origin: init at 1.91.157
-Date: Fri, 24 Apr 2026 18:52:44 +0000
-Message-ID: <511131.c4315549509@nixpkgs.nixlore.dev>
-In-Reply-To: <511131@nixpkgs.nixlore.dev>
-References: <511131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] leanPackages.lean4: 4.29.0 -> 4.30.0
+Date: Fri, 24 Apr 2026 18:54:11 +0000
+Message-ID: <511524.rc3139720884@nixpkgs.nixlore.dev>
+In-Reply-To: <511524.rc3137725277@nixpkgs.nixlore.dev>
+References: <511524@nixpkgs.nixlore.dev> <511524.rc3137725277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511131#issuecomment-4315549509
-X-GitHub-Login: Dreaming-Codes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511524#discussion_r3139720884
+X-GitHub-Login: nadja-y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started using Brave Origin a couple of days ago, and so far it’s been great. The only thing I noticed is that it’s missing some features from Brave. For example, it does not seem to include the Tor feature.
+> diff --git a/pkgs/development/lean-modules/mathlib/default.nix b/pkgs/development/lean-modules/mathlib/default.nix
+> @@ -44,6 +45,10 @@ buildLakePackage {
+>      description = "Mathematical library for Lean 4";
+>      homepage = "https://github.com/leanprover-community/mathlib4";
+>      license = lib.licenses.asl20;
+> +    # Output exceeds Hydra's 4 GiB NAR size limit. Oleans compress well with
 
-Brave Nightly also lets you choose more specifically what to keep, so I opened PR #513143 to add all the brave channels. While working on it, I also unified everything under a shared `make-brave.nix`, which supersedes this PR.
+Done in the latest commit — the archive derivation compresses the output with xz in `postInstall` and the user-facing mathlib decompresses transparently.
