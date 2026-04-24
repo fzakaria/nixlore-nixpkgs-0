@@ -1,72 +1,50 @@
-From: "Markus Theil" <theil.markus@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] openssl: cleanup already upstreamed patches
-Date: Fri, 24 Apr 2026 21:34:45 +0000
-Message-ID: <513189.patch.8128d184ca92@nixpkgs.nixlore.dev>
-In-Reply-To: <513189@nixpkgs.nixlore.dev>
-References: <513189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.av: 16.1.0 -> 17.0.1
+Date: Fri, 24 Apr 2026 22:02:25 +0000
+Message-ID: <513194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/8128d184ca923c86ec1d453149cf8b16018faf7b
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513194
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Markus Theil <theil.markus@gmail.com>
-(cherry picked from commit f61a00a7530a0aad1fe8f71a22a2f20967d42407)
----
- .../openssl/3.6/mingw-define-netreset.patch   | 30 -------------------
- .../development/libraries/openssl/default.nix |  3 --
- 2 files changed, 33 deletions(-)
- delete mode 100644 pkgs/development/libraries/openssl/3.6/mingw-define-netreset.patch
 
-diff --git a/pkgs/development/libraries/openssl/3.6/mingw-define-netreset.patch b/pkgs/development/libraries/openssl/3.6/mingw-define-netreset.patch
-deleted file mode 100644
-index 6da9be22ff72..000000000000
---- a/pkgs/development/libraries/openssl/3.6/mingw-define-netreset.patch
-+++ /dev/null
-@@ -1,30 +0,0 @@
--From 3d04d5b678c2f95975d1639dc21398b79308af54 Mon Sep 17 00:00:00 2001
--From: =?UTF-8?q?Alexander=20Hansen=20F=C3=A6r=C3=B8y?= <ahf@torproject.org>
--Date: Wed, 28 Jan 2026 17:55:02 +0100
--Subject: [PATCH] Explicitly define `SIO_UDP_NETRESET` for MinGW builds.
--
--This patch explicitly defines the value `SIO_UDP_NETRESET` according to
--both what Windows and ReactOS does.
--
--Fixes: #29818.
-----
-- ssl/quic/quic_reactor.c | 6 ++++++
-- 1 file changed, 6 insertions(+)
--
--diff --git a/ssl/quic/quic_reactor.c b/ssl/quic/quic_reactor.c
--index a754f285bbe2b..d8ac969d02a69 100644
----- a/ssl/quic/quic_reactor.c
--+++ b/ssl/quic/quic_reactor.c
--@@ -76,6 +76,12 @@ void ossl_quic_reactor_cleanup(QUIC_REACTOR *rtor)
-- }
-- 
-- #if defined(OPENSSL_SYS_WINDOWS)
--+
--+/* Work around for MinGW builds. */
--+#if defined(__MINGW32__) && !defined(SIO_UDP_NETRESET)
--+#  define SIO_UDP_NETRESET _WSAIOW(IOC_VENDOR, 15)
--+#endif
--+
-- /*
--  * On Windows recvfrom() may return WSAECONNRESET when destination port
--  * used in preceding call to sendto() is no longer reachable. The reset
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index c99c63800c8d..9de9e1cab2ae 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -471,9 +471,6 @@ in
-         else
-           ./3.6/use-etc-ssl-certs.patch
-       )
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isMinGW [
--      ./3.6/mingw-define-netreset.patch
-     ];
- 
-     withDocs = true;
+## Things done
+
+Diff: https://github.com/PyAV-Org/PyAV/compare/v16.1.0...v17.0.1
+Changelog: https://github.com/PyAV-Org/PyAV/blob/v17.0.1/CHANGELOG.rst
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513194
+base-commit: 3ac379d7981fbe8bd4d22c25f9df4b7e56f53f71
