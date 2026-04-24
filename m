@@ -1,19 +1,21 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "carlthome" <carlthome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.118 -> 2.1.119
-Date: Fri, 24 Apr 2026 07:35:05 +0000
-Message-ID: <513002.r4168742689@nixpkgs.nixlore.dev>
-In-Reply-To: <513002@nixpkgs.nixlore.dev>
-References: <513002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.librosa: skip failing tests on darwin
+Date: Fri, 24 Apr 2026 07:36:27 +0000
+Message-ID: <513011.r4168751399@nixpkgs.nixlore.dev>
+In-Reply-To: <513011@nixpkgs.nixlore.dev>
+References: <513011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513002#pullrequestreview-4168742689
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513011#pullrequestreview-4168751399
+X-GitHub-Login: carlthome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me!
+Ah, audioread SHOULD work on macOS too I think but librosa is primarily libsoundfile based now anyway so this looks fine to merge for me.
 
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Generally though we should work towards passing all the tests, I think, since librosa is a quite mature/stable package with active maintenance.
+
+Reviewed-by: carlthome <carlthome@users.noreply.github.com>
