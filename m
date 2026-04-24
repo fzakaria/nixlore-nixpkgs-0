@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dioxus-cli: 0.7.5 -> 0.7.6
-Date: Fri, 24 Apr 2026 22:24:29 +0000
-Message-ID: <512370.c4316764141@nixpkgs.nixlore.dev>
-In-Reply-To: <512370@nixpkgs.nixlore.dev>
-References: <512370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mlx-lm: 0.31.2 -> 0.31.3
+Date: Fri, 24 Apr 2026 22:28:02 +0000
+Message-ID: <512355.r4173756741@nixpkgs.nixlore.dev>
+In-Reply-To: <512355@nixpkgs.nixlore.dev>
+References: <512355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512370#issuecomment-4316764141
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512355#pullrequestreview-4173756741
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ap-1 wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ap-1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ap-1 is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
