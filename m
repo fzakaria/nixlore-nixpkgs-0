@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/maddy: remove absolute path literals
-Date: Fri, 24 Apr 2026 22:59:45 +0000
-Message-ID: <513213.c4316907548@nixpkgs.nixlore.dev>
-In-Reply-To: <513213@nixpkgs.nixlore.dev>
-References: <513213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stargazer: remove absolute path literals
+Date: Fri, 24 Apr 2026 22:59:46 +0000
+Message-ID: <513214.c4316907582@nixpkgs.nixlore.dev>
+In-Reply-To: <513214@nixpkgs.nixlore.dev>
+References: <513214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513213#issuecomment-4316907548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513214#issuecomment-4316907582
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
