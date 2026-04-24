@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] arf: init at 0.6.0
-Date: Fri, 24 Apr 2026 05:13:36 +0000
-Message-ID: <507808.c4310822868@nixpkgs.nixlore.dev>
-In-Reply-To: <507808@nixpkgs.nixlore.dev>
-References: <507808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: fetch distros at build time
+Date: Fri, 24 Apr 2026 06:26:46 +0000
+Message-ID: <507728.r4168342925@nixpkgs.nixlore.dev>
+In-Reply-To: <507728@nixpkgs.nixlore.dev>
+References: <507728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507808#issuecomment-4310822868
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507728#pullrequestreview-4168342925
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6793
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
