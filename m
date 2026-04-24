@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.14.7 -> 1.14.9
-Date: Fri, 24 Apr 2026 06:30:14 +0000
-Message-ID: <512824.c4311153870@nixpkgs.nixlore.dev>
-In-Reply-To: <512824@nixpkgs.nixlore.dev>
-References: <512824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kyverno: 1.17.1 -> 1.17.2
+Date: Fri, 24 Apr 2026 06:34:10 +0000
+Message-ID: <512890.c4311170632@nixpkgs.nixlore.dev>
+In-Reply-To: <512890@nixpkgs.nixlore.dev>
+References: <512890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512824#issuecomment-4311153870
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512890#issuecomment-4311170632
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.14.10 is out
+@NixOS/nixpkgs-merge-bot merge
