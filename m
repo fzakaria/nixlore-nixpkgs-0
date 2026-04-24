@@ -1,25 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] build-support/vm: fix fillDiskWith*
-Date: Fri, 24 Apr 2026 11:28:03 +0000
-Message-ID: <513033.rc3137372508@nixpkgs.nixlore.dev>
-In-Reply-To: <513033.rc3137258482@nixpkgs.nixlore.dev>
-References: <513033@nixpkgs.nixlore.dev> <513033.rc3137258482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vimPlugins.mellow-nvim: init at 0-unstable-2026-03-30
+Date: Fri, 24 Apr 2026 11:30:06 +0000
+Message-ID: <513054.r4170089687@nixpkgs.nixlore.dev>
+In-Reply-To: <513054@nixpkgs.nixlore.dev>
+References: <513054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513033#discussion_r3137372508
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513054#pullrequestreview-4170089687
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-> @@ -749,7 +751,7 @@ let
->              # (which have lots of circular dependencies) from barfing.
->              echo "unpacking Debs..."
->  
-> -            for deb in $debs; do
-> +            for deb in $debsInterspersed; do
->                if test "$deb" != "|"; then
+Approved.
 
-Refactored the code a bit to avoid the trick and hopefully make things a bit more clear.
-But this does really lock in `__structuredAttrs = true;` - let me know if you want this.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
