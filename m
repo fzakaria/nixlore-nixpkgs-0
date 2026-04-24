@@ -1,20 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rspamd
-Date: Fri, 24 Apr 2026 22:15:01 +0000
-Message-ID: <513193.c4316722662@nixpkgs.nixlore.dev>
-In-Reply-To: <513193@nixpkgs.nixlore.dev>
-References: <513193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyexpect: fix changelog
+Date: Fri, 24 Apr 2026 22:19:41 +0000
+Message-ID: <513191.merged.1777069181@nixpkgs.nixlore.dev>
+In-Reply-To: <513191@nixpkgs.nixlore.dev>
+References: <513191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513193#issuecomment-4316722662
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513191
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I `git bisect`ed the offending commit:
-```
-9cadaf6932b7c926e468f777549d57f04a7212da is the first bad commit
-```
-
-~~Am I the only one who feels like I wasted time~~
+Merged into master as c279d64fbbafb5b661f18e74c35e3e05279d42a4.
