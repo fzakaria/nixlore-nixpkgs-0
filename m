@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] dnsmasq: 2.91 -> 2.92
-Date: Fri, 24 Apr 2026 18:14:09 +0000
-Message-ID: <513134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnsmasq: 2.91 -> 2.92
+Date: Fri, 24 Apr 2026 18:14:10 +0000
+Message-ID: <513134.patch.6410e872af02@nixpkgs.nixlore.dev>
+In-Reply-To: <513134@nixpkgs.nixlore.dev>
+References: <513134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513134/commits/6410e872af02eb6fb1abd2790b5a8026eae9de1a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #480262.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes: https://thekelleys.org.uk/dnsmasq/CHANGELOG
+(cherry picked from commit a9db26fbcdc57673813b2ce704f1b7fb95fdaa74)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513134
-base-commit: 7c3c26f2548f7e1b44f1afc2df760aef525fba5c
+ pkgs/by-name/dn/dnsmasq/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/dn/dnsmasq/package.nix b/pkgs/by-name/dn/dnsmasq/package.nix
+index 057ff7a9f4fb..0f95c61f84e1 100644
+--- a/pkgs/by-name/dn/dnsmasq/package.nix
++++ b/pkgs/by-name/dn/dnsmasq/package.nix
+@@ -30,11 +30,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "dnsmasq";
+-  version = "2.91";
++  version = "2.92";
+ 
+   src = fetchurl {
+     url = "https://www.thekelleys.org.uk/dnsmasq/${pname}-${version}.tar.xz";
+-    hash = "sha256-9iJoKEizNnetsratCCZGGKKuCgHaSGqT/YzZEYaz0VM=";
++    hash = "sha256-S/UMLBAY+fvCYDffUbkOzqDLc9RhYoRnY7kt8NbDpFg=";
+   };
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
