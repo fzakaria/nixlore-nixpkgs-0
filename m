@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] erlang_28: 28.4.3 -> 28.5
-Date: Fri, 24 Apr 2026 11:08:14 +0000
-Message-ID: <513053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlang_28: 28.4.3 -> 28.5
+Date: Fri, 24 Apr 2026 11:08:15 +0000
+Message-ID: <513053.patch.da23f305d284@nixpkgs.nixlore.dev>
+In-Reply-To: <513053@nixpkgs.nixlore.dev>
+References: <513053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513053/commits/da23f305d2840ad8ada57ead5d2ab36bdfeb63b1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #512841.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/erlang/otp/releases/tag/OTP-28.5
+(cherry picked from commit 6491fbb27ea1be6c0daf21ccc8c53f3adecbf37b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513053
-base-commit: 45c6f40e7a364d478b3efab215c16991eda3d17a
+ pkgs/development/interpreters/erlang/28.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/erlang/28.nix b/pkgs/development/interpreters/erlang/28.nix
+index 3dacbd8775ed..544fdabf13b3 100644
+--- a/pkgs/development/interpreters/erlang/28.nix
++++ b/pkgs/development/interpreters/erlang/28.nix
+@@ -1,6 +1,6 @@
+ genericBuilder:
+ 
+ genericBuilder {
+-  version = "28.4.3";
+-  hash = "sha256-ZINtOyF84bRkmwf4xdlYzyXEWHDCiX3wMH12STecvBo=";
++  version = "28.5";
++  hash = "sha256-A4gIjfWsrfZR89xNWyynTAdJtGj6ZWth3xIQBMLqcpc=";
+ }
