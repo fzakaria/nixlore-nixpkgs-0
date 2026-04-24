@@ -1,15 +1,17 @@
-From: "0xB10C" <0xB10C@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] bitcoin: 30.2 -> 31.0
-Date: Fri, 24 Apr 2026 07:30:39 +0000
-Message-ID: <512820.c4311435115@nixpkgs.nixlore.dev>
-In-Reply-To: <512820@nixpkgs.nixlore.dev>
-References: <512820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: handle plugins without pname
+Date: Fri, 24 Apr 2026 07:31:00 +0000
+Message-ID: <512989.r4168714303@nixpkgs.nixlore.dev>
+In-Reply-To: <512989@nixpkgs.nixlore.dev>
+References: <512989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512820#issuecomment-4311435115
-X-GitHub-Login: 0xB10C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512989#pullrequestreview-4168714303
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-used `cherry-pick -x` as per https://github.com/NixOS/nixpkgs/pull/512820#pullrequestreview-4163891691
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
