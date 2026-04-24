@@ -1,15 +1,15 @@
-From: "FraioVeio" <FraioVeio@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anydesk: add missing aarch64 dependencies (wayland, libepoxy, libxkbcommon)
-Date: Fri, 24 Apr 2026 09:43:06 +0000
-Message-ID: <513036.closed.1777023786@nixpkgs.nixlore.dev>
-In-Reply-To: <513036@nixpkgs.nixlore.dev>
-References: <513036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-04-12 -> 0-unstable-2026-04-17
+Date: Fri, 24 Apr 2026 09:43:48 +0000
+Message-ID: <512936.merged.1777023828@nixpkgs.nixlore.dev>
+In-Reply-To: <512936@nixpkgs.nixlore.dev>
+References: <512936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513036
-X-GitHub-Login: FraioVeio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512936
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 84ca134dad97af97604534f6b30943b2bc52b6f7.
