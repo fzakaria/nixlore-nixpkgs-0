@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-stack: 0.0.1 -> 0.0.2
-Date: Fri, 24 Apr 2026 15:20:24 +0000
-Message-ID: <513035.merged.1777044024@nixpkgs.nixlore.dev>
-In-Reply-To: <513035@nixpkgs.nixlore.dev>
-References: <513035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.7.12 -> 2.7.13
+Date: Fri, 24 Apr 2026 15:28:14 +0000
+Message-ID: <512734.c4314312085@nixpkgs.nixlore.dev>
+In-Reply-To: <512734@nixpkgs.nixlore.dev>
+References: <512734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513035
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512734#issuecomment-4314312085
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0c16371668f89e734ea95ba10ed5eb2e5a80e44.
+the aarch64-darwin run made it past deno but didn't make it to the end of all builds and just died x86_64-darwin isn't showing logs at all
