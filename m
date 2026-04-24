@@ -1,15 +1,16 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-native: 0.13.6 -> 0.13.7
-Date: Fri, 24 Apr 2026 08:24:19 +0000
-Message-ID: <512997.c4311727953@nixpkgs.nixlore.dev>
-In-Reply-To: <512997@nixpkgs.nixlore.dev>
-References: <512997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lrcget: 1.0.2 -> 2.0.1
+Date: Fri, 24 Apr 2026 08:26:37 +0000
+Message-ID: <512658.c4311739945@nixpkgs.nixlore.dev>
+In-Reply-To: <512658@nixpkgs.nixlore.dev>
+References: <512658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512997#issuecomment-4311727953
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512658#issuecomment-4311739945
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@BrenekH lrcget 2.0.1 is out, can you update the PR?
+ https://github.com/tranxuanthang/lrcget/releases/tag/2.0.1
