@@ -1,19 +1,19 @@
 From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] electron-source.electron_39: 39.8.7 -> 39.8.9
-Date: Fri, 24 Apr 2026 06:36:53 +0000
-Message-ID: <513007.patch.bf4c034b5d90@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] electron-source.electron_40: 40.8.5 -> 40.9.2
+Date: Fri, 24 Apr 2026 06:36:54 +0000
+Message-ID: <513007.patch.52b93c1edeae@nixpkgs.nixlore.dev>
 In-Reply-To: <513007@nixpkgs.nixlore.dev>
 References: <513007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513007/commits/bf4c034b5d90c57180e9eb08f7dbbd1fc509875e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513007/commits/52b93c1edeaeadbaf253d8b2e28bb5303700a457
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v39.8.9
-- Diff: https://github.com/electron/electron/compare/refs/tags/v39.8.7...v39.8.9
+- Changelog: https://github.com/electron/electron/releases/tag/v40.9.2
+- Diff: https://github.com/electron/electron/compare/refs/tags/v40.8.5...v40.9.2
 - Fixes CVE-2026-6296
 - Fixes CVE-2026-6297
 - Fixes CVE-2026-6298
@@ -29,7 +29,6 @@ Content-Transfer-Encoding: 8bit
 - Fixes CVE-2026-6308
 - Fixes CVE-2026-6309
 - Fixes CVE-2026-6311
-- Fixes CVE-2026-6312
 - Fixes CVE-2026-6313
 - Fixes CVE-2026-6314
 - Fixes CVE-2026-6316
@@ -42,16 +41,16 @@ Content-Transfer-Encoding: 8bit
 - Fixes CVE-2026-6363
 - Fixes CVE-2026-6364
 
-(cherry picked from commit 5c3005cce7752d3aa7ccfb951ce666ba8fe2f512)
+(cherry picked from commit c7fc3ffe0569f5638fa97b334afb01a136331d3c)
 ---
- pkgs/development/tools/electron/39-angle-patchdir.patch | 6 ++++--
- pkgs/development/tools/electron/info.json               | 6 +++---
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ .../tools/electron/40-angle-patchdir.patch         |  6 ++++--
+ pkgs/development/tools/electron/info.json          | 14 +++++++-------
+ 2 files changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/39-angle-patchdir.patch b/pkgs/development/tools/electron/39-angle-patchdir.patch
-index 1b53bfb2aa85..3e7d49e922dc 100644
---- a/pkgs/development/tools/electron/39-angle-patchdir.patch
-+++ b/pkgs/development/tools/electron/39-angle-patchdir.patch
+diff --git a/pkgs/development/tools/electron/40-angle-patchdir.patch b/pkgs/development/tools/electron/40-angle-patchdir.patch
+index 595d93b35891..82a3b7f40eca 100644
+--- a/pkgs/development/tools/electron/40-angle-patchdir.patch
++++ b/pkgs/development/tools/electron/40-angle-patchdir.patch
 @@ -6,6 +6,8 @@ index f5dbe8600f..9e1e5e0704 100644
     { "patch_dir": "src/electron/patches/reclient-configs", "repo": "src/third_party/engflow-reclient-configs" },
     { "patch_dir": "src/electron/patches/sqlite", "repo": "src/third_party/sqlite/src" },
@@ -64,28 +63,46 @@ index 1b53bfb2aa85..3e7d49e922dc 100644
 +   { "patch_dir": "src/electron/patches/libaom", "repo": "src/third_party/libaom/source/libaom" }
   ]
 diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 141cd63c6139..dace7d81da38 100644
+index dace7d81da38..5e66ac65c5f8 100644
 --- a/pkgs/development/tools/electron/info.json
 +++ b/pkgs/development/tools/electron/info.json
-@@ -56,10 +56,10 @@
+@@ -1404,10 +1404,10 @@
              },
              "src/electron": {
                  "args": {
--                    "hash": "sha256-RrqxAum+OEmuh/f2PfPFDulmU3LhTqUtwww8Nb+F7NI=",
-+                    "hash": "sha256-y2aqNUsE8XmM+SoLThECL2J5b4NVydj0WAoy7t4AiJg=",
+-                    "hash": "sha256-Uvgjmq/xfD1IjYMC2CSmNHGWtsV9V2RJmtKhhRKITyM=",
++                    "hash": "sha256-wTKT4XA0ylL5uUZWfp9XhxiGUkfXrtEzw3Pw+nGwr4w=",
                      "owner": "electron",
                      "repo": "electron",
--                    "tag": "v39.8.7"
-+                    "tag": "v39.8.9"
+-                    "tag": "v40.8.5"
++                    "tag": "v40.9.2"
                  },
                  "fetcher": "fetchFromGitHub"
              },
-@@ -1345,7 +1345,7 @@
-         "electron_yarn_hash": "sha256-HCnJJqfgcilB+Cl2OaezL9Uu1xk0ZBdVEXg2VDR1dwU=",
-         "modules": "140",
-         "node": "22.22.1",
--        "version": "39.8.7"
-+        "version": "39.8.9"
+@@ -1741,10 +1741,10 @@
+             },
+             "src/third_party/electron_node": {
+                 "args": {
+-                    "hash": "sha256-UvFXQgkp60pQ6K0/ifXq1BX1HzFHCXrseascaQ7rmW0=",
++                    "hash": "sha256-WJSNbXox5oT6WQXARbl9B+DcEaHrCpu96s5Pvq48bfE=",
+                     "owner": "nodejs",
+                     "repo": "node",
+-                    "tag": "v24.14.0"
++                    "tag": "v24.14.1"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -2690,10 +2690,10 @@
+                 "fetcher": "fetchFromGitiles"
+             }
+         },
+-        "electron_yarn_hash": "sha256-+7UFFBC4awv3Eg7aB5fKgIysAA2QIpds7s7xN2DuoP8=",
++        "electron_yarn_hash": "sha256-0P2Kt1uJA0lmZjIOr4Bpu6NDl4CwEKEgRz/B92oCs9M=",
+         "modules": "143",
+-        "node": "24.14.0",
+-        "version": "40.8.5"
++        "node": "24.14.1",
++        "version": "40.9.2"
      },
-     "40": {
-         "chrome": "144.0.7559.236",
+     "41": {
+         "chrome": "146.0.7680.179",
