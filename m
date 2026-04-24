@@ -1,15 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discord: fetch distros at build time
-Date: Fri, 24 Apr 2026 06:32:22 +0000
-Message-ID: <507728.merged.1777012342@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2026 06:32:57 +0000
+Message-ID: <507728.c4311165459@nixpkgs.nixlore.dev>
 In-Reply-To: <507728@nixpkgs.nixlore.dev>
 References: <507728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507728
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507728#issuecomment-4311165459
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce752ee4942fc59305072daeafa55be08ba5dafa.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-507728-to-release-25.11 origin/release-25.11
+cd .worktree/backport-507728-to-release-25.11
+git switch --create backport-507728-to-release-25.11
+git cherry-pick -x c153f6b738fe45d2850db8575c4205537cf4c958
+```
