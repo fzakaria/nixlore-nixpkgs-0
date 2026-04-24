@@ -1,46 +1,64 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] beamPackages.expert: 0.1.0 -> 0.1.1
-Date: Fri, 24 Apr 2026 13:03:23 +0000
-Message-ID: <513073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] beamPackages.expert: add updateScript
+Date: Fri, 24 Apr 2026 13:03:24 +0000
+Message-ID: <513073.patch.6933d2c9ba2c@nixpkgs.nixlore.dev>
+In-Reply-To: <513073@nixpkgs.nixlore.dev>
+References: <513073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513073/commits/6933d2c9ba2c8480b9c80b28f4b233665bc53b8a
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513073
-base-commit: 07c610e7185479367b618a193bac9b0e35536189
+ .../beam-modules/expert/default.nix           | 27 +++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/beam-modules/expert/default.nix b/pkgs/development/beam-modules/expert/default.nix
+index a656cb55203e..bcc27a92bd22 100644
+--- a/pkgs/development/beam-modules/expert/default.nix
++++ b/pkgs/development/beam-modules/expert/default.nix
+@@ -1,9 +1,14 @@
+ {
++  _experimental-update-script-combinators,
+   erlang,
+   fetchFromGitHub,
+-  mixRelease,
+-  lib,
+   fetchMixDeps,
++  gnused,
++  lib,
++  mixRelease,
++  nix-update-script,
++  nurl,
++  writeShellApplication,
+ }:
+ let
+   version = "0.1.0";
+@@ -58,6 +63,24 @@ mixRelease rec {
+ 
+   passthru = {
+     inherit engineDeps;
++
++    updateScript = _experimental-update-script-combinators.sequence [
++      (nix-update-script { })
++      (lib.getExe (writeShellApplication {
++        name = "expert-update-engine";
++        runtimeInputs = [
++          gnused
++          nurl
++        ];
++        text = ''
++          nixpkgs="$(git rev-parse --show-toplevel)"
++          engineHashOld=${engineDeps.hash}
++          engineHashNew=$(nurl -e "(import $nixpkgs/. { }).$UPDATE_NIX_ATTR_PATH.engineDeps")
++          echo "$UPDATE_NIX_ATTR_PATH.engineDeps.hash" >&2
++          sed -i "s|$engineHashOld|$engineHashNew|" "$nixpkgs"/pkgs/development/beam-modules/expert/default.nix
++        '';
++      }))
++    ];
+   };
+ 
+   meta = {
