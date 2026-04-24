@@ -1,41 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] cryptsetup: 2.8.4 -> 2.8.6
-Date: Fri, 24 Apr 2026 21:33:59 +0000
-Message-ID: <513189.patch.26637846bdf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] util-linux: add in-tree comments for patches
+Date: Fri, 24 Apr 2026 21:34:00 +0000
+Message-ID: <513189.patch.7773e8a80c3a@nixpkgs.nixlore.dev>
 In-Reply-To: <513189@nixpkgs.nixlore.dev>
 References: <513189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/26637846bdf12ef48f5602e9711b6053b626fd4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/7773e8a80c3aa32aa3db20039a514c158f468644
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 95e5f7bf974226564675449beb009d3ffa00ff15)
----
- pkgs/by-name/cr/cryptsetup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds in-tree comments for all patches, to better comply with the style
+guide.
 
-diff --git a/pkgs/by-name/cr/cryptsetup/package.nix b/pkgs/by-name/cr/cryptsetup/package.nix
-index 79a0af738ce0..0e1f0cf71880 100644
---- a/pkgs/by-name/cr/cryptsetup/package.nix
-+++ b/pkgs/by-name/cr/cryptsetup/package.nix
-@@ -25,7 +25,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cryptsetup";
--  version = "2.8.4";
-+  version = "2.8.6";
- 
-   outputs = [
-     "bin"
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url =
-       "mirror://kernel/linux/utils/cryptsetup/v${lib.versions.majorMinor finalAttrs.version}/"
-       + "cryptsetup-${finalAttrs.version}.tar.xz";
--    hash = "sha256-RD5G+JZMmsx4D0Va+7jiOqDo7X7FBM/FngT0BvoeioM=";
-+    hash = "sha256-gAQmX9mTiF0I97Yz2+BWhR3hohAwdhOk693HQ/zO/lo=";
+(cherry picked from commit 9754f5e62e2f9f990f3564f48918e0f2989f7976)
+---
+ pkgs/by-name/ut/util-linux/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
+index 0b1cb579bfd3..0cb22af94bd6 100644
+--- a/pkgs/by-name/ut/util-linux/package.nix
++++ b/pkgs/by-name/ut/util-linux/package.nix
+@@ -48,7 +48,12 @@ stdenv.mkDerivation (finalAttrs: {
    };
  
    patches = [
++    # Search $PATH for the shutdown binary instead of hard-coding /sbin/shutdown,
++    # which isn't valid on NixOS (and a compatibility link on most other modern
++    # distros anyway).
+     ./rtcwake-search-PATH-for-shutdown.patch
++    # bits: only build when cpu_set_t is available
++    # Otherwise, the build fails on macOS
+     (fetchurl {
+       name = "bits-only-build-when-cpu_set_t-is-available.patch";
+       url = "https://lore.kernel.org/util-linux/20250501075806.88759-1-hi@alyssa.is/raw";
