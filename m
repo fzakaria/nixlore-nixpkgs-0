@@ -1,38 +1,37 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] nghttp3: 1.13.0 -> 1.13.1
-Date: Fri, 24 Apr 2026 12:02:18 +0000
-Message-ID: <513064.patch.37fe379ae381@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] ngtcp2: 1.18.0 -> 1.19.0
+Date: Fri, 24 Apr 2026 12:02:19 +0000
+Message-ID: <513064.patch.aa687c1922e6@nixpkgs.nixlore.dev>
 In-Reply-To: <513064@nixpkgs.nixlore.dev>
 References: <513064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513064/commits/37fe379ae38132aee6bb21e82daf2f13d4084590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513064/commits/aa687c1922e6b28ee8daf527bf11d6473115fc0c
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/ngtcp2/nghttp3/releases/tag/v1.13.1
-(cherry picked from commit 138a3a85e0b08a75c49668ba6d5bf493bf4bb833)
+(cherry picked from commit 24bc54120f0ac9ffd81254f9f1b40cdd431f7fb5)
 ---
- pkgs/by-name/ng/nghttp3/package.nix | 4 ++--
+ pkgs/development/libraries/ngtcp2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ng/nghttp3/package.nix b/pkgs/by-name/ng/nghttp3/package.nix
-index 3885fc9b8ab7..410708dbb7f0 100644
---- a/pkgs/by-name/ng/nghttp3/package.nix
-+++ b/pkgs/by-name/ng/nghttp3/package.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/libraries/ngtcp2/default.nix b/pkgs/development/libraries/ngtcp2/default.nix
+index d5adaf38f797..c200ed90b8b6 100644
+--- a/pkgs/development/libraries/ngtcp2/default.nix
++++ b/pkgs/development/libraries/ngtcp2/default.nix
+@@ -14,11 +14,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "nghttp3";
--  version = "1.13.0";
-+  version = "1.13.1";
+   pname = "ngtcp2";
+-  version = "1.18.0";
++  version = "1.19.0";
  
    src = fetchurl {
-     url = "https://github.com/ngtcp2/nghttp3/releases/download/v${finalAttrs.version}/nghttp3-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-hl22uuyA5zo7cXIJVgajvK85I0iQbhBBGtaQb6SfRy4=";
-+    hash = "sha256-8lH+Vm4oIdz9BChVN15QsevqxfHKeUjQDiFWPFgiHiA=";
+     url = "https://github.com/ngtcp2/ngtcp2/releases/download/v${finalAttrs.version}/ngtcp2-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-E7r7bFCdv2pw2WBaLIkuE/WuuTZnOZWHeKhXvHDOH6c=";
++    hash = "sha256-snZBbT1cChV4En+8Q2qXLRD0vK66g6aj2ukbQcxRqTI=";
    };
  
    outputs = [
