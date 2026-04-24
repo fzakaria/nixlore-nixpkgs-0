@@ -1,17 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pumpkin: init at 0-unstable-2026-03-05
-Date: Fri, 24 Apr 2026 09:19:02 +0000
-Message-ID: <512627.c4312027318@nixpkgs.nixlore.dev>
-In-Reply-To: <512627@nixpkgs.nixlore.dev>
-References: <512627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: 9.0.0 -> 9.0.1
+Date: Fri, 24 Apr 2026 09:19:11 +0000
+Message-ID: <513021.r4169348974@nixpkgs.nixlore.dev>
+In-Reply-To: <513021@nixpkgs.nixlore.dev>
+References: <513021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512627#issuecomment-4312027318
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513021#pullrequestreview-4169348974
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should've deleted the quoted email with your access token
+Approved.
 
-as for the fix, you should squash it with the package init one and update the title accordingly
+I also manually tested execution a bit. The code changes are also rather small.
+
+Reviewed-by: Mynacol <Mynacol@users.noreply.github.com>
