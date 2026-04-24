@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/collabora-online: nixos test for nextcloud integration
-Date: Fri, 24 Apr 2026 08:57:36 +0000
-Message-ID: <513025.c4311908615@nixpkgs.nixlore.dev>
-In-Reply-To: <513025@nixpkgs.nixlore.dev>
-References: <513025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.librosa: skip failing tests on darwin
+Date: Fri, 24 Apr 2026 08:59:36 +0000
+Message-ID: <513011.merged.1777021176@nixpkgs.nixlore.dev>
+In-Reply-To: <513011@nixpkgs.nixlore.dev>
+References: <513011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513025#issuecomment-4311908615
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513011
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixos test is still using sleep calls, I will make it less flaky and verify the flakiness on makemake.
+Merged into master as 57ab3385d82fb5b04f218d745e652739b5422149.
