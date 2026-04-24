@@ -1,48 +1,48 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radicle-desktop: 0.9.0 -> 0.10.0
-Date: Fri, 24 Apr 2026 08:01:36 +0000
-Message-ID: <513015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicle-desktop: 0.9.0 -> 0.10.0
+Date: Fri, 24 Apr 2026 08:01:37 +0000
+Message-ID: <513015.patch.86a80d4b86d4@nixpkgs.nixlore.dev>
+In-Reply-To: <513015@nixpkgs.nixlore.dev>
+References: <513015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513015/commits/86a80d4b86d4b1b5d1ccb78e1d21f504299077dd
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://radicle.network/nodes/seed.radicle.dev/rad:z4D5UCArafTzTQpDZNQRuqswh3ury/tree/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513015
-base-commit: 03ab2390a14960cfd1f66e2ac72f3f966058fbb6
+ pkgs/by-name/ra/radicle-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicle-desktop/package.nix b/pkgs/by-name/ra/radicle-desktop/package.nix
+index 74f145b4b6e8..c345ad130e5e 100644
+--- a/pkgs/by-name/ra/radicle-desktop/package.nix
++++ b/pkgs/by-name/ra/radicle-desktop/package.nix
+@@ -25,13 +25,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "radicle-desktop";
+-  version = "0.9.0";
++  version = "0.10.0";
+ 
+   src = fetchFromRadicle {
+     seed = "seed.radicle.xyz";
+     repo = "z4D5UCArafTzTQpDZNQRuqswh3ury";
+     tag = "releases/${finalAttrs.version}";
+-    hash = "sha256-ruBHhJ0JvbtXd0GonL5rNp733mulVSQJsVzkikQKCK0=";
++    hash = "sha256-Tlb2RVhFUcfJZy5/FyJuSpkRZ0ZxhLe5ynAK2y7+f1Q=";
+     leaveDotGit = true;
+     postFetch = ''
+       git -C $out rev-parse --short HEAD > $out/.git_head
+@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-x0u75on1Kc+u1u1R1SLLOfmTG5kFVvn2PsaWdH/RB3w=";
+   };
+ 
+-  cargoHash = "sha256-z5fnwc7EjSvkyu4zTUyAvVfs6quwH2p9VFDK/TdzZJE=";
++  cargoHash = "sha256-ojb1gT2dOhdvUHxKR51t0EKjZdgCXYxzhC0lmh87Uq0=";
+ 
+   twemojiAssets = fetchFromGitHub {
+     owner = "twitter";
