@@ -1,47 +1,68 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] beamPackages.expert: 0.1.0 -> 0.1.1
-Date: Fri, 24 Apr 2026 13:03:25 +0000
-Message-ID: <513073.patch.f2f275d749cd@nixpkgs.nixlore.dev>
-In-Reply-To: <513073@nixpkgs.nixlore.dev>
-References: <513073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastexcel: 0.19.0 -> 0.20.1
+Date: Fri, 24 Apr 2026 13:06:07 +0000
+Message-ID: <513057.c4313417329@nixpkgs.nixlore.dev>
+In-Reply-To: <513057@nixpkgs.nixlore.dev>
+References: <513057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513073/commits/f2f275d749cdd93aaddac206c1d8ef8d07a8efa5
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513057#issuecomment-4313417329
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/elixir-lang/expert/blob/v0.1.1/CHANGELOG.md
----
- pkgs/development/beam-modules/expert/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/beam-modules/expert/default.nix b/pkgs/development/beam-modules/expert/default.nix
-index bcc27a92bd22..7812ec91d380 100644
---- a/pkgs/development/beam-modules/expert/default.nix
-+++ b/pkgs/development/beam-modules/expert/default.nix
-@@ -11,20 +11,20 @@
-   writeShellApplication,
- }:
- let
--  version = "0.1.0";
-+  version = "0.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "elixir-lang";
-     repo = "expert";
-     tag = "v${version}";
--    hash = "sha256-r/SovUjU12ENT6OqbYuGK7XAmoxchUgiHTswlON/WeI=";
-+    hash = "sha256-J38+ESTrygj62wcOOAaq1ERM/ze3+p8Ec369Cz0F1Sg=";
-   };
- 
-   engineDeps = fetchMixDeps {
-     pname = "mix-deps-expert-engine";
- 
-     inherit src version;
--    hash = "sha256-2QCaY4TlscRmklPQ897xjjree7N8cLl7O83syfqPmng=";
-+    hash = "sha256-relCdTBialz4Z/BpXZxmuhSYrvJqLINg/AVGfEhuDGo=";
- 
-     preConfigure = ''
-       cd apps/engine
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513057`
+Commit: `5f6006d0bbf1d073bec441c1be54a7d4887badd7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.executorch
+- python313Packages.executorch.dist
+- python313Packages.fastexcel
+- python313Packages.fastexcel.dist
+- python313Packages.kagglehub
+- python313Packages.kagglehub.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.fastexcel
+- python314Packages.fastexcel.dist
+- python314Packages.kagglehub
+- python314Packages.kagglehub.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.fastexcel
+- python313Packages.fastexcel.dist
+- python313Packages.kagglehub
+- python313Packages.kagglehub.dist
+- python314Packages.fastexcel
+- python314Packages.fastexcel.dist
+- python314Packages.kagglehub
+- python314Packages.kagglehub.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- python313Packages.fastexcel
+- python313Packages.fastexcel.dist
+- python313Packages.kagglehub
+- python313Packages.kagglehub.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.fastexcel
+- python314Packages.fastexcel.dist
+- python314Packages.kagglehub
+- python314Packages.kagglehub.dist
