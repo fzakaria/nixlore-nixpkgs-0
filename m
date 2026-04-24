@@ -1,27 +1,15 @@
-From: "0xB10C" <0xB10C@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] bitcoin: 30.2 -> 31.0
-Date: Fri, 24 Apr 2026 15:33:25 +0000
-Message-ID: <512820.rc3138720689@nixpkgs.nixlore.dev>
-In-Reply-To: <512820.rc3138705366@nixpkgs.nixlore.dev>
-References: <512820@nixpkgs.nixlore.dev> <512820.rc3138705366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.7.12 -> 2.7.13
+Date: Fri, 24 Apr 2026 15:35:47 +0000
+Message-ID: <512734.merged.1777044947@nixpkgs.nixlore.dev>
+In-Reply-To: <512734@nixpkgs.nixlore.dev>
+References: <512734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512820#discussion_r3138720689
-X-GitHub-Login: 0xB10C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512734
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
-> @@ -30,10 +30,10 @@
-> [...]
->      "9EDAFF80E080659604F4A76B2EBB056FD847F8A7" # Emzy.gpg
-> -    # "6B002C6EA3F91B1B0DF0C9BC8F617F1200A6D25C" # glozow.gpg (not signed 30.2)
-> +    # "6B002C6EA3F91B1B0DF0C9BC8F617F1200A6D25C" # glozow.gpg (not signed 31.0)
->      "D1DBF2C4B96F2DEBF4C16654410108112E7EA81F" # hebasto.gpg
-> -    # "71A3B16735405025D447E8F274810B012346C9A6" # laanwj.gpg (not signed 30.2)
-> -    # "67AA5B46E7AF78053167FE343B8F814A784218F8" # willcl-ark.gpg (not signed 30.2)
-> +    # "71A3B16735405025D447E8F274810B012346C9A6" # laanwj.gpg (not signed 31.0)
-> +    "67AA5B46E7AF78053167FE343B8F814A784218F8"
-
-Ah, dang. That wasn't on purpose. I probably just wanted to remove the `(not signed 30.2)` part.
+Merged into master as fd49a210c957637302242d37d140c47b784299b1.
