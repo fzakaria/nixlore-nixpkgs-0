@@ -1,40 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flupke" <flupke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mypy-boto3-*: updates
-Date: Fri, 24 Apr 2026 09:33:18 +0000
-Message-ID: <513031.c4312115003@nixpkgs.nixlore.dev>
-In-Reply-To: <513031@nixpkgs.nixlore.dev>
-References: <513031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moon: 2.3.2 -> 2.4.6
+Date: Fri, 24 Apr 2026 09:34:26 +0000
+Message-ID: <512794.c4312121482@nixpkgs.nixlore.dev>
+In-Reply-To: <512794@nixpkgs.nixlore.dev>
+References: <512794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513031#issuecomment-4312115003
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512794#issuecomment-4312121482
+X-GitHub-Login: flupke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 513031`
-Commit: `75eb51e050c632b56632c4441807388e3328f4e6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.mypy-boto3-cloudwatch
-- python313Packages.mypy-boto3-cloudwatch.dist
-- python313Packages.mypy-boto3-opensearch
-- python313Packages.mypy-boto3-opensearch.dist
-- python314Packages.boto3-stubs
-- python314Packages.boto3-stubs.dist
-- python314Packages.mypy-boto3-cloudwatch
-- python314Packages.mypy-boto3-cloudwatch.dist
-- python314Packages.mypy-boto3-opensearch
-- python314Packages.mypy-boto3-opensearch.dist
+@06kellyjac done in 92aad5d7
+@Hythera the build is identical, LGTM :) can't comment on 1.x migration as I never used it
