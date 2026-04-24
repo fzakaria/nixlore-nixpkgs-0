@@ -1,17 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapraid: 14.3 -> 14.4
-Date: Fri, 24 Apr 2026 10:32:29 +0000
-Message-ID: <512966.r4169790934@nixpkgs.nixlore.dev>
-In-Reply-To: <512966@nixpkgs.nixlore.dev>
-References: <512966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfcpu: 0.11.1 -> 0.12.0
+Date: Fri, 24 Apr 2026 10:34:32 +0000
+Message-ID: <512659.c4312514013@nixpkgs.nixlore.dev>
+In-Reply-To: <512659@nixpkgs.nixlore.dev>
+References: <512659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512966#pullrequestreview-4169790934
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512659#issuecomment-4312514013
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: makefu <makefu@users.noreply.github.com>
+Thanks for the ping, I will test that later today and report back on this PR.
