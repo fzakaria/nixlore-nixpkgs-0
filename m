@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrutiny,scrutiny-collector: 0.8.6 -> 0.9.0
-Date: Fri, 24 Apr 2026 01:34:00 +0000
-Message-ID: <512224.merged.1776994440@nixpkgs.nixlore.dev>
-In-Reply-To: <512224@nixpkgs.nixlore.dev>
-References: <512224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildBazelPackage: support __structuredAttrs = true
+Date: Fri, 24 Apr 2026 04:00:40 +0000
+Message-ID: <512134.c4310502965@nixpkgs.nixlore.dev>
+In-Reply-To: <512134@nixpkgs.nixlore.dev>
+References: <512134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512224
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512134#issuecomment-4310502965
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5e56d5d1b031b3c7cdddf77c63ccc2f00739cde.
+This is one of those silly internal refactors but -- as Peppa Pig says -- it's all for a good cause.
