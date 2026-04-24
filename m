@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ft2-clone: 2.16 -> 2.17
-Date: Fri, 24 Apr 2026 10:18:01 +0000
-Message-ID: <513045.patch.53e0976fae33@nixpkgs.nixlore.dev>
-In-Reply-To: <513045@nixpkgs.nixlore.dev>
-References: <513045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moon: 2.3.2 -> 2.4.6
+Date: Fri, 24 Apr 2026 10:18:17 +0000
+Message-ID: <512794.r4169700818@nixpkgs.nixlore.dev>
+In-Reply-To: <512794@nixpkgs.nixlore.dev>
+References: <512794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513045/commits/53e0976fae33966dc6abd5a4a64574009c173c44
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512794#pullrequestreview-4169700818
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ft/ft2-clone/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ft/ft2-clone/package.nix b/pkgs/by-name/ft/ft2-clone/package.nix
-index 39313c4ecb13..8f0f7fe7f004 100644
---- a/pkgs/by-name/ft/ft2-clone/package.nix
-+++ b/pkgs/by-name/ft/ft2-clone/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ft2-clone";
--  version = "2.16";
-+  version = "2.17";
- 
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "ft2-clone";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-+ifMydkwMmJ2d5DcYEaDzaX12JAHGAVCZLSBPrBDLFg=";
-+    hash = "sha256-ebyFMZV2LBtEbf7yjO9o9mp3UEoECHAHUQm4lwUS/Ws=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Thanks for the notes.
+I think this should be the final round of review 🙂
