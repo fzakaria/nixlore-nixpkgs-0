@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-opensearch-datasource: 2.33.0 -> 2.33.1
-Date: Fri, 24 Apr 2026 01:54:09 +0000
-Message-ID: <511366.c4309864835@nixpkgs.nixlore.dev>
-In-Reply-To: <511366@nixpkgs.nixlore.dev>
-References: <511366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miller: 6.17.0 -> 6.18.1
+Date: Fri, 24 Apr 2026 01:54:57 +0000
+Message-ID: <511534.c4309869324@nixpkgs.nixlore.dev>
+In-Reply-To: <511534@nixpkgs.nixlore.dev>
+References: <511534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511366#issuecomment-4309864835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511534#issuecomment-4309869324
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,33 +16,37 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 511366`
-Commit: `e06055cb31835b64b296384f971b1a431c154dcb`
+Command: `nixpkgs-review pr 511534`
+Commit: `f65aba8f5cbcfbad8ec65910416b75572a220bb2`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- grafanaPlugins.grafana-opensearch-datasource
+- miller
+- miller.man
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- grafanaPlugins.grafana-opensearch-datasource
+- miller
+- miller.man
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- grafanaPlugins.grafana-opensearch-datasource
+- miller
+- miller.man
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- grafanaPlugins.grafana-opensearch-datasource
+- miller
+- miller.man
