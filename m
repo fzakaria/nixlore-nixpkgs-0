@@ -1,32 +1,55 @@
-From: "FlameFlag" <github@flameflag.dev>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] discord-development: fix darwin hash
-Date: Fri, 24 Apr 2026 13:53:35 +0000
-Message-ID: <513083.patch.a1452f948497@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] discord: enable strictDeps
+Date: Fri, 24 Apr 2026 13:53:36 +0000
+Message-ID: <513083.patch.20fa83500d27@nixpkgs.nixlore.dev>
 In-Reply-To: <513083@nixpkgs.nixlore.dev>
 References: <513083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513083/commits/a1452f9484979333da7f015cbe55c60602bc75ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513083/commits/20fa83500d27d1b32e8e2cc9e41ee266f4751ca6
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eed72ad42a65cefca48d695f57c9ccd018d7e899)
+(cherry picked from commit 93cfcf1f08ae55cdedb345a6d7bf1526881b0f47)
 ---
- .../networking/instant-messengers/discord/sources.json          | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/instant-messengers/discord/linux.nix  | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/sources.json b/pkgs/applications/networking/instant-messengers/discord/sources.json
-index 2e03ff5d0ed4..63eca3c991a1 100644
---- a/pkgs/applications/networking/instant-messengers/discord/sources.json
-+++ b/pkgs/applications/networking/instant-messengers/discord/sources.json
-@@ -25,7 +25,7 @@
-     "version": "0.0.1040"
-   },
-   "osx-development": {
--    "hash": "sha256-gQL2ibCxqHsSbMu5Cor+RbioNdbuupJo8JoP4PWmJyA=",
-+    "hash": "sha256-dCRl0gpxFdnEa81sSymj8Te0+KmmI9uXsmCXSY1EeNw=",
-     "url": "https://development.dl2.discordapp.net/apps/osx/0.0.119/DiscordDevelopment.dmg",
-     "version": "0.0.119"
-   },
+diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+index 272e68447aed..0f43b3fe0369 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+@@ -111,7 +111,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ;
+ 
+   nativeBuildInputs = [
+-    alsa-lib
+     autoPatchelfHook
+     cups
+     libdrm
+@@ -122,14 +121,21 @@ stdenv.mkDerivation (finalAttrs: {
+     libXtst
+     libxcb
+     libxshmfence
+-    libgbm
+-    nss
+     wrapGAppsHook3
+     makeShellWrapper
+   ];
+ 
+   dontWrapGApps = true;
+ 
++  buildInputs = [
++    alsa-lib
++    libgbm
++    nspr
++    nss
++  ];
++
++  strictDeps = true;
++
+   libPath = lib.makeLibraryPath (
+     [
+       libcxx
