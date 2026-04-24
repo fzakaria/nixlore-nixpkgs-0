@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boringssl: build shared library on non-static stdenv
-Date: Fri, 24 Apr 2026 14:29:49 +0000
-Message-ID: <499613.merged.1777040989@nixpkgs.nixlore.dev>
-In-Reply-To: <499613@nixpkgs.nixlore.dev>
-References: <499613@nixpkgs.nixlore.dev>
+Subject: Re: Command Injection via incomplete shell metacharacter blocklist in node:child_process (bypass of CVE-2026-27190 fix)
+Date: Fri, 24 Apr 2026 15:46:20 +0000
+Message-ID: <499629.c4314424122@nixpkgs.nixlore.dev>
+In-Reply-To: <499629@nixpkgs.nixlore.dev>
+References: <499629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499613
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499629#issuecomment-4314424122
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd2b658fb050844f99c7c816bca58ccf297b597e.
+Deno has been updated past `2.7.1` on unstable and is before to `2.7.0` on `25.11`
