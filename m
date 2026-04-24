@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gephgui-wry: 5.7.0 -> 5.7.1
-Date: Fri, 24 Apr 2026 04:12:24 +0000
-Message-ID: <512982.patch.4b957ddfcbb7@nixpkgs.nixlore.dev>
-In-Reply-To: <512982@nixpkgs.nixlore.dev>
-References: <512982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinycbor: 0.6.1 -> 7.0
+Date: Fri, 24 Apr 2026 04:13:41 +0000
+Message-ID: <512983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512982/commits/4b957ddfcbb70d4cf57d9b17ae13aa6315081914
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512983
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gephgui-wry/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update tinycbor to 7.0. Build changes from Makefiles to cmake.
 
-diff --git a/pkgs/by-name/ge/gephgui-wry/package.nix b/pkgs/by-name/ge/gephgui-wry/package.nix
-index 0e058bac102f..e3c36a091bb6 100644
---- a/pkgs/by-name/ge/gephgui-wry/package.nix
-+++ b/pkgs/by-name/ge/gephgui-wry/package.nix
-@@ -59,13 +59,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gephgui-wry";
--  version = "5.7.0";
-+  version = "5.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "geph-official";
-     repo = "gephgui-pkg";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-f6IC9dRQ3CW3P0TRuOe1mmG3jOAvyMPBpylHJ82AUpM=";
-+    hash = "sha256-PpkhIfA1jTqiY+4UwonrUk2wq+wL2Rhltfhp0LSURMg=";
-     fetchSubmodules = true;
-   };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512983
+base-commit: b62a7aa26a18e29f391a5e61bc428a197b2d6233
