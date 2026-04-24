@@ -1,15 +1,17 @@
-From: "Megumori" <Megumori@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.21.7 -> 1.22.0
-Date: Fri, 24 Apr 2026 18:25:45 +0000
-Message-ID: <512737.closed.1777055145@nixpkgs.nixlore.dev>
-In-Reply-To: <512737@nixpkgs.nixlore.dev>
-References: <512737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pumpkin: init at 0-unstable-2026-03-05
+Date: Fri, 24 Apr 2026 18:37:46 +0000
+Message-ID: <512627.c4315467477@nixpkgs.nixlore.dev>
+In-Reply-To: <512627@nixpkgs.nixlore.dev>
+References: <512627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512737
-X-GitHub-Login: Megumori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512627#issuecomment-4315467477
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> also, your base branch of Nixpkgs is almost 3 months old, why's that?
+
+wdym? I just don't update unless I need to
