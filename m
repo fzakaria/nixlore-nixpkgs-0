@@ -1,27 +1,48 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ci/github-script/merge: surface auto-merge blockers in the bot's checklist
-Date: Fri, 24 Apr 2026 23:46:16 +0000
-Message-ID: <513224.rc3140812597@nixpkgs.nixlore.dev>
-In-Reply-To: <513224.patch.0c1c3d481397@nixpkgs.nixlore.dev>
-References: <513224@nixpkgs.nixlore.dev> <513224.patch.0c1c3d481397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pydantic-{ai-slim,graph}: 1.84.1 -> 1.86.1
+Date: Fri, 24 Apr 2026 23:46:56 +0000
+Message-ID: <513228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513224#discussion_r3140812597
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513228
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-> @@ -7,9 +7,22 @@ function runChecklist({
-> [...]
-> +  // can queue the PR for once CI completes.
-> +  const noPrFailures = !['error', 'failure'].includes(noPrFailuresState)
-> +  const noPrFailuresMsg =
-> +    noPrFailuresState === 'success'
-> +      ? 'PR has no CI failures.'
-> +      : noPrFailures
-> +        ? `PR has no CI failures yet (\`no PR failures\` status: \`${noPrFailuresState ?? 'missing'}\`); auto-merge will queue the PR once CI completes.`
-> +        : `PR has CI failures (\`no PR failures\` status: \`${noPrFailuresState}\`).`
+https://github.com/pydantic/pydantic-ai/compare/v1.84.1...v1.86.1
 
-This does not really work with the checklist concept: the idea is that the words in the checklist are fixed, and then the boxes are marked ✅/❌.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests]. (lasuite-docs)
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513228
+base-commit: be5f192147e3e302408e26fe272741bb6c1bd003
