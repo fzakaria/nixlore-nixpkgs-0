@@ -1,15 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libldac-dec: wireplumber crashes when receiving ldac audio over bluetooth
-Date: Fri, 24 Apr 2026 17:37:01 +0000
-Message-ID: <511056.c4315134193@nixpkgs.nixlore.dev>
-In-Reply-To: <511056@nixpkgs.nixlore.dev>
-References: <511056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workmux: init at 0.1.184
+Date: Fri, 24 Apr 2026 17:42:46 +0000
+Message-ID: <511317.rc3139389961@nixpkgs.nixlore.dev>
+In-Reply-To: <511317.rc3128023323@nixpkgs.nixlore.dev>
+References: <511317@nixpkgs.nixlore.dev> <511317.rc3128023323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511056#issuecomment-4315134193
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511317#discussion_r3139389961
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ldacBtDecodeSupport is disabled by default https://github.com/NixOS/nixpkgs/blob/9fbfe38ef3db396b357c3438c016d0dbc8cb7129/pkgs/by-name/pi/pipewire/package.nix#L76 you can try enable it. Or you already enabled it?
+> diff --git a/pkgs/by-name/wo/workmux/package.nix b/pkgs/by-name/wo/workmux/package.nix
+
+Done — added `writableTmpDirAsHomeHook` to `nativeBuildInputs` and dropped the three inline `export HOME=$(mktemp -d)` lines. Thanks!
