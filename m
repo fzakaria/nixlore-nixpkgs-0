@@ -1,63 +1,48 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zellij: 0.43.1 -> 0.44.0
-Date: Fri, 24 Apr 2026 16:24:56 +0000
-Message-ID: <513117.patch.7bd832b37844@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zellij: 0.44.0 -> 0.44.1
+Date: Fri, 24 Apr 2026 16:24:57 +0000
+Message-ID: <513117.patch.07889278ac75@nixpkgs.nixlore.dev>
 In-Reply-To: <513117@nixpkgs.nixlore.dev>
 References: <513117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513117/commits/7bd832b37844439b3630870b52557b4a170965c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513117/commits/07889278ac75b053587955bb4beab95f57e84c1f
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently rustPlatform is using rust_1_91 on release-25.11. Zelij
-requires rust_1_92+. Pinning the rustPackages version to fix this.
-
-(cherry picked from commit 0b18bc63fcd2533b67ba0ac99279c56df5c8baa0)
+(cherry picked from commit 5d3a836e9849f6a57a54fe5d957d5746bd4d57dc)
 ---
- pkgs/by-name/ze/zellij/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ze/zellij/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ze/zellij/package.nix b/pkgs/by-name/ze/zellij/package.nix
-index 5bdeba8e0fad..90655a397fe4 100644
+index 90655a397fe4..b7fd9da13608 100644
 --- a/pkgs/by-name/ze/zellij/package.nix
 +++ b/pkgs/by-name/ze/zellij/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  rustPlatform,
-+  rustPackages_1_94,
-   fetchFromGitHub,
-   mandown,
-   installShellFiles,
-@@ -13,15 +13,15 @@
-   nix-update-script,
- }:
+@@ -15,13 +15,13 @@
  
--rustPlatform.buildRustPackage (finalAttrs: {
-+rustPackages_1_94.rustPlatform.buildRustPackage (finalAttrs: {
+ rustPackages_1_94.rustPlatform.buildRustPackage (finalAttrs: {
    pname = "zellij";
--  version = "0.43.1";
-+  version = "0.44.0";
+-  version = "0.44.0";
++  version = "0.44.1";
  
    src = fetchFromGitHub {
      owner = "zellij-org";
      repo = "zellij";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-pUExOToThqDBrNNKHh8Z+PFkijx22I7gpYXTAywlSxM=";
-+    hash = "sha256-9jVBz+in8TrdX5qYXdSBCN3SYhG/JJLIbkq0DC0tm4Q=";
+-    hash = "sha256-9jVBz+in8TrdX5qYXdSBCN3SYhG/JJLIbkq0DC0tm4Q=";
++    hash = "sha256-KHpVUjuOmMtkt8qBaCozD3M44eEtDwFmdDfszKAz0bM=";
    };
  
    # Remove the `vendored_curl` feature in order to link against the libcurl from nixpkgs instead of
-@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -31,7 +31,7 @@ rustPackages_1_94.rustPlatform.buildRustPackage (finalAttrs: {
        --replace-fail ', "vendored_curl"' ""
    '';
  
--  cargoHash = "sha256-KWE9K7M2pelow5I2rvEZho9L0kmnSXVLDD9XBpzlEEY=";
-+  cargoHash = "sha256-nGMOVq5etxiOfocjTKXAd8sJHFw34T49Ga48Isc8dCg=";
+-  cargoHash = "sha256-nGMOVq5etxiOfocjTKXAd8sJHFw34T49Ga48Isc8dCg=";
++  cargoHash = "sha256-D3nZBXoGNf5z85iT7Xhj9Xwwwam/5m3X5hLPVoCzSPM=";
  
    env.OPENSSL_NO_VENDOR = 1;
  
