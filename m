@@ -1,34 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] nixos/nixos-generate-config: drop intel-npu import
-Date: Fri, 24 Apr 2026 21:34:06 +0000
-Message-ID: <513189.patch.0536b27dd97b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_062/100]_[Backport_staging-25.11]_nixos/hardware/cpu/int?= =?utf-8?q?el/npu:_import_module_=E2=80=A6?=
+Date: Fri, 24 Apr 2026 21:34:07 +0000
+Message-ID: <513189.patch.f4a8b1015df7@nixpkgs.nixlore.dev>
 In-Reply-To: <513189@nixpkgs.nixlore.dev>
 References: <513189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/0536b27dd97b7a82830de99a9930080e527af37a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/f4a8b1015df777d1dc86e4dc1d2535132cd74ef0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Loading modules at config gen time is wrong. This should only happen for
-profiles and the options should be available all the time instead.
-
-(cherry picked from commit 44cdcdf7aa52a4a71eaaae0bc215a71a4f297e18)
----
- nixos/modules/installer/tools/nixos-generate-config.pl | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index bbd0a093b998..5eb43ecd3300 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -211,7 +211,6 @@ sub pciCheck {
-         ($device eq "0xfd3e" || $device eq "0x7d1d" || $device eq "0xad1d" ||
-          $device eq "0x643e" || $device eq "0xb03e"))
-     {
--        push @imports, "(modulesPath + \"/hardware/cpu/intel-npu.nix\")";
-         push @attrs, "hardware.cpu.intel.npu.enable = true;";
-     }
- 
+[nixlore: commit f4a8b1015df777d1dc86e4dc1d2535132cd74ef0 is a merge and has no patch of its own.]
