@@ -1,60 +1,53 @@
-From: "twassman" <twassman@users.noreply.github.com>
+From: "XanderTheDev" <XanderTheDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_gomuks_0.3.1_=E2=86=92_26.05?=
-Date: Fri, 24 Apr 2026 01:03:35 +0000
-Message-ID: <512955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brother-mfc6490cw: add printer driver
+Date: Fri, 24 Apr 2026 01:04:31 +0000
+Message-ID: <512956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512955
-X-GitHub-Login: twassman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512956
+X-GitHub-Login: XanderTheDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Adds the Brother MFC-6490CW printer driver (LPR + CUPS wrapper) to nixpkgs.
 
-- Unstable (26.05)
+This package is based on the official Brother i386 Debian drivers and is adapted for NixOS by:
+- unpacking the upstream .deb packages
+- patching hardcoded filesystem paths to the Nix store
+- wrapping binaries with required runtime dependencies
+- fixing paper defaults to A4 instead of Letter
 
-### Package name
+The driver installs:
+- LPR filter (brmfc6490cw filter)
+- CUPS wrapper
+- PPD file for CUPS configuration
 
-gomuks
+Tested on x86_64-linux:
+- printer is detected by CUPS
+- printing works successfully
 
-### Upstream version
+Upstream download:
+https://support.brother.com/g/b/downloadtop.aspx?c=us&lang=en&prod=mfc6490cw_all
 
-26.05
-
-### Nixpkgs version
-
-0.3.1
-
-### Changelog
-
-https://github.com/gomuks/gomuks/releases/tag/v0.2605.0
-
-### Additional context
-
-Has not been updated since release of new Gomuks in Nov 2025.
-
-### Notify maintainers
-
-@chvp
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/512955
+GitHub: https://github.com/NixOS/nixpkgs/pull/512956
+base-commit: 8ed5b172d322934dc514507b7c9ab3ad16c4a6d7
