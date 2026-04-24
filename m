@@ -1,48 +1,41 @@
-From: "TerrorJack" <TerrorJack@users.noreply.github.com>
+From: "Cheng Shao" <terrorjack@type.dance>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] promptfoo & sillytavern: un-pin nodejs 22
-Date: Fri, 24 Apr 2026 14:19:54 +0000
-Message-ID: <513097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "promptfoo: fix build with nodejs_24"
+Date: Fri, 24 Apr 2026 14:19:55 +0000
+Message-ID: <513097.patch.d7b8a637773a@nixpkgs.nixlore.dev>
+In-Reply-To: <513097@nixpkgs.nixlore.dev>
+References: <513097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513097/commits/d7b8a637773ad15ecfeca35cccf8325ab4f2a5dc
 X-GitHub-Login: TerrorJack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop the obsolete nodejs 22 hack in `promptfoo` & `sillytavern` (see #474535), they build fine with `nodejs_24` now.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This reverts commit 324aa4ea21ca6d3bcbb7a421ad6e9250e9c9fe64.
+promptfoo now builds fine with nodejs_24.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513097
-base-commit: 0bb580cad60111a33b518f05bbb9772a13a3a88f
+ pkgs/by-name/pr/promptfoo/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/by-name/pr/promptfoo/package.nix b/pkgs/by-name/pr/promptfoo/package.nix
+index e59916cc03e5..d8e0ef7e37fa 100644
+--- a/pkgs/by-name/pr/promptfoo/package.nix
++++ b/pkgs/by-name/pr/promptfoo/package.nix
+@@ -1,6 +1,5 @@
+ {
+   buildNpmPackage,
+-  nodejs_22,
+   fetchFromGitHub,
+   lib,
+ }:
+@@ -18,9 +17,6 @@ buildNpmPackage (finalAttrs: {
+ 
+   npmDepsHash = "sha256-mpe00J5iRwaH7hJIDP3fDuJSUOKk01COpOOvF1YJMyg=";
+ 
+-  # https://github.com/NixOS/nixpkgs/issues/474535
+-  nodejs = nodejs_22;
+-
+   # don't fetch playwright binary
+   env.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
+ 
