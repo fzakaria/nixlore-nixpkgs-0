@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abcmidi: 2025.11.26 -> 2026.02.24
-Date: Fri, 24 Apr 2026 03:53:11 +0000
-Message-ID: <494292.closed.1777002791@nixpkgs.nixlore.dev>
-In-Reply-To: <494292@nixpkgs.nixlore.dev>
-References: <494292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] various: migrate fetchPnpmDeps from fetcherVersion = 1 to fetcherVersion = 3 (part 4)
+Date: Fri, 24 Apr 2026 21:00:27 +0000
+Message-ID: <494402.c4316364692@nixpkgs.nixlore.dev>
+In-Reply-To: <494402@nixpkgs.nixlore.dev>
+References: <494402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494292
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494402#issuecomment-4316364692
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tested on x86_64, no errrors
