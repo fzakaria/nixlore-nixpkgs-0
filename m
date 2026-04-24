@@ -1,30 +1,15 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anki: fix microphone recording
-Date: Fri, 24 Apr 2026 14:42:31 +0000
-Message-ID: <513101.patch.6c79af2994fd@nixpkgs.nixlore.dev>
-In-Reply-To: <513101@nixpkgs.nixlore.dev>
-References: <513101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] pdudaemon: init at 1.1.1
+Date: Fri, 24 Apr 2026 14:43:29 +0000
+Message-ID: <513089.c4314025737@nixpkgs.nixlore.dev>
+In-Reply-To: <513089@nixpkgs.nixlore.dev>
+References: <513089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513101/commits/6c79af2994fd26a6d165afa7e4be919fbc51e5df
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513089#issuecomment-4314025737
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anki/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
-index a2eece5add07..2be745ea9674 100644
---- a/pkgs/by-name/an/anki/package.nix
-+++ b/pkgs/by-name/an/anki/package.nix
-@@ -187,6 +187,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   buildInputs = [
-     qt6.qtbase
-+    qt6.qtmultimedia
-     qt6.qtsvg
-     qt6.qtwebengine
-   ]
+25.11 doesn't support `finalAttrs` for Python packages, so you'll need to [manually backport your changes](https://github.com/NixOS/nixpkgs/blob/4f5227c3cd154525a0ccd7de1fe1fb697d5e03d0/CONTRIBUTING.md#manually-backporting-changes) if you want pdudaemon to be available on the stable branch as well.
