@@ -1,48 +1,35 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nescias" <nescias@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: update pgtk assertion
-Date: Fri, 24 Apr 2026 16:27:42 +0000
-Message-ID: <513118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: update pgtk assertion
+Date: Fri, 24 Apr 2026 16:27:43 +0000
+Message-ID: <513118.patch.c2952c30064f@nixpkgs.nixlore.dev>
+In-Reply-To: <513118@nixpkgs.nixlore.dev>
+References: <513118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513118/commits/c2952c30064f6aa810c8e727eb26b617e5081eb5
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`emacs.override { withToolkitScrollBars = false; withPgtk = true; }` doesn't build.
+`emacs.override { withToolkitScrollBars = false; withPgtk = true; }`
+doesn't build.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513118
-base-commit: 9fbfe38ef3db396b357c3438c016d0dbc8cb7129
+ pkgs/applications/editors/emacs/make-emacs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+index 583ff9eb5f3b..329f77c32bfd 100644
+--- a/pkgs/applications/editors/emacs/make-emacs.nix
++++ b/pkgs/applications/editors/emacs/make-emacs.nix
+@@ -129,7 +129,7 @@ assert withAlsaLib -> stdenv.hostPlatform.isLinux;
+ assert withGpm -> stdenv.hostPlatform.isLinux;
+ assert withImageMagick -> (withX || withNS);
+ assert withNS -> stdenv.hostPlatform.isDarwin && !(withX || variant == "macport");
+-assert withPgtk -> withGTK3 && !withX;
++assert withPgtk -> withGTK3 && withToolkitScrollBars && !withX;
+ assert withXwidgets -> !noGui && (withGTK3 || withPgtk || withNS || variant == "macport");
+ # XXX: The upstream --with-xwidgets flag is enabled only when Emacs is built with GTK3 or with Cocoa (including the withNS and macport variant).
+ 
