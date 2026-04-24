@@ -1,17 +1,15 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: update radicle domains
-Date: Fri, 24 Apr 2026 09:16:35 +0000
-Message-ID: <512757.r4169328223@nixpkgs.nixlore.dev>
-In-Reply-To: <512757@nixpkgs.nixlore.dev>
-References: <512757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.holidays: 0.94 -> 0.95
+Date: Fri, 24 Apr 2026 09:16:54 +0000
+Message-ID: <512557.merged.1777022214@nixpkgs.nixlore.dev>
+In-Reply-To: <512557@nixpkgs.nixlore.dev>
+References: <512557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512757#pullrequestreview-4169328223
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512557
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Made a suggestion in line with my earlier comment https://github.com/NixOS/nixpkgs/pull/512757/changes/BASE..8dcfc982d27287132adae9c4555d61be3906a2d6#r3136661856
+Merged into master as e4cbb8bf05360770b525f90837ab57303483f0e0.
