@@ -1,65 +1,75 @@
-From: "Jack Rosenberg" <mail@jackr.eu>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leaf: drop
-Date: Fri, 24 Apr 2026 17:13:31 +0000
-Message-ID: <513121.patch.045fe4c2d3cc@nixpkgs.nixlore.dev>
-In-Reply-To: <513121@nixpkgs.nixlore.dev>
-References: <513121@nixpkgs.nixlore.dev>
+Subject: Discord packages now depend on insecure OpenSSL 1.1
+Date: Fri, 24 Apr 2026 17:14:25 +0000
+Message-ID: <513122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513121/commits/045fe4c2d3ccbce9b1288bea06612c9409e4c8d9
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513122
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/leaf/package.nix | 27 ---------------------------
- pkgs/top-level/aliases.nix       |  1 +
- 2 files changed, 1 insertion(+), 27 deletions(-)
- delete mode 100644 pkgs/by-name/le/leaf/package.nix
+This is a follow-up to https://github.com/NixOS/nixpkgs/pull/507728, around how we should handle Discord's new OpenSSL 1.1 dependency
 
-diff --git a/pkgs/by-name/le/leaf/package.nix b/pkgs/by-name/le/leaf/package.nix
-deleted file mode 100644
-index 19f3f83e45c0..000000000000
---- a/pkgs/by-name/le/leaf/package.nix
-+++ /dev/null
-@@ -1,27 +0,0 @@
--{
--  lib,
--  rustPlatform,
--  fetchFromGitHub,
--}:
--
--rustPlatform.buildRustPackage (finalAttrs: {
--  pname = "leaf";
--  version = "0.2.0";
--
--  src = fetchFromGitHub {
--    owner = "IogaMaster";
--    repo = "leaf";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-y0NO9YcOO7T7Cqc+/WeactwBAkeUqdCca87afOlO1Bk=";
--  };
--
--  cargoHash = "sha256-RQ9fQfYfpsFAA5CzR3ICLIEYb00qzUsWAQKSrK/488g=";
--
--  meta = {
--    description = "Simple system fetch written in rust";
--    homepage = "https://github.com/IogaMaster/leaf";
--    license = lib.licenses.mit;
--    maintainers = [ ];
--    mainProgram = "leaf";
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 71ee1c23243e..6eebd4f22d1c 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1036,6 +1036,7 @@ mapAliases {
-   latte-dock = throw "'latte-dock' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
-   layan-kde = throw "'layan-kde' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
-   lazarus-qt = throw "'lazarus-qt' has been renamed to/replaced by 'lazarus-qt5'"; # Converted to throw 2025-10-27
-+  leaf = throw "'leaf' has been removed as it is unmaintained. Consider using 'fastfetch' instead"; # Added 2026-04-24
-   ledger_agent = throw "'ledger_agent' has been renamed to/replaced by 'ledger-agent'"; # Converted to throw 2025-10-27
-   lesstif = throw "'lesstif' has been removed due to its being broken and unmaintained upstream. Consider using 'motif' instead."; # Added 2025-06-09
-   lexical = throw "'lexical' has been removed because it was deprecated and archived upstream. Consider using 'beamPackages.expert' instead"; # Added 2026-02-24
+That PR updated the Linux Discord packages for Discord's new distro layout. The awkward leftover is that Discord now ships native modules linked against OpenSSL 1.1.
+
+For a reproducible example, using nixpkgs commit `9fbfe38ef3db396b357c3438c016d0dbc8cb7129`:
+```bash
+# See insecure warning for ptb package
+nix --extra-experimental-features 'nix-command flakes' run github:NixOS/nixpkgs/9fbfe38ef3db396b357c3438c016d0dbc8cb7129#legacyPackages.x86_64-linux.discord-ptb --impure
+
+# See OpenSSL 1.1
+nix --extra-experimental-features 'nix-command flakes' shell \
+  github:NixOS/nixpkgs/9fbfe38ef3db396b357c3438c016d0dbc8cb7129#brotli \
+  github:NixOS/nixpkgs/9fbfe38ef3db396b357c3438c016d0dbc8cb7129#binutils \
+  --command bash -euo pipefail -c '
+    src=$(nix --extra-experimental-features "nix-command flakes" build \
+      --no-link --print-out-paths --expr '\''
+        let
+          pkgs = (builtins.getFlake "github:NixOS/nixpkgs/9fbfe38ef3db396b357c3438c016d0dbc8cb7129").legacyPackages.x86_64-linux;
+          source = pkgs.discord-ptb.source.modules.discord_dispatch;
+        in
+          pkgs.fetchurl { inherit (source) url hash; }
+      '\'')
+
+    tmp=$(mktemp -d)
+    trap "rm -rf $tmp" EXIT
+
+    brotli -d < "$src" | tar -xf - -C "$tmp"
+
+    readelf -d "$tmp/files/discord_dispatch.node" | grep NEEDED
+    readelf -W --dyn-syms "$tmp/files/discord_dispatch.node" \
+      | awk '\''$7 == "UND" && /OPENSSL/ { print $8 }'\'' \
+      | head
+  '
+```
+Relevant output:
+```console
+Shared library: [libssl.so.1.1]
+Shared library: [libcrypto.so.1.1]
+ENGINE_init@OPENSSL_1_1_0
+X509_STORE_set_flags@OPENSSL_1_1_0
+SSL_CTX_free@OPENSSL_1_1_0
+```
+So the current behavior is _technically correct_: affected Discord variants depend on `openssl_1_1`, and users must allow `openssl-1.1.1w` through `permittedInsecurePackages`.
+
+The question is whether the current behavior gives Discord users the "right message"
+
+Discord is popular, and most users will compare this with other ways of installing Discord. Flatpak and other distros generally do not block Discord over this, so the nixpkgs error can easily read as "nixpkgs is being too strict" or "Discord is only insecure here", even though the underlying issue is upstream Discord shipping native code linked against EOL OpenSSL
+
+I do think our reason here is better than generic warnings like "this app is proprietary" or "this app uses X11". This is an actual runtime dependency on an EOL crypto library. But humans are humans, and if users mostly experience this as another nixpkgs annoyance they need to bypass to run Discord, the warning becomes less useful as a warning
+
+Possible options:
+
+- Keep current behavior as-is
+- Keep the warning, but document the Discord-specific reason somewhere visible (from a user POV), if possible
+- Something else entirely?
+
+I mainly want to avoid silently weakening the warning while also making the situation clearer for Discord users.
+
+Maintainers:
+@Artturin @Infinidoge @jopejoe1 @Scrumplex
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/513122
