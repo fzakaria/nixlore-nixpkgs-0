@@ -1,30 +1,26 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfstoneextract: change source, modernize
-Date: Fri, 24 Apr 2026 23:22:37 +0000
-Message-ID: <513221.c4316989106@nixpkgs.nixlore.dev>
-In-Reply-To: <513221@nixpkgs.nixlore.dev>
-References: <513221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ci/github-script/merge: surface auto-merge blockers in the bot's checklist
+Date: Fri, 24 Apr 2026 23:25:18 +0000
+Message-ID: <513224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513221#issuecomment-4316989106
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513224
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#513221](https://github.com/NixOS/nixpkgs/pull/513221)
+Closes #512554. Co-authored by claude code
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+When the merge bot enables Auto Merge, GitHub silently waits for required checks. If they're in a permanent-failure state, Auto Merge never triggers and the bot doesn't surface why (cf. #511852).
 
-Command: `nixpkgs-review pr 513221`
-Commit: [`969f9ae9f53e29a1ebc758dd6c2c03f28cdbdb49`](https://github.com/NixOS/nixpkgs/commit/969f9ae9f53e29a1ebc758dd6c2c03f28cdbdb49) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/969f9ae9f53e29a1ebc758dd6c2c03f28cdbdb49..pull/513221/head))
-Merge: [`ceb8698ae94ae57db45a00fe30f1e929dc65fee5`](https://github.com/NixOS/nixpkgs/commit/ceb8698ae94ae57db45a00fe30f1e929dc65fee5)
+Each commit handles one piece:
 
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/24916174823
+- ``gate merge bot on `no PR failures` status`` — fail the checklist on the `error`/`failure` commit status; pending/missing is tolerated so the Auto Merge fallback can still queue the PR.
+- `refuse merge when a committer has requested changes` — fail the checklist if any committer's latest actionable review is `CHANGES_REQUESTED`. Uses `listReviews` so dismissed and comment-only reviews are handled naturally.
+- `clarify Auto Merge follow-up tip` — replace the vague "GitHub gets stuck" tip with a note that Auto Merge waits for required CI, plus a link to GitHub's docs.
+- `share reviews fetch with bot.js, drop events` — pass the reviews `bot.js` already fetches into `handleMerge`; migrate `approvals` to the same data; drop `events` from `runChecklist`.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wolfstoneextract
+GitHub: https://github.com/NixOS/nixpkgs/pull/513224
+base-commit: 44080b14121e18b66a1d692a45dcc1b17185963f
