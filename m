@@ -1,17 +1,25 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] dnsmasq: apply patch for CVE-2026-6507
-Date: Fri, 24 Apr 2026 18:20:18 +0000
-Message-ID: <513133.r4172577114@nixpkgs.nixlore.dev>
-In-Reply-To: <513133@nixpkgs.nixlore.dev>
-References: <513133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: update pgtk assertion
+Date: Fri, 24 Apr 2026 18:20:58 +0000
+Message-ID: <513118.rc3139570079@nixpkgs.nixlore.dev>
+In-Reply-To: <513118.rc3139198772@nixpkgs.nixlore.dev>
+References: <513118@nixpkgs.nixlore.dev> <513118.rc3139198772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513133#pullrequestreview-4172577114
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513118#discussion_r3139570079
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -129,7 +129,7 @@ assert withAlsaLib -> stdenv.hostPlatform.isLinux;
+>  assert withGpm -> stdenv.hostPlatform.isLinux;
+>  assert withImageMagick -> (withX || withNS);
+>  assert withNS -> stdenv.hostPlatform.isDarwin && !(withX || variant == "macport");
+> -assert withPgtk -> withGTK3 && !withX;
+> +assert withPgtk -> withGTK3 && withToolkitScrollBars && !withX;
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+> Do you want to close this PR then
+
+Yes
