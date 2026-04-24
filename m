@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nadja-y" <nadja-y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] leanPackages.lean4: 4.29.0 -> 4.30.0
-Date: Fri, 24 Apr 2026 12:37:09 +0000
-Message-ID: <511524.rc3137714643@nixpkgs.nixlore.dev>
-In-Reply-To: <511524.patch.b606786817d8@nixpkgs.nixlore.dev>
-References: <511524@nixpkgs.nixlore.dev> <511524.patch.b606786817d8@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2026 12:37:21 +0000
+Message-ID: <511524.rc3137715477@nixpkgs.nixlore.dev>
+In-Reply-To: <511524.rc3137688540@nixpkgs.nixlore.dev>
+References: <511524@nixpkgs.nixlore.dev> <511524.rc3137688540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511524#discussion_r3137714643
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511524#discussion_r3137715477
+X-GitHub-Login: nadja-y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lean-modules/Cli/default.nix b/pkgs/development/lean-modules/Cli/default.nix
+> diff --git a/pkgs/development/lean-modules/lean4/default.nix b/pkgs/development/lean-modules/lean4/default.nix
+> @@ -112,22 +112,19 @@ in
+> [...]
+> -        | perl -pe "s|\Q${oldStorePath}\E|$newStorePath|g" \
+> -        > "$bin.tmp"
+> -      chmod +x "$bin.tmp"
+> -      mv "$bin.tmp" "$bin"
+> +    for bin in ${lean4}/bin/*; do
+> +      test -f "$bin" || continue
+> +      rm -f "$out/bin/$(basename "$bin")"
+> +      cp "$bin" "$out/bin/"
 
-Please write this comment next to version so that it is easier to spot.
-
-Also this file does not substitute the version in tag which is considered bad style.
+Thanks, done.
