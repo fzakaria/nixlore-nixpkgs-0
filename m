@@ -1,27 +1,46 @@
-From: "Bastian Asmussen" <bastian@asmussen.tech>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fetchFromCodeberg: use fetchFromForgejo
-Date: Fri, 24 Apr 2026 12:53:27 +0000
-Message-ID: <513072.patch.dee51361c1a5@nixpkgs.nixlore.dev>
-In-Reply-To: <513072@nixpkgs.nixlore.dev>
-References: <513072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] beamPackages.expert: 0.1.0 -> 0.1.1
+Date: Fri, 24 Apr 2026 13:03:23 +0000
+Message-ID: <513073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513072/commits/dee51361c1a5eee541040e2aa9ae29147a389eb4
-X-GitHub-Login: BastianAsmussen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513073
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchcodeberg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/build-support/fetchcodeberg/default.nix b/pkgs/build-support/fetchcodeberg/default.nix
-index 4277e5a5613c..d4a66b151df6 100644
---- a/pkgs/build-support/fetchcodeberg/default.nix
-+++ b/pkgs/build-support/fetchcodeberg/default.nix
-@@ -1,2 +1,2 @@
--{ lib, fetchFromGitea }:
--lib.makeOverridable (args: fetchFromGitea ({ domain = "codeberg.org"; } // args))
-+{ lib, fetchFromForgejo }:
-+lib.makeOverridable (args: fetchFromForgejo ({ domain = "codeberg.org"; } // args))
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513073
+base-commit: 07c610e7185479367b618a193bac9b0e35536189
