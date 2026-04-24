@@ -1,32 +1,32 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] spidermonkey_140: 140.7.0 -> 140.7.1
-Date: Fri, 24 Apr 2026 21:33:23 +0000
-Message-ID: <513189.patch.54869c87a5b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] spidermonkey_140: 140.7.1 -> 140.9.0
+Date: Fri, 24 Apr 2026 21:33:24 +0000
+Message-ID: <513189.patch.9b8a404e431d@nixpkgs.nixlore.dev>
 In-Reply-To: <513189@nixpkgs.nixlore.dev>
 References: <513189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/54869c87a5b66ec04ec05e7025461e50d626cb0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/9b8a404e431d265014830f3fa6f74a0888c46547
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozilla-firefox/firefox/commits/FIREFOX_140_7_1esr_RELEASE/js/src/build
-https://github.com/mozilla-firefox/firefox/commits/FIREFOX_140_7_1esr_RELEASE/build
-(cherry picked from commit 5d61458fc2d9d3a17c7ca10169d5c25335a2dd1b)
+https://github.com/mozilla-firefox/firefox/commits/FIREFOX_140_9_0esr_RELEASE/js/src/build
+https://github.com/mozilla-firefox/firefox/commits/FIREFOX_140_9_0esr_RELEASE/build
+(cherry picked from commit 34562875e7b8eb2cc1a9941e044d5a4b337322fa)
 ---
  pkgs/development/interpreters/spidermonkey/140.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/spidermonkey/140.nix b/pkgs/development/interpreters/spidermonkey/140.nix
-index cdba5d1e78ed..f3ea1a1c1dd7 100644
+index f3ea1a1c1dd7..f66957465bf9 100644
 --- a/pkgs/development/interpreters/spidermonkey/140.nix
 +++ b/pkgs/development/interpreters/spidermonkey/140.nix
 @@ -1,4 +1,4 @@
  import ./common.nix {
--  version = "140.7.0";
--  hash = "sha512-d4Gx4gMTDBzfKgwuywWpz6gkx11Gfn+sp4tmvVVoyCEyQRKuy3dIg9n0R69/pK3jZIj/EBclWvVRDI9kGZDkcg==";
-+  version = "140.7.1";
-+  hash = "sha512-fYZ/o8nJSQP2WDvnWtSqjZGPmPdMmcZhWg5AyvIcVFowFJEVIUh2aT7xdYoyDr3M7wF8SENlwZXlWZjM4IhmPA==";
+-  version = "140.7.1";
+-  hash = "sha512-fYZ/o8nJSQP2WDvnWtSqjZGPmPdMmcZhWg5AyvIcVFowFJEVIUh2aT7xdYoyDr3M7wF8SENlwZXlWZjM4IhmPA==";
++  version = "140.9.0";
++  hash = "sha512-vAP9KnPQCoi9Cjye6u/mGP+zQib7e8L6xKAiRv8p/gOEI793U4Jz7m+sJfsePk+pi7UiAmrjQnoK1fQdLsa6mA==";
  }
