@@ -1,50 +1,46 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/usbguard: packages, audit options
-Date: Fri, 24 Apr 2026 00:54:40 +0000
-Message-ID: <512952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/usbguard: configurable audit backend
+Date: Fri, 24 Apr 2026 00:54:41 +0000
+Message-ID: <512952.patch.f6ff6fdba928@nixpkgs.nixlore.dev>
+In-Reply-To: <512952@nixpkgs.nixlore.dev>
+References: <512952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512952/commits/f6ff6fdba9287840188dd0ce37740a57643932f8
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While we don't have packages providing usbguard rules at this moment, they are required for nixos-qubes
-
-Audit backend option is useful in general
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512952
-base-commit: ef661c0bdf3e5b1c7cd8871fd72ab128a13286b0
+ nixos/modules/services/security/usbguard.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/nixos/modules/services/security/usbguard.nix b/nixos/modules/services/security/usbguard.nix
+index ef06910b1497..04a934116c48 100644
+--- a/nixos/modules/services/security/usbguard.nix
++++ b/nixos/modules/services/security/usbguard.nix
+@@ -35,6 +35,7 @@ let
+     IPCAllowedGroups=${lib.concatStringsSep " " cfg.IPCAllowedGroups}
+     IPCAccessControlFiles=/var/lib/usbguard/IPCAccessControl.d/
+     DeviceRulesWithPort=${lib.boolToString cfg.deviceRulesWithPort}
++    AuditBackend=${cfg.AuditBackend}
+     # HACK: that way audit logs still land in the journal
+     AuditFilePath=/dev/null
+   '';
+@@ -167,6 +168,15 @@ in
+         '';
+       };
+ 
++      AuditBackend = lib.mkOption {
++        type = lib.types.enum ["FileAudit" "LinuxAudit"];
++        default = "FileAudit";
++        example = "LinuxAudit";
++        description = ''
++          USBGuard audit events log backend.
++        '';
++      };
++
+       deviceRulesWithPort = lib.mkOption {
+         type = lib.types.bool;
+         default = false;
