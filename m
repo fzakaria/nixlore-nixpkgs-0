@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapraid: 14.3 -> 14.4
-Date: Fri, 24 Apr 2026 02:06:44 +0000
-Message-ID: <512966.patch.7efeceb45674@nixpkgs.nixlore.dev>
-In-Reply-To: <512966@nixpkgs.nixlore.dev>
-References: <512966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsclient: 1.6.6 -> 1.7
+Date: Fri, 24 Apr 2026 02:07:26 +0000
+Message-ID: <512947.c4309939097@nixpkgs.nixlore.dev>
+In-Reply-To: <512947@nixpkgs.nixlore.dev>
+References: <512947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512966/commits/7efeceb456740de296010e7e96b6d200ab9cf567
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512947#issuecomment-4309939097
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snapraid/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sn/snapraid/package.nix b/pkgs/by-name/sn/snapraid/package.nix
-index 967e1a71cb7c..f47a04578e50 100644
---- a/pkgs/by-name/sn/snapraid/package.nix
-+++ b/pkgs/by-name/sn/snapraid/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "snapraid";
--  version = "14.3";
-+  version = "14.4";
- 
-   src = fetchFromGitHub {
-     owner = "amadvance";
-     repo = "snapraid";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ULE+CtIcsmISK3qwbTGg2xGBHvJKkZjCeH+/0Et1b9M=";
-+    hash = "sha256-zkKdJwRcOmrSWX7CHHTAlL2GYbVjLkNVFficBum86F8=";
-   };
- 
-   env.VERSION = finalAttrs.version;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 512947`
+Commit: [`94d2ef33bac19e81beb02c4c902894fb268a92ea`](https://github.com/NixOS/nixpkgs/commit/94d2ef33bac19e81beb02c4c902894fb268a92ea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94d2ef33bac19e81beb02c4c902894fb268a92ea..pull/512947/head))
+Merge: [`c983915b0f6bc0759c3505bde658898cfb733b24`](https://github.com/NixOS/nixpkgs/commit/c983915b0f6bc0759c3505bde658898cfb733b24)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24868339136
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- _9ptls
+- pam_dp9ik
+- tlsclient
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- _9ptls
+- pam_dp9ik
+- tlsclient
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tlsclient
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tlsclient
