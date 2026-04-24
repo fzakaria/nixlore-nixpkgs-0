@@ -1,86 +1,52 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xcbuild: fork and cleanup
-Date: Fri, 24 Apr 2026 11:20:20 +0000
-Message-ID: <513058.patch.58e0bf6a12a9@nixpkgs.nixlore.dev>
-In-Reply-To: <513058@nixpkgs.nixlore.dev>
-References: <513058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github: Bump cachix/install-nix-action from 31.10.4 to 31.10.5
+Date: Fri, 24 Apr 2026 11:23:15 +0000
+Message-ID: <513059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513058/commits/58e0bf6a12a971fc9997c04a7e3b0793dc6e6eaf
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513059
+X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xc/xcbuild/package.nix | 34 +++++------------------------
- 1 file changed, 5 insertions(+), 29 deletions(-)
+Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31.10.4 to 31.10.5.
 
-diff --git a/pkgs/by-name/xc/xcbuild/package.nix b/pkgs/by-name/xc/xcbuild/package.nix
-index 5515b87c117f..72ecbf511b17 100644
---- a/pkgs/by-name/xc/xcbuild/package.nix
-+++ b/pkgs/by-name/xc/xcbuild/package.nix
-@@ -66,25 +66,19 @@ stdenv'.mkDerivation (finalAttrs: {
-     "xcrun"
-   ];
- 
--  version = "0.1.1-unstable-2019-11-20";
-+  version = "0.2.0";
-   src = fetchFromGitHub {
--    owner = "facebook";
-+    owner = "viraptor";
-     repo = "xcbuild";
--    rev = "dbaee552d2f13640773eb1ad3c79c0d2aca7229c";
--    hash = "sha256-7mvSuRCWU/LlIBdmnC59F4SSzJPEcQhlmEK13PNe1xc=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-YAU+AUtUs49aTG5r1eJAeJPuS9XJf8IoFcRisIVyAgQ=";
-   };
- 
-   patches = [
--    # Add missing header for `abort`
--    ./patches/includes.patch
-     # Prevent xcrun from recursively invoking itself but still find native toolchain binaries
-     ./patches/Use-system-toolchain-for-usr-bin.patch
-     # Suppress warnings due to newer SDKs with unknown keys
-     ./patches/Suppress-unknown-key-warnings.patch
--    # Don't pipe stdout / stderr of processes launched by xcrun
--    ./patches/fix-interactive-apps.patch
--    # Fallback to $HOME and correctly handle missing home directories
--    ./patches/fix-no-home-directory-crash.patch
-   ];
- 
-   prePatch = ''
-@@ -93,17 +87,7 @@ stdenv'.mkDerivation (finalAttrs: {
-     cp -r --no-preserve=all ${linenoise} ThirdParty/linenoise
-   '';
- 
--  postPatch = ''
--    substituteInPlace Libraries/pbxbuild/Sources/Tool/TouchResolver.cpp \
--      --replace-fail "/usr/bin/touch" "touch"
--    substituteInPlace Libraries/pbxbuild/Sources/Tool/MakeDirectoryResolver.cpp \
--      --replace-fail "/bin/mkdir" "mkdir"
--    substituteInPlace Libraries/pbxbuild/Sources/Tool/SymlinkResolver.cpp \
--      --replace-fail "/bin/ln" "ln"
--    substituteInPlace Libraries/pbxbuild/Sources/Tool/ScriptResolver.cpp \
--      --replace-fail "/bin/sh" "sh"
--  ''
--  + lib.optionalString (!stdenv'.hostPlatform.isDarwin) ''
-+  postPatch = lib.optionalString (!stdenv'.hostPlatform.isDarwin) ''
-     # Fix build on gcc-13 due to missing includes
-     sed -e '1i #include <cstdint>' -i \
-       Libraries/libutil/Headers/libutil/Permissions.h \
-@@ -123,14 +107,6 @@ stdenv'.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
--  env.NIX_CFLAGS_COMPILE = "-Wno-error";
--
--  # CMake 4 dropped support of versions lower than 3.5, and versions
--  # lower than 3.10 are deprecated.
--  cmakeFlags = [
--    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     makeBinaryWrapper
+Release notes
+*Sourced from cachix/install-nix-action's releases <https://github.com/cachix/install-nix-action/releases>.*
+<blockquote>
+<h2>v31.10.5</h2>
+<h2>What's Changed</h2>
+
+- nix: 2.34.5 -&gt; 2.34.6 by `@​github-actions` <https://github.com/github-actions>[bot] in cachix/install-nix-action#274 <https://redirect.github.com/cachix/install-nix-action/pull/274>
+
+**Full Changelog**: https://github.com/cachix/install-nix-action/compare/v31...v31.10.5 <https://github.com/cachix/install-nix-action/compare/v31...v31.10.5>
+</blockquote>
+
+Commits
+
+- `ab73962` <https://github.com/cachix/install-nix-action/commit/ab739621df7a23f52766f9ccc97f38da6b7af14f> Merge pull request #274 <https://redirect.github.com/cachix/install-nix-action/issues/274> from cachix/create-pull-request/patch
+- `41e4d4a` <https://github.com/cachix/install-nix-action/commit/41e4d4a5ae81b05c01f2e2e77bfbf2fe219b53c1> nix: 2.34.5 -&gt; 2.34.6
+- See full diff in compare view <https://github.com/cachix/install-nix-action/compare/616559265b40713947b9c190a8ff4b507b5df49b...ab739621df7a23f52766f9ccc97f38da6b7af14f>
+
+[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=cachix/install-nix-action&package-manager=github_actions&previous-version=31.10.4&new-version=31.10.5)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
+
+---
+
+Dependabot commands and options
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513059
+base-commit: 8ed5b172d322934dc514507b7c9ab3ad16c4a6d7
