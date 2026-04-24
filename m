@@ -1,113 +1,47 @@
-From: "pancho horrillo" <pancho@pancho.name>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_emacs:_remove_native-comp-=E2=80=A6.patch_from_Emac?= =?utf-8?q?s<30?=
-Date: Fri, 24 Apr 2026 11:26:28 +0000
-Message-ID: <513062.patch.145e75524241@nixpkgs.nixlore.dev>
-In-Reply-To: <513062@nixpkgs.nixlore.dev>
-References: <513062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.gcsfs: cleanup, fix hash
+Date: Fri, 24 Apr 2026 11:46:01 +0000
+Message-ID: <513063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513062/commits/145e75524241665b8a883bf8e7f6022493f02a85
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513063
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Emacs 29 has been removed from Nixpkgs.  This is a small cleanup.
 
-Sadly, the formatter had a field day with the edit, so the diff looks
-bigger than it is.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../applications/editors/emacs/make-emacs.nix | 52 ++++++++-----------
- .../emacs/native-comp-driver-options.patch    | 19 -------
- 2 files changed, 22 insertions(+), 49 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs/native-comp-driver-options.patch
-
-diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-index 48474bc4b7cd..583ff9eb5f3b 100644
---- a/pkgs/applications/editors/emacs/make-emacs.nix
-+++ b/pkgs/applications/editors/emacs/make-emacs.nix
-@@ -166,37 +166,29 @@ stdenv.mkDerivation (finalAttrs: {
-   patches =
-     patches fetchpatch
-     ++ lib.optionals withNativeCompilation [
--      (replaceVars
--        (
--          if lib.versionOlder finalAttrs.version "30" then
--            ./native-comp-driver-options.patch
--          else
--            ./native-comp-driver-options-30.patch
--        )
--        {
--          backendPath = (
--            lib.concatStringsSep " " (
--              map (x: ''"-B${x}"'') (
--                [
--                  # Paths necessary so the JIT compiler finds its libraries:
--                  "${lib.getLib libgccjit}/lib"
--                ]
--                ++ libGccJitLibraryPaths
--                ++ [
--                  # Executable paths necessary for compilation (ld, as):
--                  "${lib.getBin stdenv.cc.cc}/bin"
--                  "${lib.getBin stdenv.cc.bintools}/bin"
--                  "${lib.getBin stdenv.cc.bintools.bintools}/bin"
--                ]
--                ++ lib.optionals stdenv.hostPlatform.isDarwin [
--                  # The linker needs to know where to find libSystem on Darwin.
--                  "${apple-sdk.sdkroot}/usr/lib"
--                ]
--              )
-+      (replaceVars ./native-comp-driver-options-30.patch {
-+        backendPath = (
-+          lib.concatStringsSep " " (
-+            map (x: ''"-B${x}"'') (
-+              [
-+                # Paths necessary so the JIT compiler finds its libraries:
-+                "${lib.getLib libgccjit}/lib"
-+              ]
-+              ++ libGccJitLibraryPaths
-+              ++ [
-+                # Executable paths necessary for compilation (ld, as):
-+                "${lib.getBin stdenv.cc.cc}/bin"
-+                "${lib.getBin stdenv.cc.bintools}/bin"
-+                "${lib.getBin stdenv.cc.bintools.bintools}/bin"
-+              ]
-+              ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+                # The linker needs to know where to find libSystem on Darwin.
-+                "${apple-sdk.sdkroot}/usr/lib"
-+              ]
-             )
--          );
--        }
--      )
-+          )
-+        );
-+      })
-     ];
- 
-   postPatch = lib.concatStringsSep "\n" [
-diff --git a/pkgs/applications/editors/emacs/native-comp-driver-options.patch b/pkgs/applications/editors/emacs/native-comp-driver-options.patch
-deleted file mode 100644
-index 58eee35aed0a..000000000000
---- a/pkgs/applications/editors/emacs/native-comp-driver-options.patch
-+++ /dev/null
-@@ -1,19 +0,0 @@
--diff --git a/lisp/emacs-lisp/comp.el b/lisp/emacs-lisp/comp.el
--index 2c9b79334b..50c6b5ac85 100644
----- a/lisp/emacs-lisp/comp.el
--+++ b/lisp/emacs-lisp/comp.el
--@@ -178,8 +178,9 @@ native-comp-compiler-options
--   :type '(repeat string)
--   :version "28.1")
-- 
---(defcustom native-comp-driver-options (when (eq system-type 'darwin)
---                                        '("-Wl,-w"))
--+(defcustom native-comp-driver-options (append (when (eq system-type 'darwin)
--+                                                '("-Wl,-w"))
--+                                              '(@backendPath@))
--   "Options passed verbatim to the native compiler's back-end driver.
-- Note that not all options are meaningful; typically only the options
-- affecting the assembler and linker are likely to be useful.
---- 
--2.37.3
--
+GitHub: https://github.com/NixOS/nixpkgs/pull/513063
+base-commit: 8ed5b172d322934dc514507b7c9ab3ad16c4a6d7
