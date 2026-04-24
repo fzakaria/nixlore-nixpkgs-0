@@ -1,29 +1,21 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: beszel: Beszel Hub doesn't collect S.M.A.R.T. data
-Date: Fri, 24 Apr 2026 13:03:52 +0000
-Message-ID: <512864.c4313404126@nixpkgs.nixlore.dev>
-In-Reply-To: <512864@nixpkgs.nixlore.dev>
-References: <512864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.7.12 -> 2.7.13
+Date: Fri, 24 Apr 2026 13:04:30 +0000
+Message-ID: <512734.r4170624766@nixpkgs.nixlore.dev>
+In-Reply-To: <512734@nixpkgs.nixlore.dev>
+References: <512734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512864#issuecomment-4313404126
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512734#pullrequestreview-4170624766
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> - Enable Beszel Agent:
-> ```nix
->  services.beszel.agent = {
->     enable = true;
->     environment = {
->       HUB_URL = "http://127.0.0.1:8905";
->       TOKEN = "[... fill in from the Beszel Hub ...]";
->       KEY = "[... fill in from the Beszel Hub ...]";
->     };
-> ```
+Approved.
 
-@krystianhub have you enabled `smartmon` on the agent side?
-It is opt-in, since it can have a negative impact on HDD idle time.
+Darwin failures seem pre-existing
 
-[services.beszel.agent.smartmon.enable](https://search.nixos.org/options?channel=unstable&include_modular_service_options=1&include_nixos_options=1&query=services.beszel.agent&show=option:services.beszel.agent.smartmon.enable)
+I have a GHA darwin run with no sandbox but we could also merge with the reviews already posted
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
