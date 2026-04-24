@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mimalloc: 3.3.0 -> 3.3.2
-Date: Fri, 24 Apr 2026 04:57:47 +0000
-Message-ID: <512992.patch.2a730d5cc708@nixpkgs.nixlore.dev>
-In-Reply-To: <512992@nixpkgs.nixlore.dev>
-References: <512992@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zed-editor
+Date: Fri, 24 Apr 2026 05:01:51 +0000
+Message-ID: <512774.c4310764850@nixpkgs.nixlore.dev>
+In-Reply-To: <512774@nixpkgs.nixlore.dev>
+References: <512774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512992/commits/2a730d5cc70898a8ad543825847b61eb5c6b42ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512774#issuecomment-4310764850
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mimalloc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mi/mimalloc/package.nix b/pkgs/by-name/mi/mimalloc/package.nix
-index 4e744c42ecad..ed8ba80d66e5 100644
---- a/pkgs/by-name/mi/mimalloc/package.nix
-+++ b/pkgs/by-name/mi/mimalloc/package.nix
-@@ -12,13 +12,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mimalloc";
--  version = "3.3.0";
-+  version = "3.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "mimalloc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xy9gPihw3xvhnd6BrCYfMnnRp5dPSodynKRToYwxuzg=";
-+    hash = "sha256-GZ37qQVDe9jgMb4Coe5oKvgaLTspZDlSkS5rdy1MfUU=";
-   };
- 
-   doCheck = !stdenv.hostPlatform.isStatic;
+Looks like this has been resolved.
