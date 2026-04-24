@@ -1,46 +1,41 @@
-From: "Maga-pium" <Maga-pium@users.noreply.github.com>
+From: "Maga" <magahupper25@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ankama-launcher: 3.14.8 -> 3.14.14
-Date: Fri, 24 Apr 2026 15:21:11 +0000
-Message-ID: <513107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ankama-launcher: 3.14.8 -> 3.14.9
+Date: Fri, 24 Apr 2026 15:21:12 +0000
+Message-ID: <513107.patch.030e8fdbbd01@nixpkgs.nixlore.dev>
+In-Reply-To: <513107@nixpkgs.nixlore.dev>
+References: <513107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513107/commits/030e8fdbbd01db69aabda5014b49dbd6710a6a15
 X-GitHub-Login: Maga-pium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513107
-base-commit: 48dec384b928c81c3fbb005eaa173f7416ac4132
+ pkgs/by-name/an/ankama-launcher/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/an/ankama-launcher/package.nix b/pkgs/by-name/an/ankama-launcher/package.nix
+index 8b7510c8831e..39dc447a9d26 100644
+--- a/pkgs/by-name/an/ankama-launcher/package.nix
++++ b/pkgs/by-name/an/ankama-launcher/package.nix
+@@ -5,15 +5,15 @@
+ }:
+ let
+   pname = "ankama-launcher";
+-  version = "3.14.8";
++  version = "3.14.9";
+ 
+   # The original URL for the launcher is:
+   # https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage
+   # As it does not encode the version, we use the wayback machine (web.archive.org) to get a fixed URL.
+   # To update the client, head to web.archive.org and create a new snapshot of the download page.
+   src = fetchurl {
+-    url = "https://web.archive.org/web/20260413125512/https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage";
+-    hash = "sha256-wHLzF30ZeTgBG1TFlkSt0Tsm82cNb/C/eTUZjjYsgVE=";
++    url = "https://web.archive.org/web/20260424144939/https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage";
++    hash = "sha256-MkXOlMlBSVCgdxbtwlyO7XdCxY6ZSzuouLxbLelxrJ4=";
+   };
+ 
+   appimageContents = appimageTools.extract { inherit pname version src; };
