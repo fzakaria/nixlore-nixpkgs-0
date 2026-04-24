@@ -1,34 +1,48 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.shiv: disable tests that access network
-Date: Fri, 24 Apr 2026 23:01:49 +0000
-Message-ID: <513218.patch.9eafec7a2717@nixpkgs.nixlore.dev>
-In-Reply-To: <513218@nixpkgs.nixlore.dev>
-References: <513218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ray: 2.55.0 -> 2.55.1
+Date: Fri, 24 Apr 2026 23:03:22 +0000
+Message-ID: <513219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513218/commits/9eafec7a2717121b3d9774bc5e946da9da7412b9
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513219
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/shiv/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/shiv/default.nix b/pkgs/development/python-modules/shiv/default.nix
-index 5c6e425ecd88..b2ff61dd31a7 100644
---- a/pkgs/development/python-modules/shiv/default.nix
-+++ b/pkgs/development/python-modules/shiv/default.nix
-@@ -41,6 +41,11 @@ buildPythonPackage rec {
-     "test_preamble_no_pip"
-     "test_alternate_root"
-     "test_alternate_root_environment_variable"
-+    # Network required (pip install in test fails in sandbox)
-+    "test_ensure_no_modify"
-+    "test_find_entry_point"
-+    "test_find_entry_point_two_points"
-+    "test_console_script_exists"
-   ];
- 
-   meta = {
+Changelog: https://github.com/ray-project/ray/releases/tag/ray-2.55.1
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513219
+base-commit: 2744e54a0550c347f9dd518a1242a6101be18e0b
