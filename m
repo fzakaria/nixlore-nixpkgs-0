@@ -1,39 +1,29 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] build-support/vm: fix fillDiskWith*
-Date: Fri, 24 Apr 2026 10:39:34 +0000
-Message-ID: <513033.c4312540909@nixpkgs.nixlore.dev>
-In-Reply-To: <513033@nixpkgs.nixlore.dev>
-References: <513033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapraid: 14.3 -> 14.4
+Date: Fri, 24 Apr 2026 10:42:07 +0000
+Message-ID: <512966.c4312555320@nixpkgs.nixlore.dev>
+In-Reply-To: <512966@nixpkgs.nixlore.dev>
+References: <512966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513033#issuecomment-4312540909
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512966#issuecomment-4312555320
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TheNeikos I could/should've caught this with existing tests; these now pass:
+@makefu wants to merge this PR.
 
-```
-for t in buildPatchelfInVM buildPatchelfInDebian buildHelloInVM buildStructuredAttrsHelloInVM buildHelloInFedora buildPcmanrmInVM;  do 
-  echo $t
-  nix-build --option pure-eval false --option allow-import-from-derivation true --attr tests.vmTools.$t;
-done
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: makefu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: makefu is a maintainer of all touched packages.
 
-buildPatchelfInVM
-/nix/store/vza0hq15vv64z0cz3ciw9q0vxgp85pdz-patchelf-0.15.2
-buildPatchelfInDebian
-/nix/store/7pm7cpfr46ggsnq2lbdcdqf6bdfx23yr-patchelf-0.15.2
-buildHelloInVM
-/nix/store/iqq43nvhpp6s63iqscfmxfwva2rww2hm-hello-2.12.3
-buildStructuredAttrsHelloInVM
-/nix/store/x13378idcrpdm0jzcavpkpbf3hjz4qs6-hello-2.12.3
-buildHelloInFedora
-/nix/store/vxa0kf07kzl4h1kw2yv5pxhiqb9h105v-hello-2.12.3
-buildPcmanrmInVM
-/nix/store/yi7vgb2pz9j4iq3k9rfkm1738w4jhrap-pcmanfm-1.4.0
-```
-
-while `buildPatchelfInDebian` and `buildHelloInFedora` fail on master currently.
-
-Also tested with the example in https://github.com/NixOS/nixpkgs/issues/505925 .
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
