@@ -1,25 +1,17 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: update pgtk assertion
-Date: Fri, 24 Apr 2026 18:56:21 +0000
-Message-ID: <513118.rc3139729660@nixpkgs.nixlore.dev>
-In-Reply-To: <513118.rc3139198772@nixpkgs.nixlore.dev>
-References: <513118@nixpkgs.nixlore.dev> <513118.rc3139198772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gbenchmark: 1.9.4 -> 1.9.5
+Date: Fri, 24 Apr 2026 18:56:43 +0000
+Message-ID: <513146.r4172766496@nixpkgs.nixlore.dev>
+In-Reply-To: <513146@nixpkgs.nixlore.dev>
+References: <513146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513118#discussion_r3139729660
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513146#pullrequestreview-4172766496
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-> @@ -129,7 +129,7 @@ assert withAlsaLib -> stdenv.hostPlatform.isLinux;
->  assert withGpm -> stdenv.hostPlatform.isLinux;
->  assert withImageMagick -> (withX || withNS);
->  assert withNS -> stdenv.hostPlatform.isDarwin && !(withX || variant == "macport");
-> -assert withPgtk -> withGTK3 && !withX;
-> +assert withPgtk -> withGTK3 && withToolkitScrollBars && !withX;
-
-> But if other Emacs maintainers want to merge this, I am also fine with it.
-
-I'm convinced by your argument.
+The PR's base branch is set to `master`, but this PR causes 14817 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
