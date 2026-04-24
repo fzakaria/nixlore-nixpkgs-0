@@ -1,118 +1,50 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "br-lemes" <br-lemes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.litellm: 1.82.3 -> 1.83.7
-Date: Fri, 24 Apr 2026 03:03:49 +0000
-Message-ID: <512630.c4310340088@nixpkgs.nixlore.dev>
-In-Reply-To: <512630@nixpkgs.nixlore.dev>
-References: <512630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/memtest86: add --class memtest to grub entry
+Date: Fri, 24 Apr 2026 03:06:06 +0000
+Message-ID: <512973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512630#issuecomment-4310340088
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512973
+X-GitHub-Login: br-lemes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+**Improve GRUB menu aesthetics by adding --class memtest to the Memtest86+ entry.**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Currently, the Memtest86+ entry in the GRUB menu lacks a specific class. This prevents many popular GRUB themes from displaying the correct icon for the memory test utility. Adding --class memtest aligns this module with the behavior of the main NixOS boot entries, which already use classes for theme integration.
 
-Command: `nixpkgs-review pr 512630`
-Commit: `7c5d06dee06ded969d8f60faf07d6dd21fb69a35`
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 92 packages built:
-
-- aider-chat
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-bedrock
-- aider-chat-with-bedrock.dist
-- aider-chat-with-browser
-- aider-chat-with-browser.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- aider-chat-with-playwright
-- aider-chat-with-playwright.dist
-- aider-chat.dist
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
-- litellm
-- litellm.dist
-- newelle
-- python313Packages.banks
-- python313Packages.banks.dist
-- python313Packages.litellm
-- python313Packages.litellm.dist
-- python313Packages.llama-cloud
-- python313Packages.llama-cloud.dist
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-cli.dist
-- python313Packages.llama-index-core
-- python313Packages.llama-index-core.dist
-- python313Packages.llama-index-embeddings-google-genai
-- python313Packages.llama-index-embeddings-google-genai.dist
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-huggingface.dist
-- python313Packages.llama-index-embeddings-ollama
-- python313Packages.llama-index-embeddings-ollama.dist
-- python313Packages.llama-index-embeddings-openai
-- python313Packages.llama-index-embeddings-openai.dist
-- python313Packages.llama-index-graph-stores-neo4j
-- python313Packages.llama-index-graph-stores-neo4j.dist
-- python313Packages.llama-index-graph-stores-neptune
-- python313Packages.llama-index-graph-stores-neptune.dist
-- python313Packages.llama-index-legacy
-- python313Packages.llama-index-legacy.dist
-- python313Packages.llama-index-llms-ollama
-- python313Packages.llama-index-llms-ollama.dist
-- python313Packages.llama-index-llms-openai
-- python313Packages.llama-index-llms-openai-like
-- python313Packages.llama-index-llms-openai-like.dist
-- python313Packages.llama-index-llms-openai.dist
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-node-parser-docling.dist
-- python313Packages.llama-index-readers-database
-- python313Packages.llama-index-readers-database.dist
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-file.dist
-- python313Packages.llama-index-readers-json
-- python313Packages.llama-index-readers-json.dist
-- python313Packages.llama-index-readers-s3
-- python313Packages.llama-index-readers-s3.dist
-- python313Packages.llama-index-readers-twitter
-- python313Packages.llama-index-readers-twitter.dist
-- python313Packages.llama-index-readers-txtai
-- python313Packages.llama-index-readers-txtai.dist
-- python313Packages.llama-index-readers-weather
-- python313Packages.llama-index-readers-weather.dist
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-chroma.dist
-- python313Packages.llama-index-vector-stores-google
-- python313Packages.llama-index-vector-stores-google.dist
-- python313Packages.llama-index-vector-stores-milvus
-- python313Packages.llama-index-vector-stores-milvus.dist
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-postgres.dist
-- python313Packages.llama-index-vector-stores-qdrant
-- python313Packages.llama-index-vector-stores-qdrant.dist
-- python313Packages.llama-index.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python314Packages.banks
-- python314Packages.banks.dist
-- python314Packages.crewai
-- python314Packages.crewai.dist
-- python314Packages.litellm
-- python314Packages.litellm.dist
-- python314Packages.smolagents
-- python314Packages.smolagents.dist
-- python314Packages.txtai
-- python314Packages.txtai.dist
-- shell-gpt
-- shell-gpt.dist
-- tandoor-recipes
+GitHub: https://github.com/NixOS/nixpkgs/pull/512973
+base-commit: d3f8637a9f3b413875c704fb3ac15c576e7d8270
