@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] havn: 0.3.5 -> 0.3.6
-Date: Fri, 24 Apr 2026 20:36:35 +0000
-Message-ID: <513174.patch.3d803f572968@nixpkgs.nixlore.dev>
-In-Reply-To: <513174@nixpkgs.nixlore.dev>
-References: <513174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iproute2: 6.19.0 -> 7.0.0
+Date: Fri, 24 Apr 2026 20:38:11 +0000
+Message-ID: <513175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513174/commits/3d803f57296887e5b52c526f36c52b9cc4be564e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513175
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/havn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes: https://lore.kernel.org/netdev/20260413124459.1d6f40dd@phoenix.local/
 
-diff --git a/pkgs/by-name/ha/havn/package.nix b/pkgs/by-name/ha/havn/package.nix
-index b086b08b541e..589d72cb43b8 100644
---- a/pkgs/by-name/ha/havn/package.nix
-+++ b/pkgs/by-name/ha/havn/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "havn";
--  version = "0.3.5";
-+  version = "0.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "mrjackwills";
-     repo = "havn";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cYhhNhrMrPvqEIrb9Vznap8UW2ZNhGSzsAEmgtGfmy4=";
-+    hash = "sha256-eQyWaAPDnfAXvqOVNI9luZIdLMSj1P779yiWOhZ5dsg=";
-   };
- 
--  cargoHash = "sha256-wcAdRS/ACBbnwN+vKmBLOpxw4SbrfTYo+E32PX6btTs=";
-+  cargoHash = "sha256-pnXPIEVzAn6ovNo7+3BNzFptleOPFDklSU/e44roahs=";
- 
-   checkFlags = [
-     # Skip tests that require network access
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513175
+base-commit: 2362e94172f6968f791faf7e8013362bb8b01b85
