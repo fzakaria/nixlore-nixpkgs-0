@@ -1,40 +1,44 @@
-From: "Ameer Taweel" <ameertaweel2002@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/stargazer: remove absolute path literals
-Date: Fri, 24 Apr 2026 22:47:19 +0000
-Message-ID: <513214.patch.b4389214c2a9@nixpkgs.nixlore.dev>
-In-Reply-To: <513214@nixpkgs.nixlore.dev>
-References: <513214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exo: 1.0.70 -> 1.0.71
+Date: Fri, 24 Apr 2026 22:49:46 +0000
+Message-ID: <513203.c4316869755@nixpkgs.nixlore.dev>
+In-Reply-To: <513203@nixpkgs.nixlore.dev>
+References: <513203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513214/commits/b4389214c2a926d0e06f70c729f7035f794b9686
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513203#issuecomment-4316869755
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/stargazer.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/web-servers/stargazer.nix b/nixos/modules/services/web-servers/stargazer.nix
-index 299f7b11082f..cc16e0755ced 100644
---- a/nixos/modules/services/web-servers/stargazer.nix
-+++ b/nixos/modules/services/web-servers/stargazer.nix
-@@ -109,7 +109,7 @@ in
- 
-     store = lib.mkOption {
-       type = lib.types.path;
--      default = /var/lib/gemini/certs;
-+      default = "/var/lib/gemini/certs";
-       description = ''
-         Path to the certificate store on disk. This should be a
-         persistent directory writable by Stargazer.
-@@ -284,7 +284,7 @@ in
-     };
- 
-     # Create default cert store
--    systemd.tmpfiles.rules = lib.mkIf (cfg.store == /var/lib/gemini/certs) [
-+    systemd.tmpfiles.rules = lib.mkIf ((builtins.toString cfg.store) == "/var/lib/gemini/certs") [
-       ''d /var/lib/gemini/certs - "${cfg.user}" "${cfg.group}" -''
-     ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513203`
+Commit: `86b6f761f30c29d08c3da842357bb2b37bc50049`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- exo
+- exo.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- exo
+- exo.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- exo
+- exo.dist
