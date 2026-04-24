@@ -1,19 +1,40 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] firefly-iii: 6.4.22 -> 6.5.9
-Date: Fri, 24 Apr 2026 01:35:12 +0000
-Message-ID: <511719.r4167281326@nixpkgs.nixlore.dev>
-In-Reply-To: <511719@nixpkgs.nixlore.dev>
-References: <511719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.soundcard: 0.4.5 -> 0.4.6
+Date: Fri, 24 Apr 2026 01:45:09 +0000
+Message-ID: <511710.c4309825226@nixpkgs.nixlore.dev>
+In-Reply-To: <511710@nixpkgs.nixlore.dev>
+References: <511710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511719#pullrequestreview-4167281326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511710#issuecomment-4309825226
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Command: `nixpkgs-review pr 511710`
+Commit: `09deae6f892a83c035b38456af3e9286cfba6ec7`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.soundcard
+- python313Packages.soundcard.dist
+- python314Packages.soundcard
+- python314Packages.soundcard.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.soundcard
+- python313Packages.soundcard.dist
+- python314Packages.soundcard
+- python314Packages.soundcard.dist
