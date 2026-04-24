@@ -1,15 +1,19 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [Backport release-25.11] electron_{39,40,41}: updates
-Date: Fri, 24 Apr 2026 06:41:41 +0000
-Message-ID: <513007.c4311205929@nixpkgs.nixlore.dev>
-In-Reply-To: <513007@nixpkgs.nixlore.dev>
-References: <513007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual: 8.2.3 -> 8.2.4
+Date: Fri, 24 Apr 2026 06:52:36 +0000
+Message-ID: <512922.r4168475890@nixpkgs.nixlore.dev>
+In-Reply-To: <512922@nixpkgs.nixlore.dev>
+References: <512922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513007#issuecomment-4311205929
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512922#pullrequestreview-4168475890
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building on x86_64-linux
+Approved.
+
+Tested `isd`, no new failures.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
