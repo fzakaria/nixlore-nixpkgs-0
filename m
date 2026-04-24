@@ -1,62 +1,29 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libhwy: 1.3.0 -> 1.4.0
-Date: Fri, 24 Apr 2026 21:06:37 +0000
-Message-ID: <513182.patch.9dbaf2b09f8e@nixpkgs.nixlore.dev>
-In-Reply-To: <513182@nixpkgs.nixlore.dev>
-References: <513182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] noriskclient-launcher-unwrapped: 0.6.17 -> 0.6.19
+Date: Fri, 24 Apr 2026 21:08:41 +0000
+Message-ID: <513138.c4316417864@nixpkgs.nixlore.dev>
+In-Reply-To: <513138@nixpkgs.nixlore.dev>
+References: <513138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513182/commits/9dbaf2b09f8e512f13c68ff4c583103f14c84fa7
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513138#issuecomment-4316417864
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/google/highway/releases/tag/1.4.0
----
- pkgs/by-name/li/libhwy/package.nix | 21 ++-------------------
- 1 file changed, 2 insertions(+), 19 deletions(-)
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libhwy/package.nix b/pkgs/by-name/li/libhwy/package.nix
-index d78d12faf698..fc60dbff5d0a 100644
---- a/pkgs/by-name/li/libhwy/package.nix
-+++ b/pkgs/by-name/li/libhwy/package.nix
-@@ -5,36 +5,19 @@
-   ninja,
-   gtest,
-   fetchFromGitHub,
--  fetchpatch,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "libhwy";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "highway";
-     rev = version;
--    hash = "sha256-8QOk96Y3GIIvBUGIDikMgTylx8y5aCyr68/TP5w5ha4=";
-+    hash = "sha256-YUYZO9KLffczjwIz3mBBceD6oM1giLCFLDHgDCevdRA=";
-   };
- 
--  patches = [
--    # Apply upstream workaround for gcc-15 bug:
--    #   https://github.com/google/highway/issues/2813
--    #   https://github.com/google/highway/pull/2824
--    (fetchpatch {
--      name = "gcc-15-clone-hack-prerequisite.patch";
--      url = "https://github.com/google/highway/commit/3b680cde3a556bead9cc23c8f595d07a44d5a0d5.patch";
--      hash = "sha256-8xBPuhsifalhzKgeEOQq6yZw2NWas+SFQrNIaMicRnY=";
--    })
--    (fetchpatch {
--      name = "gcc-15-clone-hack.patch";
--      url = "https://github.com/google/highway/commit/5af21b8a9078330a3d7456d855e69245bb87bc7a.patch";
--      hash = "sha256-hC/oEdxHsdZKlLFIw929ZHjffPURGzk9jiKz6iGSLkY=";
--    })
--  ];
--
-   hardeningDisable = lib.optionals stdenv.hostPlatform.isAarch64 [
-     # aarch64-specific code gets:
-     # __builtin_clear_padding not supported for variable length aggregates
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
