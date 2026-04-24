@@ -1,43 +1,15 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-continuwuity: 0.5.7 -> 0.5.8
-Date: Fri, 24 Apr 2026 20:18:37 +0000
-Message-ID: <513167.patch.4f7dd7baff7a@nixpkgs.nixlore.dev>
-In-Reply-To: <513167@nixpkgs.nixlore.dev>
-References: <513167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gbenchmark: 1.9.4 -> 1.9.5
+Date: Fri, 24 Apr 2026 20:18:39 +0000
+Message-ID: <513146.closed.1777061919@nixpkgs.nixlore.dev>
+In-Reply-To: <513146@nixpkgs.nixlore.dev>
+References: <513146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513167/commits/4f7dd7baff7a17b0c1ffc01d7d814b2639860482
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513146
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-continuwuity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-index 7177cf4369b4..daca0e92df47 100644
---- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
-+++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-@@ -38,17 +38,17 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-continuwuity";
--  version = "0.5.7";
-+  version = "0.5.8";
- 
-   src = fetchFromGitea {
-     domain = "forgejo.ellis.link";
-     owner = "continuwuation";
-     repo = "continuwuity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DrW31VesYipZlFpCoCv4Sj4BtKeAF9/UpWhZjBIrXH4=";
-+    hash = "sha256-o7bZMSsdSt6VOrsuSMrS7fU9u/LrdD/579IMvsZH+ss=";
-   };
- 
--  cargoHash = "sha256-E4eqPTLTilqMdIJ9MHbMbu5zTpqEqNPPo3rMS+sA8uA=";
-+  cargoHash = "sha256-QM4K5TmWWRTcrovAvvEbXEraI4C0vMSJ68Z/6kHhOr8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Closed without merging.
