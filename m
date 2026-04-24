@@ -1,132 +1,94 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github: Bump cachix/install-nix-action from 31.10.4 to 31.10.5
-Date: Fri, 24 Apr 2026 11:23:16 +0000
-Message-ID: <513059.patch.416db884b333@nixpkgs.nixlore.dev>
-In-Reply-To: <513059@nixpkgs.nixlore.dev>
-References: <513059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github: Bump korthout/backport-action from 4.3.0 to 4.4.0
+Date: Fri, 24 Apr 2026 11:23:20 +0000
+Message-ID: <513060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513059/commits/416db884b333746dbdb7ab6f76c3e5e7a8060309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513060
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31.10.4 to 31.10.5.
-- [Release notes](https://github.com/cachix/install-nix-action/releases)
-- [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
-- [Commits](https://github.com/cachix/install-nix-action/compare/616559265b40713947b9c190a8ff4b507b5df49b...ab739621df7a23f52766f9ccc97f38da6b7af14f)
+Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 4.3.0 to 4.4.0.
+
+Release notes
+*Sourced from korthout/backport-action's releases <https://github.com/korthout/backport-action/releases>.*
+<blockquote>
+<h2>Backport-action v4.4.0</h2>
+<h2>What's Changed</h2>
+The new `add_reviewers` <https://github.com/korthout/backport-action#add_reviewers> and `add_team_reviewers` <https://github.com/korthout/backport-action#add_team_reviewers> inputs allow backport-action to request a review on the created backport pull request from the users and teams specified. These inputs can be used in simple setups where you want a particular user to always review, as well as in advanced setups where reviewers are determined in a separate workflow step. You can use these inputs in addition to any of the other reviewer inputs. Thanks for another great contribution `@​mvlassis` <https://github.com/mvlassis>!
+
+- feat: Add add_reviewers and add_team_reviewers inputs by `@​mvlassis` <https://github.com/mvlassis> in korthout/backport-action#588 <https://redirect.github.com/korthout/backport-action/pull/588>
+
+Backport-action no longer instructs users to force-push (with a lease) in the manual instructions for conflicts when using the `draft_commit_conflicts` option for the experimental `conflict_resolution` <https://github.com/korthout/backport-action/#conflict_resolution> input. When running these instructions locally, the cherry-pick would fail due to conflicts, and the force push could push back the branch to its base, effectively closing the PR. This was confusing and added to the manual effort needed. Instead, users should resolve conflicts locally and push changes only when they are ready. Thanks for the fix `@​ChrisKujawa` <https://github.com/ChrisKujawa>!
+
+- refactor: rm force push mentioning by `@​ChrisKujawa` <https://github.com/ChrisKujawa> in korthout/backport-action#594 <https://redirect.github.com/korthout/backport-action/pull/594>
+
+<h2>Updated dependencies</h2>
+
+- Update korthout/backport-action action to v4.3.0 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#583 <https://redirect.github.com/korthout/backport-action/pull/583>
+- Update dependency vitest to v4.1.1 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#584 <https://redirect.github.com/korthout/backport-action/pull/584>
+- Lock file maintenance by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#587 <https://redirect.github.com/korthout/backport-action/pull/587>
+- Update dependency vitest to v4.1.3 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#586 <https://redirect.github.com/korthout/backport-action/pull/586>
+- Update dependency esbuild to v0.28.0 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#589 <https://redirect.github.com/korthout/backport-action/pull/589>
+- Update dependency `@​types/node` to v24.12.2 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#590 <https://redirect.github.com/korthout/backport-action/pull/590>
+- Update dependency typescript to v6 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#585 <https://redirect.github.com/korthout/backport-action/pull/585>
+- Update dependency `@​actions/github` to v9.1.0 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#596 <https://redirect.github.com/korthout/backport-action/pull/596>
+- Update dependency vitest to v4.1.4 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#597 <https://redirect.github.com/korthout/backport-action/pull/597>
+- Update dependency prettier to v3.8.2 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#598 <https://redirect.github.com/korthout/backport-action/pull/598>
+- Lock file maintenance by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#601 <https://redirect.github.com/korthout/backport-action/pull/601>
+- Update actions/setup-node action to v6.4.0 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#602 <https://redirect.github.com/korthout/backport-action/pull/602>
+- Update dependency typescript to v6.0.3 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#600 <https://redirect.github.com/korthout/backport-action/pull/600>
+- Update dependency prettier to v3.8.3 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#599 <https://redirect.github.com/korthout/backport-action/pull/599>
+
+<h2>Maintenance changes</h2>
+
+- Add integration test suite with FakeGithub and real-git tests by `@​korthout` <https://github.com/korthout> in korthout/backport-action#592 <https://redirect.github.com/korthout/backport-action/pull/592>
+- fix: convert test helpers from execSync to async exec by `@​korthout` <https://github.com/korthout> in korthout/backport-action#595 <https://redirect.github.com/korthout/backport-action/pull/595>
+- ci: replace gha-find-replace with sed by `@​korthout` <https://github.com/korthout> in korthout/backport-action#603 <https://redirect.github.com/korthout/backport-action/pull/603>
+- Add merge queue support and Renovate automerge by `@​korthout` <https://github.com/korthout> in korthout/backport-action#604 <https://redirect.github.com/korthout/backport-action/pull/604>
+- Remove merge queue support by `@​korthout` <https://github.com/korthout> in korthout/backport-action#605 <https://redirect.github.com/korthout/backport-action/pull/605>
+
+<h2>New Contributors</h2>
+
+- `@​ChrisKujawa` <https://github.com/ChrisKujawa> made their first contribution in korthout/backport-action#594 <https://redirect.github.com/korthout/backport-action/pull/594>
+
+**Full Changelog**: https://github.com/korthout/backport-action/compare/v4.3.0...v4.4.0 <https://github.com/korthout/backport-action/compare/v4.3.0...v4.4.0>
+</blockquote>
+
+Commits
+
+- `ad30f01` <https://github.com/korthout/backport-action/commit/ad30f01dbe543be4a24431001c38f3617af8c745> dist: release 4.4.0
+- `8aca42f` <https://github.com/korthout/backport-action/commit/8aca42f8335bcafe707f9706788eb95f96d2f3da> Merge pull request #603 <https://redirect.github.com/korthout/backport-action/issues/603> from korthout/korthout-replace-unmaintained-dep
+- `ddc4af9` <https://github.com/korthout/backport-action/commit/ddc4af9709c9248053d70c6abdd1b7b18e9bfe3c> Merge pull request #605 <https://redirect.github.com/korthout/backport-action/issues/605> from korthout/korthout-remove-merge-queue-mentions
+- `5f68283` <https://github.com/korthout/backport-action/commit/5f682831911be5e929e11b35a5f15f9a1cfe4b40> Remove merge_group trigger from CI
+- `d66fa8b` <https://github.com/korthout/backport-action/commit/d66fa8be0b65058ffc29818588686a92e6e422ff> Remove merge queue references from CI.md
+- `5a2adb9` <https://github.com/korthout/backport-action/commit/5a2adb9588f961f5abc8760c0d31bdd44d1eebed> Merge pull request #604 <https://redirect.github.com/korthout/backport-action/issues/604> from korthout/korthout-merge-queue-support
+- `ecd9f91` <https://github.com/korthout/backport-action/commit/ecd9f9190bdd0b4e0d04ddb41f8c2980aa98be9c> Enable platformAutomerge for Renovate
+- `1dd801a` <https://github.com/korthout/backport-action/commit/1dd801a7b32f90c4f0b0394ad937a5b384c70f8c> Add CI design documentation
+- `69d066b` <https://github.com/korthout/backport-action/commit/69d066b01004d85f981469184f9d0b4ac3e98c68> ci: validate version inputs are semver
+- `96be5aa` <https://github.com/korthout/backport-action/commit/96be5aa30fe33ad809088fa19baa20ff6d7b2ab1> ci: verify version replacement in release workflow
+- Additional commits viewable in compare view <https://github.com/korthout/backport-action/compare/3c06f323a58619da1e8522229ebc8d5de2633e46...ad30f01dbe543be4a24431001c38f3617af8c745>
+
+[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=korthout/backport-action&package-manager=github_actions&previous-version=4.3.0&new-version=4.4.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
 
 ---
-updated-dependencies:
-- dependency-name: cachix/install-nix-action
-  dependency-version: 31.10.5
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
 
-Signed-off-by: dependabot[bot] <support@github.com>
+Dependabot commands and options
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
 ---
- .github/workflows/build.yml | 2 +-
- .github/workflows/check.yml | 2 +-
- .github/workflows/eval.yml  | 8 ++++----
- .github/workflows/lint.yml  | 6 +++---
- 4 files changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index dca724aa467a..591516bb93cf 100644
---- a/.github/workflows/build.yml
-+++ b/.github/workflows/build.yml
-@@ -62,7 +62,7 @@ jobs:
-           merged-as-untrusted-at: ${{ inputs.mergedSha }}
-           target-as-trusted-at: ${{ inputs.targetSha }}
- 
--      - uses: cachix/install-nix-action@616559265b40713947b9c190a8ff4b507b5df49b # v31.10.4
-+      - uses: cachix/install-nix-action@ab739621df7a23f52766f9ccc97f38da6b7af14f # v31.10.5
-         with:
-           # Sandbox is disabled on MacOS by default.
-           extra_nix_config: sandbox = true
-diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index bd640e5f530e..fa16aec65997 100644
---- a/.github/workflows/check.yml
-+++ b/.github/workflows/check.yml
-@@ -120,7 +120,7 @@ jobs:
-           merged-as-untrusted-at: ${{ inputs.mergedSha }}
-           target-as-trusted-at: ${{ inputs.targetSha }}
- 
--      - uses: cachix/install-nix-action@616559265b40713947b9c190a8ff4b507b5df49b # v31.10.4
-+      - uses: cachix/install-nix-action@ab739621df7a23f52766f9ccc97f38da6b7af14f # v31.10.5
- 
-       - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
-         continue-on-error: true
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 17fddddde51d..4939fa5ec329 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -132,7 +132,7 @@ jobs:
-             core.info(`Found pinned.json commit: ${ciPinBumpCommit}`)
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@616559265b40713947b9c190a8ff4b507b5df49b # v31.10.4
-+        uses: cachix/install-nix-action@ab739621df7a23f52766f9ccc97f38da6b7af14f # v31.10.5
- 
-       - name: Load supported versions
-         id: versions
-@@ -180,7 +180,7 @@ jobs:
-           target-as-trusted-at: ${{ inputs.targetSha }}
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@616559265b40713947b9c190a8ff4b507b5df49b # v31.10.4
-+        uses: cachix/install-nix-action@ab739621df7a23f52766f9ccc97f38da6b7af14f # v31.10.5
- 
-       - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
-         continue-on-error: true
-@@ -270,7 +270,7 @@ jobs:
-           merge-multiple: true
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@616559265b40713947b9c190a8ff4b507b5df49b # v31.10.4
-+        uses: cachix/install-nix-action@ab739621df7a23f52766f9ccc97f38da6b7af14f # v31.10.5
- 
-       - name: Combine all output paths and eval stats
-         run: |
-@@ -465,7 +465,7 @@ jobs:
-           merged-as-untrusted-at: ${{ inputs.mergedSha }}
- 
-       - name: Install Nix
--        uses: cachix/install-nix-action@616559265b40713947b9c190a8ff4b507b5df49b # v31.10.4
-+        uses: cachix/install-nix-action@ab739621df7a23f52766f9ccc97f38da6b7af14f # v31.10.5
- 
-       - name: Ensure flake outputs on all systems still evaluate
-         run: nix flake check --all-systems --no-build './nixpkgs/untrusted?shallow=1'
-diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
-index 43653e3c4b3b..536a4757026c 100644
---- a/.github/workflows/lint.yml
-+++ b/.github/workflows/lint.yml
-@@ -35,7 +35,7 @@ jobs:
-         with:
-           merged-as-untrusted-at: ${{ inputs.mergedSha }}
- 
--      - uses: cachix/install-nix-action@616559265b40713947b9c190a8ff4b507b5df49b # v31.10.4
-+      - uses: cachix/install-nix-action@ab739621df7a23f52766f9ccc97f38da6b7af14f # v31.10.5
- 
-       # TODO: Figure out how to best enable caching for the treefmt job. Cachix won't work well,
-       # because the cache would be invalidated on every commit - treefmt checks every file.
-@@ -70,7 +70,7 @@ jobs:
-         with:
-           merged-as-untrusted-at: ${{ inputs.mergedSha }}
- 
--      - uses: cachix/install-nix-action@616559265b40713947b9c190a8ff4b507b5df49b # v31.10.4
-+      - uses: cachix/install-nix-action@ab739621df7a23f52766f9ccc97f38da6b7af14f # v31.10.5
- 
-       - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
-         continue-on-error: true
-@@ -100,7 +100,7 @@ jobs:
-           merged-as-untrusted-at: ${{ inputs.mergedSha }}
-           target-as-trusted-at: ${{ inputs.targetSha }}
- 
--      - uses: cachix/install-nix-action@616559265b40713947b9c190a8ff4b507b5df49b # v31.10.4
-+      - uses: cachix/install-nix-action@ab739621df7a23f52766f9ccc97f38da6b7af14f # v31.10.5
- 
-       - uses: cachix/cachix-action@1eb2ef646ac0255473d23a5907ad7b04ce94065c # v17
-         continue-on-error: true
+GitHub: https://github.com/NixOS/nixpkgs/pull/513060
+base-commit: 8ed5b172d322934dc514507b7c9ab3ad16c4a6d7
