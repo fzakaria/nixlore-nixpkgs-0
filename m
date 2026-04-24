@@ -1,31 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: handle plugins without pname
-Date: Fri, 24 Apr 2026 09:07:12 +0000
-Message-ID: <512989.rc3136630780@nixpkgs.nixlore.dev>
-In-Reply-To: <512989.patch.c552f3dd37a5@nixpkgs.nixlore.dev>
-References: <512989@nixpkgs.nixlore.dev> <512989.patch.c552f3dd37a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sendspin-go: 1.5.0 -> 1.6.0
+Date: Fri, 24 Apr 2026 09:07:26 +0000
+Message-ID: <512732.r4169278404@nixpkgs.nixlore.dev>
+In-Reply-To: <512732@nixpkgs.nixlore.dev>
+References: <512732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512989#discussion_r3136630780
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512732#pullrequestreview-4169278404
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix b/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix
-> @@ -218,7 +218,9 @@ let
->              paths = allGrammars;
->            };
->  
-> -          allAndOptPluginNames = map (plugin: plugin.pname) (allPlugins ++ opt);
-> +          allAndOptPluginNames = lib.filter (name: name != null) (
-> +            map (plugin: plugin.pname or null) (allPlugins ++ opt)
-> +          );
+Approved.
 
-There is no real harm in keeping nulls inside the list, so this way we avoid another iteration, and the code is a bit simpler
+Change looks good to me.
 
-```suggestion
-          allAndOptPluginNames = allAndOptPluginNames = map (plugin: plugin.pname or null) (allPlugins ++ opt);
-```
-
-(I am fine with and without this suggestion)
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
