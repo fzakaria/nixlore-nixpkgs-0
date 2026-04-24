@@ -1,31 +1,50 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: update patches for tree-sitter 0.26 compatibility
-Date: Fri, 24 Apr 2026 16:24:19 +0000
-Message-ID: <513084.rc3139013288@nixpkgs.nixlore.dev>
-In-Reply-To: <513084.patch.b2d91e208ccc@nixpkgs.nixlore.dev>
-References: <513084@nixpkgs.nixlore.dev> <513084.patch.b2d91e208ccc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [25.11] zellij: 0.43.1 -> 0.44.1
+Date: Fri, 24 Apr 2026 16:24:55 +0000
+Message-ID: <513117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513084#discussion_r3139013288
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513117
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-> @@ -252,13 +252,10 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      pkg-config
-> -  ]
-> -  ++ lib.optionals (variant == "macport") [
->      texinfo
->    ]
->    ++ lib.optionals srcRepo [
->      autoreconfHook
-> -    texinfo
+See https://github.com/NixOS/nixpkgs/pull/512995#issuecomment-4313210993 for context.
 
-Analogously to autotools, texinfo is only needed when building from a source tree, but not when building release tarballs, since in the case of release tarballs, the precompiled .info files are already provided (much like the `configure` script is also provided in release tarballs, and hence autotools are not needed).
+I'm not sure if this is considered a breaking change (https://zellij.dev/news/remote-sessions-windows-cli/#forwards-compatibility, from a comment of the other PR).
 
-Unless I'm mistaken, this change would bring texinfo to the closure in any case, instead of just when building from a srcRepo.
+## Things done
 
-At any rate, this change seems out of the scope of this PR, right?
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513117
+base-commit: d24b3b0d40c4e2c14ed2c66b6d15d0dd94a99a95
