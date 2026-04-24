@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: packaging Hammerspoon source build
-Date: Fri, 24 Apr 2026 13:31:37 +0000
-Message-ID: <512622.c4313569388@nixpkgs.nixlore.dev>
-In-Reply-To: <512622@nixpkgs.nixlore.dev>
-References: <512622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfcpu: 0.11.1 -> 0.12.0
+Date: Fri, 24 Apr 2026 13:37:26 +0000
+Message-ID: <512659.c4313612434@nixpkgs.nixlore.dev>
+In-Reply-To: <512659@nixpkgs.nixlore.dev>
+References: <512659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512622#issuecomment-4313569388
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512659#issuecomment-4313612434
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because xcbuild has over 60k dependent packages that I really don't believe are correct (part of them just need the plutil/plistbuddy from another package), I'll try to clean that area up a bit. My current idea for testing is to create a fake xcbuild which just exits with an error for every command - if it doesn't get called during the build, it can be removed.
+@doronbehar, I've tested a handful of Gotenberg's API endpoints and found that Gotenberg 8.31.0 is partially incompatible with pdfcpu >= 0.12.0. It needs an upstream Gotenberg patch to switch `-mode`/`-pages`/`-upw`/... to `--mode`/`--pages`/`--upw`.
