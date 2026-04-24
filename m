@@ -1,28 +1,15 @@
-From: "0xgsvs" <0xgsvs@users.noreply.github.com>
+From: "typedrat" <typedrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] surfpool: init at 1.2.0
-Date: Fri, 24 Apr 2026 02:38:37 +0000
-Message-ID: <509048.rc3135140134@nixpkgs.nixlore.dev>
-In-Reply-To: <509048.rc3134187343@nixpkgs.nixlore.dev>
-References: <509048@nixpkgs.nixlore.dev> <509048.rc3134187343@nixpkgs.nixlore.dev>
+Subject: Re: qt6.qtwebengine: dependent apps hang on start with GBM warning on NVIDIA
+Date: Fri, 24 Apr 2026 04:01:26 +0000
+Message-ID: <508998.c4310505267@nixpkgs.nixlore.dev>
+In-Reply-To: <508998@nixpkgs.nixlore.dev>
+References: <508998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509048#discussion_r3135140134
-X-GitHub-Login: 0xgsvs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508998#issuecomment-4310505267
+X-GitHub-Login: typedrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/surfpool/package.nix b/pkgs/by-name/su/surfpool/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    hash = "sha256-PGCzlnu7YxueQ16uae2818I9vXWdMRFRGaFzg2DIIgo=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  cargoHash = "sha256-ephKNAJ9PtTz/EN9dGFn6LnIySU0g/GNz8Jg9JDKTSI=";
-> +
-> +  postPatch = ''
-> +    # instead of downloading the surfpool-web-ui at build time, we fetch it beforehand and use it
-
-done.
-Thanks for being patient.
+weirdly, on a 5090 running the open 595.58.03 drivers, `QTWEBENGINE_FORCE_USE_GBM=1` fixed it but `QTWEBENGINE_FORCE_USE_GBM=0` did not
