@@ -1,17 +1,25 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: beszel: Beszel Hub doesn't collect S.M.A.R.T. data
-Date: Fri, 24 Apr 2026 11:27:42 +0000
-Message-ID: <512864.c4312790230@nixpkgs.nixlore.dev>
-In-Reply-To: <512864@nixpkgs.nixlore.dev>
-References: <512864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] build-support/vm: fix fillDiskWith*
+Date: Fri, 24 Apr 2026 11:28:03 +0000
+Message-ID: <513033.rc3137372508@nixpkgs.nixlore.dev>
+In-Reply-To: <513033.rc3137258482@nixpkgs.nixlore.dev>
+References: <513033@nixpkgs.nixlore.dev> <513033.rc3137258482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512864#issuecomment-4312790230
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513033#discussion_r3137372508
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, it does work on my side. I'm also running 25.11. However, I do agree we should probably remove the `testing` tag.
+> diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+> @@ -749,7 +751,7 @@ let
+>              # (which have lots of circular dependencies) from barfing.
+>              echo "unpacking Debs..."
+>  
+> -            for deb in $debs; do
+> +            for deb in $debsInterspersed; do
+>                if test "$deb" != "|"; then
 
-https://github.com/user-attachments/assets/b9438ed2-ee66-4962-aeb9-509063a435b3
+Refactored the code a bit to avoid the trick and hopefully make things a bit more clear.
+But this does really lock in `__structuredAttrs = true;` - let me know if you want this.
