@@ -1,15 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yasr: fix build with gcc15
-Date: Fri, 24 Apr 2026 11:32:59 +0000
-Message-ID: <511186.r4170073232@nixpkgs.nixlore.dev>
-In-Reply-To: <511186@nixpkgs.nixlore.dev>
-References: <511186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firebird_3: 3.0.13 -> 3.0.14; firebird_4: 4.0.6 -> 4.0.7; firebird_5: init at 5.0.4
+Date: Fri, 24 Apr 2026 11:35:39 +0000
+Message-ID: <511515.c4312830543@nixpkgs.nixlore.dev>
+In-Reply-To: <511515@nixpkgs.nixlore.dev>
+References: <511515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511186#pullrequestreview-4170073232
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511515#issuecomment-4312830543
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some changes required to ensure that `eflite` isn't needed on path. Otherwise, looks good, and speech synthesis works well for me. With it requiring multiple backends, could possibly be configured with switches to add files to the path, can change as you see fit.
+Can we fully backport this to `25.11` or should we keep it there on version `4.0` and ony backport the individual updates to version `3.0` and `4.0`? I can't find anything breaking / not backwards compatible in the changelog for `5.0`.
