@@ -1,99 +1,129 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reposilite: move plugins to passthru
-Date: Fri, 24 Apr 2026 16:31:06 +0000
-Message-ID: <513119.patch.645230389e14@nixpkgs.nixlore.dev>
-In-Reply-To: <513119@nixpkgs.nixlore.dev>
-References: <513119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xr-chaperone: init at 0-unstable-2026-05-20
+Date: Fri, 24 Apr 2026 16:39:02 +0000
+Message-ID: <513111.c4314779738@nixpkgs.nixlore.dev>
+In-Reply-To: <513111@nixpkgs.nixlore.dev>
+References: <513111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513119/commits/645230389e1460894cd3c3ae1168a46e786fabad
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513111#issuecomment-4314779738
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This refactors the `reposilitePlugins` scope out of the global `pkgs`
-namespace and into `reposilite.passthru.plugins`.
+## `nixpkgs-review` result
 
-- Wraps passthru plugins in `recurseIntoAttrs` for discoverability
-- Updates the NixOS module examples and integration tests
-- Adds a backward compatibility alias in `aliases.nix`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 513111`
+Commit: [`ffb41094fa908de418bbcd0482a85060d7e862a9`](https://github.com/NixOS/nixpkgs/commit/ffb41094fa908de418bbcd0482a85060d7e862a9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffb41094fa908de418bbcd0482a85060d7e862a9..pull/513111/head))
+Merge: [`730d8f2ed1566e915b30a905f0b85f4c6d54be56`](https://github.com/NixOS/nixpkgs/commit/730d8f2ed1566e915b30a905f0b85f4c6d54be56)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/24899457080
+
 ---
- nixos/modules/services/web-apps/reposilite.nix | 2 +-
- nixos/tests/reposilite.nix                     | 2 +-
- pkgs/by-name/re/reposilite/package.nix         | 2 ++
- pkgs/top-level/aliases.nix                     | 1 +
- pkgs/top-level/all-packages.nix                | 2 --
- 5 files changed, 5 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/web-apps/reposilite.nix b/nixos/modules/services/web-apps/reposilite.nix
-index d26034fc90ac..785d7be1e094 100644
---- a/nixos/modules/services/web-apps/reposilite.nix
-+++ b/nixos/modules/services/web-apps/reposilite.nix
-@@ -272,7 +272,7 @@ in
-         List of plugins to add to Reposilite.
-       '';
-       default = [ ];
--      example = "with reposilitePlugins; [ checksum groovy ]";
-+      example = "with pkgs.reposilite.plugins; [ checksum groovy ]";
-     };
- 
-     database = lib.mkOption {
-diff --git a/nixos/tests/reposilite.nix b/nixos/tests/reposilite.nix
-index f66a95b47a1d..2615e0a379ec 100644
---- a/nixos/tests/reposilite.nix
-+++ b/nixos/tests/reposilite.nix
-@@ -20,7 +20,7 @@
- 
-           reposilite = {
-             enable = true;
--            plugins = with pkgs.reposilitePlugins; [
-+            plugins = with pkgs.reposilite.plugins; [
-               checksum
-               groovy
-             ];
-diff --git a/pkgs/by-name/re/reposilite/package.nix b/pkgs/by-name/re/reposilite/package.nix
-index 46de85e51b36..5ff3d262b9e1 100644
---- a/pkgs/by-name/re/reposilite/package.nix
-+++ b/pkgs/by-name/re/reposilite/package.nix
-@@ -6,6 +6,7 @@
-   linkFarm,
-   makeWrapper,
-   nixosTests,
-+  callPackage,
-   plugins ? [ ],
- }:
- let
-@@ -45,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru = {
-     tests = nixosTests.reposilite;
-     updateScript = ./update.sh;
-+    plugins = lib.recurseIntoAttrs (callPackage ./plugins.nix { });
-   };
- 
-   meta = {
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 71ee1c23243e..cb93fe398d33 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1760,6 +1760,7 @@ mapAliases {
-   redshift-plasma-applet = throw "'redshift-plasma-applet' has been removed as it is obsolete and lacks maintenance upstream."; # Added 2025-11-09
-   reiserfsprogs = throw "'reiserfsprogs' has been removed as ReiserFS has not been actively maintained for many years."; # Added 2025-11-13
-   remotebox = throw "remotebox has been removed because it was unmaintained and broken for a long time"; # Added 2025-09-11
-+  reposilitePlugins = reposilite.plugins; # Added 2026-04-24
-   resp-app = throw "'resp-app' has been replaced by 'redisinsight'"; # Added 2025-12-17
-   responsively-app = throw "'responsively-app' has been removed due to lack of maintenance upstream."; # Added 2025-06-25
-   retroarchBare = throw "'retroarchBare' has been renamed to/replaced by 'retroarch-bare'"; # Converted to throw 2025-10-27
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ca575294d8bc..5aec2c9c7dad 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7277,8 +7277,6 @@ with pkgs;
-     useQt6 = true;
-   };
- 
--  reposilitePlugins = recurseIntoAttrs (callPackage ../by-name/re/reposilite/plugins.nix { });
--
-   rocksdb_9_10 = rocksdb.overrideAttrs rec {
-     pname = "rocksdb";
-     version = "9.10.0";
+  :white_check_mark: 1 package built:
+
+- xr-chaperone
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- xr-chaperone
+
+---
+
+Error logs: `aarch64-linux`
+
+xr-chaperone
+<pre>
+error[E0308]: mismatched types
+   --&gt; src/xr_session.rs:68:17
+    |
+ 66 |             xr_instance.create_vulkan_device(
+    |                         -------------------- arguments to this method are incorrect
+ 67 |                 system_id,
+ 68 |                 instance_addr,
+    |                 ^^^^^^^^^^^^^ expected `u8`, found `i8`
+    |
+    = note: expected fn pointer `unsafe extern &quot;system&quot; fn(_, *const u8) -&gt; std::option::Option&lt;_&gt;`
+               found fn pointer `unsafe extern &quot;system&quot; fn(_, *const i8) -&gt; std::option::Option&lt;_&gt;`
+note: method defined here
+   --&gt; /build/xr-chaperone-0-unstable-2026-03-16-vendor/source-registry-0/openxr-0.21.1/src/instance.rs:344:19
+    |
+344 |     pub unsafe fn create_vulkan_device(
+    |                   ^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `xr-chaperone` (bin &quot;xr-chaperone&quot;) due to 2 previous errors</pre>
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- xr-chaperone
+
+---
+
+Error logs: `x86_64-darwin`
+
+xr-chaperone
+<pre>103 |     use libc::Elf64_Addr as ElfAddr;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `Elf64_Addr` in the root
+
+   Compiling tracing-subscriber v0.3.22
+error[E0425]: cannot find function `dlinfo` in crate `libc`
+   --&gt; /nix/build/nix-12213-3422198853/xr-chaperone-0-unstable-2026-03-16-vendor/source-registry-0/libmonado-1.6.0/src/lib.rs:116:9
+    |
+116 |         libc::dlinfo(
+    |               ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `RTLD_DI_LINKMAP` in crate `libc`
+   --&gt; /nix/build/nix-12213-3422198853/xr-chaperone-0-unstable-2026-03-16-vendor/source-registry-0/libmonado-1.6.0/src/lib.rs:118:10
+    |
+118 |             libc::RTLD_DI_LINKMAP,
+    |                   ^^^^^^^^^^^^^^^ not found in `libc`
+
+Some errors have detailed explanations: E0425, E0432.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `libmonado` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- xr-chaperone
+
+---
+
+Error logs: `aarch64-darwin`
+
+xr-chaperone
+<pre>    |
+103 |     use libc::Elf64_Addr as ElfAddr;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ no `Elf64_Addr` in the root
+
+error[E0425]: cannot find function `dlinfo` in crate `libc`
+   --&gt; /nix/build/nix-8098-3596483442/xr-chaperone-0-unstable-2026-03-16-vendor/source-registry-0/libmonado-1.6.0/src/lib.rs:116:9
+    |
+116 |         libc::dlinfo(
+    |               ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `RTLD_DI_LINKMAP` in crate `libc`
+   --&gt; /nix/build/nix-8098-3596483442/xr-chaperone-0-unstable-2026-03-16-vendor/source-registry-0/libmonado-1.6.0/src/lib.rs:118:10
+    |
+118 |             libc::RTLD_DI_LINKMAP,
+    |                   ^^^^^^^^^^^^^^^ not found in `libc`
+
+Some errors have detailed explanations: E0425, E0432.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `libmonado` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...</pre>
