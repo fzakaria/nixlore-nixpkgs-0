@@ -1,15 +1,25 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: update radicle domains
-Date: Fri, 24 Apr 2026 12:41:30 +0000
-Message-ID: <512757.merged.1777034490@nixpkgs.nixlore.dev>
-In-Reply-To: <512757@nixpkgs.nixlore.dev>
-References: <512757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: handle plugins without pname
+Date: Fri, 24 Apr 2026 12:44:20 +0000
+Message-ID: <512989.rc3137754373@nixpkgs.nixlore.dev>
+In-Reply-To: <512989.rc3136630780@nixpkgs.nixlore.dev>
+References: <512989@nixpkgs.nixlore.dev> <512989.rc3136630780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512757
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512989#discussion_r3137754373
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edf6cc662e34e43c21c557c19160713ad69f3ad7.
+> diff --git a/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix b/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix
+> @@ -218,7 +218,9 @@ let
+>              paths = allGrammars;
+>            };
+>  
+> -          allAndOptPluginNames = map (plugin: plugin.pname) (allPlugins ++ opt);
+> +          allAndOptPluginNames = lib.filter (name: name != null) (
+> +            map (plugin: plugin.pname or null) (allPlugins ++ opt)
+> +          );
+
+yeah, i agree. i'll keep it simple just to avoid regressing something else.
