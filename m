@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: powershell: crash on `sudo pwsh`, "Couldn't find a valid ICU package installed on the system"
-Date: Fri, 24 Apr 2026 22:27:52 +0000
-Message-ID: <510681.c4316777469@nixpkgs.nixlore.dev>
-In-Reply-To: <510681@nixpkgs.nixlore.dev>
-References: <510681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] radare2: 6.1.2 -> 6.1.4 , add updateScript, versionCheckHook
+Date: Fri, 24 Apr 2026 23:55:17 +0000
+Message-ID: <511014.merged.1777074917@nixpkgs.nixlore.dev>
+In-Reply-To: <511014@nixpkgs.nixlore.dev>
+References: <511014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510681#issuecomment-4316777469
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511014
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be simpler to use `wrapProgram $out/share/powershell/pwsh` (which implicitly moves `pwsh` to `.pwsh-wrapped`), then do `cp $out/share/powershell/pwsh $out/bin/`. But your fix looks good already. Would you like to create a PR?
-
-For 1, yes, removing `--set TERM` (or using `--set-default`) should not be a problem. For 2 and 3, I'm not sure either; it might be better to do them in a module.
+Merged into master as 08cfca36f4cf1b4f43fb7e0cae112da1940716f0.
