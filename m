@@ -1,74 +1,47 @@
 From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] electron-chromedriver_40: 40.8.5 -> 40.9.2
-Date: Fri, 24 Apr 2026 06:37:00 +0000
-Message-ID: <513007.patch.4dbeed124a2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] electron_41-bin: 41.2.0 -> 41.3.0
+Date: Fri, 24 Apr 2026 06:37:01 +0000
+Message-ID: <513007.patch.f5a7e736ff50@nixpkgs.nixlore.dev>
 In-Reply-To: <513007@nixpkgs.nixlore.dev>
 References: <513007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513007/commits/4dbeed124a2c3a10d4f844aa9f926962d7413832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513007/commits/f5a7e736ff50ca6f129911957c68be790525fa13
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v40.9.2
-- Diff: https://github.com/electron/electron/compare/refs/tags/v40.8.5...v40.9.2
-- Fixes CVE-2026-6296
-- Fixes CVE-2026-6297
-- Fixes CVE-2026-6298
-- Fixes CVE-2026-6299
-- Fixes CVE-2026-6300
-- Fixes CVE-2026-6301
-- Fixes CVE-2026-6302
-- Fixes CVE-2026-6303
-- Fixes CVE-2026-6304
-- Fixes CVE-2026-6305
-- Fixes CVE-2026-6306
-- Fixes CVE-2026-6307
-- Fixes CVE-2026-6308
-- Fixes CVE-2026-6309
-- Fixes CVE-2026-6311
-- Fixes CVE-2026-6313
-- Fixes CVE-2026-6314
-- Fixes CVE-2026-6316
-- Fixes CVE-2026-6318
-- Fixes CVE-2026-6358
-- Fixes CVE-2026-6359
-- Fixes CVE-2026-6360
-- Fixes CVE-2026-6361
-- Fixes CVE-2026-6362
-- Fixes CVE-2026-6363
-- Fixes CVE-2026-6364
+- Changelog: https://github.com/electron/electron/releases/tag/v41.3.0
+- Diff: https://github.com/electron/electron/compare/refs/tags/v41.2.0...v41.3.0
 
-(cherry picked from commit d7c2e8759fe26c3bc5abb4cffd43f85ad17e095e)
+(cherry picked from commit 34b9596a5933b689a5addb5630fcc753c589945c)
 ---
- .../tools/electron/chromedriver/info.json          | 14 +++++++-------
+ pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index afc6d387ce31..439937065b7b 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -34,14 +34,14 @@
-     },
-     "40": {
-         "hashes": {
--            "aarch64-darwin": "60a199b111b7cb032f6400371064cfa75457c13fd1699aa25dae2ca780e10b63",
--            "aarch64-linux": "6dec383c6f0779daffdd7b8e106d7a4261bc798acf7c250195a98de79f0e92d5",
--            "armv7l-linux": "57304ae9d455ba9be1fc079138ccaa1c4f168dece10aec970477beea7b92270f",
--            "headers": "1jrcg0yqbi7xxlk7hanqbxvj2p4d7r2dqikbbawqvb7iakw4m5iv",
--            "x86_64-darwin": "6e774f3ae2d69accc3745e09f39fce6dc18d7cbe63e2698dfb7f36a2881b2f05",
--            "x86_64-linux": "804d1cd1c20c44691e071a2f9a25e42cfd28f4ccfd4368552072e37ad18ad807"
-+            "aarch64-darwin": "ceb0feda64be263d6bfa0173c25959315e127d8f5bcd6d6189b1bcef5b356528",
-+            "aarch64-linux": "8c488eb7691bbaa8c5c9868db92339f768a739ac2de127561df2f45bcdc09107",
-+            "armv7l-linux": "a3115eb15d6bc34b9fca833b8e573ed967aa5fe11e2b37ceec6ba6a2d3eb28e4",
-+            "headers": "0j9mqglwcp1rgcwm33qhlb4bydfjmy1si5f9z42kh7y6diz3361p",
-+            "x86_64-darwin": "525a0bb96790542274f6cbd13d5fba81e4f5a6e7f6f488e351eb64ae7fcd391a",
-+            "x86_64-linux": "3704387a4f3073d2dfa03c6cfce7dca6d78f3ee0b7f600f9eb3eeacf54c18432"
-         },
--        "version": "40.8.5"
-+        "version": "40.9.2"
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index 19134cf2efa4..b395427f75ef 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -45,13 +45,13 @@
      },
      "41": {
          "hashes": {
+-            "aarch64-darwin": "e018684f96c873415fbea4713fc7db96b6d1e2bd3db4513e2b8c1887ec83a719",
+-            "aarch64-linux": "f8983c877df8f2b93c76d35e45af9df82c9eb5f294b183f8fe5930e5155fdc4e",
+-            "armv7l-linux": "71e8db75ab19d3c403c5476fdec120bbd19750b0c4cbe9086ff729e0e0c712c4",
+-            "headers": "0620qjyndlq9kg9ypr9l7l97bd6z5fxx5sa2am0nh7z4cxvx5rz7",
+-            "x86_64-darwin": "fb3750bcfccc0146065708bf065288252da02489d51414a6d5b77d04f94a3f2a",
+-            "x86_64-linux": "fb0b31f5bb2b248d571c08ab57437c08a69b57f63ccdf9e55d6692b6132848d4"
++            "aarch64-darwin": "7a98f47f4c4f49399d3a838e9150b8828d2f5bf8aa7db769657ae82fab21f9d0",
++            "aarch64-linux": "c2bc73bf42630cf233fc9701d1cabb1edc0c367f47c8c967d9263cf90585e37a",
++            "armv7l-linux": "f116698dae5a68d9e9d650d97bcae6ef0ac6457d03e86b422f47ed4d79275d7c",
++            "headers": "1w8rdbjanqkl1237ppcgrkwdng93gniv3mqfxqikv0rpsg2d7gi7",
++            "x86_64-darwin": "9d0accc2157df3eb3a15c79f27a9dd763099d96aa286041cc1ba9a3ce6aed737",
++            "x86_64-linux": "b20e03cf174f8e56e235127d784dff8161ef4bb9c6bbc3d9383130225eb1e2a2"
+         },
+-        "version": "41.2.0"
++        "version": "41.3.0"
+     }
+ }
