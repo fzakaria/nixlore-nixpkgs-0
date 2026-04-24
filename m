@@ -1,72 +1,87 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tlsrpt: add organization name to sender address
-Date: Fri, 24 Apr 2026 08:12:41 +0000
-Message-ID: <513018.patch.00cd69e6e94d@nixpkgs.nixlore.dev>
-In-Reply-To: <513018@nixpkgs.nixlore.dev>
-References: <513018@nixpkgs.nixlore.dev>
+Subject: Build failure: direnv
+Date: Fri, 24 Apr 2026 08:16:59 +0000
+Message-ID: <513019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513018/commits/00cd69e6e94d512233941240bd36982c8f672cff
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513019
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/mail/tlsrpt.nix              |  4 ++--
- pkgs/by-name/tl/tlsrpt-reporter/package.nix         |  2 ++
- .../tl/tlsrpt-reporter/update_from_header.patch     | 13 +++++++++++++
- 3 files changed, 17 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/tl/tlsrpt-reporter/update_from_header.patch
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/mail/tlsrpt.nix b/nixos/modules/services/mail/tlsrpt.nix
-index 76ba800ee6c3..bf9dbbb1eba2 100644
---- a/nixos/modules/services/mail/tlsrpt.nix
-+++ b/nixos/modules/services/mail/tlsrpt.nix
-@@ -244,12 +244,12 @@ in
-               type = with types; nullOr str;
-               default =
-                 if config.services.postfix.enable && config.services.postfix.setSendmail then
--                  "/run/wrappers/bin/sendmail -i -t -f ${cfg.reportd.settings.sender_address}"
-+                  "/run/wrappers/bin/sendmail -i -t -r '${cfg.reportd.settings.sender_address}'"
-                 else
-                   null;
-               defaultText = lib.literalExpression ''
-                 if config.services.postfix.enable && config.services.postfix.setSendmail then
--                  "/run/wrappers/bin/sendmail -i -t -f $${cfg.reportd.settings.sender_address}"
-+                  "/run/wrappers/bin/sendmail -i -t -r '$${cfg.reportd.settings.sender_address}'"
-                 else
-                   null
-               '';
-diff --git a/pkgs/by-name/tl/tlsrpt-reporter/package.nix b/pkgs/by-name/tl/tlsrpt-reporter/package.nix
-index ad67d0e61a70..4d28337b20ee 100644
---- a/pkgs/by-name/tl/tlsrpt-reporter/package.nix
-+++ b/pkgs/by-name/tl/tlsrpt-reporter/package.nix
-@@ -34,6 +34,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     })
-     # https://github.com/sys4/tlsrpt-reporter/pull/48
-     ./logging.patch
-+    # Update 'From' header
-+    ./update_from_header.patch
-   ];
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/tl/tlsrpt-reporter/update_from_header.patch b/pkgs/by-name/tl/tlsrpt-reporter/update_from_header.patch
-new file mode 100644
-index 000000000000..971a3a7e0da3
---- /dev/null
-+++ b/pkgs/by-name/tl/tlsrpt-reporter/update_from_header.patch
-@@ -0,0 +1,13 @@
-+diff --git a/tlsrpt_reporter/tlsrpt.py b/tlsrpt_reporter/tlsrpt.py
-+index b438650..dbcfaf2 100644
-+--- a/tlsrpt_reporter/tlsrpt.py
-++++ b/tlsrpt_reporter/tlsrpt.py
-+@@ -1226,7 +1226,7 @@ class TLSRPTReportd(VersionedSQLite):
-+         # Call send script
-+         msg = EmailReport()
-+         msg['Subject'] = self.create_email_subject(dom, self.report_id(day, uniqid, dom))
-+-        msg['From'] = self.cfg.sender_address
-++        msg['From'] = f'"{self.cfg.organization_name}" <{self.cfg.sender_address}>'
-+         msg['To'] = dest
-+         msg.add_header("Message-ID", email.utils.make_msgid(domain=msg["From"].groups[0].addresses[0].domain))
-+         msg.add_header("TLS-Report-Domain", dom)
+- Unstable (26.05)
+
+### Steps to reproduce
+
+Run `nix build nixpkgs/nixpkgs-unstable#direnv` on aarch64-darwin.
+
+### Can Hydra reproduce this build failure?
+
+The last build job was manually cancelled.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/326968804
+
+### Relevant log output
+
+```console
+## Testing watch-dir ##
+No watches by default
+direnv: loading /nix/var/nix/builds/nix-21232-891535562/source/test/scenarios/watch-dir/.envrc
+After eval, watches have changed
+direnv: unloading
+zsh ./test/direnv-test.zsh
+```
+
+### Additional context
+
+Building current nixpkgs-unstable locally goes a bit further to:
+```
+## Testing watch-dir ##
+No watches by default
+direnv: loading /nix/var/nix/b/6f7pa7bm3pvzq2fawspxagiacj/source/test/scenarios/watch-dir/.envrc
+After eval, watches have changed
+direnv: unloading
+zsh ./test/direnv-test.zsh
+direnv: loading /nix/var/nix/b/6f7pa7bm3pvzq2fawspxagiacj/source/test/.envrc
+## Testing base ##
+Setting up
+direnv: loading /nix/var/nix/b/6f7pa7bm3pvzq2fawspxagiacj/source/test/scenarios/base/.envrc
+direnv: export +HELLO
+```
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.3.0, macOS 26.3`
+ - multi-user?: `yes`
+ - sandbox: `no`
+
+### Notify maintainers
+
+@zimbatm 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/513019
