@@ -1,45 +1,37 @@
-From: "Luna Simons" <luna@bddvlpr.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] nghttp2: 1.67.1 -> 1.68.1
-Date: Fri, 24 Apr 2026 21:33:55 +0000
-Message-ID: <513189.patch.d9aedfa58cde@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] dash: 0.5.13.1 -> 0.5.13.2
+Date: Fri, 24 Apr 2026 21:33:56 +0000
+Message-ID: <513189.patch.0886c155087a@nixpkgs.nixlore.dev>
 In-Reply-To: <513189@nixpkgs.nixlore.dev>
 References: <513189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/d9aedfa58cde4be0ca3f4affcfc654d069ba337d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/0886c155087aa8dfbe7ebd596f010a83d4ac31c7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e881fb4d865e41071a39310cd9bb9822e6b0574e)
+(cherry picked from commit 805e277b0b0addc9b3d04a185932a799f694448a)
 ---
- pkgs/by-name/ng/nghttp2/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/da/dash/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ng/nghttp2/package.nix b/pkgs/by-name/ng/nghttp2/package.nix
-index a3a62ffa0e5c..d82a8bc6ce4b 100644
---- a/pkgs/by-name/ng/nghttp2/package.nix
-+++ b/pkgs/by-name/ng/nghttp2/package.nix
-@@ -22,7 +22,6 @@
-   jemalloc,
-   enablePython ? false,
-   python3,
--  ncurses,
+diff --git a/pkgs/by-name/da/dash/package.nix b/pkgs/by-name/da/dash/package.nix
+index 030968dbc904..6235e5193f8a 100644
+--- a/pkgs/by-name/da/dash/package.nix
++++ b/pkgs/by-name/da/dash/package.nix
+@@ -15,11 +15,11 @@
  
-   # Unit tests ; we have to set TZDIR, which is a GNUism.
-   enableTests ? stdenv.hostPlatform.isGnu,
-@@ -45,11 +44,11 @@ assert enableJemalloc -> enableApp;
- 
- stdenv.mkDerivation rec {
-   pname = "nghttp2";
--  version = "1.67.1";
-+  version = "1.68.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dash";
+-  version = "0.5.13.1";
++  version = "0.5.13.2";
  
    src = fetchurl {
-     url = "https://github.com/nghttp2/nghttp2/releases/download/v${version}/nghttp2-${version}.tar.bz2";
--    hash = "sha256-37cg1CQ6eVBYn6JjI3i+te6a1ELpS3lLO44soowdfio=";
-+    hash = "sha256-t2G1PLZJFmV+qEQ3lz1Qj9Z16Wuy/rlZOh5D0ZWavpU=";
+     url = "http://gondor.apana.org.au/~herbert/dash/files/dash-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-2ScbzgnBJ9mGbiXAEVgt3HWrmIlYoEvE2FU6O48w43A=";
++    hash = "sha256-5xNoJrHu1s4xk+iv+i9wsbK5Fo3ZH/p9209G6eYgVP4=";
    };
  
-   outputs = [
+   strictDeps = true;
