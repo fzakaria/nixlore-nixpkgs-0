@@ -1,15 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmapshack: 1.20.1 -> 1.20.2
-Date: Fri, 24 Apr 2026 14:23:50 +0000
-Message-ID: <513092.merged.1777040630@nixpkgs.nixlore.dev>
-In-Reply-To: <513092@nixpkgs.nixlore.dev>
-References: <513092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: 0.52.0 -> 0.52.1
+Date: Fri, 24 Apr 2026 14:24:48 +0000
+Message-ID: <513076.r4171205644@nixpkgs.nixlore.dev>
+In-Reply-To: <513076@nixpkgs.nixlore.dev>
+References: <513076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513092
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513076#pullrequestreview-4171205644
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d59886b0ec512de9f34ee083dec91d6162b581e2.
+Approved.
+
+diff: https://github.com/GitoxideLabs/gitoxide/compare/v0.52.0...v0.52.1
+Did the usually testing, this and that. LGTM.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
