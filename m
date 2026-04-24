@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fosrl-newt: mark broken for Darwin; fosrl-{newt,olm}: enable __structuredAttrs
-Date: Fri, 24 Apr 2026 12:35:45 +0000
-Message-ID: <509882.rc3137707663@nixpkgs.nixlore.dev>
-In-Reply-To: <509882.patch.cc32c4c44bfc@nixpkgs.nixlore.dev>
-References: <509882@nixpkgs.nixlore.dev> <509882.patch.cc32c4c44bfc@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2026 12:50:25 +0000
+Message-ID: <509882.rc3137786621@nixpkgs.nixlore.dev>
+In-Reply-To: <509882.rc3137707663@nixpkgs.nixlore.dev>
+References: <509882@nixpkgs.nixlore.dev> <509882.rc3137707663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509882#discussion_r3137707663
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509882#discussion_r3137786621
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,11 +22,4 @@ Content-Transfer-Encoding: 8bit
 >    meta = {
 >      description = "Tunneling client for Pangolin";
 
-Looks like it fails on `master` too on Darwin (both aarch64 and x86_64).  And `__darwinAllowLocalNetworking` doesn't fix it.
-
-Mind marking it broken in a separate commit? (You'll need to take stdenv as an argument too.) Alternatively, if someone can verify that it works once the tests are disabled on Darwin, just disabling the tests would be better, I think.
-
-```suggestion
-    broken = stdenv.hostPlatform.isDarwin;
-    description = "Tunneling client for Pangolin";
-```
+Done. I'll need to see about how to test this on Darwin... If anyone reading this uses the pangolin stack from there, let me know!
