@@ -1,48 +1,60 @@
-From: "andrew-myer" <andrew-myer@users.noreply.github.com>
+From: "andrew-myer" <andrewmyerhb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grype: 0.108.0 -> 0.111.1
-Date: Fri, 24 Apr 2026 17:52:56 +0000
-Message-ID: <513130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grype: 0.108.0 -> 0.111.1
+Date: Fri, 24 Apr 2026 17:52:57 +0000
+Message-ID: <513130.patch.4502624990c1@nixpkgs.nixlore.dev>
+In-Reply-To: <513130@nixpkgs.nixlore.dev>
+References: <513130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513130/commits/4502624990c174632a5e729f0f424fc39ee4943c
 X-GitHub-Login: andrew-myer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `zstd` to`nativeCheckInputs` to fix https://nixpkgs-update-logs.nix-community.org/grype/2026-04-16.log
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513130
-base-commit: 7cbec3af13cd63a377e9fe7ae21aeede123cd942
+ pkgs/by-name/gr/grype/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gr/grype/package.nix b/pkgs/by-name/gr/grype/package.nix
+index edc23c41fe0c..c092dec70478 100644
+--- a/pkgs/by-name/gr/grype/package.nix
++++ b/pkgs/by-name/gr/grype/package.nix
+@@ -7,17 +7,18 @@
+   installShellFiles,
+   openssl,
+   net-tools,
++  zstd,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "grype";
+-  version = "0.108.0";
++  version = "0.111.1";
+ 
+   src = fetchFromGitHub {
+     owner = "anchore";
+     repo = "grype";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5TYQKLVl3iM1Litp86n0aAaj3p2yKA1fbJ6bduIjfp8=";
++    hash = "sha256-eAiExxvLFkHsmslfhhbQG0ogaSMF9eOeCq0u2wUimp0=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -32,7 +33,7 @@ buildGoModule (finalAttrs: {
+ 
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-8LVpcSjWdGwYv8CMuMZyaHC9+wMJNPDSNV6a8VsmA0M=";
++  vendorHash = "sha256-rsdZt+xKjIJpWS5pYx8A+ryY1D2WIKquKjsQBkxToUQ=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -40,6 +41,7 @@ buildGoModule (finalAttrs: {
+     git
+     openssl
+     net-tools
++    zstd
+   ];
+ 
+   subPackages = [ "cmd/grype" ];
