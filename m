@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.cryptography: 46.0.7 -> 47.0.0
-Date: Fri, 24 Apr 2026 22:42:45 +0000
-Message-ID: <513205.reopened.1777070565@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2026 22:43:08 +0000
+Message-ID: <513205.closed.1777070588@nixpkgs.nixlore.dev>
 In-Reply-To: <513205@nixpkgs.nixlore.dev>
 References: <513205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513205
-X-GitHub-Login: mdaniels5757
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
