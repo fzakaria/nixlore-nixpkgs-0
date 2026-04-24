@@ -1,17 +1,17 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: beszel: Beszel Hub doesn't collect S.M.A.R.T. data
-Date: Fri, 24 Apr 2026 20:42:01 +0000
-Message-ID: <512864.c4316236041@nixpkgs.nixlore.dev>
-In-Reply-To: <512864@nixpkgs.nixlore.dev>
-References: <512864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-pages: 6.17 -> 6.18
+Date: Fri, 24 Apr 2026 20:43:31 +0000
+Message-ID: <512562.r4173291360@nixpkgs.nixlore.dev>
+In-Reply-To: <512562@nixpkgs.nixlore.dev>
+References: <512562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512864#issuecomment-4316236041
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512562#pullrequestreview-4173291360
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, I do agree we should probably remove the `testing` tag.
+Approved.
 
-With all these recent issues, I will go ahead and try to make a PR which should fix the most obvious one. I could take out the `testing` tag.
+Reviewed-by: trofi <trofi@users.noreply.github.com>
