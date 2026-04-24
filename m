@@ -1,17 +1,64 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] frama-c: 31.0 -> 32.1
-Date: Fri, 24 Apr 2026 08:29:25 +0000
-Message-ID: <512924.c4311755115@nixpkgs.nixlore.dev>
-In-Reply-To: <512924@nixpkgs.nixlore.dev>
-References: <512924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins: add misc plugin requests
+Date: Fri, 24 Apr 2026 08:30:05 +0000
+Message-ID: <512969.c4311758629@nixpkgs.nixlore.dev>
+In-Reply-To: <512969@nixpkgs.nixlore.dev>
+References: <512969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512924#issuecomment-4311755115
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512969#issuecomment-4311758629
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, I added an alias in [‎pkgs/top-level/aliases.nix](https://github.com/NixOS/nixpkgs/pull/512924/changes#diff-29ed0f5fda84c91253503c1664d60a194a324e29518d472adf846f30b8db52e3)
+## `nixpkgs-review` result
 
-Sorry, I did not look at the changes when I wrote the message, yes, that's exactly what I had in mind.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512969 --package vimPlugins.nvim-justice --package vimPlugins.just-nvim --package vimPlugins.nvim-sioyek-highlights --package vimPlugins.codex-nvim --package vimPlugins.neotab-nvim`
+Commit: `3be06844b998ed7612e1ad0d124999990eb4c521`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- vimPlugins.codex-nvim
+- vimPlugins.just-nvim
+- vimPlugins.neotab-nvim
+- vimPlugins.nvim-justice
+- vimPlugins.nvim-sioyek-highlights
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- vimPlugins.codex-nvim
+- vimPlugins.just-nvim
+- vimPlugins.neotab-nvim
+- vimPlugins.nvim-justice
+- vimPlugins.nvim-sioyek-highlights
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- vimPlugins.codex-nvim
+- vimPlugins.just-nvim
+- vimPlugins.neotab-nvim
+- vimPlugins.nvim-justice
+- vimPlugins.nvim-sioyek-highlights
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- vimPlugins.codex-nvim
+- vimPlugins.just-nvim
+- vimPlugins.neotab-nvim
+- vimPlugins.nvim-justice
+- vimPlugins.nvim-sioyek-highlights
