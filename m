@@ -1,19 +1,15 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stc-cli: 1.5.4 -> 1.5.5
-Date: Fri, 24 Apr 2026 10:44:32 +0000
-Message-ID: <512870.r4169855540@nixpkgs.nixlore.dev>
-In-Reply-To: <512870@nixpkgs.nixlore.dev>
-References: <512870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapraid: 14.3 -> 14.4
+Date: Fri, 24 Apr 2026 10:47:34 +0000
+Message-ID: <512966.merged.1777027654@nixpkgs.nixlore.dev>
+In-Reply-To: <512966@nixpkgs.nixlore.dev>
+References: <512966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512870#pullrequestreview-4169855540
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512966
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>
+Merged into master as e00746dccb37d766309394c8bede2c4ed3b50dad.
