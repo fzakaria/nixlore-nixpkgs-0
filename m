@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "ashuramaruzxc" <ashuramaruzxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bombsquad: 1.7.37 -> 1.7.61
-Date: Fri, 24 Apr 2026 20:45:06 +0000
-Message-ID: <506281.c4316257702@nixpkgs.nixlore.dev>
-In-Reply-To: <506281@nixpkgs.nixlore.dev>
-References: <506281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: add Krisp patcher
+Date: Fri, 24 Apr 2026 20:47:56 +0000
+Message-ID: <506089.r4173312618@nixpkgs.nixlore.dev>
+In-Reply-To: <506089@nixpkgs.nixlore.dev>
+References: <506089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506281#issuecomment-4316257702
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506089#pullrequestreview-4173312618
+X-GitHub-Login: ashuramaruzxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/503820 updates to 1.7.62
+Approved.
+
+Reviewed-by: ashuramaruzxc <ashuramaruzxc@users.noreply.github.com>
