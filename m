@@ -1,27 +1,17 @@
-From: "Zerodya" <Zerodya@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-freeze: rename from hyprfreeze; 1.2.0 -> 2.0.2
-Date: Fri, 24 Apr 2026 11:27:13 +0000
-Message-ID: <508697.rc3137368886@nixpkgs.nixlore.dev>
-In-Reply-To: <508697.rc3137268806@nixpkgs.nixlore.dev>
-References: <508697@nixpkgs.nixlore.dev> <508697.rc3137268806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openlist: 4.1.10 -> 4.2.1
+Date: Fri, 24 Apr 2026 11:27:50 +0000
+Message-ID: <509040.r4170079175@nixpkgs.nixlore.dev>
+In-Reply-To: <509040@nixpkgs.nixlore.dev>
+References: <509040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508697#discussion_r3137368886
-X-GitHub-Login: Zerodya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509040#pullrequestreview-4170079175
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wl/wl-freeze/package.nix b/pkgs/by-name/wl/wl-freeze/package.nix
-> @@ -10,33 +10,36 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "Zerodya";
-> -    repo = "hyprfreeze";
-> +    repo = "wl-freeze";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-omwAWBEnb14ZBux7bvXSJyi7FI1LZ5GaZFn46/bWJA4=";
-> +    hash = "sha256-miyDiUN86Zy9RfVm1MefKrYihX4+bFv6Jr4Cl4GzGz8=";
->    };
+Changes requested.
 
-Yes, good idea too.
+Package and update both look good, but please split the pkg update and the refactor into 2 commits.
