@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scheherazade: 2.100 -> 4.500
-Date: Fri, 24 Apr 2026 08:11:29 +0000
-Message-ID: <513017.patch.0a24f020a361@nixpkgs.nixlore.dev>
-In-Reply-To: <513017@nixpkgs.nixlore.dev>
-References: <513017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tlsrpt: add organization name to sender address
+Date: Fri, 24 Apr 2026 08:12:40 +0000
+Message-ID: <513018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513017/commits/0a24f020a361563dbba47cbb3b0ccf1e01962cf2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513018
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scheherazade/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Add organization name to sender address.
 
-diff --git a/pkgs/by-name/sc/scheherazade/package.nix b/pkgs/by-name/sc/scheherazade/package.nix
-index 808e94cf0bce..002c1c5b4191 100644
---- a/pkgs/by-name/sc/scheherazade/package.nix
-+++ b/pkgs/by-name/sc/scheherazade/package.nix
-@@ -2,14 +2,14 @@
-   lib,
-   stdenvNoCC,
-   fetchzip,
--  version ? "2.100",
-+  version ? "4.500",
- }:
- 
- let
-   new = lib.versionAtLeast version "3.000";
-   hash =
-     {
--      "2.100" = "sha256-d2UyOOOnmE1afCwyIrM1bL3lQC7XRwh03hzetk/4V30=";
-+      "4.500" = "sha256-UFBywGKFMpboDAIloRDhJihf/KMGh+O+4sIEfpGx0MU=";
-       "3.300" = "sha256-LaaA6DWAE2dcwVVX4go9cJaiuwI6efYbPk82ym3W3IY=";
-       "4.000" = "sha256-FhgHlHCfojIl3Y11EDYhNTmLYwQ60OrwnA9nbZbZGJE=";
-       "4.300" = "sha256-djUZyBJaX6cFG4SYn+HIldNhRQ4Hg+Jt3uDfYzo9H5o=";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513018
+base-commit: 38ae0342c7f5be29ae3a3e8150a1c02c4ee665c5
