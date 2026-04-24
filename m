@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-direnv: 3.1.0 -> 3.1.1
-Date: Fri, 24 Apr 2026 15:17:53 +0000
-Message-ID: <513106.patch.bd451c748b79@nixpkgs.nixlore.dev>
-In-Reply-To: <513106@nixpkgs.nixlore.dev>
-References: <513106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-media-driver: 26.1.2 -> 26.1.6
+Date: Fri, 24 Apr 2026 15:19:20 +0000
+Message-ID: <513091.c4314260783@nixpkgs.nixlore.dev>
+In-Reply-To: <513091@nixpkgs.nixlore.dev>
+References: <513091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513106/commits/bd451c748b797936c58a945ffc4637f292b1725e
-X-GitHub-Login: benjamb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513091#issuecomment-4314260783
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0f4a0cf79d7d606338a2191edea937093527868e)
----
- pkgs/by-name/ni/nix-direnv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ni/nix-direnv/package.nix b/pkgs/by-name/ni/nix-direnv/package.nix
-index 9db6efeaffbe..856cc332ce78 100644
---- a/pkgs/by-name/ni/nix-direnv/package.nix
-+++ b/pkgs/by-name/ni/nix-direnv/package.nix
-@@ -11,13 +11,13 @@
- # https://github.com/abathur/resholve/issues/107
- resholve.mkDerivation rec {
-   pname = "nix-direnv";
--  version = "3.1.0";
-+  version = "3.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "nix-direnv";
-     rev = version;
--    hash = "sha256-HdnQRcysoKNPbVa/D3KDcLgqf5+u9JDPmcl29cGj4AI=";
-+    hash = "sha256-AsWnRH7LAb78iFfE+ZdYyCR5AVuPloT8ZnghDXW6arY=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 513091`
+Commit: [`3d46ef9f17a033022b80bf775a62a2865c74ae6a`](https://github.com/NixOS/nixpkgs/commit/3d46ef9f17a033022b80bf775a62a2865c74ae6a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d46ef9f17a033022b80bf775a62a2865c74ae6a..pull/513091/head))
+Merge: [`49dc83d8244dc4527c4b8c4872dfd592c3b682d0`](https://github.com/NixOS/nixpkgs/commit/49dc83d8244dc4527c4b8c4872dfd592c3b682d0)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/24893802983
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- driversi686Linux.intel-media-driver
+- driversi686Linux.intel-media-driver.dev
+- intel-media-driver
+- intel-media-driver.dev
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
