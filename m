@@ -1,19 +1,15 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mistral-common: 1.8.8 -> 1.11.0
-Date: Fri, 24 Apr 2026 01:44:42 +0000
-Message-ID: <512667.r4167320009@nixpkgs.nixlore.dev>
-In-Reply-To: <512667@nixpkgs.nixlore.dev>
-References: <512667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 2.3.20 -> 2.3.21
+Date: Fri, 24 Apr 2026 01:46:01 +0000
+Message-ID: <512800.merged.1776995161@nixpkgs.nixlore.dev>
+In-Reply-To: <512800@nixpkgs.nixlore.dev>
+References: <512800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512667#pullrequestreview-4167320009
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512800
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-It doesn't seem to be used in my setup, but vllm doesn't break with this update neither
-
-Reviewed-by: CertainLach <CertainLach@users.noreply.github.com>
+Merged into master as 47e779062161f6d83742c2a306c770f98f31d984.
