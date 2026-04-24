@@ -1,59 +1,52 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "mnixry" <mnixry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.scipy: remove xcbuild from build dependencies
-Date: Fri, 24 Apr 2026 16:13:51 +0000
-Message-ID: <513115.patch.4f7e27e50fb3@nixpkgs.nixlore.dev>
-In-Reply-To: <513115@nixpkgs.nixlore.dev>
-References: <513115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdm: 2.26.6 -> 2.26.8
+Date: Fri, 24 Apr 2026 16:16:55 +0000
+Message-ID: <513116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513115/commits/4f7e27e50fb352239154c19e4ebfcfac22c9646a
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513116
+X-GitHub-Login: mnixry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was used only to get the current sdk version, which we already know in nix
-code.
----
- pkgs/development/python-modules/scipy/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+Changelog: https://github.com/pdm-project/pdm/releases/tag/2.26.8
 
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index 6028e3bf713c..cdecd986e4ef 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -16,7 +16,6 @@
-   pythran,
-   pkg-config,
-   setuptools,
--  xcbuild,
- 
-   # buildInputs
-   # Upstream has support for using Darwin's Accelerate package. However this
-@@ -78,6 +77,12 @@ buildPythonPackage (finalAttrs: {
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "numpy>=2.0.0,<2.7" numpy
-+  ''
-+  + lib.optionalString (stdenv.hostPlatform.isDarwin) ''
-+    substituteInPlace scipy/meson.build \
-+      --replace-fail "r = run_command('xcrun', '-sdk', 'macosx', '--show-sdk-version', check: true)" ""
-+    substituteInPlace scipy/meson.build \
-+      --replace-fail "sdkVersion = r.stdout().strip()" "sdkVersion = '${stdenv.hostPlatform.darwinSdkVersion}'"
-   '';
- 
-   build-system = [
-@@ -88,13 +93,6 @@ buildPythonPackage (finalAttrs: {
-     pythran
-     pkg-config
-     setuptools
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # Minimal version required according to:
--    # https://github.com/scipy/scipy/blob/v1.16.0/scipy/meson.build#L238-L244
--    (xcbuild.override {
--      sdkVer = "13.3";
--    })
-   ];
- 
-   buildInputs = [
+Obsolete #505960
+
+Fixes #512985
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513116
+base-commit: 0ef1bc45b6e226dfbc74f7e76ecf2f4c6d6e2c40
