@@ -1,17 +1,19 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbvfiod: fix links for homepage and changelog
-Date: Fri, 24 Apr 2026 08:59:32 +0000
-Message-ID: <512367.r4169233601@nixpkgs.nixlore.dev>
-In-Reply-To: <512367@nixpkgs.nixlore.dev>
-References: <512367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qlever: init at 0.5.46
+Date: Fri, 24 Apr 2026 09:11:33 +0000
+Message-ID: <512128.r4169300680@nixpkgs.nixlore.dev>
+In-Reply-To: <512128@nixpkgs.nixlore.dev>
+References: <512128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512367#pullrequestreview-4169233601
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512128#pullrequestreview-4169300680
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: blitz <blitz@users.noreply.github.com>
+Thank you Fedi. Looks good.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
