@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.amd-aiter: init at 0.1.11-post1
-Date: Fri, 24 Apr 2026 01:18:07 +0000
-Message-ID: <499014.merged.1776993487@nixpkgs.nixlore.dev>
-In-Reply-To: <499014@nixpkgs.nixlore.dev>
-References: <499014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] helium: init at 0.20.3
+Date: Fri, 24 Apr 2026 08:48:41 +0000
+Message-ID: <498572.c4311858482@nixpkgs.nixlore.dev>
+In-Reply-To: <498572@nixpkgs.nixlore.dev>
+References: <498572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499014
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#issuecomment-4311858482
+X-GitHub-Login: v3rm1n0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f39ca3cffe5823d7ca77e0afa41f572827a65675.
+I would be happy to try this, will take some time tho with chromium building
+
+EDIT: Looking at the progress it could be done either tonight 8-12pm (cest) or tomorrow in the early morning/evening
