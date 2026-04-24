@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-desktop: 0.9.0 -> 0.10.0
-Date: Fri, 24 Apr 2026 09:33:12 +0000
-Message-ID: <513015.c4312114512@nixpkgs.nixlore.dev>
-In-Reply-To: <513015@nixpkgs.nixlore.dev>
-References: <513015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mypy-boto3-*: updates
+Date: Fri, 24 Apr 2026 09:33:18 +0000
+Message-ID: <513031.c4312115003@nixpkgs.nixlore.dev>
+In-Reply-To: <513031@nixpkgs.nixlore.dev>
+References: <513031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513015#issuecomment-4312114512
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513031#issuecomment-4312115003
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-513015-to-release-25.11 origin/release-25.11
-cd .worktree/backport-513015-to-release-25.11
-git switch --create backport-513015-to-release-25.11
-git cherry-pick -x 86a80d4b86d4b1b5d1ccb78e1d21f504299077dd
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513031`
+Commit: `75eb51e050c632b56632c4441807388e3328f4e6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.mypy-boto3-cloudwatch
+- python313Packages.mypy-boto3-cloudwatch.dist
+- python313Packages.mypy-boto3-opensearch
+- python313Packages.mypy-boto3-opensearch.dist
+- python314Packages.boto3-stubs
+- python314Packages.boto3-stubs.dist
+- python314Packages.mypy-boto3-cloudwatch
+- python314Packages.mypy-boto3-cloudwatch.dist
+- python314Packages.mypy-boto3-opensearch
+- python314Packages.mypy-boto3-opensearch.dist
