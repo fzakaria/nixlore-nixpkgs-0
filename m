@@ -1,13 +1,13 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guitarix-vst: init at 0.5
-Date: Fri, 24 Apr 2026 07:20:39 +0000
-Message-ID: <512511.c4311388424@nixpkgs.nixlore.dev>
-In-Reply-To: <512511@nixpkgs.nixlore.dev>
-References: <512511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbomnix: fix JSON issue with recent nix
+Date: Fri, 24 Apr 2026 07:53:02 +0000
+Message-ID: <512547.c4311556235@nixpkgs.nixlore.dev>
+In-Reply-To: <512547@nixpkgs.nixlore.dev>
+References: <512547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512511#issuecomment-4311388424
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512547#issuecomment-4311556235
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,40 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 512511`
-Commit: [`5d116eb686e57fdbe38a4dd123b82ee2a407dcd8`](https://github.com/NixOS/nixpkgs/commit/5d116eb686e57fdbe38a4dd123b82ee2a407dcd8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d116eb686e57fdbe38a4dd123b82ee2a407dcd8..pull/512511/head))
-Merge: [`386346411619625ad70618235f6c0c409f7b8b3c`](https://github.com/NixOS/nixpkgs/commit/386346411619625ad70618235f6c0c409f7b8b3c)
+Command: `nixpkgs-review pr 512547`
+Commit: [`bb7c7273641dabcbf3f5939bb871dd74832e15f8`](https://github.com/NixOS/nixpkgs/commit/bb7c7273641dabcbf3f5939bb871dd74832e15f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bb7c7273641dabcbf3f5939bb871dd74832e15f8..pull/512547/head))
+Merge: [`074977dddee670878c3ce552cc7cb99050ccf3bd`](https://github.com/NixOS/nixpkgs/commit/074977dddee670878c3ce552cc7cb99050ccf3bd)
 
-Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/24877137591
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/24878388831
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- guitarix-vst
+- sbomnix
+- sbomnix.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- guitarix-vst
+- sbomnix
+- sbomnix.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- sbomnix
+- sbomnix.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- sbomnix
+- sbomnix.dist
