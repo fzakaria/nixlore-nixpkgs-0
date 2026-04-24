@@ -1,32 +1,15 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] spidermonkey_140: 140.7.1 -> 140.9.0
-Date: Fri, 24 Apr 2026 21:33:24 +0000
-Message-ID: <513189.patch.9b8a404e431d@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] Merge staging-next-25.11 into staging-25.11
+Date: Fri, 24 Apr 2026 21:33:25 +0000
+Message-ID: <513189.patch.c34fc8d4090f@nixpkgs.nixlore.dev>
 In-Reply-To: <513189@nixpkgs.nixlore.dev>
 References: <513189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/9b8a404e431d265014830f3fa6f74a0888c46547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/c34fc8d4090fd2a3cb5d06a4345827caf1392d4b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozilla-firefox/firefox/commits/FIREFOX_140_9_0esr_RELEASE/js/src/build
-https://github.com/mozilla-firefox/firefox/commits/FIREFOX_140_9_0esr_RELEASE/build
-(cherry picked from commit 34562875e7b8eb2cc1a9941e044d5a4b337322fa)
----
- pkgs/development/interpreters/spidermonkey/140.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/spidermonkey/140.nix b/pkgs/development/interpreters/spidermonkey/140.nix
-index f3ea1a1c1dd7..f66957465bf9 100644
---- a/pkgs/development/interpreters/spidermonkey/140.nix
-+++ b/pkgs/development/interpreters/spidermonkey/140.nix
-@@ -1,4 +1,4 @@
- import ./common.nix {
--  version = "140.7.1";
--  hash = "sha512-fYZ/o8nJSQP2WDvnWtSqjZGPmPdMmcZhWg5AyvIcVFowFJEVIUh2aT7xdYoyDr3M7wF8SENlwZXlWZjM4IhmPA==";
-+  version = "140.9.0";
-+  hash = "sha512-vAP9KnPQCoi9Cjye6u/mGP+zQib7e8L6xKAiRv8p/gOEI793U4Jz7m+sJfsePk+pi7UiAmrjQnoK1fQdLsa6mA==";
- }
+[nixlore: commit c34fc8d4090fd2a3cb5d06a4345827caf1392d4b is a merge and has no patch of its own.]
