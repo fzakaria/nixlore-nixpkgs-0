@@ -1,33 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] nixos/modules: import intel-npu module
-Date: Fri, 24 Apr 2026 21:34:05 +0000
-Message-ID: <513189.patch.d7515a3c672c@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] nixos/nixos-generate-config: drop intel-npu import
+Date: Fri, 24 Apr 2026 21:34:06 +0000
+Message-ID: <513189.patch.0536b27dd97b@nixpkgs.nixlore.dev>
 In-Reply-To: <513189@nixpkgs.nixlore.dev>
 References: <513189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/d7515a3c672c2c184b13772cd383331dddb8508b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/0536b27dd97b7a82830de99a9930080e527af37a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was missed twice during review.
+Loading modules at config gen time is wrong. This should only happen for
+profiles and the options should be available all the time instead.
 
-(cherry picked from commit e6fbe2b798b3711e4fedbd7c3c6293aa6aac1270)
+(cherry picked from commit 44cdcdf7aa52a4a71eaaae0bc215a71a4f297e18)
 ---
- nixos/modules/module-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/installer/tools/nixos-generate-config.pl | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index db665792f4da..c44ee5511b44 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -61,6 +61,7 @@
-   ./hardware/cpu/amd-ryzen-smu.nix
-   ./hardware/cpu/amd-sev.nix
-   ./hardware/cpu/intel-microcode.nix
-+  ./hardware/cpu/intel-npu.nix
-   ./hardware/cpu/intel-sgx.nix
-   ./hardware/cpu/x86-msr.nix
-   ./hardware/decklink.nix
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index bbd0a093b998..5eb43ecd3300 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -211,7 +211,6 @@ sub pciCheck {
+         ($device eq "0xfd3e" || $device eq "0x7d1d" || $device eq "0xad1d" ||
+          $device eq "0x643e" || $device eq "0xb03e"))
+     {
+-        push @imports, "(modulesPath + \"/hardware/cpu/intel-npu.nix\")";
+         push @attrs, "hardware.cpu.intel.npu.enable = true;";
+     }
+ 
