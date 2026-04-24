@@ -1,52 +1,48 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Revert zellij update: 0.44.1 -> 0.43.1
-Date: Fri, 24 Apr 2026 05:13:01 +0000
-Message-ID: <512995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "zellij: 0.44.0 -> 0.44.1"
+Date: Fri, 24 Apr 2026 05:13:02 +0000
+Message-ID: <512995.patch.397ae465001d@nixpkgs.nixlore.dev>
+In-Reply-To: <512995@nixpkgs.nixlore.dev>
+References: <512995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512995/commits/397ae465001de8db193c30593143bdd2beb22c4b
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RE: https://github.com/NixOS/nixpkgs/issues/512867
-
-Unbreaks zellij for `nixpkgs-unstable` users.
-
-Stable has been reverted already. Until a solution is found, lets go back to the old version for now.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This reverts commit 5d3a836e9849f6a57a54fe5d957d5746bd4d57dc.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512995
-base-commit: dfaa40e6a4455ff09bb1c9e0f59a5b6b161ea334
+ pkgs/by-name/ze/zellij/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zellij/package.nix b/pkgs/by-name/ze/zellij/package.nix
+index f54f3a324eb9..92662db77b06 100644
+--- a/pkgs/by-name/ze/zellij/package.nix
++++ b/pkgs/by-name/ze/zellij/package.nix
+@@ -15,13 +15,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zellij";
+-  version = "0.44.1";
++  version = "0.44.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zellij-org";
+     repo = "zellij";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KHpVUjuOmMtkt8qBaCozD3M44eEtDwFmdDfszKAz0bM=";
++    hash = "sha256-9jVBz+in8TrdX5qYXdSBCN3SYhG/JJLIbkq0DC0tm4Q=";
+   };
+ 
+   # Remove the `vendored_curl` feature in order to link against the libcurl from nixpkgs instead of
+@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail ', "vendored_curl"' ""
+   '';
+ 
+-  cargoHash = "sha256-D3nZBXoGNf5z85iT7Xhj9Xwwwam/5m3X5hLPVoCzSPM=";
++  cargoHash = "sha256-nGMOVq5etxiOfocjTKXAd8sJHFw34T49Ga48Isc8dCg=";
+ 
+   env.OPENSSL_NO_VENDOR = 1;
+ 
