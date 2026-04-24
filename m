@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmapshack: 1.20.1 -> 1.20.2
-Date: Fri, 24 Apr 2026 14:07:24 +0000
-Message-ID: <513092.patch.5ca89189e88b@nixpkgs.nixlore.dev>
-In-Reply-To: <513092@nixpkgs.nixlore.dev>
-References: <513092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lp_solve: 5.5.2.11 -> 5.5.2.14
+Date: Fri, 24 Apr 2026 14:08:34 +0000
+Message-ID: <513093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513092/commits/5ca89189e88b45e022c94e44541923d5e8027d3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513093
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qm/qmapshack/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update to 5.5.2.14
 
-diff --git a/pkgs/by-name/qm/qmapshack/package.nix b/pkgs/by-name/qm/qmapshack/package.nix
-index fffb03b4044f..21c2213a1e9a 100644
---- a/pkgs/by-name/qm/qmapshack/package.nix
-+++ b/pkgs/by-name/qm/qmapshack/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qmapshack";
--  version = "1.20.1";
-+  version = "1.20.2";
- 
-   src = fetchFromGitHub {
-     owner = "Maproom";
-     repo = "qmapshack";
-     tag = "V_${finalAttrs.version}";
--    hash = "sha256-NqyouJGagVvyJGGetF8csA1byATaigBtGJIt5U3in+0=";
-+    hash = "sha256-WLuD1qm1KoM5LtvanUrhV4ZsdvnXkanQVLT0p/fzRXg=";
-   };
- 
-   nativeBuildInputs = [
+Moved to github:
+https://groups.google.com/g/lp_solve/c/4GNqUKBQXnA
+
+License is actually LGPL 2.1
+
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513093
+base-commit: 1ffc44920eb2b014a87dcda410687ce830f81f53
