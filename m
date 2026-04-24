@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topgrade: 17.3.0 -> 17.4.0
-Date: Fri, 24 Apr 2026 14:39:40 +0000
-Message-ID: <513100.patch.d2f8ddcb5690@nixpkgs.nixlore.dev>
-In-Reply-To: <513100@nixpkgs.nixlore.dev>
-References: <513100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.5.2 -> 0.6.4
+Date: Fri, 24 Apr 2026 14:40:31 +0000
+Message-ID: <513088.c4314006817@nixpkgs.nixlore.dev>
+In-Reply-To: <513088@nixpkgs.nixlore.dev>
+References: <513088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513100/commits/d2f8ddcb569044eeeabaf144981d07f09087f7c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513088#issuecomment-4314006817
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/topgrade/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/to/topgrade/package.nix b/pkgs/by-name/to/topgrade/package.nix
-index db1378941d7c..14e68c0b26a1 100644
---- a/pkgs/by-name/to/topgrade/package.nix
-+++ b/pkgs/by-name/to/topgrade/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "topgrade";
--  version = "17.3.0";
-+  version = "17.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "topgrade-rs";
-     repo = "topgrade";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iMIXmGim/wolgUspVwnIy3hqv3RsxB3zL2t83SOe6uw=";
-+    hash = "sha256-3nCt3Kmnd+ogzIkvb9pSwm99hBj/Ab0AMvg+6lUx7mc=";
-   };
- 
--  cargoHash = "sha256-sgLbYuLNiAGMIBGrciKxYvvNepGIb0/z9/rRSJkYUdU=";
-+  cargoHash = "sha256-VkAzAi3Ok2GZlpF4AVMzuYYU86WQeB9k/KaI1YvSgWw=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 513088`
+Commit: [`20d609304fb90f40368cc9d3b845fab910a54b3b`](https://github.com/NixOS/nixpkgs/commit/20d609304fb90f40368cc9d3b845fab910a54b3b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/20d609304fb90f40368cc9d3b845fab910a54b3b..pull/513088/head))
+Merge: [`2a068114d845a96d83dc82c0b7f7a1b3ee8fdb3b`](https://github.com/NixOS/nixpkgs/commit/2a068114d845a96d83dc82c0b7f7a1b3ee8fdb3b)
+
+Logs: https://github.com/saadndm/nixpkgs-review-gha/actions/runs/24893625635
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- vimPlugins.fff-nvim
