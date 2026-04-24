@@ -1,80 +1,70 @@
 From: "damhiya" <damhiya@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pytanque: init at 0.2.2
-Date: Fri, 24 Apr 2026 03:11:31 +0000
-Message-ID: <512974.patch.9939f1fbf4a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rocq-mcp: init at 0.1.0
+Date: Fri, 24 Apr 2026 03:11:32 +0000
+Message-ID: <512974.patch.7a872572df7c@nixpkgs.nixlore.dev>
 In-Reply-To: <512974@nixpkgs.nixlore.dev>
 References: <512974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512974/commits/9939f1fbf4a5fb4630ff4717e01dd1a8a031d6ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512974/commits/7a872572df7cdb09842be5ef0e6f7fa9d4c710ef
 X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytanque/default.nix       | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytanque/default.nix
+ pkgs/by-name/ro/rocq-mcp/package.nix | 45 ++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/ro/rocq-mcp/package.nix
 
-diff --git a/pkgs/development/python-modules/pytanque/default.nix b/pkgs/development/python-modules/pytanque/default.nix
+diff --git a/pkgs/by-name/ro/rocq-mcp/package.nix b/pkgs/by-name/ro/rocq-mcp/package.nix
 new file mode 100644
-index 000000000000..b2deb1f1db2a
+index 000000000000..0e82474d3fea
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytanque/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/by-name/ro/rocq-mcp/package.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  setuptools,
-+  requests,
-+  typing-extensions,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "pytanque";
-+  version = "0.2.2";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "rocq-mcp";
++  version = "0.1.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "LLM4Rocq";
-+    repo = "pytanque";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-1Hae21BuMdE6MjRdiBO7fcsuS4HzahOdLLhynAUox3I=";
++    repo = "rocq-mcp";
++    tag = finalAttrs.version;
++    hash = "sha256-EO7M6x/rboC41aYcyQbcJymqlYbIxir2P9Ib1CIO3kE=";
 +  };
 +
-+  build-system = [
++  __structuredAttrs = true;
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '"pytanque @ git+https://github.com/LLM4Rocq/pytanque.git"' '"pytanque"'
++  '';
++
++  build-system = with python3Packages; [
 +    setuptools
 +  ];
 +
-+  dependencies = [
-+    requests
-+    typing-extensions
++  dependencies = with python3Packages; [
++    mcp
++    pytanque
 +  ];
 +
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "pytanque" ];
++  pythonImportsCheck = [ "rocq_mcp" ];
 +
 +  meta = {
-+    description = "Python API for lightweight communication with the Rocq proof assistant via coq-lsp";
-+    homepage = "https://github.com/LLM4Rocq/pytanque";
++    description = "Model Context Protocol server for the Rocq/Coq proof assistant";
++    homepage = "https://github.com/LLM4Rocq/rocq-mcp";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ damhiya ];
++    mainProgram = "rocq-mcp";
++    platforms = lib.platforms.all;
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c16a93a2e78d..8675b9a1bbea 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15226,6 +15226,8 @@ self: super: with self; {
- 
-   pytankerkoenig = callPackage ../development/python-modules/pytankerkoenig { };
- 
-+  pytanque = callPackage ../development/python-modules/pytanque { };
-+
-   pytap2 = callPackage ../development/python-modules/pytap2 { };
- 
-   pytapo = callPackage ../development/python-modules/pytapo { };
