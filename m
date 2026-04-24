@@ -1,42 +1,15 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.cryptography{,.vectors}: 46.0.5 -> 46.0.6
-Date: Fri, 24 Apr 2026 21:33:50 +0000
-Message-ID: <513189.patch.a762af95d997@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_046/100]_[Backport_staging-25.11]_python3Packages.crypto?= =?utf-8?q?graphy{,.vectors}:_46.=E2=80=A6?=
+Date: Fri, 24 Apr 2026 21:33:51 +0000
+Message-ID: <513189.patch.a8814b71508b@nixpkgs.nixlore.dev>
 In-Reply-To: <513189@nixpkgs.nixlore.dev>
 References: <513189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/a762af95d997eaa49c7301a15c66be134b1df0c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/a8814b71508b126efc75a3a17a83fd03a0aa2258
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://cryptography.io/en/latest/changelog/#v46-0-6
-(cherry picked from commit 8dbeb30f305eddd96da8a42a7615fb136b3b4a1b)
----
- pkgs/development/python-modules/cryptography/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index eef08b32b546..e990f1e6a1b8 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "cryptography";
--  version = "46.0.5";
-+  version = "46.0.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "pyca";
-     repo = "cryptography";
-     tag = version;
--    hash = "sha256-jzdkAVMnKr0z1MBUgs6xjLnTZrqNOBwq3w56JDwgFgk=";
-+    hash = "sha256-b6wQnPEf18ViqQVch+Jg1w0Cn372QKxLknD9rL4JjxY=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+[nixlore: commit a8814b71508b126efc75a3a17a83fd03a0aa2258 is a merge and has no patch of its own.]
