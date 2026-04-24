@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-freeze: rename from hyprfreeze; 1.2.0 -> 2.0.2
-Date: Fri, 24 Apr 2026 10:37:10 +0000
-Message-ID: <508697.c4312527279@nixpkgs.nixlore.dev>
-In-Reply-To: <508697@nixpkgs.nixlore.dev>
-References: <508697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprcap: init at 1.5.1
+Date: Fri, 24 Apr 2026 10:59:12 +0000
+Message-ID: <508733.c4312644762@nixpkgs.nixlore.dev>
+In-Reply-To: <508733@nixpkgs.nixlore.dev>
+References: <508733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508697#issuecomment-4312527279
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508733#issuecomment-4312644762
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6794
+Thank you for your contribution to nixpkgs. Unfortunately, we do not accept new packages that do not have a maintainer. If you would like to add and maintain this yourself, please do! If you're not sure what that means, see the [nixpkgs maintainer documentation](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#nixpkgs-maintainers). If you have any questions, feel free to reach out.
