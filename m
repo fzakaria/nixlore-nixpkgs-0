@@ -1,25 +1,24 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-test-driver: add release notes for 26.05
-Date: Fri, 24 Apr 2026 11:08:03 +0000
-Message-ID: <513051.rc3137273611@nixpkgs.nixlore.dev>
-In-Reply-To: <513051.rc3137244746@nixpkgs.nixlore.dev>
-References: <513051@nixpkgs.nixlore.dev> <513051.rc3137244746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] erlang_28: 28.4.3 -> 28.5
+Date: Fri, 24 Apr 2026 11:08:14 +0000
+Message-ID: <513053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513051#discussion_r3137273611
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513053
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-> @@ -51,6 +51,13 @@
->  
->    Users who wish to keep the classic daemon can set: `services.dbus.implementation = "dbus";`
->  
-> +- The NixOS integration test driver now supports `systemd-nspawn` containers as an alternative backend to QEMU virtual machines ([#470248](https://github.com/NixOS/nixpkgs/pull/470248), [#478109](https://github.com/NixOS/nixpkgs/pull/478109), [#479968](https://github.com/NixOS/nixpkgs/pull/479968)).
-> +  Most NixOS integration tests do not require a full VM, and switching them to containers can considerably reduce test time and resource usage.
-> +  Container-based tests also run fine on Nix builders that are themselves VMs without KVM, and because containers can bind-mount host device nodes, they make it possible to exercise GPU/CUDA workloads from within NixOS integration tests.
-> +  See the NixOS manual section on writing tests for details on how to opt in and on the limitations of the container backend.
+Bot-based backport to `release-25.11`, triggered by a label in #512841.
 
-done.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513053
+base-commit: 45c6f40e7a364d478b3efab215c16991eda3d17a
