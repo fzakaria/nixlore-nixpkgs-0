@@ -1,29 +1,27 @@
-From: "Cheng Shao" <terrorjack@type.dance>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] OVMFFull: fix build on aarch64-darwin
-Date: Fri, 24 Apr 2026 14:57:04 +0000
-Message-ID: <513104.patch.85e0d4ddff0b@nixpkgs.nixlore.dev>
-In-Reply-To: <513104@nixpkgs.nixlore.dev>
-References: <513104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openclaw: 2026.4.21 -> 2026.4.22
+Date: Fri, 24 Apr 2026 15:01:50 +0000
+Message-ID: <513099.c4314147259@nixpkgs.nixlore.dev>
+In-Reply-To: <513099@nixpkgs.nixlore.dev>
+References: <513099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513104/commits/85e0d4ddff0b8ef99b0c6291f626934e7ef0f3ce
-X-GitHub-Login: TerrorJack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513099#issuecomment-4314147259
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/OVMF/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index 9030799195bb..8435e824b843 100644
---- a/pkgs/applications/virtualization/OVMF/default.nix
-+++ b/pkgs/applications/virtualization/OVMF/default.nix
-@@ -274,6 +274,5 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
-       mjoerg
-       sigmasquadron
-     ];
--    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64;
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513099`
+Commit: `a5693ac807c89dc6d1c5bab3a99c63219b4b0ba3`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- openclaw
