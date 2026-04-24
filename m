@@ -1,17 +1,29 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] frama-c: 31.0 -> 32.1
-Date: Fri, 24 Apr 2026 07:45:34 +0000
-Message-ID: <512924.c4311512919@nixpkgs.nixlore.dev>
-In-Reply-To: <512924@nixpkgs.nixlore.dev>
-References: <512924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scooter: 0.9.0 -> 0.9.1
+Date: Fri, 24 Apr 2026 07:46:01 +0000
+Message-ID: <512875.c4311515462@nixpkgs.nixlore.dev>
+In-Reply-To: <512875@nixpkgs.nixlore.dev>
+References: <512875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512924#issuecomment-4311512919
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512875#issuecomment-4311515462
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@felixzieger wants to merge this PR.
 
-Maybe we could keep a second `framac` package that would depend on `frama-c` and that is marked as deprecated? It would make the transition easier for people depending on it, wdyt?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: felixzieger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixzieger is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
