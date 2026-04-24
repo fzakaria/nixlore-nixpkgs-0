@@ -1,15 +1,15 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: minio: package abandoned by upstream
-Date: Thu, 23 Apr 2026 09:57:42 +0000
-Message-ID: <490996.c4303453671@nixpkgs.nixlore.dev>
-In-Reply-To: <490996@nixpkgs.nixlore.dev>
-References: <490996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-shell: 2.0.0 -> 2.1.0
+Date: Fri, 24 Apr 2026 12:17:20 +0000
+Message-ID: <490800.c4313067128@nixpkgs.nixlore.dev>
+In-Reply-To: <490800@nixpkgs.nixlore.dev>
+References: <490800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490996#issuecomment-4303453671
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490800#issuecomment-4313067128
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should merge https://github.com/NixOS/nixpkgs/pull/491337 rather sooner than later. I can rebase it and mark ot ready for review.
+Version 2.2.0 released today: https://github.com/Mic92/nixos-shell/releases/tag/2.2.0
