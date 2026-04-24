@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-pages: 6.17 -> 6.18
-Date: Fri, 24 Apr 2026 20:43:31 +0000
-Message-ID: <512562.r4173291360@nixpkgs.nixlore.dev>
-In-Reply-To: <512562@nixpkgs.nixlore.dev>
-References: <512562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.118 -> 2.1.119
+Date: Fri, 24 Apr 2026 20:46:50 +0000
+Message-ID: <513002.merged.1777063610@nixpkgs.nixlore.dev>
+In-Reply-To: <513002@nixpkgs.nixlore.dev>
+References: <513002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512562#pullrequestreview-4173291360
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513002
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Merged into master as b72168b7f8b60085f08dbe046cc53c8f9f020210.
