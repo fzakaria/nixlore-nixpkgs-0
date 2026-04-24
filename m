@@ -1,38 +1,93 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.clickhouse-connect: fix checks (pandas, skip HTTP client tests)
-Date: Fri, 24 Apr 2026 04:24:26 +0000
-Message-ID: <512984.patch.eaab6245f660@nixpkgs.nixlore.dev>
-In-Reply-To: <512984@nixpkgs.nixlore.dev>
-References: <512984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinycbor: 0.6.1 -> 7.0
+Date: Fri, 24 Apr 2026 04:27:10 +0000
+Message-ID: <512983.c4310582961@nixpkgs.nixlore.dev>
+In-Reply-To: <512983@nixpkgs.nixlore.dev>
+References: <512983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512984/commits/eaab6245f6603995b38889243bbd3a8aca0f5dea
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512983#issuecomment-4310582961
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/clickhouse-connect/default.nix           | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/clickhouse-connect/default.nix b/pkgs/development/python-modules/clickhouse-connect/default.nix
-index cbd64f2de076..f02d062d2a46 100644
---- a/pkgs/development/python-modules/clickhouse-connect/default.nix
-+++ b/pkgs/development/python-modules/clickhouse-connect/default.nix
-@@ -52,11 +52,13 @@ buildPythonPackage rec {
-     pytest-dotenv
-   ]
-   ++ optional-dependencies.sqlalchemy
--  ++ optional-dependencies.numpy;
-+  ++ optional-dependencies.numpy
-+  ++ optional-dependencies.pandas;
- 
--  # these tests require a running clickhouse instance
-+  # These tests require a running ClickHouse instance or a reachable HTTP endpoint.
-   disabledTestPaths = [
-     "tests/integration_tests"
-+    "tests/unit_tests/test_driver/test_httpclient.py"
-   ];
- 
-   pythonImportsCheck = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 512983`
+Commit: [`08657abca5f5e69024ce45279f3fdb5c9887393f`](https://github.com/NixOS/nixpkgs/commit/08657abca5f5e69024ce45279f3fdb5c9887393f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08657abca5f5e69024ce45279f3fdb5c9887393f..pull/512983/head))
+Merge: [`25c0976b5b4ae5d1f985a273a7ebb3f64276989c`](https://github.com/NixOS/nixpkgs/commit/25c0976b5b4ae5d1f985a273a7ebb3f64276989c)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/24872026726
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-512983-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/7ac52nmvlxpvc9icrg6jiwi3z6dja3kc-tinycbor-7.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-512983-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/yk3vlslpz8b0xmyhxd04ssfaxmv499k5-tinycbor-7.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-512983-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/yd3lbk02h2rhacw0h9c8rnddw74pkz35-tinycbor-7.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-512983-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/y6ccx4mwwd22lw2yk9wn02nwhk1yrdyh-tinycbor-7.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tinycbor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tinycbor
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tinycbor
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tinycbor
