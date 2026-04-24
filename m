@@ -1,43 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.324 -> 0.13.325
-Date: Fri, 24 Apr 2026 20:40:37 +0000
-Message-ID: <513176.patch.c3fcb51eff48@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] home-assistant-custom-components.battery_notes: 3.4.4 -> 3.4.5
+Date: Fri, 24 Apr 2026 20:40:38 +0000
+Message-ID: <513176.patch.ee25f9eb9625@nixpkgs.nixlore.dev>
 In-Reply-To: <513176@nixpkgs.nixlore.dev>
 References: <513176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513176/commits/c3fcb51eff48134c461106acef36117780ff9ab1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513176/commits/ee25f9eb9625de22382d17ebe2512c84c5ba8146
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/compare/0.13.324...0.13.325
+Diff: https://github.com/andrew-codechimp/HA-Battery-Notes/compare/3.4.4...3.4.5
 
-Changelog: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/0.13.325/CHANGELOG.md
+Changelog: https://github.com/andrew-codechimp/HA-Battery-Notes/releases/tag/3.4.5
 ---
- .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
+ .../custom-components/battery_notes/package.nix               | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-index 246535549fe7..e4b64247982f 100644
---- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-+++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix b/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
+index 225b6ba94873..387e6e24dfda 100644
+--- a/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
+@@ -7,13 +7,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "andrew-codechimp";
+   domain = "battery_notes";
+-  version = "3.4.4";
++  version = "3.4.5";
  
- buildPythonPackage rec {
-   pname = "pytest-homeassistant-custom-component";
--  version = "0.13.324";
-+  version = "0.13.325";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "MatthewFlamm";
-     repo = "pytest-homeassistant-custom-component";
+   src = fetchFromGitHub {
+     inherit owner;
+     repo = "HA-Battery-Notes";
      tag = version;
--    hash = "sha256-gN9lU2H8XVQgjtA3x7jiP9B1QqPq8oz9XfOCmi/EohI=";
-+    hash = "sha256-Rs3CZsQDL/gCgJzUwBEbAX56EUNugpmwxNAAQRK6Nvs=";
+-    hash = "sha256-aF6OeTiTuN1A1ffW9LjTtkFW4CAMPWFGX0scjKAUyOE=";
++    hash = "sha256-amMrXBTkDZAeMjGScdXMyTZFm90o5jN3VbR2PTydgZA=";
    };
  
-   build-system = [ setuptools ];
+   # has no tests
