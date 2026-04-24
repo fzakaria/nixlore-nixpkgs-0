@@ -1,34 +1,19 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "Uzlkav" <Uzlkav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: maximise mmap ASLR entropy
-Date: Fri, 24 Apr 2026 18:27:34 +0000
-Message-ID: <510943.rc3139600343@nixpkgs.nixlore.dev>
-In-Reply-To: <510943.rc3139129511@nixpkgs.nixlore.dev>
-References: <510943@nixpkgs.nixlore.dev> <510943.rc3139129511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nmtrust: init at 0.1.0
+Date: Fri, 24 Apr 2026 18:35:09 +0000
+Message-ID: <510650.r4172438424@nixpkgs.nixlore.dev>
+In-Reply-To: <510650@nixpkgs.nixlore.dev>
+References: <510650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510943#discussion_r3139600343
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510650#pullrequestreview-4172438424
+X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
-> @@ -87,6 +92,28 @@ in
-> [...]
-> +          let
-> +            kernel = config.boot.kernelPackages.kernel;
-> +            isYes = kernel.config.isYes or (_: false);
-> +          in
-> +          lib.mkDefault (
-> +            if isYes "ARM64_64K_PAGES" then
-> +              29
-> +            else if isYes "ARM64_16K_PAGES" then
+I'm not familiar with modules so can't say anything about that code. Package looks good.
 
-Even 29 wouldn't work on every kernel. For example, RPi 4 vendor kernel (both in Nixpkgs and in nixos-hardware) sets `CONFIG_ARM64_VA_BITS_39=y` [^1], which means the max value is 24 [^2].
+It looks like the [original](https://github.com/pigmonkey/nmtrust) nmtrust has been untouched for a few years, do you plan maintain the [repo](https://github.com/brett/nmtrust-nix) you're referencing from the package? Even if you do, it might be too young for nixpkgs (see [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md))
 
-[^1]: https://github.com/raspberrypi/linux/blob/7ee4e3228980c49dada14ec98dd74c5dcfdddafc/arch/arm64/configs/bcm2711_defconfig#L50
-[^2]: https://github.com/raspberrypi/linux/blob/7ee4e3228980c49dada14ec98dd74c5dcfdddafc/arch/arm64/Kconfig#L325
-
-If we're going to check for kernel config anyway, we might as well check for `ARCH_MMAP_RND_BITS_MAX`, because that's the source of truth for a given kernel.
-
-But if we say we don't care about vendor kernel in nixos-hardware (and RPi ones are going to be removed soon anyway), then I guess 29 is fine.
+Also, please note that while there is not an official policy regarding LLM generated/assisted packages, there is _also_ not a go ahead. and these packages require extra consideration. I say this since you have `CLAUDE.md` in your `.gitignore` upstream, though of course this doesn't tell me the extend to which you used LLMs.
