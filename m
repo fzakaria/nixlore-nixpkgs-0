@@ -1,27 +1,55 @@
-From: "chrisportela" <chrisportela@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openclaw: 2026.4.21 -> 2026.4.22
-Date: Fri, 24 Apr 2026 15:51:08 +0000
-Message-ID: <513099.c4314455013@nixpkgs.nixlore.dev>
-In-Reply-To: <513099@nixpkgs.nixlore.dev>
-References: <513099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] promptfoo & sillytavern: un-pin nodejs 22
+Date: Fri, 24 Apr 2026 15:51:17 +0000
+Message-ID: <513097.c4314456174@nixpkgs.nixlore.dev>
+In-Reply-To: <513097@nixpkgs.nixlore.dev>
+References: <513097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513099#issuecomment-4314455013
-X-GitHub-Login: chrisportela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513097#issuecomment-4314456174
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `NIXPKGS_ALLOW_INSECURE=1 nixpkgs-review pr --print-result 513099`
-Commit: `a5693ac807c89dc6d1c5bab3a99c63219b4b0ba3`
+Command: `nixpkgs-review pr 513097`
+Commit: [`669aba2da10a950455ca87d464f70a9325359cb6`](https://github.com/NixOS/nixpkgs/commit/669aba2da10a950455ca87d464f70a9325359cb6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/669aba2da10a950455ca87d464f70a9325359cb6..pull/513097/head))
+Merge: [`19ee34b40e7dfc2f5c678fed4912fdb9abedddfa`](https://github.com/NixOS/nixpkgs/commit/19ee34b40e7dfc2f5c678fed4912fdb9abedddfa)
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/24897654563
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- openclaw
+- promptfoo
+- sillytavern
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- promptfoo
+- sillytavern
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- promptfoo
+- sillytavern
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- promptfoo
+- sillytavern
