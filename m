@@ -1,18 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moon: 2.3.2 -> 2.4.6
-Date: Fri, 24 Apr 2026 10:18:17 +0000
-Message-ID: <512794.r4169700818@nixpkgs.nixlore.dev>
-In-Reply-To: <512794@nixpkgs.nixlore.dev>
-References: <512794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qalculate-gtk: fixing mac integration
+Date: Fri, 24 Apr 2026 10:18:29 +0000
+Message-ID: <512556.rc3137025926@nixpkgs.nixlore.dev>
+In-Reply-To: <512556.rc3132270915@nixpkgs.nixlore.dev>
+References: <512556@nixpkgs.nixlore.dev> <512556.rc3132270915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512794#pullrequestreview-4169700818
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512556#discussion_r3137025926
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/qa/qalculate-gtk/package.nix b/pkgs/by-name/qa/qalculate-gtk/package.nix
 
-Thanks for the notes.
-I think this should be the final round of review 🙂
+> I'm surprised these are not picked up by `wrapHAppsHook3`. Have you tried avoiding this?
+
+Could you reply to this comment of mind and not mark the conversation as resolved please?
