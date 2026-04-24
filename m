@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "emaiax" <emaiax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-dotenv: 1.2.1 -> 1.2.2
-Date: Fri, 24 Apr 2026 21:19:12 +0000
-Message-ID: <512555.c4316472662@nixpkgs.nixlore.dev>
-In-Reply-To: <512555@nixpkgs.nixlore.dev>
-References: <512555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iterm2: 3.6.6 -> 3.6.10
+Date: Fri, 24 Apr 2026 21:25:56 +0000
+Message-ID: <512113.c4316500953@nixpkgs.nixlore.dev>
+In-Reply-To: <512113@nixpkgs.nixlore.dev>
+References: <512113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512555#issuecomment-4316472662
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512113#issuecomment-4316500953
+X-GitHub-Login: emaiax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's because 25.11 has version 1.1.1.
+@samesp, thanks for the logs; they were very helpful. Please see fix #513184
