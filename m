@@ -1,43 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.aiohttp: 3.13.3 -> 3.13.4
-Date: Fri, 24 Apr 2026 21:34:15 +0000
-Message-ID: <513189.patch.96cf2753e26a@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] Merge release-25.11 into staging-next-25.11
+Date: Fri, 24 Apr 2026 21:34:16 +0000
+Message-ID: <513189.patch.00611b53795e@nixpkgs.nixlore.dev>
 In-Reply-To: <513189@nixpkgs.nixlore.dev>
 References: <513189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/96cf2753e26a07047ae1111d9ddfea6820acca3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/00611b53795e76a75a77287e431b0bf6ebcaae34
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aio-libs/aiohttp/compare/v3.13.3...v3.13.4
-
-Changelog: https://docs.aiohttp.org/en/v3.13.4/changes.html
-(cherry picked from commit 7f37355e7c0c5df5892c51b5e4d700c07f9c4f16)
----
- pkgs/development/python-modules/aiohttp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index a3beffd1a863..35d70f919847 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -51,14 +51,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiohttp";
--  version = "3.13.3";
-+  version = "3.13.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = "aiohttp";
-     tag = "v${version}";
--    hash = "sha256-V+digrfigdA3hwd2xW47BACh3r07j6pGE8WFAGivZnA=";
-+    hash = "sha256-/MpN8Lvdm6ZN18eLip0YXHEFzJqRsWWyx1HHfqTmjqA=";
-   };
- 
-   postPatch = ''
+[nixlore: commit 00611b53795e76a75a77287e431b0bf6ebcaae34 is a merge and has no patch of its own.]
