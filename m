@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.1.60 -> 0.1.66
-Date: Fri, 24 Apr 2026 09:05:52 +0000
-Message-ID: <512981.r4169269773@nixpkgs.nixlore.dev>
-In-Reply-To: <512981@nixpkgs.nixlore.dev>
-References: <512981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: set a custom User-Agent
+Date: Fri, 24 Apr 2026 09:06:07 +0000
+Message-ID: <512735.rc3136625106@nixpkgs.nixlore.dev>
+In-Reply-To: <512735.rc3131585992@nixpkgs.nixlore.dev>
+References: <512735@nixpkgs.nixlore.dev> <512735.rc3131585992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512981#pullrequestreview-4169269773
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512735#discussion_r3136625106
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util-v2.py b/pkgs/build-support/rust/fetch-cargo-vendor-util-v2.py
+> @@ -0,0 +1,416 @@
+> +import functools
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+I separated the changes into separate commits as requested.
