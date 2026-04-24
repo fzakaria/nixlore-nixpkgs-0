@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sendspin-go: 1.5.0 -> 1.6.0
-Date: Fri, 24 Apr 2026 09:16:32 +0000
-Message-ID: <512732.merged.1777022192@nixpkgs.nixlore.dev>
-In-Reply-To: <512732@nixpkgs.nixlore.dev>
-References: <512732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: update radicle domains
+Date: Fri, 24 Apr 2026 09:16:35 +0000
+Message-ID: <512757.r4169328223@nixpkgs.nixlore.dev>
+In-Reply-To: <512757@nixpkgs.nixlore.dev>
+References: <512757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512732
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512757#pullrequestreview-4169328223
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6a28769a9046b50316e2fcc47f30438a997e99f.
+Changes requested.
+
+Made a suggestion in line with my earlier comment https://github.com/NixOS/nixpkgs/pull/512757/changes/BASE..8dcfc982d27287132adae9c4555d61be3906a2d6#r3136661856
