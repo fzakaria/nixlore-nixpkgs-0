@@ -1,44 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.requests: 2.32.5 -> 2.33.1
-Date: Fri, 24 Apr 2026 21:34:04 +0000
-Message-ID: <513189.patch.d1aa7217f1c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] nixos/modules: import intel-npu module
+Date: Fri, 24 Apr 2026 21:34:05 +0000
+Message-ID: <513189.patch.d7515a3c672c@nixpkgs.nixlore.dev>
 In-Reply-To: <513189@nixpkgs.nixlore.dev>
 References: <513189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/d1aa7217f1c9441805ed770f8d58016cf3f194a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/d7515a3c672c2c184b13772cd383331dddb8508b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/psf/requests/blob/v2.33.1/HISTORY.md
+This was missed twice during review.
 
-Fixes: CVE-2026-25645
-(cherry picked from commit f274c14a242e549f51866d5c2721dbd13f9660f3)
+(cherry picked from commit e6fbe2b798b3711e4fedbd7c3c6293aa6aac1270)
 ---
- pkgs/development/python-modules/requests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/module-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
-index c669a2591d7f..e3fe547cd6c9 100644
---- a/pkgs/development/python-modules/requests/default.nix
-+++ b/pkgs/development/python-modules/requests/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "requests";
--  version = "2.32.5";
-+  version = "2.33.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "psf";
-     repo = "requests";
-     tag = "v${version}";
--    hash = "sha256-cEBalMFoYFaGG8M48k+OEBvzLegzrTNP1NxH2ljP6qg=";
-+    hash = "sha256-cQnCTMmpdkvWwt7RFAIhAfmhVwGVn0Y8Z5Tr6lzDmS8=";
-   };
- 
-   build-system = [ setuptools ];
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index db665792f4da..c44ee5511b44 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -61,6 +61,7 @@
+   ./hardware/cpu/amd-ryzen-smu.nix
+   ./hardware/cpu/amd-sev.nix
+   ./hardware/cpu/intel-microcode.nix
++  ./hardware/cpu/intel-npu.nix
+   ./hardware/cpu/intel-sgx.nix
+   ./hardware/cpu/x86-msr.nix
+   ./hardware/decklink.nix
