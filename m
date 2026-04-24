@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "woile" <woile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vimPlugins: add misc plugin requests
-Date: Fri, 24 Apr 2026 07:40:37 +0000
-Message-ID: <512969.r4168776971@nixpkgs.nixlore.dev>
-In-Reply-To: <512969@nixpkgs.nixlore.dev>
-References: <512969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slint-tr-extractor: 1.15.1 -> 1.16.1
+Date: Fri, 24 Apr 2026 07:42:46 +0000
+Message-ID: <512926.c4311498097@nixpkgs.nixlore.dev>
+In-Reply-To: <512926@nixpkgs.nixlore.dev>
+References: <512926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512969#pullrequestreview-4168776971
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512926#issuecomment-4311498097
+X-GitHub-Login: woile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Tested on `x86_64-linux` and it works.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
