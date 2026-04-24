@@ -1,51 +1,31 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme-client: 1.3.3 -> 1.3.7, fix src url, adopt, updateScript
-Date: Fri, 24 Apr 2026 21:14:14 +0000
-Message-ID: <512932.c4316450457@nixpkgs.nixlore.dev>
-In-Reply-To: <512932@nixpkgs.nixlore.dev>
-References: <512932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: add systemd unit tests
+Date: Fri, 24 Apr 2026 21:25:14 +0000
+Message-ID: <512912.rc3140369435@nixpkgs.nixlore.dev>
+In-Reply-To: <512912.patch.1ada5dc3d7b6@nixpkgs.nixlore.dev>
+References: <512912@nixpkgs.nixlore.dev> <512912.patch.1ada5dc3d7b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512932#issuecomment-4316450457
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512912#discussion_r3140369435
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/tests/ceph-single-node-systemd.nix b/nixos/tests/ceph-single-node-systemd.nix
+> @@ -0,0 +1,306 @@
+> [...]
+> +            };
+> +          };
+> +          osd-instance = id: {
+> +            name = "ceph-osd@${id}";
+> +            value = {
+> +              overrideStrategy = "asDropin";
+> +              wantedBy = [ "ceph-osd.target" ];
+> +              unitConfig.ConditionPathExists = "/var/lib/ceph/bootstrap-osd/ceph.keyring";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Just an idea I'd like to bounce off someone: is it possible to add that Condition to the template unit in some way (potentially also via a dropin, whatever works)?
+If so then we could, in theory, move that to the NixOS Ceph module in the future, and instead of adding several dropins for each service to start, have the dependencies inverted by having the *ceph-osd.target* have a *wants* for all the OSDs (and do similar things for all the other services).
+This would transition from declaring each individual service to a high-level declaration of what services we want (in one place, meaning it's basically just one single `builtin.map` to get that single list), which is more compact and mimicks `services.ceph.osd.daemons`.
 
-Command: `nixpkgs-review pr 512932`
-Commit: [`73edb41535c9f883f85067849031ee326b97433d`](https://github.com/NixOS/nixpkgs/commit/73edb41535c9f883f85067849031ee326b97433d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/73edb41535c9f883f85067849031ee326b97433d..pull/512932/head))
-Merge: [`c6f9538c400f6a2f4b4d323be03ba118586997c6`](https://github.com/NixOS/nixpkgs/commit/c6f9538c400f6a2f4b4d323be03ba118586997c6)
-
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/24911929615
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- acme-client
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- acme-client
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- acme-client
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- acme-client
+Just an idea, please raise your concerns if you have any.
