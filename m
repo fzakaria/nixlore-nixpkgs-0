@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "felixzieger" <felixzieger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] emacs30: add a patch to fix upstream bug 80851
-Date: Fri, 24 Apr 2026 07:07:51 +0000
-Message-ID: <513010.merged.1777014471@nixpkgs.nixlore.dev>
-In-Reply-To: <513010@nixpkgs.nixlore.dev>
-References: <513010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scooter: 0.9.0 -> 0.9.1
+Date: Fri, 24 Apr 2026 07:12:40 +0000
+Message-ID: <512875.c4311349297@nixpkgs.nixlore.dev>
+In-Reply-To: <512875@nixpkgs.nixlore.dev>
+References: <512875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513010
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512875#issuecomment-4311349297
+X-GitHub-Login: felixzieger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 3f05c8657c7016fb8cfec9ca06dac066cdeddb91.
+@NixOS/nixpkgs-merge-bot merge
