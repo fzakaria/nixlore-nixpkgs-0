@@ -1,30 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xformers: use nvidia-ml-py instead of deprecated pynvml
-Date: Fri, 24 Apr 2026 18:02:11 +0000
-Message-ID: <513123.c4315271176@nixpkgs.nixlore.dev>
-In-Reply-To: <513123@nixpkgs.nixlore.dev>
-References: <513123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] dnsmasq: apply patch for CVE-2026-6507
+Date: Fri, 24 Apr 2026 18:02:40 +0000
+Message-ID: <513133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513123#issuecomment-4315271176
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513133
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #511545.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 513123 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python314Packages.xformers.gpuCheck --package python3Packages.xformers.gpuCheck`
-Commit: `f0e5df32acff3ac093bdf33aa7327d3af7129891`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.xformers.gpuCheck
-- python314Packages.xformers.gpuCheck.dist (python314Packages.xformers.gpuCheck.dist.dist)
-- python3Packages.xformers.gpuCheck
-- python3Packages.xformers.gpuCheck.dist (python3Packages.xformers.gpuCheck.dist.dist)
+GitHub: https://github.com/NixOS/nixpkgs/pull/513133
+base-commit: 7c3c26f2548f7e1b44f1afc2df760aef525fba5c
