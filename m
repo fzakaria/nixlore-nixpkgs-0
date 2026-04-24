@@ -1,94 +1,37 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] spyder: move to qt6
-Date: Fri, 24 Apr 2026 21:33:09 +0000
-Message-ID: <513189.patch.730c539ca1db@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] fmt: 12.0.0 -> 12.1.0
+Date: Fri, 24 Apr 2026 21:33:10 +0000
+Message-ID: <513189.patch.d0618a00c724@nixpkgs.nixlore.dev>
 In-Reply-To: <513189@nixpkgs.nixlore.dev>
 References: <513189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/730c539ca1db285a9f9095d814f00ae8905a1d46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/d0618a00c724cf32c1450a949f708dc65264cb15
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5fafdd05ab640b29959d96c4863bb95696388c0c)
----
- .../python-modules/spyder/default.nix            | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+Changelog: https://github.com/fmtlib/fmt/releases/tag/12.1.0
 
-diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
-index 34b1a155ab71..901e81578c39 100644
---- a/pkgs/development/python-modules/spyder/default.nix
-+++ b/pkgs/development/python-modules/spyder/default.nix
-@@ -4,7 +4,7 @@
-   fetchPypi,
+Closes #465179
+
+(cherry picked from commit c0d952e0dbf38c6e286c64644c2daf6bb8175f53)
+---
+ pkgs/development/libraries/fmt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
+index 281acff35b35..3b9a89e670f4 100644
+--- a/pkgs/development/libraries/fmt/default.nix
++++ b/pkgs/development/libraries/fmt/default.nix
+@@ -99,7 +99,7 @@ in
+   };
  
-   # nativeBuildInputs
--  pyqtwebengine,
-+  pyqt6-webengine,
- 
-   # build-system
-   setuptools,
-@@ -36,6 +36,7 @@
-   pylint-venv,
-   pyls-spyder,
-   pyopengl,
-+  pyqt6,
-   python-lsp-black,
-   python-lsp-ruff,
-   python-lsp-server,
-@@ -55,6 +56,7 @@
-   three-merge,
-   watchdog,
-   yarl,
-+  qt6,
- }:
- 
- buildPythonPackage rec {
-@@ -69,7 +71,7 @@ buildPythonPackage rec {
- 
-   patches = [ ./dont-clear-pythonpath.patch ];
- 
--  nativeBuildInputs = [ pyqtwebengine.wrapQtAppsHook ];
-+  nativeBuildInputs = [ qt6.wrapQtAppsHook ];
- 
-   build-system = [ setuptools ];
- 
-@@ -78,6 +80,11 @@ buildPythonPackage rec {
-     "python-lsp-server"
-   ];
- 
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtwayland
-+  ];
-+
-   dependencies = [
-     aiohttp
-     asyncssh
-@@ -105,7 +112,7 @@ buildPythonPackage rec {
-     pylint-venv
-     pyls-spyder
-     pyopengl
--    pyqtwebengine
-+    pyqt6-webengine
-     python-lsp-black
-     python-lsp-ruff
-     python-lsp-server
-@@ -125,12 +132,15 @@ buildPythonPackage rec {
-     three-merge
-     watchdog
-     yarl
-+    pyqt6
-   ]
-   ++ python-lsp-server.optional-dependencies.all;
- 
-   # There is no test for spyder
-   doCheck = false;
- 
-+  env.SPYDER_QT_BINDING = "pyqt6";
-+
-   postInstall = ''
-     # Add Python libs to env so Spyder subprocesses
-     # created to run compute kernels don't fail with ImportErrors
+   fmt_12 = generic {
+-    version = "12.0.0";
+-    hash = "sha256-AZDmIeU1HbadC+K0TIAGogvVnxt0oE9U6ocpawIgl6g=";
++    version = "12.1.0";
++    hash = "sha256-ZmI1Dv0ZabPlxa02OpERI47jp7zFfjpeWCy1WyuPYZ0=";
+   };
+ }
