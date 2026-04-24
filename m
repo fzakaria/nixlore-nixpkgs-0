@@ -1,41 +1,39 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] home-assistant-custom-components.battery_notes: 3.4.4 -> 3.4.5
-Date: Fri, 24 Apr 2026 20:40:38 +0000
-Message-ID: <513176.patch.ee25f9eb9625@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] home-assistant-custom-components.bodymiscale: 2026.4.2 -> 2026.4.3
+Date: Fri, 24 Apr 2026 20:40:39 +0000
+Message-ID: <513176.patch.630b8e59f175@nixpkgs.nixlore.dev>
 In-Reply-To: <513176@nixpkgs.nixlore.dev>
 References: <513176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513176/commits/ee25f9eb9625de22382d17ebe2512c84c5ba8146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513176/commits/630b8e59f17592e557affc7711797266cf45a864
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/andrew-codechimp/HA-Battery-Notes/compare/3.4.4...3.4.5
-
-Changelog: https://github.com/andrew-codechimp/HA-Battery-Notes/releases/tag/3.4.5
+Diff: https://github.com/dckiller51/bodymiscale/compare/2026.4.2...2026.4.3
 ---
- .../custom-components/battery_notes/package.nix               | 4 ++--
+ .../home-assistant/custom-components/bodymiscale/package.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix b/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
-index 225b6ba94873..387e6e24dfda 100644
---- a/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix b/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
+index 96e16216ee6f..8048490c4e66 100644
+--- a/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
+@@ -9,13 +9,13 @@
  buildHomeAssistantComponent rec {
-   owner = "andrew-codechimp";
-   domain = "battery_notes";
--  version = "3.4.4";
-+  version = "3.4.5";
+   owner = "dckiller51";
+   domain = "bodymiscale";
+-  version = "2026.4.2";
++  version = "2026.4.3";
  
    src = fetchFromGitHub {
      inherit owner;
-     repo = "HA-Battery-Notes";
-     tag = version;
--    hash = "sha256-aF6OeTiTuN1A1ffW9LjTtkFW4CAMPWFGX0scjKAUyOE=";
-+    hash = "sha256-amMrXBTkDZAeMjGScdXMyTZFm90o5jN3VbR2PTydgZA=";
+     repo = domain;
+     rev = version;
+-    hash = "sha256-4U3e6PCzr1zS/2y7RjYMSHDVeOuN+l+gp4EhKMXjzyA=";
++    hash = "sha256-hkwOgEiBqx0w8gc8ZouH6LWz/psZPT3E3scdKHugsYI=";
    };
  
-   # has no tests
+   dependencies = [
