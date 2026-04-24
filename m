@@ -1,13 +1,13 @@
-From: "stevenroose" <stevenroose@users.noreply.github.com>
+From: "0xB10C" <0xB10C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-25.11] bitcoin: 30.2 -> 31.0
-Date: Fri, 24 Apr 2026 15:30:20 +0000
-Message-ID: <512820.rc3138705366@nixpkgs.nixlore.dev>
-In-Reply-To: <512820.patch.110057d1500a@nixpkgs.nixlore.dev>
-References: <512820@nixpkgs.nixlore.dev> <512820.patch.110057d1500a@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2026 15:33:25 +0000
+Message-ID: <512820.rc3138720689@nixpkgs.nixlore.dev>
+In-Reply-To: <512820.rc3138705366@nixpkgs.nixlore.dev>
+References: <512820@nixpkgs.nixlore.dev> <512820.rc3138705366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512820#discussion_r3138705366
-X-GitHub-Login: stevenroose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512820#discussion_r3138720689
+X-GitHub-Login: 0xB10C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # "71A3B16735405025D447E8F274810B012346C9A6" # laanwj.gpg (not signed 31.0)
 > +    "67AA5B46E7AF78053167FE343B8F814A784218F8"
 
-Why did you remove the comment that this is Will's? (I know this is a backport, just curious.)
+Ah, dang. That wasn't on purpose. I probably just wanted to remove the `(not signed 30.2)` part.
