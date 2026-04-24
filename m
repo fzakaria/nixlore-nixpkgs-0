@@ -1,56 +1,37 @@
-From: "qrzbing" <qrzbing@users.noreply.github.com>
+From: "damhiya" <damhiya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] picgo: 3.0.3 -> 3.0.5
-Date: Thu, 10 Dec 2026 07:25:23 +0000
-Message-ID: <600198@nixpkgs.nixlore.dev>
+Subject: Overriding version does not work for several coqPackages
+Date: Fri, 24 Apr 2026 09:12:13 +0000
+Message-ID: <513029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600198
-X-GitHub-Login: qrzbing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513029
+X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210072523.OCqeX_IRFDcDwgCIt5069pVkosoHyNbMr7mgB_U4LpY@z>
 
-changelog: https://github.com/Molunerfinn/PicGo/releases/tag/v3.0.5
-Bump electron version to latest. Tracking #581880
-Prune devDependencies #578375
-Supersedes #592418
-Addresses CVE-2026-145888 #599262
+Some packages defined in `coqPackages` reexport corresponding package from `rocqPackages`. See [stdpp](https://github.com/NixOS/nixpkgs/blob/03ab2390a14960cfd1f66e2ac72f3f966058fbb6/pkgs/development/coq-modules/stdpp/default.nix#L58-L63) for example.
 
-## Things done
+However, this pattern of writing Coq derivations blocks overriding package version. Consider `coqPackages_9_0.stdpp.override { version = "1.12.0"; }`. This expression will internally invoke `stdpp` from `rocqPackages`, which does not contain hash for version "1.12.0".
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Branching based on package version instead of existence of package in `rocqPackages` could be a solution.
+For example, change `coq.rocqPackages ? stdpp` into `version >= 1.13.0` in the following code.
+https://github.com/NixOS/nixpkgs/blob/03ab2390a14960cfd1f66e2ac72f3f966058fbb6/pkgs/development/coq-modules/stdpp/default.nix#L59
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+List of (currently) relevant packages:
+* bignums
+* hierarchy-builder
+* iris
+* mathcomp
+* mathcomp-analysis
+* mathcomp-bigenough
+* mathcomp-finmap
+* parseque
+* relation-algebra
+* coq-elpi
+* stdlib
+* stdpp
+* vsrocq-language-server
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600198
-base-commit: 696cd32ccac649d67917cd8922f65ea52caf20f7
+GitHub: https://github.com/NixOS/nixpkgs/issues/513029
