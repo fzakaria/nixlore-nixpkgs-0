@@ -1,39 +1,31 @@
-From: "HexMix" <32300164+mnixry@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdm: 2.26.6 -> 2.26.8
-Date: Fri, 24 Apr 2026 16:16:56 +0000
-Message-ID: <513116.patch.fc0186f1c516@nixpkgs.nixlore.dev>
-In-Reply-To: <513116@nixpkgs.nixlore.dev>
-References: <513116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: update patches for tree-sitter 0.26 compatibility
+Date: Fri, 24 Apr 2026 16:24:19 +0000
+Message-ID: <513084.rc3139013288@nixpkgs.nixlore.dev>
+In-Reply-To: <513084.patch.b2d91e208ccc@nixpkgs.nixlore.dev>
+References: <513084@nixpkgs.nixlore.dev> <513084.patch.b2d91e208ccc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513116/commits/fc0186f1c51683ca747072dba9d385841db8fcef
-X-GitHub-Login: mnixry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513084#discussion_r3139013288
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pd/pdm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -252,13 +252,10 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      pkg-config
+> -  ]
+> -  ++ lib.optionals (variant == "macport") [
+>      texinfo
+>    ]
+>    ++ lib.optionals srcRepo [
+>      autoreconfHook
+> -    texinfo
 
-diff --git a/pkgs/by-name/pd/pdm/package.nix b/pkgs/by-name/pd/pdm/package.nix
-index fd15fc336149..266100f515ae 100644
---- a/pkgs/by-name/pd/pdm/package.nix
-+++ b/pkgs/by-name/pd/pdm/package.nix
-@@ -30,14 +30,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "pdm";
--  version = "2.26.6";
-+  version = "2.26.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pdm-project";
-     repo = "pdm";
-     tag = version;
--    hash = "sha256-khgaI9ivwF6i2zlW57vQtBwQpk5mzYVCV4lMOio7ibw=";
-+    hash = "sha256-9bUyiRsvCI4YUK3LVguy0yHSOPHL9gLwLKK9R745Bd0=";
-   };
- 
-   pythonRelaxDeps = [ "hishel" ];
+Analogously to autotools, texinfo is only needed when building from a source tree, but not when building release tarballs, since in the case of release tarballs, the precompiled .info files are already provided (much like the `configure` script is also provided in release tarballs, and hence autotools are not needed).
+
+Unless I'm mistaken, this change would bring texinfo to the closure in any case, instead of just when building from a srcRepo.
+
+At any rate, this change seems out of the scope of this PR, right?
