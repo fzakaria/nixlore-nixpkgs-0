@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arnis: 2.6.0 -> 2.7.0
+Subject: [PATCH 0/1] codex: 0.124.0 -> 0.125.0
 Date: Fri, 24 Apr 2026 20:19:55 +0000
-Message-ID: <513168.patch.9ef6fd193a64@nixpkgs.nixlore.dev>
-In-Reply-To: <513168@nixpkgs.nixlore.dev>
-References: <513168@nixpkgs.nixlore.dev>
+Message-ID: <513169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513168/commits/9ef6fd193a6449f98e42a07a3bacb7a322969e5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513169
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arnis/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ar/arnis/package.nix b/pkgs/by-name/ar/arnis/package.nix
-index 2ad0ce398089..7641b3342691 100644
---- a/pkgs/by-name/ar/arnis/package.nix
-+++ b/pkgs/by-name/ar/arnis/package.nix
-@@ -12,16 +12,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "arnis";
--  version = "2.6.0";
-+  version = "2.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "louis-e";
-     repo = "arnis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FO/8cQkw6CZWMjWgjx0/2KbfnYgIbHHWdgc4c5t4AEk=";
-+    hash = "sha256-7Fh/jhKVNeAlJn2PATEMkPROhsyUYTtUp+Dv0FXoIfs=";
-   };
- 
--  cargoHash = "sha256-R7dW2/7UInK3yLz5YHb6UYhLukPrv8NZ8lRYhQwsiMw=";
-+  cargoHash = "sha256-ZKr+BBcn6vKq3JuLkHqaVHM6Ug7BfUUTEmnePs7RKyc=";
- 
-   nativeBuildInputs = [
-     cargo-tauri.hook
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513169
+base-commit: 7de8a47790ed83d9a76f4f5aeb34c0a0daf8e555
