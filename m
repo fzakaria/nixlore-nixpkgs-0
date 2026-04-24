@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] mattermost-desktop: disable update checking
-Date: Fri, 24 Apr 2026 05:51:39 +0000
-Message-ID: <513000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermost-desktop: disable update checking
+Date: Fri, 24 Apr 2026 05:51:40 +0000
+Message-ID: <513000.patch.164e6373e4fc@nixpkgs.nixlore.dev>
+In-Reply-To: <513000@nixpkgs.nixlore.dev>
+References: <513000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513000/commits/164e6373e4fc566d31ea81d88ad4423e0af75ddc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #512364.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c3e216bd2786782fa611979a33bb131661002500)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513000
-base-commit: c3684e2a7ade10d921f91f0b2cc3bc6781a351fc
+ pkgs/by-name/ma/mattermost-desktop/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ma/mattermost-desktop/package.nix b/pkgs/by-name/ma/mattermost-desktop/package.nix
+index 7dc24b53521e..14911d6e4cb6 100644
+--- a/pkgs/by-name/ma/mattermost-desktop/package.nix
++++ b/pkgs/by-name/ma/mattermost-desktop/package.nix
+@@ -37,6 +37,8 @@ buildNpmPackage rec {
+       --replace-fail \
+         "const VERSION = childProcess.execSync('git rev-parse --short HEAD', {cwd: __dirname}).toString();" \
+         "const VERSION = process.env.version;"
++    substituteInPlace src/common/config/buildConfig.ts \
++      --replace-fail 'enableUpdateNotifications: true,' 'enableUpdateNotifications: false,'
+   '';
+ 
+   postBuild = ''
