@@ -1,30 +1,28 @@
-From: "Yaroslav Bolyukin" <iam@lach.pw>
+From: "nemeott" <nemeott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/libvirt: none firewall backend
-Date: Fri, 24 Apr 2026 00:49:53 +0000
-Message-ID: <512950.patch.a4788a7d56a3@nixpkgs.nixlore.dev>
-In-Reply-To: <512950@nixpkgs.nixlore.dev>
-References: <512950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stui: init at 0.3.6
+Date: Fri, 24 Apr 2026 00:51:28 +0000
+Message-ID: <512949.c4309634702@nixpkgs.nixlore.dev>
+In-Reply-To: <512949@nixpkgs.nixlore.dev>
+References: <512949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512950/commits/a4788a7d56a30d8d9557ab04cde6acffca43f865
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512949#issuecomment-4309634702
+X-GitHub-Login: nemeott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/libvirtd.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index ae854ac37cd9..148c9e5dc0ed 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -385,6 +385,7 @@ in
- 
-     firewallBackend = mkOption {
-       type = types.enum [
-+        "none"
-         "iptables"
-         "nftables"
-       ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512949`
+Commit: `b0069eee03d9f2d5c6cb25cd57bcdc9c2b82d70f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- stui
+- stui.dist
