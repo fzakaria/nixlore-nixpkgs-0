@@ -1,45 +1,50 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] route159: use installFonts
-Date: Fri, 24 Apr 2026 22:56:57 +0000
-Message-ID: <513216.patch.2a04bfb289a2@nixpkgs.nixlore.dev>
-In-Reply-To: <513216@nixpkgs.nixlore.dev>
-References: <513216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ecwolf: update source and meta
+Date: Fri, 24 Apr 2026 22:59:08 +0000
+Message-ID: <513217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513216/commits/2a04bfb289a212ead4b2ee54062541b6005acfb9
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513217
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/route159/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ro/route159/package.nix b/pkgs/by-name/ro/route159/package.nix
-index c042aa846ef4..d9cfe49a31cc 100644
---- a/pkgs/by-name/ro/route159/package.nix
-+++ b/pkgs/by-name/ro/route159/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchzip,
-+  installFonts,
- }:
- 
- let
-@@ -18,13 +19,7 @@ stdenvNoCC.mkDerivation {
-     stripRoot = false;
-   };
- 
--  installPhase = ''
--    runHook preInstall
--
--    install -D -m444 -t $out/share/fonts/opentype $src/*.otf
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     homepage = "https://dotcolon.net/font/route159/";
+- Change source to current repository. [See note at original BitBucket repo](https://bitbucket.org/ecwolf/ecwolf/src/master/)
+- ~Swapped to `nix-update-script` update script, removed irrelevant inputs~
+- Meta changes, added me as a maintainer
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513217
+base-commit: ff4630523dad44f3767696baff655fc9e70576bd
