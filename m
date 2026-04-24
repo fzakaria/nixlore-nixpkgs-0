@@ -1,60 +1,39 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "Matt Moriarity" <matt@mattmoriarity.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] limine: 11.4.0 -> 11.4.1
-Date: Fri, 24 Apr 2026 04:37:42 +0000
-Message-ID: <512987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] limine: 11.4.0 -> 11.4.1
+Date: Fri, 24 Apr 2026 04:37:43 +0000
+Message-ID: <512987.patch.d27cbb4cd3b4@nixpkgs.nixlore.dev>
+In-Reply-To: <512987@nixpkgs.nixlore.dev>
+References: <512987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512987/commits/d27cbb4cd3b4464ebd736834acaa8780e991d7ae
 X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    *** Release 11.4.1 ***
-
-    Noteworthy changes compared to the previous release, 11.4.0:
-
-    Bug fixes:
-        - Fix an issue with the limlz compressor/decompressor that could cause
-          spurious failures ("limine integrity error") on the legacy x86 BIOS
-          port.
-        - Portability fixes for the `limlzpack` build-time tool (mainly fixing
-          it on big-endian build systems).
-        - Miscellaneous bug fixes.
-
-In particular, the "limine integrity error" will cause a machine to be unbootable until you can reinstall the bootloader using an older generation, perhaps by booting an install ISO like I did. For this reason, I didn't want to wait for r-ryantm to get this update.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512987
-base-commit: c7770b178a7a476028305dface3476680eb4eb04
+ pkgs/by-name/li/limine/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
+index b24e31ee9e4a..62b4709f3a0f 100644
+--- a/pkgs/by-name/li/limine/package.nix
++++ b/pkgs/by-name/li/limine/package.nix
+@@ -47,14 +47,14 @@ in
+ # as bootloader for various platforms and corresponding binary and helper files.
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "limine";
+-  version = "11.4.0";
++  version = "11.4.1";
+ 
+   # We don't use the Git source but the release tarball, as the source has a
+   # `./bootstrap` script performing network access to download resources.
+   # Packaging that in Nix is very cumbersome.
+   src = fetchurl {
+     url = "https://github.com/Limine-Bootloader/Limine/releases/download/v${finalAttrs.version}/limine-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-2ZEZgQPznh7BvE5OLxno/4aH49tzME3ffuOENKQ8IaA=";
++    hash = "sha256-sTmjVVhOb2EOhohW/SMJgrM8HT5t6afq1ekv+6eZNuY=";
+   };
+ 
+   enableParallelBuilding = true;
