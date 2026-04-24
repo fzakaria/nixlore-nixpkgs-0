@@ -1,17 +1,17 @@
-From: "woile" <woile@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slint-tr-extractor: 1.15.1 -> 1.16.1
-Date: Fri, 24 Apr 2026 07:43:46 +0000
-Message-ID: <512926.r4168796867@nixpkgs.nixlore.dev>
-In-Reply-To: <512926@nixpkgs.nixlore.dev>
-References: <512926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] frama-c: 31.0 -> 32.1
+Date: Fri, 24 Apr 2026 07:45:34 +0000
+Message-ID: <512924.c4311512919@nixpkgs.nixlore.dev>
+In-Reply-To: <512924@nixpkgs.nixlore.dev>
+References: <512924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512926#pullrequestreview-4168796867
-X-GitHub-Login: woile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512924#issuecomment-4311512919
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks!
 
-Reviewed-by: woile <woile@users.noreply.github.com>
+Maybe we could keep a second `framac` package that would depend on `frama-c` and that is marked as deprecated? It would make the transition easier for people depending on it, wdyt?
