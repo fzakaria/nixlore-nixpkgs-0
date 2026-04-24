@@ -1,15 +1,29 @@
-From: "ynty" <ynty@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: direnv
-Date: Fri, 24 Apr 2026 12:40:12 +0000
-Message-ID: <513019.c4313212735@nixpkgs.nixlore.dev>
-In-Reply-To: <513019@nixpkgs.nixlore.dev>
-References: <513019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rain: 1.24.3 -> 1.24.4
+Date: Fri, 24 Apr 2026 12:41:00 +0000
+Message-ID: <512878.c4313217025@nixpkgs.nixlore.dev>
+In-Reply-To: <512878@nixpkgs.nixlore.dev>
+References: <512878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513019#issuecomment-4313212735
-X-GitHub-Login: ynty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512878#issuecomment-4313217025
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't build direnv on aarch64-darwin either, but the issue I encounter is: during the `checkPhase`, the build process gets stuck at arbitrary points and the terminal stops printing new information (even with --print-build-logs --verbose).
+@jiegec wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jiegec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jiegec is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
