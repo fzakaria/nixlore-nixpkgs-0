@@ -1,12 +1,12 @@
 From: "lveneris" <lveneris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] helium: init at 0.20.3
-Date: Fri, 24 Apr 2026 13:54:50 +0000
-Message-ID: <498572.rc3138152037@nixpkgs.nixlore.dev>
-In-Reply-To: <498572.rc3137811823@nixpkgs.nixlore.dev>
-References: <498572@nixpkgs.nixlore.dev> <498572.rc3137811823@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2026 13:55:48 +0000
+Message-ID: <498572.rc3138157519@nixpkgs.nixlore.dev>
+In-Reply-To: <498572.rc3137773056@nixpkgs.nixlore.dev>
+References: <498572@nixpkgs.nixlore.dev> <498572.rc3137773056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#discussion_r3138152037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#discussion_r3138157519
 X-GitHub-Login: lveneris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,10 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
 > @@ -153,16 +155,18 @@ stdenv.mkDerivation {
-> [...]
->      in
->      ''
->        mkdir -p "$out/bin"
->  
-> -      makeWrapper "${browserBinary}" "$out/bin/chromium" \
-> +      makeWrapper "${browserBinary}" "$out/bin/${browserName}" \
->          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-> +        --add-flags "--user-data-dir=\''${CHROME_USER_DATA_DIR:-\''${CHROME_CONFIG_HOME:-\''${XDG_CONFIG_HOME:-\''${HOME}/.config}}/${defaultDataDir}}" \
+>          gtk4
+>          libkrb5
+>        ];
+> -
+> +      browserName = chromium.browser.meta.mainProgram;
 
-In order to set the data directory correctly, yes. This was introduced to follow convention with Helium's packaging, and to avoid Helium and Chromium on the same system from conflicting with each other's settings.
+This approach is more adaptable if more variants are introduced, but I see your point. I will update this to use the same logic as in `chromium/browser.nix`.
