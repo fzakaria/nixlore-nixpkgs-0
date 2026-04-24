@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fvs2: init at 0.1.5; bottles-unwrapped: add fvs2
-Date: Fri, 24 Apr 2026 12:34:54 +0000
-Message-ID: <511730.c4313180294@nixpkgs.nixlore.dev>
-In-Reply-To: <511730@nixpkgs.nixlore.dev>
-References: <511730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.auth_oidc: 0.6.5-alpha -> 1.0.2
+Date: Fri, 24 Apr 2026 12:42:45 +0000
+Message-ID: <511962.r4170494273@nixpkgs.nixlore.dev>
+In-Reply-To: <511962@nixpkgs.nixlore.dev>
+References: <511962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511730#issuecomment-4313180294
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511962#pullrequestreview-4170494273
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6796
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
