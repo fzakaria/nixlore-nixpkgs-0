@@ -1,15 +1,70 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.14.20 -> 1.14.24
-Date: Fri, 24 Apr 2026 23:49:36 +0000
-Message-ID: <513165.merged.1777074576@nixpkgs.nixlore.dev>
-In-Reply-To: <513165@nixpkgs.nixlore.dev>
-References: <513165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylance: 4.0.0 -> 4.0.1
+Date: Fri, 24 Apr 2026 23:59:34 +0000
+Message-ID: <513192.c4317111825@nixpkgs.nixlore.dev>
+In-Reply-To: <513192@nixpkgs.nixlore.dev>
+References: <513192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513165
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513192#issuecomment-4317111825
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7ee27489f55b1d26a0b9d9aec0729a8446964d6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513192`
+Commit: `0e89daf26f6f92520c1c5ed9765584479db5608c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- python313Packages.lancedb
+- python313Packages.lancedb.dist
+- python313Packages.pylance
+- python313Packages.pylance.dist
+- python314Packages.crewai
+- python314Packages.crewai.dist
+- python314Packages.lancedb
+- python314Packages.lancedb.dist
+- python314Packages.pylance
+- python314Packages.pylance.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- python313Packages.lancedb
+- python313Packages.lancedb.dist
+- python313Packages.pylance
+- python313Packages.pylance.dist
+- python314Packages.crewai
+- python314Packages.crewai.dist
+- python314Packages.lancedb
+- python314Packages.lancedb.dist
+- python314Packages.pylance
+- python314Packages.pylance.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.lancedb
+- python313Packages.lancedb.dist
+- python313Packages.pylance
+- python313Packages.pylance.dist
+- python314Packages.lancedb
+- python314Packages.lancedb.dist
+- python314Packages.pylance
+- python314Packages.pylance.dist
