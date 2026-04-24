@@ -1,44 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lychee: 0.23.0 -> 0.24.2
-Date: Fri, 24 Apr 2026 13:41:15 +0000
-Message-ID: <513078.patch.0e37643e588a@nixpkgs.nixlore.dev>
-In-Reply-To: <513078@nixpkgs.nixlore.dev>
-References: <513078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/programs/ghost-complete: init
+Date: Fri, 24 Apr 2026 13:44:02 +0000
+Message-ID: <513079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513078/commits/0e37643e588a82d91d03ce45fd86af6f3d35dbee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513079
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ly/lychee/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adds a NixOS module that installs the ghost-complete package and sources the store-installed shell integration scripts, replacing the imperative `ghost-complete install` step. Supports zsh (init.zsh + ghost-complete.zsh), bash, and fish, gated on the respective `programs.<shell>.enable`.
 
-diff --git a/pkgs/by-name/ly/lychee/package.nix b/pkgs/by-name/ly/lychee/package.nix
-index a03a270d632c..44974e054d31 100644
---- a/pkgs/by-name/ly/lychee/package.nix
-+++ b/pkgs/by-name/ly/lychee/package.nix
-@@ -16,7 +16,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lychee";
--  version = "0.23.0";
-+  version = "0.24.2";
- 
-   src = fetchFromGitHub {
-     owner = "lycheeverse";
-@@ -31,10 +31,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-           '("cargo:rustc-env=GIT_DATE={}", "'$GIT_DATE'")'
-       rm -rf $out/.git
-     '';
--    hash = "sha256-Rfdys16a4N6B3NsmPsB3OpKjLGElFYvd4UtiRipy8iQ=";
-+    hash = "sha256-fXuLeLwrE/CINQKqk87o0Dp+8nGOqCyUkS5gTr9YOXY=";
-   };
- 
--  cargoHash = "sha256-5KL/PmBSU8xkOE9/w7uUBkJSOBPsj3Z4o/2VmzA/f3Q=";
-+  cargoHash = "sha256-21J6eH2xSLK2VWnsrMk9WaKjPJiNP2UQGJuYkZUqsnM=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513079
+base-commit: 1ffc44920eb2b014a87dcda410687ce830f81f53
