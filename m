@@ -1,15 +1,17 @@
-From: "TesseractCat" <TesseractCat@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-lpmd: init at 0.1.0-unstable-2026-09-16
-Date: Thu, 23 Apr 2026 23:52:58 +0000
-Message-ID: <506626.c4309225355@nixpkgs.nixlore.dev>
-In-Reply-To: <506626@nixpkgs.nixlore.dev>
-References: <506626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: avoid crashing when fds are closed during switch by using `systemd-run --wait --verbose` instead of `systemd-run --pipe`
+Date: Fri, 24 Apr 2026 09:57:02 +0000
+Message-ID: <506897.c4312304652@nixpkgs.nixlore.dev>
+In-Reply-To: <506897@nixpkgs.nixlore.dev>
+References: <506897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506626#issuecomment-4309225355
-X-GitHub-Login: TesseractCat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506897#issuecomment-4312304652
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like CachyOS just sets config to auto for powersave and balanced, leaves it off for performance, and otherwise doesn't change the config: https://github.com/CachyOS/intel-lpmd/commit/9c8739cd4ae946e756889c4440ea1aa3528b72c1.
+> I know that this being colorized may not be as consequential as the remote activation breaking, but I am sure people rely on the TTY being connected for other things too.
+
+FWIW I confirmed that with `systemd-run --wait --verbose --output=cat` and passing `--color=always` to `nvd` I can get colored output. Of course this is not transparent and does not extend to other uses of the TTY. My understanding of TTY's is incomplete, but it looks like the main alternative to this PR, #506745 , seems to have the same limitation.
