@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "djmaxus" <djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mpm: init at 2026.3
-Date: Fri, 24 Apr 2026 15:29:07 +0000
-Message-ID: <506150.rc3138699545@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2026 15:36:10 +0000
+Message-ID: <506150.rc3138734563@nixpkgs.nixlore.dev>
 In-Reply-To: <506150.rc3114471096@nixpkgs.nixlore.dev>
 References: <506150@nixpkgs.nixlore.dev> <506150.rc3114471096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3138699545
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3138734563
+X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    runHook preInstall
 > +    install -D "$src" "$out"/bin/mpm
 
-Operating on `$src` is the antipattern
+@eclairevoyant, what is a better way then? Should I do something else in addition to the change that @SuperSandro2000 suggested?
