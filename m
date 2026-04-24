@@ -1,17 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: direnv
-Date: Fri, 24 Apr 2026 13:43:13 +0000
-Message-ID: <513019.c4313648120@nixpkgs.nixlore.dev>
-In-Reply-To: <513019@nixpkgs.nixlore.dev>
-References: <513019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aider-chat: use Python 3.13
+Date: Fri, 24 Apr 2026 13:46:47 +0000
+Message-ID: <512977.c4313670131@nixpkgs.nixlore.dev>
+In-Reply-To: <512977@nixpkgs.nixlore.dev>
+References: <512977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513019#issuecomment-4313648120
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512977#issuecomment-4313670131
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm new to Nix and don't know how many binaries should be `codesign`ed.
+> I know Aider has worked with Python 3.13 for a long time, but its Python 3.14 compatibility is still unknown. Since Python 3.14 may become the default at some point, I suggest pinning it to python313 instead of python3
 
-Haven't look into this in details, but I think it might work if you add overrides for fish and/or zsh, or just force them to rebuild locally as in https://github.com/NixOS/nixpkgs/issues/507531.
+If the tests or some dependency breaks we can pin it to Python 3.13. I don't think this should be a concern at the moment.
