@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exa-py: init at 2.12.0-unstable-2026-04-15
-Date: Fri, 24 Apr 2026 15:22:00 +0000
-Message-ID: <511210.rc3138661248@nixpkgs.nixlore.dev>
-In-Reply-To: <511210.rc3137324203@nixpkgs.nixlore.dev>
-References: <511210@nixpkgs.nixlore.dev> <511210.rc3137324203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut1999: Add bonus content from second ISO
+Date: Fri, 24 Apr 2026 15:23:07 +0000
+Message-ID: <511365.c4314282754@nixpkgs.nixlore.dev>
+In-Reply-To: <511365@nixpkgs.nixlore.dev>
+References: <511365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511210#discussion_r3138661248
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511365#issuecomment-4314282754
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/exa-py/default.nix b/pkgs/development/python-modules/exa-py/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  # passthru
-> +  unstableGitUpdater,
-> +}:
-> +
-> +buildPythonPackage (finalAttrs: {
-> +  pname = "exa-py";
-> +  version = "2.12.0-unstable-2026-04-15";
-> +  pyproject = true;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-hm i thought CI would've caught this... I assumed it was enabled by default in the builder like strictDeps is
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6798
