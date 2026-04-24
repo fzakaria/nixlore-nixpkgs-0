@@ -1,75 +1,50 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Discord packages now depend on insecure OpenSSL 1.1
-Date: Fri, 24 Apr 2026 17:14:25 +0000
-Message-ID: <513122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.xformers: use nvidia-ml-py instead of deprecated pynvml
+Date: Fri, 24 Apr 2026 17:22:21 +0000
+Message-ID: <513123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513122
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513123
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a follow-up to https://github.com/NixOS/nixpkgs/pull/507728, around how we should handle Discord's new OpenSSL 1.1 dependency
+## Things done
 
-That PR updated the Linux Discord packages for Discord's new distro layout. The awkward leftover is that Discord now ships native modules linked against OpenSSL 1.1.
+`pynvml` is deprecated, and `nvidia-ml-py` offers the same API, so let's use it instead.
 
-For a reproducible example, using nixpkgs commit `9fbfe38ef3db396b357c3438c016d0dbc8cb7129`:
-```bash
-# See insecure warning for ptb package
-nix --extra-experimental-features 'nix-command flakes' run github:NixOS/nixpkgs/9fbfe38ef3db396b357c3438c016d0dbc8cb7129#legacyPackages.x86_64-linux.discord-ptb --impure
+cc @NixOS/cuda-maintainers
 
-# See OpenSSL 1.1
-nix --extra-experimental-features 'nix-command flakes' shell \
-  github:NixOS/nixpkgs/9fbfe38ef3db396b357c3438c016d0dbc8cb7129#brotli \
-  github:NixOS/nixpkgs/9fbfe38ef3db396b357c3438c016d0dbc8cb7129#binutils \
-  --command bash -euo pipefail -c '
-    src=$(nix --extra-experimental-features "nix-command flakes" build \
-      --no-link --print-out-paths --expr '\''
-        let
-          pkgs = (builtins.getFlake "github:NixOS/nixpkgs/9fbfe38ef3db396b357c3438c016d0dbc8cb7129").legacyPackages.x86_64-linux;
-          source = pkgs.discord-ptb.source.modules.discord_dispatch;
-        in
-          pkgs.fetchurl { inherit (source) url hash; }
-      '\'')
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-    tmp=$(mktemp -d)
-    trap "rm -rf $tmp" EXIT
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-    brotli -d < "$src" | tar -xf - -C "$tmp"
-
-    readelf -d "$tmp/files/discord_dispatch.node" | grep NEEDED
-    readelf -W --dyn-syms "$tmp/files/discord_dispatch.node" \
-      | awk '\''$7 == "UND" && /OPENSSL/ { print $8 }'\'' \
-      | head
-  '
-```
-Relevant output:
-```console
-Shared library: [libssl.so.1.1]
-Shared library: [libcrypto.so.1.1]
-ENGINE_init@OPENSSL_1_1_0
-X509_STORE_set_flags@OPENSSL_1_1_0
-SSL_CTX_free@OPENSSL_1_1_0
-```
-So the current behavior is _technically correct_: affected Discord variants depend on `openssl_1_1`, and users must allow `openssl-1.1.1w` through `permittedInsecurePackages`.
-
-The question is whether the current behavior gives Discord users the "right message"
-
-Discord is popular, and most users will compare this with other ways of installing Discord. Flatpak and other distros generally do not block Discord over this, so the nixpkgs error can easily read as "nixpkgs is being too strict" or "Discord is only insecure here", even though the underlying issue is upstream Discord shipping native code linked against EOL OpenSSL
-
-I do think our reason here is better than generic warnings like "this app is proprietary" or "this app uses X11". This is an actual runtime dependency on an EOL crypto library. But humans are humans, and if users mostly experience this as another nixpkgs annoyance they need to bypass to run Discord, the warning becomes less useful as a warning
-
-Possible options:
-
-- Keep current behavior as-is
-- Keep the warning, but document the Discord-specific reason somewhere visible (from a user POV), if possible
-- Something else entirely?
-
-I mainly want to avoid silently weakening the warning while also making the situation clearer for Discord users.
-
-Maintainers:
-@Artturin @Infinidoge @jopejoe1 @Scrumplex
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/513122
+GitHub: https://github.com/NixOS/nixpkgs/pull/513123
+base-commit: cf16153bdb789b2bf6bafa88f1d4b4f95fabf8d6
