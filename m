@@ -1,31 +1,51 @@
-From: "Conor" <conorbhoyle@gmail.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Abaddon: add chocoblocko9 as maintainer
-Date: Thu, 23 Apr 2026 23:59:49 +0000
-Message-ID: <512946.patch.91dc8aa090c7@nixpkgs.nixlore.dev>
-In-Reply-To: <512946@nixpkgs.nixlore.dev>
-References: <512946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tecoc: fix build with gcc15
+Date: Fri, 24 Apr 2026 00:02:18 +0000
+Message-ID: <512945.c4309326875@nixpkgs.nixlore.dev>
+In-Reply-To: <512945@nixpkgs.nixlore.dev>
+References: <512945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512946/commits/91dc8aa090c7530f4f3f90b2ff5a6deafc96a2ac
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512945#issuecomment-4309326875
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ab/abaddon/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ab/abaddon/package.nix b/pkgs/by-name/ab/abaddon/package.nix
-index 538a35f6f8e9..3ec1de372934 100644
---- a/pkgs/by-name/ab/abaddon/package.nix
-+++ b/pkgs/by-name/ab/abaddon/package.nix
-@@ -92,7 +92,7 @@ stdenv.mkDerivation rec {
-     mainProgram = "abaddon";
-     homepage = "https://github.com/uowuo/abaddon";
-     license = lib.licenses.gpl3Plus;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ choco98 ];
-     platforms = lib.platforms.linux;
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 512945`
+Commit: [`b1a13cc8a40e764ba11c0638ebe783938ef6fdef`](https://github.com/NixOS/nixpkgs/commit/b1a13cc8a40e764ba11c0638ebe783938ef6fdef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b1a13cc8a40e764ba11c0638ebe783938ef6fdef..pull/512945/head))
+Merge: [`79c6db1f04eea8690a3785d3c9f8f82a723f0ae9`](https://github.com/NixOS/nixpkgs/commit/79c6db1f04eea8690a3785d3c9f8f82a723f0ae9)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24864723417
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tecoc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tecoc
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tecoc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tecoc
