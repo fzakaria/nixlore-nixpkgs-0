@@ -1,28 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "krystianhub" <krystianhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abook: fix Darwin build by setting `CFLAGS=-std=gnu17`
-Date: Fri, 24 Apr 2026 15:57:53 +0000
-Message-ID: <512942.c4314506226@nixpkgs.nixlore.dev>
-In-Reply-To: <512942@nixpkgs.nixlore.dev>
-References: <512942@nixpkgs.nixlore.dev>
+Subject: Re: beszel: Beszel Hub doesn't collect S.M.A.R.T. data
+Date: Fri, 24 Apr 2026 16:01:05 +0000
+Message-ID: <512864.c4314530813@nixpkgs.nixlore.dev>
+In-Reply-To: <512864@nixpkgs.nixlore.dev>
+References: <512864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512942#issuecomment-4314506226
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512864#issuecomment-4314530813
+X-GitHub-Login: krystianhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 512942`
-Commit: `6c47f844208dfc136177005818c4787d419b74eb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- abook
-- lbdb
+Yes I did
