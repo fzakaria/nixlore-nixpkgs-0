@@ -1,67 +1,48 @@
-From: "Mirza Arnaut" <mirza.arnaut45@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] beszel: skip GPU relevant tests and fix racing conditions for darwin
-Date: Fri, 24 Apr 2026 22:09:26 +0000
-Message-ID: <513197.patch.be9d17b0b44a@nixpkgs.nixlore.dev>
-In-Reply-To: <513197@nixpkgs.nixlore.dev>
-References: <513197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.invocations: fix build
+Date: Fri, 24 Apr 2026 22:14:37 +0000
+Message-ID: <513198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513197/commits/be9d17b0b44ae5af4122b723bc6047bb3a8b3849
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513198
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin doesn't support Nvidia and AMD GPU utilities, so such test should
-be skipped.
+This project moved to pyproject.
 
-While building on darwin a racing condition is happening.
-To solve this, we add the following line to the
-`internal/hub/systems/system.go` file:
-```go
-defer func() { recover() }();
-```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/be/beszel/package.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
-index 2349cec610ab..e4dd6f1e962b 100644
---- a/pkgs/by-name/be/beszel/package.nix
-+++ b/pkgs/by-name/be/beszel/package.nix
-@@ -1,4 +1,5 @@
- {
-+  stdenv,
-   buildGo126Module,
-   lib,
-   fetchFromGitHub,
-@@ -53,6 +54,11 @@ buildGo126Module (finalAttrs: {
- 
-   vendorHash = "sha256-TVpZbK9V9/GqpVFcjF7QGD5XJJHzRgjVXZOImHQTR1k=";
- 
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace internal/hub/systems/system.go \
-+      --replace-fail "func (sys *System) StartUpdater() {" "func (sys *System) StartUpdater() { defer func() { recover() }();"
-+  '';
-+
-   preBuild = ''
-     mkdir -p internal/site/dist
-     cp -r ${finalAttrs.webui}/* internal/site/dist
-@@ -64,6 +70,17 @@ buildGo126Module (finalAttrs: {
-         "TestCollectorStartHelpers/nvtop_collector"
-         "TestApiRoutesAuthentication/GET_/update_-_shouldn't_exist_without_CHECK_UPDATES_env_var"
-         "TestConfigSyncWithTokens"
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+        "TestCollectorStartHelpers/nvidia-smi_collector"
-+        "TestCollectorStartHelpers/rocm-smi_collector"
-+        "TestCollectorStartHelpers/tegrastats_collector"
-+        "TestNewGPUManagerPriorityNvtopFallback"
-+        "TestNewGPUManagerPriorityMixedCollectors"
-+        "TestNewGPUManagerPriorityNvmlFallbackToNvidiaSmi"
-+        "TestNewGPUManagerConfiguredCollectorsMustStart"
-+        "TestNewGPUManagerConfiguredNvmlBypassesCapabilityGate"
-+        "TestNewGPUManagerJetsonIgnoresCollectorConfig"
-       ];
-     in
-     [
+GitHub: https://github.com/NixOS/nixpkgs/pull/513198
+base-commit: 7e728862960bcb3e21520807bd6db5f968ee4079
