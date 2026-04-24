@@ -1,23 +1,27 @@
-From: "Bad3r" <Bad3r@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brave-origin: init at 1.91.157
-Date: Fri, 24 Apr 2026 08:12:40 +0000
-Message-ID: <511131.r4168967584@nixpkgs.nixlore.dev>
-In-Reply-To: <511131@nixpkgs.nixlore.dev>
-References: <511131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut1999: Add bonus content from second ISO
+Date: Fri, 24 Apr 2026 09:01:28 +0000
+Message-ID: <511365.c4311929949@nixpkgs.nixlore.dev>
+In-Reply-To: <511365@nixpkgs.nixlore.dev>
+References: <511365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511131#pullrequestreview-4168967584
-X-GitHub-Login: Bad3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511365#issuecomment-4311929949
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-> Thanks for the input @Bad3r! :)
-> 
-> I think I have addressed all your comments. Just let me know if I missed something or you have additional feedback.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Great, thank you! LGTM, feel free to resolve the inline comments, I can't seem to be able to do it from my end.
+Command: `nixpkgs-review pr 511365`
+Commit: `a6b09232db7bf5051cc3d1d9766407cc4105161e`
 
-Reviewed-by: Bad3r <Bad3r@users.noreply.github.com>
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ut1999
