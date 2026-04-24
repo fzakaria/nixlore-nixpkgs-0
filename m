@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut1999: Add bonus content from second ISO
-Date: Fri, 24 Apr 2026 15:23:07 +0000
-Message-ID: <511365.c4314282754@nixpkgs.nixlore.dev>
-In-Reply-To: <511365@nixpkgs.nixlore.dev>
-References: <511365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yasr: fix build with gcc15
+Date: Fri, 24 Apr 2026 15:45:51 +0000
+Message-ID: <511186.c4314421047@nixpkgs.nixlore.dev>
+In-Reply-To: <511186@nixpkgs.nixlore.dev>
+References: <511186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511365#issuecomment-4314282754
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511186#issuecomment-4314421047
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6798
+I'm not sure if this is the best approach as though `yasr` defaults to `eflite` it's not a strict requirement. It can use other backends.
