@@ -1,15 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.rich-tables: 0.8.0 -> 0.9.0
-Date: Fri, 24 Apr 2026 10:04:13 +0000
-Message-ID: <511378.c4312345877@nixpkgs.nixlore.dev>
-In-Reply-To: <511378@nixpkgs.nixlore.dev>
-References: <511378@nixpkgs.nixlore.dev>
+Subject: Re: libldac-dec: wireplumber crashes when receiving ldac audio over bluetooth
+Date: Fri, 24 Apr 2026 10:35:27 +0000
+Message-ID: <511056.c4312518458@nixpkgs.nixlore.dev>
+In-Reply-To: <511056@nixpkgs.nixlore.dev>
+References: <511056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511378#issuecomment-4312345877
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511056#issuecomment-4312518458
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates are pretty trivial here, so I'd like to merge this in a day or two if no objection rises.
+Is
+```nix
+services.pipewire.package = pkgs.pipewire.override { ldacBtDecodeSupport = true; }
+```
+Or 
+```nix
+services.pipewire.package = pkgs.pipewire.override { libldac-dec = null; }
+```
+fixes it?
