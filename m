@@ -1,30 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cuda-bindings: fix lib lookups
-Date: Fri, 24 Apr 2026 18:00:23 +0000
-Message-ID: <512828.c4315261795@nixpkgs.nixlore.dev>
-In-Reply-To: <512828@nixpkgs.nixlore.dev>
-References: <512828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pumpkin: init at 0-unstable-2026-03-05
+Date: Fri, 24 Apr 2026 18:02:03 +0000
+Message-ID: <512627.c4315270495@nixpkgs.nixlore.dev>
+In-Reply-To: <512627@nixpkgs.nixlore.dev>
+References: <512627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512828#issuecomment-4315261795
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512627#issuecomment-4315270495
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 512828 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python314Packages.xformers.gpuCheck --package python3Packages.xformers.gpuCheck`
-Commit: `df356804c4b541336b4be5d59770e7320bb3d1fb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.xformers.gpuCheck
-- python314Packages.xformers.gpuCheck.dist (python314Packages.xformers.gpuCheck.dist.dist)
-- python3Packages.xformers.gpuCheck
-- python3Packages.xformers.gpuCheck.dist (python3Packages.xformers.gpuCheck.dist.dist)
+also, your base branch of Nixpkgs is almost 3 months old, why's that?
