@@ -1,29 +1,17 @@
 From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-test-driver: add release notes for 26.05
-Date: Fri, 24 Apr 2026 11:02:03 +0000
-Message-ID: <513051.rc3137244746@nixpkgs.nixlore.dev>
-In-Reply-To: <513051.patch.2699e59ed62e@nixpkgs.nixlore.dev>
-References: <513051@nixpkgs.nixlore.dev> <513051.patch.2699e59ed62e@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2026 11:02:20 +0000
+Message-ID: <513051.r4169942783@nixpkgs.nixlore.dev>
+In-Reply-To: <513051@nixpkgs.nixlore.dev>
+References: <513051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513051#discussion_r3137244746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513051#pullrequestreview-4169942783
 X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-> @@ -51,6 +51,13 @@
->  
->    Users who wish to keep the classic daemon can set: `services.dbus.implementation = "dbus";`
->  
-> +- The NixOS integration test driver now supports `systemd-nspawn` containers as an alternative backend to QEMU virtual machines ([#470248](https://github.com/NixOS/nixpkgs/pull/470248), [#478109](https://github.com/NixOS/nixpkgs/pull/478109), [#479968](https://github.com/NixOS/nixpkgs/pull/479968)).
-> +  Most NixOS integration tests do not require a full VM, and switching them to containers can considerably reduce test time and resource usage.
-> +  Container-based tests also run fine on Nix builders that are themselves VMs without KVM, and because containers can bind-mount host device nodes, they make it possible to exercise GPU/CUDA workloads from within NixOS integration tests.
-> +  See the NixOS manual section on writing tests for details on how to opt in and on the limitations of the container backend.
+Approved.
 
-Would it make sense to link to the manual?
-
-```suggestion
-  See [the NixOS manual section on writing tests](https://nixos.org/manual/nixos/stable/#sec-writing-nixos-tests) for details on how to opt in and on the limitations of the container backend.
-```
+Reviewed-by: bryanhonof <bryanhonof@users.noreply.github.com>
