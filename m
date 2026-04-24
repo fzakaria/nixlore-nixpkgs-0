@@ -1,48 +1,31 @@
-From: "yamashitax" <yamashitax@users.noreply.github.com>
+From: =?utf-8?q?=E5=B1=B1=E4=B8=8B?= <git@yamashit.ax>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libetpan: fix Darwin build by setting `CFLAGS=-std=gnu17`
-Date: Fri, 24 Apr 2026 04:40:18 +0000
-Message-ID: <512991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libetpan: fix Darwin build by setting `CFLAGS=-std=gnu17`
+Date: Fri, 24 Apr 2026 04:40:19 +0000
+Message-ID: <512991.patch.596789c0e813@nixpkgs.nixlore.dev>
+In-Reply-To: <512991@nixpkgs.nixlore.dev>
+References: <512991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512991/commits/596789c0e813531142f7dadf4d7efc32a9a7b318
 X-GitHub-Login: yamashitax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refs: https://github.com/NixOS/nixpkgs/issues/511329
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/512991
-base-commit: 5c26476b93df08dec4b5d417d37daf5322b14d1e
+ pkgs/by-name/li/libetpan/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/li/libetpan/package.nix b/pkgs/by-name/li/libetpan/package.nix
+index c9f3a1566389..bc1f6c6e9bd9 100644
+--- a/pkgs/by-name/li/libetpan/package.nix
++++ b/pkgs/by-name/li/libetpan/package.nix
+@@ -104,6 +104,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [ openssl ];
+ 
++  configureFlags = [ "CFLAGS=-std=gnu17" ];
++
+   configureScript = "./autogen.sh";
+ 
+   meta = {
