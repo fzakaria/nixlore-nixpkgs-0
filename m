@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exo: 1.0.70 -> 1.0.71
-Date: Fri, 24 Apr 2026 23:34:20 +0000
-Message-ID: <513203.r4174003273@nixpkgs.nixlore.dev>
-In-Reply-To: <513203@nixpkgs.nixlore.dev>
-References: <513203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-headless: fix signing on darwin
+Date: Fri, 24 Apr 2026 23:35:41 +0000
+Message-ID: <513225.r4174007927@nixpkgs.nixlore.dev>
+In-Reply-To: <513225@nixpkgs.nixlore.dev>
+References: <513225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513203#pullrequestreview-4174003273
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513225#pullrequestreview-4174007927
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 8986 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
