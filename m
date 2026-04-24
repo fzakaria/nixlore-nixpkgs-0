@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "naurissteins" <naurissteins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-25.11] openssh: 10.2p1 -> 10.3p1; update to latest gssapi patch
-Date: Fri, 24 Apr 2026 20:03:46 +0000
-Message-ID: <511739.merged.1777061026@nixpkgs.nixlore.dev>
-In-Reply-To: <511739@nixpkgs.nixlore.dev>
-References: <511739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] veila: init at 0.4.0
+Date: Fri, 24 Apr 2026 21:07:26 +0000
+Message-ID: <511803.c4316410498@nixpkgs.nixlore.dev>
+In-Reply-To: <511803@nixpkgs.nixlore.dev>
+References: <511803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511739
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511803#issuecomment-4316410498
+X-GitHub-Login: naurissteins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as 2c439b6989c575b8bd08ad227f98e9a45da36293.
+Hi @diogotcorreia Thank you for suggestions
