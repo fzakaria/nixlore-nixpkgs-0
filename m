@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyter-ydoc: 4.1.1 -> 4.2.0
-Date: Fri, 24 Apr 2026 08:55:34 +0000
-Message-ID: <512967.c4311897085@nixpkgs.nixlore.dev>
-In-Reply-To: <512967@nixpkgs.nixlore.dev>
-References: <512967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/collabora-online: nixos test for nextcloud integration
+Date: Fri, 24 Apr 2026 08:57:36 +0000
+Message-ID: <513025.c4311908615@nixpkgs.nixlore.dev>
+In-Reply-To: <513025@nixpkgs.nixlore.dev>
+References: <513025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512967#issuecomment-4311897085
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513025#issuecomment-4311908615
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not a stable version.
+The nixos test is still using sleep calls, I will make it less flaky and verify the flakiness on makemake.
