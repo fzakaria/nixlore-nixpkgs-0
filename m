@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] dash: 0.5.13.1 -> 0.5.13.2
-Date: Fri, 24 Apr 2026 21:33:56 +0000
-Message-ID: <513189.patch.0886c155087a@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] Merge release-25.11 into staging-next-25.11
+Date: Fri, 24 Apr 2026 21:33:57 +0000
+Message-ID: <513189.patch.d3063c551c05@nixpkgs.nixlore.dev>
 In-Reply-To: <513189@nixpkgs.nixlore.dev>
 References: <513189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/0886c155087aa8dfbe7ebd596f010a83d4ac31c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189/commits/d3063c551c0583fcd1839eec77ec00468811d995
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 805e277b0b0addc9b3d04a185932a799f694448a)
----
- pkgs/by-name/da/dash/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/da/dash/package.nix b/pkgs/by-name/da/dash/package.nix
-index 030968dbc904..6235e5193f8a 100644
---- a/pkgs/by-name/da/dash/package.nix
-+++ b/pkgs/by-name/da/dash/package.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dash";
--  version = "0.5.13.1";
-+  version = "0.5.13.2";
- 
-   src = fetchurl {
-     url = "http://gondor.apana.org.au/~herbert/dash/files/dash-${finalAttrs.version}.tar.gz";
--    hash = "sha256-2ScbzgnBJ9mGbiXAEVgt3HWrmIlYoEvE2FU6O48w43A=";
-+    hash = "sha256-5xNoJrHu1s4xk+iv+i9wsbK5Fo3ZH/p9209G6eYgVP4=";
-   };
- 
-   strictDeps = true;
+[nixlore: commit d3063c551c0583fcd1839eec77ec00468811d995 is a merge and has no patch of its own.]
