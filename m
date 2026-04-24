@@ -1,40 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ome-zarr-models: 1.6 -> 1.7
-Date: Fri, 24 Apr 2026 05:13:08 +0000
-Message-ID: <512996.patch.6fea84331816@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ome-zarr: 0.13.0 -> 0.16.0
+Date: Fri, 24 Apr 2026 05:13:09 +0000
+Message-ID: <512996.patch.dec2db46db2f@nixpkgs.nixlore.dev>
 In-Reply-To: <512996@nixpkgs.nixlore.dev>
 References: <512996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512996/commits/6fea84331816df76836db591de9461a2b5badd35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512996/commits/dec2db46db2f84c18c6202d2718bf46942068b80
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ome-zarr-models/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Diff: https://github.com/ome/ome-zarr-py/compare/v0.13.0...v0.16.0
 
-diff --git a/pkgs/development/python-modules/ome-zarr-models/default.nix b/pkgs/development/python-modules/ome-zarr-models/default.nix
-index b2845786c753..2446794262ad 100644
---- a/pkgs/development/python-modules/ome-zarr-models/default.nix
-+++ b/pkgs/development/python-modules/ome-zarr-models/default.nix
-@@ -23,14 +23,15 @@
+Changelog: https://github.com/ome/ome-zarr-py/releases/tag/v0.16.0
+---
+ pkgs/development/python-modules/ome-zarr/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ome-zarr/default.nix b/pkgs/development/python-modules/ome-zarr/default.nix
+index 060e4c29be6f..980adf7d6864 100644
+--- a/pkgs/development/python-modules/ome-zarr/default.nix
++++ b/pkgs/development/python-modules/ome-zarr/default.nix
+@@ -10,6 +10,7 @@
+   # dependencies
+   aiohttp,
+   dask,
++  deprecated,
+   fsspec,
+   numpy,
+   rangehttpserver,
+@@ -25,14 +26,15 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "ome-zarr-models";
--  version = "1.6";
-+  version = "1.7";
+   pname = "ome-zarr";
+-  version = "0.13.0";
++  version = "0.16.0";
    pyproject = true;
 +  __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "ome-zarr-models";
-     repo = "ome-zarr-models-py";
+     owner = "ome";
+     repo = "ome-zarr-py";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-z2qBQhgijJB8O5smlJ4Y0FMS6UoMZcHVIJn5JuYq/IU=";
-+    hash = "sha256-UT/LvbTGo6UueEUwELqnfhERvxtg04Ukrcpo1yTa80c=";
+-    hash = "sha256-bRksh6ZKqF6cL6XnWBsQRb4gRVxH/vutKtep6SyFo48=";
++    hash = "sha256-hrk+F1a1yJzaIb7G80sGdqeMb2POIAD2gLOfK57A22A=";
    };
  
    build-system = [
+@@ -46,6 +48,7 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     aiohttp
+     dask
++    deprecated
+     fsspec
+     numpy
+     rangehttpserver
