@@ -1,36 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202604231 -> 0.1.202604241
-Date: Fri, 24 Apr 2026 09:19:28 +0000
-Message-ID: <513028.c4312029871@nixpkgs.nixlore.dev>
-In-Reply-To: <513028@nixpkgs.nixlore.dev>
-References: <513028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-desktop: 0.9.0 -> 0.10.0
+Date: Fri, 24 Apr 2026 09:19:32 +0000
+Message-ID: <513015.r4169351511@nixpkgs.nixlore.dev>
+In-Reply-To: <513015@nixpkgs.nixlore.dev>
+References: <513015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513028#issuecomment-4312029871
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513015#pullrequestreview-4169351511
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 513028`
-Commit: `0508eecf5b7776a8c6ea833953fc1de0b8928511`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- prowler
-- prowler.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
-- python314Packages.iamdata
-- python314Packages.iamdata.dist
-- python314Packages.py-iam-expand
-- python314Packages.py-iam-expand.dist
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
