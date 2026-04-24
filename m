@@ -1,22 +1,15 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gymnasium: 1.2.3 -> 1.3.0
-Date: Fri, 24 Apr 2026 23:34:36 +0000
-Message-ID: <513131.rc3140787462@nixpkgs.nixlore.dev>
-In-Reply-To: <513131.patch.c5e4d5f03fe3@nixpkgs.nixlore.dev>
-References: <513131@nixpkgs.nixlore.dev> <513131.patch.c5e4d5f03fe3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.14.20 -> 1.14.24
+Date: Fri, 24 Apr 2026 23:49:36 +0000
+Message-ID: <513165.merged.1777074576@nixpkgs.nixlore.dev>
+In-Reply-To: <513165@nixpkgs.nixlore.dev>
+References: <513165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513131#discussion_r3140787462
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513165
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/stable-baselines3/default.nix b/pkgs/development/python-modules/stable-baselines3/default.nix
-> @@ -24,6 +24,7 @@ buildPythonPackage (finalAttrs: {
->    pname = "stable-baselines3";
->    version = "2.8.0";
->    pyproject = true;
-> +  __structuredAttrs = true;
-
-why is this line needed?
+Merged into master as e7ee27489f55b1d26a0b9d9aec0729a8446964d6.
