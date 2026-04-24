@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esp-generate: 1.2.0 -> 1.3.0
-Date: Fri, 24 Apr 2026 16:57:33 +0000
-Message-ID: <513105.c4314895971@nixpkgs.nixlore.dev>
-In-Reply-To: <513105@nixpkgs.nixlore.dev>
-References: <513105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xr-chaperone: init at 0-unstable-2026-05-20
+Date: Fri, 24 Apr 2026 16:59:13 +0000
+Message-ID: <513111.c4314904727@nixpkgs.nixlore.dev>
+In-Reply-To: <513111@nixpkgs.nixlore.dev>
+References: <513111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513105#issuecomment-4314895971
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513111#issuecomment-4314904727
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-513105-to-release-25.11 origin/release-25.11
-cd .worktree/backport-513105-to-release-25.11
-git switch --create backport-513105-to-release-25.11
-git cherry-pick -x 17388102f5ad3f24121d530cefb396ffdcc51e96
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513111`
+Commit: `0b75368972da37e9ce21b1c549fa56a39e43571c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xr-chaperone
