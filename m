@@ -1,13 +1,13 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "aadi-rai" <aadi-rai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/roundcube: cannot upload attachment smaller than maxAttachmentSize
-Date: Fri, 24 Apr 2026 10:45:04 +0000
-Message-ID: <506235.reopened.1777027504@nixpkgs.nixlore.dev>
-In-Reply-To: <506235@nixpkgs.nixlore.dev>
-References: <506235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lovely-injector: 0.8.0 -> 0.9.0
+Date: Fri, 24 Apr 2026 12:54:32 +0000
+Message-ID: <506252.reopened.1777035272@nixpkgs.nixlore.dev>
+In-Reply-To: <506252@nixpkgs.nixlore.dev>
+References: <506252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506235
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506252
+X-GitHub-Login: aadi-rai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
