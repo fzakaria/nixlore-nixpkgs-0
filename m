@@ -1,27 +1,24 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bartib: add nix-update-script
-Date: Fri, 24 Apr 2026 19:43:43 +0000
-Message-ID: <513144.c4315830924@nixpkgs.nixlore.dev>
-In-Reply-To: <513144@nixpkgs.nixlore.dev>
-References: <513144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ungoogled-chromium: 147.0.7727.101-1 -> 147.0.7727.116-1
+Date: Fri, 24 Apr 2026 19:43:57 +0000
+Message-ID: <513158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513144#issuecomment-4315830924
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513158
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #513151.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 513144`
-Commit: `084d1fa6df8f90ff679a1905f0c7bcbcca564663`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bartib
+GitHub: https://github.com/NixOS/nixpkgs/pull/513158
+base-commit: bcd4098c118f609ac5682351fb5bba3407ab1399
