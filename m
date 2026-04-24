@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dockerflow: 2026.01.26 -> 2026.03.04
-Date: Tue, 21 Apr 2026 20:19:29 +0000
-Message-ID: <497619.merged.1776802769@nixpkgs.nixlore.dev>
-In-Reply-To: <497619@nixpkgs.nixlore.dev>
-References: <497619@nixpkgs.nixlore.dev>
+Subject: Re: Kimai: API invoice endpoint missing customer-level access control (IDOR)
+Date: Fri, 24 Apr 2026 17:48:48 +0000
+Message-ID: <497620.c4315200530@nixpkgs.nixlore.dev>
+In-Reply-To: <497620@nixpkgs.nixlore.dev>
+References: <497620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497619
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497620#issuecomment-4315200530
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bb04605e3f3f18efc2fd3fad8fca52806fc81ff.
+Fixed by https://github.com/NixOS/nixpkgs/pull/495251 for NixOS Unstable and by https://github.com/NixOS/nixpkgs/pull/499270 for NixOS 25.11
