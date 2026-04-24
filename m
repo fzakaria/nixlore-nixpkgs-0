@@ -1,19 +1,235 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moon: 2.3.2 -> 2.4.6
-Date: Fri, 24 Apr 2026 11:39:31 +0000
-Message-ID: <512794.r4170132918@nixpkgs.nixlore.dev>
-In-Reply-To: <512794@nixpkgs.nixlore.dev>
-References: <512794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.7.12 -> 2.7.13
+Date: Fri, 24 Apr 2026 11:42:45 +0000
+Message-ID: <512734.c4312867284@nixpkgs.nixlore.dev>
+In-Reply-To: <512734@nixpkgs.nixlore.dev>
+References: <512734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512794#pullrequestreview-4170132918
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512734#issuecomment-4312867284
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM from a functional standpoint now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Command: `nixpkgs-review pr 512734`
+Commit: `1e4e7754c7a77161b885876e8331644c3bc0633b`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- mpc-qt
+
+  :x: 17 packages failed to build:
+
+- auto-editor
+- cliamp
+- gpodder
+- hydrus
+- hydrus.doc
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- previewqt
+- python313Packages.mpv
+- python313Packages.mpv.dist
+- python314Packages.mpv
+- python314Packages.mpv.dist
+- switchfin
+- szurubooru.server
+- szurubooru.server.dist
+- video-downloader
+- wtwitch
+
+  :white_check_mark: 93 packages built:
+
+- ani-cli
+- botamusique
+- catt
+- catt.dist
+- cplay-ng
+- cplay-ng.dist
+- curseradio
+- curseradio.dist
+- deno
+- dmlive
+- dra-cla
+- era
+- ff2mpv
+- ff2mpv-go
+- gallery-dl
+- gallery-dl.dist
+- gleam
+- gonic
+- gophertube
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- invidtui
+- jellyfin-tui
+- jellytui
+- kodiPackages.sendtokodi
+- mkchromecast
+- mkchromecast.dist
+- moodle-dl
+- moodle-dl.dist
+- mopidy-youtube
+- mopidy-youtube.dist
+- mov-cli
+- mov-cli.dist
+- mpv
+- mpvScripts.mpv-playlistmanager
+- nixpkgs-manual
+- parrot
+- persepolis
+- pinchflat
+- pipe-viewer
+- pipe-viewer.devdoc
+- python313Packages.bgutil-ytdlp-pot-provider
+- python313Packages.bgutil-ytdlp-pot-provider.dist
+- python313Packages.tubeup
+- python313Packages.tubeup.dist
+- python313Packages.yark
+- python313Packages.yark.dist
+- yt-dlp (python313Packages.yt-dlp)
+- yt-dlp.dist (python313Packages.yt-dlp.dist)
+- python314Packages.bgutil-ytdlp-pot-provider
+- python314Packages.bgutil-ytdlp-pot-provider.dist
+- python314Packages.tubeup
+- python314Packages.tubeup.dist
+- python314Packages.yark
+- python314Packages.yark.dist
+- python314Packages.yt-dlp
+- python314Packages.yt-dlp.dist
+- quarto
+- quartoMinimal
+- radio-cli
+- scdl
+- scdl.dist
+- shira
+- shira.dist
+- somafm-cli
+- spotdl
+- spotdl.dist
+- subtitleedit
+- tomato-c
+- vimPlugins.ddc-filter-matcher_head
+- vimPlugins.ddc-filter-sorter_rank
+- vimPlugins.ddc-fuzzy
+- vimPlugins.ddc-source-around
+- vimPlugins.ddc-source-file
+- vimPlugins.ddc-source-lsp
+- vimPlugins.ddc-ui-native
+- vimPlugins.ddc-ui-pum
+- vimPlugins.ddc-vim
+- vimPlugins.denops-vim
+- vimPlugins.peek-nvim
+- vimPlugins.vim-pluto
+- yewtube
+- yewtube.dist
+- youtube-tui
+- ytcc
+- ytcc.dist
+- ytdl-sub
+- ytdl-sub.dist
+- ytdownloader
+- ytfzf
+- ytmdl
+- ytmdl.dist
+- ytui-music
+
+---
+
+Error logs: `aarch64-darwin`
+
+cliamp
+<pre>ok  	cliamp/external/local	0.309s
+ok  	cliamp/external/navidrome	0.340s
+ok  	cliamp/external/plex	0.358s
+ok  	cliamp/external/radio	0.356s
+ok  	cliamp/external/spotify	0.603s
+ok  	cliamp/internal/appdir	0.290s
+ok  	cliamp/internal/appmeta	0.288s
+ok  	cliamp/internal/browser	0.290s
+ok  	cliamp/internal/control	0.300s
+ok  	cliamp/internal/fileutil	0.312s
+ok  	cliamp/internal/httpclient	0.359s
+ok  	cliamp/internal/playback	0.285s
+ok  	cliamp/internal/resume	0.309s
+ok  	cliamp/internal/sshurl	0.293s
+ok  	cliamp/internal/tomlutil	0.297s
+--- FAIL: TestServerMultipleRequestsSameConnection (0.00s)
+    client_test.go:189: NewServer: ipc: listen: listen unix /nix/var/nix/b/5z6xpdb6a80vvq5zv4vhz8psnh/TestServerMultipleRequestsSameConnection1106232410/001/cliamp.sock: bind: invalid argument
+FAIL
+FAIL	cliamp/ipc	0.312s
+FAIL</pre>
+
+python313Packages.mpv
+<pre>FAILED tests/test_mpv.py::TestStreams::test_play_context - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestStreams::test_python_stream - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestStreams::test_python_stream_exception - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestStreams::test_stream_open_exception - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestStreams::test_stream_open_forward - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_log_handler - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_wait_for_event - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_wait_for_event_shutdown - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_wait_for_property_event_overflow - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_wait_for_property_negative - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_wait_for_property_positive - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_wait_for_property_shutdown - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_wait_for_shutdown - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::CommandTests::test_async_command - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::CommandTests::test_loadfile_with_subtitles - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::CommandTests::test_sub_add - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::RegressionTests::test_instance_method_property_observer - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::RegressionTests::test_unobserve_property_runtime_error - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::RegressionTests::test_wait_for_property_concurrency - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+======================== 43 failed, 4 passed in 19.87s =========================</pre>
+
+python314Packages.mpv
+<pre>FAILED tests/test_mpv.py::TestStreams::test_play_context - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestStreams::test_python_stream - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestStreams::test_python_stream_exception - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestStreams::test_stream_open_exception - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestStreams::test_stream_open_forward - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_log_handler - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_wait_for_event - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_wait_for_event_shutdown - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_wait_for_property_event_overflow - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_wait_for_property_negative - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_wait_for_property_positive - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_wait_for_property_shutdown - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::TestLifecycle::test_wait_for_shutdown - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::CommandTests::test_async_command - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::CommandTests::test_loadfile_with_subtitles - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::CommandTests::test_sub_add - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::RegressionTests::test_instance_method_property_observer - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::RegressionTests::test_unobserve_property_runtime_error - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+FAILED tests/test_mpv.py::RegressionTests::test_wait_for_property_concurrency - FileNotFoundError: [Errno 2] No such file or directory: &#x27;Xvfb&#x27;
+======================== 43 failed, 4 passed in 21.93s =========================</pre>
+
+switchfin
+<pre>[ 93%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/presenter.cpp.o
+[ 94%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/recycling_grid.cpp.o
+[ 94%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/recyling_video.cpp.o
+[ 95%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/search_list.cpp.o
+[ 96%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/selector_cell.cpp.o
+[ 96%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/svg_image.cpp.o
+[ 97%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/text_box.cpp.o
+[ 97%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/video_card.cpp.o
+[ 98%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/video_profile.cpp.o
+[ 98%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/video_progress_slider.cpp.o
+[ 99%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/video_source.cpp.o
+[ 99%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/video_view.cpp.o
+Copying OS X content Switchfin.app/Contents/Resources/app.icns
+1 warning generated.
+[100%] Linking CXX executable Switchfin.app/Contents/MacOS/Switchfin
+ld: library not found for -lstdc++fs
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+make[2]: *** [CMakeFiles/Switchfin.dir/build.make:1187: Switchfin.app/Contents/MacOS/Switchfin] Fehler 1
+make[1]: *** [CMakeFiles/Makefile2:238: CMakeFiles/Switchfin.dir/all] Fehler 2
+make: *** [Makefile:136: all] Fehler 2</pre>
