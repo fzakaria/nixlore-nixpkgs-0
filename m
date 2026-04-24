@@ -1,48 +1,50 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] radicle-desktop: add updateScript
-Date: Fri, 24 Apr 2026 09:45:33 +0000
-Message-ID: <513038.patch.06b12eda7aa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] radicle-desktop: 0.9.0 -> 0.10.0
+Date: Fri, 24 Apr 2026 09:45:34 +0000
+Message-ID: <513038.patch.14080e1971fe@nixpkgs.nixlore.dev>
 In-Reply-To: <513038@nixpkgs.nixlore.dev>
 References: <513038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513038/commits/06b12eda7aa8311755adb85d3fc8ac37ae8a3802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513038/commits/14080e1971fe7bc2bba8a9e80e42676242dbcc05
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c12723e54a107c52491b76988ee9a070eaf0067a)
+Changelog: https://radicle.network/nodes/seed.radicle.dev/rad:z4D5UCArafTzTQpDZNQRuqswh3ury/tree/CHANGELOG.md
+
+(cherry picked from commit 86a80d4b86d4b1b5d1ccb78e1d21f504299077dd)
 ---
- pkgs/by-name/ra/radicle-desktop/package.nix | 5 ++++-
- pkgs/by-name/ra/radicle-desktop/update.sh   | 5 +++++
- 2 files changed, 9 insertions(+), 1 deletion(-)
- create mode 100755 pkgs/by-name/ra/radicle-desktop/update.sh
+ pkgs/by-name/ra/radicle-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ra/radicle-desktop/package.nix b/pkgs/by-name/ra/radicle-desktop/package.nix
-index eb43710b0d40..2e116fa9f91d 100644
+index 2e116fa9f91d..e2091a15f1f9 100644
 --- a/pkgs/by-name/ra/radicle-desktop/package.nix
 +++ b/pkgs/by-name/ra/radicle-desktop/package.nix
-@@ -117,7 +117,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     runHook postCheck
-   '';
+@@ -24,13 +24,13 @@
  
--  passthru.env = finalAttrs.env;
-+  passthru = {
-+    inherit (finalAttrs) env;
-+    updateScript = ./update.sh;
-+  };
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "radicle-desktop";
+-  version = "0.9.0";
++  version = "0.10.0";
  
-   meta = {
-     description = "Radicle desktop app";
-diff --git a/pkgs/by-name/ra/radicle-desktop/update.sh b/pkgs/by-name/ra/radicle-desktop/update.sh
-new file mode 100755
-index 000000000000..4d1916a56aec
---- /dev/null
-+++ b/pkgs/by-name/ra/radicle-desktop/update.sh
-@@ -0,0 +1,5 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p coreutils gnugrep common-updater-scripts nix-update
-+
-+version=$(list-git-tags | grep -oP '^releases/\K\d+\.\d+\.\d+$' | sort -rV | head -1)
-+nix-update --version="$version" radicle-desktop
+   src = fetchFromRadicle {
+     seed = "seed.radicle.xyz";
+     repo = "z4D5UCArafTzTQpDZNQRuqswh3ury";
+     tag = "releases/${finalAttrs.version}";
+-    hash = "sha256-ruBHhJ0JvbtXd0GonL5rNp733mulVSQJsVzkikQKCK0=";
++    hash = "sha256-Tlb2RVhFUcfJZy5/FyJuSpkRZ0ZxhLe5ynAK2y7+f1Q=";
+     leaveDotGit = true;
+     postFetch = ''
+       git -C $out rev-parse --short HEAD > $out/.git_head
+@@ -54,7 +54,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-x0u75on1Kc+u1u1R1SLLOfmTG5kFVvn2PsaWdH/RB3w=";
+   };
+ 
+-  cargoHash = "sha256-z5fnwc7EjSvkyu4zTUyAvVfs6quwH2p9VFDK/TdzZJE=";
++  cargoHash = "sha256-ojb1gT2dOhdvUHxKR51t0EKjZdgCXYxzhC0lmh87Uq0=";
+ 
+   twemojiAssets = fetchFromGitHub {
+     owner = "twitter";
