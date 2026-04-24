@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "mildsunrise" <mildsunrise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.118 -> 2.1.119
-Date: Fri, 24 Apr 2026 20:46:50 +0000
-Message-ID: <513002.merged.1777063610@nixpkgs.nixlore.dev>
-In-Reply-To: <513002@nixpkgs.nixlore.dev>
-References: <513002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackrf: 2024.02.1 -> 2026.01.3
+Date: Fri, 24 Apr 2026 20:47:29 +0000
+Message-ID: <512943.closed.1777063649@nixpkgs.nixlore.dev>
+In-Reply-To: <512943@nixpkgs.nixlore.dev>
+References: <512943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513002
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512943
+X-GitHub-Login: mildsunrise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b72168b7f8b60085f08dbe046cc53c8f9f020210.
+Closed without merging.
