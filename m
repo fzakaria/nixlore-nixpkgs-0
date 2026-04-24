@@ -1,19 +1,15 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: beszel
-Date: Fri, 24 Apr 2026 13:20:53 +0000
-Message-ID: <510220.c4313504231@nixpkgs.nixlore.dev>
-In-Reply-To: <510220@nixpkgs.nixlore.dev>
-References: <510220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp: Mark broken on big-endian
+Date: Fri, 24 Apr 2026 14:21:18 +0000
+Message-ID: <510351.merged.1777040478@nixpkgs.nixlore.dev>
+In-Reply-To: <510351@nixpkgs.nixlore.dev>
+References: <510351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510220#issuecomment-4313504231
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510351
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing!
-I am currently on my vacation, so I won't be having much time to test things.
-Skipping the tests sounds plausible, but using the small patch is a bit hacky. We could incorporate it, but I would also make an issue upstream to see if it is intended to act like this.
-
-**EDIT**: opened an issue upstream: https://github.com/henrygd/beszel/issues/1950
+Merged into master as 9b89c7fd358af8ede81ecb845645f3a878a234cf.
