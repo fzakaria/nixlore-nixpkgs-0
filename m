@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.cryptography: 46.0.7 -> 47.0.0
-Date: Fri, 24 Apr 2026 22:43:08 +0000
-Message-ID: <513205.closed.1777070588@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2026 22:43:09 +0000
+Message-ID: <513205.reopened.1777070589@nixpkgs.nixlore.dev>
 In-Reply-To: <513205@nixpkgs.nixlore.dev>
 References: <513205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
