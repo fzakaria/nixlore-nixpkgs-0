@@ -1,29 +1,118 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsclient: 1.6.6 -> 1.7
-Date: Fri, 24 Apr 2026 02:57:24 +0000
-Message-ID: <512947.c4310322457@nixpkgs.nixlore.dev>
-In-Reply-To: <512947@nixpkgs.nixlore.dev>
-References: <512947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.litellm: 1.82.3 -> 1.83.7
+Date: Fri, 24 Apr 2026 03:03:49 +0000
+Message-ID: <512630.c4310340088@nixpkgs.nixlore.dev>
+In-Reply-To: <512630@nixpkgs.nixlore.dev>
+References: <512630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512947#issuecomment-4310322457
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512630#issuecomment-4310340088
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@majiru wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: majiru is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: majiru is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 512630`
+Commit: `7c5d06dee06ded969d8f60faf07d6dd21fb69a35`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 92 packages built:
+
+- aider-chat
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-bedrock
+- aider-chat-with-bedrock.dist
+- aider-chat-with-browser
+- aider-chat-with-browser.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- aider-chat-with-playwright
+- aider-chat-with-playwright.dist
+- aider-chat.dist
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- litellm
+- litellm.dist
+- newelle
+- python313Packages.banks
+- python313Packages.banks.dist
+- python313Packages.litellm
+- python313Packages.litellm.dist
+- python313Packages.llama-cloud
+- python313Packages.llama-cloud.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-core
+- python313Packages.llama-index-core.dist
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-embeddings-google-genai.dist
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-huggingface.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-graph-stores-neptune.dist
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-legacy.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling.dist
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-database.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-json.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-twitter.dist
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-txtai.dist
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-weather.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-postgres.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
+- python313Packages.llama-index.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python314Packages.banks
+- python314Packages.banks.dist
+- python314Packages.crewai
+- python314Packages.crewai.dist
+- python314Packages.litellm
+- python314Packages.litellm.dist
+- python314Packages.smolagents
+- python314Packages.smolagents.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+- shell-gpt
+- shell-gpt.dist
+- tandoor-recipes
