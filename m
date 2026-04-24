@@ -1,36 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql_jdbc: 9.6.0 -> 9.7.0
-Date: Fri, 24 Apr 2026 20:47:33 +0000
-Message-ID: <513180.patch.27790dc12b5b@nixpkgs.nixlore.dev>
-In-Reply-To: <513180@nixpkgs.nixlore.dev>
-References: <513180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reposilite: move plugins to passthru
+Date: Fri, 24 Apr 2026 20:47:40 +0000
+Message-ID: <513119.c4316275259@nixpkgs.nixlore.dev>
+In-Reply-To: <513119@nixpkgs.nixlore.dev>
+References: <513119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513180/commits/27790dc12b5b2d3fb57cbbb1f281a4db8011ec71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513119#issuecomment-4316275259
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/mysql_jdbc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/my/mysql_jdbc/package.nix b/pkgs/by-name/my/mysql_jdbc/package.nix
-index 340d112f89ee..ccc926bff99e 100644
---- a/pkgs/by-name/my/mysql_jdbc/package.nix
-+++ b/pkgs/by-name/my/mysql_jdbc/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mysql-connector-java";
--  version = "9.6.0";
-+  version = "9.7.0";
- 
-   src = fetchurl {
-     url = "https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-j-${finalAttrs.version}.zip";
--    hash = "sha256-JUTlcbET+e4FNyDssKQ10EwD3riZIRohEfP01JhMpjs=";
-+    hash = "sha256-RsiF8d7hqq96RLp5+bYvuJ0cZUoz23SE9GVwvC9LPaM=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 513119`
+Commit: [`645230389e1460894cd3c3ae1168a46e786fabad`](https://github.com/NixOS/nixpkgs/commit/645230389e1460894cd3c3ae1168a46e786fabad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/645230389e1460894cd3c3ae1168a46e786fabad..pull/513119/head))
+Merge: [`b26669347c2d09d832bd1c7fdaaf9c226a19e314`](https://github.com/NixOS/nixpkgs/commit/b26669347c2d09d832bd1c7fdaaf9c226a19e314)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24911078556
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
