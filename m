@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-25.11] openssl: 3.0.19 -> 3.0.20, 3.6.1 -> 3.6.2
-Date: Fri, 24 Apr 2026 07:06:18 +0000
-Message-ID: <508337.merged.1777014378@nixpkgs.nixlore.dev>
-In-Reply-To: <508337@nixpkgs.nixlore.dev>
-References: <508337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] obsidian-headless: init at 0.0.9
+Date: Fri, 24 Apr 2026 20:58:39 +0000
+Message-ID: <508487.c4316352381@nixpkgs.nixlore.dev>
+In-Reply-To: <508487@nixpkgs.nixlore.dev>
+References: <508487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508337
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508487#issuecomment-4316352381
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as 82c1dbabe2054010ba6e43bb99cbd75b27ee8e41.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6803
