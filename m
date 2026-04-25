@@ -1,18 +1,25 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] [Backport release-25.11] Gnome updates 2026-02-14
-Date: Wed, 22 Apr 2026 12:32:38 +0000
-Message-ID: <495324.c4296235511@nixpkgs.nixlore.dev>
-In-Reply-To: <495324@nixpkgs.nixlore.dev>
-References: <495324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuple: init at 3.2.0
+Date: Sat, 25 Apr 2026 13:22:14 +0000
+Message-ID: <495506.rc3141988112@nixpkgs.nixlore.dev>
+In-Reply-To: <495506.rc3114482862@nixpkgs.nixlore.dev>
+References: <495506@nixpkgs.nixlore.dev> <495506.rc3114482862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495324#issuecomment-4296235511
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495506#discussion_r3141988112
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now updated the Backport PR:
-- https://github.com/NixOS/nixpkgs/pull/505006
+> diff --git a/pkgs/by-name/tu/tuple/update.sh b/pkgs/by-name/tu/tuple/update.sh
+> @@ -0,0 +1,111 @@
+> +#!/usr/bin/env nix-shell
+> +#! nix-shell -i bash --pure -p cacert curl jq nix xq-xml
 
-to be cleanly merged with the missing commits. Could @JohnRTitor maybe pull this in, so that this is also available with the next hydra build?
+The script fails without it, am I missing something else?
+
+```console
+$ pkgs/by-name/tu/tuple/update.sh
+pkgs/by-name/tu/tuple/update.sh: line 26: nix-prefetch-url: command not found
+```
