@@ -1,45 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BrockoliniMorgan" <BrockoliniMorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qh3: 1.7.1 -> 1.7.3
-Date: Sat, 25 Apr 2026 13:55:56 +0000
-Message-ID: <513378.patch.23592165aa3d@nixpkgs.nixlore.dev>
-In-Reply-To: <513378@nixpkgs.nixlore.dev>
-References: <513378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.runtype: init at 0.5.3
+Date: Sat, 25 Apr 2026 13:57:40 +0000
+Message-ID: <513379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513378/commits/23592165aa3d8f03ab2f34db3bd110defd2dfaf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513379
+X-GitHub-Login: BrockoliniMorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qh3/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+New package: python3Packages.runtype
+Description: Utilities for run-time type validation and multiple dispatch.
+Homepage: https://github.com/erezsh/runtype
 
-diff --git a/pkgs/development/python-modules/qh3/default.nix b/pkgs/development/python-modules/qh3/default.nix
-index 55be7da2bb29..626b98609d8b 100644
---- a/pkgs/development/python-modules/qh3/default.nix
-+++ b/pkgs/development/python-modules/qh3/default.nix
-@@ -14,19 +14,19 @@
- 
- buildPythonPackage rec {
-   pname = "qh3";
--  version = "1.7.1";
-+  version = "1.7.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "qh3";
-     tag = "v${version}";
--    hash = "sha256-duZstcheiv3eLPp2IMaZvYo5vq5SMBxcy7HQmBI0SaI=";
-+    hash = "sha256-wi2PYd74kOU2tol7pVgpMqbL3peGhXyKKEke6+CBIwU=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-BqUofzjfDNUhE27GYcV7CXUK2dT/BQ16Z5aQkHyYUIE=";
-+    hash = "sha256-sv5DFeapeH00CBssQcRZ7SI3JlyUuKo7gIRVjN/kA+Q=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513379
+base-commit: 2a1f798a81024c6750ea95c9093bcb4ce1def23a
