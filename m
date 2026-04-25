@@ -1,100 +1,29 @@
-From: "codgician" <15964984+codgician@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: 0.9.1 -> 0.9.2
-Date: Sat, 25 Apr 2026 07:32:35 +0000
-Message-ID: <513297.patch.ba2918e316a2@nixpkgs.nixlore.dev>
-In-Reply-To: <513297@nixpkgs.nixlore.dev>
-References: <513297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] qpwgraph: 1.0.0 -> 1.0.1
+Date: Sat, 25 Apr 2026 07:41:02 +0000
+Message-ID: <513291.c4318473067@nixpkgs.nixlore.dev>
+In-Reply-To: <513291@nixpkgs.nixlore.dev>
+References: <513291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513297/commits/ba2918e316a24207e9f81251844cb36bd3347ee6
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513291#issuecomment-4318473067
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/open-webui/open-webui/compare/v0.9.1...v0.9.2
+@matthiasbeyer wants to merge this PR.
 
-Changelog: https://github.com/open-webui/open-webui/blob/v0.9.2/CHANGELOG.md
----
- pkgs/by-name/op/open-webui/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index db3ee11e75e2..d959271bcbfc 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -9,13 +9,13 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     tag = "v${version}";
--    hash = "sha256-INUxpLGN+Jn2oYggA9kkp1zGY+LPQNXuRop4DaOi9Ps=";
-+    hash = "sha256-NiB8V7B5H57t4NjKlAcQdK1E1dfS3nc/+8tWbSE3MBQ=";
-   };
- 
-   frontend = buildNpmPackage rec {
-@@ -32,7 +32,7 @@ let
-       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
-     };
- 
--    npmDepsHash = "sha256-tn76LGDLRaR87VM0pHgkutsbg4X4Kco04HwgGSS8Uug=";
-+    npmDepsHash = "sha256-8bsC6LM+v7RTbhAjGYHKClKoiC/rLhzt+UGVp3CVDB0=";
- 
-     # See https://github.com/open-webui/open-webui/issues/15880
-     npmFlags = [
-@@ -99,7 +99,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       argon2-cffi
-       asgiref
-       async-timeout
--      asyncpg
-       authlib
-       azure-ai-documentintelligence
-       azure-identity
-@@ -109,6 +108,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       black
-       boto3
-       brotli
-+      brotlicffi
-       chardet
-       chromadb
-       cryptography
-@@ -160,6 +160,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       peewee-migrate
-       pillow
-       psutil
-+      psycopg
-       pyarrow
-       pycrdt
-       pydub
-@@ -185,6 +186,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       sentence-transformers
-       sentencepiece
-       soundfile
-+      sqlalchemy
-       starlette-compress
-       starsessions
-       tiktoken
-@@ -194,7 +196,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       xlrd
-       youtube-transcript-api
-     ]
-+    ++ psycopg.optional-dependencies.c
-     ++ pyjwt.optional-dependencies.crypto
-+    ++ sqlalchemy.optional-dependencies.asyncio
-     ++ starsessions.optional-dependencies.redis;
- 
-   optional-dependencies = with python3Packages; {
-@@ -215,7 +219,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       azure-search-documents
-       colbert-ai
-       elasticsearch
--      firecrawl-py
-       gcp-storage-emulator
-       moto
-       oracledb
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
