@@ -1,13 +1,13 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iproute2: 6.19.0 -> 7.0.0
-Date: Sat, 25 Apr 2026 03:51:10 +0000
-Message-ID: <513175.rc3141356691@nixpkgs.nixlore.dev>
-In-Reply-To: <513175.patch.d79d276b638d@nixpkgs.nixlore.dev>
-References: <513175@nixpkgs.nixlore.dev> <513175.patch.d79d276b638d@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2026 06:02:45 +0000
+Message-ID: <513175.rc3141548971@nixpkgs.nixlore.dev>
+In-Reply-To: <513175.rc3141356691@nixpkgs.nixlore.dev>
+References: <513175@nixpkgs.nixlore.dev> <513175.rc3141356691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513175#discussion_r3141356691
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513175#discussion_r3141548971
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-kzIhPTVIC2RwhqcMMC3oVo3oNFWph3TTXeIWxM4ZEAY=";
 > +    url = "mirror://kernel/linux/utils/net/${pname}/${pname}-v${version}.tar.xz";
 
-The v prefix was an error, see https://lore.kernel.org/netdev/20260424150103.1f15fb4f@phoenix.local/. The file without the v is now available.
+Perfect! Updated the branch to use the usual path.
