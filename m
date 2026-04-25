@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deezer-desktop: 7.1.150 -> 7.1.170
-Date: Sat, 25 Apr 2026 23:20:45 +0000
-Message-ID: <513505.c4320789823@nixpkgs.nixlore.dev>
-In-Reply-To: <513505@nixpkgs.nixlore.dev>
-References: <513505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ketesa: 1.2.0 -> 1.2.1
+Date: Sat, 25 Apr 2026 23:20:52 +0000
+Message-ID: <513514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513505#issuecomment-4320789823
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513514
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Changelog: https://github.com/etkecc/ketesa/releases/tag/v1.2.1
+Diff: https://github.com/etkecc/ketesa/compare/v1.2.0...v1.2.1
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-513505-to-release-25.11 origin/release-25.11
-cd .worktree/backport-513505-to-release-25.11
-git switch --create backport-513505-to-release-25.11
-git cherry-pick -x 76ed5b15d6e707a4e1a7c210258b4be19f98bfa8
-```
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513514
+base-commit: 6c723ca1bfeb8feebaef284be06a2d8ea3d0b3fa
