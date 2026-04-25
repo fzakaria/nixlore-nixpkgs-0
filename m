@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-aw: init at 0.68.3
-Date: Fri, 24 Apr 2026 14:36:55 +0000
-Message-ID: <490246.rc3138403162@nixpkgs.nixlore.dev>
-In-Reply-To: <490246.rc2806416514@nixpkgs.nixlore.dev>
-References: <490246@nixpkgs.nixlore.dev> <490246.rc2806416514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npmBuildHook: fix logging of the build command
+Date: Sat, 25 Apr 2026 09:10:47 +0000
+Message-ID: <490207.merged.1777108247@nixpkgs.nixlore.dev>
+In-Reply-To: <490207@nixpkgs.nixlore.dev>
+References: <490207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490246#discussion_r3138403162
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490207
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/gh-aw/package.nix b/pkgs/by-name/gh/gh-aw/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    "-s"
-> +    "-w"
-> +    "-X"
-> +    "main.version=${finalAttrs.version}"
-> +  ];
-> +
-> +  meta = {
-> +    homepage = "https://github.github.com/gh-aw";
-
-That's wrong but doesn't matter that much.
+Merged into staging as b2b63001d094e2518e078585f82fc8e8524d174c.
