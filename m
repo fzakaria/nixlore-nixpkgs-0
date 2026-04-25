@@ -1,15 +1,15 @@
-From: "claymorwan" <claymorwan@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lutris-free
-Date: Sat, 25 Apr 2026 14:16:50 +0000
-Message-ID: <513245.c4319805020@nixpkgs.nixlore.dev>
-In-Reply-To: <513245@nixpkgs.nixlore.dev>
-References: <513245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] mautrix-signal: 26.03 -> 26.04
+Date: Sat, 25 Apr 2026 14:18:09 +0000
+Message-ID: <513369.merged.1777126689@nixpkgs.nixlore.dev>
+In-Reply-To: <513369@nixpkgs.nixlore.dev>
+References: <513369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513245#issuecomment-4319805020
-X-GitHub-Login: claymorwan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513369
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is it possible to override openldap **only** for lutris? cuz it's really the only package that breaks for it and i don't wanna compile every kde package with it
+Merged into release-25.11 as 7b4a057a7f5c56e6c41f395d58b78ea913c11592.
