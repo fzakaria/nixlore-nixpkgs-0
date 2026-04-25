@@ -1,74 +1,51 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] installFonts: use case insenstive filters
-Date: Sat, 25 Apr 2026 23:24:50 +0000
-Message-ID: <513516.patch.6ffc6a72fb63@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] myrica: use installFonts
+Date: Sat, 25 Apr 2026 23:24:51 +0000
+Message-ID: <513516.patch.6ac0efdd8f6e@nixpkgs.nixlore.dev>
 In-Reply-To: <513516@nixpkgs.nixlore.dev>
 References: <513516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513516/commits/6ffc6a72fb635a0a65e65cec2fe93bb0444be9bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513516/commits/6ac0efdd8f6e74ac3d9431b8518b989f5af3686f
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/installFonts/install-fonts.sh | 31 +++++++++----------
- 1 file changed, 15 insertions(+), 16 deletions(-)
+ pkgs/by-name/my/myrica/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/in/installFonts/install-fonts.sh b/pkgs/by-name/in/installFonts/install-fonts.sh
-index f3ab18c9d068..88d15d6f7961 100644
---- a/pkgs/by-name/in/installFonts/install-fonts.sh
-+++ b/pkgs/by-name/in/installFonts/install-fonts.sh
-@@ -42,7 +42,7 @@ installFont() {
+diff --git a/pkgs/by-name/my/myrica/package.nix b/pkgs/by-name/my/myrica/package.nix
+index f49b6cc63291..f792cb8a5035 100644
+--- a/pkgs/by-name/my/myrica/package.nix
++++ b/pkgs/by-name/my/myrica/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  installFonts,
+ }:
  
-     findExpr+=( \( )
-     for p in "${includeFonts[@]}"; do
--      findExpr+=( "-name" "$p.$ext" "-o" )
-+      findExpr+=( "-iname" "$p.$ext" "-o" )
-     done
-     unset 'findExpr[${#findExpr[@]}-1]'
-     findExpr+=( \) )
-@@ -51,7 +51,7 @@ installFont() {
-   fi
+ stdenvNoCC.mkDerivation {
+@@ -16,14 +17,14 @@ stdenvNoCC.mkDerivation {
+     hash = "sha256-kx+adbN2DsO81KJFt+FGAPZN+1NpE9xiagKZ4KyaJV0=";
+   };
  
-   for p in "${excludeFonts[@]}"; do
--    findExpr+=( -not -name "$p.$ext" )
-+    findExpr+=( -not -iname "$p.$ext" )
-   done
+-  installPhase = ''
+-    runHook preInstall
++  nativeBuildInputs = [ installFonts ];
  
-   find . -type f "${findExpr[@]}" -print0 | \
-@@ -61,20 +61,19 @@ installFont() {
- installFonts() {
-   if [ "${dontInstallFonts-}" == 1 ]; then return; fi
+-    mkdir -p $out/share/fonts/truetype
+-    cp product/*.TTC $out/share/fonts/truetype
++  # only collect font collections
  
--  installFont 'ttf' "$out/share/fonts/truetype"
--  installFont 'ttc' "$out/share/fonts/truetype"
--  installFont 'otf' "$out/share/fonts/opentype"
--  installFont 'otc' "$out/share/fonts/opentype"
--  installFont 'pfa' "$out/share/fonts/type1"
--  installFont 'pfb' "$out/share/fonts/type1"
--  installFont 'pfm' "$out/share/fonts/type1"
--  installFont 'afm' "$out/share/fonts/type1"
--  installFont 'bdf' "$out/share/fonts/misc"
--  installFont 'pcf' "$out/share/fonts/misc"
--  installFont 'otb' "$out/share/fonts/misc"
--  installFont 'pcf.gz' "$out/share/fonts/misc"
--  installFont 'psf' "$out/share/consolefonts"
--  installFont 'psfu' "$out/share/consolefonts"
-+  declare -A font_dirs=(
-+    ["ttf ttc"]="$out/share/fonts/truetype"
-+    ["otf otc"]="$out/share/fonts/opentype"
-+    ["pfa pfb pfm afm"]="$out/share/fonts/type1"
-+    ["bdf pcf otb pcf.gz"]="$out/share/fonts/misc"
-+    ["psf psfu"]="$out/share/consolefonts"
-+  )
-+
-+  for exts in "${!font_dirs[@]}"; do
-+    for ext in $exts; do
-+      installFont "$ext" "${font_dirs[$exts]}"
-+    done
-+  done
+-    runHook postInstall
+-  '';
++  includeFonts = [
++    "Myrica"
++    "MyricaM"
++  ];
  
-   if [ -n "${webfont-}" ]; then
-     installFont 'woff' "$webfont/share/fonts/woff"
+   meta = {
+     homepage = "https://myrica.estable.jp/";
