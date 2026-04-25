@@ -1,67 +1,65 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hexer: init 1.0.7
-Date: Sat, 25 Apr 2026 21:20:33 +0000
-Message-ID: <513472.c4320583160@nixpkgs.nixlore.dev>
-In-Reply-To: <513472@nixpkgs.nixlore.dev>
-References: <513472@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_mozillavpn:_2.35.0_=E2=86=92_2.36.0?=
+Date: Sat, 25 Apr 2026 21:25:45 +0000
+Message-ID: <513478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513472#issuecomment-4320583160
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513478
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Upgrade the Mozilla VPN client from 2.35.0 to 2.36.0.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.36.0
+- https://github.com/mozilla-mobile/mozilla-vpn-client/compare/v2.35.0...v2.36.0
 
-Command: `nixpkgs-review pr 513472`
-Commit: [`9f00504e213e24db632de0478ca75fda3d680d1c`](https://github.com/NixOS/nixpkgs/commit/9f00504e213e24db632de0478ca75fda3d680d1c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f00504e213e24db632de0478ca75fda3d680d1c..pull/513472/head))
-Merge: [`ea3f6eee1af0efade1025c0d19aeecc642740709`](https://github.com/NixOS/nixpkgs/commit/ea3f6eee1af0efade1025c0d19aeecc642740709)
-
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/24940819888
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-513472-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/30hc2pxm0pwfa72viavvki0vpkhykcb2-hexer-1.0.7
+Fixes this build error:
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-513472-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/wl8yh3sy6b5fvp181inbrmc7mcc50nbh-hexer-1.0.7
+/build/source/src/translations/i18nstrings.cpp: In constructor 'I18nStrings::I18nStrings(QObject*)':
+/build/source/src/translations/i18nstrings.cpp:25:67: error: 'QQmlPropertyMap::QQmlPropertyMap(QObject*)' is deprecated: Use create() or the protected two-argument con
+structor instead. [-Werror=deprecated-declarations]
+   25 | I18nStrings::I18nStrings(QObject* parent) : QQmlPropertyMap(parent) {
+      |                                                                   ^
+In file included from /nix/store/lwa1k7ni8d4ljj44mzzlagk4qnngrsr8-qtdeclarative-6.11.0/include/QtQml/QQmlPropertyMap:1,
+                 from /build/source/build/src/translations/generated/i18nstrings.h:10,
+                 from /build/source/src/translations/i18nstrings.cpp:5:
+/nix/store/lwa1k7ni8d4ljj44mzzlagk4qnngrsr8-qtdeclarative-6.11.0/include/QtQml/qqmlpropertymap.h:28:14: note: declared here
+   28 |     explicit QQmlPropertyMap(QObject *parent = nullptr);
+      |              ^~~~~~~~~~~~~~~
 ```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hexer
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hexer
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/513478
+base-commit: 5d7c257e33b2c95bb4660fac58124acb5f99eb13
