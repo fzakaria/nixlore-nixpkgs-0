@@ -1,31 +1,19 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] veila: init at 0.4.0
-Date: Sat, 25 Apr 2026 20:54:40 +0000
-Message-ID: <511803.r4176114845@nixpkgs.nixlore.dev>
-In-Reply-To: <511803@nixpkgs.nixlore.dev>
-References: <511803@nixpkgs.nixlore.dev>
+Subject: Re: krita: Adding a swatch group breaks the palette docker (Krita 6.0.0)
+Date: Sat, 25 Apr 2026 21:22:43 +0000
+Message-ID: <511894.c4320587431@nixpkgs.nixlore.dev>
+In-Reply-To: <511894@nixpkgs.nixlore.dev>
+References: <511894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511803#pullrequestreview-4176114845
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511894#issuecomment-4320587431
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sorry I tried your steps but overall the palette behavior is just very confusing to me and I'm not sure if I'm getting the right result or not.
 
-## `nixpkgs-review` result
+Could you try this latest appimage build from krita team (which was built with qt 6.11) and confirm if the issue can be reproduced there? https://invent.kde.org/graphics/krita/-/jobs/4331548/artifacts/file/_packaging/krita-6.1.0-prealpha-1bc5daf47f-x86_64.AppImage
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 511803`
-Commit: `6d4b36a7e9be9aca21732e2dd722bfc8bcd86a66`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- veila
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+That way we might be able to narrow down to see if it's caused by qt version or something else
