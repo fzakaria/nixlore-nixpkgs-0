@@ -1,17 +1,24 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ci/github-script/merge: surface auto-merge blockers in the bot's checklist
-Date: Sat, 25 Apr 2026 00:12:56 +0000
-Message-ID: <513224.c4317155475@nixpkgs.nixlore.dev>
-In-Reply-To: <513224@nixpkgs.nixlore.dev>
-References: <513224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] .github: Bump korthout/backport-action from 4.3.0 to 4.4.0
+Date: Sat, 25 Apr 2026 00:13:04 +0000
+Message-ID: <513236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513224#issuecomment-4317155475
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513236
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If we should do this, though, we should definitely detect blocking reviews by committers, which also prevent auto-merge
+Bot-based backport to `release-25.11`, triggered by a label in #513060.
 
-Good idea, implemented
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513236
+base-commit: e2b2e5a6952b5a07e10ff05037b15b093ca98060
