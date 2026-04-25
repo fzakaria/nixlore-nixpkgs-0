@@ -1,43 +1,37 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "moeleak" <moeleak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.dm-control: 1.0.39 -> 1.0.40
-Date: Sat, 25 Apr 2026 20:20:46 +0000
-Message-ID: <513450.patch.65bc0f80d00e@nixpkgs.nixlore.dev>
-In-Reply-To: <513450@nixpkgs.nixlore.dev>
-References: <513450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] groff: fix cross-compiling error
+Date: Sat, 25 Apr 2026 20:23:39 +0000
+Message-ID: <513451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513450/commits/65bc0f80d00e4c6f3870b12df80b9e61a15594e5
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513451
+X-GitHub-Login: moeleak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google-deepmind/dm_control/compare/1.0.39...1.0.40
+This fixes `groff` when cross-compiling by ensuring build-time tools use the native `groff` from `buildPackages.groff` instead of trying to execute a target-built binary.
+The cross-build `GROFF_BIN_PATH` now includes both the main and `perl` outputs of native groff, so helper programs can be found during the build. For cross compilation, the generated Makefile is also patched so `pdfmom` uses `GROFFBIN` instead of `test-groff`, avoiding execution of the target `groff` on the build platform.
 
-Changelog: https://github.com/google-deepmind/dm_control/releases/tag/1.0.40
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
 ---
- pkgs/development/python-modules/dm-control/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dm-control/default.nix b/pkgs/development/python-modules/dm-control/default.nix
-index e33755a9194e..b7b87f380371 100644
---- a/pkgs/development/python-modules/dm-control/default.nix
-+++ b/pkgs/development/python-modules/dm-control/default.nix
-@@ -29,14 +29,15 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "dm-control";
--  version = "1.0.39";
-+  version = "1.0.40";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "google-deepmind";
-     repo = "dm_control";
-     tag = finalAttrs.version;
--    hash = "sha256-N5/zFIJIj0T0TxATeExbcSuAy/kNotY5odSiJuehZ7Y=";
-+    hash = "sha256-93ALiUTTp7IJsgA09DnS26+a6Sn40s91mNCIU5CbEG8=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/513451
+base-commit: bc0d297a87c5245f2c076cfba06afad1dec85898
