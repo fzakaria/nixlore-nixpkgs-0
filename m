@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.play: 0-unstable-2026-04-13 -> 0-unstable-2026-04-23
-Date: Sat, 25 Apr 2026 23:53:54 +0000
-Message-ID: <513524.patch.b4d2680e611f@nixpkgs.nixlore.dev>
-In-Reply-To: <513524@nixpkgs.nixlore.dev>
-References: <513524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-04-16 -> 0-unstable-2026-04-24
+Date: Sat, 25 Apr 2026 23:54:45 +0000
+Message-ID: <513511.c4320838060@nixpkgs.nixlore.dev>
+In-Reply-To: <513511@nixpkgs.nixlore.dev>
+References: <513511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513524/commits/b4d2680e611fe017f5a25c9c975e31c3596a257e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513511#issuecomment-4320838060
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/play.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/play.nix b/pkgs/applications/emulators/libretro/cores/play.nix
-index b5612cca5900..a176ee898542 100644
---- a/pkgs/applications/emulators/libretro/cores/play.nix
-+++ b/pkgs/applications/emulators/libretro/cores/play.nix
-@@ -14,13 +14,13 @@
- }:
- mkLibretroCore {
-   core = "play";
--  version = "0-unstable-2026-04-13";
-+  version = "0-unstable-2026-04-23";
- 
-   src = fetchFromGitHub {
-     owner = "jpd002";
-     repo = "Play-";
--    rev = "3fc06a0e010a85aa296eabab266697f8012a8d74";
--    hash = "sha256-OKvsJqgn561ncoGnPweuMsrdcrY/r7rSlv+Ow05wxBY=";
-+    rev = "158ec0cbdadc8778093016c9acbec9af45a9aab4";
-+    hash = "sha256-UXvFsFwymGqk7GfI4qMyxEy71PqHLitV9E+C2iavud4=";
-     fetchSubmodules = true;
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
