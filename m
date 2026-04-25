@@ -1,27 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handy: init at 0.8.3
-Date: Sat, 25 Apr 2026 11:18:04 +0000
-Message-ID: <507754.rc3141866650@nixpkgs.nixlore.dev>
-In-Reply-To: <507754.patch.10d9c5372a0a@nixpkgs.nixlore.dev>
-References: <507754@nixpkgs.nixlore.dev> <507754.patch.10d9c5372a0a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-tables2: 2.8.0 -> 2.9.0
+Date: Sat, 25 Apr 2026 16:15:27 +0000
+Message-ID: <507773.closed.1777133727@nixpkgs.nixlore.dev>
+In-Reply-To: <507773@nixpkgs.nixlore.dev>
+References: <507773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507754#discussion_r3141866650
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507773
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/handy/package.nix b/pkgs/by-name/ha/handy/package.nix
-> @@ -0,0 +1,260 @@
-> [...]
-> +        }"
-> +        --prefix LD_LIBRARY_PATH : "${
-> +          lib.makeLibraryPath [
-> +            vulkan-loader
-> +            onnxruntime
-> +          ]
-> +        }"
-> +      )
-
-We're sure this isn't handled by Nix automatically?
+Closed without merging.
