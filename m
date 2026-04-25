@@ -1,48 +1,57 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "Jan-Niklas Burfeind" <git@aiyionpri.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] threadcat: init at 0.1.2
-Date: Sat, 25 Apr 2026 17:01:34 +0000
-Message-ID: <513405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] threadcat: init at 0.1.2
+Date: Sat, 25 Apr 2026 17:01:35 +0000
+Message-ID: <513405.patch.ae6a1c5699f5@nixpkgs.nixlore.dev>
+In-Reply-To: <513405@nixpkgs.nixlore.dev>
+References: <513405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513405/commits/ae6a1c5699f55f627f88bddd5dd55768326b966e
 X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Converts a Mastodon thread to Markdown, and downloads all contained media files.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - ~Package update: when the change is major or breaking.~
-- NixOS Release Notes
-  - ~Module addition: when adding a new NixOS module.~
-  - ~Module update: when the change is significant.~
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513405
-base-commit: 2d42fcda39d5438aa3e9c36f0e1e5ac57f582778
+ pkgs/by-name/th/threadcat/package.nix | 32 +++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/th/threadcat/package.nix
+
+diff --git a/pkgs/by-name/th/threadcat/package.nix b/pkgs/by-name/th/threadcat/package.nix
+new file mode 100644
+index 000000000000..ad8e86a238c9
+--- /dev/null
++++ b/pkgs/by-name/th/threadcat/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  fetchFromCodeberg,
++  nix-update-script,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "threadcat";
++  version = "0.1.2";
++
++  src = fetchFromCodeberg {
++    owner = "blinry";
++    repo = "threadcat";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-AbdxEgnUM5iqFTKrMK2FnFWvELk46PEEWSVAlv1MBzQ=";
++  };
++
++  cargoHash = "sha256-F46gEUWcKl1nFS1faXeWJLV0lmCrJhBN3XpOiTcGXEc=";
++
++  passthru.updateScript = nix-update-script { };
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Converts a Mastodon thread to Markdown, and downloads all contained media files";
++    homepage = "https://codeberg.org/blinry/threadcat";
++    license = lib.licenses.gpl3Plus;
++    maintainers = [ lib.maintainers.aiyion ];
++    mainProgram = "threadcat";
++  };
++})
