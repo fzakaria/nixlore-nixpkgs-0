@@ -1,29 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beads: 1.0.0 -> 1.0.3
-Date: Sat, 25 Apr 2026 09:29:07 +0000
-Message-ID: <513262.c4318642312@nixpkgs.nixlore.dev>
-In-Reply-To: <513262@nixpkgs.nixlore.dev>
-References: <513262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devilspie2: 0.44 -> 0.45
+Date: Sat, 25 Apr 2026 09:30:15 +0000
+Message-ID: <513318.c4318644099@nixpkgs.nixlore.dev>
+In-Reply-To: <513318@nixpkgs.nixlore.dev>
+References: <513318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513262#issuecomment-4318642312
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513318#issuecomment-4318644099
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@imcvampire wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: imcvampire is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: imcvampire is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 513318`
+Commit: [`e20e034de003865eb038af5a56d7827b6c0d6304`](https://github.com/NixOS/nixpkgs/commit/e20e034de003865eb038af5a56d7827b6c0d6304) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e20e034de003865eb038af5a56d7827b6c0d6304..pull/513318/head))
+Merge: [`e5e9dae1f453aa93b0beee512f595660006da85b`](https://github.com/NixOS/nixpkgs/commit/e5e9dae1f453aa93b0beee512f595660006da85b)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/24927787799
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devilspie2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devilspie2
