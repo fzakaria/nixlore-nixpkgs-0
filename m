@@ -1,15 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-index-unwrapped: 0.1.9-unstable-2026-02-05 -> 0.1.9-unstable-2026-04-20
-Date: Sat, 25 Apr 2026 09:57:09 +0000
-Message-ID: <512954.merged.1777111029@nixpkgs.nixlore.dev>
-In-Reply-To: <512954@nixpkgs.nixlore.dev>
-References: <512954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: add release notes for 26.05
+Date: Sat, 25 Apr 2026 10:04:43 +0000
+Message-ID: <513051.c4318752336@nixpkgs.nixlore.dev>
+In-Reply-To: <513051@nixpkgs.nixlore.dev>
+References: <513051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512954
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513051#issuecomment-4318752336
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a33445e1756c7688e0348845528654890d8ca6e.
+@jopejoe1 @yayayayaka @bryanhonof @NotAShelf 
+
+is there anyting else i can do? who would be the person to merge the PR?
+i might look impatient but my perspective is that i would like to avoid forgetting about the PR, in the meanwhile having the branch-off happen and then becoming more difficult to finally get it in for the release. from my POV it would be easier to have it merged asap, unless i can do anything before that is still missing.
