@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ArmelClo" <ArmelClo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 1.6.3 -> 1.6.4
-Date: Sat, 25 Apr 2026 16:52:03 +0000
-Message-ID: <512321.c4320107789@nixpkgs.nixlore.dev>
-In-Reply-To: <512321@nixpkgs.nixlore.dev>
-References: <512321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] phosh: 0.51.0 -> 0.54.0
+Date: Sat, 25 Apr 2026 16:53:54 +0000
+Message-ID: <512512.c4320111076@nixpkgs.nixlore.dev>
+In-Reply-To: <512512@nixpkgs.nixlore.dev>
+References: <512512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512321#issuecomment-4320107789
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512512#issuecomment-4320111076
+X-GitHub-Login: ArmelClo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Leave it broken until the next staging cycle, yes. Do you have a link to the upstream issue? It's possible there's a better workaround.
+Just fix the hash issue, now all packages build as they should have from the beginning of this PR...
