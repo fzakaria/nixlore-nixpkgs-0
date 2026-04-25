@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ci/github-script/merge: clarify maintainership is based on target branch
-Date: Sat, 25 Apr 2026 22:01:18 +0000
-Message-ID: <513490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/github-script/merge: clarify maintainership is based on target branch
+Date: Sat, 25 Apr 2026 22:01:19 +0000
+Message-ID: <513490.patch.797719cbd521@nixpkgs.nixlore.dev>
+In-Reply-To: <513490@nixpkgs.nixlore.dev>
+References: <513490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513490/commits/797719cbd52150b75547c8d99214a51f137e5701
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #513453.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bf5b890773402d4fc14a9664191b7207e9f36897)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513490
-base-commit: 5b7be5549fd9fc141c50266419f04339e7f247a1
+ ci/github-script/merge.js | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+index bf6b25b52759..fe4f90ff3baa 100644
+--- a/ci/github-script/merge.js
++++ b/ci/github-script/merge.js
+@@ -66,8 +66,9 @@ function runChecklist({
+     if (allByName) {
+       // We can only determine the below, if all packages are in by-name, since
+       // we can't reliably relate changed files to packages outside by-name.
+-      checklist[`${user.login} is a maintainer of all touched packages.`] =
+-        eligible.has(user.id)
++      checklist[
++        `${user.login} is a maintainer of all touched packages on the ${pull_request.base.ref} branch.`
++      ] = eligible.has(user.id)
+     }
+   } else {
+     // This is only used when no user is passed, i.e. for labeling.
