@@ -1,27 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: maximise mmap ASLR entropy
-Date: Sat, 25 Apr 2026 11:30:59 +0000
-Message-ID: <510943.rc3141878268@nixpkgs.nixlore.dev>
-In-Reply-To: <510943.rc3139129511@nixpkgs.nixlore.dev>
-References: <510943@nixpkgs.nixlore.dev> <510943.rc3139129511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: improve webroot handling
+Date: Sat, 25 Apr 2026 11:33:08 +0000
+Message-ID: <510615.rc3141880122@nixpkgs.nixlore.dev>
+In-Reply-To: <510615.patch.d25d63903113@nixpkgs.nixlore.dev>
+References: <510615@nixpkgs.nixlore.dev> <510615.patch.d25d63903113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510943#discussion_r3141878268
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510615#discussion_r3141880122
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
-> @@ -87,6 +92,28 @@ in
+> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+> @@ -1281,6 +1269,21 @@ in
 > [...]
-> +          let
-> +            kernel = config.boot.kernelPackages.kernel;
-> +            isYes = kernel.config.isYes or (_: false);
-> +          in
-> +          lib.mkDefault (
-> +            if isYes "ARM64_64K_PAGES" then
-> +              29
-> +            else if isYes "ARM64_16K_PAGES" then
+> +            dir
+> +            (dir + "/.well-known")
+> +            (dir + "/.well-known/acme-challenge")
+> +          ]) webroots)
+> +          (dir: {
+> +            "d" = {
+> +              inherit user;
+> +              group = "acme";
 
-I doubt we plan to drop support for the RPi kernels before the branchoff, so this should probably be set to 24, not more.
+If setting the group of the cert to nginx is not correct for your use case, then you would just set the `securirty.acme.certs.<name>.group` option to whatever you prefer (lib.mkForce if you have to). Hard-coding the group to acme is not something we would want to do. Also, changing the ownership of all the directories preceding .well-known/acme-challenge would likely have undesirable consequences for some users.
