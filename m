@@ -1,24 +1,55 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nixos/test-driver: deprecate referring to the only node via variable `machine`
-Date: Sat, 25 Apr 2026 12:12:25 +0000
-Message-ID: <511859.rc3141917185@nixpkgs.nixlore.dev>
-In-Reply-To: <511859.rc3113758228@nixpkgs.nixlore.dev>
-References: <511859@nixpkgs.nixlore.dev> <511859.rc3113758228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] goose-cli: 1.28.0 -> 1.47.0; goose-desktop: init at 1.47.0
+Date: Sat, 25 Apr 2026 13:01:46 +0000
+Message-ID: <511735.c4319665878@nixpkgs.nixlore.dev>
+In-Reply-To: <511735@nixpkgs.nixlore.dev>
+References: <511735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511859#discussion_r3141917185
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735#issuecomment-4319665878
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
-> @@ -55,6 +56,29 @@ def writeable_dir(arg: str) -> Path:
->      return path
->  
->  
-> +def formatwarning(
+## `nixpkgs-review` result
 
-> Specifically, a warning will be formatted using warnings.formatwarning() and the resulting string logged to a logger named 'py.warnings' with a severity of WARNING.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-We need a custom logger implementation on top so we cannot use the current logging infrastructure. I believe it makes more sense to revisit this code-path in https://github.com/NixOS/nixpkgs/pull/509687.
+Command: `nixpkgs-review pr 511735`
+Commit: [`96711450725974ce6131dbfd4f2bbce6a759923c`](https://github.com/NixOS/nixpkgs/commit/96711450725974ce6131dbfd4f2bbce6a759923c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96711450725974ce6131dbfd4f2bbce6a759923c..pull/511735/head))
+Merge: [`3ebdd15dabc86e0038c0c3877e69955383a4e4b2`](https://github.com/NixOS/nixpkgs/commit/3ebdd15dabc86e0038c0c3877e69955383a4e4b2)
+
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/24929350422
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- goose-desktop
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- goose-cli
