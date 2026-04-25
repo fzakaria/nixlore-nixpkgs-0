@@ -1,52 +1,40 @@
 From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] dolphin-emu: replace xcbuild with the specific re-plistbuddy
-Date: Sat, 25 Apr 2026 11:14:39 +0000
-Message-ID: <513342.patch.c7f9da02abdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] misskey: remove unused xcbuild dependency
+Date: Sat, 25 Apr 2026 11:14:40 +0000
+Message-ID: <513342.patch.35e8ddca56e1@nixpkgs.nixlore.dev>
 In-Reply-To: <513342@nixpkgs.nixlore.dev>
 References: <513342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513342/commits/c7f9da02abdce029981a33a9e9c803236e031605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513342/commits/35e8ddca56e197eb49b59fa2d92318c10fc6581f
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/dolphin-emu/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/mi/misskey/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
-index ba9dd9f99663..8a7d9041abde 100644
---- a/pkgs/by-name/do/dolphin-emu/package.nix
-+++ b/pkgs/by-name/do/dolphin-emu/package.nix
-@@ -9,7 +9,7 @@
-   qt6,
-   wrapGAppsHook3,
-   # darwin-only
+diff --git a/pkgs/by-name/mi/misskey/package.nix b/pkgs/by-name/mi/misskey/package.nix
+index d9fa43dc2963..b9ef0a724d9b 100644
+--- a/pkgs/by-name/mi/misskey/package.nix
++++ b/pkgs/by-name/mi/misskey/package.nix
+@@ -14,7 +14,6 @@
+   jemalloc,
+   ffmpeg-headless,
+   writeShellScript,
 -  xcbuild,
-+  re-plistbuddy,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "misskey";
+@@ -48,8 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pnpm_9
+     makeWrapper
+     python3
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcbuild ];
++  ];
  
-   # buildInputs
-   bzip2,
-@@ -72,6 +72,11 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-   };
- 
-+  postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin) ''
-+    substituteInPlace CMake/DolphinInjectVersionInfo.cmake \
-+      --replace-fail "/usr/libexec/PlistBuddy" "PlistBuddy"
-+  '';
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-@@ -81,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
-     wrapGAppsHook3
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    xcbuild # for plutil
-+    re-plistbuddy # for plutil as well
-   ];
- 
-   buildInputs = [
+   # https://nixos.org/manual/nixpkgs/unstable/#javascript-pnpm
+   pnpmDeps = fetchPnpmDeps {
