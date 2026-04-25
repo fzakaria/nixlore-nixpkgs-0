@@ -1,15 +1,15 @@
-From: "WeetHet" <WeetHet@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk4: enable vulkan support on darwin
-Date: Sun, 19 Apr 2026 13:52:34 +0000
-Message-ID: <462017.c4276044867@nixpkgs.nixlore.dev>
-In-Reply-To: <462017@nixpkgs.nixlore.dev>
-References: <462017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.parsimonious: 0.10.0 -> 0.11.0
+Date: Sat, 25 Apr 2026 15:17:09 +0000
+Message-ID: <461874.c4319930908@nixpkgs.nixlore.dev>
+In-Reply-To: <461874@nixpkgs.nixlore.dev>
+References: <461874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462017#issuecomment-4276044867
-X-GitHub-Login: WeetHet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461874#issuecomment-4319930908
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After further discussion with @reckenrode, it seems like enabling this by default is okay, since the default renderer is still GL and you need to explicitly force vulkan with `GSK_RENDERER=vulkan`
+Superseded by #482364
