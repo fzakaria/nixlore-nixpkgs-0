@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: 0.309.0 -> 0.311.0
-Date: Sat, 25 Apr 2026 13:35:24 +0000
-Message-ID: <513374.patch.1b3bda10e2f1@nixpkgs.nixlore.dev>
-In-Reply-To: <513374@nixpkgs.nixlore.dev>
-References: <513374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ci/github-script/merge: surface auto-merge blockers in the bot's checklist
+Date: Sat, 25 Apr 2026 13:50:15 +0000
+Message-ID: <513224.rc3142022605@nixpkgs.nixlore.dev>
+In-Reply-To: <513224.patch.0c1c3d481397@nixpkgs.nixlore.dev>
+References: <513224@nixpkgs.nixlore.dev> <513224.patch.0c1c3d481397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513374/commits/1b3bda10e2f16623d9883aa822d51df87891dc86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513224#discussion_r3142022605
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flow/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+> @@ -41,6 +42,25 @@ function runChecklist({
+> [...]
+> +    if (
+> +      event === 'reviewed' &&
+> +      user &&
+> +      committers.has(user.id) &&
+> +      ['approved', 'changes_requested'].includes(state)
+> +    ) {
+> +      committerReviewState.set(user.id, state)
+> +    }
 
-diff --git a/pkgs/by-name/fl/flow/package.nix b/pkgs/by-name/fl/flow/package.nix
-index d6703986e4d4..eb97e067159e 100644
---- a/pkgs/by-name/fl/flow/package.nix
-+++ b/pkgs/by-name/fl/flow/package.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flow";
--  version = "0.309.0";
-+  version = "0.311.0";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ml1bi5LXk2qzS1Us6ddzctfazoS3XFz2jJQy1of6txc=";
-+    hash = "sha256-43a4Q1cr5Lv60OiQUbBMep3YBGNAt0cytgL0oC5BXGo=";
-   };
- 
-   patches = [
+1. Do we need to do this from activity events, or would it be simpler to use the reviews endpoint?
+2. Shouldn't this also handle review dismissal events?
+3. How does this handle a committer "requesting changes", then later posting "comments only" reviews without dismissing or approving? I'd interpret that as the reviewer intending "my earlier review still stands, but here's additional feedback".
+
+We'd need to store more event metadata in the map, so that we can do "if dismissed `review_id` is in map, remove it". Easiest if we store the entire review event payload as map values.
