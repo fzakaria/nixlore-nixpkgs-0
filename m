@@ -1,15 +1,16 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmoji-color: 16.0.0 -> 17.0.0
-Date: Sat, 25 Apr 2026 14:51:35 +0000
-Message-ID: <512696.merged.1777128695@nixpkgs.nixlore.dev>
-In-Reply-To: <512696@nixpkgs.nixlore.dev>
-References: <512696@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: packaging Hammerspoon source build
+Date: Sat, 25 Apr 2026 15:22:39 +0000
+Message-ID: <512622.c4319940856@nixpkgs.nixlore.dev>
+In-Reply-To: <512622@nixpkgs.nixlore.dev>
+References: <512622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512696
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512622#issuecomment-4319940856
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b94e0dabf8f12630d60d0b48ce0f24bfd7258f7b.
+Trying to add codesign-compatible CLI interface to rcodesign https://github.com/indygreg/apple-platform-rs/pull/308 - we'll see if the maintainer is ok with that 🤞 
+An alternative would be to add a wrapper.
