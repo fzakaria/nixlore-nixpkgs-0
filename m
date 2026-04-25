@@ -1,39 +1,56 @@
-From: "MOIS3Y" <MOIS3Y@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lutris-free
-Date: Sat, 25 Apr 2026 14:55:04 +0000
-Message-ID: <513245.c4319889917@nixpkgs.nixlore.dev>
-In-Reply-To: <513245@nixpkgs.nixlore.dev>
-References: <513245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qrq: fix build with gcc15
+Date: Sat, 25 Apr 2026 14:57:34 +0000
+Message-ID: <513389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513245#issuecomment-4319889917
-X-GitHub-Login: MOIS3Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513389
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a quick follow-up: I noticed the original issue specifically mentioned `lutris-free`. 
+- #475479 
+- https://hydra.nixos.org/build/324323502
 
-Since `lutris-free` is a wrapper that only takes `lutris` as an input argument, applying `.override` directly to it with `buildFHSEnv` will result in an `unexpected argument` error. 
+```
+qrq.c: In function 'morse':
+qrq.c:1497:18: error: too many arguments to function 'open_dsp'; expected 0, have 1
+ 1497 |         dsp_fd = open_dsp(dspdevice);
+      |                  ^~~~~~~~ ~~~~~~~~~
+```
 
-If you are using `lutris-free`, you need to override the underlying `lutris` package passed to it instead. Here is the corrected snippet for `lutris-free`:
+## Things done
 
-```nix
-(pkgs.lutris-free.override {
-  # Override the underlying lutris package
-  lutris = pkgs.lutris.override {
-    # Intercept buildFHSEnv to modify target packages
-    buildFHSEnv = args: pkgs.buildFHSEnv (args // {
-      multiPkgs = envPkgs:
-        let
-          # Fetch original package list
-          originalPkgs = args.multiPkgs envPkgs;
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-          # Disable tests for openldap
-          customLdap = envPkgs.openldap.overrideAttrs (_: { doCheck = false; });
-        in
-        # Replace broken openldap with the custom one
-        builtins.filter (p: (p.pname or "") != "openldap") originalPkgs ++ [ customLdap ];
-    });
-  };
-})
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513389
+base-commit: 3e31a6814da0b119a9be8824d5125d35c7afe24b
