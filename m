@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TimH-DE" <TimH-DE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.spotinst_spotinst: 1.234.0 -> 1.235.0
-Date: Sat, 25 Apr 2026 12:10:02 +0000
-Message-ID: <513353.patch.968c47e2b37d@nixpkgs.nixlore.dev>
-In-Reply-To: <513353@nixpkgs.nixlore.dev>
-References: <513353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Init dolphin insync plugin
+Date: Sat, 25 Apr 2026 12:13:51 +0000
+Message-ID: <513354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513353/commits/968c47e2b37d223768b4bb0e979f3d264713c5ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513354
+X-GitHub-Login: TimH-DE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR adds the `dolphin-insync-plugin` package, which provides context menus and file status overlay icons for the Insync client in KDE's Dolphin file manager.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index ebbbf0a47b5a..622f67f8e64b 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1247,13 +1247,13 @@
-     "vendorHash": "sha256-u3WK/pLsuwySJX6GMNho8ImB+F+XXUPC6h+IQtDrOp8="
-   },
-   "spotinst_spotinst": {
--    "hash": "sha256-DWMa48u6D9lT6xtcYOQxWyHfMwFvI+iYufKoXgQJmC0=",
-+    "hash": "sha256-0Wc+QgEeizydsvtyBdnxgLhpYuBZLMB3JGjmTDXzJY0=",
-     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
-     "owner": "spotinst",
-     "repo": "terraform-provider-spotinst",
--    "rev": "v1.234.0",
-+    "rev": "v1.235.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-iUu/SG4VprmEuYo6e8az5GARJhJWHyvyyJNSapnpWME="
-+    "vendorHash": "sha256-odyKlnrYufT5pQsYuGN0hKQeQx7LzTLVNTwde97wyPc="
-   },
-   "statuscakedev_statuscake": {
-     "hash": "sha256-zXBZZA+2uRN2FeGrayq0a4EBk7T+PvlBIwbuxwM7yBc=",
+**Specific packaging choices & fixes:**
+- Disables Qt app wrapping (`dontWrapQtApps = true`) because the output consists of `.so` library plugins that are loaded dynamically by Dolphin.
+- Explicitly sets `-DKDE_INSTALL_PLUGINDIR=lib/qt-6/plugins` to ensure NixOS links the plugins into the correct environment path where Dolphin expects them.
+- Uses `postInstall` to manually generate the required status SVG icons (`synced`, `syncing`, `error`). This is necessary because the `insync` package currently in Nixpkgs does not correctly expose these specific emblems to the system's hicolor icon cache, which would otherwise result in invisible overlay icons.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513354
+base-commit: 52f6dbc26ceb10ef80697d7081dc4d16200f2f8f
