@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-allauth: 65.16.0 -> 65.16.1
-Date: Sat, 25 Apr 2026 00:05:43 +0000
-Message-ID: <513208.c4317132436@nixpkgs.nixlore.dev>
-In-Reply-To: <513208@nixpkgs.nixlore.dev>
-References: <513208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ci/github-script/merge: surface auto-merge blockers in the bot's checklist
+Date: Sat, 25 Apr 2026 00:07:16 +0000
+Message-ID: <513224.rc3140874572@nixpkgs.nixlore.dev>
+In-Reply-To: <513224.rc3140812597@nixpkgs.nixlore.dev>
+References: <513224@nixpkgs.nixlore.dev> <513224.rc3140812597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513208#issuecomment-4317132436
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513224#discussion_r3140874572
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-already happening on master 
+> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+> @@ -7,9 +7,22 @@ function runChecklist({
+> [...]
+> +  // can queue the PR for once CI completes.
+> +  const noPrFailures = !['error', 'failure'].includes(noPrFailuresState)
+> +  const noPrFailuresMsg =
+> +    noPrFailuresState === 'success'
+> +      ? 'PR has no CI failures.'
+> +      : noPrFailures
+> +        ? `PR has no CI failures yet (\`no PR failures\` status: \`${noPrFailuresState ?? 'missing'}\`); auto-merge will queue the PR once CI completes.`
+> +        : `PR has CI failures (\`no PR failures\` status: \`${noPrFailuresState}\`).`
 
-https://hydra.nixos.org/build/326954513/nixlog/1
+Actually it'll be more than enough duplicated with ci, removed
