@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] context7-mcp: 2.1.8 -> 2.2.0
-Date: Sat, 25 Apr 2026 23:31:01 +0000
-Message-ID: <513519.patch.695851a7f1cd@nixpkgs.nixlore.dev>
-In-Reply-To: <513519@nixpkgs.nixlore.dev>
-References: <513519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: fix always add pefile for systemdUkify
+Date: Sat, 25 Apr 2026 23:33:42 +0000
+Message-ID: <513520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513519/commits/695851a7f1cd95ceca06a1f13750a365ddfbec69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513520
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/context7-mcp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+As reported in #513346, and visible on [hydra](https://hydra.nixos.org/build/326908452), `systemdukify`  broke with systemd release v260.
 
-diff --git a/pkgs/by-name/co/context7-mcp/package.nix b/pkgs/by-name/co/context7-mcp/package.nix
-index 98140dbc655d..49e42328389a 100644
---- a/pkgs/by-name/co/context7-mcp/package.nix
-+++ b/pkgs/by-name/co/context7-mcp/package.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "context7-mcp";
--  version = "2.1.8";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "upstash";
-     repo = "context7";
-     tag = "${tag-prefix}@${finalAttrs.version}";
--    hash = "sha256-TMvDzDcZd9hoYI84x+jewOJYkSrb1qwVRTdzD2SwG4U=";
-+    hash = "sha256-MFHajv1f+Xj8BtiiDQs4Sct1IhYS4+hYY+PdVAYqkNw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 3;
--    hash = "sha256-MHKzlxlyvQoLvoLomhToaZgnPU7H6iHLmokhotZF6VY=";
-+    hash = "sha256-f3PXpCdmKh2LPD5VyFsRdLR7CEvh+GozkQFSeeNuj2c=";
-   };
- 
-   buildPhase = ''
+This is caused by meson now unconditionally requiring `peinfo` when `use_ukify` is enabled
+ https://github.com/systemd/systemd/commit/582d499e32e75beb5428366d48504cb207cbc7ae
+
+This PR always adds `peinfo` to nativeBuildInputs when building `systemd`  with the `withUkify` attribute enabled.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513520
+base-commit: 6c723ca1bfeb8feebaef284be06a2d8ea3d0b3fa
