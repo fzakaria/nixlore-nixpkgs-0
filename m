@@ -1,52 +1,58 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] uutils-coreutils: 0.6.0 -> 0.7.0
-Date: Sat, 25 Apr 2026 06:34:29 +0000
-Message-ID: <513287.patch.f71b66e04dfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] uutils-coreutils: fix static build
+Date: Sat, 25 Apr 2026 06:34:30 +0000
+Message-ID: <513287.patch.92d46e9b3453@nixpkgs.nixlore.dev>
 In-Reply-To: <513287@nixpkgs.nixlore.dev>
 References: <513287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513287/commits/f71b66e04dfc1c7ce2f6a722caa9bdc1ef05dc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513287/commits/92d46e9b3453e913fb8a515fc82dd7af6be614e9
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/uutils/coreutils/compare/0.6.0...0.7.0
+Fixes build for pkgsStatic.uutils-coreutils
 
-Changelog: https://github.com/uutils/coreutils/releases/tag/0.7.0
-(cherry picked from commit e16565c78b5c02fe0a9cae9894d1c62936433fab)
+(cherry picked from commit a2931470e81ee727dc1619f9e90b2aa2c8c42780)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/by-name/uu/uutils-coreutils/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/uu/uutils-coreutils/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
-index 13f8e19a8963..7607392d8396 100644
+index 7607392d8396..aeffe3af3baa 100644
 --- a/pkgs/by-name/uu/uutils-coreutils/package.nix
 +++ b/pkgs/by-name/uu/uutils-coreutils/package.nix
-@@ -21,13 +21,13 @@ assert selinuxSupport -> lib.meta.availableOn stdenv.hostPlatform libselinux;
+@@ -49,13 +49,13 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uutils-coreutils";
--  version = "0.6.0";
-+  version = "0.7.0";
+   nativeBuildInputs = [
++    cargo
+     rustPlatform.bindgenHook
+     rustPlatform.cargoSetupHook
+     python3Packages.sphinx
+   ];
  
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "coreutils";
-     tag = finalAttrs.version;
--    hash = "sha256-/GLDcqbNRO2NV+tW5yRZ0BdGJ+R3S3CPBPuBXpCIWuU=";
-+    hash = "sha256-mS1KjnMUQzRqsmy1GCLDlDh2kOSfPhc59RnR9abqtu4=";
-   };
+   makeFlags = [
+-    "CARGO=${lib.getExe cargo}"
+     "PREFIX=${placeholder "out"}"
+     "PROFILE=release"
+     "SELINUX_ENABLED=${if selinuxSupport then "1" else "0"}"
+@@ -75,11 +75,15 @@ stdenv.mkDerivation (finalAttrs: {
+         ])
+       )
+     }"
++    "SKIP_UTILS=${lib.optionalString stdenv.hostPlatform.isStatic "stdbuf"}"
+   ]
+   ++ lib.optionals (prefix != null) [ "PROG_PREFIX=${prefix}" ]
+   ++ lib.optionals buildMulticallBinary [ "MULTICALL=y" ];
  
-   # error: linker `aarch64-linux-gnu-gcc` not found
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname src version;
--    hash = "sha256-DrDfbf7UMEeNRvCHsu1Kbr+4PWkckmMvy8sEpjEgJfg=";
-+    hash = "sha256-jNFZEafyW0DGpG0tPiI3lzANBiAXYxoOnTsKoGjeOK0=";
-   };
- 
-   buildInputs =
+-  env = lib.optionalAttrs selinuxSupport {
++  env = {
++    CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
++  }
++  // lib.optionalAttrs selinuxSupport {
+     SELINUX_INCLUDE_DIR = "${libselinux.dev}/include";
+     SELINUX_LIB_DIR = lib.makeLibraryPath [
+       libselinux
