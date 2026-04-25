@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbacktrace: Disable mtest_minidebug test on powerpc64-linux
-Date: Sat, 25 Apr 2026 22:23:03 +0000
-Message-ID: <513495.reopened.1777155783@nixpkgs.nixlore.dev>
-In-Reply-To: <513495@nixpkgs.nixlore.dev>
-References: <513495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yarn2nix: drop
+Date: Sat, 25 Apr 2026 22:23:22 +0000
+Message-ID: <513497.r4176219696@nixpkgs.nixlore.dev>
+In-Reply-To: <513497@nixpkgs.nixlore.dev>
+References: <513497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513495
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513497#pullrequestreview-4176219696
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+LGTM, save for formatting
+
+Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
