@@ -1,18 +1,17 @@
-From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bombsquad: 1.7.37 -> 1.7.61
-Date: Fri, 24 Apr 2026 23:20:12 +0000
-Message-ID: <506281.c4316980608@nixpkgs.nixlore.dev>
-In-Reply-To: <506281@nixpkgs.nixlore.dev>
-References: <506281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: point meson's ukify pefile probe at the runtime python
+Date: Sat, 25 Apr 2026 01:00:51 +0000
+Message-ID: <506081.c4317295269@nixpkgs.nixlore.dev>
+In-Reply-To: <506081@nixpkgs.nixlore.dev>
+References: <506081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506281#issuecomment-4316980608
-X-GitHub-Login: Mrmaxmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506081#issuecomment-4317295269
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #503820 updates to 1.7.62
+Yea, I've got this: https://github.com/NixOS/nixpkgs/compare/staging...ElvishJerricco:nixpkgs:push-rszpynsuwwsn#diff-a284772b505bd573f834b58591d380128545257d9e02601dbe112548526c8710R376
 
-Yep, this update deliberately lags behind by one version because the "latest" build sometimes gets replaced. That's why the current derivation (and the other more-up-to-date PR) downloads from the internet archive :slightly_smiling_face: 
-(-> I'm fine with being a version behind in interest of a slightly cleaner setup)
+I think it is correct, but requires a patch to systemd since it's using meson wrong. But that patch should probably be upstream. Do we want the patch? Obviously we should submit it upstream, but do we merge the patch in nixpkgs before it's merged upstream? @nikstur?
