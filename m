@@ -1,27 +1,15 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gitkraken: 11.6.0 -> 12.0.1
-Date: Sat, 25 Apr 2026 06:30:21 +0000
-Message-ID: <509534.c4318361859@nixpkgs.nixlore.dev>
-In-Reply-To: <509534@nixpkgs.nixlore.dev>
-References: <509534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mealie: 3.12.0 -> 3.16.0
+Date: Sat, 25 Apr 2026 07:32:12 +0000
+Message-ID: <509274.merged.1777102332@nixpkgs.nixlore.dev>
+In-Reply-To: <509274@nixpkgs.nixlore.dev>
+References: <509274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509534#issuecomment-4318361859
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509274
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 509534`
-Commit: `c71bad54fef2cfdd5f9411fff1035d8323368ae9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gitkraken
+Merged into staging as b470be803fb14db38ce34788d93ea73dbd37f1cf.
