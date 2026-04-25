@@ -1,51 +1,50 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "0xgsvs" <0xgsvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sayonara: 1.10.0-stable1 -> 1.11.0-stable1
-Date: Sat, 25 Apr 2026 02:04:09 +0000
-Message-ID: <513234.c4317500586@nixpkgs.nixlore.dev>
-In-Reply-To: <513234@nixpkgs.nixlore.dev>
-References: <513234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anchor: 1.0.0 -> 1.0.1
+Date: Sat, 25 Apr 2026 02:07:39 +0000
+Message-ID: <513249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513234#issuecomment-4317500586
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513249
+X-GitHub-Login: 0xgsvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update anchor-cli from 1.0.0 to 1.0.1, which includes:
+-Version bump to stable 1.0.1 release.
+-Add myself to the  maintainers list.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 513234`
-Commit: [`3e64451f3cc342e34d4e886f825c6de6285d4e24`](https://github.com/NixOS/nixpkgs/commit/3e64451f3cc342e34d4e886f825c6de6285d4e24) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3e64451f3cc342e34d4e886f825c6de6285d4e24..pull/513234/head))
-Merge: [`e53d0658e49d6213b1ccc512d3c9d4492e938580`](https://github.com/NixOS/nixpkgs/commit/e53d0658e49d6213b1ccc512d3c9d4492e938580)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/24917433901
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sayonara
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sayonara
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sayonara
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sayonara
+GitHub: https://github.com/NixOS/nixpkgs/pull/513249
+base-commit: 65c7f0d9d566f98fa1e5091a6408e8524cf0e4e6
