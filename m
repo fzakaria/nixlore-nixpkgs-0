@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "username-generic" <username-generic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Nixos test driver: Use ty and ruff instead of mypy and pyflakes on test scripts
-Date: Sat, 25 Apr 2026 13:09:02 +0000
-Message-ID: <509615.rc3141974714@nixpkgs.nixlore.dev>
-In-Reply-To: <509615.patch.18eae4ef102c@nixpkgs.nixlore.dev>
-References: <509615@nixpkgs.nixlore.dev> <509615.patch.18eae4ef102c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: add shell completions
+Date: Sat, 25 Apr 2026 13:16:26 +0000
+Message-ID: <509723.c4319690413@nixpkgs.nixlore.dev>
+In-Reply-To: <509723@nixpkgs.nixlore.dev>
+References: <509723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#discussion_r3141974714
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509723#issuecomment-4319690413
+X-GitHub-Login: username-generic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/scion/freestanding-deployment/default.nix b/nixos/tests/scion/freestanding-deployment/default.nix
-> @@ -141,27 +141,33 @@ in
-> [...]
-> -      machines = [scion01, scion02, scion03, scion04, scion05]
-> +      machines: list[QemuMachine] = [scion01, scion02, scion03, scion04, scion05]
-> +      vms = [
-> +          m for m in machines
-> +          if isinstance(m, QemuMachine)
-> +      ]
-> +      if len(vms) != len(machines):
-> +          raise Exception("One or more machines were not of type VM")
-
-Is the `if` and the `vms = ...` truly needed? I'd expect the type-checker to yell already if `machines: list[QemuMachine]` ever contains an nspawn machine.
+I couldn't run `nixpkgs-review` on this PR this time, as it was estimating a 50GiB download, but after having tested it with a `nix-shell` command, it still works fine.
