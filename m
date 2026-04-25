@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "a4blue" <a4blue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-test-driver: use configuration file instead of scattered env vars
-Date: Sat, 25 Apr 2026 11:44:29 +0000
-Message-ID: <510385.c4319538137@nixpkgs.nixlore.dev>
-In-Reply-To: <510385@nixpkgs.nixlore.dev>
-References: <510385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stash: 0.29.1 -> 0.31.1
+Date: Sat, 25 Apr 2026 13:09:19 +0000
+Message-ID: <510274.c4319678654@nixpkgs.nixlore.dev>
+In-Reply-To: <510274@nixpkgs.nixlore.dev>
+References: <510274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510385#issuecomment-4319538137
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510274#issuecomment-4319678654
+X-GitHub-Login: a4blue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @lgrosche fyi I believe this change is most likely also relevant for your test-driver usage
+Thanks for the Review :+1: 
+I fixed the Issues, i forgot to delete the Patch file, oops :laughing:
