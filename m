@@ -1,15 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.75 -> 3.16.76
-Date: Sat, 25 Apr 2026 19:43:10 +0000
-Message-ID: <513294.c4320412398@nixpkgs.nixlore.dev>
-In-Reply-To: <513294@nixpkgs.nixlore.dev>
-References: <513294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.detachhead.basedpyright: 1.39.2 -> 1.39.3
+Date: Sat, 25 Apr 2026 19:45:28 +0000
+Message-ID: <513410.merged.1777146328@nixpkgs.nixlore.dev>
+In-Reply-To: <513410@nixpkgs.nixlore.dev>
+References: <513410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513294#issuecomment-4320412398
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513410
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as b32083a0c40a276cec2b18ddc496e48a900749c1.
