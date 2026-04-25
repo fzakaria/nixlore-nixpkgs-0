@@ -1,50 +1,64 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_movim:_0.32.1_=E2=86=92_0.33.1;_nixos/movim:_add_pu?= =?utf-8?q?blic/images?=
-Date: Sat, 25 Apr 2026 06:05:49 +0000
-Message-ID: <513278@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_movim:_0.32.1_=E2=86=92_0.33.1?=
+Date: Sat, 25 Apr 2026 06:05:50 +0000
+Message-ID: <513278.patch.7e596482a36a@nixpkgs.nixlore.dev>
+In-Reply-To: <513278@nixpkgs.nixlore.dev>
+References: <513278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513278/commits/7e596482a36aabeffa8845aac2653254586f02ad
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513278
-base-commit: 5f49e619c2519edeafbb56a79550fdb6703d4739
+ pkgs/by-name/mo/movim/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/mo/movim/package.nix b/pkgs/by-name/mo/movim/package.nix
+index ce13c958c529..ad0fa8877c16 100644
+--- a/pkgs/by-name/mo/movim/package.nix
++++ b/pkgs/by-name/mo/movim/package.nix
+@@ -44,13 +44,13 @@ let
+ in
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "movim";
+-  version = "0.32.1";
++  version = "0.33.1";
+ 
+   src = fetchFromGitHub {
+     owner = "movim";
+     repo = "movim";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1sNStxgvP8iaiINIa4UOFz8RGeQlFvJK5+RGlK/3Xa8=";
++    hash = "sha256-TQ8PLmz9hn+OFfIF5cckv5gGhID7vuA5O1xVJ6PSPVA=";
+   };
+ 
+   php = php.buildEnv (
+@@ -88,12 +88,12 @@ php.buildComposerProject2 (finalAttrs: {
+     ++ lib.optional minify.style.enable lightningcss
+     ++ lib.optional minify.svg.enable scour;
+ 
+-  vendorHash = "sha256-8tEs+kQGB0pmhEQndOOOUDTFkIq+OvyKTmi9YAvK6qc=";
++  vendorHash = "sha256-iy869AKgn/ZL1jYFvqvYkfr4lv5J4l2W6glGqZvJLhE=";
+ 
+   postPatch = ''
+     # Our modules are already wrapped, removes missing *.so warnings;
+     # replacing `$configuration` with actually-used flags.
+-    substituteInPlace src/Movim/Daemon/Session.php \
++    substituteInPlace src/Movim/Daemon/SessionsWorker.php \
+       --replace-fail \
+         "'exec ' . PHP_BINARY . ' ' . \$configuration . '" \
+         "'exec ' . PHP_BINARY . ' -dopcache.enable=1 -dopcache.enable_cli=1 ' . '"
+@@ -110,6 +110,10 @@ php.buildComposerProject2 (finalAttrs: {
+     substituteInPlace src/Movim/Image.php \
+       --replace-fail "Imagick::ALPHACHANNEL_REMOVE" "Imagick::ALPHACHANNEL_OFF" \
+       --replace-fail "Imagick::ALPHACHANNEL_ACTIVATE" "Imagick::ALPHACHANNEL_ON"
++
++    # Remove debug var_dump that was accidentally left in
++    substituteInPlace src/Movim/i18n/Locale.php \
++      --replace-fail "var_dump(LOCALES_PATH . \$language . '.po');" ""
+   '';
+ 
+   preBuild =
