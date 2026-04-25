@@ -1,63 +1,50 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] attic-client: build against nix_2_31
-Date: Sat, 25 Apr 2026 11:05:38 +0000
-Message-ID: <513339.patch.1de5bf33d891@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] nickel: switch optional nix-experimental input to nix_2_31
+Date: Sat, 25 Apr 2026 11:05:39 +0000
+Message-ID: <513339.patch.25400923fb33@nixpkgs.nixlore.dev>
 In-Reply-To: <513339@nixpkgs.nixlore.dev>
 References: <513339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513339/commits/1de5bf33d891f2761a5f238b24332b69ef43adfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513339/commits/25400923fb33259ef6235d0b1571c31e30457cb9
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix_2_28 has been removed. Apply the upstream-submitted patch
-(https://github.com/zhaofengli/attic/pull/332) that adds the C++23
-flag, the split store-open.hh/globals.hh includes and the
-StoreReference::Params type required by Nix >= 2.29/2.31.
+The nix-experimental feature compiles against the Nix 2.31 headers, but
+libnixmain now tries to create /nix/var/nix/profiles during
+initialisation, which the build sandbox rejects. Skip the affected
+integration test when enableNixImport is set.
 
-attic-server does not link against libnixstore and is unchanged.
+The default build (enableNixImport = false) is bit-identical.
 ---
- pkgs/by-name/at/attic-client/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/by-name/ni/nickel/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/at/attic-client/package.nix b/pkgs/by-name/at/attic-client/package.nix
-index 2488f2473f25..db8cec54c423 100644
---- a/pkgs/by-name/at/attic-client/package.nix
-+++ b/pkgs/by-name/at/attic-client/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  fetchpatch,
-   nixVersions,
-   nixosTests,
-   boost,
-@@ -16,7 +17,7 @@ let
-   # Only the attic-client crate builds against the Nix C++ libs
-   # This derivation is also used to build the server
-   needNixInclude = lib.elem "attic-client" crates;
--  nix = nixVersions.nix_2_28;
-+  nix = nixVersions.nix_2_31;
- in
+diff --git a/pkgs/by-name/ni/nickel/package.nix b/pkgs/by-name/ni/nickel/package.nix
+index 8eeb37cf6d74..d2edc67531fa 100644
+--- a/pkgs/by-name/ni/nickel/package.nix
++++ b/pkgs/by-name/ni/nickel/package.nix
+@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
  
- rustPlatform.buildRustPackage {
-@@ -30,6 +31,17 @@ rustPlatform.buildRustPackage {
-     hash = "sha256-0nZlCCDC5PfndsQJXXtcyrtrfW49I3KadGMDlutzaGU=";
-   };
+   buildInputs = lib.optionals enableNixImport [
+-    nixVersions.nix_2_28
++    nixVersions.nix_2_31
+     boost
+   ];
  
-+  patches = lib.optionals needNixInclude [
-+    # Nix >= 2.29 moved openStore/settings into separate headers and the
-+    # 2.31 public headers require C++23.
-+    # https://github.com/zhaofengli/attic/pull/332
-+    (fetchpatch {
-+      name = "nix-2.31-compat.patch";
-+      url = "https://github.com/zhaofengli/attic/commit/fcfda42868c29f697503e666c009ab3ae4d95e5a.patch";
-+      hash = "sha256-rc8I6YnMsMXx8MbI4Xf0gLBea9COnAA8IzUyaqw4TyI=";
-+    })
+@@ -70,6 +70,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--exclude=py-nickel"
+   ];
+ 
++  checkFlags = lib.optionals enableNixImport [
++    # libnixmain from Nix >= 2.31 tries to create /nix/var/nix/profiles on
++    # initialisation, which is rejected by the build sandbox.
++    "--skip=stdin_format::evaluates_nix_from_stdin"
 +  ];
 +
-   nativeBuildInputs = [
-     pkg-config
-     installShellFiles
+   postInstall = ''
+     mkdir -p $nls/bin
+     mv $out/bin/nls $nls/bin/nls
