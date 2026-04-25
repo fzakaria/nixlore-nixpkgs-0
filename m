@@ -1,55 +1,19 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] goose-cli: 1.28.0 -> 1.47.0; goose-desktop: init at 1.47.0
-Date: Sat, 25 Apr 2026 13:01:46 +0000
-Message-ID: <511735.c4319665878@nixpkgs.nixlore.dev>
-In-Reply-To: <511735@nixpkgs.nixlore.dev>
-References: <511735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2026.418.0 -> 2026.425.0
+Date: Sat, 25 Apr 2026 13:22:06 +0000
+Message-ID: <511950.c4319699748@nixpkgs.nixlore.dev>
+In-Reply-To: <511950@nixpkgs.nixlore.dev>
+References: <511950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735#issuecomment-4319665878
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511950#issuecomment-4319699748
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > I'm not able to build osu-lazer with nugetDeps from osu-lazer.fetch-deps and I'm not really sure why. So I decided to manually edit the deps.json a bit. Not sure if it's acceptable.
+> 
+> I think this is a regression in the dotnet tooling as I get new entries in `deps.json` with the previous `osu-lazer` version which doesn't build. It's fine to edit it by hand for now but we should find out what caused this.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 511735`
-Commit: [`96711450725974ce6131dbfd4f2bbce6a759923c`](https://github.com/NixOS/nixpkgs/commit/96711450725974ce6131dbfd4f2bbce6a759923c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96711450725974ce6131dbfd4f2bbce6a759923c..pull/511735/head))
-Merge: [`3ebdd15dabc86e0038c0c3877e69955383a4e4b2`](https://github.com/NixOS/nixpkgs/commit/3ebdd15dabc86e0038c0c3877e69955383a4e4b2)
-
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/24929350422
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- goose-desktop
-
-  :white_check_mark: 1 package built:
-
-- goose-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- goose-cli
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- goose-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- goose-cli
+First bad commit is bfc94a6c9e64bffc75e3d936413209c42b3b7923, cc @corngood
