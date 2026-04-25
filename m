@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.grafana-exploretraces-app: 2.0.1 -> 2.0.2
-Date: Sat, 25 Apr 2026 07:43:24 +0000
-Message-ID: <513298.patch.8eca0d9ba412@nixpkgs.nixlore.dev>
-In-Reply-To: <513298@nixpkgs.nixlore.dev>
-References: <513298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] qpwgraph: 1.0.0 -> 1.0.1
+Date: Sat, 25 Apr 2026 07:46:12 +0000
+Message-ID: <513291.merged.1777103172@nixpkgs.nixlore.dev>
+In-Reply-To: <513291@nixpkgs.nixlore.dev>
+References: <513291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513298/commits/8eca0d9ba412220b7fc58aeef0a8d14d1f65ba01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513291
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/grafana-exploretraces-app/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix
-index c1346fcb543d..545de3184aef 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "grafana-exploretraces-app";
--  version = "2.0.1";
--  zipHash = "sha256-tollhGibyN4SCx1WjMiWbQMcdDGHs7yom1/L078JFhE=";
-+  version = "2.0.2";
-+  zipHash = "sha256-e179Vm7RwSHWrUZuvhHOPWtFuGJkVM22GzPN/WenR/Q=";
-   meta = {
-     description = "Opinionated traces app";
-     license = lib.licenses.agpl3Only;
+Merged into release-25.11 as 88835d98a6085c1ab07165fe728bc57144ab31f2.
