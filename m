@@ -1,15 +1,15 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysdl3: 0.9.8b9 -> 0.9.11b0
-Date: Tue, 21 Apr 2026 15:37:55 +0000
-Message-ID: <468092.closed.1776785875@nixpkgs.nixlore.dev>
-In-Reply-To: <468092@nixpkgs.nixlore.dev>
-References: <468092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
+Date: Sat, 25 Apr 2026 05:01:42 +0000
+Message-ID: <468378.c4318119526@nixpkgs.nixlore.dev>
+In-Reply-To: <468378@nixpkgs.nixlore.dev>
+References: <468378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468092
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#issuecomment-4318119526
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is definitely breaking for anyone who uses `lib.licenses` directly.
