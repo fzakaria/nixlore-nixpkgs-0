@@ -1,17 +1,17 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onedpl: init at 2022.11.1
-Date: Sat, 25 Apr 2026 15:45:28 +0000
-Message-ID: <495872.c4319981330@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2026 16:11:58 +0000
+Message-ID: <495872.c4320029043@nixpkgs.nixlore.dev>
 In-Reply-To: <495872@nixpkgs.nixlore.dev>
 References: <495872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495872#issuecomment-4319981330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495872#issuecomment-4320029043
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, it seems like `strictDeps = true;` breaks it for some reason. That seems like an issue with `intel-llvm`, gonna investigate
+For now, you can work around it with adding `intel-llvm` to the `buildInputs`. That way `strictDeps = true;` works just fine
 
-`__structuredAttrs = true;` works fine though
+Ideally this wouldn't be required, but until I find I nice fix on the `intel-llvm` side, that should be okay for now.
