@@ -1,17 +1,29 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "djmaxus" <djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: point meson's ukify pefile probe at the runtime python
-Date: Sat, 25 Apr 2026 01:00:51 +0000
-Message-ID: <506081.c4317295269@nixpkgs.nixlore.dev>
-In-Reply-To: <506081@nixpkgs.nixlore.dev>
-References: <506081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mpm: init at 2026.3
+Date: Sat, 25 Apr 2026 21:15:12 +0000
+Message-ID: <506150.rc3142579187@nixpkgs.nixlore.dev>
+In-Reply-To: <506150.rc3114471096@nixpkgs.nixlore.dev>
+References: <506150@nixpkgs.nixlore.dev> <506150.rc3114471096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506081#issuecomment-4317295269
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#discussion_r3142579187
+X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea, I've got this: https://github.com/NixOS/nixpkgs/compare/staging...ElvishJerricco:nixpkgs:push-rszpynsuwwsn#diff-a284772b505bd573f834b58591d380128545257d9e02601dbe112548526c8710R376
+> diff --git a/pkgs/by-name/mp/mpm-unwrapped/package.nix b/pkgs/by-name/mp/mpm-unwrapped/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +      inherit (source) hash;
+> +    };
+> +
+> +  dontUnpack = true;
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -D "$src" "$out"/bin/mpm
 
-I think it is correct, but requires a patch to systemd since it's using meson wrong. But that patch should probably be upstream. Do we want the patch? Obviously we should submit it upstream, but do we merge the patch in nixpkgs before it's merged upstream? @nikstur?
+UPD: statistically speaking, [packages that `dontUnpack`](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+binaryNativeCode+path%3A%2F%5Epkgs%5C%2Fby-name%5C%2F%2F+AND+dontUnpack&type=code) refer to `$src` **directly** during `installPhase`.
+
+There's just no other way to locate the fetched binary when nothing is unpacked to the build directory?
