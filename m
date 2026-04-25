@@ -1,15 +1,21 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clash-verge-rev: failed to launch with wayland
-Date: Sat, 25 Apr 2026 11:13:32 +0000
-Message-ID: <493923.c4319417836@nixpkgs.nixlore.dev>
-In-Reply-To: <493923@nixpkgs.nixlore.dev>
-References: <493923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cli-helpers: 2.10.0 -> 2.14.0
+Date: Sat, 25 Apr 2026 21:12:44 +0000
+Message-ID: <493910.r4176130308@nixpkgs.nixlore.dev>
+In-Reply-To: <493910@nixpkgs.nixlore.dev>
+References: <493910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493923#issuecomment-4319417836
-X-GitHub-Login: n0099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493910#pullrequestreview-4176130308
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issues: https://github.com/clash-verge-rev/clash-verge-rev/issues/5109 https://github.com/clash-verge-rev/clash-verge-rev/issues/5931 https://github.com/tauri-apps/tauri/issues/10702
+Approved.
+
+LGTM
+
+This includes https://github.com/dbcli/cli_helpers/commit/05a2c5896a6ed172b29b4b4d720122cd460ec897, which fixes https://github.com/NixOS/nixpkgs/issues/513102
+
+Reviewed-by: jfly <jfly@users.noreply.github.com>
