@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scikit-base: 0.13.2 -> 1.0.0
-Date: Sat, 25 Apr 2026 22:33:30 +0000
-Message-ID: <513423.merged.1777156410@nixpkgs.nixlore.dev>
-In-Reply-To: <513423@nixpkgs.nixlore.dev>
-References: <513423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbacktrace: 0-unstable-2024-03-02 -> 0-unstable-2026-05-03
+Date: Sat, 25 Apr 2026 22:34:33 +0000
+Message-ID: <513493.c4320722867@nixpkgs.nixlore.dev>
+In-Reply-To: <513493@nixpkgs.nixlore.dev>
+References: <513493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513423
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513493#issuecomment-4320722867
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6db88c463a28a5bb3db7ec583ea64642ff43166.
+https://github.com/user-attachments/assets/affc4b05-5f70-4160-93b1-40dd3034c69f
+
+~~Adding package maintainer to reviewers.~~ Nvm, can't select.
