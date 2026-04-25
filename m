@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rs-tftpd: 0.5.3 -> 1.0.0
-Date: Sat, 25 Apr 2026 19:05:24 +0000
-Message-ID: <513431.patch.dbc4953411f3@nixpkgs.nixlore.dev>
-In-Reply-To: <513431@nixpkgs.nixlore.dev>
-References: <513431@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gpupad_3.1.0_=E2=86=92_3.4.0?=
+Date: Sat, 25 Apr 2026 19:08:28 +0000
+Message-ID: <513432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513431/commits/dbc4953411f3ac0233a22ed36ed53be36a20f2a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513432
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rs/rs-tftpd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/rs/rs-tftpd/package.nix b/pkgs/by-name/rs/rs-tftpd/package.nix
-index bbd967855152..01d3d16524f0 100644
---- a/pkgs/by-name/rs/rs-tftpd/package.nix
-+++ b/pkgs/by-name/rs/rs-tftpd/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rs-tftpd";
--  version = "0.5.3";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "altugbakan";
-     repo = "rs-tftpd";
-     tag = finalAttrs.version;
--    hash = "sha256-Q4WeRX0rGlsyp5riy16X5WXMWmWRZABEhCPz+HAiPuo=";
-+    hash = "sha256-zdchV2WKkOyHPN4N0pFFavPXv8fcGgjoRKLAUbj5Rto=";
-   };
- 
--  cargoHash = "sha256-VloKNrje6nmiHZmyO5IGRGIHRc/VfldgYsG5kpmrvyw=";
-+  cargoHash = "sha256-I49jiMcC9ndk8GuCKJE3+qS7F6V38meUdbtrxKJNhsg=";
- 
-   buildFeatures = [ "client" ];
- 
+- Unstable (26.05)
+
+### Package name
+
+gpupad
+
+### Upstream version
+
+3.4.0
+
+### Nixpkgs version
+
+3.1.0
+
+### Changelog
+
+https://github.com/houmain/gpupad/releases
+
+### Additional context
+
+An automatically generated update to 3.3.0 exists in PR #506734.
+
+### Notify maintainers
+
+@TomaSajt
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/513432
