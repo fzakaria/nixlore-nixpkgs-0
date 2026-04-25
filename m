@@ -1,15 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mautrix-whatsapp: 26.03 -> 26.04
-Date: Sat, 25 Apr 2026 13:15:32 +0000
-Message-ID: <513362.merged.1777122932@nixpkgs.nixlore.dev>
-In-Reply-To: <513362@nixpkgs.nixlore.dev>
-References: <513362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] mautrix-signal: 26.03 -> 26.04
+Date: Sat, 25 Apr 2026 13:17:39 +0000
+Message-ID: <513369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513362
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513369
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 2c222e147c3623c82f31517252a635cb0903bba6.
+Bot-based backport to `release-25.11`, triggered by a label in #510671.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513369
+base-commit: 2c222e147c3623c82f31517252a635cb0903bba6
