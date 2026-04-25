@@ -1,56 +1,50 @@
-From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
+From: "macbucheron1" <nathandeprat@hotmail.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.supabase: 2.28.3 -> 2.29.0
-Date: Sat, 25 Apr 2026 18:12:06 +0000
-Message-ID: <513421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.realtime: 3.0.0a1-> 2.29.0
+Date: Sat, 25 Apr 2026 18:12:07 +0000
+Message-ID: <513421.patch.25bf9511fc78@nixpkgs.nixlore.dev>
+In-Reply-To: <513421@nixpkgs.nixlore.dev>
+References: <513421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513421/commits/25bf9511fc789178afe017499f8fde680809384f
 X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the Supabase Python client stack to **v2.29.0**
-Also add myself as a maintainer for the following packages:
-- realtime
-- storage3
-- supabase
-
-Tried to modernize by migrating to finalAttrs
-
-Changelog:
-- https://github.com/supabase/supabase-py/blob/v2.29.0/CHANGELOG.md
-- https://github.com/supabase/supabase-py/releases/tag/v2.29.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (NixOS)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-
-  Commands run:
-  - `nix build -L .#python3Packages.postgrest`
-  - `nix build -L .#python3Packages.supabase`
-  - `nix build -L .#python3Packages.realtime`
-  - `nix build -L .#python3Packages.storage3`
-  - `nix build -L .#python3Packages.supabase-auth`
-  - `nix build -L .#python3Packages.supabase-functions`
-
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513421
-base-commit: 2a3a0c307d3356e6e67d65afa8f45471b0a000c1
+ pkgs/development/python-modules/realtime/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/realtime/default.nix b/pkgs/development/python-modules/realtime/default.nix
+index 34ac3f9bafb5..88f95f1a4f2b 100644
+--- a/pkgs/development/python-modules/realtime/default.nix
++++ b/pkgs/development/python-modules/realtime/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "realtime";
+-  version = "3.0.0a1";
++  version = "2.29.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "supabase";
+     repo = "supabase-py";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Pvu2zyRKS99/KEIWwQXBR7Moegt0KITiaMWi5mi+CL4=";
++    hash = "sha256-LaSlAYFvx/HHdfmc9J+KScVQ9JFGS98Yfihzn8F7t3g=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/src/realtime";
+@@ -57,6 +57,9 @@ buildPythonPackage (finalAttrs: {
+     homepage = "https://github.com/supabase/supabase-py";
+     changelog = "https://github.com/supabase/supabase-py/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ siegema ];
++    maintainers = with lib.maintainers; [
++      siegema
++      macbucheron
++    ];
+   };
+ })
