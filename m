@@ -1,27 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] texlive.withPackages: use new buildEnv (finalAttrs: ...), init texliveFullWithDocs
-Date: Sat, 25 Apr 2026 15:17:53 +0000
-Message-ID: <506700.rc3142155085@nixpkgs.nixlore.dev>
-In-Reply-To: <506700.rc3111831146@nixpkgs.nixlore.dev>
-References: <506700@nixpkgs.nixlore.dev> <506700.rc3111831146@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2026 15:41:45 +0000
+Message-ID: <506700.closed.1777131705@nixpkgs.nixlore.dev>
+In-Reply-To: <506700@nixpkgs.nixlore.dev>
+References: <506700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506700#discussion_r3142155085
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506700
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-> @@ -41,448 +35,489 @@ lib.fix (
-> [...]
-> -  }@args:
-> +  }:
-> +  buildEnv (
-> +    finalAttrs:
-> +
-> +    let
-> +      withDocs = finalAttrs.withDocs or false;
-> +      withSources = finalAttrs.withSources or false;
-
-Oh, but we are rebuilding anyway because of `strictDeps`... no point in hiding `withDocs` now.
+Closed without merging.
