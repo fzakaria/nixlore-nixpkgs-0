@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ryoppippi" <ryoppippi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: 6.19.0 -> 7.0.0
-Date: Sat, 25 Apr 2026 17:40:35 +0000
-Message-ID: <513175.merged.1777138835@nixpkgs.nixlore.dev>
-In-Reply-To: <513175@nixpkgs.nixlore.dev>
-References: <513175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-wt: 0.26.2 -> 0.28.0
+Date: Sat, 25 Apr 2026 18:05:01 +0000
+Message-ID: <513152.r4175962251@nixpkgs.nixlore.dev>
+In-Reply-To: <513152@nixpkgs.nixlore.dev>
+References: <513152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513175
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513152#pullrequestreview-4175962251
+X-GitHub-Login: ryoppippi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f68ba242fc2846fc66ae89c45c7510c5ebeba4ad.
+LGTM
