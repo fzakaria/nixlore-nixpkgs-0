@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dhparams: deprecate, schedule removal
-Date: Sat, 25 Apr 2026 21:34:57 +0000
-Message-ID: <513396.merged.1777152897@nixpkgs.nixlore.dev>
-In-Reply-To: <513396@nixpkgs.nixlore.dev>
-References: <513396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyradio: 0.9.3.11.29 -> 0.9.3.11.30
+Date: Sat, 25 Apr 2026 21:36:19 +0000
+Message-ID: <513427.c4320611387@nixpkgs.nixlore.dev>
+In-Reply-To: <513427@nixpkgs.nixlore.dev>
+References: <513427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513396
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513427#issuecomment-4320611387
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffcf69a37f6ef773667492fc84d7420d93c2d422.
+Tested locally on `x86_64-linux`. It works.
