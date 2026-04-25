@@ -1,21 +1,25 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "xilec" <xilec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] handy: init at 0.8.3
-Date: Sat, 25 Apr 2026 08:53:04 +0000
-Message-ID: <507754.c4318585450@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2026 10:52:47 +0000
+Message-ID: <507754.c4319213624@nixpkgs.nixlore.dev>
 In-Reply-To: <507754@nixpkgs.nixlore.dev>
 References: <507754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507754#issuecomment-4318585450
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507754#issuecomment-4319213624
+X-GitHub-Login: xilec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xilec I tried a macOS Nix build with the cjpais/Handy#1316 patch applied, and it builds successfully on my `aarch64-darwin` and the application works as expected, so thank you for your efforts.
+@totoroot thanks for the independent verification on `aarch64-darwin` — really appreciated.
 
-I did need a bit more than just that one-line patch for the Nix/Darwin build though. The important upstream fix is the -parse-as-library flag for `swiftc`, so I included that. But for the Nix build I also patched the build script to respect `SDKROOT` and `SWIFTC`, and to call the Nix-provided `swiftc` directly instead of going through `xcrun`.
+Heads-up: the current Nix packaging lives in [philocalyst/nixpkgs#1](https://github.com/philocalyst/nixpkgs/pull/1) (PR into philocalyst's `handy` branch, which is the head of this nixpkgs PR). It already includes the same four `use-nix-swift.patch` hunks you ended up with (`SDKROOT`, `SWIFTC`, drop-`xcrun`, `-parse-as-library`) plus `apple-sdk_26` for Apple Intelligence and per-platform `frontendDeps` hashes. `src` is temporarily pinned to the head of cjpais/Handy#1316 (`1a683fb`), so on `aarch64-darwin` it builds end-to-end without copying anything into your dotfiles:
 
-In case you want to check what I did to get it working, feel free to refer to my dotfiles repo: https://github.com/totoroot/dotfiles/tree/main/packages/handy. I included some documentation of the necessary adaptations for the Darwin build.
+```bash
+nix-build https://github.com/xilec/nixpkgs/archive/handy-cross-platform-deps.tar.gz -A handy
+```
 
-_Disclaimer: An LLM was consulted and helped to apply that patch to get the package build working._
+One caveat: `x86_64-darwin` currently `throw`s because GitHub Actions retired the free `macos-13` Intel pool and we have no self-hosted Intel Mac to compute the `frontendDeps` hash. `aarch64-darwin` is fine.
+
+If you do hit anything on the way, a note on philocalyst/nixpkgs#1 would be valuable — a second pair of eyes on the `aarch64-darwin` build path before this lands in nixpkgs would help.
