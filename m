@@ -1,17 +1,23 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trayscale: 0.18.7 -> 0.18.8
-Date: Sat, 25 Apr 2026 16:45:55 +0000
-Message-ID: <513372.r4175872595@nixpkgs.nixlore.dev>
-In-Reply-To: <513372@nixpkgs.nixlore.dev>
-References: <513372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxcnc: module init
+Date: Sat, 25 Apr 2026 16:46:59 +0000
+Message-ID: <513364.rc3142263615@nixpkgs.nixlore.dev>
+In-Reply-To: <513364.rc3142225952@nixpkgs.nixlore.dev>
+References: <513364@nixpkgs.nixlore.dev> <513364.rc3142225952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513372#pullrequestreview-4175872595
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#discussion_r3142263615
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tcl-modules/by-name/bl/blt/package.nix b/pkgs/development/tcl-modules/by-name/bl/blt/package.nix
+> @@ -0,0 +1,117 @@
+> +# SPDX-FileCopyrightText: 2026 wucke13
+> +#
+> +# SPDX-License-Identifier: Apache-2.0
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+I see it's being used only in a few files in the whole nixpkgs so ideally yes but if you prefer you can keep it
+
+edit: if you decide to keep it it should be changed to MIT
