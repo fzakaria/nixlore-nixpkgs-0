@@ -1,45 +1,33 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rauthy: 0.34.3 -> 0.35.1
-Date: Fri, 24 Apr 2026 22:31:51 +0000
-Message-ID: <509512.c4316794253@nixpkgs.nixlore.dev>
-In-Reply-To: <509512@nixpkgs.nixlore.dev>
-References: <509512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: remove 'banner' option, in favour of settings.Banner
+Date: Sat, 25 Apr 2026 04:35:39 +0000
+Message-ID: <509507.rc3141448181@nixpkgs.nixlore.dev>
+In-Reply-To: <509507.patch.667a124021ed@nixpkgs.nixlore.dev>
+References: <509507@nixpkgs.nixlore.dev> <509507.patch.667a124021ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509512#issuecomment-4316794253
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509507#discussion_r3141448181
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+> @@ -225,6 +225,11 @@ in
+>        [ "services" "openssh" "forwardX11" ]
+>        [ "services" "openssh" "settings" "X11Forwarding" ]
+>      )
+> +    (lib.mkRemovedOptionModule [
+> +      "services"
+> +      "openssh"
+> +      "banner"
+> +    ] "Use services.openssh.settings.Banner instead.")
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+The resultant error message:
+```
 
-Command: `nixpkgs-review pr 509512`
-Commit: [`903ef54c8ee2567f3e1106837a356d89ecd527a7`](https://github.com/NixOS/nixpkgs/commit/903ef54c8ee2567f3e1106837a356d89ecd527a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/903ef54c8ee2567f3e1106837a356d89ecd527a7..pull/509512/head))
-Merge: [`571bb58d2cddbb1e7f654e79a67f38037fd4f231`](https://github.com/NixOS/nixpkgs/commit/571bb58d2cddbb1e7f654e79a67f38037fd4f231)
-
-Logs: https://github.com/ungeskriptet/nixpkgs-review-gha/actions/runs/24913983335
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rauthy
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rauthy
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Failed assertions:
+- The option definition `services.openssh.banner' in `<path>' no longer has any effect; please remove it.
+Use services.openssh.settings.Banner instead.
+```
+confused me at first, as I thought it was just the option getting removed entirely rather than renamed... (and the second line was not very visible within the rest of the output)
