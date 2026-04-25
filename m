@@ -1,19 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NeuralModder" <NeuralModder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/nixpkgs.config: make use of the module defined in config.nix
-Date: Sat, 25 Apr 2026 21:16:53 +0000
-Message-ID: <489889.c4320575345@nixpkgs.nixlore.dev>
-In-Reply-To: <489889@nixpkgs.nixlore.dev>
-References: <489889@nixpkgs.nixlore.dev>
+Subject: Re: buku 5.1: bukuserver fails with "No module named 'flask_admin.theme'"
+Date: Sat, 25 Apr 2026 23:36:31 +0000
+Message-ID: <489688.c4320812975@nixpkgs.nixlore.dev>
+In-Reply-To: <489688@nixpkgs.nixlore.dev>
+References: <489688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489889#issuecomment-4320575345
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489688#issuecomment-4320812975
+X-GitHub-Login: NeuralModder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> double nixpkgs module evaluation?
-
-Basically the definitions (user stuff) going into `nixpkgs.config` would be processed by the module twice.
-Once going from `config.nixpkgs.config` in the modules to `options.nixpkgs.config.value`, and then again inside the Nixpkgs entrypoint.
-@hsjobeki's solution sidesteps that nicely using `apply`.
+`flask-admin` has been updated to >2.0, I believe this issue can be closed?
