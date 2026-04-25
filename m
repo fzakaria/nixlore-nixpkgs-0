@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.mypy-boto3-logs: 1.42.90 -> 1.42.96
-Date: Sat, 25 Apr 2026 10:02:09 +0000
-Message-ID: <513324.patch.faefde4232d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.mypy-boto3-transfer: 1.42.84 -> 1.42.96
+Date: Sat, 25 Apr 2026 10:02:10 +0000
+Message-ID: <513324.patch.fc189b075800@nixpkgs.nixlore.dev>
 In-Reply-To: <513324@nixpkgs.nixlore.dev>
 References: <513324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513324/commits/faefde4232d86362c98374760539f65014f88c7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513324/commits/fc189b0758004d2a2ccc2bccd2f6f44b2d48d1fd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 86170bb06390..3b734fd80d85 100644
+index 3b734fd80d85..4c4db47e089a 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -806,8 +806,8 @@ in
-       "sha256-UBSxl5YmYh3m4gl4iKdDU2McetKuDcLkiR73Yvf0AQQ=";
+@@ -1366,8 +1366,8 @@ in
+       "sha256-RQkxMKk7svSYMoPac44m9X0YyEEQWCz/geSRD2qjlI8=";
  
-   mypy-boto3-logs =
--    buildMypyBoto3Package "logs" "1.42.90"
--      "sha256-V+msnycNcwaLWCpOnCJ2gGRVs6irf1Qk09pzlYTSkBk=";
-+    buildMypyBoto3Package "logs" "1.42.96"
-+      "sha256-MU6OS6h65vu4ILnioSVFSjptSkCow4T2qbTky2vo8ao=";
+   mypy-boto3-transfer =
+-    buildMypyBoto3Package "transfer" "1.42.84"
+-      "sha256-42Ep7vDUBgqDLeIaQEakr45Pay6HOC0nHE4gamNFyw4=";
++    buildMypyBoto3Package "transfer" "1.42.96"
++      "sha256-Y/3Va1N/wP9vYfdHeqovrz0UHZLB3JFHg8K4Y+Ewycs=";
  
-   mypy-boto3-lookoutequipment =
-     buildMypyBoto3Package "lookoutequipment" "1.42.3"
+   mypy-boto3-translate =
+     buildMypyBoto3Package "translate" "1.42.3"
