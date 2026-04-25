@@ -1,17 +1,15 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fex-emu: dependencies of guest thunk libs not linked properly
-Date: Sat, 25 Apr 2026 12:48:57 +0000
-Message-ID: <513303.c4319645669@nixpkgs.nixlore.dev>
-In-Reply-To: <513303@nixpkgs.nixlore.dev>
-References: <513303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.multitasking: 0.0.12 -> 0.0.13
+Date: Sat, 25 Apr 2026 12:49:47 +0000
+Message-ID: <513231.merged.1777121387@nixpkgs.nixlore.dev>
+In-Reply-To: <513231@nixpkgs.nixlore.dev>
+References: <513231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513303#issuecomment-4319645669
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513231
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~https://github.com/NixOS/nixpkgs/commit/6dc6e5d954a5bd8f037f771cca3cffdfda7861da fixes the thunks not having DT_NEEDED~~ nevermind it just needs `-lstdc++` in the toolchain linker flags
-
-For the RPATH will probably have to patchelf them
+Merged into master as 6560fb8894ddc65064c4ce252e39d003b1bc22ca.
