@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gemini-cli-bin: 0.38.1 -> 0.39.1
-Date: Sat, 25 Apr 2026 20:48:43 +0000
-Message-ID: <513467.patch.dc734a7cfba7@nixpkgs.nixlore.dev>
-In-Reply-To: <513467@nixpkgs.nixlore.dev>
-References: <513467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.modernz: 0.3.1 -> 0.3.2
+Date: Sat, 25 Apr 2026 20:49:08 +0000
+Message-ID: <513394.r4176110417@nixpkgs.nixlore.dev>
+In-Reply-To: <513394@nixpkgs.nixlore.dev>
+References: <513394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513467/commits/dc734a7cfba781d5a365c5565e0d8efffa93e5a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513394#pullrequestreview-4176110417
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-index 2b62ae43ac5a..fe494f0316ef 100644
---- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-@@ -11,11 +11,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gemini-cli-bin";
--  version = "0.38.1";
-+  version = "0.39.1";
- 
-   src = fetchzip {
-     url = "https://github.com/google-gemini/gemini-cli/releases/download/v${finalAttrs.version}/gemini-cli-bundle.zip";
--    hash = "sha256-+XMClLm7HGWST1MESxIVHGmgyvPPqrXGUomoiDY/eUE=";
-+    hash = "sha256-mDKBquxjdeIpNOFOrL2Nnsxwr9Fz8FH/Ulhpiwrv1TA=";
-     stripRoot = false;
-   };
- 
+Builds fine on x86_64-linux.
+There is a notice in the release notes to use the newest font and that some config option got renamed or removed. The font is being handled aetomatically. Just wanted to inform you about the option changes.
+
+Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
