@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.14.7 -> 1.14.10
-Date: Sat, 25 Apr 2026 11:37:01 +0000
-Message-ID: <513113.c4319526791@nixpkgs.nixlore.dev>
-In-Reply-To: <513113@nixpkgs.nixlore.dev>
-References: <513113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: remove xcbuild build time dependency
+Date: Sat, 25 Apr 2026 11:39:16 +0000
+Message-ID: <513115.c4319530101@nixpkgs.nixlore.dev>
+In-Reply-To: <513115@nixpkgs.nixlore.dev>
+References: <513115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513113#issuecomment-4319526791
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513115#issuecomment-4319530101
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-513113-to-release-25.11 origin/release-25.11
-cd .worktree/backport-513113-to-release-25.11
-git switch --create backport-513113-to-release-25.11
-git cherry-pick -x 3d730cb1ecb627c085a7b585d7e644239965797e
-```
+Removed those packages from this PR now.
