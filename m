@@ -1,81 +1,48 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/nixUnitVersions: init
-Date: Sat, 25 Apr 2026 08:52:20 +0000
-Message-ID: <513312.patch.03749ccbfe4a@nixpkgs.nixlore.dev>
-In-Reply-To: <513312@nixpkgs.nixlore.dev>
-References: <513312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] appflowy: 0.11.7 -> 0.11.8
+Date: Sat, 25 Apr 2026 08:53:45 +0000
+Message-ID: <513313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513312/commits/03749ccbfe4a886671c347940e872527865c6119
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513313
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow to add more nix-unit versions. Over time adding all supported
-nix-versions.
+Update appflowy to the [latest version](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.11.8)
 
-Motivation: replacing the lib tests modules.sh with a
-proper testing utility such as nix-unit. Need to test every nix
-version, which means we need nix-unit for every nix version for
-equivalent testing.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ni/nix-unit/package.nix  |  9 +++------
- pkgs/by-name/ni/nix-unit/versions.nix | 13 +++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 3 files changed, 18 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/ni/nix-unit/versions.nix
-
-diff --git a/pkgs/by-name/ni/nix-unit/package.nix b/pkgs/by-name/ni/nix-unit/package.nix
-index 0ca2f0644bf1..c4825e2d0225 100644
---- a/pkgs/by-name/ni/nix-unit/package.nix
-+++ b/pkgs/by-name/ni/nix-unit/package.nix
-@@ -12,13 +12,10 @@
-   nlohmann_json,
-   pkg-config,
-   fetchFromGitHub,
-+  # Override to link nix-unit against a different Nix version; must
-+  # expose nix-main, nix-store, nix-expr, nix-cmd, nix-flake.
-+  nixComponents ? nixVersions.nixComponents_2_30,
- }:
--let
--  # We pin the nix version to a known working one here as upgrades can likely break the build.
--  # Since the nix language is rather stable we don't always need to have the latest and greatest for unit tests
--  # On each update of nix unit we should re-evaluate what version we need.
--  nixComponents = nixVersions.nixComponents_2_30;
--in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nix-unit";
-   version = "2.30.0";
-diff --git a/pkgs/by-name/ni/nix-unit/versions.nix b/pkgs/by-name/ni/nix-unit/versions.nix
-new file mode 100644
-index 000000000000..e9526c7cc6e0
---- /dev/null
-+++ b/pkgs/by-name/ni/nix-unit/versions.nix
-@@ -0,0 +1,13 @@
-+{
-+  nix-unit,
-+  nixVersions,
-+}:
-+
-+# nix-unit linked against different Nix releases.
-+# This will get populated over time with nix-unit compiled against all nix versions that nixpkgs supports
-+
-+{
-+  nix_2_30 = nix-unit.override {
-+    nixComponents = nixVersions.nixComponents_2_30;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 86c043c419e6..7df3e9115024 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11869,6 +11869,8 @@ with pkgs;
-     }
-   );
- 
-+  nixUnitVersions = recurseIntoAttrs (callPackage ../by-name/ni/nix-unit/versions.nix { });
-+
-   nix = nixVersions.stable;
- 
-   nixStatic = pkgsStatic.nix;
+GitHub: https://github.com/NixOS/nixpkgs/pull/513313
+base-commit: a92f188c2b9cfc2dd46b576653bef05c098a4500
