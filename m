@@ -1,32 +1,32 @@
 From: "macbucheron1" <nathandeprat@hotmail.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.supabase-functions: 2.28.3 -> 2.29.0
-Date: Sat, 25 Apr 2026 18:12:11 +0000
-Message-ID: <513421.patch.caa8c1af71bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.supabase: 2.28.3 -> 2.29.0
+Date: Sat, 25 Apr 2026 18:12:12 +0000
+Message-ID: <513421.patch.1fe9bbb9f66e@nixpkgs.nixlore.dev>
 In-Reply-To: <513421@nixpkgs.nixlore.dev>
 References: <513421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513421/commits/caa8c1af71bc7ce495ca5052183b500d1b25d25c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513421/commits/1fe9bbb9f66eebabfa12bdf04a95ef0c4ffff86a
 X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/supabase-functions/default.nix  | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../python-modules/supabase/default.nix        | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/supabase-functions/default.nix b/pkgs/development/python-modules/supabase-functions/default.nix
-index 5b64f658a45a..36738f53e2c2 100644
---- a/pkgs/development/python-modules/supabase-functions/default.nix
-+++ b/pkgs/development/python-modules/supabase-functions/default.nix
-@@ -11,19 +11,19 @@
-   yarl,
+diff --git a/pkgs/development/python-modules/supabase/default.nix b/pkgs/development/python-modules/supabase/default.nix
+index 22ba8f3fa260..ea14a847e07d 100644
+--- a/pkgs/development/python-modules/supabase/default.nix
++++ b/pkgs/development/python-modules/supabase/default.nix
+@@ -16,19 +16,19 @@
+   pytest-cov-stub,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "supabase-functions";
+   pname = "supabase";
 -  version = "2.28.3";
 +  version = "2.29.0";
    pyproject = true;
@@ -40,19 +40,22 @@ index 5b64f658a45a..36738f53e2c2 100644
 +    hash = "sha256-LaSlAYFvx/HHdfmc9J+KScVQ9JFGS98Yfihzn8F7t3g=";
    };
  
--  sourceRoot = "${src.name}/src/functions";
-+  sourceRoot = "${finalAttrs.src.name}/src/functions";
+-  sourceRoot = "${src.name}/src/supabase";
++  sourceRoot = "${finalAttrs.src.name}/src/supabase";
  
    build-system = [ uv-build ];
  
-@@ -53,8 +53,8 @@ buildPythonPackage rec {
+@@ -61,7 +61,11 @@ buildPythonPackage rec {
    meta = {
-     description = "Client library for Supabase Functions";
      homepage = "https://github.com/supabase/supabase-py";
--    changelog = "https://github.com/supabase/supabase-py/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/supabase/supabase-py/blob/v${finalAttrs.src.tag}/CHANGELOG.md";
-     maintainers = with lib.maintainers; [ macbucheron ];
      license = lib.licenses.mit;
++    changelog = "https://github.com/supabase/supabase-py/blob/v${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Supabas client for Python";
+-    maintainers = with lib.maintainers; [ siegema ];
++    maintainers = with lib.maintainers; [
++      siegema
++      macbucheron
++    ];
    };
 -}
 +})
