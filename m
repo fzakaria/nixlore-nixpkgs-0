@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "naurissteins" <naurissteins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] source2viewer-cli: init at 19.1
-Date: Sat, 25 Apr 2026 17:54:37 +0000
-Message-ID: <511842.c4320223902@nixpkgs.nixlore.dev>
-In-Reply-To: <511842@nixpkgs.nixlore.dev>
-References: <511842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] veila: init at 0.4.0
+Date: Sat, 25 Apr 2026 17:55:36 +0000
+Message-ID: <511803.rc3142348330@nixpkgs.nixlore.dev>
+In-Reply-To: <511803.rc3141767594@nixpkgs.nixlore.dev>
+References: <511803@nixpkgs.nixlore.dev> <511803.rc3141767594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511842#issuecomment-4320223902
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511803#discussion_r3142348330
+X-GitHub-Login: naurissteins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@n0rc wants to merge this PR.
+> diff --git a/pkgs/by-name/ve/veila/package.nix b/pkgs/by-name/ve/veila/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  pam,
+> +  wayland,
+> +  libxkbcommon,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "veila";
+> +  version = "0.1.4";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: n0rc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: n0rc is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Absolutely! Thank you!
