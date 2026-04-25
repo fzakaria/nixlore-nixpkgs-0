@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-multipart: add patches for CVE-2026-40347
-Date: Sat, 25 Apr 2026 05:06:35 +0000
-Message-ID: <512899.c4318127519@nixpkgs.nixlore.dev>
-In-Reply-To: <512899@nixpkgs.nixlore.dev>
-References: <512899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] lib.licenses: add compound licenses
+Date: Sat, 25 Apr 2026 05:10:30 +0000
+Message-ID: <512665.c4318133539@nixpkgs.nixlore.dev>
+In-Reply-To: <512665@nixpkgs.nixlore.dev>
+References: <512665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512899#issuecomment-4318127519
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512665#issuecomment-4318133539
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.11`:
-- #513269
+This is not backportable, as this is definitely breaking for anyone who uses `lib.licenses` directly.
+
+There's also really no rush to backport a practically cosmetic change.
