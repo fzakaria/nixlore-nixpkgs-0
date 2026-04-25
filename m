@@ -1,39 +1,118 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mesen: 0-unstable-2026-03-31 -> 0-unstable-2026-04-20
-Date: Sat, 25 Apr 2026 22:09:11 +0000
-Message-ID: <513494.patch.f861b5b1c123@nixpkgs.nixlore.dev>
-In-Reply-To: <513494@nixpkgs.nixlore.dev>
-References: <513494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skops: 0.13.0 -> 0.14
+Date: Sat, 25 Apr 2026 22:10:13 +0000
+Message-ID: <513316.c4320686386@nixpkgs.nixlore.dev>
+In-Reply-To: <513316@nixpkgs.nixlore.dev>
+References: <513316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513494/commits/f861b5b1c123a371e861e7cc18d2f3bfd1acfe03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513316#issuecomment-4320686386
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/mesen.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/mesen.nix b/pkgs/applications/emulators/libretro/cores/mesen.nix
-index 08f5bb4142eb..4975d6c2a37d 100644
---- a/pkgs/applications/emulators/libretro/cores/mesen.nix
-+++ b/pkgs/applications/emulators/libretro/cores/mesen.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mesen";
--  version = "0-unstable-2026-03-31";
-+  version = "0-unstable-2026-04-20";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "mesen";
--    rev = "4df4d3681e89321cd4e571ee5cacfdef91842566";
--    hash = "sha256-f067kvu+Pp27iJiVAZczg49Qxz9DVPnGw/Hjwi6+a0Y=";
-+    rev = "0102910c39ad1a62bc3f784466f3f67ca9eae335";
-+    hash = "sha256-fDGG6U+yhpbcvKuSN30F0dM+NCXlPTPULNEqTZTL/Vc=";
-   };
- 
-   makefile = "Makefile";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513316`
+Commit: `6c955cf8bab74af60bf31cfe26e9c70b8ba8fdac`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 30 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python313Packages.executorch
+- python313Packages.executorch.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.skops
+- python313Packages.skops.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python314Packages.mlflow
+- python314Packages.mlflow.dist
+- python314Packages.mmcv
+- python314Packages.mmcv.dist
+- python314Packages.mmengine
+- python314Packages.mmengine.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
+- python314Packages.skops
+- python314Packages.skops.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.skops
+- python313Packages.skops.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python314Packages.mlflow
+- python314Packages.mlflow.dist
+- python314Packages.mmcv
+- python314Packages.mmcv.dist
+- python314Packages.mmengine
+- python314Packages.mmengine.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
+- python314Packages.skops
+- python314Packages.skops.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 24 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.skops
+- python313Packages.skops.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.mlflow
+- python314Packages.mlflow.dist
+- python314Packages.mmcv
+- python314Packages.mmcv.dist
+- python314Packages.mmengine
+- python314Packages.mmengine.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
+- python314Packages.skops
+- python314Packages.skops.dist
