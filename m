@@ -1,39 +1,38 @@
-From: "Joaqim Planstedt" <mail@joaqim.xyz>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] ntfyr: add nativeBuildInput: appstream-glib
+Subject: [PATCH 1/1] libcap_ng: 0.9.2 -> 0.9.3
 Date: Sat, 25 Apr 2026 17:44:14 +0000
-Message-ID: <513415.patch.b466cf2de7ff@nixpkgs.nixlore.dev>
-In-Reply-To: <513415@nixpkgs.nixlore.dev>
-References: <513415@nixpkgs.nixlore.dev>
+Message-ID: <513416.patch.8c9119949864@nixpkgs.nixlore.dev>
+In-Reply-To: <513416@nixpkgs.nixlore.dev>
+References: <513416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513415/commits/b466cf2de7ff639408ccbcda50a5c2ea29254225
-X-GitHub-Login: Joaqim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513416/commits/8c9119949864731cdee821ea769be059c715aa25
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (model claude-opus-4-7)
 ---
- pkgs/by-name/nt/ntfyr/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/li/libcap_ng/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/nt/ntfyr/package.nix b/pkgs/by-name/nt/ntfyr/package.nix
-index dc3972c654a7..af54218a1a82 100644
---- a/pkgs/by-name/nt/ntfyr/package.nix
-+++ b/pkgs/by-name/nt/ntfyr/package.nix
-@@ -18,6 +18,7 @@
-   blueprint-compiler,
-   libadwaita,
-   sqlite,
-+  appstream-glib,
- }:
- let
-   pname = "ntfyr";
-@@ -41,6 +42,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/by-name/li/libcap_ng/package.nix b/pkgs/by-name/li/libcap_ng/package.nix
+index eb0a5657ebfb..60fc8e308c1c 100644
+--- a/pkgs/by-name/li/libcap_ng/package.nix
++++ b/pkgs/by-name/li/libcap_ng/package.nix
+@@ -11,13 +11,13 @@
  
-   nativeBuildInputs = [
-     appstream
-+    appstream-glib
-     blueprint-compiler
-     cargo
-     desktop-file-utils
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libcap-ng";
+-  version = "0.9.2";
++  version = "0.9.3";
+ 
+   src = fetchFromGitHub {
+     owner = "stevegrubb";
+     repo = "libcap-ng";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-oQRSjAikfO3RZNa4MHXUVUQ6s4Dzt7iSCYUNB8Gs+sk=";
++    hash = "sha256-anuPOBWp4Hlpo+m6kYlSd2v7H3P7LQ9brZdq1lo7Po4=";
+   };
+ 
+   # NEWS needs to exist or else the build fails
