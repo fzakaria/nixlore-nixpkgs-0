@@ -1,27 +1,29 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/37] qt5.qtwebengine: drop
-Date: Sat, 25 Apr 2026 20:45:56 +0000
-Message-ID: <480196.rc3142546337@nixpkgs.nixlore.dev>
-In-Reply-To: <480196.patch.ca8f12e88326@nixpkgs.nixlore.dev>
-References: <480196@nixpkgs.nixlore.dev> <480196.patch.ca8f12e88326@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2026 20:47:03 +0000
+Message-ID: <480196.c4320522449@nixpkgs.nixlore.dev>
+In-Reply-To: <480196@nixpkgs.nixlore.dev>
+References: <480196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196#discussion_r3142546337
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196#issuecomment-4320522449
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1493,13 +1511,15 @@ mapAliases {
-> [...]
->    node2nix = throw "node2nix has been removed because it was only used to maintain the now-removed nodePackages set. Use the newer builders in nixpkgs instead, such as buildNpmPackage"; # Added 2026-03-03
->    nodePackages = throw "nodePackages has been removed. Many packages are now available at the top level (e.g. `pkgs.package-name`). Check on https://search.nixos.org to see if the package is still available."; # Added 2026-03-03
->    nodePackages_latest = throw "nodePackages has been removed. Many packages are now available at the top level (e.g. `pkgs.package-name`). Check on https://search.nixos.org to see if the package is still available."; # Added 2026-03-03
->    nofi = throw "'nofi' has been removed due to being archived upstream."; # Added 2026-01-16
->    nomacs-qt6 = nomacs; # Added 2025-08-30
->    norouter = throw "norouter has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-29
->    notary = throw "'notary' has been removed due to being archived upstream. Consider using 'notation' instead."; # Added 2025-11-13
-> +  notepadqq = throw "'notepadqq' has been removed due to upstream stopping maintainence in 2023."; # Added 2026-02-10
+I suspect there is still plenty of typos and other issues, but at least this does eval now.
 
-maintenance*
+commit ordering:
+- updates to qt6
+- disabling of remaining optional webengine users
+- drop of remaining webengine users
+- drop webengine itself
+
+I am willing to remove the webengine drop commit and leave it in a state of perpetual `knownVulnerabilities` if necessary - it seems that is what we did for `qt5.qtwebkit`. I would however prefer dropping it outright.
+
+A few of the packages being dropped here have newer versions or are working on qt6 upgrades. I tried to update those that semed easy enough, but some others are giving me issues. Frankly, i don't care enough about carrying literally everything. If there is a real interest to keep those packages, anyone is free to add an updated version back.
+
+Currently i expect plenty of typos and other weirdness in the aliases, i am not quite sure how to best express the qt5 webengine drop in a very short message, input would be appreciated.
+
+And thanks to @emilazy who reminded me to finish this before freeze :heart:
