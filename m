@@ -1,15 +1,27 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] re-appintentsmetadataprocessor,re-intentbuilderc,re-derq: init mac build tools
-Date: Sat, 25 Apr 2026 11:30:53 +0000
-Message-ID: <512835.c4319517361@nixpkgs.nixlore.dev>
-In-Reply-To: <512835@nixpkgs.nixlore.dev>
-References: <512835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tlsrpt: add organization name to sender address
+Date: Sat, 25 Apr 2026 11:44:07 +0000
+Message-ID: <513018.rc3141890064@nixpkgs.nixlore.dev>
+In-Reply-To: <513018.rc3141721239@nixpkgs.nixlore.dev>
+References: <513018@nixpkgs.nixlore.dev> <513018.rc3141721239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512835#issuecomment-4319517361
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513018#discussion_r3141890064
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome work! I tested out `re-appintentsmetadataprocessor` here: https://github.com/FlameFlag/darwin-packages/commit/60c9ddb827cdee117426627e85607cbdf44d3888 and it works as expected
+> diff --git a/pkgs/by-name/tl/tlsrpt-reporter/extended_from.patch b/pkgs/by-name/tl/tlsrpt-reporter/extended_from.patch
+> @@ -0,0 +1,14 @@
+> [...]
+> +--- a/tlsrpt_reporter/tlsrpt.py
+> ++++ b/tlsrpt_reporter/tlsrpt.py
+> +@@ -1266,7 +1266,7 @@ class TLSRPTReportd(VersionedSQLite):
+> +         # Call send script
+> +         msg = EmailReport()
+> +         msg['Subject'] = self.create_email_subject(dom, self.report_id(day, uniqid, dom))
+> +-        msg['From'] = self.cfg.sender_address
+> ++        msg['From'] = "\"" + self.cfg.organization_name + "\"" + "<" + self.cfg.sender_address + ">"
+
+Ok, but then it should still use f-strings instead.
