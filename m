@@ -1,20 +1,29 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedpl: init at 2022.11.1
-Date: Sat, 25 Apr 2026 14:01:30 +0000
-Message-ID: <495872.c4319771648@nixpkgs.nixlore.dev>
-In-Reply-To: <495872@nixpkgs.nixlore.dev>
-References: <495872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ewm: init at 0-unstable-2026-03-01
+Date: Sat, 25 Apr 2026 14:19:38 +0000
+Message-ID: <495639.r4175674827@nixpkgs.nixlore.dev>
+In-Reply-To: <495639@nixpkgs.nixlore.dev>
+References: <495639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495872#issuecomment-4319771648
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495639#pullrequestreview-4175674827
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> With intel-llvm now merged, I rebased this onto the latest master, built it using `intel-llvm.stdenv` (and removed acpp), and the build works as expected 👍
+Changes requested.
 
-Thanks for the notice!
-I rebased it on the latest master too and tried to build it locally and it succeeded! I am currently running a `nixpkgs-review`, so there is some proof of it building!
+Hmm, I am a bit confused how you make sure of this package since the build result is incomplete (missing elisp files):
 
-It takes quite a long time to compile, so I haven't tried turning on checks... Maybe it is worth looking into it before merging?
+```shellSession
+$ tree result
+result
+└── lib
+    └── libewm_core.so
+```
+
+I think packaging it as a [manual elisp package][1] should fix this.  [lspce][2] is an example.
+
+[1]: https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/editors/emacs/elisp-packages/manual-packages
+[2]: https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce
