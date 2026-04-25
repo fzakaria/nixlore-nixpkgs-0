@@ -1,19 +1,19 @@
-From: "RicArch97" <RicArch97@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: prefer systemd user bus over spawning a session dbus-daemon
-Date: Sat, 25 Apr 2026 11:35:01 +0000
-Message-ID: <512059.r4175489840@nixpkgs.nixlore.dev>
-In-Reply-To: <512059@nixpkgs.nixlore.dev>
-References: <512059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: expanded error message when no options defined
+Date: Sat, 25 Apr 2026 13:21:01 +0000
+Message-ID: <512256.r4175585076@nixpkgs.nixlore.dev>
+In-Reply-To: <512256@nixpkgs.nixlore.dev>
+References: <512256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512059#pullrequestreview-4175489840
-X-GitHub-Login: RicArch97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512256#pullrequestreview-4175585076
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me.
+LGTM short of @hsjobeki's suggestion.
 
-Reviewed-by: RicArch97 <RicArch97@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
