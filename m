@@ -1,44 +1,27 @@
-From: "2kybe3" <kybe@kybe.xyz>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpupad: 3.1.0 -> 3.4.0
-Date: Sat, 25 Apr 2026 22:38:34 +0000
-Message-ID: <513507.patch.c75c144d6e64@nixpkgs.nixlore.dev>
-In-Reply-To: <513507@nixpkgs.nixlore.dev>
-References: <513507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-llvm: fix linking for consumers using strictDeps
+Date: Sat, 25 Apr 2026 22:42:46 +0000
+Message-ID: <513506.c4320735270@nixpkgs.nixlore.dev>
+In-Reply-To: <513506@nixpkgs.nixlore.dev>
+References: <513506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513507/commits/c75c144d6e642273c5e65ff70d5aabca318865bd
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513506#issuecomment-4320735270
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-> https://github.com/houmain/gpupad/releases/tag/3.4.0
-> https://github.com/houmain/gpupad/releases/tag/3.3.0
-> https://github.com/houmain/gpupad/releases/tag/3.2.0
+## `nixpkgs-review` result
 
-Diff: https://github.com/houmain/gpupad/compare/3.1.0...3.4.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513506`
+Commit: `dfeae24315ae05375dc5d4aea784f1e825ac11c5`
+
 ---
- pkgs/by-name/gp/gpupad/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/gp/gpupad/package.nix b/pkgs/by-name/gp/gpupad/package.nix
-index 7a4def555547..91858873a9de 100644
---- a/pkgs/by-name/gp/gpupad/package.nix
-+++ b/pkgs/by-name/gp/gpupad/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpupad";
--  version = "3.1.0";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "houmain";
-     repo = "gpupad";
-     tag = finalAttrs.version;
--    hash = "sha256-eZ9RhFPk7eV5xmp112E71xOc55GFkI0G8WTvyjxqGsM=";
-+    hash = "sha256-7WdEdVe2lkCDHKkZpN3QTdQtsVWXdcQ3tdKd8vd1xAc=";
-     fetchSubmodules = true;
-   };
- 
+  :white_check_mark: 1 package built:
+
+- intel-llvm
