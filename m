@@ -1,49 +1,72 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] nix-heuristic-gc: mark broken after nixComponents_2_30 removal
-Date: Sat, 25 Apr 2026 11:05:44 +0000
-Message-ID: <513339.patch.b8d6f4a5eb7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] nixd: build against nixComponents_2_31
+Date: Sat, 25 Apr 2026 11:05:45 +0000
+Message-ID: <513339.patch.e61fd8421e70@nixpkgs.nixlore.dev>
 In-Reply-To: <513339@nixpkgs.nixlore.dev>
 References: <513339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513339/commits/b8d6f4a5eb7b0279992681607071fcf34d45e4ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513339/commits/e61fd8421e7072d09a10df3158bc22e67ac18f90
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-src/main.cpp uses nix::settings/Store::getUri and builds with C++20,
-none of which is compatible with the Nix 2.31 headers.
+Nix 2.31 stopped including globals.hh from store-api.hh, hiding the
+nix::initLibStore declaration that nixt/InitEval.h relies on. Add the
+include explicitly via a downstream patch.
 ---
- pkgs/by-name/ni/nix-heuristic-gc/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../tools/language-servers/nixd/default.nix     |  8 +++++++-
+ .../nixd/nixt-nix-2.31-globals.patch            | 17 +++++++++++++++++
+ 2 files changed, 24 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/language-servers/nixd/nixt-nix-2.31-globals.patch
 
-diff --git a/pkgs/by-name/ni/nix-heuristic-gc/package.nix b/pkgs/by-name/ni/nix-heuristic-gc/package.nix
-index eccd9bd55aef..7ae8994658f2 100644
---- a/pkgs/by-name/ni/nix-heuristic-gc/package.nix
-+++ b/pkgs/by-name/ni/nix-heuristic-gc/package.nix
-@@ -20,12 +20,12 @@ python3Packages.buildPythonPackage rec {
+diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
+index bdb4bcaff32c..7d91e328e847 100644
+--- a/pkgs/development/tools/language-servers/nixd/default.nix
++++ b/pkgs/development/tools/language-servers/nixd/default.nix
+@@ -22,7 +22,7 @@
+ }:
  
-   # NIX_SYSTEM suggested at
-   # https://github.com/NixOS/nixpkgs/issues/386184#issuecomment-2692433531
--  env.NIX_SYSTEM = nixVersions.nixComponents_2_30.nix-store.stdenv.hostPlatform.system;
-+  env.NIX_SYSTEM = nixVersions.nixComponents_2_31.nix-store.stdenv.hostPlatform.system;
+ let
+-  nixComponents = nixVersions.nixComponents_2_30;
++  nixComponents = nixVersions.nixComponents_2_31;
+   common = rec {
+     version = "2.9.0";
  
-   buildInputs = [
-     boost
--    nixVersions.nixComponents_2_30.nix-store
--    nixVersions.nixComponents_2_30.nix-main
-+    nixVersions.nixComponents_2_31.nix-store
-+    nixVersions.nixComponents_2_31.nix-main
-     python3Packages.pybind11
-     python3Packages.setuptools
-   ];
-@@ -50,5 +50,8 @@ python3Packages.buildPythonPackage rec {
-       ris
-       me-and
-     ];
-+    # Uses nix::settings/Store::getUri and builds with C++20, all of which
-+    # were removed/changed in Nix 2.31.
-+    broken = true;
-   };
- }
+@@ -109,6 +109,12 @@ in
+         "dev"
+       ];
+ 
++      patches = [
++        # Nix 2.31 stopped including globals.hh from store-api.hh, hiding
++        # the nix::initLibStore declaration.
++        ./nixt-nix-2.31-globals.patch
++      ];
++
+       buildInputs = [
+         nixComponents.nix-main
+         nixComponents.nix-expr
+diff --git a/pkgs/development/tools/language-servers/nixd/nixt-nix-2.31-globals.patch b/pkgs/development/tools/language-servers/nixd/nixt-nix-2.31-globals.patch
+new file mode 100644
+index 000000000000..1c4689d520f0
+--- /dev/null
++++ b/pkgs/development/tools/language-servers/nixd/nixt-nix-2.31-globals.patch
+@@ -0,0 +1,17 @@
++nixt: include <nix/store/globals.hh> for initLibStore
++
++Nix 2.31 stopped including globals.hh from store-api.hh, so the
++nix::initLibStore declaration is no longer visible transitively.
++
++diff --git a/include/nixt/InitEval.h b/include/nixt/InitEval.h
++index 1111111..2222222 100644
++--- a/include/nixt/InitEval.h
+++++ b/include/nixt/InitEval.h
++@@ -8,6 +8,7 @@
++ #include <nix/flake/settings.hh>
++ #include <nix/main/plugin.hh>
++ #include <nix/main/shared.hh>
+++#include <nix/store/globals.hh>
++ #include <nix/store/store-api.hh>
++ 
++ namespace nixt {
