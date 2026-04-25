@@ -1,36 +1,52 @@
-From: "git@71rd.net" <git@71rd.net>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemdukify: fix v260 always add pefile
-Date: Sat, 25 Apr 2026 23:33:43 +0000
-Message-ID: <513520.patch.ab1bf56b1a2b@nixpkgs.nixlore.dev>
-In-Reply-To: <513520@nixpkgs.nixlore.dev>
-References: <513520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-04-16 -> 0-unstable-2026-04-24
+Date: Sat, 25 Apr 2026 23:39:34 +0000
+Message-ID: <513511.r4176281231@nixpkgs.nixlore.dev>
+In-Reply-To: <513511@nixpkgs.nixlore.dev>
+References: <513511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513520/commits/ab1bf56b1a2bf8c7ff9749af99be5091e567b586
-X-GitHub-Login: 71rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513511#pullrequestreview-4176281231
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With systemd 260 enabling `withUkify` for systemd always requires adding
-`pefile` to nativeBuildInputs. See
-https://github.com/systemd/systemd/commit/582d499e32e75beb5428366d48504cb207cbc7ae
+Approved.
 
-fixes: #513346
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513511`
+Commit: `ec9727773a78dd447428ceaeefb11b15d7f643f9`
+
 ---
- pkgs/os-specific/linux/systemd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index fb6d62843ea7..f7a88532d3e6 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -316,7 +316,7 @@ stdenv.mkDerivation (finalAttrs: {
-         jinja2
-       ]
-       ++ lib.optional withEfi ps.pyelftools
--      ++ lib.optional (withUkify && finalAttrs.finalPackage.doCheck) ps.pefile
-+      ++ lib.optional withUkify ps.pefile
-     ))
-   ]
-   ++ lib.optionals withLibBPF [
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
