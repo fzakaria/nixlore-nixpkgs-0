@@ -1,50 +1,49 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "nick-linux8" <nick.stationengineer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mlt:_gate_frei0r/LADSPA_env_vars_to_Linux,_use_--re?= =?utf-8?q?place-fail_in_post=E2=80=A6?=
-Date: Sat, 25 Apr 2026 18:48:23 +0000
-Message-ID: <513428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlt: gate frei0r/LADSPA env vars to Linux, use --replace-fail in postFixup
+Date: Sat, 25 Apr 2026 18:48:24 +0000
+Message-ID: <513428.patch.a0767e8e9089@nixpkgs.nixlore.dev>
+In-Reply-To: <513428@nixpkgs.nixlore.dev>
+References: <513428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513428/commits/a0767e8e90898ba46d5b0941d377c98a3906e85b
 X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…Fixup
-
-Gating Linux Env Vars to avoid Darwin and replacing Deprecated `--replace` with `--replace-fail`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513428
-base-commit: f85cb8d4ca5275420a2b5ce435e0cf1bbe878eb2
+ pkgs/by-name/ml/mlt/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ml/mlt/package.nix b/pkgs/by-name/ml/mlt/package.nix
+index aba7a2d56717..ddbea8bdf156 100644
+--- a/pkgs/by-name/ml/mlt/package.nix
++++ b/pkgs/by-name/ml/mlt/package.nix
+@@ -135,16 +135,20 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   preFixup = ''
+-    wrapProgram $out/bin/melt \
+-      --prefix FREI0R_PATH : ${frei0r}/lib/frei0r-1 \
+-      ${lib.optionalString enableJackrack "--prefix LADSPA_PATH : ${ladspaPlugins}/lib/ladspa"} \
+-      ${lib.optionalString (qt != null) "\${qtWrapperArgs[@]}"}
+-
++    ${lib.optionalString stdenv.hostPlatform.isLinux ''
++      wrapProgram $out/bin/melt \
++        --prefix FREI0R_PATH : ${frei0r}/lib/frei0r-1 \
++        ${lib.optionalString enableJackrack "--prefix LADSPA_PATH : ${ladspaPlugins}/lib/ladspa"}
++    ''}
++    ${lib.optionalString (qt != null) ''
++      wrapProgram $out/bin/melt \
++        "''${qtWrapperArgs[@]}"
++    ''}
+   '';
+ 
+   postFixup = ''
+     substituteInPlace "$dev"/lib/pkgconfig/mlt-framework-7.pc \
+-      --replace '=''${prefix}//' '=/'
++      --replace-fail '=''${prefix}//' '=/'
+   '';
+ 
+   passthru = {
