@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper: 2.0.0 -> 2.1.0
-Date: Sat, 25 Apr 2026 00:49:17 +0000
-Message-ID: <513188.merged.1777078157@nixpkgs.nixlore.dev>
-In-Reply-To: <513188@nixpkgs.nixlore.dev>
-References: <513188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chef-cli: 5.6.23 -> 6.1.29
+Date: Sat, 25 Apr 2026 02:06:34 +0000
+Message-ID: <513120.c4317507502@nixpkgs.nixlore.dev>
+In-Reply-To: <513120@nixpkgs.nixlore.dev>
+References: <513120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513188
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513120#issuecomment-4317507502
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7bf13b6dbd9286084eb2771e358c1cfdc149a01.
+Why should chef-cli have its own `update.sh` script? This feels like a maintenance burden if it's something used by a single package. Should all packages have an update script? I wonder if there's something that could be used here which would be more reusable, or if something exists already that is in use by other ruby packages...
