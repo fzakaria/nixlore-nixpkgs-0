@@ -1,46 +1,86 @@
-From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
+From: =?utf-8?q?Thomas_M=C3=BChlbacher?= <tmuehlbacher@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] fwupd: 2.1.1 -> 2.1.4
-Date: Sat, 25 Apr 2026 13:13:01 +0000
-Message-ID: <513368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] fwupd: 2.1.1 -> 2.1.2
+Date: Sat, 25 Apr 2026 13:13:02 +0000
+Message-ID: <513368.patch.e7fe386d335c@nixpkgs.nixlore.dev>
+In-Reply-To: <513368@nixpkgs.nixlore.dev>
+References: <513368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513368/commits/e7fe386d335c4c63d83c3e6d1fae4ca4a4d320a7
 X-GitHub-Login: tmuehlbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/fwupd/fwupd/compare/2.1.1...2.1.2
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/fwupd/fwupd/releases/tag/2.1.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513368
-base-commit: dcde26a29e2b0612544274c7b2b41929c10f2b5d
+ pkgs/by-name/fw/fwupd/package.nix | 19 ++-----------------
+ 1 file changed, 2 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/fw/fwupd/package.nix b/pkgs/by-name/fw/fwupd/package.nix
+index 9e679f45d6d2..9a6ff382fc2e 100644
+--- a/pkgs/by-name/fw/fwupd/package.nix
++++ b/pkgs/by-name/fw/fwupd/package.nix
+@@ -3,7 +3,6 @@
+ {
+   lib,
+   stdenv,
+-  fetchpatch,
+ 
+   # runPythonCommand
+   runCommand,
+@@ -37,7 +36,6 @@
+   fwupd-efi,
+   gnutls,
+   gusb,
+-  libcbor,
+   libdrm,
+   libgudev,
+   libjcat,
+@@ -129,7 +127,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fwupd";
+-  version = "2.1.1";
++  version = "2.1.2";
+ 
+   # libfwupd goes to lib
+   # daemon, plug-ins and libfwupdplugin go to out
+@@ -147,7 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "fwupd";
+     repo = "fwupd";
+     tag = finalAttrs.version;
+-    hash = "sha256-pb5BBA+3KTeZZ8WyNDaY9EKNTxp4MT/3G/MEgQ+Nysk=";
++    hash = "sha256-lNbm1E2Lqo8gXMNl6NodFNWhSizSxVIG1p5PI8Wj1Xw=";
+   };
+ 
+   patches = [
+@@ -168,18 +166,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # EFI capsule is located in fwupd-efi now.
+     ./0004-Get-the-efi-app-from-fwupd-efi.patch
+-
+-    # FIXME: remove patches that fix CI on aarch64 after next release
+-    (fetchpatch {
+-      url = "https://github.com/fwupd/fwupd/commit/b3d721360faa4de7dd6960d8f9f8f13aa310715f.patch";
+-      sha256 = "sha256-x37QCK7XBzUUjUj1m3jaNe1qvaqtszB9DGFyF8gC3Ig=";
+-      name = "fix-mtdram-test-for-missing-kernel-module.patch";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/fwupd/fwupd/commit/9ad8b76dc6c5af005a2c712ae3a6f352b51e9eea.patch";
+-      sha256 = "sha256-h9zLTHeJbfDoamdfICKc0ohQ51yJC4I/CK0SQ4H6rRk=";
+-      name = "fix-test_get_devices-on-non-x86-architectures.patch";
+-    })
+   ];
+ 
+   postPatch = ''
+@@ -230,7 +216,6 @@ stdenv.mkDerivation (finalAttrs: {
+     fwupd-efi
+     gnutls
+     gusb
+-    libcbor
+     libdrm
+     libgudev
+     libjcat
