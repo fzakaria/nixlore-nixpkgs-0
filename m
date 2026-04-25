@@ -1,62 +1,29 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: 46.0.7 -> 47.0.0
-Date: Sat, 25 Apr 2026 16:23:19 +0000
-Message-ID: <513205.c4320049284@nixpkgs.nixlore.dev>
-In-Reply-To: <513205@nixpkgs.nixlore.dev>
-References: <513205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.04.16.02 -> 26.04.22.01
+Date: Sat, 25 Apr 2026 16:24:58 +0000
+Message-ID: <513388.c4320052354@nixpkgs.nixlore.dev>
+In-Reply-To: <513388@nixpkgs.nixlore.dev>
+References: <513388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513205#issuecomment-4320049284
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513388#issuecomment-4320052354
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@UlyssesZh wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 513205 --checkout commit --package python313Packages.certbot --package python314Packages.certbot --package python313Packages.cryptography --package python314Packages.cryptography`
-Commit: `fad2a962a45b31cd5de6312714887cff58883cd2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.certbot
-- python313Packages.certbot.dist (python313Packages.certbot.dist.dist)
-- python313Packages.cryptography
-- python313Packages.cryptography.dist (python313Packages.cryptography.dist.dist)
-- python314Packages.certbot
-- python314Packages.certbot.dist (python314Packages.certbot.dist.dist)
-- python314Packages.cryptography
-- python314Packages.cryptography.dist (python314Packages.cryptography.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.certbot
-- python313Packages.certbot.dist (python313Packages.certbot.dist.dist)
-- python313Packages.cryptography
-- python313Packages.cryptography.dist (python313Packages.cryptography.dist.dist)
-- python314Packages.certbot
-- python314Packages.certbot.dist (python314Packages.certbot.dist.dist)
-- python314Packages.cryptography
-- python314Packages.cryptography.dist (python314Packages.cryptography.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.certbot
-- python313Packages.certbot.dist (python313Packages.certbot.dist.dist)
-- python313Packages.cryptography
-- python313Packages.cryptography.dist (python313Packages.cryptography.dist.dist)
-- python314Packages.certbot
-- python314Packages.certbot.dist (python314Packages.certbot.dist.dist)
-- python314Packages.cryptography
-- python314Packages.cryptography.dist (python314Packages.cryptography.dist.dist)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
