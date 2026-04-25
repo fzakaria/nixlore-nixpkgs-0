@@ -1,17 +1,17 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "iclanzan" <iclanzan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 1.6.3 -> 1.6.4
-Date: Sat, 25 Apr 2026 17:18:17 +0000
-Message-ID: <512321.c4320152343@nixpkgs.nixlore.dev>
-In-Reply-To: <512321@nixpkgs.nixlore.dev>
-References: <512321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] phosh: 0.51.0 -> 0.54.0
+Date: Sat, 25 Apr 2026 18:08:45 +0000
+Message-ID: <512512.r4175965368@nixpkgs.nixlore.dev>
+In-Reply-To: <512512@nixpkgs.nixlore.dev>
+References: <512512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512321#issuecomment-4320152343
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512512#pullrequestreview-4175965368
+X-GitHub-Login: iclanzan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah, ok. guess that does it :)
+Approved.
 
-thanks for your help
+Reviewed-by: iclanzan <iclanzan@users.noreply.github.com>
