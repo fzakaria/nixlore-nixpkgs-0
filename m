@@ -1,13 +1,13 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] linuxcnc: module init
-Date: Sat, 25 Apr 2026 16:18:08 +0000
-Message-ID: <513364.rc3142225952@nixpkgs.nixlore.dev>
-In-Reply-To: <513364@nixpkgs.nixlore.dev>
-References: <513364@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2026 16:20:21 +0000
+Message-ID: <513364.rc3142228513@nixpkgs.nixlore.dev>
+In-Reply-To: <513364.rc3142225952@nixpkgs.nixlore.dev>
+References: <513364@nixpkgs.nixlore.dev> <513364.rc3142225952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#discussion_r3142225952
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#discussion_r3142228513
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,6 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +#
 > +# SPDX-License-Identifier: Apache-2.0
 
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests
-
-> Be aware that contributing implies licensing those contributions under the terms of [COPYING](https://github.com/NixOS/nixpkgs/blob/master/COPYING), an MIT-like license.
+@fgaz Thank you for the friendly note, this is fine by me :slightly_smiling_face: . Do I have to remove the SPDX comment?
