@@ -1,19 +1,27 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] veila: init at 0.4.0
-Date: Sat, 25 Apr 2026 09:17:18 +0000
-Message-ID: <511803.r4175373290@nixpkgs.nixlore.dev>
-In-Reply-To: <511803@nixpkgs.nixlore.dev>
-References: <511803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --elevate={sudo,run0} and polkit-stdin-agent
+Date: Sat, 25 Apr 2026 09:17:58 +0000
+Message-ID: <512018.rc3141751230@nixpkgs.nixlore.dev>
+In-Reply-To: <512018.patch.c30b2c06d953@nixpkgs.nixlore.dev>
+References: <512018@nixpkgs.nixlore.dev> <512018.patch.c30b2c06d953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511803#pullrequestreview-4175373290
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512018#discussion_r3141751230
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+> @@ -314,6 +314,34 @@ in
+> [...]
+> +          '';
+> +
+> +          config = lib.mkIf config.system.tools.nixos-rebuild.enableRun0Elevation {
+> +            assertions = [
+> +              {
+> +                assertion = config.security.polkit.enable;
+> +                message = "system.tools.nixos-rebuild.enableRun0Elevation requires security.polkit.enable";
+> +              }
 
-Alright, looking good.
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Why not just set `security.polkit.enable = true` in the module?
