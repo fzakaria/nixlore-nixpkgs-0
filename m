@@ -1,17 +1,27 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidapi: 4.4.3-4004003001 -> 4.5.5-4005005001
-Date: Sat, 25 Apr 2026 07:18:42 +0000
-Message-ID: <513288.r4175282239@nixpkgs.nixlore.dev>
-In-Reply-To: <513288@nixpkgs.nixlore.dev>
-References: <513288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] qpwgraph: 1.0.0 -> 1.0.1
+Date: Sat, 25 Apr 2026 07:20:29 +0000
+Message-ID: <513291.c4318442267@nixpkgs.nixlore.dev>
+In-Reply-To: <513291@nixpkgs.nixlore.dev>
+References: <513291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513288#pullrequestreview-4175282239
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513291#issuecomment-4318442267
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513291`
+Commit: `0f76682a756ee2a082fdc5e2bb74e4af13098d6a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qpwgraph
