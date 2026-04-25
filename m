@@ -1,50 +1,70 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jfbview: 0.6.0 -> 0.6.1
-Date: Sat, 25 Apr 2026 21:11:51 +0000
-Message-ID: <513475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jfbview: 0.6.0 -> 0.6.1
+Date: Sat, 25 Apr 2026 21:11:52 +0000
+Message-ID: <513475.patch.e23455f10f0f@nixpkgs.nixlore.dev>
+In-Reply-To: <513475@nixpkgs.nixlore.dev>
+References: <513475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513475/commits/e23455f10f0fcefdd33a688eeec0312528a3bc04
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jfbview got an update after 6 years of inactivity! Amazing!
-
-https://nixpkgs-update-logs.nix-community.org/jfbview/2026-04-25.log
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ulysses Zhan <UlyssesZhan@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513475
-base-commit: ce5626124c165f8d91d93d5b8469bf8c789a81bd
+ pkgs/by-name/jf/jfbview/package.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/jf/jfbview/package.nix b/pkgs/by-name/jf/jfbview/package.nix
+index ff649a23ff6d..5a28c3c8eea5 100644
+--- a/pkgs/by-name/jf/jfbview/package.nix
++++ b/pkgs/by-name/jf/jfbview/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   versionCheckHook,
+   nix-update-script,
++  pkg-config,
+   freetype,
+   harfbuzz,
+   imlib2,
+@@ -17,17 +18,23 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jfbview";
+-  version = "0.6.0";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jichu4n";
+     repo = "jfbview";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-ASgKXk5iVqKsBc1uzakHs5ojUb6AptGm9LxNyFcDngc=";
++    hash = "sha256-7iyDfMuGAXXLyDNz0d4jEQ+KfJ/LyUu4v1n0GcOKeEc=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
+ 
+   buildInputs = [
+     freetype
+@@ -53,11 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail "cmake_minimum_required(VERSION 3.2)" "cmake_minimum_required(VERSION 3.10)"
+-  '';
+-
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
