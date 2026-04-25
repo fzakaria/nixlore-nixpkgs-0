@@ -1,36 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joe: 4.7 -> 4.8
-Date: Sat, 25 Apr 2026 11:54:32 +0000
-Message-ID: <513349.patch.8e8e3ea45141@nixpkgs.nixlore.dev>
-In-Reply-To: <513349@nixpkgs.nixlore.dev>
-References: <513349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gobang: remove due to upstream maintaince
+Date: Sat, 25 Apr 2026 11:54:54 +0000
+Message-ID: <513350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513349/commits/8e8e3ea4514136664d753a486cc3b8f8098e033b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513350
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/joe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There has been no activity on the project for the past three years.
 
-diff --git a/pkgs/by-name/jo/joe/package.nix b/pkgs/by-name/jo/joe/package.nix
-index 3f8e595f80ed..5ff37c28af2c 100644
---- a/pkgs/by-name/jo/joe/package.nix
-+++ b/pkgs/by-name/jo/joe/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "joe";
--  version = "4.7";
-+  version = "4.8";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/joe-editor/joe-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-cSsjqDo3V6k9K0p2Mludq7pVTBgrIJ0mdVN8Jyhn/Lo=";
-+    sha256 = "sha256-aZWyjuINzbvLWkWkwRBkLcltZ3SK6idFDHTNtN0HzCA=";
-   };
- 
-   patches = [ ./macos-fix.patch ];
+Ref: https://github.com/NixOS/nixpkgs/issues/458096
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513350
+base-commit: 095af0b598c4ffc9937cb16d72e4e3db92613341
