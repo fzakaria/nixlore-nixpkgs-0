@@ -1,46 +1,98 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-unit: 2.30.0 -> 2.34.0
-Date: Sat, 25 Apr 2026 11:43:55 +0000
-Message-ID: <513347.patch.76c4e0ba4f9e@nixpkgs.nixlore.dev>
-In-Reply-To: <513347@nixpkgs.nixlore.dev>
-References: <513347@nixpkgs.nixlore.dev>
+Subject: man-db/groff: manpages rendering much slower after recent nixpkgs bump
+Date: Sat, 25 Apr 2026 11:54:01 +0000
+Message-ID: <513348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513347/commits/76c4e0ba4f9e6ae5d406cd9f0f43a377eeff5329
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513348
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nix-community/nix-unit/releases/tag/v2.34.0
+### Nixpkgs version
 
-Also moves off nixComponents_2_30, which is being removed.
+- Unstable (26.05)
+
+### Describe the bug
+
+Big manpages like `man 5 configuration.nix` are rendering much slower after a recent bump of nixpkgs.
+
+Before nixpkgs bump (commit 0726a0ecb6d4e08f6adced58726b95db924cef57):
+```
+$ time man -P cat 5 configuration.nix >/dev/null
+man -P cat 5 configuration.nix > /dev/null  2.30s user 0.13s system 181% cpu 1.336 total
+```
+After nixpkgs bump (commit b12141ef619e0a9c1c84dc8c684040326f27cdcc):
+```
+$ time man -P cat 5 configuration.nix >/dev/null
+man -P cat 5 configuration.nix > /dev/null  16.63s user 35.92s system 90% cpu 57.994 total
+```
+The difference is even more notable if you're doing this interactively, where before `man 5 configuration.nix` (with `PAGER=less`) would open pretty much instantaneously and now it takes dozen of seconds to open.
+
+I think the culprit is the recent [`groff: 1.23.0 -> 1.24.1`](https://github.com/NixOS/nixpkgs/pull/481765) PR, since this is the only related change that I can find between the 2 commits.
+
+By the way, if you use `mandoc` by setting:
+```nix
+documentation.man = {
+  man-db.enable = false;
+  mandoc.enable = true;
+};
+```
+The problem goes away, but `mandoc` rendering is not exactly the same as `man-db`, so this is not necessary a solution but can be a workaround for affected folks for now.
+
+### Steps to reproduce
+
+Run the command below, it should finish in <2s instead of taking dozen of seconds:
+```
+$ time man -P cat 5 configuration.nix >/dev/null
+```
+### Expected behaviour
+
+Opening manpages shouldn't take a long time.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.0.0, NixOS, 26.05 (Yarara), 26.05.20260422.0726a0e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.6`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/qmqfjcv57sha8g976zqycdkvairb461j-source`
+
+### Notify maintainers
+
+CC @afh (author of https://github.com/NixOS/nixpkgs/pull/481765) @pSub (maintainer)
+
 ---
- pkgs/by-name/ni/nix-unit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nix-unit/package.nix b/pkgs/by-name/ni/nix-unit/package.nix
-index 0ca2f0644bf1..5d6e811ac2a1 100644
---- a/pkgs/by-name/ni/nix-unit/package.nix
-+++ b/pkgs/by-name/ni/nix-unit/package.nix
-@@ -17,17 +17,17 @@ let
-   # We pin the nix version to a known working one here as upgrades can likely break the build.
-   # Since the nix language is rather stable we don't always need to have the latest and greatest for unit tests
-   # On each update of nix unit we should re-evaluate what version we need.
--  nixComponents = nixVersions.nixComponents_2_30;
-+  nixComponents = nixVersions.nixComponents_2_34;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nix-unit";
--  version = "2.30.0";
-+  version = "2.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "nix-unit";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-yQ7HqzfrG7B6Sq1iGBI7QJsbkI/07Ccz42bqWJW4NJA=";
-+    hash = "sha256-vZfRXBDC9FTO2Vpz8TroVMqOYqp+hcVk6Nwx6+kRN1Q=";
-   };
- 
-   buildInputs = [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/513348
