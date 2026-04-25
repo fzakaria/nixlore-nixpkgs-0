@@ -1,52 +1,35 @@
-From: "TimH-DE" <TimH-DE@users.noreply.github.com>
+From: "TimH-DE" <hessberger.tim@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Init dolphin insync plugin
-Date: Sat, 25 Apr 2026 12:13:51 +0000
-Message-ID: <513354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add timh-de
+Date: Sat, 25 Apr 2026 12:13:52 +0000
+Message-ID: <513354.patch.b9c2b3792741@nixpkgs.nixlore.dev>
+In-Reply-To: <513354@nixpkgs.nixlore.dev>
+References: <513354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513354/commits/b9c2b3792741a66e3a59391283c7c4e403203236
 X-GitHub-Login: TimH-DE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds the `dolphin-insync-plugin` package, which provides context menus and file status overlay icons for the Insync client in KDE's Dolphin file manager.
-
-**Specific packaging choices & fixes:**
-- Disables Qt app wrapping (`dontWrapQtApps = true`) because the output consists of `.so` library plugins that are loaded dynamically by Dolphin.
-- Explicitly sets `-DKDE_INSTALL_PLUGINDIR=lib/qt-6/plugins` to ensure NixOS links the plugins into the correct environment path where Dolphin expects them.
-- Uses `postInstall` to manually generate the required status SVG icons (`synced`, `syncing`, `error`). This is necessary because the `insync` package currently in Nixpkgs does not correctly expose these specific emblems to the system's hicolor icon cache, which would otherwise result in invisible overlay icons.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513354
-base-commit: 52f6dbc26ceb10ef80697d7081dc4d16200f2f8f
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 92b2414814fb..6f02be0f7d1d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27518,6 +27518,12 @@
+     githubId = 14172;
+     name = "Tim Cuthbertson";
+   };
++  timh-de = {
++    email = "hessberger.tim+m@gmail.com";
++    name = "Tim Hessberger";
++    github = "TimH-DE";
++    githubId = 79646946;
++  };
+   timhae = {
+     email = "tim.haering@posteo.net";
+     githubId = 6264882;
