@@ -1,49 +1,55 @@
-From: "Error-undef" <Error-undef@users.noreply.github.com>
+From: "error" <github@undefinedbehavior.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] verifpal: 0.31.2 -> 0.52.0
-Date: Sat, 25 Apr 2026 06:21:14 +0000
-Message-ID: <513283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] verifpal: 0.31.2 -> 0.51.0
+Date: Sat, 25 Apr 2026 06:21:15 +0000
+Message-ID: <513283.patch.1d8e1b423858@nixpkgs.nixlore.dev>
+In-Reply-To: <513283@nixpkgs.nixlore.dev>
+References: <513283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513283/commits/1d8e1b423858d1dae46014f847cfabd140b43825
 X-GitHub-Login: Error-undef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update verifpal to version 0.51.0 ([Changelog](https://github.com/symbolicsoft/verifpal/releases/tag/v0.51.0), [more details](https://symbolic.software/blog/2026-04-20-verifpal-0-51/))
-Update verifpal to version 0.52.0 ([Changelog](https://github.com/symbolicsoft/verifpal/releases/tag/v0.52.0))
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513283
-base-commit: 581a279477ce8f44027d2ea13d49fdf5f5bdd578
+ pkgs/by-name/ve/verifpal/package.nix | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ve/verifpal/package.nix b/pkgs/by-name/ve/verifpal/package.nix
+index 652cf00f78a0..296cd72b4045 100644
+--- a/pkgs/by-name/ve/verifpal/package.nix
++++ b/pkgs/by-name/ve/verifpal/package.nix
+@@ -1,26 +1,21 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  buildGoModule,
+-  pigeon,
++  rustPlatform,
+ }:
+ 
+-buildGoModule (finalAttrs: {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "verifpal";
+-  version = "0.31.2";
++  version = "0.51.0";
+ 
+   src = fetchFromGitHub {
+     owner = "symbolicsoft";
+     repo = "verifpal";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-k8SGCo36tk4Etg4jt0NDeEj1BmSYjaZZptNNnrOXs4E=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-k13pf7uWTuxeTAvY5Dw0WYA6PGa6uvsX537HLCHP2qE=";
+   };
+ 
+-  vendorHash = "sha256-Vg375DBPvurRpwl918AGQU+wJGnB1tYisgch9FA+Y/g=";
+-
+-  nativeBuildInputs = [ pigeon ];
+-
+-  subPackages = [ "cmd/verifpal" ];
++  cargoHash = "sha256-7aW3ppvtnqgmBtuwVkM1jPjtSRtB1dSjpogz0XfzKpM=";
+ 
+   meta = {
+     homepage = "https://verifpal.com/";
