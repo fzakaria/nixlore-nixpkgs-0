@@ -1,19 +1,15 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "n0rc" <n0rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] joystickwake: 0.4.2 -> 0.5.1
-Date: Sat, 25 Apr 2026 14:36:49 +0000
-Message-ID: <511666.r4175706499@nixpkgs.nixlore.dev>
-In-Reply-To: <511666@nixpkgs.nixlore.dev>
-References: <511666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] source2viewer-cli: init at 19.1
+Date: Sat, 25 Apr 2026 17:46:24 +0000
+Message-ID: <511842.c4320209477@nixpkgs.nixlore.dev>
+In-Reply-To: <511842@nixpkgs.nixlore.dev>
+References: <511842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511666#pullrequestreview-4175706499
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511842#issuecomment-4320209477
+X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Could be updated to 0.5.2 now. Otherwise, LGTM
-
-Reviewed-by: jwillikers <jwillikers@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
