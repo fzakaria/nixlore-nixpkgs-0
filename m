@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] b3sum: 1.8.4 -> 1.8.5
-Date: Sat, 25 Apr 2026 06:29:54 +0000
-Message-ID: <513285.patch.6090986697ae@nixpkgs.nixlore.dev>
-In-Reply-To: <513285@nixpkgs.nixlore.dev>
-References: <513285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mactracker: 7.13.5 -> 8.2.1
+Date: Sat, 25 Apr 2026 06:33:02 +0000
+Message-ID: <513284.c4318366563@nixpkgs.nixlore.dev>
+In-Reply-To: <513284@nixpkgs.nixlore.dev>
+References: <513284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513285/commits/6090986697ae73dcd49321d8121f7d0f3a42976b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513284#issuecomment-4318366563
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/b3/b3sum/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/b3/b3sum/package.nix b/pkgs/by-name/b3/b3sum/package.nix
-index 7cad907eabd7..1a38572d13b5 100644
---- a/pkgs/by-name/b3/b3sum/package.nix
-+++ b/pkgs/by-name/b3/b3sum/package.nix
-@@ -7,14 +7,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "b3sum";
--  version = "1.8.4";
-+  version = "1.8.5";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) version pname;
--    hash = "sha256-xqR2BPtuAhsVvLY2DXfmgRF3tLix+H8lcD9GSZh9pUg=";
-+    hash = "sha256-odlO6J60wTrca+opzheDbz4lSDAgjDTFFUIHf6NoTXI=";
-   };
- 
--  cargoHash = "sha256-h/M9SOyl9Dj9QNvKyxtg0L0mNYBhH7Q4Yke5n20SSSs=";
-+  cargoHash = "sha256-a/KGCU0bZ1gqB8EH7f8SN6qTuYZMakXdqddtTKNVDPs=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 513284`
+Commit: [`f0431ff157f8c6eb86a1aeb4b492b246b7a7e2eb`](https://github.com/NixOS/nixpkgs/commit/f0431ff157f8c6eb86a1aeb4b492b246b7a7e2eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f0431ff157f8c6eb86a1aeb4b492b246b7a7e2eb..pull/513284/head))
+Merge: [`5ff03d64cf7a20541fa548de93a9fe7ec073c253`](https://github.com/NixOS/nixpkgs/commit/5ff03d64cf7a20541fa548de93a9fe7ec073c253)
+
+Logs: https://github.com/DimitarNestorov/nixpkgs-review-gha/actions/runs/24924657120
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- mactracker
+- nixpkgs-manual
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- mactracker
+- nixpkgs-manual
