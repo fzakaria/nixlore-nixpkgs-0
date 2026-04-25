@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libbacktrace: Disable mtest_minidebug test on powerpc64-linux
-Date: Sat, 25 Apr 2026 22:23:02 +0000
-Message-ID: <513495.closed.1777155782@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2026 22:23:03 +0000
+Message-ID: <513495.reopened.1777155783@nixpkgs.nixlore.dev>
 In-Reply-To: <513495@nixpkgs.nixlore.dev>
 References: <513495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
