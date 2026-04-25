@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snx-rs: 5.3.0 -> 6.0.1
-Date: Sat, 25 Apr 2026 18:21:21 +0000
-Message-ID: <513400.merged.1777141281@nixpkgs.nixlore.dev>
-In-Reply-To: <513400@nixpkgs.nixlore.dev>
-References: <513400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ci/github-script/merge: surface auto-merge blockers in the bot's checklist
+Date: Sat, 25 Apr 2026 18:24:21 +0000
+Message-ID: <513224.c4320276818@nixpkgs.nixlore.dev>
+In-Reply-To: <513224@nixpkgs.nixlore.dev>
+References: <513224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513400
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513224#issuecomment-4320276818
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f85cb8d4ca5275420a2b5ce435e0cf1bbe878eb2.
+A brief note in the bot comment would help, regardless of whether the bot explicitly checks for this. "Sometimes GitHub gets stuck" is quite vague
+
+Simply adding "Auto Merge will wait for CI to succeed before merging" or a link to documentation would make the experience much less confusing IMO
