@@ -1,35 +1,37 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmicrohttpd: 1.0.2 -> 1.0.5
-Date: Sat, 25 Apr 2026 09:16:28 +0000
-Message-ID: <513317.patch.a0329b88aed3@nixpkgs.nixlore.dev>
-In-Reply-To: <513317@nixpkgs.nixlore.dev>
-References: <513317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] devilspie2: 0.44 -> 0.45
+Date: Sat, 25 Apr 2026 09:20:59 +0000
+Message-ID: <513318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513317/commits/a0329b88aed371b01b272c79b63f7097e66f8315
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513318
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libmicrohttpd/1.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update version and move to github repo (linked from original homepage)
 
-diff --git a/pkgs/development/libraries/libmicrohttpd/1.0.nix b/pkgs/development/libraries/libmicrohttpd/1.0.nix
-index 8070e78356c7..138f80ca444c 100644
---- a/pkgs/development/libraries/libmicrohttpd/1.0.nix
-+++ b/pkgs/development/libraries/libmicrohttpd/1.0.nix
-@@ -1,10 +1,10 @@
- { callPackage, fetchurl }:
- 
- callPackage ./generic.nix rec {
--  version = "1.0.2";
-+  version = "1.0.5";
- 
-   src = fetchurl {
-     url = "mirror://gnu/libmicrohttpd/libmicrohttpd-${version}.tar.gz";
--    hash = "sha256-3zJPzQg0F12rB0gxM5Atl3SmBb+imAJfaYgyiP0gqMc=";
-+    hash = "sha256-tG0A9Y76b0l7l9LngsTuZjAdQS3dhV3TBoUYs6LNPqI=";
-   };
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513318
+base-commit: b9ca2db46f043c1dfcac36d8622653a430647f9f
