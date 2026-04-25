@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 11.4.0 -> 11.4.1
-Date: Sat, 25 Apr 2026 13:54:05 +0000
-Message-ID: <512987.merged.1777125245@nixpkgs.nixlore.dev>
-In-Reply-To: <512987@nixpkgs.nixlore.dev>
-References: <512987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmoji-black: 16.0.0 -> 17.0.0
+Date: Sat, 25 Apr 2026 14:46:40 +0000
+Message-ID: <512691.closed.1777128400@nixpkgs.nixlore.dev>
+In-Reply-To: <512691@nixpkgs.nixlore.dev>
+References: <512691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512987
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512691
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e22509bf9f3cf02a51220bd96c9202dc84afddd.
+Closed without merging.
