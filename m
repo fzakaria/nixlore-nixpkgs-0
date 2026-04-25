@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "shaaanuu" <shaaanuu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libblake3: 1.8.4 -> 1.8.5
-Date: Sat, 25 Apr 2026 04:04:43 +0000
-Message-ID: <513261.patch.f3ea6393f6a9@nixpkgs.nixlore.dev>
-In-Reply-To: <513261@nixpkgs.nixlore.dev>
-References: <513261@nixpkgs.nixlore.dev>
+Subject: Re: flutter: flutter_tester not executable in flutter 3.41.6 (nixos-unstable)
+Date: Sat, 25 Apr 2026 04:05:28 +0000
+Message-ID: <513259.c4317973970@nixpkgs.nixlore.dev>
+In-Reply-To: <513259@nixpkgs.nixlore.dev>
+References: <513259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513261/commits/f3ea6393f6a983adf784269237bba6474d18178d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513259#issuecomment-4317973970
+X-GitHub-Login: shaaanuu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libblake3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It works on the 3.38.3 (Nixpkgs 25.11)
 
-diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
-index d2d392071d73..08740597b3a3 100644
---- a/pkgs/by-name/li/libblake3/package.nix
-+++ b/pkgs/by-name/li/libblake3/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libblake3";
--  version = "1.8.4";
-+  version = "1.8.5";
- 
-   outputs = [
-     "out"
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "BLAKE3-team";
-     repo = "BLAKE3";
-     tag = finalAttrs.version;
--    hash = "sha256-Xz0LH0YpUjDishvXsW6VNK8msFlPXg08wFoSfbgws0g=";
-+    hash = "sha256-4Oany3uk0759YIZgD1gsONSFU1Mn/GAMvsSeP33J9Ts=";
-   };
- 
-   sourceRoot = finalAttrs.src.name + "/c";
+```
+flutter create to_delete
+Creating project to_delete...
+Resolving dependencies in `to_delete`... (1.2s)
+Downloading packages... 
+Got dependencies in `to_delete`.
+Wrote 130 files.
+
+All done!
+You can find general documentation for Flutter at: https://docs.flutter.dev/
+Detailed API documentation is available at: https://api.flutter.dev/
+If you prefer video documentation, consider: https://www.youtube.com/c/flutterdev
+
+In order to run your application, type:
+
+  $ cd to_delete
+  $ flutter run
+
+Your application code is in to_delete/lib/main.dart.
+```
+
+```
+cd to_delete && flutter test
+00:19 +1: All tests passed!
+```
+
+```
+flutter --version
+Flutter 3.38.3 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision nixpkgs000 () • 1970-01-01 00:00:00
+Engine • revision 13e658725d ()
+Tools • Dart 3.10.1 • DevTools 2.51.1
+```
