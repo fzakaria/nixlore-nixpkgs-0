@@ -1,57 +1,15 @@
-From: "Jan-Niklas Burfeind" <git@aiyionpri.me>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] threadcat: init at 0.1.2
-Date: Sat, 25 Apr 2026 17:01:35 +0000
-Message-ID: <513405.patch.ae6a1c5699f5@nixpkgs.nixlore.dev>
-In-Reply-To: <513405@nixpkgs.nixlore.dev>
-References: <513405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.runtype: init at 0.5.3
+Date: Sat, 25 Apr 2026 17:05:25 +0000
+Message-ID: <513379.r4175880856@nixpkgs.nixlore.dev>
+In-Reply-To: <513379@nixpkgs.nixlore.dev>
+References: <513379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513405/commits/ae6a1c5699f55f627f88bddd5dd55768326b966e
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513379#pullrequestreview-4175880856
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/threadcat/package.nix | 32 +++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/th/threadcat/package.nix
-
-diff --git a/pkgs/by-name/th/threadcat/package.nix b/pkgs/by-name/th/threadcat/package.nix
-new file mode 100644
-index 000000000000..ad8e86a238c9
---- /dev/null
-+++ b/pkgs/by-name/th/threadcat/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  fetchFromCodeberg,
-+  nix-update-script,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "threadcat";
-+  version = "0.1.2";
-+
-+  src = fetchFromCodeberg {
-+    owner = "blinry";
-+    repo = "threadcat";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-AbdxEgnUM5iqFTKrMK2FnFWvELk46PEEWSVAlv1MBzQ=";
-+  };
-+
-+  cargoHash = "sha256-F46gEUWcKl1nFS1faXeWJLV0lmCrJhBN3XpOiTcGXEc=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Converts a Mastodon thread to Markdown, and downloads all contained media files";
-+    homepage = "https://codeberg.org/blinry/threadcat";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.aiyion ];
-+    mainProgram = "threadcat";
-+  };
-+})
+evening and welcome to Nixpkgs. make sure to amend your edits and keep only two commits in the branch
