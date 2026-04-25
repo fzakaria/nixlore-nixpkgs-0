@@ -1,36 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conntrack-tools: 1.4.8 -> 1.4.9
-Date: Sat, 25 Apr 2026 21:09:47 +0000
-Message-ID: <513474.patch.8c12cab6f5f9@nixpkgs.nixlore.dev>
-In-Reply-To: <513474@nixpkgs.nixlore.dev>
-References: <513474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jfbview: 0.6.0 -> 0.6.1
+Date: Sat, 25 Apr 2026 21:11:51 +0000
+Message-ID: <513475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513474/commits/8c12cab6f5f99b76b3fcbebb531d79a44b9606bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513475
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/conntrack-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+jfbview got an update after 6 years of inactivity! Amazing!
 
-diff --git a/pkgs/by-name/co/conntrack-tools/package.nix b/pkgs/by-name/co/conntrack-tools/package.nix
-index 31d5b7074e20..da0ebde083dc 100644
---- a/pkgs/by-name/co/conntrack-tools/package.nix
-+++ b/pkgs/by-name/co/conntrack-tools/package.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "conntrack-tools";
--  version = "1.4.8";
-+  version = "1.4.9";
- 
-   src = fetchurl {
-     url = "https://www.netfilter.org/projects/conntrack-tools/files/conntrack-tools-${finalAttrs.version}.tar.xz";
--    hash = "sha256-BnZ39MX2VkgZ547TqdSomAk16pJz86uyKkIOowq13tY=";
-+    hash = "sha256-wVr+SIqNQIydbWHpfb0Z88WRlC9iwT32RTqWHKQjHK4=";
-   };
- 
-   buildInputs = [
+https://nixpkgs-update-logs.nix-community.org/jfbview/2026-04-25.log
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513475
+base-commit: ce5626124c165f8d91d93d5b8469bf8c789a81bd
