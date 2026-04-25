@@ -1,29 +1,48 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.runtype: init at 0.5.3
-Date: Sat, 25 Apr 2026 17:01:16 +0000
-Message-ID: <513379.rc3142280373@nixpkgs.nixlore.dev>
-In-Reply-To: <513379.patch.f448d919d745@nixpkgs.nixlore.dev>
-References: <513379@nixpkgs.nixlore.dev> <513379.patch.f448d919d745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] threadcat: init at 0.1.2
+Date: Sat, 25 Apr 2026 17:01:34 +0000
+Message-ID: <513405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513379#discussion_r3142280373
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513405
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/runtype/default.nix b/pkgs/development/python-modules/runtype/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    owner = "erezsh";
-> +    repo = "runtype";
-> +    tag = finalAttrs.version;
-> +    sha256 = "sha256-HGYQsunqewuxmdj9kaRZDZxUOf6hRqBySCq4bdxQ3v4=";
-> +  };
-> +  pyproject = true;
-> +  build-system = [
-> +    setuptools
+> Converts a Mastodon thread to Markdown, and downloads all contained media files.
 
-```suggestion
-```
-Poetry alone is enough: https://github.com/erezsh/runtype/blob/0.5.3/pyproject.toml#L43-L45
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - ~Package update: when the change is major or breaking.~
+- NixOS Release Notes
+  - ~Module addition: when adding a new NixOS module.~
+  - ~Module update: when the change is significant.~
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513405
+base-commit: 2d42fcda39d5438aa3e9c36f0e1e5ac57f582778
