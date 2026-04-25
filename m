@@ -1,28 +1,52 @@
-From: "svistoi" <svistoi@users.noreply.github.com>
+From: "kilisei" <kilisei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scrutiny{,-collector}: 0.9.0 -> 0.9.1; convert to finalAttrs
-Date: Sat, 25 Apr 2026 20:34:04 +0000
-Message-ID: <513448.c4320500878@nixpkgs.nixlore.dev>
-In-Reply-To: <513448@nixpkgs.nixlore.dev>
-References: <513448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] guac: init at 0.0.2
+Date: Sat, 25 Apr 2026 20:34:47 +0000
+Message-ID: <513459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513448#issuecomment-4320500878
-X-GitHub-Login: svistoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513459
+X-GitHub-Login: kilisei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Init `guac` at 0.0.2 a NDS, GBA, GBC, DMG Emulator written in golang.
+It ran the games i threw at it, so it should work fine.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/aabalke/guac
+https://www.youtube.com/watch?v=AsWBItlGmZg
 
-Command: `nixpkgs-review pr 513448`
-Commit: `a587e45f4f345fe2a79278fddabb2e4bb1ce5e6e`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- scrutiny
-- scrutiny-collector
+GitHub: https://github.com/NixOS/nixpkgs/pull/513459
+base-commit: 0a158c761400dd0e6d28bfe621e3d248c716d0d2
