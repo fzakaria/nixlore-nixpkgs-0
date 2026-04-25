@@ -1,17 +1,17 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-mcp-server: 0.33.0 -> 1.0.3
-Date: Sat, 25 Apr 2026 10:44:18 +0000
-Message-ID: <512384.r4175442713@nixpkgs.nixlore.dev>
-In-Reply-To: <512384@nixpkgs.nixlore.dev>
-References: <512384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] plover: fix crashes, move to `python3Packages`, and expose under pkgs/by-name
+Date: Sat, 25 Apr 2026 11:31:23 +0000
+Message-ID: <512484.c4319518132@nixpkgs.nixlore.dev>
+In-Reply-To: <512484@nixpkgs.nixlore.dev>
+References: <512484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512384#pullrequestreview-4175442713
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512484#issuecomment-4319518132
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I'll just hand it to you, I'm afraid I'm quite busy atm and probably wouldn't be able to put in the effort needed to maintain it anyway.
 
-Reviewed-by: i-am-logger <i-am-logger@users.noreply.github.com>
+I see. Thank you for authoring the fixes!
