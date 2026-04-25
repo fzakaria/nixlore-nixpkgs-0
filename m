@@ -1,19 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tla: drop
-Date: Sat, 25 Apr 2026 00:28:33 +0000
-Message-ID: <512856.r4174228917@nixpkgs.nixlore.dev>
-In-Reply-To: <512856@nixpkgs.nixlore.dev>
-References: <512856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noriskclient-launcher-unwrapped: 0.6.19 -> 0.6.20
+Date: Sat, 25 Apr 2026 00:46:30 +0000
+Message-ID: <512905.r4174279698@nixpkgs.nixlore.dev>
+In-Reply-To: <512905@nixpkgs.nixlore.dev>
+References: <512905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512856#pullrequestreview-4174228917
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512905#pullrequestreview-4174279698
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+~~the yarn.lock file is unused? please remove it~~
 
-LGTM
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+edit: misread the diff
