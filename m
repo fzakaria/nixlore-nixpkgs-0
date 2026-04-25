@@ -1,27 +1,19 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedpl: init at 2022.11.1
-Date: Sat, 25 Apr 2026 19:51:46 +0000
-Message-ID: <513438.c4320427340@nixpkgs.nixlore.dev>
-In-Reply-To: <513438@nixpkgs.nixlore.dev>
-References: <513438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: remove xcbuild build time dependency, part 2
+Date: Sat, 25 Apr 2026 19:51:58 +0000
+Message-ID: <513342.r4176055986@nixpkgs.nixlore.dev>
+In-Reply-To: <513342@nixpkgs.nixlore.dev>
+References: <513342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513438#issuecomment-4320427340
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513342#pullrequestreview-4176055986
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+dolphin lgtm
 
-Command: `nixpkgs-review pr 513438`
-Commit: `06e2302675d137d554cfdf1ef1daf36c89e5c7fb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- onedpl
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
