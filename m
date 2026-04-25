@@ -1,27 +1,15 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "mnixry" <mnixry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: update patches for tree-sitter 0.26 compatibility
-Date: Sat, 25 Apr 2026 14:07:32 +0000
-Message-ID: <513084.rc3142043299@nixpkgs.nixlore.dev>
-In-Reply-To: <513084.rc3139013288@nixpkgs.nixlore.dev>
-References: <513084@nixpkgs.nixlore.dev> <513084.rc3139013288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdm: 2.26.6 -> 2.26.8
+Date: Sat, 25 Apr 2026 14:24:06 +0000
+Message-ID: <513116.c4319819350@nixpkgs.nixlore.dev>
+In-Reply-To: <513116@nixpkgs.nixlore.dev>
+References: <513116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513084#discussion_r3142043299
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513116#issuecomment-4319819350
+X-GitHub-Login: mnixry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-> @@ -252,13 +252,10 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      pkg-config
-> -  ]
-> -  ++ lib.optionals (variant == "macport") [
->      texinfo
->    ]
->    ++ lib.optionals srcRepo [
->      autoreconfHook
-> -    texinfo
-
-Ah, I see. Thanks for both clarifications.
+Blocked by: https://github.com/pypa/installer/issues/325
