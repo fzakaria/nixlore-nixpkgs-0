@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.vba-next: 0-unstable-2024-10-21 -> 0-unstable-2026-04-20
-Date: Sat, 25 Apr 2026 14:31:57 +0000
-Message-ID: <513385.patch.667d6ea8ca07@nixpkgs.nixlore.dev>
-In-Reply-To: <513385@nixpkgs.nixlore.dev>
-References: <513385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fceux: fix build for qt6, update to unstable-2026-04-13, adopt
+Date: Sat, 25 Apr 2026 14:32:45 +0000
+Message-ID: <513383.c4319835446@nixpkgs.nixlore.dev>
+In-Reply-To: <513383@nixpkgs.nixlore.dev>
+References: <513383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513385/commits/667d6ea8ca07347f4116e4b060239bc47e0d1f78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513383#issuecomment-4319835446
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/vba-next.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/vba-next.nix b/pkgs/applications/emulators/libretro/cores/vba-next.nix
-index 55e70b174349..a0de2732025b 100644
---- a/pkgs/applications/emulators/libretro/cores/vba-next.nix
-+++ b/pkgs/applications/emulators/libretro/cores/vba-next.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "vba-next";
--  version = "0-unstable-2024-10-21";
-+  version = "0-unstable-2026-04-20";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "vba-next";
--    rev = "d0ec7f3e209a91b903bb9d2c2397fef2bb3cca32";
--    hash = "sha256-g3Eb1bMGjt+H7awUlMCtKVu223+UvyQ2VBh8aQG1yo8=";
-+    rev = "82119ba97ee57c738a2eb1dc3a45cd2122ad2232";
-+    hash = "sha256-On2O4WBVLmuj5FJZyaYUtgCEl1mEZffqAvGZpKz+Or8=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513383`
+Commit: `763848e9b3524e3529ad30ec89315a71ea5532fc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fceux (fceux-qt5)
+- fceux-qt6
