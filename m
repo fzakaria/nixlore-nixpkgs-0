@@ -1,15 +1,15 @@
-From: "activexray" <activexray@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] casacpp, libsakura, python3Packages.{casaconfig,casatools,casatasks}: init; casacore: update build inputs
-Date: Fri, 24 Apr 2026 23:50:43 +0000
-Message-ID: <507670.c4317083998@nixpkgs.nixlore.dev>
-In-Reply-To: <507670@nixpkgs.nixlore.dev>
-References: <507670@nixpkgs.nixlore.dev>
+Subject: Re: uutils-coreutils: 0.8.0 package size 100x larger
+Date: Sat, 25 Apr 2026 06:15:16 +0000
+Message-ID: <507675.c4318320470@nixpkgs.nixlore.dev>
+In-Reply-To: <507675@nixpkgs.nixlore.dev>
+References: <507675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507670#issuecomment-4317083998
-X-GitHub-Login: activexray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507675#issuecomment-4318320470
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just made a few modifications to enable MPI support (off by default) and bumped some versions
+I think this was solved by https://github.com/NixOS/nixpkgs/pull/511356
