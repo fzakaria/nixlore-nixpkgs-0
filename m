@@ -1,29 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/37] qt5.qtwebengine: drop
-Date: Sat, 25 Apr 2026 20:47:03 +0000
-Message-ID: <480196.c4320522449@nixpkgs.nixlore.dev>
-In-Reply-To: <480196@nixpkgs.nixlore.dev>
-References: <480196@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2026 20:48:28 +0000
+Message-ID: <480196.rc3142549204@nixpkgs.nixlore.dev>
+In-Reply-To: <480196.patch.0dcbfd038c9a@nixpkgs.nixlore.dev>
+References: <480196@nixpkgs.nixlore.dev> <480196.patch.0dcbfd038c9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196#issuecomment-4320522449
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196#discussion_r3142549204
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect there is still plenty of typos and other issues, but at least this does eval now.
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -362,6 +362,9 @@ mapAliases {
+>    openai-triton-no-cuda = throw "'openai-triton-no-cuda' has been renamed to/replaced by 'triton-no-cuda'"; # Converted to throw 2025-10-29
+>    openbabel-bindings = openbabel; # added 2025-09-17
+>    opsdroid_get_image_size = throw "'opsdroid_get_image_size' has been renamed to/replaced by 'opsdroid-get-image-size'"; # Converted to throw 2025-10-29
+> +  orange3 = throw "'orange3' has been removed as it was unmaintained and depended on qt5 webengine"; # Added 2026-02-10
+> +  orange-canvas-core = throw "'orange-canvas-core' has been removed as it was unmaintained unused outside orange3"; # Added 2026-02-10
 
-commit ordering:
-- updates to qt6
-- disabling of remaining optional webengine users
-- drop of remaining webengine users
-- drop webengine itself
-
-I am willing to remove the webengine drop commit and leave it in a state of perpetual `knownVulnerabilities` if necessary - it seems that is what we did for `qt5.qtwebkit`. I would however prefer dropping it outright.
-
-A few of the packages being dropped here have newer versions or are working on qt6 upgrades. I tried to update those that semed easy enough, but some others are giving me issues. Frankly, i don't care enough about carrying literally everything. If there is a real interest to keep those packages, anyone is free to add an updated version back.
-
-Currently i expect plenty of typos and other weirdness in the aliases, i am not quite sure how to best express the qt5 webengine drop in a very short message, input would be appreciated.
-
-And thanks to @emilazy who reminded me to finish this before freeze :heart:
+'it was unmaintained unused outside orange3'
+sounds like there's something missing here? 'unmaintained and unused'?
