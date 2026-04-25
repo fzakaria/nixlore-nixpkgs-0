@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/restic: prevent start when rebuilding system
-Date: Fri, 24 Apr 2026 21:56:36 +0000
-Message-ID: <499091.merged.1777067796@nixpkgs.nixlore.dev>
-In-Reply-To: <499091@nixpkgs.nixlore.dev>
-References: <499091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wire-desktop: build from source
+Date: Sat, 25 Apr 2026 11:50:38 +0000
+Message-ID: <499529.r4175502079@nixpkgs.nixlore.dev>
+In-Reply-To: <499529@nixpkgs.nixlore.dev>
+References: <499529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499091
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499529#pullrequestreview-4175502079
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as efabaaa594dd325212bb8406be87255cf4950a35.
+Approved.
+
+LGTM
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>
