@@ -1,15 +1,17 @@
-From: "ryoppippi" <ryoppippi@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-wt: 0.26.2 -> 0.28.0
-Date: Sat, 25 Apr 2026 18:05:01 +0000
-Message-ID: <513152.r4175962251@nixpkgs.nixlore.dev>
-In-Reply-To: <513152@nixpkgs.nixlore.dev>
-References: <513152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snobol4: 2.3.3 -> 2.3.4
+Date: Sat, 25 Apr 2026 19:35:09 +0000
+Message-ID: <513108.r4176040334@nixpkgs.nixlore.dev>
+In-Reply-To: <513108@nixpkgs.nixlore.dev>
+References: <513108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513152#pullrequestreview-4175962251
-X-GitHub-Login: ryoppippi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513108#pullrequestreview-4176040334
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Approved.
+
+Reviewed-by: xworld21 <xworld21@users.noreply.github.com>
