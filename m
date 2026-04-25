@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-dnscollector: 2.2.1 -> 2.2.2
-Date: Sat, 25 Apr 2026 08:40:11 +0000
-Message-ID: <513309.patch.a14c1cef5c20@nixpkgs.nixlore.dev>
-In-Reply-To: <513309@nixpkgs.nixlore.dev>
-References: <513309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocis: apply patch to fix broken kopano tarball, migrate to fetcherVersion = 3
+Date: Sat, 25 Apr 2026 08:40:26 +0000
+Message-ID: <513204.rc3141716748@nixpkgs.nixlore.dev>
+In-Reply-To: <513204.patch.015bf6d0070b@nixpkgs.nixlore.dev>
+References: <513204@nixpkgs.nixlore.dev> <513204.patch.015bf6d0070b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513309/commits/a14c1cef5c200ac9e09793173c1ac0b5bf163195
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513204#discussion_r3141716748
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-dnscollector/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/oc/ocis/package.nix b/pkgs/by-name/oc/ocis/package.nix
+> @@ -36,11 +37,20 @@ buildGoModule rec {
+> [...]
+> +    };
+> +    patches = [
+> +      # Remove the kpop dependency, whose upstream tarball
+> +      # (https://download.kopano.io/community/kapp:/kpop-2.2.0.tgz) is no longer
+> +      # available. Adapted from the upstream fix in v8.0.1
+> +      # (https://github.com/owncloud/ocis/pull/12043).
+> +      ./remove-kpop.patch
+> +    ];
 
-diff --git a/pkgs/by-name/go/go-dnscollector/package.nix b/pkgs/by-name/go/go-dnscollector/package.nix
-index 72134b331374..354eb03b0b29 100644
---- a/pkgs/by-name/go/go-dnscollector/package.nix
-+++ b/pkgs/by-name/go/go-dnscollector/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-dnscollector";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "dmachard";
-     repo = "go-dnscollector";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UMzL+use4T0WfcbJAW7XKi3ZuSh9ZFRjYcEr+BV9mkc=";
-+    hash = "sha256-Vqru5JK3QCz1ij08ezuJgozhJaEplp92c2jBOiijB+M=";
-   };
- 
--  vendorHash = "sha256-xEtMe9xrdeYDHNLbcVa9INMprF6mEHyyrAt84nUAsUI=";
-+  vendorHash = "sha256-wyfbxdmF3OeWgZ9IeiCyo9PZFnSfnCmlZXM5/1Jq38w=";
- 
-   subPackages = [ "." ];
- 
+You can also supply the patches in the derivation itself and inherit `patches` in `fetchPnpmDeps` below
