@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yangson: 1.7.3 -> 1.7.5
-Date: Sat, 25 Apr 2026 09:22:39 +0000
-Message-ID: <513319.patch.9dc4754b2d54@nixpkgs.nixlore.dev>
-In-Reply-To: <513319@nixpkgs.nixlore.dev>
-References: <513319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beads: 1.0.0 -> 1.0.3
+Date: Sat, 25 Apr 2026 09:29:07 +0000
+Message-ID: <513262.c4318642312@nixpkgs.nixlore.dev>
+In-Reply-To: <513262@nixpkgs.nixlore.dev>
+References: <513262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513319/commits/9dc4754b2d54609e34fceb4611fe0d5787c04726
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513262#issuecomment-4318642312
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yangson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@imcvampire wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/yangson/default.nix b/pkgs/development/python-modules/yangson/default.nix
-index 04d9bfd17c52..d019fd254b68 100644
---- a/pkgs/development/python-modules/yangson/default.nix
-+++ b/pkgs/development/python-modules/yangson/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "yangson";
--  version = "1.7.3";
-+  version = "1.7.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "CZ-NIC";
-     repo = "yangson";
-     tag = version;
--    hash = "sha256-C+Ixp3a/90e+umLfqsb5wOJT2XENuu0u9KcsP0VaoSw=";
-+    hash = "sha256-hod18DLfITuPB1n/FkxvQozguP9tCIDNLlV2V5MtmBU=";
-   };
- 
-   build-system = [ poetry-core ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: imcvampire is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: imcvampire is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
