@@ -1,82 +1,112 @@
-From: "kilyanni" <github@nkilian.org>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-llvm: fix linking for consumers using strictDeps
-Date: Sat, 25 Apr 2026 22:36:55 +0000
-Message-ID: <513506.patch.8d99307d8b35@nixpkgs.nixlore.dev>
-In-Reply-To: <513506@nixpkgs.nixlore.dev>
-References: <513506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mujoco: 3.7.0 -> 3.8.0
+Date: Sat, 25 Apr 2026 22:37:01 +0000
+Message-ID: <513450.c4320726519@nixpkgs.nixlore.dev>
+In-Reply-To: <513450@nixpkgs.nixlore.dev>
+References: <513450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513506/commits/8d99307d8b3509669ed399ce14431b012215214e
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513450#issuecomment-4320726519
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/intel-llvm/package.nix | 46 +++++++++++++++++---------
- 1 file changed, 30 insertions(+), 16 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/intel-llvm/package.nix b/pkgs/by-name/in/intel-llvm/package.nix
-index 733b44471812..d63b869d2038 100644
---- a/pkgs/by-name/in/intel-llvm/package.nix
-+++ b/pkgs/by-name/in/intel-llvm/package.nix
-@@ -24,6 +24,19 @@ let
-   #      .override { .. }
-   #      .overrideAttrs { .. }
-   #  })
-+  #
-+  # Note that this package does not support cross-compilation at the moment.
-+  #
-+  # TODO: Support cross
-+  #  The easiest path for this will likely be to use standalone packaging,
-+  #  and use the existing LLVM derivation with overrides. Though that won't
-+  #  be very workable until upstream support for standalone improves,
-+  #  see https://github.com/intel/llvm/issues/21877 for that.
-+  #
-+  #  Due to the multi-stage build, at several times during compilation
-+  #  the package runs binaries that were just compiled, and for cross these
-+  #  would need to be compiled for the host and not target platform,
-+  #  which is non-trivial to configure.
-   scope = lib.makeScope newScope (self: {
-     # == Parameters for overriding ==
- 
-@@ -89,22 +102,23 @@ let
-         ;
-     };
- 
--    wrapper =
--      (wrapCCWith {
--        cc = self.unwrapped;
--        # This is needed for tools like clang-scan-deps to find headers.
--        # The build commands here are the same as the vanilla LLVM derivation.
--        extraBuildCommands = ''
--          rsrc="$out/resource-root"
--          mkdir "$rsrc"
--          echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
--          ln -s "${lib.getLib self.unwrapped}/lib/clang/${self.llvmMajorVersion}/include" "$rsrc"
--        '';
--      }).overrideAttrs
--        (old: {
--          # OpenCL needs to be passed through
--          propagatedBuildInputs = old.propagatedBuildInputs ++ self.unwrapped.propagatedBuildInputs;
--        });
-+    wrapper = wrapCCWith {
-+      cc = self.unwrapped;
-+      # This is needed for tools like clang-scan-deps to find headers.
-+      # The build commands here are the same as the vanilla LLVM derivation.
-+      extraBuildCommands = ''
-+        rsrc="$out/resource-root"
-+        mkdir "$rsrc"
-+        echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
-+        ln -s "${lib.getLib self.unwrapped}/lib/clang/${self.llvmMajorVersion}/include" "$rsrc"
-+      '';
-+
-+      extraPackages =
-+        # We need to explicitly link to the dev package to get headers like sycl.hpp
-+        [ self.unwrapped.dev ] # TODO: This needs to be from targetPackages once the package gets cross support
-+        # OpenCL and such need to be passed through
-+        ++ self.unwrapped.propagatedBuildInputs;
-+    };
- 
-     clang-tools-wrapper = callPackage ./clang-tools.nix {
-       inherit (self) unwrapped wrapper;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513450`
+Commit: `65bc0f80d00e4c6f3870b12df80b9e61a15594e5`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+
+  :white_check_mark: 35 packages built:
+
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- mujoco
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.mujoco-mjx.dist
+- python313Packages.mujoco.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
+- python314Packages.dm-control
+- python314Packages.dm-control.dist
+- python314Packages.mujoco
+- python314Packages.mujoco-mjx
+- python314Packages.mujoco-mjx.dist
+- python314Packages.mujoco.dist
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+
+  :white_check_mark: 35 packages built:
+
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- mujoco
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.dm-control
+- python313Packages.dm-control.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.mujoco-mjx.dist
+- python313Packages.mujoco.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
+- python314Packages.dm-control
+- python314Packages.dm-control.dist
+- python314Packages.mujoco
+- python314Packages.mujoco-mjx
+- python314Packages.mujoco-mjx.dist
+- python314Packages.mujoco.dist
