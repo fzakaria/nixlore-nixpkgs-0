@@ -1,58 +1,74 @@
-From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] uutils-coreutils: fix static build
-Date: Sat, 25 Apr 2026 06:34:30 +0000
-Message-ID: <513287.patch.92d46e9b3453@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] uutils-coreutils: 0.7.0 -> 0.8.0
+Date: Sat, 25 Apr 2026 06:34:31 +0000
+Message-ID: <513287.patch.e2b6c84c838f@nixpkgs.nixlore.dev>
 In-Reply-To: <513287@nixpkgs.nixlore.dev>
 References: <513287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513287/commits/92d46e9b3453e913fb8a515fc82dd7af6be614e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513287/commits/e2b6c84c838feb2955fd153761f17bd53d52deca
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build for pkgsStatic.uutils-coreutils
+Diff: https://github.com/uutils/coreutils/compare/0.7.0...0.8.0
 
-(cherry picked from commit a2931470e81ee727dc1619f9e90b2aa2c8c42780)
+Changelog: https://github.com/uutils/coreutils/releases/tag/0.8.0
+(cherry picked from commit 599f2b281727e5298268f78f1eb1743add9c723f)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/by-name/uu/uutils-coreutils/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/uu/uutils-coreutils/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
-index 7607392d8396..aeffe3af3baa 100644
+index aeffe3af3baa..f9d47ba0d558 100644
 --- a/pkgs/by-name/uu/uutils-coreutils/package.nix
 +++ b/pkgs/by-name/uu/uutils-coreutils/package.nix
-@@ -49,13 +49,13 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
+@@ -21,13 +21,13 @@ assert selinuxSupport -> lib.meta.availableOn stdenv.hostPlatform libselinux;
  
-   nativeBuildInputs = [
-+    cargo
-     rustPlatform.bindgenHook
-     rustPlatform.cargoSetupHook
-     python3Packages.sphinx
-   ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "uutils-coreutils";
+-  version = "0.7.0";
++  version = "0.8.0";
  
-   makeFlags = [
--    "CARGO=${lib.getExe cargo}"
-     "PREFIX=${placeholder "out"}"
-     "PROFILE=release"
-     "SELINUX_ENABLED=${if selinuxSupport then "1" else "0"}"
-@@ -75,11 +75,15 @@ stdenv.mkDerivation (finalAttrs: {
-         ])
-       )
+   src = fetchFromGitHub {
+     owner = "uutils";
+     repo = "coreutils";
+     tag = finalAttrs.version;
+-    hash = "sha256-mS1KjnMUQzRqsmy1GCLDlDh2kOSfPhc59RnR9abqtu4=";
++    hash = "sha256-nH0WtsVP1uwPvimpGnmWx5v0VButIFJu9K5wXsiC4cA=";
+   };
+ 
+   # error: linker `aarch64-linux-gnu-gcc` not found
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname src version;
+-    hash = "sha256-jNFZEafyW0DGpG0tPiI3lzANBiAXYxoOnTsKoGjeOK0=";
++    hash = "sha256-FMTzMgXcAg9dk7dfYG7lTOHYJxN3YHjf0R96LS7W3FI=";
+   };
+ 
+   buildInputs =
+@@ -77,14 +77,18 @@ stdenv.mkDerivation (finalAttrs: {
      }"
-+    "SKIP_UTILS=${lib.optionalString stdenv.hostPlatform.isStatic "stdbuf"}"
+     "SKIP_UTILS=${lib.optionalString stdenv.hostPlatform.isStatic "stdbuf"}"
    ]
-   ++ lib.optionals (prefix != null) [ "PROG_PREFIX=${prefix}" ]
-   ++ lib.optionals buildMulticallBinary [ "MULTICALL=y" ];
+-  ++ lib.optionals (prefix != null) [ "PROG_PREFIX=${prefix}" ]
+-  ++ lib.optionals buildMulticallBinary [ "MULTICALL=y" ];
++  ++ lib.optionals (prefix != null) [
++    "PROG_PREFIX=${prefix}"
++  ]
++  ++ lib.optionals buildMulticallBinary [
++    "MULTICALL=y"
++  ];
  
--  env = lib.optionalAttrs selinuxSupport {
-+  env = {
-+    CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
-+  }
-+  // lib.optionalAttrs selinuxSupport {
-     SELINUX_INCLUDE_DIR = "${libselinux.dev}/include";
+   env = {
+     CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
+   }
+   // lib.optionalAttrs selinuxSupport {
+-    SELINUX_INCLUDE_DIR = "${libselinux.dev}/include";
++    SELINUX_INCLUDE_DIR = "${lib.getInclude libselinux}/include";
      SELINUX_LIB_DIR = lib.makeLibraryPath [
        libselinux
+     ];
