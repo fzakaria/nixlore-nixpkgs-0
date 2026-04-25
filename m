@@ -1,21 +1,15 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 552.0.0 -> 565.0.0
-Date: Sat, 25 Apr 2026 09:05:06 +0000
-Message-ID: <513090.r4175365008@nixpkgs.nixlore.dev>
-In-Reply-To: <513090@nixpkgs.nixlore.dev>
-References: <513090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rune: add versionCheckHook
+Date: Sat, 25 Apr 2026 09:08:35 +0000
+Message-ID: <513147.merged.1777108115@nixpkgs.nixlore.dev>
+In-Reply-To: <513147@nixpkgs.nixlore.dev>
+References: <513147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513090#pullrequestreview-4175365008
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513147
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-I would recommend a routine bump like this to be handled by [`nixpkgs-update`](https://nix-community.github.io/nixpkgs-update/)
-
-Reviewed-by: caniko <caniko@users.noreply.github.com>
+Merged into master as 2b9811b1f60c317b9d9f93a4c56017b73ac96ca0.
