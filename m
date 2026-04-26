@@ -1,44 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-unit: 2.30.0 -> 2.34.0
-Date: Sun, 26 Apr 2026 09:27:58 +0000
-Message-ID: <513347.c4321723106@nixpkgs.nixlore.dev>
-In-Reply-To: <513347@nixpkgs.nixlore.dev>
-References: <513347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: fix btctl noninteractive regression
+Date: Sun, 26 Apr 2026 09:29:45 +0000
+Message-ID: <513361.rc3143276576@nixpkgs.nixlore.dev>
+In-Reply-To: <513361.rc3142906013@nixpkgs.nixlore.dev>
+References: <513361@nixpkgs.nixlore.dev> <513361.rc3142906013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513347#issuecomment-4321723106
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513361#discussion_r3143276576
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bl/bluez/package.nix b/pkgs/by-name/bl/bluez/package.nix
+> @@ -32,10 +32,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      hash = "sha256-IW7P/o4nrIrh8807diCNzEVijRzgQfdMPNRF86oUPSg=";
+> +    })
+> +    # https://github.com/bluez/bluez/issues/1896
+> +    # Remove in the next release
+> +    (fetchpatch2 {
+> +      name = "fix-btctl-noninteractive-regression";
+> +      url = "https://git.kernel.org/pub/scm/bluetooth/bluez.git/patch/?id=b33e923b55e4d0e9d78a83cfcb541fd1f687ef54";
+> +      hash = "sha256-fF57c3bbsO2cbDN/v7gMToW7ZlDRQ/SlRsk1rWhPC7g=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 513347`
-Commit: `76c4e0ba4f9e6ae5d406cd9f0f43a377eeff5329`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nix-unit
-- tests.lib-tests
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nix-unit
-- tests.lib-tests
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- nix-unit
-- tests.lib-tests
+Oh, it was wrong. Strangely, it compiled for me when I added the patch. Thanks for noticing. Also, I don’t think `nix-prefetch-url` matches `fetchpatch`, since `fetchpatch` also normalizes the patch.
