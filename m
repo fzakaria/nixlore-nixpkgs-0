@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.dart-code.flutter: 3.120.0 -> 3.132.0
-Date: Fri, 17 Apr 2026 12:47:44 +0000
-Message-ID: <459028.merged.1776430064@nixpkgs.nixlore.dev>
-In-Reply-To: <459028@nixpkgs.nixlore.dev>
-References: <459028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] writeTextFile: pass destination and make it overridable; restructure with `stdenvNoCC.mkDerivation`
+Date: Sun, 26 Apr 2026 12:27:04 +0000
+Message-ID: <458888.r4176913259@nixpkgs.nixlore.dev>
+In-Reply-To: <458888@nixpkgs.nixlore.dev>
+References: <458888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459028
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458888#pullrequestreview-4176913259
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c59f830ed1572aebc227a16bdcdb28cbb51c221b.
+Changes look good to me, and considering the feature freeze declared in https://github.com/NixOS/nixpkgs/issues/504935, I think it'd be nice to merge this too.
