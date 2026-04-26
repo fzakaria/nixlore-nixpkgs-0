@@ -1,29 +1,30 @@
 From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/35] joplin-cli: fix for Yarn 4.14
-Date: Sun, 26 Apr 2026 17:17:12 +0000
-Message-ID: <513745.patch.3e85b9bd7502@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/35] joplin-desktop: fix for Yarn 4.14
+Date: Sun, 26 Apr 2026 17:17:13 +0000
+Message-ID: <513745.patch.3b80713ea8e7@nixpkgs.nixlore.dev>
 In-Reply-To: <513745@nixpkgs.nixlore.dev>
 References: <513745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/3e85b9bd750249468db4f773f84862246d2e8096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/3b80713ea8e7ee837563b293633433593538b3bc
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jo/joplin-cli/package.nix        | 15 +++++++++--
- .../jo/joplin-cli/yarn-4.14-support.patch     | 26 +++++++++++++++++++
- 2 files changed, 39 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/jo/joplin-cli/yarn-4.14-support.patch
+ pkgs/by-name/jo/joplin-desktop/package.nix    | 13 +++++++++-
+ .../jo/joplin-desktop/release-data.json       |  2 +-
+ .../jo/joplin-desktop/yarn-4.14-support.patch | 26 +++++++++++++++++++
+ 3 files changed, 39 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/jo/joplin-desktop/yarn-4.14-support.patch
 
-diff --git a/pkgs/by-name/jo/joplin-cli/package.nix b/pkgs/by-name/jo/joplin-cli/package.nix
-index 8722e160fb1e..fd2748722c5e 100644
---- a/pkgs/by-name/jo/joplin-cli/package.nix
-+++ b/pkgs/by-name/jo/joplin-cli/package.nix
-@@ -28,11 +28,22 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-NNtdY6ajMfcMWj/AIo+b2nhylBCqyOIwCepYx/ZNCBY=";
+diff --git a/pkgs/by-name/jo/joplin-desktop/package.nix b/pkgs/by-name/jo/joplin-desktop/package.nix
+index c0f31bf541f7..ce1c3589d199 100644
+--- a/pkgs/by-name/jo/joplin-desktop/package.nix
++++ b/pkgs/by-name/jo/joplin-desktop/package.nix
+@@ -47,10 +47,21 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (releaseData) hash;
    };
  
 +  patches = [
@@ -34,24 +35,33 @@ index 8722e160fb1e..fd2748722c5e 100644
 +
    missingHashes = ./missing-hashes.json;
  
-   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
+   offlineCache = yarn-berry.fetchYarnBerryDeps {
 -    inherit (finalAttrs) src missingHashes postPatch;
--    hash = "sha256-EGP/nnz4u6I0efTQu41lgmk0tuHpiavVKHRdiSYdEUs=";
 +    inherit (finalAttrs)
 +      src
 +      missingHashes
 +      patches
 +      postPatch
 +      ;
-+    hash = "sha256-qTDrNoOnlrceIJZ/VGAYnMozQsURbCdtAA4ZV3NQYmc=";
+     hash = releaseData.deps_hash;
    };
  
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/jo/joplin-cli/yarn-4.14-support.patch b/pkgs/by-name/jo/joplin-cli/yarn-4.14-support.patch
+diff --git a/pkgs/by-name/jo/joplin-desktop/release-data.json b/pkgs/by-name/jo/joplin-desktop/release-data.json
+index 31c0c409db70..71f8e781c5b7 100644
+--- a/pkgs/by-name/jo/joplin-desktop/release-data.json
++++ b/pkgs/by-name/jo/joplin-desktop/release-data.json
+@@ -9,5 +9,5 @@
+       "npmDepsHash": "sha256-xZJ0Oir1A6sLe0ztIyBu39Yy3D6sNrVaciOYG0k85l0="
+     }
+   },
+-  "deps_hash": "sha256-iDclcCwzgmKOMxO4ZdmPyTKPoGY24+6gm19E4+pCB50="
++  "deps_hash": "sha256-77uC3QvYzAI6GIBL7uAuf+p6i/M4VptN27NFY/zmeUg="
+ }
+diff --git a/pkgs/by-name/jo/joplin-desktop/yarn-4.14-support.patch b/pkgs/by-name/jo/joplin-desktop/yarn-4.14-support.patch
 new file mode 100644
 index 000000000000..dfcc07f08841
 --- /dev/null
-+++ b/pkgs/by-name/jo/joplin-cli/yarn-4.14-support.patch
++++ b/pkgs/by-name/jo/joplin-desktop/yarn-4.14-support.patch
 @@ -0,0 +1,26 @@
 +diff --git a/.yarnrc.yml b/.yarnrc.yml
 +--- a/.yarnrc.yml
