@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "github-merge-queue" <github-merge-queue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pangolin-cli: {0.6.0 -> 0.6.1, add jackr as maintainer}
-Date: Sun, 26 Apr 2026 05:31:07 +0000
-Message-ID: <513043.merged.1777181467@nixpkgs.nixlore.dev>
-In-Reply-To: <513043@nixpkgs.nixlore.dev>
-References: <513043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicate PR of 2fa77d1
+Date: Sun, 26 Apr 2026 05:31:12 +0000
+Message-ID: <512686.closed.1777181472@nixpkgs.nixlore.dev>
+In-Reply-To: <512686@nixpkgs.nixlore.dev>
+References: <512686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513043
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512686
+X-GitHub-Login: github-merge-queue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fa77d17d7ad998ec98bcff0697eb3d383ed5875.
+Closed without merging.
