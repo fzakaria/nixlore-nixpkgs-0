@@ -1,60 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lupa: build from source
-Date: Sun, 26 Apr 2026 21:20:11 +0000
-Message-ID: <513748.c4323027183@nixpkgs.nixlore.dev>
-In-Reply-To: <513748@nixpkgs.nixlore.dev>
-References: <513748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: fix on darwin aarch64
+Date: Sun, 26 Apr 2026 21:21:10 +0000
+Message-ID: <513735.rc3144183686@nixpkgs.nixlore.dev>
+In-Reply-To: <513735.rc3144156732@nixpkgs.nixlore.dev>
+References: <513735@nixpkgs.nixlore.dev> <513735.rc3144156732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513748#issuecomment-4323027183
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513735#discussion_r3144183686
+X-GitHub-Login: dzmitry-lahoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/unsloth-cli/default.nix b/pkgs/development/python-modules/unsloth-cli/default.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +    "trl"
+> +    "tyro"
+> +    "unsloth-zoo"
+> +    "wheel"
+> +    "xformers"
+> +  ];
+> +
+> +  doCheck = false;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 513748 --package python314Packages.lupa --package python3Packages.lupa`
-Commit: `638f56df21de50a30826ac38cfe01573e170ae61`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.lupa
-- python314Packages.lupa.dist (python314Packages.lupa.dist.dist)
-- python3Packages.lupa
-- python3Packages.lupa.dist (python3Packages.lupa.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.lupa
-- python314Packages.lupa.dist (python314Packages.lupa.dist.dist)
-- python3Packages.lupa
-- python3Packages.lupa.dist (python3Packages.lupa.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.lupa
-- python314Packages.lupa.dist (python314Packages.lupa.dist.dist)
-- python3Packages.lupa
-- python3Packages.lupa.dist (python3Packages.lupa.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.lupa
-- python314Packages.lupa.dist (python314Packages.lupa.dist.dist)
-- python3Packages.lupa
-- python3Packages.lupa.dist (python3Packages.lupa.dist.dist)
+no, there is no version command nor other command show version. adde help command call check.
