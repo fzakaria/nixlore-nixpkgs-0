@@ -1,52 +1,45 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "AngelPone" <AngelPone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] nixos/all-hardware.nix: conditionally enable module aliases removed in linux v7.0
-Date: Sun, 26 Apr 2026 11:48:40 +0000
-Message-ID: <513678.patch.a2061607a477@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] .github: Bump peter-evans/create-pull-request from 8.1.0 to 8.1.1
+Date: Sun, 26 Apr 2026 11:48:41 +0000
+Message-ID: <513678.patch.79c325a5cecf@nixpkgs.nixlore.dev>
 In-Reply-To: <513678@nixpkgs.nixlore.dev>
 References: <513678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/a2061607a477b3f8308404022d996dd6882c6f48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/79c325a5cecf0f3d59dc1c844779cae4e20049bb
 X-GitHub-Login: AngelPone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 612f7343621ec7ee7441d088e5080b43da948030)
----
- nixos/modules/hardware/all-hardware.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 8.1.0 to 8.1.1.
+- [Release notes](https://github.com/peter-evans/create-pull-request/releases)
+- [Commits](https://github.com/peter-evans/create-pull-request/compare/c0f553fe549906ede9cf27b5156039d195d2ece0...5f6978faf089d4d20b00c7766989d076bb2fc7f1)
 
-diff --git a/nixos/modules/hardware/all-hardware.nix b/nixos/modules/hardware/all-hardware.nix
-index 7e67cd7d43fe..b8e364e430d1 100644
---- a/nixos/modules/hardware/all-hardware.nix
-+++ b/nixos/modules/hardware/all-hardware.nix
-@@ -60,7 +60,6 @@ in
-       "pata_oldpiix"
-       "pata_pcmcia"
-       "pata_pdc2027x"
--      "pata_qdi"
-       "pata_rz1000"
-       "pata_serverworks"
-       "pata_sil680"
-@@ -68,7 +67,6 @@ in
-       "pata_sl82c105"
-       "pata_triflex"
-       "pata_via"
--      "pata_winbond"
+---
+updated-dependencies:
+- dependency-name: peter-evans/create-pull-request
+  dependency-version: 8.1.1
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+(cherry picked from commit 3a60da8896da579a1db41bd8adb6094cb270c14f)
+---
+ .github/workflows/teams.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
+index bef56a83bc1c..880e4cafe693 100644
+--- a/.github/workflows/teams.yml
++++ b/.github/workflows/teams.yml
+@@ -64,7 +64,7 @@ jobs:
+           echo "git-string=$name <$email>" >> "$GITHUB_OUTPUT"
  
-       # SCSI support (incomplete).
-       "3w-9xxx"
-@@ -106,7 +104,11 @@ in
-       "vmxnet3"
-       "vsock"
-     ]
--    ++ lib.optional platform.isx86 "vmw_balloon"
-+    ++ lib.optionals (lib.versionOlder config.boot.kernelPackages.kernel.version "7.0") [
-+      "pata_qdi"
-+      "pata_winbond"
-+    ]
-+    ++ lib.optionals platform.isx86 [ "vmw_balloon" ]
-     ++ lib.optionals (pkgs.stdenv.hostPlatform.isi686 || pkgs.stdenv.hostPlatform.isx86_64) [
-       "vmw_vmci"
-       "vmwgfx"
+       - name: Create Pull Request
+-        uses: peter-evans/create-pull-request@c0f553fe549906ede9cf27b5156039d195d2ece0 # v8.1.0
++        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+         with:
+           token: ${{ steps.app-token.outputs.token }}
+           add-paths: maintainers/github-teams.json
