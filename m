@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocis: apply patch to fix broken kopano tarball, migrate to fetcherVersion = 3
-Date: Sun, 26 Apr 2026 13:30:16 +0000
-Message-ID: <513204.c4322134420@nixpkgs.nixlore.dev>
-In-Reply-To: <513204@nixpkgs.nixlore.dev>
-References: <513204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cryptography: 46.0.7 -> 47.0.0
+Date: Sun, 26 Apr 2026 13:30:28 +0000
+Message-ID: <513205.c4322134729@nixpkgs.nixlore.dev>
+In-Reply-To: <513205@nixpkgs.nixlore.dev>
+References: <513205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513204#issuecomment-4322134420
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513205#issuecomment-4322134729
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean it only affects login page and I tested login works, also there is pull request that updates ocis to new version #384343
+No, you're fine! The real question is "how did _I_ not catch this?" :p
