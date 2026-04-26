@@ -1,37 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] opam: 2.4.1 -> 2.5.0
-Date: Sun, 26 Apr 2026 11:48:06 +0000
-Message-ID: <513678.patch.3fbbd1db8a1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] opam-publish: 2.7.0 -> 2.7.1
+Date: Sun, 26 Apr 2026 11:48:07 +0000
+Message-ID: <513678.patch.47a7b2110bbc@nixpkgs.nixlore.dev>
 In-Reply-To: <513678@nixpkgs.nixlore.dev>
 References: <513678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/3fbbd1db8a1cdd732ba22e557cc5044116c9aa67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/47a7b2110bbc3138dbfd4c94ea3ecde035bc436c
 X-GitHub-Login: AngelPone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c6bb2a921caafb4b16585a053871506c4dad76c1)
+(cherry picked from commit e832d8befd2bf56ebfb9850250a3e156c5d0c8ff)
 ---
- pkgs/development/tools/ocaml/opam/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/opam-publish/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/opam/default.nix b/pkgs/development/tools/ocaml/opam/default.nix
-index 4198995392f7..1ac4ffa3db94 100644
---- a/pkgs/development/tools/ocaml/opam/default.nix
-+++ b/pkgs/development/tools/ocaml/opam/default.nix
-@@ -15,11 +15,11 @@ assert lib.versionAtLeast ocaml.version "4.08.0";
+diff --git a/pkgs/by-name/op/opam-publish/package.nix b/pkgs/by-name/op/opam-publish/package.nix
+index c078dbfba640..fc68b05728ff 100644
+--- a/pkgs/by-name/op/opam-publish/package.nix
++++ b/pkgs/by-name/op/opam-publish/package.nix
+@@ -17,15 +17,15 @@ let
+     ;
+ in
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opam";
--  version = "2.4.1";
-+  version = "2.5.0";
+-buildDunePackage rec {
++buildDunePackage (finalAttrs: {
+   pname = "opam-publish";
+-  version = "2.7.0";
++  version = "2.7.1";
  
-   src = fetchurl {
-     url = "https://github.com/ocaml/opam/releases/download/${finalAttrs.version}/opam-full-${finalAttrs.version}.tar.gz";
--    hash = "sha256-xNBTApeTxxTk5zQLEVdCjA+QeDWF+xfzUVgkemQEZ9k=";
-+    hash = "sha256-JfuY+WLEInwSYeFCr8aKQWd45ugZYAvV7j7EoYrh4jg=";
+   src = fetchFromGitHub {
+     owner = "ocaml-opam";
+     repo = "opam-publish";
+-    rev = version;
+-    hash = "sha256-Li7Js8mrxOrRNNuu8z4X+VXbuECfk7Gsgpy4d6R3RwU=";
++    tag = finalAttrs.version;
++    hash = "sha256-yaFkR+MxkN6/skXx9euKVjTGXk9DraxDj+/2XQuHK4I=";
    };
  
-   strictDeps = true;
+   buildInputs = [
+@@ -48,4 +48,4 @@ buildDunePackage rec {
+     ];
+     maintainers = with lib.maintainers; [ niols ];
+   };
+-}
++})
