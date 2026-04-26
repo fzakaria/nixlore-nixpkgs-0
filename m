@@ -1,44 +1,31 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aseprite: 1.3.17 -> 1.3.17.2
-Date: Sun, 26 Apr 2026 23:22:39 +0000
-Message-ID: <513812.c4323290635@nixpkgs.nixlore.dev>
-In-Reply-To: <513812@nixpkgs.nixlore.dev>
-References: <513812@nixpkgs.nixlore.dev>
+Subject: Set `meta.generated` for packages that are managed by scripts
+Date: Sun, 26 Apr 2026 23:24:56 +0000
+Message-ID: <513818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513812#issuecomment-4323290635
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513818
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This could be useful to filter-out all the generated packages from treewide scripts.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 513812`
-Commit: [`315bea7d20663bc243283d0be0bfc42b08b719ab`](https://github.com/NixOS/nixpkgs/commit/315bea7d20663bc243283d0be0bfc42b08b719ab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/315bea7d20663bc243283d0be0bfc42b08b719ab..pull/513812/head))
-Merge: [`c68a40740bd8169d8a171ebd01c5d4a319e146fe`](https://github.com/NixOS/nixpkgs/commit/c68a40740bd8169d8a171ebd01c5d4a319e146fe)
-
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/24969346934
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aseprite
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aseprite
+- List based on https://github.com/NixOS/nixpkgs/issues/484418:
+  - `rPackages`
+  - `haskellPackages`
+  - `emacsPackages.{melpa,elpaDevel,nongnu,nongnuDevel}Packages`
+  - `sbclPackages`
+  - `texlive` (mostly)
+  - `typstPackages`
+  - `vimPlugins`
+  - `gnome{38,4{0,1,2,3,4,5,6,7,8,9}}Extensions`
+  - `chickenPackages.chickenEggs`
+  - `rubyPackages`
+  - `akkuPackages`
+  - `vimPlugins.nvim-treesitter-legacy-parsers`
+  - `vimPlugins.nvim-treesitter-parsers`
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- aseprite
+GitHub: https://github.com/NixOS/nixpkgs/issues/513818
