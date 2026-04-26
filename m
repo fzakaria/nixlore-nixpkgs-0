@@ -1,51 +1,62 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] writeTextFile: restructure with lib.extendMkDerivation
-Date: Sun, 26 Apr 2026 14:38:47 +0000
-Message-ID: <513709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] writeTextFile: restructure with lib.extendMkDerivation
+Date: Sun, 26 Apr 2026 14:38:48 +0000
+Message-ID: <513709.patch.c1c905f3649f@nixpkgs.nixlore.dev>
+In-Reply-To: <513709@nixpkgs.nixlore.dev>
+References: <513709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513709/commits/c1c905f3649f4a77d82d83d6a5dc770dea7f2195
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Restructure trivial build helper `writeTextFile` with `lib.extendMkDerivation` with no rebuilds and minimal diff.
-
-All the rebuilding changes were in PR #458888
-- #458888
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513709
-base-commit: 6eff9b3f3687e2216a50b1f1921dd874c7140590
+ .../trivial-builders/default.nix              | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index 5115ed60569c..d916d6c28322 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -98,6 +98,15 @@ rec {
+   # Docs in doc/build-helpers/trivial-build-helpers.chapter.md
+   # See https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-writeTextFile
+   writeTextFile =
++    lib.extendMkDerivation {
++      constructDrv = stdenvNoCC.mkDerivation;
++
++      excludeDrvArgNames = [
++        "derivationArgs"
++      ];
++
++      extendDrvArgs =
++        finalAttrs:
+     {
+       name,
+       text,
+@@ -111,9 +120,6 @@ rec {
+       derivationArgs ? { },
+       pos ? builtins.unsafeGetAttrPos "name" args,
+     }@args:
+-
+-    stdenvNoCC.mkDerivation (
+-      finalAttrs:
+       {
+         inherit
+           pos
+@@ -167,8 +173,11 @@ rec {
+         "passAsFile"
+         "meta"
+         "passthru"
+-      ]
+-    );
++      ];
++
++      # `writeTextFile`'s set pattern doesn't have ellipses.
++      inheritFunctionArgs = false;
++    };
+ 
+   # See doc/build-helpers/trivial-build-helpers.chapter.md
+   # or https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-text-writing
