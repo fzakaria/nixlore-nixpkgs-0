@@ -1,99 +1,71 @@
 From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/35] learn6502: fix for Yarn 4.14
-Date: Sun, 26 Apr 2026 17:17:00 +0000
-Message-ID: <513745.patch.81f3f9a88024@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/35] outline: fix for Yarn 4.14
+Date: Sun, 26 Apr 2026 17:17:01 +0000
+Message-ID: <513745.patch.6d9c6c463fa0@nixpkgs.nixlore.dev>
 In-Reply-To: <513745@nixpkgs.nixlore.dev>
 References: <513745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/81f3f9a88024c504cc387efbc3dda4795f1b145d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/6d9c6c463fa0d32e81fe12ec832abdea87ec3177
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../le/learn6502/get-yarn-from-path.patch     | 15 ++++++++++++
- pkgs/by-name/le/learn6502/package.nix         | 13 +++++++++--
- .../le/learn6502/yarn-4.14-support.patch      | 23 +++++++++++++++++++
- 3 files changed, 49 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/le/learn6502/get-yarn-from-path.patch
- create mode 100644 pkgs/by-name/le/learn6502/yarn-4.14-support.patch
+ pkgs/by-name/ou/outline/package.nix           | 10 +++++++--
+ .../ou/outline/yarn-4.14-support.patch        | 22 +++++++++++++++++++
+ 2 files changed, 30 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/ou/outline/yarn-4.14-support.patch
 
-diff --git a/pkgs/by-name/le/learn6502/get-yarn-from-path.patch b/pkgs/by-name/le/learn6502/get-yarn-from-path.patch
-new file mode 100644
-index 000000000000..fc3b821897e0
---- /dev/null
-+++ b/pkgs/by-name/le/learn6502/get-yarn-from-path.patch
-@@ -0,0 +1,15 @@
-+diff --git a/packages/app-gnome/meson.build b/packages/app-gnome/meson.build
-+--- a/packages/app-gnome/meson.build
-++++ b/packages/app-gnome/meson.build
-+@@ -3,10 +3,7 @@ gnome = import('gnome')
-+ dependency('gjs-1.0', version: '>= 1.80.2')
-+ gjs_console = find_program('gjs-console', required: true)
-+ 
-+-# TODO: Autodetect yarn version
-+-yarn_path = meson.project_source_root() / '.yarn' / 'releases' / 'yarn-4.12.0.cjs'
-+-node = find_program('node')
-+-yarn = [node, yarn_path]
-++yarn = find_program('yarn', required: true)
-+ 
-+ 
-+ yarn_args = ['--cwd', meson.project_source_root()]
-diff --git a/pkgs/by-name/le/learn6502/package.nix b/pkgs/by-name/le/learn6502/package.nix
-index da3a2e1b58bd..38022f842a09 100644
---- a/pkgs/by-name/le/learn6502/package.nix
-+++ b/pkgs/by-name/le/learn6502/package.nix
-@@ -33,15 +33,24 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-MR4QslG1DnnYLLn7esXGit0HG1cW37ECUE2hgOegudw=";
+diff --git a/pkgs/by-name/ou/outline/package.nix b/pkgs/by-name/ou/outline/package.nix
+index 592ec0065733..b7889be1b65b 100644
+--- a/pkgs/by-name/ou/outline/package.nix
++++ b/pkgs/by-name/ou/outline/package.nix
+@@ -20,6 +20,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-LHU3OQglvxLVemDKoDxeI7cGyuSnIUYoPV3aj/LR9XA=";
    };
  
 +  patches = [
-+    ./get-yarn-from-path.patch
-+
 +    # Remove after upstream updates to Yarn 4.14
-+    # https://github.com/JumpLink/Learn6502/blob/main/package.json#L36
++    # https://github.com/outline/outline/blob/main/package.json#L398
 +    ./yarn-4.14-support.patch
 +  ];
 +
    missingHashes = ./missing-hashes.json;
  
-   offlineCache = yarn-berry.fetchYarnBerryDeps {
+   nativeBuildInputs = [
+@@ -29,8 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
 -    inherit (finalAttrs) src missingHashes;
--    hash = "sha256-y1Xyb2ipUx9gcfnub6gjABBSjBXQmSp6Kim0ZtUso38=";
+-    hash = "sha256-j1MGkIJGjXsoT9aOADRtdywRNI2k5hKeD3O20iUh0sA=";
 +    inherit (finalAttrs) src missingHashes patches;
-+    hash = "sha256-sxlKw7txvFs9dI76dTf/Ap/2ADNH74q6rGS5ly65ILo=";
++    hash = "sha256-yMHpM/1hQ/86MItCu8SP82CgF/ED97l6lVHF+Cf8h+U=";
    };
  
-   nativeBuildInputs = [
-     nodejs
-+    yarn-berry
-     yarn-berry.yarnBerryConfigHook
-     meson
-     ninja
-diff --git a/pkgs/by-name/le/learn6502/yarn-4.14-support.patch b/pkgs/by-name/le/learn6502/yarn-4.14-support.patch
+   buildPhase = ''
+diff --git a/pkgs/by-name/ou/outline/yarn-4.14-support.patch b/pkgs/by-name/ou/outline/yarn-4.14-support.patch
 new file mode 100644
-index 000000000000..abe15dc87282
+index 000000000000..6c50d24297b0
 --- /dev/null
-+++ b/pkgs/by-name/le/learn6502/yarn-4.14-support.patch
-@@ -0,0 +1,23 @@
-+diff --git a/.yarnrc.yml b/.yarnrc.yml
++++ b/pkgs/by-name/ou/outline/yarn-4.14-support.patch
+@@ -0,0 +1,22 @@
 +--- a/.yarnrc.yml
 ++++ b/.yarnrc.yml
-+@@ -7,4 +7,7 @@ supportedArchitectures:
-+     - x64
-+     - arm64
-+ 
-+-yarnPath: .yarn/releases/yarn-4.12.0.cjs
++@@ -12,3 +12,8 @@ npmPreapprovedPackages:
++ npmAuditIgnoreAdvisories:
++   - "1113517" # GHSA-mw96-cpmx-2vgc rollup <2.80.0 path traversal (workbox-build, build-time)
++   - "1113686" # GHSA-5c6j-r48x-rmvq serialize-javascript RCE (@rollup/plugin-terser, build-time)
+++
 ++approvedGitRepositories:
 ++  - "**"
 ++
 ++enableScripts: true
-+diff --git a/yarn.lock b/yarn.lock
 +--- a/yarn.lock
 ++++ b/yarn.lock
-+@@ -2,6 +2,6 @@
++@@ -2,7 +2,7 @@
 + # Manual changes might be lost - proceed with caution!
 + 
 + __metadata:
@@ -101,3 +73,4 @@ index 000000000000..abe15dc87282
 ++  version: 9
 +   cacheKey: 10c0
 + 
++ "@antfu/install-pkg@npm:^1.1.0":
