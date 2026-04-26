@@ -1,33 +1,15 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "AngelPone" <AngelPone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] luanti: add knownVulnerabilities affecting versions >= 5.0.0 < 5.15.2
-Date: Sun, 26 Apr 2026 11:48:00 +0000
-Message-ID: <513678.patch.c0e1ef86a3c0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_050/100]_[25.11]_luanti:_add_knownVulnerabilities_affect?= =?utf-8?q?ing_versions_>=3D_5.0.0_=E2=80=A6?=
+Date: Sun, 26 Apr 2026 11:48:01 +0000
+Message-ID: <513678.patch.1466777074fb@nixpkgs.nixlore.dev>
 In-Reply-To: <513678@nixpkgs.nixlore.dev>
 References: <513678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/c0e1ef86a3c02429afdc41dc8e5a420a4f159a6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/1466777074fb5ffc8e6624530a4c168602aee4cd
 X-GitHub-Login: AngelPone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not-cherry-picked-because: Fixed in master with #510495 d44d5d525247db33d2a8cd744f5360913709db46
----
- pkgs/by-name/lu/luanti/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/lu/luanti/package.nix b/pkgs/by-name/lu/luanti/package.nix
-index 2d162b616316..9d55465d4142 100644
---- a/pkgs/by-name/lu/luanti/package.nix
-+++ b/pkgs/by-name/lu/luanti/package.nix
-@@ -155,5 +155,9 @@ stdenv.mkDerivation (finalAttrs: {
-       jk
-     ];
-     mainProgram = if buildClient then "luanti" else "luantiserver";
-+    knownVulnerabilities = [
-+      "GHSA-22c4-238c-m5j4: HTTP API and insecure environment access control bypass"
-+      "GHSA-g596-mf82-w8c3: Mod security sandbox escape"
-+    ];
-   };
- })
+[nixlore: commit 1466777074fb5ffc8e6624530a4c168602aee4cd is a merge and has no patch of its own.]
