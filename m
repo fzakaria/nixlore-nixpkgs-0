@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.imap-tools: 1.12.0 -> 1.12.1
-Date: Sun, 26 Apr 2026 16:54:10 +0000
-Message-ID: <513739.patch.e3aedf557275@nixpkgs.nixlore.dev>
-In-Reply-To: <513739@nixpkgs.nixlore.dev>
-References: <513739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psi-plus: migrate to qt6, drop 'webkit' chat backend
+Date: Sun, 26 Apr 2026 16:54:59 +0000
+Message-ID: <513724.rc3143818984@nixpkgs.nixlore.dev>
+In-Reply-To: <513724.patch.35904c4c42c9@nixpkgs.nixlore.dev>
+References: <513724@nixpkgs.nixlore.dev> <513724.patch.35904c4c42c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513739/commits/e3aedf557275e4b4f292bc8332caacb7607e7673
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513724#discussion_r3143818984
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/imap-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+> @@ -59,6 +62,7 @@ stdenv.mkDerivation rec {
+>      "-DCHAT_TYPE=${chatType}"
+>      "-DENABLE_PLUGINS=${if enablePlugins then "ON" else "OFF"}"
+>      "-DBUILD_PSIMEDIA=${if enablePsiMedia then "ON" else "OFF"}"
+> +    "-DQT_DEFAULT_MAJOR_VERSION=6"
 
-diff --git a/pkgs/development/python-modules/imap-tools/default.nix b/pkgs/development/python-modules/imap-tools/default.nix
-index 93277ee7733b..3e49ffcad2c7 100644
---- a/pkgs/development/python-modules/imap-tools/default.nix
-+++ b/pkgs/development/python-modules/imap-tools/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "imap-tools";
--  version = "1.12.0";
-+  version = "1.12.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ikvk";
-     repo = "imap_tools";
-     tag = "v${version}";
--    hash = "sha256-EUAt1M9ez5T/y02xHbyl/U/dkBHri92C6hTxY8iCplc=";
-+    hash = "sha256-VNH3aUqIa7hSJr6A7SJUSad1JkKD1D0QZ3WKQuOQoeE=";
-   };
- 
-   build-system = [ setuptools ];
+`"-DUSE_QT6=ON"` seems to be the upstream-intended toggle here: https://github.com/psi-plus/psi-plus-snapshots/blob/1d9726a857a4392c611e161087792fcba3b8e1a5/CMakeLists.txt#L71
