@@ -1,67 +1,69 @@
 From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/35] element-call: fix for Yarn 4.14
-Date: Sun, 26 Apr 2026 17:17:09 +0000
-Message-ID: <513745.patch.b321ab9f6767@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/35] grafana: fix for Yarn 4.14
+Date: Sun, 26 Apr 2026 17:17:10 +0000
+Message-ID: <513745.patch.e28d4b75e9b5@nixpkgs.nixlore.dev>
 In-Reply-To: <513745@nixpkgs.nixlore.dev>
 References: <513745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/b321ab9f6767aa494c7ee81ea32cb062eca9ccf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/e28d4b75e9b5368dfac682b69e2358a968803f77
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/el/element-call/package.nix      | 10 +++++++--
- .../el/element-call/yarn-4.14-support.patch   | 21 +++++++++++++++++++
- 2 files changed, 29 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/el/element-call/yarn-4.14-support.patch
+ pkgs/by-name/gr/grafana/package.nix           | 10 ++++++--
+ .../gr/grafana/yarn-4.14-support.patch        | 23 +++++++++++++++++++
+ 2 files changed, 31 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/gr/grafana/yarn-4.14-support.patch
 
-diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
-index f5604b92bba8..be6a7c822c9d 100644
---- a/pkgs/by-name/el/element-call/package.nix
-+++ b/pkgs/by-name/el/element-call/package.nix
-@@ -21,6 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-/5RkZNf/ErSxNwW0ZfPwF52k3fZzAQAFMmbJ9xM7f74=";
+diff --git a/pkgs/by-name/gr/grafana/package.nix b/pkgs/by-name/gr/grafana/package.nix
+index c44a93d6695d..23e9ba8915b8 100644
+--- a/pkgs/by-name/gr/grafana/package.nix
++++ b/pkgs/by-name/gr/grafana/package.nix
+@@ -36,6 +36,12 @@ buildGoModule (finalAttrs: {
+     hash = "sha256-fGRvCDIOQcF743SimatyNmX0gZtO0tvgEAFuk38rl88=";
    };
  
 +  patches = [
-+    # Remove after updating since project has moved to pnpm
-+    # https://github.com/element-hq/element-call/blob/v0.19.2/package.json#L159
++    # Remove after upstream updates to Yarn 4.14
++    # https://github.com/grafana/grafana/blob/main/package.json#L483
 +    ./yarn-4.14-support.patch
 +  ];
 +
-   matrixJsSdkRevision = "6e3efef0c5f660df47cf00874927dec1c75cc3cf";
-   matrixJsSdkOfflineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.offlineCache}/checkouts/${finalAttrs.matrixJsSdkRevision}/yarn.lock";
-@@ -47,8 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
+   # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
+   env = {
+     CYPRESS_INSTALL_BINARY = 0;
+@@ -48,8 +54,8 @@ buildGoModule (finalAttrs: {
    missingHashes = ./missing-hashes.json;
-   offlineCache = yarn-berry.fetchYarnBerryDeps {
+   # Since this is not a dependency attribute the buildPackages has to be specified.
+   offlineCache = buildPackages.yarn-berry_4-fetcher.fetchYarnBerryDeps {
 -    inherit (finalAttrs) src missingHashes;
--    hash = "sha256-Ose2PlsNHlCllynl+aIx/nToqtsqs7f43znOTLm2WEE=";
+-    hash = "sha256-5aInVAn9UMGp8U+LEIR1D19RI9vKVrNpt5Frbr1sBJs=";
 +    inherit (finalAttrs) src missingHashes patches;
-+    hash = "sha256-2P4kwccT2WP2SlJJ1biZCRU8O+Y43sGJmfRTUujklUg=";
++    hash = "sha256-l+X7vgU+wuuq+Usdp0ffY1SpT70QlmdsjrHnyyJufjw=";
    };
  
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/el/element-call/yarn-4.14-support.patch b/pkgs/by-name/el/element-call/yarn-4.14-support.patch
+   disallowedRequisites = [ finalAttrs.offlineCache ];
+diff --git a/pkgs/by-name/gr/grafana/yarn-4.14-support.patch b/pkgs/by-name/gr/grafana/yarn-4.14-support.patch
 new file mode 100644
-index 000000000000..bb64eb874448
+index 000000000000..6d3be05a1c1e
 --- /dev/null
-+++ b/pkgs/by-name/el/element-call/yarn-4.14-support.patch
-@@ -0,0 +1,21 @@
++++ b/pkgs/by-name/gr/grafana/yarn-4.14-support.patch
+@@ -0,0 +1,23 @@
 +diff --git a/.yarnrc.yml b/.yarnrc.yml
 +--- a/.yarnrc.yml
 ++++ b/.yarnrc.yml
-+@@ -1,3 +1,6 @@
-+ nodeLinker: node-modules
-+ plugins:
-+   - .yarn/plugins/linker.cjs
++@@ -25,6 +25,7 @@ plugins:
++     path: .yarn/plugins/@yarnpkg/plugin-licenses.cjs
++     spec: "https://raw.githubusercontent.com/mhassan1/yarn-plugin-licenses/v0.15.0/bundles/@yarnpkg/plugin-licenses.js"
++ 
++-yarnPath: .yarn/releases/yarn-4.11.0.cjs
 ++approvedGitRepositories:
 ++  - "**"
-++enableScripts: true
++ 
++ enableScripts: false
 +diff --git a/yarn.lock b/yarn.lock
 +--- a/yarn.lock
 ++++ b/yarn.lock
@@ -71,5 +73,5 @@ index 000000000000..bb64eb874448
 + __metadata:
 +-  version: 8
 ++  version: 9
-+   cacheKey: 10c0
++   cacheKey: 10
 + 
