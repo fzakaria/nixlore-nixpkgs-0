@@ -1,51 +1,36 @@
-From: "ventu06" <ventu06@users.noreply.github.com>
+From: "ventu06" <ventu06g@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] screenie: init at 20120406
-Date: Sun, 26 Apr 2026 20:42:46 +0000
-Message-ID: <513781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ventu06
+Date: Sun, 26 Apr 2026 20:42:47 +0000
+Message-ID: <513781.patch.8046089854ab@nixpkgs.nixlore.dev>
+In-Reply-To: <513781@nixpkgs.nixlore.dev>
+References: <513781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513781/commits/8046089854ab516b195eec59d2a138f8d83558e1
 X-GitHub-Login: ventu06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-screenie is a small and lightweight screen(1) wrapper designed to simplify session selection on a system with multiple screen sessions. screenie provides simple interactive menu to select the existing screen session or to create a new one.
-
-The [source code](https://sourceforge.net/projects/screenie/) is currently hosted on SourceForge and it consists on a simple perl program and a manpage.
-The package is already present in others distributions repository, such as [Debian](https://packages.debian.org/forky/source/screenie) and [Fedora](https://packages.fedoraproject.org/pkgs/screenie/).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513781
-base-commit: d5a81777eaf58f0503cc8e52c65631c5f834588c
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ab3230b9685a..fd237ee1cb0d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28680,6 +28680,13 @@
+     githubId = 24815061;
+     name = "Kevin De Baerdemaeker";
+   };
++  ventu06 = {
++    name = "Eduardo Venturini";
++    email = "ventu06g@gmail.com";
++    github = "ventu06";
++    githubId = 35201396;
++    keys = [ { fingerprint = "65E8 A0BF 95E0 044E 952C  8D8C 0C22 EDEC CE5B 24CE"; } ];
++  };
+   veprbl = {
+     email = "veprbl@gmail.com";
+     github = "veprbl";
