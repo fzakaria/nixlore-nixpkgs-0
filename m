@@ -1,21 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vimPluginsUpdater: generate plugin licenses
-Date: Sun, 26 Apr 2026 18:09:59 +0000
-Message-ID: <513747.c4322667273@nixpkgs.nixlore.dev>
-In-Reply-To: <513747@nixpkgs.nixlore.dev>
-References: <513747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lilypond: 2.24.4 -> 2.26.0
+Date: Sun, 26 Apr 2026 18:13:32 +0000
+Message-ID: <513713.c4322674588@nixpkgs.nixlore.dev>
+In-Reply-To: <513713@nixpkgs.nixlore.dev>
+References: <513713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513747#issuecomment-4322667273
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513713#issuecomment-4322674588
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok i'm legitimately shocked by the fact you managed to extract the context out of the absolute mess of messages that was the voice-chat-scratch
-
-I was just confused by the ping and then scrolled around reading context about what was being talked about lol 
-
->How do you plan to handle stuff like [tpope/vim-flagship](https://github.com/tpope/vim-flagship?rgh-link-date=2026-04-26T17%3A58%3A07Z) ? The license is briefly mentioned in the README.md to be the same as vim
-
-I found a bunch others that handle their licensing this way... just spot checking more plugins and will update our overrides in a bit.
+Thanks for the contribution! Since this is a huge one from the upstream side, I'd like a couple of days to review before approving.
