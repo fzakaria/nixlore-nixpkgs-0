@@ -1,30 +1,22 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kmscon: 9.3.4 -> 9.3.5, nixos/kmscon: spawn kmscon on tty1 only if the display manager is disabled
-Date: Sun, 26 Apr 2026 11:12:44 +0000
-Message-ID: <513042.c4321889845@nixpkgs.nixlore.dev>
-In-Reply-To: <513042@nixpkgs.nixlore.dev>
-References: <513042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups: 2.4.16 -> 2.4.18
+Date: Sun, 26 Apr 2026 11:43:32 +0000
+Message-ID: <512919.rc3143421240@nixpkgs.nixlore.dev>
+In-Reply-To: <512919.patch.ec577f7f6289@nixpkgs.nixlore.dev>
+References: <512919@nixpkgs.nixlore.dev> <512919.patch.ec577f7f6289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513042#issuecomment-4321889845
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512919#discussion_r3143421240
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
+> @@ -21,15 +21,16 @@
+>    libpaper ? null,
+>    coreutils,
+>    nixosTests,
+> +  fetchpatch2,
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 513042 -p nixosTests.kmscon`
-Commit: [`192343cd24bdd5edb86a9a7df81c037ad04753b1`](https://github.com/NixOS/nixpkgs/commit/192343cd24bdd5edb86a9a7df81c037ad04753b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/192343cd24bdd5edb86a9a7df81c037ad04753b1..pull/513042/head))
-Merge: [`5757b7d0355af3b77ab9f0ac657ff9be71f03b02`](https://github.com/NixOS/nixpkgs/commit/5757b7d0355af3b77ab9f0ac657ff9be71f03b02)
-
-Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/24955143663
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.kmscon
+This isn't used
