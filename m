@@ -1,46 +1,46 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libre-baskerville: use installFonts
-Date: Sun, 26 Apr 2026 04:31:16 +0000
-Message-ID: <513584.patch.2da528753ce2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libre-baskerville: move to finalAttrs
+Date: Sun, 26 Apr 2026 04:31:17 +0000
+Message-ID: <513584.patch.c5eafc824dd4@nixpkgs.nixlore.dev>
 In-Reply-To: <513584@nixpkgs.nixlore.dev>
 References: <513584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513584/commits/2da528753ce28680de7d9b16ac46b1730154b2e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513584/commits/c5eafc824dd418995b5e9457ab6f1bf8bb9181d3
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libre-baskerville/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/by-name/li/libre-baskerville/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/li/libre-baskerville/package.nix b/pkgs/by-name/li/libre-baskerville/package.nix
-index c4ac0287c394..cbb81e4722ad 100644
+index cbb81e4722ad..fbbdbea1d3b5 100644
 --- a/pkgs/by-name/li/libre-baskerville/package.nix
 +++ b/pkgs/by-name/li/libre-baskerville/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  installFonts,
+@@ -5,7 +5,7 @@
+   installFonts,
  }:
  
- stdenvNoCC.mkDerivation rec {
-@@ -15,13 +16,10 @@ stdenvNoCC.mkDerivation rec {
-     hash = "sha256-1EXi1hxFpc7pFsLbEj1xs9LqjeIf3XBol/8HdKNROUU=";
-   };
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "libre-baskerville";
+   version = "1.000";
  
--  installPhase = ''
--    runHook preInstall
-+  nativeBuildInputs = [ installFonts ];
+@@ -19,7 +19,7 @@ stdenvNoCC.mkDerivation rec {
+   nativeBuildInputs = [ installFonts ];
  
--    install -m444 -Dt $out/share/fonts/truetype *.ttf
-+  postInstall = ''
-     install -m444 -Dt $out/share/doc/${pname}-${version} README.md FONTLOG.txt
--
--    runHook postInstall
+   postInstall = ''
+-    install -m444 -Dt $out/share/doc/${pname}-${version} README.md FONTLOG.txt
++    install -m444 -Dt $out/share/doc/${finalAttrs.pname}-${finalAttrs.version} README.md FONTLOG.txt
    '';
  
    meta = {
+@@ -35,4 +35,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
