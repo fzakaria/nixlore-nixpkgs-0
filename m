@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buku: fix 5.1.1 with `withServer = true`
-Date: Sun, 26 Apr 2026 07:06:46 +0000
-Message-ID: <513537.c4321486449@nixpkgs.nixlore.dev>
-In-Reply-To: <513537@nixpkgs.nixlore.dev>
-References: <513537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: remove xcbuild build time dependency, part 2
+Date: Sun, 26 Apr 2026 07:06:48 +0000
+Message-ID: <513342.r4176645784@nixpkgs.nixlore.dev>
+In-Reply-To: <513342@nixpkgs.nixlore.dev>
+References: <513342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513537#issuecomment-4321486449
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513342#pullrequestreview-4176645784
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Numpy changes look good I guess, but the commit message prefix being `python312Packages.` seems wrong to me - should be `python31{3,4}Packages.` nowadays, or simply `python3.pkgs.` is OK too.
