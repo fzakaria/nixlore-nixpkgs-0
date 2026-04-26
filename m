@@ -1,50 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jemalloc: fix src hash after 5.3.1 re-tag
-Date: Sun, 26 Apr 2026 08:34:09 +0000
-Message-ID: <513629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jemalloc: fix src hash after 5.3.1 re-tag
+Date: Sun, 26 Apr 2026 08:34:10 +0000
+Message-ID: <513629.patch.7cbfe3026975@nixpkgs.nixlore.dev>
+In-Reply-To: <513629@nixpkgs.nixlore.dev>
+References: <513629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513629/commits/7cbfe3026975549a5f27ce370474ec17c24aba1d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original tarball is not in my store anymore, so I was unable to find out what changed.
-
-cc #509774
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The original tarball is not in my store anymore, so I was unable to find
+out what changed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513629
-base-commit: b17737e3bc742ee44f50855e0689867078309108
+ pkgs/by-name/je/jemalloc/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/je/jemalloc/package.nix b/pkgs/by-name/je/jemalloc/package.nix
+index 6a3820b08388..880e776d2dc0 100644
+--- a/pkgs/by-name/je/jemalloc/package.nix
++++ b/pkgs/by-name/je/jemalloc/package.nix
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "jemalloc";
+     repo = "jemalloc";
+     tag = finalAttrs.version;
+-    hash = "sha256-krm4ACTTYg8AltmxItWwECZuMGmpXQ7VVM3f4OqMMxc=";
++    hash = "sha256-uGQppR2LS/Hhx4eWnavPDW3tzMyI1Df4XYrWEMQwBuw=";
+   };
+ 
+   patches = [
