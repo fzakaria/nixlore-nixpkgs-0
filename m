@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: calibre-web
-Date: Sun, 26 Apr 2026 18:46:19 +0000
-Message-ID: <513456.closed.1777229179@nixpkgs.nixlore.dev>
-In-Reply-To: <513456@nixpkgs.nixlore.dev>
-References: <513456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages: update
+Date: Sun, 26 Apr 2026 18:58:11 +0000
+Message-ID: <513293.c4322759137@nixpkgs.nixlore.dev>
+In-Reply-To: <513293@nixpkgs.nixlore.dev>
+References: <513293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513456
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513293#issuecomment-4322759137
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6810
