@@ -1,15 +1,19 @@
-From: "github-merge-queue" <github-merge-queue@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicate PR of 2fa77d1
-Date: Sun, 26 Apr 2026 05:31:12 +0000
-Message-ID: <512686.closed.1777181472@nixpkgs.nixlore.dev>
-In-Reply-To: <512686@nixpkgs.nixlore.dev>
-References: <512686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsclient: 1.6.6 -> 1.7
+Date: Sun, 26 Apr 2026 05:38:13 +0000
+Message-ID: <512947.r4176571335@nixpkgs.nixlore.dev>
+In-Reply-To: <512947@nixpkgs.nixlore.dev>
+References: <512947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512686
-X-GitHub-Login: github-merge-queue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512947#pullrequestreview-4176571335
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
