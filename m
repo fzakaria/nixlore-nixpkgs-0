@@ -1,13 +1,13 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/37] qt5.qtwebengine: drop
-Date: Sun, 26 Apr 2026 15:53:19 +0000
-Message-ID: <480196.rc3143741248@nixpkgs.nixlore.dev>
+Date: Sun, 26 Apr 2026 16:09:42 +0000
+Message-ID: <480196.rc3143761928@nixpkgs.nixlore.dev>
 In-Reply-To: <480196.rc3142572659@nixpkgs.nixlore.dev>
 References: <480196@nixpkgs.nixlore.dev> <480196.rc3142572659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196#discussion_r3143741248
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196#discussion_r3143761928
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    pscid = throw "'pscid' has been removed because it was unmaintained upstream"; # Added 2025-12-12
 > +  psi = throw "'psi' has been removed as it depended on EOL qt5 webengine"; # Added 2026-04-15
 
-Was pretty easy to bump to Qt6 and have it building so I put up #513724
+good call, the qt6 stuff is new, i updated the package accordingly if we'll suggest it
