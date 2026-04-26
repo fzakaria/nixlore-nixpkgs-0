@@ -1,48 +1,32 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.lomiri-music-app: Fix systemd message regex for mediascanner2 extractor startup
-Date: Sun, 26 Apr 2026 17:26:45 +0000
-Message-ID: <513746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.lomiri-music-app: Fix systemd message regex for mediascanner2 extractor startup
+Date: Sun, 26 Apr 2026 17:26:46 +0000
+Message-ID: <513746.patch.c1afa719bbd0@nixpkgs.nixlore.dev>
+In-Reply-To: <513746@nixpkgs.nixlore.dev>
+References: <513746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513746/commits/c1afa719bbd04c6924b737017701fe71be61fae1
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Must've changed with a systemd update.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513746
-base-commit: 03de9fe87cb2dcec8da9dbaa3ad1c71ea7fef223
+ nixos/tests/lomiri-music-app.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/lomiri-music-app.nix b/nixos/tests/lomiri-music-app.nix
+index a87cc0aa2248..b44251e75bb4 100644
+--- a/nixos/tests/lomiri-music-app.nix
++++ b/nixos/tests/lomiri-music-app.nix
+@@ -135,7 +135,7 @@ in
+ 
+     # Need to wait abit to make sure our test file gets scanned & added to the database.
+     # No good feedback on when this is done... Prolly some time after extractor sub-service is started.
+-    machine.wait_for_console_text("Successfully activated service 'com.lomiri.MediaScanner2.Extractor'")
++    machine.wait_for_console_text("Started \S*com.lomiri.MediaScanner2.Extractor")
+     machine.sleep(10)
+ 
+     with subtest("lomiri music launches"):
