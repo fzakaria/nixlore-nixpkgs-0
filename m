@@ -1,25 +1,30 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "kilimnik" <kilimnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: remove rotten default value comment for `fsType`
-Date: Sun, 26 Apr 2026 16:44:03 +0000
-Message-ID: <513481.rc3143804628@nixpkgs.nixlore.dev>
-In-Reply-To: <513481.rc3143596497@nixpkgs.nixlore.dev>
-References: <513481@nixpkgs.nixlore.dev> <513481.rc3143596497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lk-jwt-service: 0.4.3 -> 0.4.4
+Date: Sun, 26 Apr 2026 17:09:42 +0000
+Message-ID: <513530.c4322555088@nixpkgs.nixlore.dev>
+In-Reply-To: <513530@nixpkgs.nixlore.dev>
+References: <513530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513481#discussion_r3143804628
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513530#issuecomment-4322555088
+X-GitHub-Login: kilimnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-> @@ -357,8 +357,7 @@ in
->          entry in the list is an attribute set with the following fields:
->          `mountPoint`, `device`,
->          `fsType` (a file system type recognised by
-> -        {command}`mount`; defaults to
-> -        `"auto"`), and `options`
-> +        {command}`mount`, and `options`
->          (the mount options passed to {command}`mount` using the
+LGTM
 
-Fixed, thanks.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513530`
+Commit: `98fb2de20fb5c9db747507d464881f422e21d4d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lk-jwt-service
+- nixpkgs-manual
