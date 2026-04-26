@@ -1,19 +1,27 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: ship upstream tmpfiles.d configuration
-Date: Sun, 26 Apr 2026 22:01:45 +0000
-Message-ID: <513741.c4323106950@nixpkgs.nixlore.dev>
-In-Reply-To: <513741@nixpkgs.nixlore.dev>
-References: <513741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stdenv.mkDerivation: small performance wins
+Date: Sun, 26 Apr 2026 22:02:11 +0000
+Message-ID: <513729.rc3144236652@nixpkgs.nixlore.dev>
+In-Reply-To: <513729.rc3144191461@nixpkgs.nixlore.dev>
+References: <513729@nixpkgs.nixlore.dev> <513729.rc3144191461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513741#issuecomment-4323106950
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513729#discussion_r3144236652
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Didn't build for me.
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -488,59 +475,63 @@ let
+> [...]
+> +          propagatedTargetTargetOutputs
+>          ];
+>  
+>          derivationArg = removeAttrs attrs removedOrReplacedAttrNames // {
+>            ${if (attrs ? name || (attrs ? pname && attrs ? version)) then "name" else null} =
+> -            let
+> -              # Indicate the host platform of the derivation if cross compiling.
+> +            let # Indicate the host platform of the derivation if cross compiling.
 
-Hmm.… the cwd seems to be different for the build.
-Referencing *$src* seemed to help.
-Current version builds for me.
+Fixed!
