@@ -1,17 +1,32 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: mark package as insecure
-Date: Sat, 25 Apr 2026 22:02:52 +0000
-Message-ID: <491337.c4320674819@nixpkgs.nixlore.dev>
-In-Reply-To: <491337@nixpkgs.nixlore.dev>
-References: <491337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jaspr_cli: init at 0.23.0
+Date: Sun, 26 Apr 2026 07:51:38 +0000
+Message-ID: <491081.rc3143172332@nixpkgs.nixlore.dev>
+In-Reply-To: <491081.patch.a120c9144abc@nixpkgs.nixlore.dev>
+References: <491081@nixpkgs.nixlore.dev> <491081.patch.a120c9144abc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491337#issuecomment-4320674819
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491081#discussion_r3143172332
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It’s always an option to override the warning – it’s pretty normal to have more vulnerability warnings on stable when the alternative would be breaking or invasive changes that have been done on unstable. If it was just the EOL I would agree, but the vulnerabilities seem pretty not great.
+> diff --git a/pkgs/by-name/ja/jaspr_cli/package.nix b/pkgs/by-name/ja/jaspr_cli/package.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +    description = "Command line tools for Jaspr";
+> +    longDescription = ''
+> +      Command line tools for the Jaspr, a modern web framework for building websites in Dart. Supports SPAs, SSR and SSG.
+> +    '';
+> +    changelog = "https://pub.dev/packages/jaspr_cli/changelog#${
+> +      lib.replaceString "." "" finalAttrs.version
+> +    }";
+> +    license = lib.licenses.mit;
 
-(Though I agree that we’d need to backport any mass‐rebuild‐level fallout fixes for it to be viable, or else add an exception to Hydra.)
+IMO and following the general preferrance across nixpkgs is to use changelogs from github instead, as we are building from source. This allows the ability for the person to check what files have been changed in a release if they need to diagnose any breakages that they want to fix with upstream.
+
+```suggestion
+    changelog = "https://github.com/schultek/jaspr/releases/tag/jaspr-v${finalAttrs.version}";
+    license = lib.licenses.mit;
+```
