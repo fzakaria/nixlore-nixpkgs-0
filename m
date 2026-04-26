@@ -1,17 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "yamashitax" <yamashitax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: set a custom User-Agent
-Date: Sun, 26 Apr 2026 01:47:09 +0000
-Message-ID: <512735.c4321022053@nixpkgs.nixlore.dev>
-In-Reply-To: <512735@nixpkgs.nixlore.dev>
-References: <512735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-pkgs-forge: init at 0.4.0
+Date: Sun, 26 Apr 2026 01:50:59 +0000
+Message-ID: <512750.c4321027231@nixpkgs.nixlore.dev>
+In-Reply-To: <512750@nixpkgs.nixlore.dev>
+References: <512750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512735#issuecomment-4321022053
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512750#issuecomment-4321027231
+X-GitHub-Login: yamashitax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport: https://github.com/NixOS/nixpkgs/pull/513551.
+## `nixpkgs-review` result
 
-(FWIW, `importCargoLock` uses the API endpoint too, though it’s much less commonly used in Nixpkgs.)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512750`
+Commit: `a6f6ebef16e3c3276dc9c269c21a1ddfd30fc7f0`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- git-pkgs-forge
