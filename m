@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdash: 1.0.0 -> 1.1.1
-Date: Sun, 26 Apr 2026 21:49:23 +0000
-Message-ID: <513250.r4177507519@nixpkgs.nixlore.dev>
-In-Reply-To: <513250@nixpkgs.nixlore.dev>
-References: <513250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stargazer: remove absolute path literals
+Date: Sun, 26 Apr 2026 21:50:39 +0000
+Message-ID: <513214.merged.1777240239@nixpkgs.nixlore.dev>
+In-Reply-To: <513214@nixpkgs.nixlore.dev>
+References: <513214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513250#pullrequestreview-4177507519
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513214
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as cad20b9b2846275ec6cf324783ed02bf10ccfda9.
