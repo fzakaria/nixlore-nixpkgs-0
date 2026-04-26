@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smfh: 1.4 -> 1.5
-Date: Sun, 26 Apr 2026 19:28:42 +0000
-Message-ID: <513773.patch.dda0b2b2ad6f@nixpkgs.nixlore.dev>
-In-Reply-To: <513773@nixpkgs.nixlore.dev>
-References: <513773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-judge: 1.11.4 -> 1.12.0
+Date: Sun, 26 Apr 2026 19:30:01 +0000
+Message-ID: <513705.c4322826208@nixpkgs.nixlore.dev>
+In-Reply-To: <513705@nixpkgs.nixlore.dev>
+References: <513705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513773/commits/dda0b2b2ad6ffa9236b39971d1bf5e1f0d5cb715
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513705#issuecomment-4322826208
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smfh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@criyle wants to merge this PR.
 
-diff --git a/pkgs/by-name/sm/smfh/package.nix b/pkgs/by-name/sm/smfh/package.nix
-index 7d94e7379e24..0df11ace409b 100644
---- a/pkgs/by-name/sm/smfh/package.nix
-+++ b/pkgs/by-name/sm/smfh/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "smfh";
--  version = "1.4";
-+  version = "1.5";
- 
-   src = fetchFromGitHub {
-     owner = "feel-co";
-     repo = "smfh";
-     tag = finalAttrs.version;
--    hash = "sha256-6zMgOPzBbTSm8jzPqmGcotjvkN3HzxcnMM8pW64JpZQ=";
-+    hash = "sha256-RgszLC/p9uov6aXnPGbFRkPzT5xleX17wBCdoMT1wcA=";
-   };
- 
--  cargoHash = "sha256-FVTpH+scBCjgm3sf9sowRCI/X2jCS1wHtLLiOyKAD8U=";
-+  cargoHash = "sha256-7IcoDgRvpye2lm+bdPlVKj0GO6QBABiQKVwSxL4Mh5k=";
- 
-   meta = {
-     description = "Sleek Manifest File Handler";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: criyle is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: criyle is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
