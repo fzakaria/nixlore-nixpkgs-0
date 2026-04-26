@@ -1,29 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] context7-mcp: 2.1.8 -> 2.2.0
-Date: Sun, 26 Apr 2026 19:54:02 +0000
-Message-ID: <513519.c4322869129@nixpkgs.nixlore.dev>
-In-Reply-To: <513519@nixpkgs.nixlore.dev>
-References: <513519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilo: unbreak
+Date: Sun, 26 Apr 2026 19:58:45 +0000
+Message-ID: <513515.c4322877365@nixpkgs.nixlore.dev>
+In-Reply-To: <513515@nixpkgs.nixlore.dev>
+References: <513515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513519#issuecomment-4322869129
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513515#issuecomment-4322877365
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arunoruto wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: arunoruto is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 513515`
+Commit: [`e349edf3f0f4b3e4328ddfa249d0c7631b5e8e51`](https://github.com/NixOS/nixpkgs/commit/e349edf3f0f4b3e4328ddfa249d0c7631b5e8e51) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e349edf3f0f4b3e4328ddfa249d0c7631b5e8e51..pull/513515/head))
+Merge: [`b89c97db3d5a9b10ef974299ce828f0b84b64ea6`](https://github.com/NixOS/nixpkgs/commit/b89c97db3d5a9b10ef974299ce828f0b84b64ea6)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/24965666247
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-513515-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/c635l7kz2s3bikamyfhckkvik88rmix3-lilo-24.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-513515-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/i15g2f4hrcr0svf5iwfmn5jknwdb8rcw-lilo-24.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lilo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lilo
