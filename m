@@ -1,19 +1,34 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: man-db/groff: manpages rendering much slower after recent nixpkgs bump
-Date: Sun, 26 Apr 2026 15:11:14 +0000
-Message-ID: <513348.c4322329665@nixpkgs.nixlore.dev>
-In-Reply-To: <513348@nixpkgs.nixlore.dev>
-References: <513348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zinit: fix installation path of share/ files
+Date: Sun, 26 Apr 2026 15:22:45 +0000
+Message-ID: <513440.c4322352321@nixpkgs.nixlore.dev>
+In-Reply-To: <513440@nixpkgs.nixlore.dev>
+References: <513440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513348#issuecomment-4322329665
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513440#issuecomment-4322352321
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For what it's worth I've been running groff 1.24.1 on macOS aarch64 for quite some time now and have not noticed any performance regression.
+Verified locally on `x86_64-linux`:
 
-I don't expect this issue to be seen expect for big manpages like `man 5 configuration.nix`. One case that you may reproduce in macOS is `man 5 home-configuration.nix` since I also noted regressions there (from instantaneous to taking a few seconds to render).
+**Build**: `nix-build -A zinit` succeeds. Resulting layout:
 
-Also when I run the `groff` commands manually there is a huge jump in warnings between the 2 versions, so this may also be part of the issue.
+```
+$out/share/zinit/
+├── _zinit, zinit*.zsh
+└── share/
+    ├── git-process-output.zsh  (0555)
+    └── rpm2cpio.zsh            (0444)
+```
+
+**Runtime**: sourcing `$out/share/zinit/zinit.zsh` resolves `ZINIT[BIN_DIR]` to `$out/share/zinit` (via `${ZINIT[ZERO]:h}` at `zinit.zsh:35`), and `zinit zstatus` reports:
+
+```
+Zinit's binary directory: /nix/store/.../share/zinit
+Loaded plugins: 1
+```
+
+`${ZINIT[BIN_DIR]}/share/git-process-output.zsh` and `${ZINIT[BIN_DIR]}/share/rpm2cpio.zsh` both resolve correctly, matching the upstream repo layout. LGTM.
