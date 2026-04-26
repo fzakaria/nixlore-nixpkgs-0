@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] qtcreator: 19.0.0 -> 19.0.1
-Date: Sun, 26 Apr 2026 15:45:26 +0000
-Message-ID: <513722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtcreator: 19.0.0 -> 19.0.1
+Date: Sun, 26 Apr 2026 15:45:27 +0000
+Message-ID: <513722.patch.f989230df8af@nixpkgs.nixlore.dev>
+In-Reply-To: <513722@nixpkgs.nixlore.dev>
+References: <513722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513722/commits/f989230df8af429ca4bd38f8303d4a489344203a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #513569.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
+(cherry picked from commit b503a42d98c36aa5c53a310490c670dcacb80d95)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513722
-base-commit: ec333863325cbfa797ab194fd58745f0ac60ab6a
+ pkgs/development/tools/qtcreator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
+index 0b43868223e5..ba2925252eac 100644
+--- a/pkgs/development/tools/qtcreator/default.nix
++++ b/pkgs/development/tools/qtcreator/default.nix
+@@ -33,10 +33,10 @@
+ }:
+ let
+   pname = "qtcreator";
+-  version = "19.0.0";
++  version = "19.0.1";
+   src = fetchurl {
+     url = "mirror://qt/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
+-    hash = "sha256-9/ab0AdGKkYGeHwTDoNYPbRBbfYnv3d9M5RPI8rqz20=";
++    hash = "sha256-IAVmOmlQOyQETf7QdwajTETKvBn0dqwcEUTe8cSr+r4=";
+   };
+   goModules =
+     (buildGoModule {
