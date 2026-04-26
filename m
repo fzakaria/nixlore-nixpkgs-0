@@ -1,17 +1,15 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: add missing meta.homepage with source git repository
-Date: Sun, 26 Apr 2026 20:51:30 +0000
-Message-ID: <512901.c4322975221@nixpkgs.nixlore.dev>
-In-Reply-To: <512901@nixpkgs.nixlore.dev>
-References: <512901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-pages-cli: 1.8.0 -> 1.8.2
+Date: Sun, 26 Apr 2026 20:54:30 +0000
+Message-ID: <512928.merged.1777236870@nixpkgs.nixlore.dev>
+In-Reply-To: <512928@nixpkgs.nixlore.dev>
+References: <512928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512901#issuecomment-4322975221
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512928
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure what to do with the `meta.homepage = ...` cases
-
-I get where this is coming from, but should we drop adding the `meta.homepage` for those packages? I am not sure about it. Indeed, not having a License set is clearly an issue, but not having a homepage set is also an issue... You clearly have more experience dealing with the nixpkgs', so your call on this.
+Merged into master as 211acb3bad953159517cb574eca6068707dbffd4.
