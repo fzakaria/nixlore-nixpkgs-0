@@ -1,73 +1,32 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] protobuf: Apply patch to fix BoolKeys test big-endian
-Date: Sun, 26 Apr 2026 21:47:06 +0000
-Message-ID: <513793.patch.717c0b5b7da5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] protobuf_35: Add back fix-upb-packed-enum-be.patch
+Date: Sun, 26 Apr 2026 21:47:07 +0000
+Message-ID: <513793.patch.654698b382a3@nixpkgs.nixlore.dev>
 In-Reply-To: <513793@nixpkgs.nixlore.dev>
 References: <513793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513793/commits/717c0b5b7da5d4f9b8f3359d4c53d49828ab5019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513793/commits/654698b382a3785d381d3678a41ee098a1822072
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Patch isn't in 35.x, still needed there.
 ---
- .../protobuf/fix-BoolKeys-test-on-be.patch    | 32 +++++++++++++++++++
- .../libraries/protobuf/generic.nix            |  4 +++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/libraries/protobuf/fix-BoolKeys-test-on-be.patch
+ pkgs/development/libraries/protobuf/generic.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/protobuf/fix-BoolKeys-test-on-be.patch b/pkgs/development/libraries/protobuf/fix-BoolKeys-test-on-be.patch
-new file mode 100644
-index 000000000000..b8eaa6e94d73
---- /dev/null
-+++ b/pkgs/development/libraries/protobuf/fix-BoolKeys-test-on-be.patch
-@@ -0,0 +1,32 @@
-+From 02774a2aea957c552383cc6cae43076f5436d867 Mon Sep 17 00:00:00 2001
-+From: Sai Sindhuri Avulamanda <sai.sindhuri.avulamanda@ibm.com>
-+Date: Wed, 11 Feb 2026 11:00:05 +0530
-+Subject: [PATCH] Fix BoolKeys test to use integer-to-bool cast
-+
-+Signed-off-by: saisindhuri91 <Sai.Sindhuri.Avulamanda@ibm.com>
-+---
-+ upb/hash/test.cc | 4 ++--
-+ 1 file changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/upb/hash/test.cc b/upb/hash/test.cc
-+index 546df9d71c1f0..fcb7deaa8e4bc 100644
-+--- a/upb/hash/test.cc
-++++ b/upb/hash/test.cc
-+@@ -336,7 +336,7 @@ TEST(IntTableTest, BoolKeys) {
-+   // First element.
-+   EXPECT_TRUE(upb_inttable_next(&t, &key, &val, &iter));
-+   bool key_bool;
-+-  memcpy(&key_bool, &key, sizeof(key_bool));
-++  key_bool = static_cast<bool>(key);
-+   EXPECT_EQ(key_bool, false);
-+   EXPECT_EQ(upb_inttable_iter_key(&t, iter), false);
-+   EXPECT_EQ(val.val, true);
-+@@ -345,7 +345,7 @@ TEST(IntTableTest, BoolKeys) {
-+ 
-+   // Second element.
-+   EXPECT_TRUE(upb_inttable_next(&t, &key, &val, &iter));
-+-  memcpy(&key_bool, &key, sizeof(key_bool));
-++  key_bool = static_cast<bool>(key);
-+   EXPECT_EQ(key_bool, true);
-+   EXPECT_EQ(upb_inttable_iter_key(&t, iter), true);
-+   EXPECT_EQ(val.val, false);
 diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
-index 59de3e5e7f76..3dbf28e70bea 100644
+index 3dbf28e70bea..47149383a4e5 100644
 --- a/pkgs/development/libraries/protobuf/generic.nix
 +++ b/pkgs/development/libraries/protobuf/generic.nix
-@@ -83,6 +83,10 @@ stdenv.mkDerivation (finalAttrs: {
-       # entries in `linkarr_upb_AllExts` during test builds.
-       # Context: https://github.com/protocolbuffers/protobuf/issues/21021
-       ./fix-upb-linkarr-sentinel-init.patch
-+
-+      # Fix BoolKeys test on big-endian
-+      # https://github.com/protocolbuffers/protobuf/pull/25862
-+      ./fix-BoolKeys-test-on-be.patch
-     ];
- 
-   postPatch =
+@@ -73,6 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
+         url = "https://github.com/protocolbuffers/protobuf/commit/8282f0f8ecf8b847e5964a308e041ba3b049811c.patch";
+         hash = "sha256-4c/yLuAd29Cxrz6I9F2Lj02lW2bazIcGb+86uxZY7qA=";
+       })
++    ]
++    ++ lib.optionals ((lib.versionAtLeast version "33") && (lib.versionOlder version "36")) [
+       # Fix packed enum decoding on big-endian platforms
+       # https://github.com/protocolbuffers/protobuf/pull/25683
+       ./fix-upb-packed-enum-be.patch
