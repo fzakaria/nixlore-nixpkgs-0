@@ -1,44 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xrand: switch to `meson` build system
-Date: Sun, 26 Apr 2026 09:17:31 +0000
-Message-ID: <513642.patch.c2f1b6df2330@nixpkgs.nixlore.dev>
-In-Reply-To: <513642@nixpkgs.nixlore.dev>
-References: <513642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 10.11.14 -> 10.11.15
+Date: Sun, 26 Apr 2026 09:22:25 +0000
+Message-ID: <513617.c4321713472@nixpkgs.nixlore.dev>
+In-Reply-To: <513617@nixpkgs.nixlore.dev>
+References: <513617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513642/commits/c2f1b6df2330a907791c58761787999918476433
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513617#issuecomment-4321713472
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xr/xrandr/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+https://docs.mattermost.com/product-overview/mattermost-v10-changelog.html#release-v10-11-extended-support-release
 
-diff --git a/pkgs/by-name/xr/xrandr/package.nix b/pkgs/by-name/xr/xrandr/package.nix
-index a8e8d78a6710..18a13fbb06d7 100644
---- a/pkgs/by-name/xr/xrandr/package.nix
-+++ b/pkgs/by-name/xr/xrandr/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  meson,
-+  ninja,
-   pkg-config,
-   xorgproto,
-   libx11,
-@@ -20,7 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+  ];
- 
-   buildInputs = [
-     xorgproto
+> Mattermost v10.11.15 contains medium to high severity level security fixes. [Upgrading](https://docs.mattermost.com/upgrade/upgrading-mattermost-server.html) to this release is recommended. Details will be posted on our [security updates page](https://mattermost.com/security-updates/) 30 days after release as per the [Mattermost Responsible Disclosure Policy](https://mattermost.com/security-vulnerability-report/).
