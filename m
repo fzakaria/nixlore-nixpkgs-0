@@ -1,60 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lupa: build from source
-Date: Sun, 26 Apr 2026 18:17:46 +0000
-Message-ID: <513748.c4322682292@nixpkgs.nixlore.dev>
-In-Reply-To: <513748@nixpkgs.nixlore.dev>
-References: <513748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crewai: 1.14.1 -> 1.14.3
+Date: Sun, 26 Apr 2026 18:19:28 +0000
+Message-ID: <513693.r4177263461@nixpkgs.nixlore.dev>
+In-Reply-To: <513693@nixpkgs.nixlore.dev>
+References: <513693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513748#issuecomment-4322682292
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513693#pullrequestreview-4177263461
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 513748 --package python314Packages.lupa --package python3Packages.lupa`
-Commit: `c54e5e89fac05bc9db6ca230b300dbf076e192a2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.lupa
-- python314Packages.lupa.dist (python314Packages.lupa.dist.dist)
-- python3Packages.lupa
-- python3Packages.lupa.dist (python3Packages.lupa.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.lupa
-- python314Packages.lupa.dist (python314Packages.lupa.dist.dist)
-- python3Packages.lupa
-- python3Packages.lupa.dist (python3Packages.lupa.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.lupa
-- python314Packages.lupa.dist (python314Packages.lupa.dist.dist)
-- python3Packages.lupa
-- python3Packages.lupa.dist (python3Packages.lupa.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.lupa
-- python314Packages.lupa.dist (python314Packages.lupa.dist.dist)
-- python3Packages.lupa
-- python3Packages.lupa.dist (python3Packages.lupa.dist.dist)
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
