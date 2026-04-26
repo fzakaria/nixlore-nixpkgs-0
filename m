@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pylint: 4.0.4 -> 4.0.5
-Date: Sun, 26 Apr 2026 18:47:52 +0000
-Message-ID: <492655.closed.1777229272@nixpkgs.nixlore.dev>
+Date: Sun, 26 Apr 2026 18:47:56 +0000
+Message-ID: <492655.reopened.1777229276@nixpkgs.nixlore.dev>
 In-Reply-To: <492655@nixpkgs.nixlore.dev>
 References: <492655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
