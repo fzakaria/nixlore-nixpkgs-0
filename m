@@ -1,126 +1,114 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/44] kwalletcli: drop
-Date: Sun, 26 Apr 2026 12:56:52 +0000
-Message-ID: <513691.patch.8451911b4ca9@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/44] labplot: 2.10.1 -> 2.12.1, build with Qt6
+Date: Sun, 26 Apr 2026 12:56:53 +0000
+Message-ID: <513691.patch.1bc1992d2c8a@nixpkgs.nixlore.dev>
 In-Reply-To: <513691@nixpkgs.nixlore.dev>
 References: <513691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691/commits/8451911b4ca9262384b60df13b7d71d3ab7ff3a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691/commits/1bc1992d2c8af7d0b9eebe67a5bd2b405062328d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/kwalletcli/default.nix | 73 ----------------------
- pkgs/top-level/aliases.nix                 |  1 +
- pkgs/top-level/all-packages.nix            |  3 -
- 3 files changed, 1 insertion(+), 76 deletions(-)
- delete mode 100644 pkgs/tools/security/kwalletcli/default.nix
+ .../science/math/labplot/default.nix          | 32 +++++++++++--------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 20 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/tools/security/kwalletcli/default.nix b/pkgs/tools/security/kwalletcli/default.nix
-deleted file mode 100644
-index ea7902622c53..000000000000
---- a/pkgs/tools/security/kwalletcli/default.nix
-+++ /dev/null
-@@ -1,73 +0,0 @@
--{
--  fetchFromGitHub,
--  lib,
--  stdenv,
--  makeWrapper,
--  pkg-config,
--  wrapQtAppsHook,
--  kcoreaddons,
--  ki18n,
--  kwallet,
--  mksh,
--  pinentry-qt,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "kwalletcli";
--  version = "3.03";
--
--  src = fetchFromGitHub {
--    owner = "MirBSD";
--    repo = pname;
--    rev = "${pname}-${lib.replaceStrings [ "." ] [ "_" ] version}";
--    sha256 = "sha256-DUtaQITzHhQrqA9QJd0U/5EDjH0IzY9/kal/7SYQ/Ck=";
--  };
--
--  postPatch = ''
--    substituteInPlace GNUmakefile \
--      --replace -I/usr/include/KF5/KCoreAddons -I${kcoreaddons.dev}/include/KF5/KCoreAddons \
--      --replace -I/usr/include/KF5/KI18n       -I${ki18n.dev}/include/KF5/KI18n \
--      --replace -I/usr/include/KF5/KWallet     -I${kwallet.dev}/include/KF5/KWallet \
--      --replace /usr/bin                       $out/bin \
--      --replace /usr/share/man                 $out/share/man
--
--    substituteInPlace pinentry-kwallet \
--      --replace '/usr/bin/env mksh' ${mksh}/bin/mksh
--
--    substituteInPlace kwalletcli_getpin \
--      --replace '/usr/bin/env mksh' ${mksh}/bin/mksh
--  '';
--
--  makeFlags = [ "KDE_VER=5" ];
--
--  nativeBuildInputs = [
--    makeWrapper
--    pkg-config
--    wrapQtAppsHook
--  ];
--  # if using just kwallet, cmake will be added as a buildInput and fail the build
--  propagatedBuildInputs = [
--    kcoreaddons
--    ki18n
--    (lib.getLib kwallet)
+diff --git a/pkgs/applications/science/math/labplot/default.nix b/pkgs/applications/science/math/labplot/default.nix
+index 9e01f7107d78..30a86b541f61 100644
+--- a/pkgs/applications/science/math/labplot/default.nix
++++ b/pkgs/applications/science/math/labplot/default.nix
+@@ -1,11 +1,14 @@
+ {
+   lib,
+   stdenv,
+-  fetchpatch,
+   fetchurl,
++  fetchpatch,
+   cmake,
++  pkg-config,
+   extra-cmake-modules,
+   shared-mime-info,
++  bison,
++  flex,
+   wrapQtAppsHook,
+ 
+   qtbase,
+@@ -33,7 +36,7 @@
+   netcdf,
+   cfitsio,
+   libcerf,
+-  # cantor,
++  cantor,
+   zlib,
+   lz4,
+   readstat,
+@@ -44,30 +47,33 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "labplot";
+-  version = "2.10.1";
++  version = "2.12.1";
+ 
+   src = fetchurl {
+     url = "mirror://kde/stable/labplot/labplot-${version}.tar.xz";
+-    sha256 = "sha256-K24YFRfPtuDf/3uJXz6yDHzjWeZzLThUXgdXya6i2u8=";
++    hash = "sha256-4oFVv930DltvfEeRMTVW0eSBOARPIW8hDVFbn21sEGo=";
+   };
+ 
+-  cmakeFlags = [
+-    # Disable Vector BLF since it depends on DBC parser which fails to be detected
+-    "-DENABLE_VECTOR_BLF=OFF"
 -  ];
 -
--  preInstall = ''
--    mkdir -p $out/bin $out/share/man/man1
--  '';
--
--  postInstall = ''
--    for program in pinentry-kwallet kwalletcli_getpin; do
--      wrapProgram $out/bin/$program \
--        --prefix PATH : $out/bin:${lib.makeBinPath [ pinentry-qt ]} \
--        --set-default PINENTRY pinentry-qt
--    done
--  '';
--
--  meta = {
--    description = "Command-Line Interface to the KDE Wallet";
--    homepage = "https://www.mirbsd.org/kwalletcli.htm";
--    license = lib.licenses.miros;
--    maintainers = with lib.maintainers; [ peterhoeg ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 68c4e8da6a77..09042ed17c67 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1045,6 +1045,7 @@ mapAliases {
-   kubei = throw "'kubei' has been renamed to/replaced by 'kubeclarity'"; # Converted to throw 2025-10-27
-   kubo-migrator-all-fs-repo-migrations = throw "'kubo-migrator-all-fs-repo-migrations' has been renamed to/replaced by 'kubo-fs-repo-migrations'"; # Converted to throw 2025-10-27
-   kup = throw "'kup' has been removed due to outdated KF5 dependencies. A Qt6 version is available at 'kdePackages.kup'."; # Added 2026-05-01
-+  kwalletcli = throw "'kwalletcli' has been removed, as Plasma 5 has reached end of life"; # Added 2026-05-01
-   kwm = throw "'kwm' has been removed since upstream is a 404"; # Added 2025-12-21
-   ladspaH = warnAlias "'ladspaH' has been renamed to 'ladspa-header'" ladspa-header; # Added 2026-02-08
-   languageMachines.frog = frog; # Added 2025-10-7
+   patches = [
++    # backport build fix
++    # FIXME: remove in next update
+     (fetchpatch {
+-      name = "matio-fix-compilation-for-latest-version-1.5.27.patch";
+-      url = "https://github.com/KDE/labplot/commit/d6142308ffa492d9f7cea00fad3b4cd1babfd00c.patch";
+-      hash = "sha256-qD5jj6GxBKbQezKJb1Z8HnwFO84WJBGQDawS/6o/wHE=";
++      url = "https://invent.kde.org/education/labplot/-/commit/c2db2ec28aa8958f7041ae5cd03ddae9f44e5aa3.diff";
++      hash = "sha256-0biKZXWMs5y1U9phAivEAbd2N4C/CiOKvk/QRAaPimo=";
+     })
+   ];
+ 
++  cmakeFlags = [
++    "-DQT_FIND_PRIVATE_MODULES=ON"
++  ];
++
+   nativeBuildInputs = [
+     cmake
++    pkg-config
+     extra-cmake-modules
+     shared-mime-info
++    bison
++    flex
+     wrapQtAppsHook
+   ];
+ 
+@@ -97,7 +103,7 @@ stdenv.mkDerivation rec {
+     netcdf
+     cfitsio
+     libcerf
+-    # cantor
++    cantor
+     zlib
+     lz4
+     readstat
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f6afda8adbab..9694dd4620ab 100644
+index 9694dd4620ab..c3ed1401a4c1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2633,9 +2633,6 @@ with pkgs;
+@@ -11284,7 +11284,7 @@ with pkgs;
  
-   kronometer = kdePackages.callPackage ../tools/misc/kronometer { };
+   blas-ilp64 = blas.override { isILP64 = true; };
  
--  kwalletcli = libsForQt5.callPackage ../tools/security/kwalletcli { };
--
--
-   limine-full = limine.override { enableAll = true; };
+-  labplot = libsForQt5.callPackage ../applications/science/math/labplot { };
++  labplot = kdePackages.callPackage ../applications/science/math/labplot { };
  
-   loganalyzer = libsForQt5.callPackage ../development/tools/loganalyzer { };
+   lapack-ilp64 = lapack.override { isILP64 = true; };
+ 
