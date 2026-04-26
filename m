@@ -1,37 +1,15 @@
-From: "Kate" <kit-ty-kate@exn.st>
+From: "AngelPone" <AngelPone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] opam: 2.5.0 -> 2.5.1
-Date: Sun, 26 Apr 2026 11:48:10 +0000
-Message-ID: <513678.patch.32e5a7ee3ea5@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] [Backport release-25.11] opam: 2.5.0 -> 2.5.1 (#510576)
+Date: Sun, 26 Apr 2026 11:48:11 +0000
+Message-ID: <513678.patch.fd93b563698f@nixpkgs.nixlore.dev>
 In-Reply-To: <513678@nixpkgs.nixlore.dev>
 References: <513678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/32e5a7ee3ea55eca9c3da21340fe03313223cfac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/fd93b563698f265325df4ebf62911dcbcbbb094f
 X-GitHub-Login: AngelPone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9bba9915ce3c292c5565353b283062ba8e2d81b6)
----
- pkgs/development/tools/ocaml/opam/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/ocaml/opam/default.nix b/pkgs/development/tools/ocaml/opam/default.nix
-index 1ac4ffa3db94..1f568b7f4e5e 100644
---- a/pkgs/development/tools/ocaml/opam/default.nix
-+++ b/pkgs/development/tools/ocaml/opam/default.nix
-@@ -15,11 +15,11 @@ assert lib.versionAtLeast ocaml.version "4.08.0";
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opam";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml/opam/releases/download/${finalAttrs.version}/opam-full-${finalAttrs.version}.tar.gz";
--    hash = "sha256-JfuY+WLEInwSYeFCr8aKQWd45ugZYAvV7j7EoYrh4jg=";
-+    hash = "sha256-SMW/r19cQEjMX0ACXec4X1utOoJpdWIWzW3S8hUAM+0=";
-   };
- 
-   strictDeps = true;
+[nixlore: commit fd93b563698f265325df4ebf62911dcbcbbb094f is a merge and has no patch of its own.]
