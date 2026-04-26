@@ -1,29 +1,24 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "bittner" <bittner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] contracts: init
-Date: Sun, 26 Apr 2026 13:18:34 +0000
-Message-ID: <506343.rc3143533480@nixpkgs.nixlore.dev>
-In-Reply-To: <506343.rc3140303040@nixpkgs.nixlore.dev>
-References: <506343@nixpkgs.nixlore.dev> <506343.rc3140303040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluetooth: add "auto" option to powerOnBoot for persisting power state
+Date: Sun, 26 Apr 2026 15:44:24 +0000
+Message-ID: <506168.rc3143729484@nixpkgs.nixlore.dev>
+In-Reply-To: <506168.rc3143303060@nixpkgs.nixlore.dev>
+References: <506168@nixpkgs.nixlore.dev> <506168.rc3143303060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#discussion_r3143533480
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506168#discussion_r3143729484
+X-GitHub-Login: bittner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/contracts/chaining.nix b/nixos/tests/contracts/chaining.nix
-> @@ -0,0 +1,141 @@
-> [...]
-> +        # Consumer wiring: register want, read result.
-> +        contracts.databaseConnection.want.webapp = {
-> +          inherit (config.services.webapp) db;
-> +        };
-> +        services.webapp.db.result = config.contracts.databaseConnection.results.webapp.db;
-> +
-> +        # Provider wiring: read requests, register provider.
-> +        services.pgProvider.databaseConnection = config.contracts.databaseConnection.requests;
+> diff --git a/nixos/tests/bluetooth.nix b/nixos/tests/bluetooth.nix
+> @@ -0,0 +1,57 @@
+> +{ lib, ... }:
+> +{
+> +  name = "bluetooth";
+> +  meta.maintainers = with lib.maintainers; [ peterhoeg ];
 
-they're boilerplate.
-i managed to move the first line to `default` now, as you suggested.
-`readOnly = true` i unfortunately didn't get to work yet, somehow triggering 'option set twice' type of errors.
+I'm not really proficient with bluetooth, it's more that I'm fixing a one-time issue for myself. Also, I'm not yet in `lib.maintainers`.
+
+But yeah, I can add myself to it. Maybe there's some improvement to do as a follow-up and I'll step in again. As you're apparently interested in the solution I'll add you too, if you don't mind.
