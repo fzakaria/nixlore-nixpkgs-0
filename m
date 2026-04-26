@@ -1,15 +1,27 @@
-From: "Vuks69" <Vuks69@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro: 0.11.131 -> 0.11.133
-Date: Sun, 26 Apr 2026 09:10:56 +0000
-Message-ID: <513454.c4321694491@nixpkgs.nixlore.dev>
-In-Reply-To: <513454@nixpkgs.nixlore.dev>
-References: <513454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: remove xcbuild build time dependency, part 2
+Date: Sun, 26 Apr 2026 09:12:23 +0000
+Message-ID: <513342.rc3143258080@nixpkgs.nixlore.dev>
+In-Reply-To: <513342.rc3143252984@nixpkgs.nixlore.dev>
+References: <513342@nixpkgs.nixlore.dev> <513342.rc3143252984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513454#issuecomment-4321694491
-X-GitHub-Login: Vuks69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513342#discussion_r3143258080
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
+> @@ -40,16 +37,16 @@ stdenv.mkDerivation rec {
+> [...]
+>    nativeBuildInputs = [
+>      autoreconfHook
+>      makeBinaryWrapper
+>      texinfo
+> -
+> -    # for `PlistBuddy(8)`
+> -    xcbuild
+> +    re-plistbuddy
+
+It is a build time dependency only. Did you mean we should drop it from the list completely if it's used just in postPatch?
