@@ -1,102 +1,98 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] quiterss: drop, unmaintained upstream since 2022
-Date: Sun, 26 Apr 2026 19:19:43 +0000
-Message-ID: <513769.patch.1579e32f9577@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] cb2bib: drop, depends on insecure&unmaintained qtwebkit
+Date: Sun, 26 Apr 2026 19:19:44 +0000
+Message-ID: <513769.patch.ef5701a29318@nixpkgs.nixlore.dev>
 In-Reply-To: <513769@nixpkgs.nixlore.dev>
 References: <513769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513769/commits/1579e32f95779f235888c63f6d13ea1a63d8ea4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513769/commits/ef5701a29318ce3c1e3597b7e37a37faa531b727
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/QuiteRSS/quiterss/issues/1625
 ---
- .../newsreaders/quiterss/default.nix          | 49 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 1 insertion(+), 51 deletions(-)
- delete mode 100644 pkgs/applications/networking/newsreaders/quiterss/default.nix
+ pkgs/applications/office/cb2bib/default.nix | 46 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 1 insertion(+), 48 deletions(-)
+ delete mode 100644 pkgs/applications/office/cb2bib/default.nix
 
-diff --git a/pkgs/applications/networking/newsreaders/quiterss/default.nix b/pkgs/applications/networking/newsreaders/quiterss/default.nix
+diff --git a/pkgs/applications/office/cb2bib/default.nix b/pkgs/applications/office/cb2bib/default.nix
 deleted file mode 100644
-index 8bedf042692a..000000000000
---- a/pkgs/applications/networking/newsreaders/quiterss/default.nix
+index 5f759c7faaac..000000000000
+--- a/pkgs/applications/office/cb2bib/default.nix
 +++ /dev/null
-@@ -1,49 +0,0 @@
+@@ -1,46 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchFromGitHub,
+-  fetchurl,
 -  qmake,
--  pkg-config,
--  wrapQtAppsHook,
 -  qtbase,
--  qttools,
 -  qtwebkit,
--  sqlite,
+-  qtx11extras,
+-  lzo,
+-  libx11,
+-  wrapQtAppsHook,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "quiterss";
--  version = "0.19.4";
--
--  src = fetchFromGitHub {
--    owner = "QuiteRSS";
--    repo = "quiterss";
--    rev = version;
--    sha256 = "1cgvl67vhn5y7bj5gbjbgk26bhb0196bgrgsp3r5fmrislarj8s6";
+-  pname = "cb2bib";
+-  version = "2.0.0";
+-  src = fetchurl {
+-    url = "https://www.molspaces.com/dl/progs/${pname}-${version}.tar.gz";
+-    sha256 = "0gv7cnxi84lr6d5y71pd67h0ilmf5c88j1jxgyn9dvj19smrv99h";
 -  };
--
--  nativeBuildInputs = [
--    qmake
--    pkg-config
--    wrapQtAppsHook
--  ];
 -  buildInputs = [
 -    qtbase
--    qttools
 -    qtwebkit
--    sqlite.dev
+-    qtx11extras
+-    lzo
+-    libx11
+-  ];
+-  nativeBuildInputs = [
+-    qmake
+-    wrapQtAppsHook
 -  ];
 -
+-  configurePhase = ''
+-    runHook preConfigure
+-    ./configure --prefix $out --qmakepath $QMAKE
+-    runHook postConfigure
+-  '';
+-
 -  meta = {
--    description = "Qt-based RSS/Atom news feed reader";
--    longDescription = ''
--      QuiteRSS is a open-source cross-platform RSS/Atom news feeds reader
--      written on Qt/C++
--    '';
--    homepage = "https://quiterss.org";
--    changelog = "https://github.com/QuiteRSS/quiterss/blob/${version}/CHANGELOG";
+-    description = "Rapidly extract unformatted, or unstandardized bibliographic references from email alerts, journal Web pages and PDF files";
+-    homepage = "http://www.molspaces.com/d_cb2bib-overview.php";
+-    maintainers = with lib.maintainers; [ edwtjo ];
 -    license = lib.licenses.gpl3;
--    platforms = lib.platforms.linux;
--    maintainers = [ ];
 -  };
+-
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index f81f0462dbe8..c164118811ea 100644
+index c164118811ea..79a589b409e4 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1766,6 +1766,7 @@ mapAliases {
-   qubes-core-vchan-xen = throw "'qubes-core-vchan-xen' has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-11
-   quicksynergy = throw "'quicksynergy' has been removed due to lack of maintenance upstream. Consider using 'deskflow' instead."; # Added 2025-06-18
-   quictls = throw "'quictls' has been removed. QUIC support is now available in `openssl`.";
-+  quiterss = throw "'quiterss' has been removed as upstream has been unmaintained since March 2022"; # Added 2026-04-26
-   quorum = throw "'quorum' has been removed as it was broken and unmaintained upstream"; # Added 2025-11-07
-   qutebrowser-qt5 = lib.warnOnInstantiate "'qutebrowser-qt5' has been removed as it depended on vulnerable and outdated qt5 webengine" qutebrowser; # Added 2026-01-14
-   qv2ray = throw "'qv2ray' has been removed as it was unmaintained"; # Added 2025-06-03
+@@ -434,6 +434,7 @@ mapAliases {
+   cataract-unstable = throw "'cataract-unstable' has been removed due to a lack of maintenace"; # Added 2025-08-25
+   catch = throw "catch has been removed. Please upgrade to catch2 or catch2_3"; # Added 2025-08-21
+   catnip-gtk4 = throw "'catnip-gtk4' has been removed, as it has been unmaintained upstream since June 2023, use cavasik or cavalier instead"; # Added 2026-01-01
++  cb2bib = throw "'cb2bib' has been removed as it depends on insecure&unmaintained qtwebkit"; # Added 2026-04-26
+   cdktf-cli = warnAlias "'cdktf-cli' has been renamed to/replaced by 'cdktn-cli'" cdktn-cli; # Added 2026-02-18
+   cdparanoiaIII = cdparanoia-iii; # Added 2026-02-08
+   cdwe = throw "'cdwe' has been removed, as it has been unmaintained upstream since June 2023"; # Added 2026-01-01
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d47cef9acc4c..9811e163711e 100644
+index 9811e163711e..69b4353a2317 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10166,8 +10166,6 @@ with pkgs;
-     tag = "-daemon-qt5";
-   };
+@@ -9143,8 +9143,6 @@ with pkgs;
+     confd-calico
+     ;
  
--  quiterss = libsForQt5.callPackage ../applications/networking/newsreaders/quiterss { };
+-  cb2bib = libsForQt5.callPackage ../applications/office/cb2bib { };
 -
-   quodlibet = callPackage ../applications/audio/quodlibet {
-     kakasi = null;
-     keybinder3 = null;
+   cbconvert-gui = cbconvert.gui;
+ 
+   cdparanoia = cdparanoia-iii;
