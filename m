@@ -1,33 +1,24 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/limine: disable editor for secure boot
-Date: Sun, 26 Apr 2026 02:32:30 +0000
-Message-ID: <513561.patch.bea3efecfa32@nixpkgs.nixlore.dev>
-In-Reply-To: <513561@nixpkgs.nixlore.dev>
-References: <513561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] truehdd: init at 0.4.0
+Date: Sun, 26 Apr 2026 02:33:18 +0000
+Message-ID: <513562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513561/commits/bea3efecfa326a7d90215e51fa234258a220838f
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513562
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/loader/limine/limine.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #511067.
 
-diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
-index 0cc217f537b9..62687e741638 100644
---- a/nixos/modules/system/boot/loader/limine/limine.nix
-+++ b/nixos/modules/system/boot/loader/limine/limine.nix
-@@ -455,6 +455,10 @@ in
-           assertion = cfg.efiSupport;
-           message = "Secure boot is only supported on EFI systems.";
-         }
-+        {
-+          assertion = !cfg.enableEditor;
-+          message = "Editor is unconditionally disabled by Limine.";
-+        }
-       ];
- 
-       boot.loader.limine.enrollConfig = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513562
+base-commit: 484d0b941b77a23d294be2cc0f5e8fdf87777478
