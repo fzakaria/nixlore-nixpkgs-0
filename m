@@ -1,469 +1,490 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] p4v: migrate to by-name
-Date: Sun, 26 Apr 2026 23:51:15 +0000
-Message-ID: <513819.patch.633e4ffcbd0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bitcoin: migrate to by-name
+Date: Sun, 26 Apr 2026 23:51:16 +0000
+Message-ID: <513819.patch.1213d439c451@nixpkgs.nixlore.dev>
 In-Reply-To: <513819@nixpkgs.nixlore.dev>
 References: <513819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513819/commits/633e4ffcbd0cbda09ed9e903aa29a53390c90b80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513819/commits/1213d439c4511647aee1a83132571cfea41df747
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/p4v/darwin.nix         |  34 ------
- .../version-management/p4v/default.nix        |  49 --------
- .../version-management/p4v/linux.nix          | 112 ------------------
- pkgs/by-name/p4/p4v/darwin.nix                |  34 ++++++
- pkgs/by-name/p4/p4v/linux.nix                 | 112 ++++++++++++++++++
- pkgs/by-name/p4/p4v/package.nix               |  49 ++++++++
- pkgs/top-level/all-packages.nix               |   2 -
- 7 files changed, 195 insertions(+), 197 deletions(-)
- delete mode 100644 pkgs/applications/version-management/p4v/darwin.nix
- delete mode 100644 pkgs/applications/version-management/p4v/default.nix
- delete mode 100644 pkgs/applications/version-management/p4v/linux.nix
- create mode 100644 pkgs/by-name/p4/p4v/darwin.nix
- create mode 100644 pkgs/by-name/p4/p4v/linux.nix
- create mode 100644 pkgs/by-name/p4/p4v/package.nix
+ .../blockchains/bitcoin/default.nix           | 215 -----------------
+ pkgs/by-name/bi/bitcoin/package.nix           | 220 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  10 -
+ 3 files changed, 220 insertions(+), 225 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/bitcoin/default.nix
+ create mode 100644 pkgs/by-name/bi/bitcoin/package.nix
 
-diff --git a/pkgs/applications/version-management/p4v/darwin.nix b/pkgs/applications/version-management/p4v/darwin.nix
+diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
 deleted file mode 100644
-index fed85c3bc319..000000000000
---- a/pkgs/applications/version-management/p4v/darwin.nix
+index 5f49d28d97b8..000000000000
+--- a/pkgs/applications/blockchains/bitcoin/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
--{ stdenv, undmg }:
--
+@@ -1,215 +0,0 @@
 -{
--  pname,
--  version,
--  src,
--  meta,
--}:
--stdenv.mkDerivation {
--  inherit
--    pname
--    version
--    src
--    meta
--    ;
--
--  nativeBuildInputs = [ undmg ];
--
--  sourceRoot = ".";
--
--  installPhase = ''
--    mkdir -p $out/Applications $out/bin
--
--    # Install Qt applications.
--    for f in p4admin.app p4merge.app p4v.app; do
--      mv $f $out/Applications
--    done
--
--    # Install p4vc separately (it's a tiny shell script).
--    mv p4vc $out/bin
--    substituteInPlace $out/bin/p4vc \
--      --replace /Applications $out/Applications
--  '';
--}
-diff --git a/pkgs/applications/version-management/p4v/default.nix b/pkgs/applications/version-management/p4v/default.nix
-deleted file mode 100644
-index 5466a29ecb0a..000000000000
---- a/pkgs/applications/version-management/p4v/default.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{
+-  lib,
 -  stdenv,
 -  fetchurl,
--  lib,
--  callPackage,
--  qt6Packages,
+-  fetchFromGitHub,
+-  cmake,
+-  pkg-config,
+-  installShellFiles,
+-  autoSignDarwinBinariesHook,
+-  wrapQtAppsHook ? null,
+-  boost,
+-  libevent,
+-  zeromq,
+-  zlib,
+-  sqlite,
+-  qrencode,
+-  libsystemtap,
+-  capnproto,
+-  qtbase ? null,
+-  qttools ? null,
+-  python3,
+-  versionCheckHook,
+-  nixosTests,
+-  withGui,
+-  withWallet ? true,
+-  enableTracing ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isStatic,
+-  gnupg,
+-  # Signatures from the following GPG public keys checked during verification of the source code.
+-  # The list can be found at https://github.com/bitcoin-core/guix.sigs/tree/main/builder-keys
+-  builderKeys ? [
+-    "152812300785C96444D3334D17565732E08E5E41" # achow101.gpg
+-    "9EDAFF80E080659604F4A76B2EBB056FD847F8A7" # Emzy.gpg
+-    # "6B002C6EA3F91B1B0DF0C9BC8F617F1200A6D25C" # glozow.gpg (not signed 31.0)
+-    "D1DBF2C4B96F2DEBF4C16654410108112E7EA81F" # hebasto.gpg
+-    # "71A3B16735405025D447E8F274810B012346C9A6" # laanwj.gpg (not signed 31.0)
+-    "67AA5B46E7AF78053167FE343B8F814A784218F8"
+-  ],
 -}:
 -
 -let
--  # Upstream replaces minor versions, so use archived URLs.
--  srcs = rec {
--    x86_64-linux = fetchurl {
--      url = "https://web.archive.org/web/20240612193642id_/https://ftp.perforce.com/perforce/r24.2/bin.linux26x86_64/p4v.tgz";
--      sha256 = "sha256-HA99fHcmgli/vVnr0M8ZJEsaZ2ZLzpG3M8S77oDYJyE=";
--    };
--    aarch64-darwin = fetchurl {
--      url = "https://web.archive.org/web/20240612194532id_/https://ftp.perforce.com/perforce/r24.2/bin.macosx12u/P4V.dmg";
--      sha256 = "sha256-PS7gfDdWspyL//YWLkrsGi5wh6SIeAry2yef1/V0d6o=";
--    };
--    # this is universal
--    x86_64-darwin = aarch64-darwin;
+-  desktop = fetchurl {
+-    # c2e5f3e is the last commit when the debian/bitcoin-qt.desktop file was changed
+-    url = "https://raw.githubusercontent.com/bitcoin-core/packaging/c2e5f3e20a8093ea02b73cbaf113bc0947b4140e/debian/bitcoin-qt.desktop";
+-    sha256 = "0cpna0nxcd1dw3nnzli36nf9zj28d2g9jf5y0zl9j18lvanvniha";
+-  };
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = if withGui then "bitcoin" else "bitcoind";
+-  version = "31.0";
+-
+-  src = fetchurl {
+-    urls = [
+-      "https://bitcoincore.org/bin/bitcoin-core-${finalAttrs.version}/bitcoin-${finalAttrs.version}.tar.gz"
+-    ];
+-    # hash retrieved from signed SHA256SUMS
+-    sha256 = "0ba0ef5eea3aefd96cc1774be274c3d594812cfac0988809d706738bb067b3e3";
 -  };
 -
--  mkDerivation =
--    if stdenv.hostPlatform.isDarwin then
--      callPackage ./darwin.nix { }
--    else
--      qt6Packages.callPackage ./linux.nix { };
--in
--mkDerivation {
--  pname = "p4v";
--  version = "2024.2/2606884";
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    installShellFiles
+-    gnupg
+-  ]
+-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+-    autoSignDarwinBinariesHook
+-  ]
+-  ++ lib.optionals withGui [ wrapQtAppsHook ];
 -
--  src =
--    srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+-  buildInputs = [
+-    boost
+-    libevent
+-    zeromq
+-    zlib
+-    capnproto
+-  ]
+-  ++ lib.optionals enableTracing [ libsystemtap ]
+-  ++ lib.optionals withWallet [ sqlite ]
+-  ++ lib.optionals withGui [
+-    qrencode
+-    qtbase
+-    qttools
+-  ];
+-
+-  preUnpack =
+-    let
+-      publicKeys = fetchFromGitHub {
+-        owner = "bitcoin-core";
+-        repo = "guix.sigs";
+-        rev = "8427342623f66a98e4b2503e5e15eb41485200d2";
+-        sha256 = "sha256-X1mA1iPAb0OE9RNP9O5rFe9rzsui+BWQ2zMcV7SghXE=";
+-      };
+-
+-      checksums = fetchurl {
+-        url = "https://bitcoincore.org/bin/bitcoin-core-${finalAttrs.version}/SHA256SUMS";
+-        hash = "sha256-w/4sIOBYR1d/YzzMqwzH6wRHOPQnNg8x7yS96+eWk8g=";
+-      };
+-
+-      signatures = fetchurl {
+-        url = "https://bitcoincore.org/bin/bitcoin-core-${finalAttrs.version}/SHA256SUMS.asc";
+-        hash = "sha256-hkztGd2fUel7JJbe9RGSfJXGozhb085XvmqPjks96l4=";
+-      };
+-
+-      verifyBuilderKeys =
+-        let
+-          script = publicKey: ''
+-            echo "Checking if public key ${publicKey} signed the checksum file..."
+-            grep "^\[GNUPG:\] VALIDSIG .* ${publicKey}$" verify.log > /dev/null
+-            echo "OK"
+-          '';
+-        in
+-        builtins.concatStringsSep "\n" (map script builderKeys);
+-    in
+-    ''
+-      pushd $(mktemp -d)
+-      export GNUPGHOME=$PWD/gnupg
+-      mkdir -m 700 -p $GNUPGHOME
+-      gpg --no-autostart --batch --import ${publicKeys}/builder-keys/*
+-      ln -s ${checksums} ./SHA256SUMS
+-      ln -s ${signatures} ./SHA256SUMS.asc
+-      ln -s $src ./bitcoin-${finalAttrs.version}.tar.gz
+-      gpg --no-autostart --batch --verify --status-fd 1 SHA256SUMS.asc SHA256SUMS > verify.log
+-      ${verifyBuilderKeys}
+-      echo "Checking ${checksums} for bitcoin-${finalAttrs.version}.tar.gz..."
+-      grep bitcoin-${finalAttrs.version}.tar.gz SHA256SUMS > SHA256SUMS.filtered
+-      echo "Verifying the checksum of bitcoin-${finalAttrs.version}.tar.gz..."
+-      sha256sum -c SHA256SUMS.filtered
+-      popd
+-    '';
+-
+-  postInstall = ''
+-    cd ..
+-    installShellCompletion --bash contrib/completions/bash/bitcoin-cli.bash
+-    installShellCompletion --bash contrib/completions/bash/bitcoind.bash
+-    installShellCompletion --bash contrib/completions/bash/bitcoin-tx.bash
+-
+-    installShellCompletion --fish contrib/completions/fish/bitcoin-cli.fish
+-    installShellCompletion --fish contrib/completions/fish/bitcoind.fish
+-    installShellCompletion --fish contrib/completions/fish/bitcoin-tx.fish
+-    installShellCompletion --fish contrib/completions/fish/bitcoin-util.fish
+-    installShellCompletion --fish contrib/completions/fish/bitcoin-wallet.fish
+-  ''
+-  + lib.optionalString withGui ''
+-    installShellCompletion --fish contrib/completions/fish/bitcoin-qt.fish
+-
+-    install -Dm644 ${desktop} $out/share/applications/bitcoin-qt.desktop
+-    substituteInPlace $out/share/applications/bitcoin-qt.desktop --replace "Icon=bitcoin128" "Icon=bitcoin"
+-    install -Dm644 share/pixmaps/bitcoin256.png $out/share/icons/hicolor/256x256/apps/bitcoin.png
+-  '';
+-
+-  cmakeFlags = [
+-    (lib.cmakeBool "BUILD_BENCH" false)
+-    (lib.cmakeBool "WITH_ZMQ" true)
+-    (lib.cmakeBool "WITH_USDT" enableTracing)
+-  ]
+-  ++ lib.optionals (!finalAttrs.doCheck) [
+-    (lib.cmakeBool "BUILD_TESTS" false)
+-    (lib.cmakeBool "BUILD_FUZZ_BINARY" false)
+-    (lib.cmakeBool "BUILD_GUI_TESTS" false)
+-  ]
+-  ++ lib.optionals (!withWallet) [
+-    (lib.cmakeBool "ENABLE_WALLET" false)
+-  ]
+-  ++ lib.optionals withGui [
+-    (lib.cmakeBool "BUILD_GUI" true)
+-  ];
+-
+-  env = lib.optionalAttrs (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isStatic) {
+-    NIX_LDFLAGS = "-levent_core";
+-  };
+-
+-  nativeCheckInputs = [ python3 ];
+-
+-  doCheck = true;
+-
+-  checkFlags = [
+-    "LC_ALL=en_US.UTF-8"
+-  ]
+-  # QT_PLUGIN_PATH needs to be set when executing QT, which is needed when testing Bitcoin's GUI.
+-  # See also https://github.com/NixOS/nixpkgs/issues/24256
+-  ++ lib.optional withGui "QT_PLUGIN_PATH=${qtbase}/${qtbase.qtPluginPrefix}";
+-
+-  enableParallelBuilding = true;
+-
+-  __darwinAllowLocalNetworking = true;
+-
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-  ];
+-  versionCheckProgram = "${placeholder "out"}/bin/bitcoin-cli";
+-  doInstallCheck = true;
+-
+-  passthru.tests = {
+-    smoke-test = nixosTests.bitcoind;
+-  };
 -
 -  meta = {
--    description = "Perforce Helix Visual Client";
--    homepage = "https://www.perforce.com";
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    license = lib.licenses.unfreeRedistributable;
--    platforms = builtins.attrNames srcs;
+-    description = "Peer-to-peer electronic cash system";
+-    longDescription = ''
+-      Bitcoin is a free open source peer-to-peer electronic cash system that is
+-      completely decentralized, without the need for a central server or trusted
+-      parties. Users hold the crypto keys to their own money and transact directly
+-      with each other, with the help of a P2P network to check for double-spending.
+-    '';
+-    homepage = "https://bitcoin.org/en/";
+-    downloadPage = "https://bitcoincore.org/bin/bitcoin-core-${finalAttrs.version}/";
+-    changelog = "https://bitcoincore.org/en/releases/${finalAttrs.version}/";
 -    maintainers = with lib.maintainers; [
--      impl
--      nathyong
--      nioncode
+-      prusnak
+-      roconnor
 -    ];
+-    license = lib.licenses.mit;
+-    platforms = lib.platforms.unix;
 -  };
--}
-diff --git a/pkgs/applications/version-management/p4v/linux.nix b/pkgs/applications/version-management/p4v/linux.nix
-deleted file mode 100644
-index df6d516e1cbe..000000000000
---- a/pkgs/applications/version-management/p4v/linux.nix
-+++ /dev/null
-@@ -1,112 +0,0 @@
--{
--  stdenv,
--  autoPatchelfHook,
--  cups,
--  dbus,
--  fontconfig,
--  gccForLibs,
--  libx11,
--  libxcomposite,
--  libxcursor,
--  libxdamage,
--  libxext,
--  libxi,
--  libxrandr,
--  libxrender,
--  libxtst,
--  libinput,
--  libxcb,
--  libxkbcommon,
--  nss,
--  qtbase,
--  qtmultimedia,
--  qtsvg,
--  qttools,
--  qtwebengine,
--  qtwebview,
--  libxcb-image,
--  libxcb-keysyms,
--  libxcb-render-util,
--  libxcb-wm,
--}:
--
--{
--  pname,
--  version,
--  src,
--  meta,
--}:
--let
--  unwrapped = stdenv.mkDerivation {
--    pname = "${pname}-unwrapped";
--    inherit version src meta;
--
--    nativeBuildInputs = [ autoPatchelfHook ];
--    buildInputs = [
--      cups
--      dbus
--      fontconfig
--      gccForLibs
--      libx11
--      libxcomposite
--      libxcursor
--      libxdamage
--      libxext
--      libxi
--      libxrandr
--      libxrender
--      libxtst
--      libinput
--      libxcb
--      libxkbcommon
--      nss
--      qtbase
--      qtmultimedia
--      qtsvg
--      qttools
--      qtwebengine
--      qtwebview
--      libxcb-image
--      libxcb-keysyms
--      libxcb-render-util
--      libxcb-wm
--    ];
--
--    dontBuild = true;
--
--    # Don't wrap the Qt apps; upstream has its own wrapper scripts.
--    dontWrapQtApps = true;
--
--    postPatch = ''
--      rm -r lib/plugins lib/libQt6* lib/libssl* lib/libicu* lib/libcrypto*
--    '';
--
--    installPhase = ''
--      mkdir -p $out
--      cp -r bin lib $out
--      addAutoPatchelfSearchPath $out/lib
--      ln -s "${qtbase}/${qtbase.qtPluginPrefix}" $out/lib/plugins
--    '';
--
--    preFixup = ''
--      patchelf --clear-symbol-version close $out/bin/p4{v,admin}.bin
--    '';
--  };
--in
--stdenv.mkDerivation {
--  inherit pname version;
--
--  # Build a "clean" version of the package so that we don't add extra ".bin" or
--  # configuration files to users' PATHs. We can't easily put the unwrapped
--  # package files in libexec (where they belong, probably) because the upstream
--  # wrapper scripts have the bin directory hardcoded.
--  buildCommand = ''
--    mkdir -p $out/bin
--    for f in p4admin p4merge p4v p4vc; do
--      ln -s ${unwrapped}/bin/$f $out/bin
--    done
--  '';
--  preferLocalBuild = true;
--
--  inherit (unwrapped) meta passthru;
--}
-diff --git a/pkgs/by-name/p4/p4v/darwin.nix b/pkgs/by-name/p4/p4v/darwin.nix
+-})
+diff --git a/pkgs/by-name/bi/bitcoin/package.nix b/pkgs/by-name/bi/bitcoin/package.nix
 new file mode 100644
-index 000000000000..fed85c3bc319
+index 000000000000..e84c04887ac6
 --- /dev/null
-+++ b/pkgs/by-name/p4/p4v/darwin.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, undmg }:
-+
++++ b/pkgs/by-name/bi/bitcoin/package.nix
+@@ -0,0 +1,220 @@
 +{
-+  pname,
-+  version,
-+  src,
-+  meta,
-+}:
-+stdenv.mkDerivation {
-+  inherit
-+    pname
-+    version
-+    src
-+    meta
-+    ;
-+
-+  nativeBuildInputs = [ undmg ];
-+
-+  sourceRoot = ".";
-+
-+  installPhase = ''
-+    mkdir -p $out/Applications $out/bin
-+
-+    # Install Qt applications.
-+    for f in p4admin.app p4merge.app p4v.app; do
-+      mv $f $out/Applications
-+    done
-+
-+    # Install p4vc separately (it's a tiny shell script).
-+    mv p4vc $out/bin
-+    substituteInPlace $out/bin/p4vc \
-+      --replace /Applications $out/Applications
-+  '';
-+}
-diff --git a/pkgs/by-name/p4/p4v/linux.nix b/pkgs/by-name/p4/p4v/linux.nix
-new file mode 100644
-index 000000000000..df6d516e1cbe
---- /dev/null
-+++ b/pkgs/by-name/p4/p4v/linux.nix
-@@ -0,0 +1,112 @@
-+{
-+  stdenv,
-+  autoPatchelfHook,
-+  cups,
-+  dbus,
-+  fontconfig,
-+  gccForLibs,
-+  libx11,
-+  libxcomposite,
-+  libxcursor,
-+  libxdamage,
-+  libxext,
-+  libxi,
-+  libxrandr,
-+  libxrender,
-+  libxtst,
-+  libinput,
-+  libxcb,
-+  libxkbcommon,
-+  nss,
-+  qtbase,
-+  qtmultimedia,
-+  qtsvg,
-+  qttools,
-+  qtwebengine,
-+  qtwebview,
-+  libxcb-image,
-+  libxcb-keysyms,
-+  libxcb-render-util,
-+  libxcb-wm,
-+}:
-+
-+{
-+  pname,
-+  version,
-+  src,
-+  meta,
-+}:
-+let
-+  unwrapped = stdenv.mkDerivation {
-+    pname = "${pname}-unwrapped";
-+    inherit version src meta;
-+
-+    nativeBuildInputs = [ autoPatchelfHook ];
-+    buildInputs = [
-+      cups
-+      dbus
-+      fontconfig
-+      gccForLibs
-+      libx11
-+      libxcomposite
-+      libxcursor
-+      libxdamage
-+      libxext
-+      libxi
-+      libxrandr
-+      libxrender
-+      libxtst
-+      libinput
-+      libxcb
-+      libxkbcommon
-+      nss
-+      qtbase
-+      qtmultimedia
-+      qtsvg
-+      qttools
-+      qtwebengine
-+      qtwebview
-+      libxcb-image
-+      libxcb-keysyms
-+      libxcb-render-util
-+      libxcb-wm
-+    ];
-+
-+    dontBuild = true;
-+
-+    # Don't wrap the Qt apps; upstream has its own wrapper scripts.
-+    dontWrapQtApps = true;
-+
-+    postPatch = ''
-+      rm -r lib/plugins lib/libQt6* lib/libssl* lib/libicu* lib/libcrypto*
-+    '';
-+
-+    installPhase = ''
-+      mkdir -p $out
-+      cp -r bin lib $out
-+      addAutoPatchelfSearchPath $out/lib
-+      ln -s "${qtbase}/${qtbase.qtPluginPrefix}" $out/lib/plugins
-+    '';
-+
-+    preFixup = ''
-+      patchelf --clear-symbol-version close $out/bin/p4{v,admin}.bin
-+    '';
-+  };
-+in
-+stdenv.mkDerivation {
-+  inherit pname version;
-+
-+  # Build a "clean" version of the package so that we don't add extra ".bin" or
-+  # configuration files to users' PATHs. We can't easily put the unwrapped
-+  # package files in libexec (where they belong, probably) because the upstream
-+  # wrapper scripts have the bin directory hardcoded.
-+  buildCommand = ''
-+    mkdir -p $out/bin
-+    for f in p4admin p4merge p4v p4vc; do
-+      ln -s ${unwrapped}/bin/$f $out/bin
-+    done
-+  '';
-+  preferLocalBuild = true;
-+
-+  inherit (unwrapped) meta passthru;
-+}
-diff --git a/pkgs/by-name/p4/p4v/package.nix b/pkgs/by-name/p4/p4v/package.nix
-new file mode 100644
-index 000000000000..5466a29ecb0a
---- /dev/null
-+++ b/pkgs/by-name/p4/p4v/package.nix
-@@ -0,0 +1,49 @@
-+{
++  lib,
 +  stdenv,
 +  fetchurl,
-+  lib,
-+  callPackage,
-+  qt6Packages,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  installShellFiles,
++  darwin,
++  boost,
++  libevent,
++  zeromq,
++  zlib,
++  sqlite,
++  qrencode,
++  libsystemtap,
++  capnproto,
++  python3,
++  versionCheckHook,
++  nixosTests,
++  withGui ? true,
++  qt6,
++  withWallet ? true,
++  enableTracing ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isStatic,
++  gnupg,
++  # Signatures from the following GPG public keys checked during verification of the source code.
++  # The list can be found at https://github.com/bitcoin-core/guix.sigs/tree/main/builder-keys
++  builderKeys ? [
++    "152812300785C96444D3334D17565732E08E5E41" # achow101.gpg
++    "9EDAFF80E080659604F4A76B2EBB056FD847F8A7" # Emzy.gpg
++    # "6B002C6EA3F91B1B0DF0C9BC8F617F1200A6D25C" # glozow.gpg (not signed 31.0)
++    "D1DBF2C4B96F2DEBF4C16654410108112E7EA81F" # hebasto.gpg
++    # "71A3B16735405025D447E8F274810B012346C9A6" # laanwj.gpg (not signed 31.0)
++    "67AA5B46E7AF78053167FE343B8F814A784218F8"
++  ],
 +}:
 +
 +let
-+  # Upstream replaces minor versions, so use archived URLs.
-+  srcs = rec {
-+    x86_64-linux = fetchurl {
-+      url = "https://web.archive.org/web/20240612193642id_/https://ftp.perforce.com/perforce/r24.2/bin.linux26x86_64/p4v.tgz";
-+      sha256 = "sha256-HA99fHcmgli/vVnr0M8ZJEsaZ2ZLzpG3M8S77oDYJyE=";
-+    };
-+    aarch64-darwin = fetchurl {
-+      url = "https://web.archive.org/web/20240612194532id_/https://ftp.perforce.com/perforce/r24.2/bin.macosx12u/P4V.dmg";
-+      sha256 = "sha256-PS7gfDdWspyL//YWLkrsGi5wh6SIeAry2yef1/V0d6o=";
-+    };
-+    # this is universal
-+    x86_64-darwin = aarch64-darwin;
++  desktop = fetchurl {
++    # c2e5f3e is the last commit when the debian/bitcoin-qt.desktop file was changed
++    url = "https://raw.githubusercontent.com/bitcoin-core/packaging/c2e5f3e20a8093ea02b73cbaf113bc0947b4140e/debian/bitcoin-qt.desktop";
++    sha256 = "0cpna0nxcd1dw3nnzli36nf9zj28d2g9jf5y0zl9j18lvanvniha";
 +  };
 +
-+  mkDerivation =
-+    if stdenv.hostPlatform.isDarwin then
-+      callPackage ./darwin.nix { }
-+    else
-+      qt6Packages.callPackage ./linux.nix { };
-+in
-+mkDerivation {
-+  pname = "p4v";
-+  version = "2024.2/2606884";
++  inherit (darwin) autoSignDarwinBinariesHook;
 +
-+  src =
-+    srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = if withGui then "bitcoin" else "bitcoind";
++  version = "31.0";
++
++  src = fetchurl {
++    urls = [
++      "https://bitcoincore.org/bin/bitcoin-core-${finalAttrs.version}/bitcoin-${finalAttrs.version}.tar.gz"
++    ];
++    # hash retrieved from signed SHA256SUMS
++    sha256 = "0ba0ef5eea3aefd96cc1774be274c3d594812cfac0988809d706738bb067b3e3";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    installShellFiles
++    gnupg
++  ]
++  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
++    autoSignDarwinBinariesHook
++  ]
++  ++ lib.optionals withGui [ qt6.wrapQtAppsHook ];
++
++  buildInputs = [
++    boost
++    libevent
++    (zeromq.override {
++      enableCurve = false;
++      enableDrafts = false;
++      libsodium = null;
++    })
++    zlib
++    capnproto
++  ]
++  ++ lib.optionals enableTracing [ libsystemtap ]
++  ++ lib.optionals withWallet [ sqlite ]
++  ++ lib.optionals withGui [
++    qrencode
++    qt6.qtbase
++    qt6.qttools
++  ];
++
++  preUnpack =
++    let
++      publicKeys = fetchFromGitHub {
++        owner = "bitcoin-core";
++        repo = "guix.sigs";
++        rev = "8427342623f66a98e4b2503e5e15eb41485200d2";
++        sha256 = "sha256-X1mA1iPAb0OE9RNP9O5rFe9rzsui+BWQ2zMcV7SghXE=";
++      };
++
++      checksums = fetchurl {
++        url = "https://bitcoincore.org/bin/bitcoin-core-${finalAttrs.version}/SHA256SUMS";
++        hash = "sha256-w/4sIOBYR1d/YzzMqwzH6wRHOPQnNg8x7yS96+eWk8g=";
++      };
++
++      signatures = fetchurl {
++        url = "https://bitcoincore.org/bin/bitcoin-core-${finalAttrs.version}/SHA256SUMS.asc";
++        hash = "sha256-hkztGd2fUel7JJbe9RGSfJXGozhb085XvmqPjks96l4=";
++      };
++
++      verifyBuilderKeys =
++        let
++          script = publicKey: ''
++            echo "Checking if public key ${publicKey} signed the checksum file..."
++            grep "^\[GNUPG:\] VALIDSIG .* ${publicKey}$" verify.log > /dev/null
++            echo "OK"
++          '';
++        in
++        builtins.concatStringsSep "\n" (map script builderKeys);
++    in
++    ''
++      pushd $(mktemp -d)
++      export GNUPGHOME=$PWD/gnupg
++      mkdir -m 700 -p $GNUPGHOME
++      gpg --no-autostart --batch --import ${publicKeys}/builder-keys/*
++      ln -s ${checksums} ./SHA256SUMS
++      ln -s ${signatures} ./SHA256SUMS.asc
++      ln -s $src ./bitcoin-${finalAttrs.version}.tar.gz
++      gpg --no-autostart --batch --verify --status-fd 1 SHA256SUMS.asc SHA256SUMS > verify.log
++      ${verifyBuilderKeys}
++      echo "Checking ${checksums} for bitcoin-${finalAttrs.version}.tar.gz..."
++      grep bitcoin-${finalAttrs.version}.tar.gz SHA256SUMS > SHA256SUMS.filtered
++      echo "Verifying the checksum of bitcoin-${finalAttrs.version}.tar.gz..."
++      sha256sum -c SHA256SUMS.filtered
++      popd
++    '';
++
++  postInstall = ''
++    cd ..
++    installShellCompletion --bash contrib/completions/bash/bitcoin-cli.bash
++    installShellCompletion --bash contrib/completions/bash/bitcoind.bash
++    installShellCompletion --bash contrib/completions/bash/bitcoin-tx.bash
++
++    installShellCompletion --fish contrib/completions/fish/bitcoin-cli.fish
++    installShellCompletion --fish contrib/completions/fish/bitcoind.fish
++    installShellCompletion --fish contrib/completions/fish/bitcoin-tx.fish
++    installShellCompletion --fish contrib/completions/fish/bitcoin-util.fish
++    installShellCompletion --fish contrib/completions/fish/bitcoin-wallet.fish
++  ''
++  + lib.optionalString withGui ''
++    installShellCompletion --fish contrib/completions/fish/bitcoin-qt.fish
++
++    install -Dm644 ${desktop} $out/share/applications/bitcoin-qt.desktop
++    substituteInPlace $out/share/applications/bitcoin-qt.desktop --replace "Icon=bitcoin128" "Icon=bitcoin"
++    install -Dm644 share/pixmaps/bitcoin256.png $out/share/icons/hicolor/256x256/apps/bitcoin.png
++  '';
++
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_BENCH" false)
++    (lib.cmakeBool "WITH_ZMQ" true)
++    (lib.cmakeBool "WITH_USDT" enableTracing)
++  ]
++  ++ lib.optionals (!finalAttrs.doCheck) [
++    (lib.cmakeBool "BUILD_TESTS" false)
++    (lib.cmakeBool "BUILD_FUZZ_BINARY" false)
++    (lib.cmakeBool "BUILD_GUI_TESTS" false)
++  ]
++  ++ lib.optionals (!withWallet) [
++    (lib.cmakeBool "ENABLE_WALLET" false)
++  ]
++  ++ lib.optionals withGui [
++    (lib.cmakeBool "BUILD_GUI" true)
++  ];
++
++  env = lib.optionalAttrs (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isStatic) {
++    NIX_LDFLAGS = "-levent_core";
++  };
++
++  nativeCheckInputs = [ python3 ];
++
++  doCheck = true;
++
++  checkFlags = [
++    "LC_ALL=en_US.UTF-8"
++  ]
++  # QT_PLUGIN_PATH needs to be set when executing QT, which is needed when testing Bitcoin's GUI.
++  # See also https://github.com/NixOS/nixpkgs/issues/24256
++  ++ lib.optional withGui "QT_PLUGIN_PATH=${qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}";
++
++  enableParallelBuilding = true;
++
++  __darwinAllowLocalNetworking = true;
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgram = "${placeholder "out"}/bin/bitcoin-cli";
++  doInstallCheck = true;
++
++  passthru.tests = {
++    smoke-test = nixosTests.bitcoind;
++  };
 +
 +  meta = {
-+    description = "Perforce Helix Visual Client";
-+    homepage = "https://www.perforce.com";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfreeRedistributable;
-+    platforms = builtins.attrNames srcs;
++    description = "Peer-to-peer electronic cash system";
++    longDescription = ''
++      Bitcoin is a free open source peer-to-peer electronic cash system that is
++      completely decentralized, without the need for a central server or trusted
++      parties. Users hold the crypto keys to their own money and transact directly
++      with each other, with the help of a P2P network to check for double-spending.
++    '';
++    homepage = "https://bitcoin.org/en/";
++    downloadPage = "https://bitcoincore.org/bin/bitcoin-core-${finalAttrs.version}/";
++    changelog = "https://bitcoincore.org/en/releases/${finalAttrs.version}/";
 +    maintainers = with lib.maintainers; [
-+      impl
-+      nathyong
-+      nioncode
++      prusnak
++      roconnor
 +    ];
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2f9e52e654f5..a5858258426a 100644
+index a5858258426a..285208d3150d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9708,8 +9708,6 @@ with pkgs;
-     protobuf = protobuf_21;
+@@ -10510,16 +10510,6 @@ with pkgs;
+     withGui = false;
    };
  
--  p4v = qt6Packages.callPackage ../applications/version-management/p4v { };
+-  bitcoin = qt6Packages.callPackage ../applications/blockchains/bitcoin {
+-    withGui = true;
+-    zeromq = zeromq.override {
+-      enableCurve = false;
+-      enableDrafts = false;
+-      libsodium = null;
+-    };
+-    inherit (darwin) autoSignDarwinBinariesHook;
+-  };
 -
-   pcmanfm-qt = lxqt.pcmanfm-qt;
- 
-   pijuice = with python3Packages; toPythonApplication pijuice;
+   bitcoind = bitcoin.override {
+     withGui = false;
+   };
