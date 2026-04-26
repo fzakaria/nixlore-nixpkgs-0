@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "brett" <brett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: simplify kernelIsCompatible function
-Date: Sun, 26 Apr 2026 18:10:53 +0000
-Message-ID: <510656.merged.1777227053@nixpkgs.nixlore.dev>
-In-Reply-To: <510656@nixpkgs.nixlore.dev>
-References: <510656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nmtrust: init at 0.1.0
+Date: Sun, 26 Apr 2026 19:14:11 +0000
+Message-ID: <510650.c4322796929@nixpkgs.nixlore.dev>
+In-Reply-To: <510650@nixpkgs.nixlore.dev>
+References: <510650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510656
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510650#issuecomment-4322796929
+X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3854adcaf99548d2a7b3bb72710a0b7d100c63f.
+@symphorien: Thank you for the additional feedback. I should have caught that. I fixed the other pkgs.systemd mistake.
