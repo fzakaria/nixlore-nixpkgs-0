@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cliff: 2.12.0 -> 2.13.1
-Date: Sun, 26 Apr 2026 17:22:29 +0000
-Message-ID: <513706.c4322579011@nixpkgs.nixlore.dev>
-In-Reply-To: <513706@nixpkgs.nixlore.dev>
-References: <513706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-show-asm: 0.2.57 -> 0.2.58
+Date: Sun, 26 Apr 2026 17:22:31 +0000
+Message-ID: <513726.c4322579059@nixpkgs.nixlore.dev>
+In-Reply-To: <513726@nixpkgs.nixlore.dev>
+References: <513726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513706#issuecomment-4322579011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513726#issuecomment-4322579059
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
