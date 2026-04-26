@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lace-wing" <lace-wing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: update on 2026-04-26
-Date: Sun, 26 Apr 2026 18:38:42 +0000
-Message-ID: <512866.merged.1777228722@nixpkgs.nixlore.dev>
-In-Reply-To: <512866@nixpkgs.nixlore.dev>
-References: <512866@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: direnv
+Date: Sun, 26 Apr 2026 19:56:20 +0000
+Message-ID: <513019.c4322873025@nixpkgs.nixlore.dev>
+In-Reply-To: <513019@nixpkgs.nixlore.dev>
+References: <513019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512866
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513019#issuecomment-4322873025
+X-GitHub-Login: lace-wing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29aaab6fd465cb325cba331012727bd7301af205.
+The fix identified in #513543 fixes the hang. Likely somewhere in its shell hook it got into suspense and never recovered.
