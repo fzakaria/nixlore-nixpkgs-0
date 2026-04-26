@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: 19.0.0 -> 19.0.1
-Date: Sun, 26 Apr 2026 15:44:46 +0000
-Message-ID: <513569.merged.1777218286@nixpkgs.nixlore.dev>
-In-Reply-To: <513569@nixpkgs.nixlore.dev>
-References: <513569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos: Set mmap ASLR entropy to a safe default on AArch64
+Date: Sun, 26 Apr 2026 15:44:56 +0000
+Message-ID: <513687.c4322396042@nixpkgs.nixlore.dev>
+In-Reply-To: <513687@nixpkgs.nixlore.dev>
+References: <513687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513569
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513687#issuecomment-4322396042
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deeeee28059d35cec24b1e349fafbd731b57beea.
+The previous backport PR was merged despite the CI telling it was the wrong branch too: https://github.com/NixOS/nixpkgs/actions/runs/24614417516/job/71974313453
