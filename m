@@ -1,17 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] daed: 1.0.0 -> 1.27.0, add nixos module and test
-Date: Sun, 26 Apr 2026 21:10:01 +0000
-Message-ID: <510895.r4177463445@nixpkgs.nixlore.dev>
-In-Reply-To: <510895@nixpkgs.nixlore.dev>
-References: <510895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups: 2.4.16 -> 2.4.17
+Date: Sun, 26 Apr 2026 21:10:28 +0000
+Message-ID: <510936.closed.1777237828@nixpkgs.nixlore.dev>
+In-Reply-To: <510936@nixpkgs.nixlore.dev>
+References: <510936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510895#pullrequestreview-4177463445
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510936
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirelagin <kirelagin@users.noreply.github.com>
+Closed without merging.
