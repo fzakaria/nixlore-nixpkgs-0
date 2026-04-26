@@ -1,78 +1,31 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/44] qtengine: drop Qt5 build
-Date: Sun, 26 Apr 2026 12:57:07 +0000
-Message-ID: <513691.patch.16cc11592fa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/44] qtstyleplugin-kvantum: make kwindowsystem dependency optional
+Date: Sun, 26 Apr 2026 12:57:08 +0000
+Message-ID: <513691.patch.e857ff626849@nixpkgs.nixlore.dev>
 In-Reply-To: <513691@nixpkgs.nixlore.dev>
 References: <513691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691/commits/16cc11592fa2b19e67772405468fd6e7738190a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691/commits/e857ff6268495adb03af23e47e7207cca207c7c0
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qt/qtengine/package.nix | 33 +---------------------------
- 1 file changed, 1 insertion(+), 32 deletions(-)
+ pkgs/development/libraries/qtstyleplugin-kvantum/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/qt/qtengine/package.nix b/pkgs/by-name/qt/qtengine/package.nix
-index 70ee18462c95..eff435bf7ada 100644
---- a/pkgs/by-name/qt/qtengine/package.nix
-+++ b/pkgs/by-name/qt/qtengine/package.nix
-@@ -4,7 +4,6 @@
-   cmake,
-   ninja,
-   kdePackages,
--  libsForQt5,
-   fetchFromGitHub,
- }:
- stdenv.mkDerivation (finalAttrs: {
-@@ -18,11 +17,6 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-aJ5ZdIX10nmhzMLjP6QMuFJHvljJD+xcojuKZjPkr70=";
-   };
- 
--  outputs = [
--    "out"
--    "qt5"
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     ninja
-@@ -35,34 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
-     kdePackages.kiconthemes
-   ];
- 
--  # Workaround for Qt5/Qt6 dual support, similar to breeze (pkgs/kde/plasma/breeze)
-   cmakeFlags = [
-     "-DQT6_PLUGINDIR=${placeholder "out"}/${kdePackages.qtbase.qtPluginPrefix}"
--    "-DQT5_PLUGINDIR=${placeholder "qt5"}/${libsForQt5.qtbase.qtPluginPrefix}"
--    "-DQT5_LIBDIR=${placeholder "qt5"}/lib"
--    "-DQt5_DIR=${libsForQt5.qtbase.dev}/lib/cmake/Qt5"
--    "-DQt5Core_DIR=${libsForQt5.qtbase.dev}/lib/cmake/Qt5Core"
--    "-DQt5DBus_DIR=${libsForQt5.qtbase.dev}/lib/cmake/Qt5DBus"
--    "-DQt5Gui_DIR=${libsForQt5.qtbase.dev}/lib/cmake/Qt5Gui"
--    "-DQt5Widgets_DIR=${libsForQt5.qtbase.dev}/lib/cmake/Qt5Widgets"
--    "-DQt5Xml_DIR=${libsForQt5.qtbase.dev}/lib/cmake/Qt5Xml"
--    "-DQt5ThemeSupport_DIR=${libsForQt5.qtbase.dev}/lib/cmake/Qt5ThemeSupport"
--    "-DQt5ThemeSupport_LIBRARY=${libsForQt5.qtbase.out}/lib/libQt5ThemeSupport.a"
--    "-DQt5ThemeSupport_INCLUDE_DIR=${libsForQt5.qtbase.dev}/include/QtThemeSupport/${libsForQt5.qtbase.version}"
--    "-DQt5Network_DIR=${libsForQt5.qtbase.dev}/lib/cmake/Qt5Network"
--    "-DQt5Qml_DIR=${libsForQt5.qtdeclarative.dev}/lib/cmake/Qt5Qml"
--    "-DQt5Quick_DIR=${libsForQt5.qtdeclarative.dev}/lib/cmake/Qt5Quick"
--    "-DQt5QmlModels_DIR=${libsForQt5.qtdeclarative.dev}/lib/cmake/Qt5QmlModels"
--    "-DQt5QuickControls2_DIR=${libsForQt5.qtquickcontrols2.dev}/lib/cmake/Qt5QuickControls2"
--
--    "-DKF5Auth_DIR=${libsForQt5.kauth.dev}/lib/cmake/KF5Auth"
--    "-DKF5Codecs_DIR=${libsForQt5.kcodecs.dev}/lib/cmake/KF5Codecs"
--    "-DKF5Config_DIR=${libsForQt5.kconfig.dev}/lib/cmake/KF5Config"
--    "-DKF5ConfigWidgets_DIR=${libsForQt5.kconfigwidgets.dev}/lib/cmake/KF5ConfigWidgets"
--    "-DKF5CoreAddons_DIR=${libsForQt5.kcoreaddons.dev}/lib/cmake/KF5CoreAddons"
--    "-DKF5GuiAddons_DIR=${libsForQt5.kguiaddons.dev}/lib/cmake/KF5GuiAddons"
--    "-DKF5IconThemes_DIR=${libsForQt5.kiconthemes.dev}/lib/cmake/KF5IconThemes"
--    "-DKF5WidgetsAddons_DIR=${libsForQt5.kwidgetsaddons.dev}/lib/cmake/KF5WidgetsAddons"
-+    "-DBUILD_QT5=OFF"
-   ];
- 
-   dontWrapQtApps = true;
+diff --git a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
+index fc9122f5cd72..61be4606df9d 100644
+--- a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
++++ b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
+@@ -8,7 +8,7 @@
+   qtbase,
+   qtsvg,
+   qtx11extras ? null, # Qt 5 only
+-  kwindowsystem,
++  kwindowsystem ? null, # Qt 6 only
+   qtwayland,
+   libx11,
+   libxext,
