@@ -1,62 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.clion: 2026.1 -> 2026.1.1
-Date: Sun, 26 Apr 2026 10:32:26 +0000
-Message-ID: <513659.patch.6683ec7bc698@nixpkgs.nixlore.dev>
-In-Reply-To: <513659@nixpkgs.nixlore.dev>
-References: <513659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muffet: 2.11.2 -> 2.11.3
+Date: Sun, 26 Apr 2026 10:33:54 +0000
+Message-ID: <513639.c4321828900@nixpkgs.nixlore.dev>
+In-Reply-To: <513639@nixpkgs.nixlore.dev>
+References: <513639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513659/commits/6683ec7bc69810ddb038b3dcdf50ef344e68f157
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513639#issuecomment-4321828900
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/jetbrains/ides/clion.nix          | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/applications/editors/jetbrains/ides/clion.nix b/pkgs/applications/editors/jetbrains/ides/clion.nix
-index 5b905826c9e1..60f00e2ec1f3 100644
---- a/pkgs/applications/editors/jetbrains/ides/clion.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/clion.nix
-@@ -21,20 +21,20 @@ let
-   # update-script-start: urls
-   urls = {
-     x86_64-linux = {
--      url = "https://download.jetbrains.com/cpp/CLion-2026.1.tar.gz";
--      hash = "sha256-r5flY2u6aCkI8q7ZcGWYLLxxcWWp3gtTkdBdKoacIB0=";
-+      url = "https://download.jetbrains.com/cpp/CLion-2026.1.1.tar.gz";
-+      hash = "sha256-6S0+ASWF7du0tHyfLu/6ZmxymP79m3bwxOxQTFfsoJs=";
-     };
-     aarch64-linux = {
--      url = "https://download.jetbrains.com/cpp/CLion-2026.1-aarch64.tar.gz";
--      hash = "sha256-1N1JLpHBAFSDOYLl98KxDBpGmgVMlRFuV49/a2jGHfQ=";
-+      url = "https://download.jetbrains.com/cpp/CLion-2026.1.1-aarch64.tar.gz";
-+      hash = "sha256-niaHFXxXPh1iH26aAmHES2F/xbfkPJ18erDXFZign+g=";
-     };
-     x86_64-darwin = {
--      url = "https://download.jetbrains.com/cpp/CLion-2026.1.dmg";
--      hash = "sha256-m3AEgpDjUDMJQ7320XuqpEHwe4ItYX8JYq0ZpITaKcs=";
-+      url = "https://download.jetbrains.com/cpp/CLion-2026.1.1.dmg";
-+      hash = "sha256-LWbFIC2xhh2Co2/BOTvScGWL9Qs77WAM4A+gxtuA4B4=";
-     };
-     aarch64-darwin = {
--      url = "https://download.jetbrains.com/cpp/CLion-2026.1-aarch64.dmg";
--      hash = "sha256-Crx63jFbJbCX1/XIZg22Oxd7HxFWmB3iXlJofzv03vA=";
-+      url = "https://download.jetbrains.com/cpp/CLion-2026.1.1-aarch64.dmg";
-+      hash = "sha256-8m6SbpkVdQ9QZykVlse9cK8KysXlPn/NA9WysLHh8jk=";
-     };
-   };
-   # update-script-end: urls
-@@ -48,8 +48,8 @@ in
-   product = "CLion";
- 
-   # update-script-start: version
--  version = "2026.1";
--  buildNumber = "261.22158.273";
-+  version = "2026.1.1";
-+  buildNumber = "261.23567.135";
-   # update-script-end: version
- 
-   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
