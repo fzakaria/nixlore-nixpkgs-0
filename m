@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fsspec-xrootd: 0.5.3 -> 0.5.4
-Date: Sun, 26 Apr 2026 07:34:37 +0000
-Message-ID: <513615.patch.2c2f310c5a07@nixpkgs.nixlore.dev>
-In-Reply-To: <513615@nixpkgs.nixlore.dev>
-References: <513615@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.formats.toml: strings are generated in single quotes, which isn't recognized by some programs
+Date: Sun, 26 Apr 2026 07:36:25 +0000
+Message-ID: <513610.c4321542475@nixpkgs.nixlore.dev>
+In-Reply-To: <513610@nixpkgs.nixlore.dev>
+References: <513610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513615/commits/2c2f310c5a079331366b4bce1cee9f15a3401304
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513610#issuecomment-4321542475
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fsspec-xrootd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bummer.
 
-diff --git a/pkgs/development/python-modules/fsspec-xrootd/default.nix b/pkgs/development/python-modules/fsspec-xrootd/default.nix
-index 4ab66502a4b5..e07fdec45aab 100644
---- a/pkgs/development/python-modules/fsspec-xrootd/default.nix
-+++ b/pkgs/development/python-modules/fsspec-xrootd/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fsspec-xrootd";
--  version = "0.5.3";
-+  version = "0.5.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "CoffeaTeam";
-     repo = "fsspec-xrootd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-phtvWBKaBu6piVB226y9R29njI39z6vRLBbwlHZbpKk=";
-+    hash = "sha256-dlSh2TH7SQ95kFNPlSjMa697WdBURRlBxNtNf04uaBU=";
-   };
- 
-   build-system = [
+Literal strings are part of the [TOML spec since 0.3.0](https://toml.io/en/v0.3.0) - released in 2014. So affected packages are at least 12 years behind the spec or just outright non-compliant. 
+
+But as [go-toml is quite explicit of not supporting double quotes here](https://github.com/pelletier/go-toml#keys-and-strings-are-single-quoted), and https://github.com/NixOS/nixpkgs/pull/512319 was introduced to fix breakage in https://github.com/NixOS/nixpkgs/pull/510585, I am out of ideas here atm and lack time to come up with a better solution.
+
+So the easiest way out might just be to revert both of them, and fallback to the older remarshal-based implementation while just eating up the ~70% increase in performance and ~96% increase in closure size. WDYT @zimbatm?
