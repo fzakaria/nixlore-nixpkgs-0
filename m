@@ -1,51 +1,40 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] vimPluginsUpdater: generate plugin licenses
-Date: Sun, 26 Apr 2026 17:28:13 +0000
-Message-ID: <513747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixpkgs-plugin-update: avoid dummy GitHub auth
+Date: Sun, 26 Apr 2026 17:28:14 +0000
+Message-ID: <513747.patch.d1c9df524a35@nixpkgs.nixlore.dev>
+In-Reply-To: <513747@nixpkgs.nixlore.dev>
+References: <513747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513747/commits/d1c9df524a358bd27c133fcf1f38db83087ed040
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Got pinged on discord by @Sigmanificient  and saw mentioned in a github issue that we haven't been generating licenses for any of our plugins. First pass to get a majority of the licenses resolved is utilizing the github endpoint available to us and the nixpkgs mapping logic for that endpoint.
-
-Following the convention in nixpkgs of mapping unknown / missing licenses to `unfree`. Will need manual overrides for niche cases that have unmappable response from github. Spot checked and showed example of overriding a few, but didn't validate ALL `unfree`.
-
-related https://github.com/NixOS/nixpkgs/issues/43716
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513747
-base-commit: f3731de7f82c5432905e1b131722728a4c6d2489
+ .../src/nixpkgs_plugin_update/__init__.py                     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
+index 0625a3d5d959..831f7de6f654 100644
+--- a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
++++ b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
+@@ -89,7 +89,7 @@ class FetchConfig:
+ 
+ def make_request(url: str, token=None) -> urllib.request.Request:
+     headers = {}
+-    if token is not None:
++    if token:
+         headers["Authorization"] = f"token {token}"
+     return urllib.request.Request(url, headers=headers)
+ 
+@@ -140,7 +140,7 @@ class Repo:
+         self._branch = branch
+         # Redirect is the new Repo to use
+         self.redirect: "Repo | None" = None
+-        self.token: str | None = "dummy_token"
++        self.token: str | None = None
+ 
+     @property
+     def name(self):
