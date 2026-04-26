@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nmtrust: init at 0.1.0
-Date: Sun, 26 Apr 2026 16:11:46 +0000
-Message-ID: <510650.r4177134513@nixpkgs.nixlore.dev>
-In-Reply-To: <510650@nixpkgs.nixlore.dev>
-References: <510650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unnix: init at 0.1.1
+Date: Sun, 26 Apr 2026 16:19:50 +0000
+Message-ID: <510775.c4322462088@nixpkgs.nixlore.dev>
+In-Reply-To: <510775@nixpkgs.nixlore.dev>
+References: <510775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510650#pullrequestreview-4177134513
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510775#issuecomment-4322462088
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you think it would be possible to write a nixos test? Some nixos tests contain serveral machines which are networked if that helps
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2975
