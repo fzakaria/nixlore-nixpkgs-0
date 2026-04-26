@@ -1,84 +1,85 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] free5gc-upf: init at 1.0.3
-Date: Sun, 26 Apr 2026 20:51:20 +0000
-Message-ID: <513782.patch.192e4b920ebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] linuxKernel.packages.linux_6_6.gtp5g: init at 0.10.2
+Date: Sun, 26 Apr 2026 20:51:21 +0000
+Message-ID: <513782.patch.632f3b0e5fca@nixpkgs.nixlore.dev>
 In-Reply-To: <513782@nixpkgs.nixlore.dev>
 References: <513782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513782/commits/192e4b920ebbecf2626ddfce17b9565d6d925558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513782/commits/632f3b0e5fca9a57ea1293e340937b0144d76393
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/free5gc-upf/package.nix | 59 +++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/fr/free5gc-upf/package.nix
+ pkgs/os-specific/linux/gtp5g/default.nix | 46 ++++++++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix         |  2 ++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/gtp5g/default.nix
 
-diff --git a/pkgs/by-name/fr/free5gc-upf/package.nix b/pkgs/by-name/fr/free5gc-upf/package.nix
+diff --git a/pkgs/os-specific/linux/gtp5g/default.nix b/pkgs/os-specific/linux/gtp5g/default.nix
 new file mode 100644
-index 000000000000..ffb12e735b11
+index 000000000000..13648be8d058
 --- /dev/null
-+++ b/pkgs/by-name/fr/free5gc-upf/package.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/os-specific/linux/gtp5g/default.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
-+  buildGoModule,
++  stdenv,
 +  fetchFromGitHub,
-+  versionCheckHook,
++
++  kmod,
++  kernel,
++  kernelModuleMakeFlags,
++
 +  nix-update-script,
 +}:
-+buildGoModule (finalAttrs: {
-+  pname = "free5gc-upf";
-+  version = "1.2.12";
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gtp5g";
++  version = "0.10.2";
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "free5gc";
-+    repo = "go-upf";
++    repo = "gtp5g";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-MfQbHVEqnoFzUL5FPIE6dQSJxQD7PAZSbAgy/skHs+8=";
++    hash = "sha256-GJV7iLCbjHn6YxyWLFqS+EATWdZVbVBoJMZdTVG/8bo=";
 +  };
 +
-+  vendorHash = "sha256-VPm0Z67Sm/liIofVm1bI3/HU+lwYtwkg6zMRdZFZTZ8=";
++  nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
 +
-+  ldflags = [
-+    "-X github.com/free5gc/util/version.VERSION=v${finalAttrs.version}"
++  makeFlags = kernelModuleMakeFlags ++ [
++    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "KVER=${kernel.modDirVersion}"
 +  ];
 +
-+  postInstall = ''
-+    mv -v $out/bin/cmd $out/bin/free5gc-upf
++  installPhase = ''
++    install -Dm644 gtp5g.ko "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/gtp5g.ko"
 +  '';
-+
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "irrelevant"; # has no version flag, empty string didn't work
-+
-+  checkFlags =
-+    let
-+      # Skip tests that require gtp5g kernel module
-+      # result in: create: operation not permitted or get family: no such file or directory
-+      skippedTests = [
-+        "TestGtp5g_CreateRules"
-+        "TestNewFlowDesc"
-+        "TestServer"
-+        "TestWaitRoutineStopped"
-+      ];
-+    in
-+    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Open source 5G core network based on 3GPP R15";
++    description = "GTP-U Linux Kernel Module";
 +    homepage = "https://free5gc.org/";
-+    changelog = "https://github.com/free5gc/go-upf/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
++    changelog = "https://github.com/free5gc/gtp5g";
++    license = lib.licenses.gpl2Only;
 +    maintainers = with lib.maintainers; [ felbinger ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "free5gc-upf";
++    broken = lib.versionAtLeast kernel.version "6.18";
 +  };
 +})
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 5102092fa6bb..352fcdd609fb 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -345,6 +345,8 @@ in
+ 
+         gcadapter-oc-kmod = callPackage ../os-specific/linux/gcadapter-oc-kmod { };
+ 
++        gtp5g = callPackage ../os-specific/linux/gtp5g { };
++
+         hyperv-daemons = callPackage ../os-specific/linux/hyperv-daemons { };
+ 
+         e1000e =
