@@ -1,70 +1,64 @@
 From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/35] anki: fix for Yarn 4.14
-Date: Sun, 26 Apr 2026 17:17:07 +0000
-Message-ID: <513745.patch.d99337c5443f@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/35] ansible-language-server: fix for Yarn 4.14
+Date: Sun, 26 Apr 2026 17:17:08 +0000
+Message-ID: <513745.patch.56efd80072dc@nixpkgs.nixlore.dev>
 In-Reply-To: <513745@nixpkgs.nixlore.dev>
 References: <513745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/d99337c5443f56f5f4ce9f17d2c36564b7746c22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/56efd80072dc7dd8ba01dc5c62cbfda8b70046d9
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/anki/package.nix              |  9 ++++++---
- .../an/anki/patches/yarn-4.14-support.patch   | 19 +++++++++++++++++++
- 2 files changed, 25 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/an/anki/patches/yarn-4.14-support.patch
+ .../ansible-language-server/default.nix       |  8 +++++--
+ .../yarn-4.14-support.patch                   | 23 +++++++++++++++++++
+ 2 files changed, 29 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/tools/language-servers/ansible-language-server/yarn-4.14-support.patch
 
-diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
-index 90901a70c01c..9909f92a97b8 100644
---- a/pkgs/by-name/an/anki/package.nix
-+++ b/pkgs/by-name/an/anki/package.nix
-@@ -42,7 +42,7 @@ let
- 
-   srcHash = "sha256-vpAWrZAXqm775sn1I5unPb8L9cqaRqPrVEc4A8SxPOk=";
-   cargoHash = "sha256-qcB+r9VzBz6ACZaXPL26MOxxtb/h2OIuxyc54vUgfPM=";
--  yarnHash = "sha256-EmKeHORr/+qsDzAwtearMi7qodcCgjeAQcy+79HL7Vg=";
-+  yarnHash = "sha256-wi8e9B0EtRMoyH6KhRBNDHM/ffJ+/0Y4f4AZ7eUcXmA=";
-   pythonDeps =
-     with python3Packages;
-     [
-@@ -154,14 +154,17 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     ./patches/skip-formatting-python-code.patch
-     # Used in with-addons.nix
-     ./patches/allow-setting-addons-folder.patch
-+
-+    # Remove after upstream updates to Yarn 4.14
-+    # https://github.com/ankitects/anki/blob/main/package.json#L99
-+    ./patches/yarn-4.14-support.patch
-   ];
- 
-   inherit cargoDeps;
+diff --git a/pkgs/development/tools/language-servers/ansible-language-server/default.nix b/pkgs/development/tools/language-servers/ansible-language-server/default.nix
+index 847cc0241253..332175c1f4d0 100644
+--- a/pkgs/development/tools/language-servers/ansible-language-server/default.nix
++++ b/pkgs/development/tools/language-servers/ansible-language-server/default.nix
+@@ -19,12 +19,16 @@ stdenv.mkDerivation (finalAttrs: {
+     tag = "v${finalAttrs.vscodeAnsibleVersion}";
+     hash = "sha256-DsEW3xP8Fa9nwPuyEFVqG6rvAZgr4TDB6jhyixdvqt8=";
+   };
++  patches = [
++    # Remove when updating, the project migrated to pnpm in https://github.com/ansible/vscode-ansible/commit/afa700ff78ad0839df446d18cb26e71b28559af4
++    ./yarn-4.14-support.patch
++  ];
  
    missingHashes = ./missing-hashes.json;
-   yarnOfflineCache = yarn-berry.fetchYarnBerryDeps {
--    inherit (finalAttrs) missingHashes;
--    yarnLock = "${finalAttrs.src}/yarn.lock";
+ 
+   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
+-    inherit (finalAttrs) src missingHashes;
+-    hash = "sha256-GScYVFdG8MMtPjtXfz7e6Y+A1tFMF9T8suvU+/BhsHY=";
 +    inherit (finalAttrs) src missingHashes patches;
-     hash = yarnHash;
++    hash = "sha256-Lm3cz+ydOee34J2tnlMQuSTzBzFKFpQTXcMreMS3ZiU=";
    };
  
-diff --git a/pkgs/by-name/an/anki/patches/yarn-4.14-support.patch b/pkgs/by-name/an/anki/patches/yarn-4.14-support.patch
+   nativeBuildInputs = [
+diff --git a/pkgs/development/tools/language-servers/ansible-language-server/yarn-4.14-support.patch b/pkgs/development/tools/language-servers/ansible-language-server/yarn-4.14-support.patch
 new file mode 100644
-index 000000000000..c45ad0430e5e
+index 000000000000..5a4a11272f63
 --- /dev/null
-+++ b/pkgs/by-name/an/anki/patches/yarn-4.14-support.patch
-@@ -0,0 +1,19 @@
++++ b/pkgs/development/tools/language-servers/ansible-language-server/yarn-4.14-support.patch
+@@ -0,0 +1,23 @@
 +diff --git a/.yarnrc.yml b/.yarnrc.yml
 +--- a/.yarnrc.yml
 ++++ b/.yarnrc.yml
-+@@ -1,2 +1,4 @@
-+ nodeLinker: node-modules
-+ enableScripts: false
++@@ -20,4 +20,7 @@ supportedArchitectures:
++     - darwin
++     - win32
++ 
++-yarnPath: .yarn/releases/yarn-4.12.0.cjs
 ++approvedGitRepositories:
 ++  - "**"
+++
+++enableScripts: true
 +diff --git a/yarn.lock b/yarn.lock
 +--- a/yarn.lock
 ++++ b/yarn.lock
@@ -74,5 +68,5 @@ index 000000000000..c45ad0430e5e
 + __metadata:
 +-  version: 8
 ++  version: 9
-+   cacheKey: 10c0
++   cacheKey: 10
 + 
