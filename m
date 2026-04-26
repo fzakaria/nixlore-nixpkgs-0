@@ -1,50 +1,36 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.CryptX: 0.087 -> 0.088
-Date: Sun, 26 Apr 2026 12:43:46 +0000
-Message-ID: <513690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.CryptX: 0.087 -> 0.088
+Date: Sun, 26 Apr 2026 12:43:47 +0000
+Message-ID: <513690.patch.fa75c32ae875@nixpkgs.nixlore.dev>
+In-Reply-To: <513690@nixpkgs.nixlore.dev>
+References: <513690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513690/commits/fa75c32ae8752915779558339f9da3b68fe5d6c8
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update CryptX to 0.088, fixing CVE-2026-41564
-
-https://metacpan.org/release/MIK/CryptX-0.088/source/Changes
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513690
-base-commit: a5951fb3cf2eeeac787ece2e04fd23823c75ab73
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 6ddfd25ffcd3..586c53211817 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -7933,10 +7933,10 @@ with self;
+ 
+   CryptX = buildPerlPackage {
+     pname = "CryptX";
+-    version = "0.087";
++    version = "0.088";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.087.tar.gz";
+-      hash = "sha256-gHDsKVFg1I83bY/xssvwvxUtqfIDOTk4LwDxP3SM030=";
++      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.088.tar.gz";
++      hash = "sha256-kUn4t0JjRWbpgbmUn7fZs/Qa7zbvBOziG1HPNRU8SUA=";
+     };
+     meta = {
+       description = "Cryptographic toolkit";
