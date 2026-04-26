@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdash: 1.0.0 -> 1.1.1
-Date: Sun, 26 Apr 2026 21:55:00 +0000
-Message-ID: <513250.merged.1777240500@nixpkgs.nixlore.dev>
-In-Reply-To: <513250@nixpkgs.nixlore.dev>
-References: <513250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxcnc: module init
+Date: Sun, 26 Apr 2026 22:10:44 +0000
+Message-ID: <513364.c4323142191@nixpkgs.nixlore.dev>
+In-Reply-To: <513364@nixpkgs.nixlore.dev>
+References: <513364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513250
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#issuecomment-4323142191
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed52331935e2e1d1f9c7a70a17b2570bbf1892e0.
+[bc072b8](https://github.com/NixOS/nixpkgs/commit/bc072b8887810869ba9c47b6a310d5cea386388d) is tested to work, including the module, with support for real-time via PREEMPT_RT on kernel 6.18.24.
