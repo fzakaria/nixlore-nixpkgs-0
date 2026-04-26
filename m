@@ -1,27 +1,51 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "water-sucks" <water-sucks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] texlive.withPackages: use new buildEnv (finalAttrs: ...), init texliveFullWithDocs
-Date: Sat, 25 Apr 2026 16:04:20 +0000
-Message-ID: <506700.rc3142210299@nixpkgs.nixlore.dev>
-In-Reply-To: <506700.patch.def81ecac497@nixpkgs.nixlore.dev>
-References: <506700@nixpkgs.nixlore.dev> <506700.patch.def81ecac497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-newt: 1.10.4 -> 1.11.0
+Date: Sun, 26 Apr 2026 04:16:29 +0000
+Message-ID: <506997.c4321234500@nixpkgs.nixlore.dev>
+In-Reply-To: <506997@nixpkgs.nixlore.dev>
+References: <506997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506700#discussion_r3142210299
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506997#issuecomment-4321234500
+X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-> @@ -41,448 +35,490 @@ lib.fix (
-> [...]
-> +            outputs = [ outName ];
-> 
-> -      # remove fake derivations (without 'outPath') to avoid undesired build dependencies
-> -      paths = builtins.catAttrs "outPath" pkgList.nonbin;
-> +            # force the output to be ${outName} or nix-env will not work
-> +            preHook = ''
-> +              export out="''${outputs[0]}"
-> +            '';
+## `nixpkgs-review` result
 
-Just quickly flagging that I am adding this unrelated change, since we are rebuilding all the schemes anyway... This avoids an extra derivation, and was way overdue.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 506997`
+Commit: [`9a546a00ac2238ded0e0540ef4e176db62fdeae8`](https://github.com/NixOS/nixpkgs/commit/9a546a00ac2238ded0e0540ef4e176db62fdeae8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9a546a00ac2238ded0e0540ef4e176db62fdeae8..pull/506997/head))
+Merge: [`f0136bd33b95526e98bd7c84cf0744543d691976`](https://github.com/NixOS/nixpkgs/commit/f0136bd33b95526e98bd7c84cf0744543d691976)
+
+Logs: https://github.com/water-sucks/nixpkgs-review-gha/actions/runs/24947893614
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fosrl-newt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fosrl-newt
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- fosrl-newt
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- fosrl-newt
