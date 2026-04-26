@@ -1,39 +1,27 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fyrox-project-manager{-unwrapped,}: init at 1.0.1
-Date: Sun, 26 Apr 2026 19:10:46 +0000
-Message-ID: <503737.c4322790237@nixpkgs.nixlore.dev>
-In-Reply-To: <503737@nixpkgs.nixlore.dev>
-References: <503737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] daktari: init at 0.0.319
+Date: Sun, 26 Apr 2026 20:12:06 +0000
+Message-ID: <503764.rc3144091778@nixpkgs.nixlore.dev>
+In-Reply-To: <503764.patch.e1489edcf0e2@nixpkgs.nixlore.dev>
+References: <503764@nixpkgs.nixlore.dev> <503764.patch.e1489edcf0e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503737#issuecomment-4322790237
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503764#discussion_r3144091778
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/da/daktari/package.nix b/pkgs/by-name/da/daktari/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    hash = "sha256-gu8nZtTgrnOLJT1qQnMy9FLhB4GYfafBY88ETtxXcEU=";
+> +  };
+> +
+> +  pythonRelaxDeps = true;
+> +
+> +  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    # pyclip is broken on macOS in nixpkgs; make clipboard support optional
+> +    sed -i '/pyclip/d' requirements.txt
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 503737`
-Commit: [`96b1fcf8f820f821c1f508d679ed60806164e682`](https://github.com/NixOS/nixpkgs/commit/96b1fcf8f820f821c1f508d679ed60806164e682) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96b1fcf8f820f821c1f508d679ed60806164e682..pull/503737/head))
-Merge: [`9e9b44239f6b55a7a3c09887b1f724103fb8e035`](https://github.com/NixOS/nixpkgs/commit/9e9b44239f6b55a7a3c09887b1f724103fb8e035)
-
-Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/24963989050
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fyrox-project-manager
-- fyrox-project-manager-unwrapped
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fyrox-project-manager
-- fyrox-project-manager-unwrapped
+Please use substituteInPlace with --replace-fail
