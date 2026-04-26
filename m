@@ -1,15 +1,17 @@
-From: "sepointon" <sepointon@users.noreply.github.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchPnpmDeps: don't fail on empty lockfile
-Date: Sun, 26 Apr 2026 18:26:15 +0000
-Message-ID: <513736.c4322697683@nixpkgs.nixlore.dev>
-In-Reply-To: <513736@nixpkgs.nixlore.dev>
-References: <513736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cef-binary: 142.0.10 -> 147.0.10
+Date: Sun, 26 Apr 2026 18:28:07 +0000
+Message-ID: <513755.c4322700898@nixpkgs.nixlore.dev>
+In-Reply-To: <513755@nixpkgs.nixlore.dev>
+References: <513755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513736#issuecomment-4322697683
-X-GitHub-Login: sepointon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513755#issuecomment-4322700898
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ta - that was enough to pattern off, and now there is a test: validated that it fails with the previous code, and that it's fixed by the PR.
+I'm relatively sure that things will break when running Graphite with a CEF version that is not compatible with the cef-rs crate. CLI flags we need to run Graphite with changed between 143 and 147.
+I would prefer overriding the version for Graphite (like other CEF applications do).
+Currently working on improving the Graphite update script. It could update CEF version in the graphite package and align it with the version tested upstream.
