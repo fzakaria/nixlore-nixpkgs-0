@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.crewai: 1.14.1 -> 1.14.3
-Date: Sun, 26 Apr 2026 13:09:20 +0000
-Message-ID: <513693.patch.e096a9bc50f6@nixpkgs.nixlore.dev>
-In-Reply-To: <513693@nixpkgs.nixlore.dev>
-References: <513693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-hello: fix background image path in stylesheet
+Date: Sun, 26 Apr 2026 13:17:25 +0000
+Message-ID: <513685.r4176961253@nixpkgs.nixlore.dev>
+In-Reply-To: <513685@nixpkgs.nixlore.dev>
+References: <513685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513693/commits/e096a9bc50f68fa661b74d8795db4a977376adef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513685#pullrequestreview-4176961253
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/crewai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Welcome to nixpkgs! 🌟
 
-diff --git a/pkgs/development/python-modules/crewai/default.nix b/pkgs/development/python-modules/crewai/default.nix
-index f0fbc27cc802..55cd5934cc11 100644
---- a/pkgs/development/python-modules/crewai/default.nix
-+++ b/pkgs/development/python-modules/crewai/default.nix
-@@ -55,14 +55,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "crewai";
--  version = "1.14.1";
-+  version = "1.14.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "crewAIInc";
-     repo = "crewAI";
-     tag = finalAttrs.version;
--    hash = "sha256-MwBcum9HX0emKPB0UpTCBTvZRnNP0YqU02YCEHZ4CeA=";
-+    hash = "sha256-AMGAo2fllV4RasRXoeOpJii8aWfu7/JW1iXp3VgTGVo=";
-   };
- 
-   postPatch = ''
+Diff LGTM, but the commit message needs to be fixed. Please see our [commit conventions](https://github.com/NixOS/nixpkgs/blob/4f5227c3cd154525a0ccd7de1fe1fb697d5e03d0/CONTRIBUTING.md#commit-conventions).
