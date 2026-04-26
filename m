@@ -1,60 +1,92 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] stdenv.mkDerivation: remove concat
-Date: Sun, 26 Apr 2026 16:15:48 +0000
-Message-ID: <513729.patch.e0db9a8776d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] stdenv.mkDerivation: inline several `let` variables
+Date: Sun, 26 Apr 2026 16:15:49 +0000
+Message-ID: <513729.patch.59264b680a90@nixpkgs.nixlore.dev>
 In-Reply-To: <513729@nixpkgs.nixlore.dev>
 References: <513729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513729/commits/e0db9a8776d80a24ec98afd6780b317c22d62945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513729/commits/59264b680a908ffed6af2969be39cda94b6dbb28
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/make-derivation.nix | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ pkgs/stdenv/generic/make-derivation.nix | 55 ++++++++++++-------------
+ 1 file changed, 27 insertions(+), 28 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 4406bef8f908..ab7dce917a6f 100644
+index ab7dce917a6f..bcb8caf0f982 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -871,20 +871,18 @@ let
-           v
-         ) env';
+@@ -95,31 +95,28 @@ let
+       # NOTE: the above documentation had to be duplicated in `lib/customisation.nix`: `makeOverridable`.
+       overrideAttrs =
+         f0:
+-        let
+-          extends' =
+-            overlay: f:
+-            (
+-              final:
+-              let
+-                prev = f final;
+-                thisOverlay = overlay final prev;
+-                warnForBadVersionOverride = (
+-                  prev ? src
+-                  && thisOverlay ? version
+-                  && prev ? version
+-                  # We could check that the version is actually distinct, but that
+-                  # would probably just delay the inevitable, or preserve tech debt.
+-                  # && prev.version != thisOverlay.version
+-                  && !(thisOverlay ? src)
+-                  && !(thisOverlay.__intentionallyOverridingVersion or false)
+-                );
+-                pname = args.pname or "<unknown name>";
+-                version = args.version or "<unknown version>";
+-                pos = builtins.unsafeGetAttrPos "version" thisOverlay;
+-              in
+-              lib.warnIf warnForBadVersionOverride ''
++        makeDerivationExtensible (
++          (
++            overlay: f: final:
++            let
++              prev = f final;
++              thisOverlay = overlay final prev;
++              pos = builtins.unsafeGetAttrPos "version" thisOverlay;
++            in
++            lib.warnIf
++              (
++                prev ? src
++                && thisOverlay ? version
++                && prev ? version
++                # We could check that the version is actually distinct, but that
++                # would probably just delay the inevitable, or preserve tech debt.
++                # && prev.version != thisOverlay.version
++                && !(thisOverlay ? src)
++                && !(thisOverlay.__intentionallyOverridingVersion or false)
++              )
++              ''
+                 ${
+-                  args.name or "${pname}-${version}"
++                  args.name or "${args.pname or "<unknown name>"}-${args.version or "<unknown version>"}"
+                 } was overridden with `version` but not `src` at ${pos.file or "<unknown file>"}:${
+                   toString pos.line or "<unknown line>"
+                 }:${toString pos.column or "<unknown column>"}.
+@@ -136,10 +133,12 @@ let
+                 })
  
--      # Fixed-output derivations may not reference other paths, which means that
--      # for a fixed-output derivation, the corresponding inputDerivation should
--      # *not* be fixed-output. To achieve this we simply delete the attributes that
--      # would make it fixed-output.
--      fixedOutputRelatedAttrs = [
-+      attrsToRemove = [
-+        # Fixed-output derivations may not reference other paths, which means that
-+        # for a fixed-output derivation, the corresponding inputDerivation should
-+        # *not* be fixed-output. To achieve this we simply delete the attributes that
-+        # would make it fixed-output.
-         "outputHashAlgo"
-         "outputHash"
-         "outputHashMode"
--      ];
+                 (To silence this warning, set `__intentionallyOverridingVersion = true` in your `overrideAttrs` call.)
+-              '' (prev // (removeAttrs thisOverlay [ "__intentionallyOverridingVersion" ]))
+-            );
+-        in
+-        makeDerivationExtensible (extends' (lib.toExtension f0) rattrs);
++              ''
++              (prev // (removeAttrs thisOverlay [ "__intentionallyOverridingVersion" ]))
++          )
++            (lib.toExtension f0)
++            rattrs
++        );
  
--      # inputDerivation produces the inputs; not the outputs, so any
--      # restrictions on what used to be the outputs don't serve a purpose
--      # anymore.
--      outputCheckAttrs = [
-+        # inputDerivation produces the inputs; not the outputs, so any
-+        # restrictions on what used to be the outputs don't serve a purpose
-+        # anymore.
-         "allowedReferences"
-         "allowedRequisites"
-         "disallowedReferences"
-@@ -902,7 +900,7 @@ let
-         # needed to enter a nix-shell with
-         #   nix-build shell.nix -A inputDerivation
-         inputDerivation = derivation (
--          removeAttrs derivationArg (fixedOutputRelatedAttrs ++ outputCheckAttrs)
-+          removeAttrs derivationArg attrsToRemove
-           // {
-             # Add a name in case the original drv didn't have one
-             name = "inputDerivation" + lib.optionalString (derivationArg ? name) "-${derivationArg.name}";
+       finalPackage = mkDerivationSimple overrideAttrs args;
+ 
