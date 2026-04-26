@@ -1,39 +1,51 @@
-From: "x7c2d" <me@x7c2d.net>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/modemmanager: fix slow ModemManager shutdown
-Date: Sun, 26 Apr 2026 23:09:24 +0000
-Message-ID: <513813.patch.57db0a438759@nixpkgs.nixlore.dev>
-In-Reply-To: <513813@nixpkgs.nixlore.dev>
-References: <513813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] various: inherit missing meta attributes
+Date: Sun, 26 Apr 2026 23:11:31 +0000
+Message-ID: <513814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513813/commits/57db0a438759f8fda6e62840e26d2f9c62d0e5b4
-X-GitHub-Login: x7c2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513814
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the ModemManager service (or child processes) do not exit cleanly it
-hangs until systemd takes over after `TimoutStopSec` (default 90 secs),
-delaying shutdown and/or service restart (see this [issue][0]).
+Continuity of:
+- #512901
 
-Changing the `KillMode=mixed` fixes this.
+Adding the meta attributes in packages where no `meta.homepage` have been set.
 
-[0]: https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/work_items/173>
-[1]: https://www.freedesktop.org/software/systemd/man/latest/systemd.kill.html
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/services/networking/modemmanager.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/services/networking/modemmanager.nix b/nixos/modules/services/networking/modemmanager.nix
-index 5c7bd325b661..fbaec990b837 100644
---- a/nixos/modules/services/networking/modemmanager.nix
-+++ b/nixos/modules/services/networking/modemmanager.nix
-@@ -72,6 +72,8 @@ in
-         pkgs.libmbim
-       ];
- 
-+      serviceConfig.KillMode = "mixed";
-+
-       # systemd-networkd doesn't start ModemManager when required
-       wantedBy = lib.mkIf useNetworkd [ "network-online.target" ];
-     };
+GitHub: https://github.com/NixOS/nixpkgs/pull/513814
+base-commit: 10fe40201357ed49631f476e5e808e0ee85b4246
