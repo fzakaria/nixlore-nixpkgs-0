@@ -1,48 +1,66 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "Joseph LaFreniere" <git@lafreniere.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] noto-fonts-monochrome-emoji: use installFonts, rootDir
-Date: Sun, 26 Apr 2026 19:46:59 +0000
-Message-ID: <513776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] noto-fonts-monochrome-emoji: use installFonts hook
+Date: Sun, 26 Apr 2026 19:47:00 +0000
+Message-ID: <513776.patch.3dbe27922b7b@nixpkgs.nixlore.dev>
+In-Reply-To: <513776@nixpkgs.nixlore.dev>
+References: <513776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513776/commits/3dbe27922b7b5413e355c1351a681784ee57f313
 X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `installFonts` hook as tracked in #495640.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Also switches from sparseCheckout+sourceRoot to rootDir.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513776
-base-commit: 631ac5861c3fd2d8676ce2e912cb737039d01c82
+ .../no/noto-fonts-monochrome-emoji/package.nix      | 13 +++----------
+ .../no/noto-fonts-monochrome-emoji/update.sh        |  2 +-
+ 2 files changed, 4 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/no/noto-fonts-monochrome-emoji/package.nix b/pkgs/by-name/no/noto-fonts-monochrome-emoji/package.nix
+index 1cc052beeeee..ec620199afe9 100644
+--- a/pkgs/by-name/no/noto-fonts-monochrome-emoji/package.nix
++++ b/pkgs/by-name/no/noto-fonts-monochrome-emoji/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
+-  rename,
++  installFonts,
+ }:
+ 
+ stdenvNoCC.mkDerivation {
+@@ -14,17 +14,10 @@ stdenvNoCC.mkDerivation {
+     repo = "fonts";
+     rev = "a73b9ab0a5df191bcfed817159a903911ea7958a";
+     hash = "sha256-qVFU4uZius8oFPJCIL9ek2YdS3jru5mmTHp2L9RIXfg=";
+-    sparseCheckout = [ "ofl/notoemoji" ];
++    rootDir = "ofl/notoemoji";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -m444 -Dt $out/share/fonts/noto ofl/notoemoji/*.ttf
+-    ${rename}/bin/rename 's/\[.*\]//' $out/share/fonts/noto/*
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   passthru.updateScript = ./update.sh;
+ 
+diff --git a/pkgs/by-name/no/noto-fonts-monochrome-emoji/update.sh b/pkgs/by-name/no/noto-fonts-monochrome-emoji/update.sh
+index 0ae7aa875cf6..8af03501e941 100755
+--- a/pkgs/by-name/no/noto-fonts-monochrome-emoji/update.sh
++++ b/pkgs/by-name/no/noto-fonts-monochrome-emoji/update.sh
+@@ -18,7 +18,7 @@ newhash=$(nix-prefetch "{ stdenv, fetchurl }: stdenv.mkDerivation {
+     owner = \"google\";
+     repo = \"fonts\";
+     rev = \"$newrev\";
+-    sparseCheckout = [ \"ofl/notoemoji\" ];
++    rootDir = \"ofl/notoemoji\";
+   };
+ }")
+ 
