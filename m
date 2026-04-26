@@ -1,59 +1,42 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lilex: use installFonts
-Date: Sun, 26 Apr 2026 04:49:57 +0000
-Message-ID: <513590.patch.ac4c1c99b7f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lilex: remove unpackPhase with sourceRoot
+Date: Sun, 26 Apr 2026 04:49:58 +0000
+Message-ID: <513590.patch.c83b46d1fa16@nixpkgs.nixlore.dev>
 In-Reply-To: <513590@nixpkgs.nixlore.dev>
 References: <513590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513590/commits/ac4c1c99b7f3d28be54a52b32d147bd80e41d1b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513590/commits/c83b46d1fa162d9bdfab8b0e6f5ac0e4eb49c840
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-c
 ---
- pkgs/by-name/li/lilex/package.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/by-name/li/lilex/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/li/lilex/package.nix b/pkgs/by-name/li/lilex/package.nix
-index 138d5e591d54..db6a881315f7 100644
+index db6a881315f7..45532c0eef9a 100644
 --- a/pkgs/by-name/li/lilex/package.nix
 +++ b/pkgs/by-name/li/lilex/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchurl,
-+  installFonts,
-   unzip,
- }:
- stdenvNoCC.mkDerivation rec {
-@@ -13,7 +14,15 @@ stdenvNoCC.mkDerivation rec {
+@@ -14,6 +14,8 @@ stdenvNoCC.mkDerivation rec {
      hash = "sha256-NDEO20unSfdy1CuI4+7EpjGFJ+dc7qqWz8VW7jU2b7w=";
    };
  
--  nativeBuildInputs = [ unzip ];
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
++  sourceRoot = ".";
 +
-+  nativeBuildInputs = [
-+    installFonts
-+    unzip
-+  ];
+   outputs = [
+     "out"
+     "webfont"
+@@ -24,12 +26,6 @@ stdenvNoCC.mkDerivation rec {
+     unzip
+   ];
  
-   unpackPhase = ''
-     runHook preUnpack
-@@ -21,12 +30,6 @@ stdenvNoCC.mkDerivation rec {
-     runHook postUnpack
-   '';
- 
--  installPhase = ''
--    runHook preInstall
--    find . -name '*.ttf' -exec install -m444 -Dt $out/share/fonts/truetype {} +
--    runHook postInstall
+-  unpackPhase = ''
+-    runHook preUnpack
+-    unzip $src
+-    runHook postUnpack
 -  '';
 -
    meta = {
