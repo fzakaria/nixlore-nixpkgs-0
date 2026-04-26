@@ -1,15 +1,25 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] vimPluginsUpdater: generate plugin licenses
-Date: Sun, 26 Apr 2026 17:55:04 +0000
-Message-ID: <513747.c4322639371@nixpkgs.nixlore.dev>
-In-Reply-To: <513747@nixpkgs.nixlore.dev>
-References: <513747@nixpkgs.nixlore.dev>
+Date: Sun, 26 Apr 2026 17:55:21 +0000
+Message-ID: <513747.rc3143894119@nixpkgs.nixlore.dev>
+In-Reply-To: <513747.rc3143888054@nixpkgs.nixlore.dev>
+References: <513747@nixpkgs.nixlore.dev> <513747.rc3143888054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513747#issuecomment-4322639371
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513747#discussion_r3143894119
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was considering adding the license manually into the vimplugins-name file, but i could really not figure out how it was even working :sweat_smile:
+> diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
+> @@ -234,14 +234,19 @@ def prefetch(self, ref: str) -> str:
+>  
+>      def as_nix(self, plugin: "Plugin") -> str:
+>          ref_attr = (
+> -            f'tag = "{plugin.tag}";' if plugin.tag is not None else f'rev = "{plugin.commit}";'
+> +            f'tag = "{plugin.tag}";'
+> +            if plugin.tag is not None
+> +            else f'rev = "{plugin.commit}";'
+
+it already has it
