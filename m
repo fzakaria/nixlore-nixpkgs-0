@@ -1,15 +1,16 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openlist: 4.1.10 -> 4.2.1
-Date: Sun, 26 Apr 2026 04:56:15 +0000
-Message-ID: <509040.merged.1777179375@nixpkgs.nixlore.dev>
-In-Reply-To: <509040@nixpkgs.nixlore.dev>
-References: <509040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: add libxkbcommon and jdk 25, don't use system glfw by default
+Date: Sun, 26 Apr 2026 05:15:58 +0000
+Message-ID: <508813.c4321316213@nixpkgs.nixlore.dev>
+In-Reply-To: <508813@nixpkgs.nixlore.dev>
+References: <508813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509040
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508813#issuecomment-4321316213
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53484a0bc27aced4b8d9a32e04ccca91fe43d5f3.
+Successfully created backport PR for `release-25.11`:
+- #513593
