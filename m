@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "water-sucks" <water-sucks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.sankey-chart: 4.0.2 -> 4.1.0
-Date: Sun, 26 Apr 2026 07:53:00 +0000
-Message-ID: <513620.patch.b04e069cf65f@nixpkgs.nixlore.dev>
-In-Reply-To: <513620@nixpkgs.nixlore.dev>
-References: <513620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wac-cli: 0.9.0 -> 0.10.0
+Date: Sun, 26 Apr 2026 07:53:45 +0000
+Message-ID: <513614.c4321568906@nixpkgs.nixlore.dev>
+In-Reply-To: <513614@nixpkgs.nixlore.dev>
+References: <513614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513620/commits/b04e069cf65f764a954a73c2e93c9f1fa6edf444
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513614#issuecomment-4321568906
+X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/sankey-chart/package.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix
-index 5312d416b07d..2574f5fbd45a 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "sankey-chart";
--  version = "4.0.2";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "MindFreeze";
-     repo = "ha-sankey-chart";
-     rev = "v${version}";
--    hash = "sha256-JZ2FtJkkF80ic7Dd9MTwOQKJ2hCfxN3IOQFcaJcXapE=";
-+    hash = "sha256-wIYStC0sE+1HKWU4PI1KDEx2n4h/stCW64N9HeHcgCQ=";
-   };
- 
--  npmDepsHash = "sha256-AN/u8VHDY8FXzqS8bSK//DJnqSj1ML//5q7b5hhNVjw=";
-+  npmDepsHash = "sha256-H2MX7KvCwThODH3b9yaaQQMYbdppuYiTjCSskzRYJL4=";
- 
-   installPhase = ''
-     runHook preInstall
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 513614`
+Commit: [`1d5edbf198c8b5dc727fa4ded9f411d80330f496`](https://github.com/NixOS/nixpkgs/commit/1d5edbf198c8b5dc727fa4ded9f411d80330f496) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1d5edbf198c8b5dc727fa4ded9f411d80330f496..pull/513614/head))
+Merge: [`13bb0351604dbcc94433c5c64ae8d057aa034a64`](https://github.com/NixOS/nixpkgs/commit/13bb0351604dbcc94433c5c64ae8d057aa034a64)
+
+Logs: https://github.com/water-sucks/nixpkgs-review-gha/actions/runs/24951303742
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wac-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wac-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- wac-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- wac-cli
