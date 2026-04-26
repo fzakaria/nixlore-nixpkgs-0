@@ -1,29 +1,17 @@
-From: "repparw" <ubritos@gmail.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] task-master-ai: 0.25.1 -> 0.43.1
-Date: Sun, 26 Apr 2026 16:56:13 +0000
-Message-ID: <513740.patch.4335c48c6d4b@nixpkgs.nixlore.dev>
-In-Reply-To: <513740@nixpkgs.nixlore.dev>
-References: <513740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psi-plus: migrate to qt6, drop 'webkit' chat backend
+Date: Sun, 26 Apr 2026 16:57:08 +0000
+Message-ID: <513724.r4177181778@nixpkgs.nixlore.dev>
+In-Reply-To: <513724@nixpkgs.nixlore.dev>
+References: <513724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513740/commits/4335c48c6d4b217c26662c6a4b525d6c9c361599
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513724#pullrequestreview-4177181778
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Preserve the Darwin broken flag from current nixpkgs.
+Thank you for tackling this! No blockers here, i am all for migrating away from qt5, though i do have two comments.
 
-Assisted-by: ChatGPT (GPT-6)
----
- .../ta/task-master-ai/package-lock.json       | 12168 ++++++++++++++++
- pkgs/by-name/ta/task-master-ai/package.nix    |    38 +-
- 2 files changed, 12189 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/by-name/ta/task-master-ai/package-lock.json
-
-[nixlore: this patch is 433676 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/ta/task-master-ai/package-lock.json b/pkgs/by-name/ta/task-master-ai/package-lock.json
-diff --git a/pkgs/by-name/ta/task-master-ai/package.nix b/pkgs/by-name/ta/task-master-ai/package.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/4335c48c6d4b217c26662c6a4b525d6c9c361599.patch
+Could maybe also update to [1.5.2139](https://github.com/psi-plus/psi-plus-snapshots/releases/tag/1.5.2139), the version we have is somewhat crusty. Qt6 is however a massive improvement already!
