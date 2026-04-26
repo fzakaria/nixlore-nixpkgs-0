@@ -1,31 +1,28 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] encode-sans: add pancaek as maintainer
-Date: Sun, 26 Apr 2026 00:26:17 +0000
-Message-ID: <513529.patch.34a829d08d90@nixpkgs.nixlore.dev>
-In-Reply-To: <513529@nixpkgs.nixlore.dev>
-References: <513529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-netgear-plus: 0.6.1 -> 0.6.3
+Date: Sun, 26 Apr 2026 00:26:23 +0000
+Message-ID: <513518.c4320892365@nixpkgs.nixlore.dev>
+In-Reply-To: <513518@nixpkgs.nixlore.dev>
+References: <513518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513529/commits/34a829d08d90f4740bc9547f059aa9f1748a772f
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513518#issuecomment-4320892365
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/encode-sans/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@AiyionPrime wants to merge this PR.
 
-diff --git a/pkgs/by-name/en/encode-sans/package.nix b/pkgs/by-name/en/encode-sans/package.nix
-index 840aa5e547f3..2d5dccfcdf42 100644
---- a/pkgs/by-name/en/encode-sans/package.nix
-+++ b/pkgs/by-name/en/encode-sans/package.nix
-@@ -32,7 +32,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://github.com/impallari/Encode-Sans";
-     license = lib.licenses.ofl;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ pancaek ];
-     platforms = lib.platforms.all;
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: AiyionPrime is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
