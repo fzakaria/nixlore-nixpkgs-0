@@ -1,98 +1,127 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] cb2bib: drop, depends on insecure&unmaintained qtwebkit
-Date: Sun, 26 Apr 2026 19:19:44 +0000
-Message-ID: <513769.patch.ef5701a29318@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] apmplanner2: drop, depends on insecure&unmaintained qtwebkit
+Date: Sun, 26 Apr 2026 19:19:45 +0000
+Message-ID: <513769.patch.daaf1c7d6d1f@nixpkgs.nixlore.dev>
 In-Reply-To: <513769@nixpkgs.nixlore.dev>
 References: <513769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513769/commits/ef5701a29318ce3c1e3597b7e37a37faa531b727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513769/commits/daaf1c7d6d1fd57c22d9ddfe54467278002b632e
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/cb2bib/default.nix | 46 ---------------------
- pkgs/top-level/aliases.nix                  |  1 +
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 1 insertion(+), 48 deletions(-)
- delete mode 100644 pkgs/applications/office/cb2bib/default.nix
+ .../science/robotics/apmplanner2/default.nix  | 73 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  4 -
+ 3 files changed, 1 insertion(+), 77 deletions(-)
+ delete mode 100644 pkgs/applications/science/robotics/apmplanner2/default.nix
 
-diff --git a/pkgs/applications/office/cb2bib/default.nix b/pkgs/applications/office/cb2bib/default.nix
+diff --git a/pkgs/applications/science/robotics/apmplanner2/default.nix b/pkgs/applications/science/robotics/apmplanner2/default.nix
 deleted file mode 100644
-index 5f759c7faaac..000000000000
---- a/pkgs/applications/office/cb2bib/default.nix
+index 50fa1c2a3e22..000000000000
+--- a/pkgs/applications/science/robotics/apmplanner2/default.nix
 +++ /dev/null
-@@ -1,46 +0,0 @@
+@@ -1,73 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchurl,
+-  fetchFromGitHub,
 -  qmake,
--  qtbase,
--  qtwebkit,
--  qtx11extras,
--  lzo,
--  libx11,
 -  wrapQtAppsHook,
+-  qtbase,
+-  qtscript,
+-  qtwebkit,
+-  qtserialport,
+-  qtsvg,
+-  qtdeclarative,
+-  qtquickcontrols2,
+-  alsa-lib,
+-  libsndfile,
+-  flite,
+-  openssl,
+-  udev,
+-  SDL2,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "cb2bib";
--  version = "2.0.0";
--  src = fetchurl {
--    url = "https://www.molspaces.com/dl/progs/${pname}-${version}.tar.gz";
--    sha256 = "0gv7cnxi84lr6d5y71pd67h0ilmf5c88j1jxgyn9dvj19smrv99h";
+-  pname = "apmplanner2";
+-  version = "2.0.28";
+-
+-  src = fetchFromGitHub {
+-    owner = "ArduPilot";
+-    repo = "apm_planner";
+-    rev = version;
+-    sha256 = "0wvbfjnnf7sh6fpgw8gimh5hgzywj3nwrgr80r782f5gayd3v2l1";
 -  };
--  buildInputs = [
--    qtbase
--    qtwebkit
--    qtx11extras
--    lzo
--    libx11
--  ];
+-
 -  nativeBuildInputs = [
 -    qmake
 -    wrapQtAppsHook
 -  ];
 -
--  configurePhase = ''
--    runHook preConfigure
--    ./configure --prefix $out --qmakepath $QMAKE
--    runHook postConfigure
+-  buildInputs = [
+-    alsa-lib
+-    libsndfile
+-    flite
+-    openssl
+-    udev
+-    SDL2
+-    qtbase
+-    qtscript
+-    qtwebkit
+-    qtserialport
+-    qtsvg
+-    qtdeclarative
+-    qtquickcontrols2
+-  ];
+-
+-  qmakeFlags = [ "apm_planner.pro" ];
+-
+-  # this ugly hack is necessary, as `bin/apmplanner2` needs the contents of `share/APMPlanner2` inside of `bin/`
+-  preFixup = ''
+-    ln --relative --symbolic $out/share/APMPlanner2/* $out/bin/
+-    substituteInPlace $out/share/applications/apmplanner2.desktop \
+-      --replace /usr $out
 -  '';
 -
 -  meta = {
--    description = "Rapidly extract unformatted, or unstandardized bibliographic references from email alerts, journal Web pages and PDF files";
--    homepage = "http://www.molspaces.com/d_cb2bib-overview.php";
--    maintainers = with lib.maintainers; [ edwtjo ];
+-    description = "Ground station software for autonomous vehicles";
+-    longDescription = ''
+-      A GUI ground control station for autonomous vehicles using the MAVLink protocol.
+-      Includes support for the APM and PX4 based controllers.
+-    '';
+-    homepage = "https://ardupilot.org/planner2/";
 -    license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ wucke13 ];
 -  };
--
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c164118811ea..79a589b409e4 100644
+index 79a589b409e4..27e810b8cb63 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -434,6 +434,7 @@ mapAliases {
-   cataract-unstable = throw "'cataract-unstable' has been removed due to a lack of maintenace"; # Added 2025-08-25
-   catch = throw "catch has been removed. Please upgrade to catch2 or catch2_3"; # Added 2025-08-21
-   catnip-gtk4 = throw "'catnip-gtk4' has been removed, as it has been unmaintained upstream since June 2023, use cavasik or cavalier instead"; # Added 2026-01-01
-+  cb2bib = throw "'cb2bib' has been removed as it depends on insecure&unmaintained qtwebkit"; # Added 2026-04-26
-   cdktf-cli = warnAlias "'cdktf-cli' has been renamed to/replaced by 'cdktn-cli'" cdktn-cli; # Added 2026-02-18
-   cdparanoiaIII = cdparanoia-iii; # Added 2026-02-08
-   cdwe = throw "'cdwe' has been removed, as it has been unmaintained upstream since June 2023"; # Added 2026-01-01
+@@ -309,6 +309,7 @@ mapAliases {
+   apacheAnt = throw "'apacheAnt' has been renamed to/replaced by 'ant'"; # Converted to throw 2025-10-27
+   apacheKafka_3_7 = throw "apacheKafka_2_8 through _3_8 have been removed from nixpkgs as outdated"; # Added 2025-09-27
+   apacheKafka_3_8 = throw "apacheKafka_2_8 through _3_8 have been removed from nixpkgs as outdated"; # Added 2025-09-27
++  apmplanner2 = throw "'apmplanner2' has been removed as it depends on insecure&unmaintained qtwebkit"; # Added 2026-04-26
+   apple-sdk_11 = throw "apple-sdk_11 was removed as Nixpkgs no longer supports macOS 11; see the 25.11 release notes"; # Added 2025-05-10
+   apple-sdk_12 = throw "apple-sdk_12 was removed as Nixpkgs no longer supports macOS 12; see the 25.11 release notes"; # Added 2025-05-10
+   apple-sdk_13 = throw "apple-sdk_13 was removed as Nixpkgs no longer supports macOS 13; see the 25.11 release notes"; # Added 2025-05-10
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9811e163711e..69b4353a2317 100644
+index 69b4353a2317..c37c0603f037 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9143,8 +9143,6 @@ with pkgs;
-     confd-calico
-     ;
+@@ -11693,10 +11693,6 @@ with pkgs;
+     }
+   );
  
--  cb2bib = libsForQt5.callPackage ../applications/office/cb2bib { };
+-  ### SCIENCE/ROBOTICS
 -
-   cbconvert-gui = cbconvert.gui;
+-  apmplanner2 = libsForQt5.callPackage ../applications/science/robotics/apmplanner2 { };
+-
+   ### MISC
  
-   cdparanoia = cdparanoia-iii;
+   antimicrox = libsForQt5.callPackage ../tools/misc/antimicrox { };
