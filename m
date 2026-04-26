@@ -1,61 +1,72 @@
 From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/35] corepack: fix for Yarn 4.14
-Date: Sun, 26 Apr 2026 17:16:53 +0000
-Message-ID: <513745.patch.cb38921b4d65@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/35] eas-cli: fix for Yarn 4.14
+Date: Sun, 26 Apr 2026 17:16:54 +0000
+Message-ID: <513745.patch.347023eb4aaf@nixpkgs.nixlore.dev>
 In-Reply-To: <513745@nixpkgs.nixlore.dev>
 References: <513745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/cb38921b4d659e45e326c8276bc94d18e1f87df2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/347023eb4aaf9e775ffeea70232b3e84712dab1f
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/corepack/package.nix             |  7 +++++--
- pkgs/by-name/co/corepack/yarn-4.14-support.patch | 11 +++++++++++
- 2 files changed, 16 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/co/corepack/yarn-4.14-support.patch
+ pkgs/by-name/ea/eas-cli/package.nix           | 16 ++++++++++++---
+ .../ea/eas-cli/yarn-4.14-support.patch        | 20 +++++++++++++++++++
+ 2 files changed, 33 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/ea/eas-cli/yarn-4.14-support.patch
 
-diff --git a/pkgs/by-name/co/corepack/package.nix b/pkgs/by-name/co/corepack/package.nix
-index 5f6644896f49..b7b3845f2976 100644
---- a/pkgs/by-name/co/corepack/package.nix
-+++ b/pkgs/by-name/co/corepack/package.nix
-@@ -7,7 +7,6 @@
-   fetchFromGitHub,
-   nix-update-script,
-   versionCheckHook,
--  fetchpatch2,
-   writeScriptBin,
- }:
- 
-@@ -30,6 +29,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     # We can use the built-in SQLite module instead (and skip the installCheck phase on version of
-     # Node.js that do not have built-in SQLite support).
-     ./use-builtin-sqlite.patch
-+
+diff --git a/pkgs/by-name/ea/eas-cli/package.nix b/pkgs/by-name/ea/eas-cli/package.nix
+index fcbe647131d1..c9cc2e57df1e 100644
+--- a/pkgs/by-name/ea/eas-cli/package.nix
++++ b/pkgs/by-name/ea/eas-cli/package.nix
+@@ -18,16 +18,26 @@ let
+     hash = "sha256-Z+PtS88Rv9Vv6FA15KxSBWCmOtwmTqO1etgCV7WaTXo=";
+   };
+   missingHashes = ./missing-hashes.json;
++  patches = [
 +    # Remove after upstream updates to Yarn 4.14
-+    # https://github.com/nodejs/corepack/blob/main/package.json#L19
++    # https://github.com/expo/eas-cli/blob/v18.7.0/package.json#L37
 +    ./yarn-4.14-support.patch
-   ];
++  ];
+ in
+ # cc is necessary because of building an npm package without a prebuilt binary
+ #  for ARM. See comment in nativeBuildInputs below.
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "eas-cli";
+-  inherit src version missingHashes;
++  inherit
++    src
++    version
++    missingHashes
++    patches
++    ;
  
-   nativeBuildInputs = [
-@@ -49,7 +52,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       patches
-       src
-       ;
--    hash = "sha256-cmY6e29ryLs0psZ/TEqRfs4RdB7eCzfXU7aUH+yCE/s=";
-+    hash = "sha256-WIXXaam6OoIQrAUiLtF/Fst3vYTFj3mqBr7UxhUcXMI=";
+   yarnOfflineCache = yarn-berry_4.fetchYarnBerryDeps {
+-    inherit src missingHashes;
+-    hash = "sha256-ZlbCHWEwVaYCfzowrm1qrM1MpLo5vNmEG5bWzWT/cTU=";
++    inherit src missingHashes patches;
++    hash = "sha256-KtFLJc2bEBS0sgTqbF68574fFMxwSlaSKcR0RedVJ4k=";
    };
  
-   postPatch = ''
-diff --git a/pkgs/by-name/co/corepack/yarn-4.14-support.patch b/pkgs/by-name/co/corepack/yarn-4.14-support.patch
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/ea/eas-cli/yarn-4.14-support.patch b/pkgs/by-name/ea/eas-cli/yarn-4.14-support.patch
 new file mode 100644
-index 000000000000..2d23ed3e118c
+index 000000000000..2591021c6269
 --- /dev/null
-+++ b/pkgs/by-name/co/corepack/yarn-4.14-support.patch
-@@ -0,0 +1,11 @@
++++ b/pkgs/by-name/ea/eas-cli/yarn-4.14-support.patch
+@@ -0,0 +1,20 @@
++diff --git a/.yarnrc.yml b/.yarnrc.yml
++--- a/.yarnrc.yml
+++++ b/.yarnrc.yml
++@@ -1,2 +1,5 @@
++ defaultSemverRangePrefix: ''
++ nodeLinker: node-modules
+++approvedGitRepositories:
+++  - "**"
+++enableScripts: true
 +diff --git a/yarn.lock b/yarn.lock
 +--- a/yarn.lock
 ++++ b/yarn.lock
