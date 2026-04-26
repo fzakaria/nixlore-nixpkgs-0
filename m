@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wacli: init at 0.20.0
-Date: Sun, 26 Apr 2026 02:24:48 +0000
-Message-ID: <496066.r4176435846@nixpkgs.nixlore.dev>
-In-Reply-To: <496066@nixpkgs.nixlore.dev>
-References: <496066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readeck: 0.21.5 -> 0.22.2
+Date: Sun, 26 Apr 2026 18:55:17 +0000
+Message-ID: <496524.c4322754154@nixpkgs.nixlore.dev>
+In-Reply-To: <496524@nixpkgs.nixlore.dev>
+References: <496524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496066#pullrequestreview-4176435846
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496524#issuecomment-4322754154
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Still using this daily, so it's good to go from my point of view
