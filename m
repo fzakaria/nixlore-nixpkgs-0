@@ -1,27 +1,27 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] free5gc-nef: init at 1.2.3
-Date: Sun, 26 Apr 2026 20:51:12 +0000
-Message-ID: <513782.patch.97c7ef74b04d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] free5gc-nrf: init at 1.4.3
+Date: Sun, 26 Apr 2026 20:51:13 +0000
+Message-ID: <513782.patch.16d0e858ce96@nixpkgs.nixlore.dev>
 In-Reply-To: <513782@nixpkgs.nixlore.dev>
 References: <513782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513782/commits/97c7ef74b04d0b2fb71925a397c9792aca1b934a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513782/commits/16d0e858ce96433a647150d5b068ab0da1b9a105
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/free5gc-nef/package.nix | 46 +++++++++++++++++++++++++
+ pkgs/by-name/fr/free5gc-nrf/package.nix | 46 +++++++++++++++++++++++++
  1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/fr/free5gc-nef/package.nix
+ create mode 100644 pkgs/by-name/fr/free5gc-nrf/package.nix
 
-diff --git a/pkgs/by-name/fr/free5gc-nef/package.nix b/pkgs/by-name/fr/free5gc-nef/package.nix
+diff --git a/pkgs/by-name/fr/free5gc-nrf/package.nix b/pkgs/by-name/fr/free5gc-nrf/package.nix
 new file mode 100644
-index 000000000000..763653b4a191
+index 000000000000..660b90b8410b
 --- /dev/null
-+++ b/pkgs/by-name/fr/free5gc-nef/package.nix
++++ b/pkgs/by-name/fr/free5gc-nrf/package.nix
 @@ -0,0 +1,46 @@
 +{
 +  lib,
@@ -31,25 +31,25 @@ index 000000000000..763653b4a191
 +  nix-update-script,
 +}:
 +buildGoModule (finalAttrs: {
-+  pname = "free5gc-nef";
-+  version = "1.2.3";
++  pname = "free5gc-nrf";
++  version = "1.4.3";
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "free5gc";
-+    repo = "nef";
++    repo = "nrf";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-FaLL+RMAub8weCzE68UL6ZpjMf2GRfoekt1X2QjtVEw=";
++    hash = "sha256-NACwoa5ulIkEPtbHO5sFIyTPu5CDlj+AOCedMgNx3z4=";
 +  };
 +
-+  vendorHash = "sha256-GS86eLcF0hlnnMPFsKGfhsUDcnjMQVq30oe0KxEbAzQ=";
++  vendorHash = "sha256-xfrDXKcAJvYYjplBTXS7SezQX9rLhRomNXilFYVUyLM=";
 +
 +  ldflags = [
 +    "-X github.com/free5gc/util/version.VERSION=v${finalAttrs.version}"
 +  ];
 +
 +  postInstall = ''
-+    mv -v $out/bin/cmd $out/bin/free5gc-nef
++    mv -v $out/bin/cmd $out/bin/free5gc-nrf
 +  '';
 +
 +  doInstallCheck = true;
@@ -62,10 +62,10 @@ index 000000000000..763653b4a191
 +  meta = {
 +    description = "Open source 5G core network based on 3GPP R15";
 +    homepage = "https://free5gc.org/";
-+    changelog = "https://github.com/free5gc/nef/releases/tag/${finalAttrs.src.tag}";
++    changelog = "https://github.com/free5gc/nrf/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ felbinger ];
 +    platforms = lib.platforms.linux;
-+    mainProgram = "free5gc-nef";
++    mainProgram = "free5gc-nrf";
 +  };
 +})
