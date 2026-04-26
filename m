@@ -1,45 +1,26 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] todds: replace hyperscan with vectorscan
-Date: Sun, 26 Apr 2026 13:42:47 +0000
-Message-ID: <513699.patch.7b4258203626@nixpkgs.nixlore.dev>
-In-Reply-To: <513699@nixpkgs.nixlore.dev>
-References: <513699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.soundcloud-v2: 1.6.2 -> 1.7.0
+Date: Sun, 26 Apr 2026 13:43:57 +0000
+Message-ID: <513666.rc3143566681@nixpkgs.nixlore.dev>
+In-Reply-To: <513666.patch.8297341934e9@nixpkgs.nixlore.dev>
+References: <513666@nixpkgs.nixlore.dev> <513666.patch.8297341934e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513699/commits/7b425820362684353aa20ac0b0ea72aba2c55643
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513666#discussion_r3143566681
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #310772.
----
- pkgs/by-name/to/todds/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/soundcloud-v2/default.nix b/pkgs/development/python-modules/soundcloud-v2/default.nix
+> @@ -26,6 +27,7 @@ buildPythonPackage (finalAttrs: {
+>      dacite
+>      python-dateutil
+>      requests
 
-diff --git a/pkgs/by-name/to/todds/package.nix b/pkgs/by-name/to/todds/package.nix
-index edf79a484893..daff83ce6dcb 100644
---- a/pkgs/by-name/to/todds/package.nix
-+++ b/pkgs/by-name/to/todds/package.nix
-@@ -14,9 +14,9 @@
-   # buildInputs
-   boost,
-   fmt,
--  hyperscan,
-   onetbb,
-   opencv,
-+  vectorscan,
- 
-   # tests
-   versionCheckHook,
-@@ -53,9 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     boost
-     fmt
--    hyperscan
-     onetbb
-     opencv
-+    vectorscan
-   ]
-   ++ lib.optionals cudaSupport [
-     cudaPackages.cuda_cudart
+```suggestion
+```
+
+Can we remove requests as well?
+
+It was removed as a dependency upstream: https://github.com/7x11x13/soundcloud.py/compare/v1.6.2...v1.7.0
