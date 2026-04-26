@@ -1,34 +1,57 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zinit: fix installation path of share/ files
-Date: Sun, 26 Apr 2026 15:22:45 +0000
-Message-ID: <513440.c4322352321@nixpkgs.nixlore.dev>
-In-Reply-To: <513440@nixpkgs.nixlore.dev>
-References: <513440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poco: 1.15.1 -> 1.15.2
+Date: Sun, 26 Apr 2026 15:24:56 +0000
+Message-ID: <513282.c4322356404@nixpkgs.nixlore.dev>
+In-Reply-To: <513282@nixpkgs.nixlore.dev>
+References: <513282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513440#issuecomment-4322352321
-X-GitHub-Login: sei40kr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513282#issuecomment-4322356404
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verified locally on `x86_64-linux`:
+I just built this PR on native `aarch64-linux` and it built without any issues. Seems like my GHA run was a bit flaky (wouldn't be the first time).
 
-**Build**: `nix-build -A zinit` succeeds. Resulting layout:
+## `nixpkgs-review` result
 
-```
-$out/share/zinit/
-├── _zinit, zinit*.zsh
-└── share/
-    ├── git-process-output.zsh  (0555)
-    └── rpm2cpio.zsh            (0444)
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-**Runtime**: sourcing `$out/share/zinit/zinit.zsh` resolves `ZINIT[BIN_DIR]` to `$out/share/zinit` (via `${ZINIT[ZERO]:h}` at `zinit.zsh:35`), and `zinit zstatus` reports:
+Command: `nixpkgs-review pr 513282 -p poco`
+Commit: [`d49297937793263f392c1ac693d5b778d0e91300`](https://github.com/NixOS/nixpkgs/commit/d49297937793263f392c1ac693d5b778d0e91300) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d49297937793263f392c1ac693d5b778d0e91300..pull/513282/head))
+Merge: [`ebe4149d4c175ddf0f29ca4f8f373a37c6b048a5`](https://github.com/NixOS/nixpkgs/commit/ebe4149d4c175ddf0f29ca4f8f373a37c6b048a5)
 
-```
-Zinit's binary directory: /nix/store/.../share/zinit
-Loaded plugins: 1
-```
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24959477450
 
-`${ZINIT[BIN_DIR]}/share/git-process-output.zsh` and `${ZINIT[BIN_DIR]}/share/rpm2cpio.zsh` both resolve correctly, matching the upstream repo layout. LGTM.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- poco
+- poco.dev (poco.dev.dev)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- poco
+- poco.dev (poco.dev.dev)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- poco
+- poco.dev (poco.dev.dev)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- poco
+- poco.dev (poco.dev.dev)
