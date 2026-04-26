@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/37] qt5.qtwebengine: drop
-Date: Sun, 26 Apr 2026 17:33:32 +0000
-Message-ID: <480196.rc3143867069@nixpkgs.nixlore.dev>
-In-Reply-To: <480196.patch.ca8f12e88326@nixpkgs.nixlore.dev>
-References: <480196@nixpkgs.nixlore.dev> <480196.patch.ca8f12e88326@nixpkgs.nixlore.dev>
+Date: Sun, 26 Apr 2026 17:36:00 +0000
+Message-ID: <480196.rc3143870022@nixpkgs.nixlore.dev>
+In-Reply-To: <480196.rc3143867069@nixpkgs.nixlore.dev>
+References: <480196@nixpkgs.nixlore.dev> <480196.rc3143867069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196#discussion_r3143867069
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196#discussion_r3143870022
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    deltachat-cursed = throw "'deltachat-cursed' has been renamed to/replaced by 'arcanechat-tui'"; # Converted to throw 2025-10-27
 > +  deltatouchz = throw "'deltatouch' has been removed as it depended on qt5 webengine which reached EOL"; # Added 2026-04-25
 
-```suggestion
-  deltatouch = throw "'deltatouch' has been removed as it depended on qt5 webengine which reached EOL"; # Added 2026-04-25
-```
+thanks, good catch! I expected there to be typos, i hope this was the last
