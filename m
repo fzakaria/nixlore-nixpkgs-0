@@ -1,51 +1,54 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-desktop: marked supported on Darwin but dependency isn't
-Date: Sun, 26 Apr 2026 19:22:57 +0000
-Message-ID: <513758.c4322813383@nixpkgs.nixlore.dev>
-In-Reply-To: <513758@nixpkgs.nixlore.dev>
-References: <513758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: Set mmap ASLR entropy dynamically
+Date: Sun, 26 Apr 2026 19:23:56 +0000
+Message-ID: <513771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513758#issuecomment-4322813383
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513771
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I overrode `electron-packager` to output a darwin package while on linux and it happily obliged (outside of a nix build, to test out what gets output):
+This determines the correct maximum value on mainline (33), Asahi (31) & linux_rpi (24).
 
-```ShellSession
-$ erd dist -L 2
-     4096 B    ┌─ LICENSE
-     4096 B    ├─ version
- 15704064 B    ├─ LICENSES.chromium.html
-516440064 B    ├─ desktop.app
-532152320 B ┌─ desktop-darwin-x64
-532152320 B dist
-```
+We could theoretically always do this regardless of the arch. I don't know if that's a good idea.
 
-So I tried this (since it seems like one can just copy the appdir into `$out/Applications` for macos): https://github.com/dtomvan/nixpkgs/commit/6870742095fbaf5fba7a4aadf75ae92642e7f0d0
+Related:
+https://github.com/NixOS/nixpkgs/pull/510943
+https://github.com/NixOS/nixpkgs/pull/513672
 
-At least evals on my machine with:
+## Things done
 
-```ShellSession
-$ nix-build --expr 'with import ./. { system = "aarch64-darwin"; }; github-desktop'
-these 2 derivations will be built:
-  /nix/store/mbsaxj2wkmadhqlz19wfkwkj9r9bi48p-github-desktop.desktop.drv
-  /nix/store/459kbci7lin9pz1vxmkanskgc80mzws1-github-desktop-3.5.8.drv
-[...]
-error: Cannot build '/nix/store/mbsaxj2wkmadhqlz19wfkwkj9r9bi48p-github-desktop.desktop.drv'.
-       Reason: platform mismatch
-       Required system: 'aarch64-darwin'
-       Current system: 'x86_64-linux'
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-So I think that's ready for you to test. I hope it works 🤞🏼 
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Could you try to build this with:
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-```ShellSession
-$ nix --extra-experimental-features 'nix-command flakes' build -L --keep-failed github:dtomvan/nixpkgs/6870742095fbaf5fba7a4aadf75ae92642e7f0d0#github-desktop
-(or git checkout 6870742095fbaf5fba7a4aadf75ae92642e7f0d0 if you happen to have nixpkgs cloned)
-$ ./result/bin/github-desktop
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513771
+base-commit: 5dcb3d11b6a146ce62f2e8eaa15a94437ed1458d
