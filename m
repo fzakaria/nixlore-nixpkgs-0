@@ -1,860 +1,241 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] python3Packages.nbconvert: 7.16.6 -> 7.17.1
-Date: Sun, 26 Apr 2026 00:06:11 +0000
-Message-ID: <513080.c4320855356@nixpkgs.nixlore.dev>
-In-Reply-To: <513080@nixpkgs.nixlore.dev>
-References: <513080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lp_solve: 5.5.2.11 -> 5.5.2.14
+Date: Sun, 26 Apr 2026 00:21:31 +0000
+Message-ID: <513093.c4320883373@nixpkgs.nixlore.dev>
+In-Reply-To: <513093@nixpkgs.nixlore.dev>
+References: <513093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513080#issuecomment-4320855356
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513093#issuecomment-4320883373
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 513080`
-Commit: `dffadd784fdb587447506beee6be204d2bd97ba2`
+Command: `nixpkgs-review pr 513093`
+Commit: [`8cd66cf9c88927f6c1bac10f1311cd7a20d99003`](https://github.com/NixOS/nixpkgs/commit/8cd66cf9c88927f6c1bac10f1311cd7a20d99003) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8cd66cf9c88927f6c1bac10f1311cd7a20d99003..pull/513093/head))
+Merge: [`51df4265f1711c5dd15b9beaa1ccee6654ffb2e2`](https://github.com/NixOS/nixpkgs/commit/51df4265f1711c5dd15b9beaa1ccee6654ffb2e2)
 
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/24939183915
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-513093-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/ldbyj99nxj6rm46g9l62080axw5slx8q-collabora-online-25.04.9-4 \
+  /nix/store/5l9b4mxdjbfwqmbj6i6j5ac323z1703y-convertx-0.17.0 \
+  /nix/store/fzi9ghjbgpkb767a7xq35gjxh95r4z5m-flopoco-4.1.3 \
+  /nix/store/2s699n3a7ymcdn3gx1lfy81aaqqkzhd5-gotenberg-8.31.0 \
+  /nix/store/c1wv1lpqi544lsm10kkxag26ap9v3xb8-gotenberg-8.31.0-hyphen \
+  /nix/store/vp9vwic86sv4vfjv8n319q8f4v1h1nnf-libreoffice-25.04.9-4 \
+  /nix/store/9c320l33dm2hzgmp1gqy865n8js5bd1k-libreoffice-26.2.1.2 \
+  /nix/store/s3kkpa3ma4hzxpshprfzdn0cpzakyvp4-libreoffice-26.2.1.2-wrapped \
+  /nix/store/b80k71dwykq2950x9yrfgxlm39g2q584-libreoffice-26.2.1.2 \
+  /nix/store/yani82901r1y5m4b49fizpn87iw9ldpj-libreoffice-26.2.1.2-wrapped \
+  /nix/store/j0ji9jq7acc88k2h8ml31hqm267q6cpp-libreoffice-25.8.5.2 \
+  /nix/store/5hbxi4353ifnj3ki7xdvrg5ysn8x4rp7-libreoffice-25.8.5.2-wrapped \
+  /nix/store/ms8yrpwdxkq9h9vvhbynbbnayl65wzzb-libreoffice-25.8.5.2 \
+  /nix/store/nry48b9vafn8xr7scq6plcp0vx6j706a-libreoffice-25.8.5.2-wrapped \
+  /nix/store/ar309q5qk7b2vgdgbmhschfh7cliwwmg-lomiri-docviewer-app-3.1.3 \
+  /nix/store/98my1jgdhzcp1wdv7r9pgyigwb11s3x9-lp_solve-5.5.2.14 \
+  /nix/store/jyh32r041zap457ymi4p21frm5y9f98m-pagsuite-1.80-unstable-2025-05-03 \
+  /nix/store/9pk42j6bwvj7gma3a5jjwc1b9jkbmg8y-paperwork-2.2.5 \
+  /nix/store/41brprksafvvg6273yzil47s0s6ds62b-paperwork-2.2.5-dist \
+  /nix/store/15k8pr2c235fc7dxn5avqfrv2hh1d2dl-python3.13-paperwork-backend-2.2.5 \
+  /nix/store/m2gws0wwi7zwal5js8l22nzhb2mvsi5q-python3.13-paperwork-backend-2.2.5-dist \
+  /nix/store/plpj4qfnayh179khsf37506y4rs2ndbf-python3.13-paperwork-shell-2.2.5 \
+  /nix/store/nvr6cwfap4fjq5pjb8nscandw47j3vn8-python3.13-paperwork-shell-2.2.5-dist \
+  /nix/store/s9dli04jsy6a19zr7li0llkvv4q4k0lx-python3.14-paperwork-backend-2.2.5 \
+  /nix/store/4xqlgrsagv30228wlfs3lrrjknqiq6nq-python3.14-paperwork-backend-2.2.5-dist \
+  /nix/store/c7a162i28azg1rxpahk6w3r6avczbix6-python3.14-paperwork-shell-2.2.5 \
+  /nix/store/myygxb6xgi5328kiyd45jgpkfgg83sgm-python3.14-paperwork-shell-2.2.5-dist \
+  /nix/store/sjy4cxzin1b6mpfx6a4czsscasmmpcmp-scalp-0-unstable-2024-08-28 \
+  /nix/store/4zsb6nk4zyq1cqiyyq2q1wf6v348z8bd-shogun-6.1.4 \
+  /nix/store/mfy92wlsb3rlx6nmprv144c4riv5zm93-shogun-6.1.4-dev \
+  /nix/store/8ki83gvmfz9j3giqwk2fnv5v9gad8gpp-shogun-6.1.4-doc \
+  /nix/store/97d2f9fzk5paxi00gh1glrly844fb2pi-unoconv-0.9.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-513093-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/wkcq2njw7wd60diy0vnm00vjafhqda31-collabora-online-25.04.9-4 \
+  /nix/store/g6j4wbgn71w9bz32hvj7bcwlv74h7nmx-convertx-0.17.0 \
+  /nix/store/yl6ihhk9qqlx67lpc35hmmlhhbavfggs-flopoco-4.1.3 \
+  /nix/store/sfh7gb1py1pr7w84fhwkn0gha2zyy8qc-gotenberg-8.31.0 \
+  /nix/store/8ghf17ap2ldjbiw8slsrxsjwgis7psza-gotenberg-8.31.0-hyphen \
+  /nix/store/zqzanhfba7jx6q5xb0h6qd6w8gjm6h5x-libreoffice-25.8.5.2-wrapped \
+  /nix/store/wkkbq2x11x2s3qh3cnvklhjkiccki2wz-libreoffice-25.04.9-4 \
+  /nix/store/nm3gg8dffvxbcii0a3mqs21gjkj7gmq5-libreoffice-26.2.1.2-wrapped \
+  /nix/store/4llcm5cv5zllk82689lyhx44v2hdcfiw-libreoffice-26.2.1.2 \
+  /nix/store/xnvry4pfi0la5b399m74n9sh2ckgfk11-libreoffice-25.8.5.2-wrapped \
+  /nix/store/5pji06r3wx5rkddpq81brpg9m00x4lk2-libreoffice-26.2.1.2-wrapped \
+  /nix/store/dw167nndwkaps51ifab8rhlrv0qc7dmn-libreoffice-26.2.1.2 \
+  /nix/store/apv8h6212b2krfsyjgpn90q9ql6lrp8i-libreoffice-25.8.5.2 \
+  /nix/store/gwlrhx7fac83df71rvrk8ljgxsf2dslz-libreoffice-25.8.5.2 \
+  /nix/store/6rzs8nr2sr4152zq67r4nh77v0vhvi0i-lomiri-docviewer-app-3.1.3 \
+  /nix/store/z3iy2h12pd141c8bxal6yx4jchzynsav-lp_solve-5.5.2.14 \
+  /nix/store/jr6jvqsxi5rdacvp9y1x61sj5mvb72zi-pagsuite-1.80-unstable-2025-05-03 \
+  /nix/store/x8ikg7423kdp9c98djwa9jyqnzm6z8da-paperwork-2.2.5 \
+  /nix/store/fd421cggd5bw4h5mmy393prxy8xwsymb-paperwork-2.2.5-dist \
+  /nix/store/05xcj4zw1s2ccz4szank0gbfahn3i97v-python3.13-paperwork-backend-2.2.5 \
+  /nix/store/za0ya47m3p933qa0lvqwbx9wzri98j89-python3.13-paperwork-backend-2.2.5-dist \
+  /nix/store/v5r9h97gzkz3xqfwr5k7qhff9xccg3a2-python3.13-paperwork-shell-2.2.5 \
+  /nix/store/0asaa7bxq41b91ypsl306ryb9f5m722w-python3.13-paperwork-shell-2.2.5-dist \
+  /nix/store/i6kq59rcb9v0yjyydzr03y3dzr2f0xn8-python3.14-paperwork-backend-2.2.5 \
+  /nix/store/6jlcv4arkrpcy9na921n52irx82xd6ll-python3.14-paperwork-backend-2.2.5-dist \
+  /nix/store/2b70k6nzynzjfjrlmm4dczj902cl5pbz-python3.14-paperwork-shell-2.2.5 \
+  /nix/store/idspmaxdj4yr6c5pw54m7a3ns4igwc2q-python3.14-paperwork-shell-2.2.5-dist \
+  /nix/store/81vpil99a6i5pxkrkqy081s9s7h6lgdw-scalp-0-unstable-2024-08-28 \
+  /nix/store/5wsqlpakklq6ahn7wlk1qzmjipa4xkfm-shogun-6.1.4 \
+  /nix/store/pdw3yc78azf45pd59q8gfslr93fng234-shogun-6.1.4-dev \
+  /nix/store/zrlmhvgca501a78cl04bvdqjxf9yls1b-shogun-6.1.4-doc \
+  /nix/store/dwlcn4xiz8313d9wrssw65skgx0vycgg-unoconv-0.9.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-513093-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/g03yh40cf26k8wgn8g4lgrp5nvn580w2-flopoco-4.1.3 \
+  /nix/store/398dwkm8jmsjidbc33365gd4pc2g9d1c-lp_solve-5.5.2.14 \
+  /nix/store/pyi72d0av12h4x571622wcf5pys5zk5d-pagsuite-1.80-unstable-2025-05-03 \
+  /nix/store/2x4gm3l45kav0j2l7bqxxvr2i7p6bv5z-scalp-0-unstable-2024-08-28 \
+  /nix/store/7q729dkfi93fw189brpl15q1q0l68kcl-shogun-6.1.4 \
+  /nix/store/hw0nvjmpx8isq4yrbqq080ij6lz36j87-shogun-6.1.4-dev \
+  /nix/store/0nibasq10j59s9ilnnb0hspn09d7dyam-shogun-6.1.4-doc
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-513093-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/905hahl5sg53m2x461c2b9cib71s4p61-flopoco-4.1.3 \
+  /nix/store/gcni4h99y634m2450nar0z1y4k8nrp7m-lp_solve-5.5.2.14 \
+  /nix/store/f1imj0m818azj4vs8qv52snh7c9dzvxb-pagsuite-1.80-unstable-2025-05-03 \
+  /nix/store/w8a7k8m3hqcvcp02a3xmca99gkn3f4bc-scalp-0-unstable-2024-08-28 \
+  /nix/store/aasf5dhbdcgpakqj4lwbkzx9rsz4fj8q-shogun-6.1.4 \
+  /nix/store/3mw3k7wj00dz5xfr8jbivb6x5lg1h8ps-shogun-6.1.4-dev \
+  /nix/store/nrz983k71i6iy68lrg0yjzd7fqknw27c-shogun-6.1.4-doc
+```
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 8 packages marked as broken and skipped:
+  :white_check_mark: 32 packages built:
 
-- python312Packages.spyder
-- python312Packages.spyder.dist
-- python313Packages.spyder
-- python313Packages.spyder.dist
-- rstudio
-- rstudioWrapper
-- spyder
-- spyder.dist
-
-  :x: 15 packages failed to build:
-
-- python312Packages.ax-platform
-- python312Packages.ax-platform.dist
-- python312Packages.jupyter-book
-- python312Packages.jupyter-book.dist
-- python312Packages.lerobot
-- python312Packages.lerobot.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python313Packages.ax-platform
-- python313Packages.ax-platform.dist
-- python313Packages.jupyter-book
-- python313Packages.jupyter-book.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- wolfram-notebook
-
-  :white_check_mark: 691 packages built:
-
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-browser
-- aider-chat-with-browser.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- alpaca
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
-- ihaskell
-- jupyter
-- jupyter-all
-- minari (python313Packages.minari)
-- minari.dist (python313Packages.minari.dist)
-- nbqa
-- nbqa.dist
-- newelle
-- open-webui
-- open-webui.dist
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.aligator
-- python312Packages.aligator.doc
-- python312Packages.ansible-kernel
-- python312Packages.ansible-kernel.dist
-- python312Packages.augmax
-- python312Packages.augmax.dist
-- python312Packages.batchspawner
-- python312Packages.batchspawner.dist
-- python312Packages.bayesian-optimization
-- python312Packages.bayesian-optimization.dist
-- python312Packages.bqplot
-- python312Packages.bqplot.dist
-- python312Packages.bqscales
-- python312Packages.bqscales.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.compressai
-- python312Packages.compressai.dist
-- python312Packages.compressed-tensors
-- python312Packages.compressed-tensors.dist
-- python312Packages.crewai
-- python312Packages.crewai.dist
-- python312Packages.crocoddyl
-- python312Packages.crocoddyl.doc
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
-- python312Packages.dockerspawner
-- python312Packages.dockerspawner.dist
-- python312Packages.einops
-- python312Packages.einops.dist
-- python312Packages.encodec
-- python312Packages.encodec.dist
-- python312Packages.euporie
-- python312Packages.euporie.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.experiment-utilities
-- python312Packages.experiment-utilities.dist
-- python312Packages.fastai
-- python312Packages.fastai.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.folium
-- python312Packages.folium.dist
-- python312Packages.guidance
-- python312Packages.guidance-stitch
-- python312Packages.guidance-stitch.dist
-- python312Packages.guidance.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.holistic-trace-analysis
-- python312Packages.holistic-trace-analysis.dist
-- python312Packages.hyper-connections
-- python312Packages.hyper-connections.dist
-- python312Packages.ipydatagrid
-- python312Packages.ipydatagrid.dist
-- python312Packages.ipylab
-- python312Packages.ipylab.dist
-- python312Packages.ipytablewidgets
-- python312Packages.ipytablewidgets.dist
-- python312Packages.jupysql
-- python312Packages.jupysql-plugin
-- python312Packages.jupysql-plugin.dist
-- python312Packages.jupysql.dist
-- python312Packages.jupyter
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-contrib-core
-- python312Packages.jupyter-contrib-core.dist
-- python312Packages.jupyter-lsp
-- python312Packages.jupyter-lsp.dist
-- python312Packages.jupyter-nbextensions-configurator
-- python312Packages.jupyter-nbextensions-configurator.dist
-- python312Packages.jupyter-server
-- python312Packages.jupyter-server-fileid
-- python312Packages.jupyter-server-fileid.dist
-- python312Packages.jupyter-server-mathjax
-- python312Packages.jupyter-server-mathjax.dist
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-server-ydoc.dist
-- python312Packages.jupyter-server.dist
-- python312Packages.jupyter-sphinx
-- python312Packages.jupyter-sphinx.dist
-- python312Packages.jupyter.dist
-- python312Packages.jupyterhub
-- python312Packages.jupyterhub-ldapauthenticator
-- python312Packages.jupyterhub-ldapauthenticator.dist
-- python312Packages.jupyterhub-systemdspawner
-- python312Packages.jupyterhub-systemdspawner.dist
-- python312Packages.jupyterhub-tmpauthenticator
-- python312Packages.jupyterhub-tmpauthenticator.dist
-- python312Packages.jupyterhub.dist
-- python312Packages.jupyterlab
-- python312Packages.jupyterlab-execute-time
-- python312Packages.jupyterlab-execute-time.dist
-- python312Packages.jupyterlab-git
-- python312Packages.jupyterlab-git.dist
-- python312Packages.jupyterlab-lsp
-- python312Packages.jupyterlab-lsp.dist
-- python312Packages.jupyterlab-server
-- python312Packages.jupyterlab-server.dist
-- python312Packages.jupyterlab-vim
-- python312Packages.jupyterlab-vim.dist
-- python312Packages.jupyterlab.dist
-- python312Packages.jupytext
-- python312Packages.jupytext.dist
-- python312Packages.k-diffusion
-- python312Packages.k-diffusion.dist
-- python312Packages.kokoro
-- python312Packages.kokoro.dist
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.labelbox
-- python312Packages.labelbox.dist
-- python312Packages.layoutparser
-- python312Packages.layoutparser.dist
-- python312Packages.livelossplot
-- python312Packages.livelossplot.dist
-- python312Packages.llama-cloud-services
-- python312Packages.llama-cloud-services.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-core
-- python312Packages.llama-index-core.dist
-- python312Packages.llama-index-embeddings-gemini
-- python312Packages.llama-index-embeddings-gemini.dist
-- python312Packages.llama-index-embeddings-google
-- python312Packages.llama-index-embeddings-google.dist
-- python312Packages.llama-index-embeddings-huggingface
-- python312Packages.llama-index-embeddings-huggingface.dist
-- python312Packages.llama-index-embeddings-ollama
-- python312Packages.llama-index-embeddings-ollama.dist
-- python312Packages.llama-index-embeddings-openai
-- python312Packages.llama-index-embeddings-openai.dist
-- python312Packages.llama-index-graph-stores-nebula
-- python312Packages.llama-index-graph-stores-nebula.dist
-- python312Packages.llama-index-graph-stores-neo4j
-- python312Packages.llama-index-graph-stores-neo4j.dist
-- python312Packages.llama-index-graph-stores-neptune
-- python312Packages.llama-index-graph-stores-neptune.dist
-- python312Packages.llama-index-indices-managed-llama-cloud
-- python312Packages.llama-index-indices-managed-llama-cloud.dist
-- python312Packages.llama-index-legacy
-- python312Packages.llama-index-legacy.dist
-- python312Packages.llama-index-llms-ollama
-- python312Packages.llama-index-llms-ollama.dist
-- python312Packages.llama-index-llms-openai
-- python312Packages.llama-index-llms-openai-like
-- python312Packages.llama-index-llms-openai-like.dist
-- python312Packages.llama-index-llms-openai.dist
-- python312Packages.llama-index-multi-modal-llms-openai
-- python312Packages.llama-index-multi-modal-llms-openai.dist
-- python312Packages.llama-index-node-parser-docling
-- python312Packages.llama-index-node-parser-docling.dist
-- python312Packages.llama-index-readers-database
-- python312Packages.llama-index-readers-database.dist
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
-- python312Packages.llama-index-readers-json
-- python312Packages.llama-index-readers-json.dist
-- python312Packages.llama-index-readers-llama-parse
-- python312Packages.llama-index-readers-llama-parse.dist
-- python312Packages.llama-index-readers-s3
-- python312Packages.llama-index-readers-s3.dist
-- python312Packages.llama-index-readers-twitter
-- python312Packages.llama-index-readers-twitter.dist
-- python312Packages.llama-index-readers-txtai
-- python312Packages.llama-index-readers-txtai.dist
-- python312Packages.llama-index-readers-weather
-- python312Packages.llama-index-readers-weather.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index-vector-stores-google
-- python312Packages.llama-index-vector-stores-google.dist
-- python312Packages.llama-index-vector-stores-milvus
-- python312Packages.llama-index-vector-stores-milvus.dist
-- python312Packages.llama-index-vector-stores-postgres
-- python312Packages.llama-index-vector-stores-postgres.dist
-- python312Packages.llama-index-vector-stores-qdrant
-- python312Packages.llama-index-vector-stores-qdrant.dist
-- python312Packages.llama-index.dist
-- python312Packages.llama-parse
-- python312Packages.llama-parse.dist
-- python312Packages.llm-sentence-transformers
-- python312Packages.llm-sentence-transformers.dist
-- python312Packages.local-attention
-- python312Packages.local-attention.dist
-- python312Packages.memestra
-- python312Packages.memestra.dist
-- python312Packages.mim-solvers
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.mkdocs-jupyter
-- python312Packages.mkdocs-jupyter.dist
-- python312Packages.msticpy
-- python312Packages.msticpy.dist
-- python312Packages.nbclassic
-- python312Packages.nbclassic.dist
-- python312Packages.nbconflux
-- python312Packages.nbconflux.dist
-- python312Packages.nbconvert
-- python312Packages.nbconvert.dist
-- python312Packages.nbdime
-- python312Packages.nbdime.dist
-- python312Packages.nbexec
-- python312Packages.nbexec.dist
-- python312Packages.nbsmoke
-- python312Packages.nbsmoke.dist
-- python312Packages.nbsphinx
-- python312Packages.nbsphinx.dist
-- python312Packages.nglview
-- python312Packages.nglview.dist
-- python312Packages.nikola
-- python312Packages.nikola.dist
-- python312Packages.nix-kernel
-- python312Packages.nix-kernel.dist
-- python312Packages.notebook
-- python312Packages.notebook-shim
-- python312Packages.notebook-shim.dist
-- python312Packages.notebook.dist
-- python312Packages.notedown
-- python312Packages.notedown.dist
-- python312Packages.oauthenticator
-- python312Packages.oauthenticator.dist
-- python312Packages.optuna-dashboard
-- python312Packages.optuna-dashboard.dist
-- python312Packages.osmnx
-- python312Packages.osmnx.dist
-- python312Packages.pdfplumber
-- python312Packages.pdfplumber.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.ploomber-extension
-- python312Packages.ploomber-extension.dist
-- python312Packages.plopp
-- python312Packages.plopp.dist
-- python312Packages.pweave
-- python312Packages.pweave.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pydeck
-- python312Packages.pydeck.dist
-- python312Packages.pyls-memestra
-- python312Packages.pyls-memestra.dist
-- python312Packages.pymoo
-- python312Packages.pymoo.dist
-- python312Packages.pytest-notebook
-- python312Packages.pytest-notebook.dist
-- python312Packages.pythreejs
-- python312Packages.pythreejs.dist
-- python312Packages.qcengine
-- python312Packages.qcengine.dist
-- python312Packages.qgrid
-- python312Packages.qgrid.dist
-- python312Packages.rotary-embedding-torch
-- python312Packages.rotary-embedding-torch.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.simple-dftd3
-- python312Packages.simple-dftd3.dist
-- python312Packages.skops
-- python312Packages.skops.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.spacy
-- python312Packages.spacy-curated-transformers
-- python312Packages.spacy-curated-transformers.dist
-- python312Packages.spacy-loggers
-- python312Packages.spacy-loggers.dist
-- python312Packages.spacy-lookups-data
-- python312Packages.spacy-lookups-data.dist
-- python312Packages.spacy-transformers
-- python312Packages.spacy-transformers.dist
-- python312Packages.spacy.dist
-- python312Packages.spsdk
-- python312Packages.spsdk.dist
-- python312Packages.st-pages
-- python312Packages.st-pages.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.streamlit
-- python312Packages.streamlit.dist
-- python312Packages.tensorflow-datasets
-- python312Packages.tensorflow-datasets.dist
-- python312Packages.textacy
-- python312Packages.textacy.dist
-- python312Packages.textnets
-- python312Packages.textnets.dist
-- python312Packages.thinc
-- python312Packages.thinc.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.torchio
-- python312Packages.torchio.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python312Packages.tyro
-- python312Packages.tyro.dist
-- python312Packages.unidic
-- python312Packages.unidic.dist
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
-- python312Packages.unstructured-api-tools
-- python312Packages.unstructured-api-tools.dist
-- python312Packages.unstructured-inference
-- python312Packages.unstructured-inference.dist
-- python312Packages.vega
-- python312Packages.vega.dist
-- vllm (python312Packages.vllm)
-- vllm.dist (python312Packages.vllm.dist)
-- python312Packages.vmas
-- python312Packages.vmas.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python312Packages.wasabi
-- python312Packages.wasabi.dist
-- python312Packages.waymax
-- python312Packages.waymax.dist
-- python312Packages.weasel
-- python312Packages.weasel.dist
-- python312Packages.x-transformers
-- python312Packages.x-transformers.dist
-- python312Packages.xarray-einstats
-- python312Packages.xarray-einstats.dist
-- python313Packages.ale-py
-- python313Packages.ale-py.dist
-- python313Packages.aligator
-- python313Packages.aligator.doc
-- python313Packages.ansible-kernel
-- python313Packages.ansible-kernel.dist
-- python313Packages.augmax
-- python313Packages.augmax.dist
-- python313Packages.batchspawner
-- python313Packages.batchspawner.dist
-- python313Packages.bayesian-optimization
-- python313Packages.bayesian-optimization.dist
-- python313Packages.bqplot
-- python313Packages.bqplot.dist
-- python313Packages.bqscales
-- python313Packages.bqscales.dist
-- python313Packages.brax
-- python313Packages.brax.dist
-- python313Packages.compressai
-- python313Packages.compressai.dist
-- python313Packages.compressed-tensors
-- python313Packages.compressed-tensors.dist
-- python313Packages.crocoddyl
-- python313Packages.crocoddyl.doc
-- python313Packages.dalle-mini
-- python313Packages.dalle-mini.dist
-- python313Packages.dm-sonnet
-- python313Packages.dm-sonnet.dist
-- python313Packages.dockerspawner
-- python313Packages.dockerspawner.dist
-- python313Packages.einops
-- python313Packages.einops.dist
-- python313Packages.encodec
-- python313Packages.encodec.dist
-- python313Packages.euporie
-- python313Packages.euporie.dist
-- python313Packages.evosax
-- python313Packages.evosax.dist
-- python313Packages.experiment-utilities
-- python313Packages.experiment-utilities.dist
-- python313Packages.fastai
-- python313Packages.fastai.dist
-- python313Packages.flax
-- python313Packages.flax.dist
-- python313Packages.folium
-- python313Packages.folium.dist
-- python313Packages.guidance
-- python313Packages.guidance-stitch
-- python313Packages.guidance-stitch.dist
-- python313Packages.guidance.dist
-- python313Packages.gymnasium
-- python313Packages.gymnasium.dist
-- python313Packages.holistic-trace-analysis
-- python313Packages.holistic-trace-analysis.dist
-- python313Packages.hyper-connections
-- python313Packages.hyper-connections.dist
-- python313Packages.ipydatagrid
-- python313Packages.ipydatagrid.dist
-- python313Packages.ipylab
-- python313Packages.ipylab.dist
-- python313Packages.ipytablewidgets
-- python313Packages.ipytablewidgets.dist
-- python313Packages.jupysql
-- python313Packages.jupysql-plugin
-- python313Packages.jupysql-plugin.dist
-- python313Packages.jupysql.dist
-- python313Packages.jupyter
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-contrib-core
-- python313Packages.jupyter-contrib-core.dist
-- python313Packages.jupyter-lsp
-- python313Packages.jupyter-lsp.dist
-- python313Packages.jupyter-nbextensions-configurator
-- python313Packages.jupyter-nbextensions-configurator.dist
-- python313Packages.jupyter-server
-- python313Packages.jupyter-server-fileid
-- python313Packages.jupyter-server-fileid.dist
-- python313Packages.jupyter-server-mathjax
-- python313Packages.jupyter-server-mathjax.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.jupyter-server.dist
-- python313Packages.jupyter-sphinx
-- python313Packages.jupyter-sphinx.dist
-- python313Packages.jupyter-themes
-- python313Packages.jupyter-themes.dist
-- python313Packages.jupyter.dist
-- python313Packages.jupyterhub
-- python313Packages.jupyterhub-ldapauthenticator
-- python313Packages.jupyterhub-ldapauthenticator.dist
-- python313Packages.jupyterhub-systemdspawner
-- python313Packages.jupyterhub-systemdspawner.dist
-- python313Packages.jupyterhub-tmpauthenticator
-- python313Packages.jupyterhub-tmpauthenticator.dist
-- python313Packages.jupyterhub.dist
-- python313Packages.jupyterlab
-- python313Packages.jupyterlab-execute-time
-- python313Packages.jupyterlab-execute-time.dist
-- python313Packages.jupyterlab-git
-- python313Packages.jupyterlab-git.dist
-- python313Packages.jupyterlab-lsp
-- python313Packages.jupyterlab-lsp.dist
-- python313Packages.jupyterlab-server
-- python313Packages.jupyterlab-server.dist
-- python313Packages.jupyterlab-vim
-- python313Packages.jupyterlab-vim.dist
-- python313Packages.jupyterlab.dist
-- python313Packages.jupytext
-- python313Packages.jupytext.dist
-- python313Packages.k-diffusion
-- python313Packages.k-diffusion.dist
-- python313Packages.kokoro
-- python313Packages.kokoro.dist
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.labelbox
-- python313Packages.labelbox.dist
-- python313Packages.layoutparser
-- python313Packages.layoutparser.dist
-- python313Packages.livelossplot
-- python313Packages.livelossplot.dist
-- python313Packages.llama-cloud-services
-- python313Packages.llama-cloud-services.dist
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-cli.dist
-- python313Packages.llama-index-core
-- python313Packages.llama-index-core.dist
-- python313Packages.llama-index-embeddings-gemini
-- python313Packages.llama-index-embeddings-gemini.dist
-- python313Packages.llama-index-embeddings-google
-- python313Packages.llama-index-embeddings-google.dist
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-huggingface.dist
-- python313Packages.llama-index-embeddings-ollama
-- python313Packages.llama-index-embeddings-ollama.dist
-- python313Packages.llama-index-embeddings-openai
-- python313Packages.llama-index-embeddings-openai.dist
-- python313Packages.llama-index-graph-stores-neo4j
-- python313Packages.llama-index-graph-stores-neo4j.dist
-- python313Packages.llama-index-graph-stores-neptune
-- python313Packages.llama-index-graph-stores-neptune.dist
-- python313Packages.llama-index-indices-managed-llama-cloud
-- python313Packages.llama-index-indices-managed-llama-cloud.dist
-- python313Packages.llama-index-legacy
-- python313Packages.llama-index-legacy.dist
-- python313Packages.llama-index-llms-ollama
-- python313Packages.llama-index-llms-ollama.dist
-- python313Packages.llama-index-llms-openai
-- python313Packages.llama-index-llms-openai-like
-- python313Packages.llama-index-llms-openai-like.dist
-- python313Packages.llama-index-llms-openai.dist
-- python313Packages.llama-index-multi-modal-llms-openai
-- python313Packages.llama-index-multi-modal-llms-openai.dist
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-node-parser-docling.dist
-- python313Packages.llama-index-readers-database
-- python313Packages.llama-index-readers-database.dist
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-file.dist
-- python313Packages.llama-index-readers-json
-- python313Packages.llama-index-readers-json.dist
-- python313Packages.llama-index-readers-llama-parse
-- python313Packages.llama-index-readers-llama-parse.dist
-- python313Packages.llama-index-readers-s3
-- python313Packages.llama-index-readers-s3.dist
-- python313Packages.llama-index-readers-twitter
-- python313Packages.llama-index-readers-twitter.dist
-- python313Packages.llama-index-readers-txtai
-- python313Packages.llama-index-readers-txtai.dist
-- python313Packages.llama-index-readers-weather
-- python313Packages.llama-index-readers-weather.dist
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-chroma.dist
-- python313Packages.llama-index-vector-stores-google
-- python313Packages.llama-index-vector-stores-google.dist
-- python313Packages.llama-index-vector-stores-milvus
-- python313Packages.llama-index-vector-stores-milvus.dist
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-postgres.dist
-- python313Packages.llama-index-vector-stores-qdrant
-- python313Packages.llama-index-vector-stores-qdrant.dist
-- python313Packages.llama-index.dist
-- python313Packages.llama-parse
-- python313Packages.llama-parse.dist
-- python313Packages.llm-sentence-transformers
-- python313Packages.llm-sentence-transformers.dist
-- python313Packages.local-attention
-- python313Packages.local-attention.dist
-- python313Packages.memestra
-- python313Packages.memestra.dist
-- python313Packages.mim-solvers
-- python313Packages.mkdocs-jupyter
-- python313Packages.mkdocs-jupyter.dist
-- python313Packages.msticpy
-- python313Packages.msticpy.dist
-- python313Packages.nbclassic
-- python313Packages.nbclassic.dist
-- python313Packages.nbconflux
-- python313Packages.nbconflux.dist
-- python313Packages.nbconvert
-- python313Packages.nbconvert.dist
-- python313Packages.nbdime
-- python313Packages.nbdime.dist
-- python313Packages.nbexec
-- python313Packages.nbexec.dist
-- python313Packages.nbsmoke
-- python313Packages.nbsmoke.dist
-- python313Packages.nbsphinx
-- python313Packages.nbsphinx.dist
-- python313Packages.nglview
-- python313Packages.nglview.dist
-- python313Packages.nikola
-- python313Packages.nikola.dist
-- python313Packages.nix-kernel
-- python313Packages.nix-kernel.dist
-- python313Packages.notebook
-- python313Packages.notebook-shim
-- python313Packages.notebook-shim.dist
-- python313Packages.notebook.dist
-- python313Packages.notedown
-- python313Packages.notedown.dist
-- python313Packages.oauthenticator
-- python313Packages.oauthenticator.dist
-- python313Packages.optuna-dashboard
-- python313Packages.optuna-dashboard.dist
-- python313Packages.osmnx
-- python313Packages.osmnx.dist
-- python313Packages.pdfplumber
-- python313Packages.pdfplumber.dist
-- python313Packages.pettingzoo
-- python313Packages.pettingzoo.dist
-- python313Packages.ploomber-extension
-- python313Packages.ploomber-extension.dist
-- python313Packages.plopp
-- python313Packages.plopp.dist
-- python313Packages.pweave
-- python313Packages.pweave.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pydeck
-- python313Packages.pydeck.dist
-- python313Packages.pyls-memestra
-- python313Packages.pyls-memestra.dist
-- python313Packages.pymoo
-- python313Packages.pymoo.dist
-- python313Packages.pytest-notebook
-- python313Packages.pytest-notebook.dist
-- python313Packages.pythreejs
-- python313Packages.pythreejs.dist
-- python313Packages.qcengine
-- python313Packages.qcengine.dist
-- python313Packages.qgrid
-- python313Packages.qgrid.dist
-- python313Packages.rotary-embedding-torch
-- python313Packages.rotary-embedding-torch.dist
-- python313Packages.shimmy
-- python313Packages.shimmy.dist
-- python313Packages.simple-dftd3
-- python313Packages.simple-dftd3.dist
-- python313Packages.skops
-- python313Packages.skops.dist
-- python313Packages.skrl
-- python313Packages.skrl.dist
-- python313Packages.spacy
-- python313Packages.spacy-curated-transformers
-- python313Packages.spacy-curated-transformers.dist
-- python313Packages.spacy-loggers
-- python313Packages.spacy-loggers.dist
-- python313Packages.spacy-lookups-data
-- python313Packages.spacy-lookups-data.dist
-- python313Packages.spacy-transformers
-- python313Packages.spacy-transformers.dist
-- python313Packages.spacy.dist
-- python313Packages.spsdk
-- python313Packages.spsdk.dist
-- python313Packages.st-pages
-- python313Packages.st-pages.dist
-- python313Packages.stable-baselines3
-- python313Packages.stable-baselines3.dist
-- streamlit (python313Packages.streamlit)
-- streamlit.dist (python313Packages.streamlit.dist)
-- python313Packages.tensorflow-datasets
-- python313Packages.tensorflow-datasets.dist
-- python313Packages.textacy
-- python313Packages.textacy.dist
-- python313Packages.textnets
-- python313Packages.textnets.dist
-- python313Packages.thinc
-- python313Packages.thinc.dist
-- python313Packages.tianshou
-- python313Packages.tianshou.dist
-- python313Packages.torchio
-- python313Packages.torchio.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python313Packages.tyro
-- python313Packages.tyro.dist
-- python313Packages.unidic
-- python313Packages.unidic.dist
-- python313Packages.unsloth
-- python313Packages.unsloth-zoo
-- python313Packages.unsloth-zoo.dist
-- python313Packages.unsloth.dist
-- python313Packages.unstructured-api-tools
-- python313Packages.unstructured-api-tools.dist
-- python313Packages.unstructured-inference
-- python313Packages.unstructured-inference.dist
-- python313Packages.vega
-- python313Packages.vega.dist
-- python313Packages.vllm
-- python313Packages.vllm.dist
-- python313Packages.vmas
-- python313Packages.vmas.dist
-- python313Packages.vqgan-jax
-- python313Packages.vqgan-jax.dist
-- python313Packages.wasabi
-- python313Packages.wasabi.dist
-- python313Packages.waymax
-- python313Packages.waymax.dist
-- python313Packages.weasel
-- python313Packages.weasel.dist
-- python313Packages.x-transformers
-- python313Packages.x-transformers.dist
-- python313Packages.xarray-einstats
-- python313Packages.xarray-einstats.dist
-- quarto
-- rstudio-server
-- rstudioServerWrapper
-- sage
-- sageWithDoc
-- tocpdf
-- tocpdf.dist
-- tts
-- tts.dist
-- unstructured-api
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+- collabora-online
+- convertx
+- flopoco
+- gotenberg
+- gotenberg.hyphen
+- libreoffice (libreoffice-still)
+- libreoffice-collabora
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt (libreoffice-qt-still)
+- libreoffice-qt-fresh
+- libreoffice-qt-fresh-unwrapped
+- libreoffice-qt-unwrapped (libreoffice-qt-still-unwrapped)
+- libreoffice-unwrapped (libreoffice-still-unwrapped)
+- lomiri.lomiri-docviewer-app
+- lp_solve
+- pagsuite
+- paperwork
+- paperwork.dist
+- python313Packages.paperwork-backend
+- python313Packages.paperwork-backend.dist
+- python313Packages.paperwork-shell
+- python313Packages.paperwork-shell.dist
+- python314Packages.paperwork-backend
+- python314Packages.paperwork-backend.dist
+- python314Packages.paperwork-shell
+- python314Packages.paperwork-shell.dist
+- scalp
+- shogun
+- shogun.dev
+- shogun.doc
+- unoconv
 
 ---
+### `aarch64-linux`
 
-Error logs: `x86_64-linux`
+  :white_check_mark: 32 packages built:
 
-python312Packages.ax-platform
-<pre>adding &#x27;website/static/img/database-solid.svg&#x27;
-adding &#x27;website/static/img/dice-solid.svg&#x27;
-adding &#x27;website/static/img/favicon.png&#x27;
-adding &#x27;website/static/img/meta_opensource_logo_negative.svg&#x27;
-adding &#x27;website/static/img/oss_logo.png&#x27;
-adding &#x27;website/static/img/th-large-solid.svg&#x27;
-adding &#x27;website/static/img/favicon/favicon.ico&#x27;
-adding &#x27;website/static/js/plotUtils.js&#x27;
-adding &#x27;ax_platform-1.2.0.dist-info/METADATA&#x27;
-adding &#x27;ax_platform-1.2.0.dist-info/WHEEL&#x27;
-adding &#x27;ax_platform-1.2.0.dist-info/top_level.txt&#x27;
-adding &#x27;ax_platform-1.2.0.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built ax_platform-1.2.0-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for ax_platform-1.2.0-py3-none-any.whl
-  - botorch&lt;0.16.1dev9999,&gt;=0.16.0 not satisfied by version 0.16.1</pre>
+- collabora-online
+- convertx
+- flopoco
+- gotenberg
+- gotenberg.hyphen
+- libreoffice (libreoffice-still)
+- libreoffice-collabora
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt (libreoffice-qt-still)
+- libreoffice-qt-fresh
+- libreoffice-qt-fresh-unwrapped
+- libreoffice-qt-unwrapped (libreoffice-qt-still-unwrapped)
+- libreoffice-unwrapped (libreoffice-still-unwrapped)
+- lomiri.lomiri-docviewer-app
+- lp_solve
+- pagsuite
+- paperwork
+- paperwork.dist
+- python313Packages.paperwork-backend
+- python313Packages.paperwork-backend.dist
+- python313Packages.paperwork-shell
+- python313Packages.paperwork-shell.dist
+- python314Packages.paperwork-backend
+- python314Packages.paperwork-backend.dist
+- python314Packages.paperwork-shell
+- python314Packages.paperwork-shell.dist
+- scalp
+- shogun
+- shogun.dev
+- shogun.doc
+- unoconv
 
-python312Packages.jupyter-book
-<pre>ERROR tests/test_sphinx_jupyterbook_latex.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_build.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_clean.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_config.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_tocdirective.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_utils.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_sphinx_jupyterbook_latex.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_config.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_sphinx_jupyterbook_latex.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_tocdirective.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_utils.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_tocdirective.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_utils.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_build.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_clean.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_config.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_sphinx_jupyterbook_latex.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_tocdirective.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_utils.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-============================== 48 errors in 3.14s ==============================</pre>
+---
+### `x86_64-darwin` (sandbox = relaxed)
 
-python312Packages.lerobot
-<pre>adding &#x27;lerobot/utils/utils.py&#x27;
-adding &#x27;lerobot/utils/visualization_utils.py&#x27;
-adding &#x27;lerobot-0.4.0.dist-info/licenses/LICENSE&#x27;
-adding &#x27;lerobot-0.4.0.dist-info/METADATA&#x27;
-adding &#x27;lerobot-0.4.0.dist-info/WHEEL&#x27;
-adding &#x27;lerobot-0.4.0.dist-info/entry_points.txt&#x27;
-adding &#x27;lerobot-0.4.0.dist-info/top_level.txt&#x27;
-adding &#x27;lerobot-0.4.0.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built lerobot-0.4.0-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/lerobot-0.4.0...OK
-Repacking wheel as ./lerobot-0.4.0-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for lerobot-0.4.0-py3-none-any.whl
-  - wandb&lt;0.22.0,&gt;=0.20.0 not satisfied by version 0.25.0</pre>
+  :white_check_mark: 7 packages built:
 
-python312Packages.torchrl
-<pre>........................................................................ [ 30%]
-........................................................................ [ 31%]
-........................................................................ [ 31%]
-........................................................................ [ 31%]
-........................................................................ [ 32%]
-........................................................................ [ 32%]
-........................................................................ [ 32%]
-........................................................................ [ 32%]
-........................................................................ [ 33%]
-........................................................................ [ 33%]
-........................................................................ [ 33%]
-........................................................................ [ 34%]
-........................................................................ [ 34%]
-........................................................................ [ 34%]
-........................................................................ [ 35%]
-........................................................................ [ 35%]
-............................s........................................... [ 35%]
-........................................................................ [ 35%]
-.............................................                            [ 36%]
-Connection to gottlob closed by remote host.</pre>
+- flopoco
+- lp_solve
+- pagsuite
+- scalp
+- shogun
+- shogun.dev
+- shogun.doc
 
-python313Packages.jupyter-book
-<pre>ERROR tests/test_utils.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_tocdirective.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_utils.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_config.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_sphinx_jupyterbook_latex.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_build.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_clean.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_tocdirective.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_build.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_utils.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_clean.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_config.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_sphinx_jupyterbook_latex.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_config.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_sphinx_jupyterbook_latex.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_tocdirective.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_utils.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_tocdirective.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-ERROR tests/test_utils.py - DeprecationWarning: &#x27;BaseCommand&#x27; is deprecated and will be removed in Clic...
-============================== 48 errors in 2.42s ==============================</pre>
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- flopoco
+- lp_solve
+- pagsuite
+- scalp
+- shogun
+- shogun.dev
+- shogun.doc
