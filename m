@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.23 -> 0.3.24
-Date: Sun, 26 Apr 2026 18:07:55 +0000
-Message-ID: <513599.merged.1777226875@nixpkgs.nixlore.dev>
-In-Reply-To: <513599@nixpkgs.nixlore.dev>
-References: <513599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPluginsUpdater: generate plugin licenses
+Date: Sun, 26 Apr 2026 18:08:47 +0000
+Message-ID: <513747.c4322665073@nixpkgs.nixlore.dev>
+In-Reply-To: <513747@nixpkgs.nixlore.dev>
+References: <513747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513599
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513747#issuecomment-4322665073
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc48c98e13cc818eb01ed356077096bcda7b9757.
+Btw I'm legitimately shocked by the fact you managed to extract the context out of the absolute mess of messages that was the voice-chat-scratch
