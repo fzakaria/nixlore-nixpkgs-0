@@ -1,27 +1,25 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/44] darwin.sourceRelease: 14.4/15.4/15.6 -> 26.3
-Date: Sun, 26 Apr 2026 00:58:09 +0000
-Message-ID: <511211.rc3142802637@nixpkgs.nixlore.dev>
-In-Reply-To: <511211.patch.25b86489c924@nixpkgs.nixlore.dev>
-References: <511211@nixpkgs.nixlore.dev> <511211.patch.25b86489c924@nixpkgs.nixlore.dev>
+Date: Sun, 26 Apr 2026 00:58:53 +0000
+Message-ID: <511211.rc3142803201@nixpkgs.nixlore.dev>
+In-Reply-To: <511211.patch.7a629f7c27c9@nixpkgs.nixlore.dev>
+References: <511211@nixpkgs.nixlore.dev> <511211.patch.7a629f7c27c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211#discussion_r3142802637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511211#discussion_r3142803201
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/by-name/xn/xnuHeaders/package.nix b/pkgs/os-specific/darwin/by-name/xn/xnuHeaders/package.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +      fi
-> +
-> +      ln -s "$framework/Versions/Current/PrivateHeaders" "$framework/PrivateHeaders"
-> +    done
-> +
-> +    # Set up the default `include` folder to include the private system headers plus availability headers.
-> +    mkdir -p "$out/include/sys"
-> +    ${lib.getExe AvailabilityVersions} ${lib.getVersion apple-sdk} "$out"
+> diff --git a/pkgs/os-specific/darwin/by-name/av/AvailabilityVersions/patches/0001-Support-setting-an-upper-bound-on-versions.patch b/pkgs/os-specific/darwin/by-name/av/AvailabilityVersions/patches/0001-Support-setting-an-upper-bound-on-versions.patch
+> @@ -1,19 +1,19 @@
+> -From dd3a2378cca465ec783fd792158b2fc11f83722c Mon Sep 17 00:00:00 2001
+> +From 27627399e0792608bf5249d79c6490e8c77864e1 Mon Sep 17 00:00:00 2001
+>  From: Randy Eckenrode <randy@largeandhighquality.com>
+> -Date: Tue, 2 Jul 2024 20:04:56 -0400
+> -Subject: [PATCH] Support setting an upper bound on versions
+> +Date: Thu, 9 Apr 2026 21:12:36 -0400
+> +Subject: [PATCH] Support-setting-an-upper-bound-on-versions
 
-This wants to be `buildPackages.AvailabilityVersions`. (It would probably be best to just add it to `nativeBuildInputs`.)
+Something weird happened to the commit subject line here.
