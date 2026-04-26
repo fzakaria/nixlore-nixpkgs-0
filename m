@@ -1,28 +1,56 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lilypond: 2.24.4 -> 2.26.0
-Date: Sun, 26 Apr 2026 15:04:09 +0000
-Message-ID: <513713.rc3143673776@nixpkgs.nixlore.dev>
-In-Reply-To: <513713.patch.1f9b96afaa22@nixpkgs.nixlore.dev>
-References: <513713@nixpkgs.nixlore.dev> <513713.patch.1f9b96afaa22@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.plopp: 26.4.1 -> 26.4.2
+Date: Sun, 26 Apr 2026 15:04:38 +0000
+Message-ID: <513618.c4322317150@nixpkgs.nixlore.dev>
+In-Reply-To: <513618@nixpkgs.nixlore.dev>
+References: <513618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513713#discussion_r3143673776
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513618#issuecomment-4322317150
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lilypond/package.nix b/pkgs/by-name/li/lilypond/package.nix
-> @@ -79,17 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    (fetchpatch2 {
-> -      name = "fix-clang-21-build.patch";
-> -      url = "https://cgit.freebsd.org/ports/plain/print/lilypond/files/patch-lily_include_smobs.hh?id=58bab68c706086774b17dcacc61c8fd37ecc8a15";
-> -      extraPrefix = ""; # adds old/new prefixes to process properly in patchPhase
-> -      hash = "sha256-nT8+nYU+m6lLTvHEvSIpG/yAwy1Omb6+4Z+NGwEVE4Q=";
-> -    })
-> -  ];
-> +  patches = [ ];
+## `nixpkgs-review` result for [#513618](https://github.com/NixOS/nixpkgs/pull/513618)
 
-```suggestion
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 513618`
+Commit: [`66b3735b55fc49127d56f1dcc6f9ecb8e5dcaa24`](https://github.com/NixOS/nixpkgs/commit/66b3735b55fc49127d56f1dcc6f9ecb8e5dcaa24) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/66b3735b55fc49127d56f1dcc6f9ecb8e5dcaa24..pull/513618/head))
+Merge: [`251750b7b413a557b71e79a3fbc69186b706fb98`](https://github.com/NixOS/nixpkgs/commit/251750b7b413a557b71e79a3fbc69186b706fb98)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/24958179978
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python314Packages.plopp
+- python314Packages.plopp.dist
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.plopp
+- python313Packages.plopp.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.plopp
+- python313Packages.plopp.dist
+- python314Packages.plopp
+- python314Packages.plopp.dist
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.plopp
+- python313Packages.plopp.dist
+- python314Packages.plopp
+- python314Packages.plopp.dist
