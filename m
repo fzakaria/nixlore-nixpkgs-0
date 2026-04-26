@@ -1,41 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diesel-cli: 2.3.7 -> 2.3.8
-Date: Sun, 26 Apr 2026 02:13:46 +0000
-Message-ID: <513556.patch.27eb147047ce@nixpkgs.nixlore.dev>
-In-Reply-To: <513556@nixpkgs.nixlore.dev>
-References: <513556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.{isabelle-lsp-nvim,isabelle-syn-nvim}: init
+Date: Sun, 26 Apr 2026 02:15:43 +0000
+Message-ID: <513557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513556/commits/27eb147047cec4e296e1966a4fa91c8f5b3320dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513557
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/diesel-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add some plugins for vim dealing with isabelle. They are simple enough, and I've been using them outside of nixpkgs for the last 2 years without problems. Just finally getting around to including them here.
 
-diff --git a/pkgs/by-name/di/diesel-cli/package.nix b/pkgs/by-name/di/diesel-cli/package.nix
-index 70e99e738bd6..2d664a651278 100644
---- a/pkgs/by-name/di/diesel-cli/package.nix
-+++ b/pkgs/by-name/di/diesel-cli/package.nix
-@@ -27,15 +27,15 @@ assert lib.assertMsg (lib.elem true [
- 
- rustPlatform.buildRustPackage rec {
-   pname = "diesel-cli";
--  version = "2.3.7";
-+  version = "2.3.8";
- 
-   src = fetchCrate {
-     inherit version;
-     crateName = "diesel_cli";
--    hash = "sha256-E/g2xOB8rdu1Wa8bEI2dzAgHmS+36Q0oVm3v25tTzYE=";
-+    hash = "sha256-FpWLktMLgagRDf6cBfZKb2l9kIogooPVlUPien4rGek=";
-   };
- 
--  cargoHash = "sha256-ndQpILbt4f4YFEV+KfwQ5Pr2QM+7RkmwzKYPLR4fQfo=";
-+  cargoHash = "sha256-ivB/iSDu2gzj3KAbK7Pq4DUfSeuc8h4okytuftqoylM=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513557
+base-commit: 3d67a05dc479de19dbdb7ca450ee9bc5a9239962
