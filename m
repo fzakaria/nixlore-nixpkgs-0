@@ -1,45 +1,51 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.mailbits: init at 0.2.3
-Date: Sun, 26 Apr 2026 00:21:15 +0000
-Message-ID: <513528.patch.05bb94630248@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pypi-simple: init at 1.8.0
+Date: Sun, 26 Apr 2026 00:21:16 +0000
+Message-ID: <513528.patch.ccd93dcec1da@nixpkgs.nixlore.dev>
 In-Reply-To: <513528@nixpkgs.nixlore.dev>
 References: <513528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513528/commits/05bb94630248c1d03e3f11ca1d115ca502759ec5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513528/commits/ccd93dcec1daa7ff5d0a5676276762d3acded561
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mailbits/default.nix       | 37 +++++++++++++++++++
+ .../python-modules/pypi-simple/default.nix    | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/mailbits/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pypi-simple/default.nix
 
-diff --git a/pkgs/development/python-modules/mailbits/default.nix b/pkgs/development/python-modules/mailbits/default.nix
+diff --git a/pkgs/development/python-modules/pypi-simple/default.nix b/pkgs/development/python-modules/pypi-simple/default.nix
 new file mode 100644
-index 000000000000..6e9e8f783aed
+index 000000000000..1920760d56fb
 --- /dev/null
-+++ b/pkgs/development/python-modules/mailbits/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/pypi-simple/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +  hatchling,
-+  attrs,
++  beautifulsoup4,
++  mailbits,
++  packaging,
++  pydantic,
++  requests,
++  tqdm,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "mailbits";
-+  version = "0.2.3";
++  pname = "pypi-simple";
++  version = "1.8.0";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-ExQL6Ugl1ECYbe4KbmU9gdO030sAWfvbbXi6jMsMTsA=";
++    pname = "pypi_simple";
++    inherit (finalAttrs) version;
++    hash = "sha256-Rm8vzQ1yOCKq46DM/aIuaP+M1/UKrmiRGUarHdHVh+E=";
 +  };
 +
 +  build-system = [
@@ -47,30 +53,41 @@ index 000000000000..6e9e8f783aed
 +  ];
 +
 +  dependencies = [
-+    attrs
++    beautifulsoup4
++    mailbits
++    packaging
++    pydantic
++    requests
 +  ];
 +
++  optional-dependencies = {
++    tqdm = [
++      tqdm
++    ];
++  };
++
 +  pythonImportsCheck = [
-+    "mailbits"
++    "pypi_simple"
 +  ];
 +
 +  meta = {
-+    description = "Assorted e-mail utility functions";
-+    homepage = "https://pypi.org/project/mailbits";
++    description = "PyPI Simple Repository API client library";
++    homepage = "https://pypi.org/project/pypi-simple";
++    changelog = "https://github.com/jwodder/pypi-simple/blob/master/CHANGELOG.md";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ booxter ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ca4b995a58d2..b2617f6fe06f 100644
+index b2617f6fe06f..5058b15bc463 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10022,6 +10022,8 @@ self: super: with self; {
+@@ -15403,6 +15403,8 @@ self: super: with self; {
  
-   mail-parser = callPackage ../development/python-modules/mail-parser { };
+   pyphotonfile = callPackage ../development/python-modules/pyphotonfile { };
  
-+  mailbits = callPackage ../development/python-modules/mailbits { };
++  pypi-simple = callPackage ../development/python-modules/pypi-simple { };
 +
-   mailcap-fix = callPackage ../development/python-modules/mailcap-fix { };
+   pypika = callPackage ../development/python-modules/pypika { };
  
-   mailchecker = callPackage ../development/python-modules/mailchecker { };
+   pypillowfight = callPackage ../development/python-modules/pypillowfight { };
