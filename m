@@ -1,15 +1,23 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Apppapersway: 2.001 -> 3.000
-Date: Sun, 26 Apr 2026 07:55:35 +0000
-Message-ID: <513420.merged.1777190135@nixpkgs.nixlore.dev>
-In-Reply-To: <513420@nixpkgs.nixlore.dev>
-References: <513420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: remove xcbuild build time dependency, part 2
+Date: Sun, 26 Apr 2026 08:09:47 +0000
+Message-ID: <513342.rc3143191484@nixpkgs.nixlore.dev>
+In-Reply-To: <513342.rc3143133662@nixpkgs.nixlore.dev>
+References: <513342@nixpkgs.nixlore.dev> <513342.rc3143133662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513420
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513342#discussion_r3143191484
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 147c2f5c159819c3d5814375a7b49cbd5147e87c.
+> diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
+> @@ -40,16 +37,16 @@ stdenv.mkDerivation rec {
+>      chmod -R u+w macosx/*.nib
+>      # pinentry_mac requires updated macros to correctly detect v2 API support in libassuan 3.x.
+>      cp '${lib.getDev libassuan}/share/aclocal/libassuan.m4' m4/libassuan.m4
+> +    substituteInPlace macosx/copyInfoPlist.sh \
+> +      --replace-fail "/usr/libexec/PlistBuddy" "PlistBuddy"
+
+Sure, we may as well be more explicit.
