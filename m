@@ -1,43 +1,39 @@
-From: "Varun Narravula" <varun@snare.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wac-cli: 0.9.0 -> 0.10.0
+Subject: [PATCH 1/1] python3Packages.fsspec-xrootd: 0.5.3 -> 0.5.4
 Date: Sun, 26 Apr 2026 07:34:37 +0000
-Message-ID: <513614.patch.1d5edbf198c8@nixpkgs.nixlore.dev>
-In-Reply-To: <513614@nixpkgs.nixlore.dev>
-References: <513614@nixpkgs.nixlore.dev>
+Message-ID: <513615.patch.2c2f310c5a07@nixpkgs.nixlore.dev>
+In-Reply-To: <513615@nixpkgs.nixlore.dev>
+References: <513615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513614/commits/1d5edbf198c8b5dc727fa4ded9f411d80330f496
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513615/commits/2c2f310c5a079331366b4bce1cee9f15a3401304
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/bytecodealliance/wac/compare/v0.9.0...v0.10.0
 ---
- pkgs/by-name/wa/wac-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/fsspec-xrootd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wa/wac-cli/package.nix b/pkgs/by-name/wa/wac-cli/package.nix
-index 531e4a0b91b3..d46d65e91e35 100644
---- a/pkgs/by-name/wa/wac-cli/package.nix
-+++ b/pkgs/by-name/wa/wac-cli/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/python-modules/fsspec-xrootd/default.nix b/pkgs/development/python-modules/fsspec-xrootd/default.nix
+index 4ab66502a4b5..e07fdec45aab 100644
+--- a/pkgs/development/python-modules/fsspec-xrootd/default.nix
++++ b/pkgs/development/python-modules/fsspec-xrootd/default.nix
+@@ -19,14 +19,14 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wac-cli";
--  version = "0.9.0";
-+  version = "0.10.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "fsspec-xrootd";
+-  version = "0.5.3";
++  version = "0.5.4";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wac";
+     owner = "CoffeaTeam";
+     repo = "fsspec-xrootd";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-X3v6MiIqtuQxVjkAG0kXzKL/Mekb32ydEeRvXsdG04I=";
-+    hash = "sha256-HWN0CQuijV7f/WHoI7/+u+wL7Mm8sBefb5Ee7nsct6s=";
+-    hash = "sha256-phtvWBKaBu6piVB226y9R29njI39z6vRLBbwlHZbpKk=";
++    hash = "sha256-dlSh2TH7SQ95kFNPlSjMa697WdBURRlBxNtNf04uaBU=";
    };
  
--  cargoHash = "sha256-MC5rP+mTo2CQHi70h3l1bXDWToN6o8NAkjzsuydWzGI=";
-+  cargoHash = "sha256-clvC10mMM91jVtEKhGfk2yhU9G4iXAJ+ngcVGieZS3g=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+   build-system = [
