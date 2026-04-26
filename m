@@ -1,20 +1,34 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale: harden using suggested hardening options
-Date: Sun, 26 Apr 2026 07:21:35 +0000
-Message-ID: <513525.r4176657428@nixpkgs.nixlore.dev>
-In-Reply-To: <513525@nixpkgs.nixlore.dev>
-References: <513525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedpl: init at 2022.11.1
+Date: Sun, 26 Apr 2026 07:29:34 +0000
+Message-ID: <513438.rc3143150000@nixpkgs.nixlore.dev>
+In-Reply-To: <513438.patch.3a51643c664b@nixpkgs.nixlore.dev>
+References: <513438@nixpkgs.nixlore.dev> <513438.patch.3a51643c664b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513525#pullrequestreview-4176657428
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513438#discussion_r3143150000
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/on/onedpl/package.nix b/pkgs/by-name/on/onedpl/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  ];
+> +
+> +  # Build times for the tests are excessive
+> +  # and to be truly meaningful, they'd require a GPU
+> +  doCheck = false;
+> +
+> +  passthru.updateScript = nix-update-script {
+> +    extraArgs = [ "--version-regex 'oneDPL-(.*)-release'" ];
 
-The link also has this warning: `The following restrictions are not compatible with [Tailscale SSH](https://tailscale.com/docs/features/tailscale-ssh), as providing administrative access necessitates creating sessions using the privileges of another user.`
+I _think_, that for this to be correct you need:
 
-For this reason, there should be an option to easily turn on or off the hardening.
-As this risk locking out users out of their ssh access, the decision whether hardening should be applied, should then depend on `stateVersion`.
+```suggestion
+    extraArgs = [
+      "--version-regex"
+      "'oneDPL-(.*)-release'"
+    ];
+```
