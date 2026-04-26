@@ -1,48 +1,36 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.lomiri-gallery-app: Disable youtubeSupport in used mpv
-Date: Sun, 26 Apr 2026 16:49:32 +0000
-Message-ID: <513737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.lomiri-gallery-app: Disable youtubeSupport in used mpv
+Date: Sun, 26 Apr 2026 16:49:33 +0000
+Message-ID: <513737.patch.c2caafeb1624@nixpkgs.nixlore.dev>
+In-Reply-To: <513737@nixpkgs.nixlore.dev>
+References: <513737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513737/commits/c2caafeb1624d867c0c471370b084556b49abf16
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 I'm tired of my machines locking up from deno rebuilds and thus preventing me from checking Lomiri PRs...
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513737
-base-commit: 03de9fe87cb2dcec8da9dbaa3ad1c71ea7fef223
+ nixos/tests/lomiri-gallery-app.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/lomiri-gallery-app.nix b/nixos/tests/lomiri-gallery-app.nix
+index f0bb00ef35a7..94b6984b9c58 100644
+--- a/nixos/tests/lomiri-gallery-app.nix
++++ b/nixos/tests/lomiri-gallery-app.nix
+@@ -66,7 +66,11 @@ let
+                 with pkgs;
+                 [
+                   glib # Poke thumbnailer to process media via gdbus
+-                  mpv # URI dispatching for video support
++                  # URI dispatching for video support
++                  (mpv.override {
++                    # Not necessary here, and building deno for yt-dlp is too painful on my machines...
++                    youtubeSupport = false;
++                  })
+                   xdotool # mouse movement
+                 ]
+                 ++ (with pkgs.lomiri; [
