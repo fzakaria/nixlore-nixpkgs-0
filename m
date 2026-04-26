@@ -1,41 +1,25 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutt: 2.3.1 -> 2.3.2
-Date: Sun, 26 Apr 2026 09:29:58 +0000
-Message-ID: <513644.patch.82c72823c063@nixpkgs.nixlore.dev>
-In-Reply-To: <513644@nixpkgs.nixlore.dev>
-References: <513644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus-restic-exporter: Fix cache dir and make it configurable
+Date: Sun, 26 Apr 2026 09:30:14 +0000
+Message-ID: <513633.rc3143277160@nixpkgs.nixlore.dev>
+In-Reply-To: <513633.patch.b5185edd8f1f@nixpkgs.nixlore.dev>
+References: <513633@nixpkgs.nixlore.dev> <513633.patch.b5185edd8f1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513644/commits/82c72823c063b15f0f802eb96a1b843833136066
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513633#discussion_r3143277160
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: http://www.mutt.org/
----
- pkgs/by-name/mu/mutt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/restic.nix b/nixos/modules/services/monitoring/prometheus/exporters/restic.nix
+> @@ -158,7 +166,7 @@ in
+>          LISTEN_ADDRESS = cfg.listenAddress;
+>          LISTEN_PORT = toString cfg.port;
+>          REFRESH_INTERVAL = toString cfg.refreshInterval;
+> -        RESTIC_CACHE_DIR = "/var/cache/restic-exporter";
+> +        RESTIC_CACHE_DIR = "/var/cache/${cfg.cacheDirectory}";
 
-diff --git a/pkgs/by-name/mu/mutt/package.nix b/pkgs/by-name/mu/mutt/package.nix
-index 352787135a33..29ef1c0cd5ad 100644
---- a/pkgs/by-name/mu/mutt/package.nix
-+++ b/pkgs/by-name/mu/mutt/package.nix
-@@ -31,7 +31,7 @@ assert gpgmeSupport -> sslSupport;
- 
- stdenv.mkDerivation rec {
-   pname = "mutt";
--  version = "2.3.1";
-+  version = "2.3.2";
-   outputs = [
-     "out"
-     "doc"
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
--    hash = "sha256-Rw17Dj0TSgX7gGTe3XR3Gwa81jnID8zXdz3DIqr7t7Y=";
-+    hash = "sha256-m096RC5BwFd3S6fDb6Qaui7dLnoSqGAx5uuxE7qyx54=";
-   };
- 
-   patches = [
+You could use %C here to replace /var/cache.
+
+"Cache directory root	This is either /var/cache (for the system manager) or the path "$XDG_CACHE_HOME" resolves to (for user managers)"
