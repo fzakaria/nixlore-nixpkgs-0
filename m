@@ -1,26 +1,24 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv.mkDerivation: small performance wins
-Date: Sun, 26 Apr 2026 20:26:43 +0000
-Message-ID: <513729.rc3144109900@nixpkgs.nixlore.dev>
-In-Reply-To: <513729.rc3144065815@nixpkgs.nixlore.dev>
-References: <513729@nixpkgs.nixlore.dev> <513729.rc3144065815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fixing the vega CLI "Jq not found" error
+Date: Sun, 26 Apr 2026 20:29:08 +0000
+Message-ID: <513730.rc3144112872@nixpkgs.nixlore.dev>
+In-Reply-To: <513730.rc3144083544@nixpkgs.nixlore.dev>
+References: <513730@nixpkgs.nixlore.dev> <513730.rc3144083544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513729#discussion_r3144109900
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513730#discussion_r3144112872
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -823,9 +823,8 @@ let
->        );
->  
->      let
-> -      mainProgram = meta.mainProgram or null;
->        env' = env // {
-> -        ${if mainProgram != null then "NIX_MAIN_PROGRAM" else null} = mainProgram;
-> +        ${if meta ? mainProgram then "NIX_MAIN_PROGRAM" else null} = meta.mainProgram;
->        };
+> diff --git a/pkgs/by-name/ve/vega-cli/package.nix b/pkgs/by-name/ve/vega-cli/package.nix
+> @@ -72,6 +72,9 @@ buildNpmPackage (finalAttrs: {
+>      description = "Command line tools for the Vega visualization grammar";
+>      homepage = "https://vega.github.io/vega/";
+>      license = lib.licenses.bsd3;
+> -    maintainers = with lib.maintainers; [ pyrox0 ];
+> +    maintainers = with lib.maintainers; [
+> +      pyrox0
 
-It looks like `meta.mainProgram = null;` fails `checkMeta` anyway. So it’s probably fine.
+Thanks bro thanks
