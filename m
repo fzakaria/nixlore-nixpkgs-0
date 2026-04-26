@@ -1,17 +1,19 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Standardize User-Agent format for all fetchers in nixpkgs
-Date: Sun, 26 Apr 2026 05:06:30 +0000
-Message-ID: <513006.c4321303061@nixpkgs.nixlore.dev>
-In-Reply-To: <513006@nixpkgs.nixlore.dev>
-References: <513006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pangolin-cli: {0.6.0 -> 0.6.1, add jackr as maintainer}
+Date: Sun, 26 Apr 2026 05:25:30 +0000
+Message-ID: <513043.r4176561962@nixpkgs.nixlore.dev>
+In-Reply-To: <513043@nixpkgs.nixlore.dev>
+References: <513043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513006#issuecomment-4321303061
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513043#pullrequestreview-4176561962
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> By the way, `fetchurl` already uses `curl/‹version› Nixpkgs/‹version›`.
+Approved.
 
-Yep, also `fetchItchIo` already has a user agent in the format `Python/<py-version> Nixpkgs/<nixpkgsVersion>`, but standardizing this across nixpkgs is probably better for consistency.
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
