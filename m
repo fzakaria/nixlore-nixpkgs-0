@@ -1,21 +1,25 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
-Date: Fri, 24 Apr 2026 10:11:11 +0000
-Message-ID: <479368.c4312383531@nixpkgs.nixlore.dev>
-In-Reply-To: <479368@nixpkgs.nixlore.dev>
-References: <479368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] overridePythonAttrs: support extension-style `newArgs` (`finalAttrs: previousArgs: { }`)
+Date: Sun, 26 Apr 2026 12:20:27 +0000
+Message-ID: <479258.rc3143463244@nixpkgs.nixlore.dev>
+In-Reply-To: <479258.patch.e7eb6868d56c@nixpkgs.nixlore.dev>
+References: <479258@nixpkgs.nixlore.dev> <479258.patch.e7eb6868d56c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#issuecomment-4312383531
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479258#discussion_r3143463244
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry if I come across as unconstructive or negative or whatever, but why would we even want a package for hytale in nixpkgs?
+> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+> @@ -24,10 +24,24 @@ let
+>        let
+>          result = f origArgs;
+>          overrideWith =
+> +          # Preserve the plain arguments whenever possible,
+> +          # as `overrideStdenvCompat` works more reliably with `args.stdenv`
+> +          # than `result.__stdenvPythonCompat`.
+> +          # TODO(@ShamrockLee): After `overrideStdenvCompat` is fully deprecated,
 
-- Hypixel insists on the flatpak (IIRC they don't even allow playing the linux version in any other way)
-- The package has to be broken (either due to impurities or hash mismatches) by the nature of the distribution of the software
-- We don't go around packaging every unfree steam game out there (except balatro that I know of, but they rely on `nix-store --add-fixed`, and the only reason it's viable is because it's love2d)
-
-Yes, we do package minecraft servers, but their distribution model actually allows packaging (pinned) versions. So as long as hytale isn't doing that, why bother?
+Is there an open issue to track that discusses this?
