@@ -1,27 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nmtrust: init at 0.1.0
-Date: Sun, 26 Apr 2026 18:06:41 +0000
-Message-ID: <510650.rc3143907897@nixpkgs.nixlore.dev>
-In-Reply-To: <510650.rc3143757668@nixpkgs.nixlore.dev>
-References: <510650@nixpkgs.nixlore.dev> <510650.rc3143757668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: simplify kernelIsCompatible function
+Date: Sun, 26 Apr 2026 18:10:53 +0000
+Message-ID: <510656.merged.1777227053@nixpkgs.nixlore.dev>
+In-Reply-To: <510656@nixpkgs.nixlore.dev>
+References: <510656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510650#discussion_r3143907897
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510656
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nmtrust.nix b/nixos/modules/services/networking/nmtrust.nix
-> @@ -0,0 +1,381 @@
-> [...]
-> +  dispatcherScript = pkgs.writeShellScript "nmtrust-dispatcher" ''
-> +    case "$2" in
-> +      up|down|vpn-up|vpn-down|connectivity-change)
-> +        ${pkgs.systemd}/bin/systemd-run \
-> +          --no-block \
-> +          --on-active=1s \
-> +          --unit=nmtrust-apply-debounce \
-> +          ${pkgs.systemd}/bin/systemctl start nmtrust-apply.service \
-
-you should also apply this change in other places
+Merged into master as a3854adcaf99548d2a7b3bb72710a0b7d100c63f.
