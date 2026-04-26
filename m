@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iroh-relay: 0.98.0 -> 0.98.1
-Date: Sun, 26 Apr 2026 09:02:35 +0000
-Message-ID: <513637.patch.57f79049c62f@nixpkgs.nixlore.dev>
-In-Reply-To: <513637@nixpkgs.nixlore.dev>
-References: <513637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.11] firebird_3: 3.0.13 -> 3.0.14; firebird_4: 4.0.6 -> 4.0.7; firebird_5: init at 5.0.4
+Date: Sun, 26 Apr 2026 09:03:23 +0000
+Message-ID: <513638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513637/commits/57f79049c62f506715b80201fa55213da975477b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513638
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/iroh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #511515.
 
-diff --git a/pkgs/tools/networking/iroh/default.nix b/pkgs/tools/networking/iroh/default.nix
-index 748d54e1e0de..0d1bbbed9bf0 100644
---- a/pkgs/tools/networking/iroh/default.nix
-+++ b/pkgs/tools/networking/iroh/default.nix
-@@ -12,16 +12,16 @@ let
-     }:
-     rustPlatform.buildRustPackage rec {
-       pname = name;
--      version = "0.98.0";
-+      version = "0.98.1";
- 
-       src = fetchFromGitHub {
-         owner = "n0-computer";
-         repo = "iroh";
-         rev = "v${version}";
--        hash = "sha256-s6+XobcFGw7JquIuUQinmHggxmxQ1iKMpDVe49LpSbI=";
-+        hash = "sha256-rxEkFx2dAEA01CE8zqpCqM2PzxmyRhhSSl3d909pJKQ=";
-       };
- 
--      cargoHash = "sha256-GoBG4bI5hufklEC3uoVFE+NURTEHhb4ZtXFYd9nsCls=";
-+      cargoHash = "sha256-zg15Vq9Abzia5GlmSMLcWN/P7lk9ekyhPyPfAbuu8Vs=";
- 
-       buildFeatures = cargoFeatures;
-       cargoBuildFlags = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513638
+base-commit: c52145e60ba272f34a0f742d0440cd4e5a6b27f9
