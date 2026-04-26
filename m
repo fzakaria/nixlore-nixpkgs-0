@@ -1,27 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: remove xcbuild build time dependency, part 2
-Date: Sun, 26 Apr 2026 09:12:23 +0000
-Message-ID: <513342.rc3143258080@nixpkgs.nixlore.dev>
-In-Reply-To: <513342.rc3143252984@nixpkgs.nixlore.dev>
-References: <513342@nixpkgs.nixlore.dev> <513342.rc3143252984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-esr-bin-unwrapped: 140.9.1esr -> 140.10.0esr
+Date: Sun, 26 Apr 2026 09:14:33 +0000
+Message-ID: <513289.merged.1777194873@nixpkgs.nixlore.dev>
+In-Reply-To: <513289@nixpkgs.nixlore.dev>
+References: <513289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513342#discussion_r3143258080
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513289
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
-> @@ -40,16 +37,16 @@ stdenv.mkDerivation rec {
-> [...]
->    nativeBuildInputs = [
->      autoreconfHook
->      makeBinaryWrapper
->      texinfo
-> -
-> -    # for `PlistBuddy(8)`
-> -    xcbuild
-> +    re-plistbuddy
-
-It is a build time dependency only. Did you mean we should drop it from the list completely if it's used just in postPatch?
+Merged into master as a438e9aad0e6f6b27ab616208bdbf3d5a710248e.
