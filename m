@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "remyvv" <remyvv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsclient: 1.6.6 -> 1.7
-Date: Sun, 26 Apr 2026 05:43:51 +0000
-Message-ID: <512947.merged.1777182231@nixpkgs.nixlore.dev>
-In-Reply-To: <512947@nixpkgs.nixlore.dev>
-References: <512947@nixpkgs.nixlore.dev>
+Subject: Re: DDEV has ZipSlip path traversal in tar and zip archive extraction
+Date: Sun, 26 Apr 2026 06:28:57 +0000
+Message-ID: <512702.c4321427783@nixpkgs.nixlore.dev>
+In-Reply-To: <512702@nixpkgs.nixlore.dev>
+References: <512702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512947
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512702#issuecomment-4321427783
+X-GitHub-Login: remyvv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8b61bfd78f37f734f4e7b072bc972c2f3de4329.
+Fixed in master: #512369
