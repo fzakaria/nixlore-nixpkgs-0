@@ -1,32 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "AngelPone" <AngelPone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] dolibarr: mark as insecure
-Date: Sun, 26 Apr 2026 11:47:55 +0000
-Message-ID: <513678.patch.33408fa0b397@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] [release-25.11] bookstack: fix vendorHash (#509880)
+Date: Sun, 26 Apr 2026 11:47:56 +0000
+Message-ID: <513678.patch.db3de2124221@nixpkgs.nixlore.dev>
 In-Reply-To: <513678@nixpkgs.nixlore.dev>
 References: <513678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/33408fa0b3971d907300318cbd574bd5f0386354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/db3de2124221ff9a10220778d25219f551214020
 X-GitHub-Login: AngelPone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dolibarr/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/do/dolibarr/package.nix b/pkgs/by-name/do/dolibarr/package.nix
-index 9dfba98b1fb9..7e4ea723993c 100644
---- a/pkgs/by-name/do/dolibarr/package.nix
-+++ b/pkgs/by-name/do/dolibarr/package.nix
-@@ -46,5 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://dolibarr.org/";
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-+    knownVulnerabilities = [
-+      # https://github.com/NixOS/nixpkgs/issues/505605
-+      "CVE-2026-34036"
-+    ];
-   };
- })
+[nixlore: commit db3de2124221ff9a10220778d25219f551214020 is a merge and has no patch of its own.]
