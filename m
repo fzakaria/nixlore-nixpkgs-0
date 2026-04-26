@@ -1,15 +1,17 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii: 6.5.9 -> 6.6.1
-Date: Sun, 26 Apr 2026 18:20:34 +0000
-Message-ID: <513513.c4322687290@nixpkgs.nixlore.dev>
-In-Reply-To: <513513@nixpkgs.nixlore.dev>
-References: <513513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre-web: fix build
+Date: Sun, 26 Apr 2026 18:24:37 +0000
+Message-ID: <513464.r4177268260@nixpkgs.nixlore.dev>
+In-Reply-To: <513464@nixpkgs.nixlore.dev>
+References: <513464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513513#issuecomment-4322687290
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513464#pullrequestreview-4177268260
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
