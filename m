@@ -1,22 +1,25 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/37] qt5.qtwebengine: drop
-Date: Sun, 26 Apr 2026 16:50:44 +0000
-Message-ID: <480196.rc3143813836@nixpkgs.nixlore.dev>
-In-Reply-To: <480196.rc3142572659@nixpkgs.nixlore.dev>
-References: <480196@nixpkgs.nixlore.dev> <480196.rc3142572659@nixpkgs.nixlore.dev>
+Date: Sun, 26 Apr 2026 16:54:03 +0000
+Message-ID: <480196.rc3143817887@nixpkgs.nixlore.dev>
+In-Reply-To: <480196.patch.5a306a774696@nixpkgs.nixlore.dev>
+References: <480196@nixpkgs.nixlore.dev> <480196.patch.5a306a774696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196#discussion_r3143813836
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196#discussion_r3143817887
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1707,6 +1707,7 @@ mapAliases {
->    protonvpn-gui = warnAlias "'protonvpn-gui' has been renamed to/replaced by 'proton-vpn'" proton-vpn; # Added 2026-02-23
->    proxmark3-rrg = throw "'proxmark3-rrg' has been renamed to/replaced by 'proxmark3'"; # Converted to throw 2025-10-27
->    pscid = throw "'pscid' has been removed because it was unmaintained upstream"; # Added 2025-12-12
-> +  psi = throw "'psi' has been removed as it depended on EOL qt5 webengine"; # Added 2026-04-15
+> diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+> @@ -214,6 +214,10 @@ in
+>      ] "The fourStoreEndpoint module has been removed")
+>      (mkRemovedOptionModule [ "services" "fprot" ] "The corresponding package was removed from nixpkgs.")
+>      (mkRemovedOptionModule [ "services" "frab" ] "The frab module has been removed")
+> +    (mkRemovedOptionModule [
+> +      "services"
+> +      "globalprotect"
+> +    ] "The corresponding package was removed from nixpkgs, as it depended on qt5 webengine.")
 
-Ah ig i pushed a little later than you commented and didn't see. Will review yours, i expect it to be basically the same.
+Would be nice to have the additional related detail from the `throw` here (that upstream has moved to Tauri so it could be upgraded).
