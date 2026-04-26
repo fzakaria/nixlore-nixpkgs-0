@@ -1,67 +1,73 @@
 From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/35] hedgedoc: fix for Yarn 4.14
-Date: Sun, 26 Apr 2026 17:17:11 +0000
-Message-ID: <513745.patch.fb4dfe04b2bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/35] joplin-cli: fix for Yarn 4.14
+Date: Sun, 26 Apr 2026 17:17:12 +0000
+Message-ID: <513745.patch.3e85b9bd7502@nixpkgs.nixlore.dev>
 In-Reply-To: <513745@nixpkgs.nixlore.dev>
 References: <513745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/fb4dfe04b2bdfa815c1310a63396ac3e2272dc5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/3e85b9bd750249468db4f773f84862246d2e8096
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/hedgedoc/package.nix          | 10 ++++++--
- .../he/hedgedoc/yarn-4.14-support.patch       | 23 +++++++++++++++++++
- 2 files changed, 31 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/he/hedgedoc/yarn-4.14-support.patch
+ pkgs/by-name/jo/joplin-cli/package.nix        | 15 +++++++++--
+ .../jo/joplin-cli/yarn-4.14-support.patch     | 26 +++++++++++++++++++
+ 2 files changed, 39 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/jo/joplin-cli/yarn-4.14-support.patch
 
-diff --git a/pkgs/by-name/he/hedgedoc/package.nix b/pkgs/by-name/he/hedgedoc/package.nix
-index a7e425f8acf5..1f608ecc8be0 100644
---- a/pkgs/by-name/he/hedgedoc/package.nix
-+++ b/pkgs/by-name/he/hedgedoc/package.nix
-@@ -20,13 +20,19 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-9gKpjmE8z/9PUILCiVK1utNYKD8kscbCBKxerqTO3z4=";
+diff --git a/pkgs/by-name/jo/joplin-cli/package.nix b/pkgs/by-name/jo/joplin-cli/package.nix
+index 8722e160fb1e..fd2748722c5e 100644
+--- a/pkgs/by-name/jo/joplin-cli/package.nix
++++ b/pkgs/by-name/jo/joplin-cli/package.nix
+@@ -28,11 +28,22 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-NNtdY6ajMfcMWj/AIo+b2nhylBCqyOIwCepYx/ZNCBY=";
    };
  
 +  patches = [
 +    # Remove after upstream updates to Yarn 4.14
-+    # https://github.com/hedgedoc/hedgedoc/blob/develop/package.json#L28
++    # https://github.com/laurent22/joplin/blob/dev/package.json#L103
 +    ./yarn-4.14-support.patch
 +  ];
 +
-   # Generate this file with:
-   # nix run nixpkgs#yarn-berry_4.yarn-berry-fetcher missing-hashes yarn.lock
    missingHashes = ./missing-hashes.json;
  
    offlineCache = yarn-berry_4.fetchYarnBerryDeps {
--    inherit (finalAttrs) src missingHashes;
--    hash = "sha256-HbrkmuL1OBZZoA6o438GePId50lJrYfI7M2FsP00YGc=";
-+    inherit (finalAttrs) src missingHashes patches;
-+    hash = "sha256-AMTSCM8dNwAddI3QZMFDzxJmJPvJ9fGK79at2I0S/pE=";
+-    inherit (finalAttrs) src missingHashes postPatch;
+-    hash = "sha256-EGP/nnz4u6I0efTQu41lgmk0tuHpiavVKHRdiSYdEUs=";
++    inherit (finalAttrs)
++      src
++      missingHashes
++      patches
++      postPatch
++      ;
++    hash = "sha256-qTDrNoOnlrceIJZ/VGAYnMozQsURbCdtAA4ZV3NQYmc=";
    };
  
    nativeBuildInputs = [
-diff --git a/pkgs/by-name/he/hedgedoc/yarn-4.14-support.patch b/pkgs/by-name/he/hedgedoc/yarn-4.14-support.patch
+diff --git a/pkgs/by-name/jo/joplin-cli/yarn-4.14-support.patch b/pkgs/by-name/jo/joplin-cli/yarn-4.14-support.patch
 new file mode 100644
-index 000000000000..965bede33cf7
+index 000000000000..dfcc07f08841
 --- /dev/null
-+++ b/pkgs/by-name/he/hedgedoc/yarn-4.14-support.patch
-@@ -0,0 +1,23 @@
++++ b/pkgs/by-name/jo/joplin-cli/yarn-4.14-support.patch
+@@ -0,0 +1,26 @@
 +diff --git a/.yarnrc.yml b/.yarnrc.yml
 +--- a/.yarnrc.yml
 ++++ b/.yarnrc.yml
-+@@ -4,4 +4,7 @@ enableGlobalCache: false
++@@ -5,7 +5,10 @@ nodeLinker: node-modules
++ compressionLevel: mixed
++ enableGlobalCache: false
 + 
-+ nodeLinker: node-modules
-+ 
-+-yarnPath: .yarn/releases/yarn-4.13.0.cjs
++-yarnPath: .yarn/releases/yarn-4.9.2.cjs
 ++approvedGitRepositories:
 ++  - "**"
 ++
 ++enableScripts: true
++ 
++ logFilters:
++   # Disable useless non-actionable warnings.
 +diff --git a/yarn.lock b/yarn.lock
 +--- a/yarn.lock
 ++++ b/yarn.lock
