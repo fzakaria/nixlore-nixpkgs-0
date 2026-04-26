@@ -1,21 +1,30 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/resolvconf: Enable by default
-Date: Sun, 26 Apr 2026 10:40:30 +0000
-Message-ID: <512584.c4321838541@nixpkgs.nixlore.dev>
-In-Reply-To: <512584@nixpkgs.nixlore.dev>
-References: <512584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kmscon: 9.3.4 -> 9.3.5, nixos/kmscon: spawn kmscon on tty1 only if the display manager is disabled
+Date: Sun, 26 Apr 2026 11:12:44 +0000
+Message-ID: <513042.c4321889845@nixpkgs.nixlore.dev>
+In-Reply-To: <513042@nixpkgs.nixlore.dev>
+References: <513042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512584#issuecomment-4321838541
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513042#issuecomment-4321889845
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So now every service that takes over /etc/resolv.conf needs to explicitly disable resolvconf, right? I'm on mobile currently, but did you look for any other existing such services in-tree?
+## `nixpkgs-review` result
 
-I can't find any myself. There's tons of programs which rely on resolvconf and/or /etc/resolv.conf but do not write to it. For example, NetworkManager explicitly handles `networking.resolvconf.enable`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> I'm also wondering if we can somehow avoid breakage for out of tree services.
+Command: `nixpkgs-review pr 513042 -p nixosTests.kmscon`
+Commit: [`192343cd24bdd5edb86a9a7df81c037ad04753b1`](https://github.com/NixOS/nixpkgs/commit/192343cd24bdd5edb86a9a7df81c037ad04753b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/192343cd24bdd5edb86a9a7df81c037ad04753b1..pull/513042/head))
+Merge: [`5757b7d0355af3b77ab9f0ac657ff9be71f03b02`](https://github.com/NixOS/nixpkgs/commit/5757b7d0355af3b77ab9f0ac657ff9be71f03b02)
 
-Unless we fixed the circular dependency another way, I don't think so. I would argue the simpler behaviour introduced here is easier to debug if it does end up breaking somewhere.
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/24955143663
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.kmscon
