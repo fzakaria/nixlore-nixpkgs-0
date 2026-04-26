@@ -1,15 +1,15 @@
-From: "no8ug" <no8ug@users.noreply.github.com>
+From: "thislooksfun" <thislooksfun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clash-verge: TUN is blocked by nftables by default
-Date: Wed, 22 Apr 2026 07:44:23 +0000
-Message-ID: <477636.c4294449723@nixpkgs.nixlore.dev>
-In-Reply-To: <477636@nixpkgs.nixlore.dev>
-References: <477636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-rpi: warn to drop in the future
+Date: Sun, 26 Apr 2026 07:17:19 +0000
+Message-ID: <477665.c4321512690@nixpkgs.nixlore.dev>
+In-Reply-To: <477665@nixpkgs.nixlore.dev>
+References: <477665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477636#issuecomment-4294449723
-X-GitHub-Login: no8ug
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477665#issuecomment-4321512690
+X-GitHub-Login: thislooksfun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What a really good solution!😘
+This change [removed the rpi kernel build from Hydra](https://hydra.nixos.org/eval/1824175#tabs-removed), which means that now installing / updating NixOS on a Raspberry Pi takes _hours_ since it needs to compile the kernel from scratch, which is not a task pis are good at. Can this change please be reverted until and unless a properly cached replacement exists? Otherwise updating NixOS on an rpi will turn from a 10-minute task to an overnight "hope that pi isn't needed for anything critical, and you better point a fan at it so it doesn't melt" job, which effectively makes NixOS on rpi unusable.
