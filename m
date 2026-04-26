@@ -1,32 +1,24 @@
-From: "Ramses" <ramses@well-founded.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lilypond: remove empty patches array
-Date: Sun, 26 Apr 2026 14:56:30 +0000
-Message-ID: <513713.patch.1f9b96afaa22@nixpkgs.nixlore.dev>
-In-Reply-To: <513713@nixpkgs.nixlore.dev>
-References: <513713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.pypdf: 6.10.0 -> 6.10.2
+Date: Sun, 26 Apr 2026 14:56:59 +0000
+Message-ID: <513714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513713/commits/1f9b96afaa22d9267e258d89dd638415917437a0
-X-GitHub-Login: yunhao94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513714
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Thomas Butter <thomas@gmx.net>
----
- pkgs/by-name/li/lilypond/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #512060.
 
-diff --git a/pkgs/by-name/li/lilypond/package.nix b/pkgs/by-name/li/lilypond/package.nix
-index 011082c5345b..7e1265019c13 100644
---- a/pkgs/by-name/li/lilypond/package.nix
-+++ b/pkgs/by-name/li/lilypond/package.nix
-@@ -78,8 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail "mem=mf2pt1" "mem=$PWD/mf/mf2pt1"
-   '';
- 
--  patches = [ ];
--
-   strictDeps = true;
- 
-   depsBuildBuild = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513714
+base-commit: ec333863325cbfa797ab194fd58745f0ac60ab6a
