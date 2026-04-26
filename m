@@ -1,82 +1,115 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/44] ksnip: 1.10.1 -> 1.10.1-unstable-2026-02-27, build with Qt6
-Date: Sun, 26 Apr 2026 12:56:50 +0000
-Message-ID: <513691.patch.1032c4b16054@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/44] kup: drop
+Date: Sun, 26 Apr 2026 12:56:51 +0000
+Message-ID: <513691.patch.2ca91c9739bd@nixpkgs.nixlore.dev>
 In-Reply-To: <513691@nixpkgs.nixlore.dev>
 References: <513691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691/commits/1032c4b16054789d10a73fcd2531bd666a893a71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691/commits/2ca91c9739bd0d8b8486d8bddb3d70dd5fe9ddd8
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ks/ksnip/package.nix | 38 +++++++++++++------------------
- 1 file changed, 16 insertions(+), 22 deletions(-)
+ pkgs/applications/misc/kup/default.nix | 63 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ pkgs/top-level/all-packages.nix        |  2 -
+ 3 files changed, 1 insertion(+), 65 deletions(-)
+ delete mode 100644 pkgs/applications/misc/kup/default.nix
 
-diff --git a/pkgs/by-name/ks/ksnip/package.nix b/pkgs/by-name/ks/ksnip/package.nix
-index a06b8e76337f..462b646d1e96 100644
---- a/pkgs/by-name/ks/ksnip/package.nix
-+++ b/pkgs/by-name/ks/ksnip/package.nix
-@@ -3,43 +3,37 @@
-   lib,
-   cmake,
-   fetchFromGitHub,
--  fetchpatch,
--  libsForQt5,
-+  qt6,
-+  kdePackages,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ksnip";
--  version = "1.10.1";
-+  version = "1.10.1-unstable-2026-02-27";
- 
-   src = fetchFromGitHub {
-     owner = "ksnip";
-     repo = "ksnip";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-n7YwDXd73hyrzb6L8utZFuHh9HnjVtkU6CC4jfWPj/I=";
-+    rev = "f50e2764d0d51af2fd06c9d70f1e5f1631726975";
-+    hash = "sha256-XehTMbvSRHfwTy6+Rv2QavQfRs6lK1+sd04iOZZZH4c=";
-   };
- 
--  patches = [
--    # Fix build with latest kImageAnnotator
--    (fetchpatch {
--      url = "https://github.com/ksnip/ksnip/commit/76f4b381971eead6ff31b8bf3bb64bb5717469c3.patch";
--      hash = "sha256-JWoI974qDNZIzr/8oksI8m6g3XNWEaQRGsqSfvQrmao=";
--    })
-+  cmakeFlags = [
-+    "-DBUILD_WITH_QT6=ON"
-+    "-DQT_FIND_PRIVATE_MODULES=ON"
-   ];
- 
-   nativeBuildInputs = [
-     cmake
--  ]
--  ++ (with libsForQt5; [
+diff --git a/pkgs/applications/misc/kup/default.nix b/pkgs/applications/misc/kup/default.nix
+deleted file mode 100644
+index a956b7de416e..000000000000
+--- a/pkgs/applications/misc/kup/default.nix
++++ /dev/null
+@@ -1,63 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitLab,
+-  extra-cmake-modules,
+-  shared-mime-info,
+-  wrapQtAppsHook,
+-  kcoreaddons,
+-  kdbusaddons,
+-  ki18n,
+-  kio,
+-  solid,
+-  kidletime,
+-  knotifications,
+-  kconfig,
+-  kinit,
+-  kjobwidgets,
+-  kcmutils,
+-  plasma-framework,
+-  libgit2,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "kup";
+-  version = "0.10.0";
+-
+-  src = fetchFromGitLab {
+-    domain = "invent.kde.org";
+-    repo = "kup";
+-    owner = "system";
+-    rev = "kup-${version}";
+-    hash = "sha256-G/GXmcQI1OBnCE7saPHeHDAMeL2WR6nVttMlKV2e01I=";
+-  };
+-
+-  nativeBuildInputs = [
 -    extra-cmake-modules
+-    shared-mime-info
 -    wrapQtAppsHook
--    qttools
--  ]);
-+    kdePackages.extra-cmake-modules
-+    qt6.wrapQtAppsHook
-+    qt6.qttools
-+  ];
+-  ];
+-
+-  buildInputs = [
+-    kcoreaddons
+-    kdbusaddons
+-    ki18n
+-    kio
+-    solid
+-    kidletime
+-    knotifications
+-    kconfig
+-    kinit
+-    kjobwidgets
+-    plasma-framework
+-    libgit2
+-    kcmutils
+-  ];
+-
+-  meta = {
+-    description = "Backup tool for KDE";
+-    homepage = "https://apps.kde.org/kup";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ lib.maintainers.pwoelfel ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index f18fb7aca085..68c4e8da6a77 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1044,6 +1044,7 @@ mapAliases {
+   kube3d = throw "'kube3d' has been renamed to/replaced by 'k3d'"; # Converted to throw 2025-10-27
+   kubei = throw "'kubei' has been renamed to/replaced by 'kubeclarity'"; # Converted to throw 2025-10-27
+   kubo-migrator-all-fs-repo-migrations = throw "'kubo-migrator-all-fs-repo-migrations' has been renamed to/replaced by 'kubo-fs-repo-migrations'"; # Converted to throw 2025-10-27
++  kup = throw "'kup' has been removed due to outdated KF5 dependencies. A Qt6 version is available at 'kdePackages.kup'."; # Added 2026-05-01
+   kwm = throw "'kwm' has been removed since upstream is a 404"; # Added 2025-12-21
+   ladspaH = warnAlias "'ladspaH' has been renamed to 'ladspa-header'" ladspa-header; # Added 2026-02-08
+   languageMachines.frog = frog; # Added 2025-10-7
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e659ff15c90c..f6afda8adbab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9705,8 +9705,6 @@ with pkgs;
+     callPackage ../applications/networking/cluster/helm/plugins { }
+   );
  
--  buildInputs = with libsForQt5; [
--    kcolorpicker
--    kimageannotator
--    qtsvg
--    qtx11extras
-+  buildInputs = [
-+    kdePackages.kcolorpicker
-+    kdePackages.kimageannotator
-+    qt6.qtsvg
-   ];
+-  kup = libsForQt5.callPackage ../applications/misc/kup { };
+-
+   kvirc = libsForQt5.callPackage ../applications/networking/irc/kvirc { };
  
-   meta = {
+   ladspaPlugins = callPackage ../applications/audio/ladspa-plugins {
