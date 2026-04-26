@@ -1,17 +1,51 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psi-plus: migrate to qt6, drop 'webkit' chat backend
-Date: Sun, 26 Apr 2026 16:57:08 +0000
-Message-ID: <513724.r4177181778@nixpkgs.nixlore.dev>
-In-Reply-To: <513724@nixpkgs.nixlore.dev>
-References: <513724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.idea: 2026.1 -> 2026.1.1
+Date: Sun, 26 Apr 2026 16:59:17 +0000
+Message-ID: <513661.c4322535805@nixpkgs.nixlore.dev>
+In-Reply-To: <513661@nixpkgs.nixlore.dev>
+References: <513661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513724#pullrequestreview-4177181778
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513661#issuecomment-4322535805
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for tackling this! No blockers here, i am all for migrating away from qt5, though i do have two comments.
+## `nixpkgs-review` result
 
-Could maybe also update to [1.5.2139](https://github.com/psi-plus/psi-plus-snapshots/releases/tag/1.5.2139), the version we have is somewhat crusty. Qt6 is however a massive improvement already!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 513661`
+Commit: [`2e9fdf031930eab7ae2dcbb8b567226a087966ed`](https://github.com/NixOS/nixpkgs/commit/2e9fdf031930eab7ae2dcbb8b567226a087966ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e9fdf031930eab7ae2dcbb8b567226a087966ed..pull/513661/head))
+Merge: [`7784801c23328b6b7901bc5bca27803ed578feba`](https://github.com/NixOS/nixpkgs/commit/7784801c23328b6b7901bc5bca27803ed578feba)
+
+Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/24961886609
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.idea
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.idea
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.idea
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.idea
