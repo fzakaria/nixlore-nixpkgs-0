@@ -1,45 +1,48 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "gs-101" <gs-101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leocad: fix meta attributes
-Date: Sun, 26 Apr 2026 02:37:10 +0000
-Message-ID: <513560.c4321099301@nixpkgs.nixlore.dev>
-In-Reply-To: <513560@nixpkgs.nixlore.dev>
-References: <513560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cocogitto: add gs-101 as maintainer
+Date: Sun, 26 Apr 2026 02:40:12 +0000
+Message-ID: <513566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513560#issuecomment-4321099301
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513566
+X-GitHub-Login: gs-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm adding myself as the maintainer of [cocogitto](https://docs.cocogitto.io) on nixpkgs as I like this program and am already using its [updated version](#496605) on some flakes. So I'm willing to maintain this until I find something better.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 513560`
-Commit: [`9d7c37f0692d04fbc832cfabfc76efc25f28855f`](https://github.com/NixOS/nixpkgs/commit/9d7c37f0692d04fbc832cfabfc76efc25f28855f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d7c37f0692d04fbc832cfabfc76efc25f28855f..pull/513560/head))
-Merge: [`10a24aa04a6237386a15383a27dc929410644fcb`](https://github.com/NixOS/nixpkgs/commit/10a24aa04a6237386a15383a27dc929410644fcb)
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/24946331198
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- leocad
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- leocad
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/513566
+base-commit: 0f4463056c905235ebb8af381faf271951338d49
