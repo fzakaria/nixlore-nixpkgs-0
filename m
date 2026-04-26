@@ -1,15 +1,34 @@
-From: "AngelPone" <AngelPone@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] [Backport release-25.11] buildbox: 1.3.54 -> 1.4.3 (#510327)
-Date: Sun, 26 Apr 2026 11:47:40 +0000
-Message-ID: <513678.patch.ad5b383f7367@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] php85: 8.5.4 -> 8.5.5
+Date: Sun, 26 Apr 2026 11:47:41 +0000
+Message-ID: <513678.patch.2ea821d49191@nixpkgs.nixlore.dev>
 In-Reply-To: <513678@nixpkgs.nixlore.dev>
 References: <513678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/ad5b383f736704e4a20029fcb856fc9f63cf1c9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/2ea821d4919183542c173facc91b4b0f31e86b3e
 X-GitHub-Login: AngelPone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ad5b383f736704e4a20029fcb856fc9f63cf1c9d is a merge and has no patch of its own.]
+ChangeLog: https://www.php.net/ChangeLog-8.php#8.5.5
+(cherry picked from commit de70fcaba288a65d360fbbf7b2c089d7d7353434)
+---
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 6bb134ee1c9c..2f33ad4c168d 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -81,7 +81,7 @@ in
+     hash = "sha256-ziXSYQpflSKsj1P7t7goC1wCGZHpvZE3BoycYp2f+1Y=";
+   };
+   php85 = mkPhp {
+-    version = "8.5.4";
+-    hash = "sha256-KskpopprfvS4rOyYGkF7kb339Uj1l99mXMVqueqV/HU=";
++    version = "8.5.5";
++    hash = "sha256-7iYr7/YcQxll0flxkoVLNiCK3qw4mDw0mLs1AK6HKDw=";
+   };
+ }
