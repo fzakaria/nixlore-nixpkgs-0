@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2026.418.0 -> 2026.425.0
-Date: Sun, 26 Apr 2026 09:59:54 +0000
-Message-ID: <511950.c4321773420@nixpkgs.nixlore.dev>
-In-Reply-To: <511950@nixpkgs.nixlore.dev>
-References: <511950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --elevate={sudo,run0} and polkit-stdin-agent
+Date: Sun, 26 Apr 2026 17:03:51 +0000
+Message-ID: <512018.rc3143830067@nixpkgs.nixlore.dev>
+In-Reply-To: <512018.rc3141751230@nixpkgs.nixlore.dev>
+References: <512018@nixpkgs.nixlore.dev> <512018.rc3141751230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511950#issuecomment-4321773420
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512018#discussion_r3143830067
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #513649
+> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+> @@ -314,6 +314,34 @@ in
+> [...]
+> +          '';
+> +
+> +          config = lib.mkIf config.system.tools.nixos-rebuild.enableRun0Elevation {
+> +            assertions = [
+> +              {
+> +                assertion = config.security.polkit.enable;
+> +                message = "system.tools.nixos-rebuild.enableRun0Elevation requires security.polkit.enable";
+> +              }
+
+Done.
