@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hammerspoon: init at 1.1.0
-Date: Thu, 23 Apr 2026 02:11:04 +0000
-Message-ID: <477520.c4301271433@nixpkgs.nixlore.dev>
-In-Reply-To: <477520@nixpkgs.nixlore.dev>
-References: <477520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc/python: document fixed-point arguments (#271387)
+Date: Sun, 26 Apr 2026 12:36:50 +0000
+Message-ID: <477149.c4322039565@nixpkgs.nixlore.dev>
+In-Reply-To: <477149@nixpkgs.nixlore.dev>
+References: <477149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477520#issuecomment-4301271433
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477149#issuecomment-4322039565
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The source build has been PoC'ed, but needs a few things to land first. Tracking issue: https://github.com/NixOS/nixpkgs/issues/512622
+@ShamrockLee maybe you could take a look at this one now?
