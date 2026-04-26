@@ -1,69 +1,64 @@
 From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/35] tilt: fix for Yarn 4.14
-Date: Sun, 26 Apr 2026 17:17:17 +0000
-Message-ID: <513745.patch.57f8d9191db6@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/35] uppy-companion: fix for Yarn 4.14
+Date: Sun, 26 Apr 2026 17:17:18 +0000
+Message-ID: <513745.patch.d0461152d206@nixpkgs.nixlore.dev>
 In-Reply-To: <513745@nixpkgs.nixlore.dev>
 References: <513745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/57f8d9191db6b4157186b98453febc9918b491b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/d0461152d2060f248a0cd53604f89370990d9eb4
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/tilt/assets.nix              | 11 +++++++++-
- pkgs/by-name/ti/tilt/yarn-4.14-support.patch | 23 ++++++++++++++++++++
- 2 files changed, 33 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/ti/tilt/yarn-4.14-support.patch
+ pkgs/by-name/up/uppy-companion/package.nix    | 10 +++++++--
+ .../up/uppy-companion/yarn-4.14-support.patch | 22 +++++++++++++++++++
+ 2 files changed, 30 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/up/uppy-companion/yarn-4.14-support.patch
 
-diff --git a/pkgs/by-name/ti/tilt/assets.nix b/pkgs/by-name/ti/tilt/assets.nix
-index c9522a620638..49bbf01ba051 100644
---- a/pkgs/by-name/ti/tilt/assets.nix
-+++ b/pkgs/by-name/ti/tilt/assets.nix
-@@ -8,10 +8,17 @@
-   src,
- }:
+diff --git a/pkgs/by-name/up/uppy-companion/package.nix b/pkgs/by-name/up/uppy-companion/package.nix
+index b9f0ee323e30..c31a93e57995 100644
+--- a/pkgs/by-name/up/uppy-companion/package.nix
++++ b/pkgs/by-name/up/uppy-companion/package.nix
+@@ -17,6 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-FF5I4D9obRVJqyjucemnxZiPcNHdQdo3S0z/h96Fe6c=";
+   };
  
-+let
 +  patches = [
 +    # Remove after upstream updates to Yarn 4.14
-+    # https://github.com/tilt-dev/tilt/blob/master/web/package.json#L94
++    # https://github.com/transloadit/uppy/blob/main/package.json#L39
 +    ./yarn-4.14-support.patch
 +  ];
-+in
- stdenvNoCC.mkDerivation {
-   pname = "tilt-assets";
-   src = "${src}/web";
--  inherit version;
-+  inherit version patches;
- 
++
    nativeBuildInputs = [
      nodejs
-@@ -22,6 +29,8 @@ stdenvNoCC.mkDerivation {
-     name = "tilt-assets-deps";
-     src = "${src}/web";
+     yarn-berry_4.yarnBerryConfigHook
+@@ -30,8 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
+   missingHashes = ./missing-hashes.json;
  
-+    inherit patches;
-+
-     nativeBuildInputs = [ yarn-berry ];
+   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
+-    inherit (finalAttrs) src missingHashes;
+-    hash = "sha256-euKvBI3Y15SmBoVOEbS8GIJT/kIOhayLKGVSd8JztqI=";
++    inherit (finalAttrs) src missingHashes patches;
++    hash = "sha256-vmya3c+ec93T8kNoooUu4risqScY0b4cwML7d2kYz88=";
+   };
  
-     supportedArchitectures = builtins.toJSON {
-diff --git a/pkgs/by-name/ti/tilt/yarn-4.14-support.patch b/pkgs/by-name/ti/tilt/yarn-4.14-support.patch
+   buildPhase = ''
+diff --git a/pkgs/by-name/up/uppy-companion/yarn-4.14-support.patch b/pkgs/by-name/up/uppy-companion/yarn-4.14-support.patch
 new file mode 100644
-index 000000000000..44b7fd0a4008
+index 000000000000..1cb3aa5b44da
 --- /dev/null
-+++ b/pkgs/by-name/ti/tilt/yarn-4.14-support.patch
-@@ -0,0 +1,23 @@
++++ b/pkgs/by-name/up/uppy-companion/yarn-4.14-support.patch
+@@ -0,0 +1,22 @@
 +diff --git a/.yarnrc.yml b/.yarnrc.yml
 +--- a/.yarnrc.yml
 ++++ b/.yarnrc.yml
-+@@ -6,4 +6,7 @@ enableGlobalCache: false
++@@ -11,3 +11,7 @@ nodeLinker: node-modules
 + 
-+ nodeLinker: node-modules
++ npmPublishAccess: public
 + 
-+-yarnPath: .yarn/releases/yarn-4.9.3.cjs
 ++approvedGitRepositories:
 ++  - "**"
 ++
