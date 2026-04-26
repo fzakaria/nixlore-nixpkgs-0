@@ -1,27 +1,48 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/home-assistant-matter-hub: init
-Date: Sun, 26 Apr 2026 17:00:55 +0000
-Message-ID: <513732.rc3143826658@nixpkgs.nixlore.dev>
-In-Reply-To: <513732.rc3143808647@nixpkgs.nixlore.dev>
-References: <513732@nixpkgs.nixlore.dev> <513732.rc3143808647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ceph: ship upstream tmpfiles.d configuration
+Date: Sun, 26 Apr 2026 17:01:30 +0000
+Message-ID: <513741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513732#discussion_r3143826658
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513741
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/home-assistant-matter-hub/package.nix b/pkgs/by-name/ho/home-assistant-matter-hub/package.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "Publish your home-assistant instance using Matter";
-> +    homepage = "https://riddix.github.io/home-assistant-matter-hub/";
-> +    changelog = "https://github.com/RiDDiX/home-assistant-matter-hub/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ kranzes ];
+Ceph does have some (very minor) *tmpfiles.d* configuration which would be useful to ship. However the upstream build process relegates installing those files to the distro packaging, which in our case is here. For a more in-depth explanation there is [a summary comment on my research](https://redirect.github.com/NixOS/nixpkgs/pull/512912#discussion_r3143802592) in the PR where this was brought up.
 
-Done
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513741
+base-commit: c4073437f5ffeaeee270c37a2eddf370658d1332
