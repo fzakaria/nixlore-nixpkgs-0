@@ -1,17 +1,19 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-desktop: marked supported on Darwin but dependency isn't
-Date: Sun, 26 Apr 2026 18:37:29 +0000
-Message-ID: <513758.c4322718178@nixpkgs.nixlore.dev>
-In-Reply-To: <513758@nixpkgs.nixlore.dev>
-References: <513758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stripe-cli: 1.37.2 -> 1.40.8
+Date: Sun, 26 Apr 2026 18:38:12 +0000
+Message-ID: <513723.r4177280651@nixpkgs.nixlore.dev>
+In-Reply-To: <513723@nixpkgs.nixlore.dev>
+References: <513723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513758#issuecomment-4322718178
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513723#pullrequestreview-4177280651
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The way it is packaged right now hinges on `electron` being available: https://github.com/NixOS/nixpkgs/blob/a3854adcaf99548d2a7b3bb72710a0b7d100c63f/pkgs/by-name/gi/github-desktop/package.nix#L172
+Approved.
 
-I'll look in a way to package for darwin, but I might need some help with testing from you as I can't really test it (and I have little to no knowledge about packaging for nix-darwin)
+Thanks for your first contribution! Diff looks good to me :)
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
