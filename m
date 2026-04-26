@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.invocations: fix build
-Date: Sun, 26 Apr 2026 20:40:37 +0000
-Message-ID: <513198.r4177426908@nixpkgs.nixlore.dev>
-In-Reply-To: <513198@nixpkgs.nixlore.dev>
-References: <513198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Darwin build fixes for dante, pwgen, and srm.
+Date: Sun, 26 Apr 2026 20:44:19 +0000
+Message-ID: <513252.merged.1777236259@nixpkgs.nixlore.dev>
+In-Reply-To: <513252@nixpkgs.nixlore.dev>
+References: <513252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513198#pullrequestreview-4177426908
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513252
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as 771a509c9b608bb89f036d67b9d35235cc2818fa.
