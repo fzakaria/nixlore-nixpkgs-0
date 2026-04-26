@@ -1,48 +1,30 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] treewide: set `meta.generated` for packages that are managed by scripts
-Date: Sun, 26 Apr 2026 22:56:36 +0000
-Message-ID: <513810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] stdenv: add meta.generated
+Date: Sun, 26 Apr 2026 22:56:37 +0000
+Message-ID: <513810.patch.ff3414e06af6@nixpkgs.nixlore.dev>
+In-Reply-To: <513810@nixpkgs.nixlore.dev>
+References: <513810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513810/commits/ff3414e06af6e8133fc19a9e0b12bbfbfa76ec0c
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Partially addresses: https://github.com/NixOS/nixpkgs/issues/513818
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513810
-base-commit: 10fe40201357ed49631f476e5e808e0ee85b4246
+ pkgs/stdenv/generic/check-meta.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index e651e012d34e..05a2028e1019 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -379,6 +379,7 @@ let
+       teamsPosition = any;
+ 
+       identifiers = attrs;
++      generated = bool;
+     };
+ 
+   metaInvalid = if config.checkMeta then meta: !metaType.verify meta else meta: false;
