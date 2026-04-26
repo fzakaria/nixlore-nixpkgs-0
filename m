@@ -1,65 +1,102 @@
 From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/35] prettier: fix for Yarn 4.14
-Date: Sun, 26 Apr 2026 17:16:50 +0000
-Message-ID: <513745.patch.8a34c4ef05a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/35] pgadmin4: fix for Yarn 4.14
+Date: Sun, 26 Apr 2026 17:16:51 +0000
+Message-ID: <513745.patch.a37d6ae45d8e@nixpkgs.nixlore.dev>
 In-Reply-To: <513745@nixpkgs.nixlore.dev>
 References: <513745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/8a34c4ef05a0a81bac1b03e546dc4e6c68e1eefd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/a37d6ae45d8e143b29a89095d98bc8f47b4115bb
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/prettier/package.nix          | 10 ++++++--
- .../pr/prettier/yarn-4.14-support.patch       | 23 +++++++++++++++++++
- 2 files changed, 31 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/pr/prettier/yarn-4.14-support.patch
+ pkgs/by-name/pg/pgadmin4/package.nix          | 14 ++++++++---
+ .../pg/pgadmin4/yarn-4.14-support.patch       | 25 +++++++++++++++++++
+ 2 files changed, 36 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/pg/pgadmin4/yarn-4.14-support.patch
 
-diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
-index 66a29f0c2660..791506a71b0f 100644
---- a/pkgs/by-name/pr/prettier/package.nix
-+++ b/pkgs/by-name/pr/prettier/package.nix
-@@ -80,11 +80,17 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-uMLRFBZP7/42R6nReONcb9/kVGCn3yGHLcLFajMZLmQ=";
+diff --git a/pkgs/by-name/pg/pgadmin4/package.nix b/pkgs/by-name/pg/pgadmin4/package.nix
+index f54e0664e8ca..5c15cf400ab3 100644
+--- a/pkgs/by-name/pg/pgadmin4/package.nix
++++ b/pkgs/by-name/pg/pgadmin4/package.nix
+@@ -9,13 +9,14 @@
+   yarn-berry_4,
+   nodejs,
+   stdenv,
++  pkgsBuildHost,
+   server-mode ? true,
+ }:
+ 
+ let
+   pname = "pgadmin";
+   version = "9.14";
+-  yarnHash = "sha256-j/5qoCrhC7xBPaS6NhZFFQtJ7ThL/wkFXoCtyreLHco=";
++  yarnHash = "sha256-mJa5L8N40JWogQ8/LllSdX/uJHMzKULCow9+e5gFe/A=";
+ 
+   src = fetchFromGitHub {
+     owner = "pgadmin-org";
+@@ -24,6 +25,9 @@ let
+     hash = "sha256-NQe1ZN8jQEJE5qSpL5MjgLwWLGrGXCIHaCd8zLpsx3s=";
    };
  
-+  patches = [
-+    # Remove after upstream updates to Yarn 4.14
-+    # https://github.com/prettier/prettier/blob/main/package.json#L265
-+    ./yarn-4.14-support.patch
-+  ];
++  # Remove after https://github.com/pgadmin-org/pgadmin4/commit/79e490c5fa6031af7baa83f04f751bdc790dc408 is released
++  yarnPatch = ./yarn-4.14-support.patch;
 +
-   missingHashes = ./missing-hashes.json;
- 
-   offlineCache = yarn-berry.fetchYarnBerryDeps {
--    inherit (finalAttrs) src missingHashes;
--    hash = "sha256-dpxzbtWyXsHS6tH6DJ9OqSsUSc+YqYeAPJYb95Qy5wQ=";
-+    inherit (finalAttrs) src missingHashes patches;
-+    hash = "sha256-+cDMrVwkTU5rYOQ7d2TqpsYx5F4JVZCpmf1vjOBhZ3M=";
+   # keep the scope, as it is used throughout the derivation and tests
+   # this also makes potential future overrides easier
+   pythonPackages = python3.pkgs.overrideScope (final: prev: { });
+@@ -49,6 +53,7 @@ pythonPackages.buildPythonApplication rec {
+     inherit missingHashes;
+     src = src + "/web";
+     hash = yarnHash;
++    patches = [ yarnPatch ];
    };
  
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/pr/prettier/yarn-4.14-support.patch b/pkgs/by-name/pr/prettier/yarn-4.14-support.patch
+   # from Dockerfile
+@@ -61,6 +66,7 @@ pythonPackages.buildPythonApplication rec {
+     ./expose-setup.py.patch
+     # check for permission of /etc/pgadmin/config_system and don't fail
+     ./check-system-config-dir.patch
++
+   ];
+ 
+   postPatch = ''
+@@ -109,8 +115,10 @@ pythonPackages.buildPythonApplication rec {
+     echo Building the web frontend...
+     cd web
+     (
+-    export LD=$CC # https://github.com/imagemin/optipng-bin/issues/108
+-    yarnBerryConfigHook
++      PATH=$PATH:${lib.makeBinPath [ pkgsBuildHost.git ]}
++      git apply ${yarnPatch}
++      export LD=$CC # https://github.com/imagemin/optipng-bin/issues/108
++      yarnBerryConfigHook
+     )
+     yarn webpacker
+     cp -r * ../pip-build/pgadmin4
+diff --git a/pkgs/by-name/pg/pgadmin4/yarn-4.14-support.patch b/pkgs/by-name/pg/pgadmin4/yarn-4.14-support.patch
 new file mode 100644
-index 000000000000..ac5d685b2049
+index 000000000000..62b859642205
 --- /dev/null
-+++ b/pkgs/by-name/pr/prettier/yarn-4.14-support.patch
-@@ -0,0 +1,23 @@
++++ b/pkgs/by-name/pg/pgadmin4/yarn-4.14-support.patch
+@@ -0,0 +1,25 @@
 +diff --git a/.yarnrc.yml b/.yarnrc.yml
 +--- a/.yarnrc.yml
 ++++ b/.yarnrc.yml
-+@@ -9,4 +9,7 @@ nodeLinker: node-modules
-+ plugins:
-+   - .yarn/plugins/plugin-setup-editor.cjs
-+ 
-+-yarnPath: .yarn/releases/yarn-4.9.2.cjs
++@@ -1,5 +1,10 @@
 ++approvedGitRepositories:
-++ - "**"
+++  - "**"
 ++
++ checksumBehavior: update
++ 
 ++enableScripts: true
+++
++ logFilters:
++   - code: YN0013
++     level: discard
 +diff --git a/yarn.lock b/yarn.lock
 +--- a/yarn.lock
 ++++ b/yarn.lock
@@ -69,5 +106,5 @@ index 000000000000..ac5d685b2049
 + __metadata:
 +-  version: 8
 ++  version: 9
-+   cacheKey: 10
++   cacheKey: 10c0
 + 
