@@ -1,15 +1,27 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: remove xcbuild build time dependency, part 2
-Date: Sun, 26 Apr 2026 11:56:22 +0000
-Message-ID: <513342.merged.1777204582@nixpkgs.nixlore.dev>
-In-Reply-To: <513342@nixpkgs.nixlore.dev>
-References: <513342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocis: apply patch to fix broken kopano tarball, migrate to fetcherVersion = 3
+Date: Sun, 26 Apr 2026 12:00:32 +0000
+Message-ID: <513204.rc3143440510@nixpkgs.nixlore.dev>
+In-Reply-To: <513204.rc3141716748@nixpkgs.nixlore.dev>
+References: <513204@nixpkgs.nixlore.dev> <513204.rc3141716748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513342
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513204#discussion_r3143440510
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d7479a831fbc9dbfab2be6335ff6cca076c6f1e2.
+> diff --git a/pkgs/by-name/oc/ocis/package.nix b/pkgs/by-name/oc/ocis/package.nix
+> @@ -36,11 +37,20 @@ buildGoModule rec {
+> [...]
+> +    };
+> +    patches = [
+> +      # Remove the kpop dependency, whose upstream tarball
+> +      # (https://download.kopano.io/community/kapp:/kpop-2.2.0.tgz) is no longer
+> +      # available. Adapted from the upstream fix in v8.0.1
+> +      # (https://github.com/owncloud/ocis/pull/12043).
+> +      ./remove-kpop.patch
+> +    ];
+
+Seems like this isn't easily doable due to the `sourceRoot` difference.
