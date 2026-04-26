@@ -1,27 +1,21 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "RowanTL" <RowanTL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hidamari: init at 3.6
-Date: Tue, 21 Apr 2026 10:48:18 +0000
-Message-ID: <440747.rc3116871125@nixpkgs.nixlore.dev>
-In-Reply-To: <440747.rc3114438835@nixpkgs.nixlore.dev>
-References: <440747@nixpkgs.nixlore.dev> <440747.rc3114438835@nixpkgs.nixlore.dev>
+Subject: Re: manim-slides: presentation not working
+Date: Sun, 26 Apr 2026 23:53:55 +0000
+Message-ID: <440756.c4323343057@nixpkgs.nixlore.dev>
+In-Reply-To: <440756@nixpkgs.nixlore.dev>
+References: <440756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440747#discussion_r3116871125
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440756#issuecomment-4323343057
+X-GitHub-Login: RowanTL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hi/hidamari/package.nix b/pkgs/by-name/hi/hidamari/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +    vdpauinfo
-> +    webkitgtk_4_1
-> +  ];
-> +
-> +  dependencies = [
-> +    ffmpeg
-> +    xdg-user-dirs
-> +    mesa-demos
+Came across this issue when trying to fix `qtpy.QtBindingsNotFoundError: No Qt bindings could be found` as raised in the last comment.
 
-@SuperSandro2000 moved those to `buildInputs`
+For somebody looking at this in the future and wanting to save hours of work, I'd thought I'd share my solution (after torturing Gemini). My setup involves using uv to provide the qt bindings, manimCE, and manim-slides. 
+
+[My flake.nix behemoth](https://github.com/RowanTL/manim-projects/blob/f736481d1a4e6425b74f3d48a674e2258937f3ec/flake.nix)
+
+Still new to nix.
