@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "lalishansh" <lalishansh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatzone-desktop: 5.6.0 -> 5.6.1
-Date: Sun, 26 Apr 2026 01:28:28 +0000
-Message-ID: <512434.merged.1777166908@nixpkgs.nixlore.dev>
-In-Reply-To: <512434@nixpkgs.nixlore.dev>
-References: <512434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jai: 0.2.026 -> 0.2.029
+Date: Sun, 26 Apr 2026 03:23:42 +0000
+Message-ID: <512122.c4321163971@nixpkgs.nixlore.dev>
+In-Reply-To: <512122@nixpkgs.nixlore.dev>
+References: <512122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512434
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512122#issuecomment-4321163971
+X-GitHub-Login: lalishansh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd3a47ed3aa23784b1b53a12bd8f0ff778aa3667.
+hi @samestep, v0.2.029 just got released !
