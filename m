@@ -1,17 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "criyle" <criyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: 19.0.0 -> 19.0.1
-Date: Sun, 26 Apr 2026 15:38:54 +0000
-Message-ID: <513569.r4177107587@nixpkgs.nixlore.dev>
-In-Reply-To: <513569@nixpkgs.nixlore.dev>
-References: <513569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-judge: 1.11.4 -> 1.12.0
+Date: Sun, 26 Apr 2026 15:41:24 +0000
+Message-ID: <513705.r4177110724@nixpkgs.nixlore.dev>
+In-Reply-To: <513705@nixpkgs.nixlore.dev>
+References: <513705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513569#pullrequestreview-4177107587
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513705#pullrequestreview-4177110724
+X-GitHub-Login: criyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+Reviewed-by: criyle <criyle@users.noreply.github.com>
