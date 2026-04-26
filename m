@@ -1,69 +1,44 @@
 From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.monosat: add missing meta attributes
-Date: Sun, 26 Apr 2026 23:11:33 +0000
-Message-ID: <513814.patch.5c164c36f7a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] vim-darwin: add missing meta attributes
+Date: Sun, 26 Apr 2026 23:11:34 +0000
+Message-ID: <513814.patch.ede06fc04740@nixpkgs.nixlore.dev>
 In-Reply-To: <513814@nixpkgs.nixlore.dev>
 References: <513814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513814/commits/5c164c36f7a913c6df482436e257a3c6df6952e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513814/commits/ede06fc0474026006982db4f23549e94b558ef1b
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/monosat/package.nix | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ pkgs/top-level/all-packages.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mo/monosat/package.nix b/pkgs/by-name/mo/monosat/package.nix
-index 7744afd0eb1c..7d5bea0a95d9 100644
---- a/pkgs/by-name/mo/monosat/package.nix
-+++ b/pkgs/by-name/mo/monosat/package.nix
-@@ -40,12 +40,22 @@ let
-       --replace-fail 'defined(__linux__)' '0'
-   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4459a938526d..a5ea2da3e45f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10526,12 +10526,19 @@ with pkgs;
+         };
+       };
+     }).overrideAttrs
+-      {
++      (old: {
+         pname = "vim-darwin";
+         meta = {
++          inherit (old.meta)
++            description
++            homepage
++            license
++            mainProgram
++            outputsToInstall
++            ;
+           platforms = lib.platforms.darwin;
+         };
+-      };
++      });
  
-+  meta = {
-+    description = "SMT solver for Monotonic Theories";
-+    mainProgram = "monosat";
-+    platforms = lib.platforms.unix;
-+    license = if includeGplCode then lib.licenses.gpl2 else lib.licenses.mit;
-+    homepage = "https://github.com/sambayless/monosat";
-+    maintainers = [ lib.maintainers.acairncross ];
-+  };
-+
-   core = stdenv.mkDerivation {
-     inherit
-       pname
-       version
-       src
-       patches
-+      meta
-       ;
-     postPatch = commonPostPatch + ''
-       substituteInPlace CMakeLists.txt \
-@@ -72,15 +82,6 @@ let
-     '';
+   vimacs = callPackage ../applications/editors/vim/vimacs.nix { };
  
-     passthru = { inherit python; };
--
--    meta = {
--      description = "SMT solver for Monotonic Theories";
--      mainProgram = "monosat";
--      platforms = lib.platforms.unix;
--      license = if includeGplCode then lib.licenses.gpl2 else lib.licenses.mit;
--      homepage = "https://github.com/sambayless/monosat";
--      maintainers = [ lib.maintainers.acairncross ];
--    };
-   };
- 
-   python =
-@@ -98,6 +99,7 @@ let
-         version
-         src
-         patches
-+        meta
-         ;
- 
-       build-system = [
