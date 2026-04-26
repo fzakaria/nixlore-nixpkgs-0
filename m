@@ -1,15 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluetooth: add "auto" option to powerOnBoot for persisting power state
-Date: Sun, 26 Apr 2026 09:58:08 +0000
-Message-ID: <506168.r4176765768@nixpkgs.nixlore.dev>
-In-Reply-To: <506168@nixpkgs.nixlore.dev>
-References: <506168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.12.4 -> 0.12.6
+Date: Sun, 26 Apr 2026 12:08:27 +0000
+Message-ID: <506502.c4321986922@nixpkgs.nixlore.dev>
+In-Reply-To: <506502@nixpkgs.nixlore.dev>
+References: <506502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506168#pullrequestreview-4176765768
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506502#issuecomment-4321986922
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tested this on my laptop: it seems to be working as expected. The changes also look good, just check the comments.
+Successfully created backport PR for `release-25.11`:
+- #513683
