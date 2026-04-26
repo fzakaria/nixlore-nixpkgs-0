@@ -1,30 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Coca162" <Coca162@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] solanum: set main program
-Date: Sun, 26 Apr 2026 12:26:00 +0000
-Message-ID: <513686.patch.2317d15496ec@nixpkgs.nixlore.dev>
-In-Reply-To: <513686@nixpkgs.nixlore.dev>
-References: <513686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.soundcloud-v2: 1.6.2 -> 1.7.0
+Date: Sun, 26 Apr 2026 12:26:15 +0000
+Message-ID: <513666.c4322019522@nixpkgs.nixlore.dev>
+In-Reply-To: <513666@nixpkgs.nixlore.dev>
+References: <513666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513686/commits/2317d15496ece5c515d270d6ff4a17e6d2640ae4
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513666#issuecomment-4322019522
+X-GitHub-Login: Coca162
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/solanum/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/solanum/package.nix b/pkgs/by-name/so/solanum/package.nix
-index 453271b0cdc7..99a98f909532 100644
---- a/pkgs/by-name/so/solanum/package.nix
-+++ b/pkgs/by-name/so/solanum/package.nix
-@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/solanum-ircd/solanum";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ hexa ];
-+    mainProgram = "solanum";
-     platforms = lib.platforms.unix;
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513666`
+Commit: `1b4e055f7b29927666b87f9e57d0efd45be21124`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.soundcloud-v2
+- python313Packages.soundcloud-v2.dist
+- python314Packages.soundcloud-v2
+- python314Packages.soundcloud-v2.dist
+- scdl
+- scdl.dist
+- spotdl
+- spotdl.dist
