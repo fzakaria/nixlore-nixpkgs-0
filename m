@@ -1,15 +1,28 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: Improve systemd stage 1 assertion messages
-Date: Sun, 26 Apr 2026 07:47:36 +0000
-Message-ID: <513462.merged.1777189656@nixpkgs.nixlore.dev>
-In-Reply-To: <513462@nixpkgs.nixlore.dev>
-References: <513462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] noto-fonts-cjk-serif: use installFonts, finalAttrs and rootDir
+Date: Sun, 26 Apr 2026 07:49:36 +0000
+Message-ID: <513540.c4321562707@nixpkgs.nixlore.dev>
+In-Reply-To: <513540@nixpkgs.nixlore.dev>
+References: <513540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513462
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513540#issuecomment-4321562707
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1844585cdcd4fd67cf5d0a2d86b4a92bfd9ee384.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513540`
+Commit: `6626b5c9b92075f6fe7ec9715ad0081ba69ec5a0`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- noto-fonts-cjk-serif
+- noto-fonts-cjk-serif-static
