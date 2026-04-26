@@ -1,23 +1,29 @@
-From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.unsloth: fix on darwin aarch64
-Date: Sun, 26 Apr 2026 19:53:18 +0000
-Message-ID: <513735.rc3144068508@nixpkgs.nixlore.dev>
-In-Reply-To: <513735.rc3143961837@nixpkgs.nixlore.dev>
-References: <513735@nixpkgs.nixlore.dev> <513735.rc3143961837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiki-go: 1.8.7 -> 1.8.8
+Date: Sun, 26 Apr 2026 19:54:03 +0000
+Message-ID: <513652.c4322869156@nixpkgs.nixlore.dev>
+In-Reply-To: <513652@nixpkgs.nixlore.dev>
+References: <513652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513735#discussion_r3144068508
-X-GitHub-Login: dzmitry-lahoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513652#issuecomment-4322869156
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/triton-llvm/package.nix b/pkgs/by-name/tr/triton-llvm/package.nix
-> @@ -23,6 +23,8 @@
->    buildDocs ? true,
->    buildMan ? true,
->    buildTests ? true,
-> +  # see llvm derivation
-> +  enablePFM ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAarch,
+@paepckehh wants to merge this PR.
 
-resolving for now
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: paepckehh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: paepckehh is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
