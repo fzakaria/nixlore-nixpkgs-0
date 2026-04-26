@@ -1,48 +1,31 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firebird_{4,5}: fix hash mismatch
-Date: Sun, 26 Apr 2026 10:31:30 +0000
-Message-ID: <513657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firebird_4: fix hash mismatch
+Date: Sun, 26 Apr 2026 10:31:31 +0000
+Message-ID: <513657.patch.a7330a7dd4b9@nixpkgs.nixlore.dev>
+In-Reply-To: <513657@nixpkgs.nixlore.dev>
+References: <513657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513657/commits/a7330a7dd4b9cc73066a03208c79fabe57d18789
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure when and why this was broken but it somehow is. The submodule doesn't seem to be needed for version 5 but it might be good to fetch it anyway.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513657
-base-commit: 13af007b269d6e60a45273cd3856de33644e1ee9
+ pkgs/servers/firebird/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
+index e90ec51768f9..abb29fc00d0f 100644
+--- a/pkgs/servers/firebird/default.nix
++++ b/pkgs/servers/firebird/default.nix
+@@ -105,7 +105,7 @@ rec {
+         owner = "FirebirdSQL";
+         repo = "firebird";
+         rev = "v${version}";
+-        hash = "sha256-EnD0cTQSOh1fARjKdoOCR5UjpvVA96EZVVWfqlH+m48=";
++        hash = "sha256-4u1Vgwk5cMCkrGfGSk2xO7hVHiDda0ioitvX/r3KPQc=";
+       };
+ 
+       nativeBuildInputs = base.nativeBuildInputs ++ [ unzip ];
