@@ -1,24 +1,48 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv.mkDerivation: small performance wins
-Date: Sun, 26 Apr 2026 18:59:11 +0000
-Message-ID: <513729.rc3143981433@nixpkgs.nixlore.dev>
-In-Reply-To: <513729.rc3143917419@nixpkgs.nixlore.dev>
-References: <513729@nixpkgs.nixlore.dev> <513729.rc3143917419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh{,-unwrapped}: 4.3.1 -> 4.3.2
+Date: Sun, 26 Apr 2026 18:59:24 +0000
+Message-ID: <513742.c4322761212@nixpkgs.nixlore.dev>
+In-Reply-To: <513742@nixpkgs.nixlore.dev>
+References: <513742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513729#discussion_r3143981433
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513742#issuecomment-4322761212
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -637,9 +647,9 @@ let
->              else
->                null
->            } =
-> -            lib.warnIf ((builtins.elem "pie" hardeningEnable) || (builtins.elem "pie" hardeningDisable))
-> +            lib.warnIf (elem "pie" hardeningEnable || elem "pie" hardeningDisable)
->                "The 'pie' hardening flag has been removed in favor of enabling PIE by default in compilers and should no longer be used. PIE can be disabled with the -no-pie compiler flag, but this is usually not necessary as most build systems pass this if needed. Usage of the 'pie' hardening flag will become an error in future."
+## `nixpkgs-review` result
 
-Done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513742`
+Commit: `def8615cba88b355e11583600e769c02ff478559`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nh-unwrapped
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nh-unwrapped
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nh-unwrapped
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nh-unwrapped
