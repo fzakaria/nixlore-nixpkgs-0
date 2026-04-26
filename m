@@ -1,19 +1,19 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linuxcnc: module init
-Date: Sun, 26 Apr 2026 17:20:24 +0000
-Message-ID: <513364.c4322574866@nixpkgs.nixlore.dev>
-In-Reply-To: <513364@nixpkgs.nixlore.dev>
-References: <513364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dyff: 1.11.3 -> 1.11.4
+Date: Sun, 26 Apr 2026 17:22:41 +0000
+Message-ID: <513539.r4177210790@nixpkgs.nixlore.dev>
+In-Reply-To: <513539@nixpkgs.nixlore.dev>
+References: <513539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#issuecomment-4322574866
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513539#pullrequestreview-4177210790
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discovered further issues with the module:
+Approved.
 
-> linux-rt has been removed due to lack of maintenance
+Looking good 👍
 
-Hmmh. Removed from the module. It is not strictly necessary, but obviously useful. If https://github.com/NixOS/nixpkgs/pull/471091 lands some time, we could add an override of the kernel packages again.
+Reviewed-by: jceb <jceb@users.noreply.github.com>
