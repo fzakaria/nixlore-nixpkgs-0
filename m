@@ -1,15 +1,17 @@
-From: "Renna42" <Renna42@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] truehdd: init at 0.4.0
-Date: Sun, 26 Apr 2026 03:08:25 +0000
-Message-ID: <513562.c4321142586@nixpkgs.nixlore.dev>
-In-Reply-To: <513562@nixpkgs.nixlore.dev>
-References: <513562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] limine: 11.4.1 -> 12.0.2, nixos/limine: update
+Date: Sun, 26 Apr 2026 03:20:16 +0000
+Message-ID: <513561.r4176472752@nixpkgs.nixlore.dev>
+In-Reply-To: <513561@nixpkgs.nixlore.dev>
+References: <513561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513562#issuecomment-4321142586
-X-GitHub-Login: Renna42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513561#pullrequestreview-4176472752
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned
+Approved.
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
