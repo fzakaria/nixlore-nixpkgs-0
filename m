@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: update on 2026-04-26
-Date: Sun, 26 Apr 2026 18:33:08 +0000
-Message-ID: <512866.r4177276053@nixpkgs.nixlore.dev>
-In-Reply-To: <512866@nixpkgs.nixlore.dev>
-References: <512866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20260322 -> 20260422
+Date: Sun, 26 Apr 2026 18:37:13 +0000
+Message-ID: <512845.merged.1777228633@nixpkgs.nixlore.dev>
+In-Reply-To: <512845@nixpkgs.nixlore.dev>
+References: <512845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512866#pullrequestreview-4177276053
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512845
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 5b31b89406dd36b5bea716a3d22fe094be8b8ba4.
