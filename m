@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrutiny-collector: 0.9.0 -> 0.9.1
-Date: Sun, 26 Apr 2026 23:30:25 +0000
-Message-ID: <513352.closed.1777246225@nixpkgs.nixlore.dev>
-In-Reply-To: <513352@nixpkgs.nixlore.dev>
-References: <513352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] encode-sans: use installFonts
+Date: Sun, 26 Apr 2026 23:38:05 +0000
+Message-ID: <513529.r4177635691@nixpkgs.nixlore.dev>
+In-Reply-To: <513529@nixpkgs.nixlore.dev>
+References: <513529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513352
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513529#pullrequestreview-4177635691
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: lafrenierejm <lafrenierejm@users.noreply.github.com>
