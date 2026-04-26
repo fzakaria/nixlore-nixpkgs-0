@@ -1,39 +1,19 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.matplotlib: 3.10.8 -> 3.10.9
-Date: Sun, 26 Apr 2026 07:25:54 +0000
-Message-ID: <513612.patch.7777887803aa@nixpkgs.nixlore.dev>
-In-Reply-To: <513612@nixpkgs.nixlore.dev>
-References: <513612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] limine: 11.4.1 -> 12.0.2, nixos/limine: update
+Date: Sun, 26 Apr 2026 07:28:02 +0000
+Message-ID: <513561.c4321528925@nixpkgs.nixlore.dev>
+In-Reply-To: <513561@nixpkgs.nixlore.dev>
+References: <513561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513612/commits/7777887803aab7a109fa43b126ea4202568a854e
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513561#issuecomment-4321528925
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/matplotlib/matplotlib/releases/tag/v3.10.9
----
- pkgs/development/python-modules/matplotlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Specifically I'm talking about this part:
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index 3f737f14eef7..ff7fb38852a5 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -76,13 +76,13 @@ let
- in
- 
- buildPythonPackage rec {
--  version = "3.10.8";
-+  version = "3.10.9";
-   pname = "matplotlib";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Ipk3LBnVa801zwWic4MIdY0yuertI3GJjY9b0z8ISqM=";
-+    hash = "sha256-/WZQjoxod9mOWGZUtgigRW241+ilRuseJgDv2VcwI1g=";
-   };
- 
-   env.XDG_RUNTIME_DIR = "/tmp";
+https://github.com/NixOS/nixpkgs/blob/52e763db75b9932598915acbd74117ee124e177b/nixos/modules/system/boot/loader/limine/limine-install.py#L549-L556
+
+where an option could be added to not pass a checksum, but it can be a security issue and I haven't seen a good reason to add support for it.
