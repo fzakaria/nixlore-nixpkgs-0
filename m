@@ -1,93 +1,116 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pypi-simple: init at 1.8.0
-Date: Sun, 26 Apr 2026 00:21:16 +0000
-Message-ID: <513528.patch.ccd93dcec1da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fromager: 0.71.0 -> 0.91.0
+Date: Sun, 26 Apr 2026 00:21:17 +0000
+Message-ID: <513528.patch.350b25e579c6@nixpkgs.nixlore.dev>
 In-Reply-To: <513528@nixpkgs.nixlore.dev>
 References: <513528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513528/commits/ccd93dcec1daa7ff5d0a5676276762d3acded561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513528/commits/350b25e579c6928b5a72df7ac17e062c7e1fb6f8
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pypi-simple/default.nix    | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/pypi-simple/default.nix
+ pkgs/by-name/fr/fromager/package.nix | 45 +++++++++++-----------------
+ 1 file changed, 18 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pypi-simple/default.nix b/pkgs/development/python-modules/pypi-simple/default.nix
-new file mode 100644
-index 000000000000..1920760d56fb
---- /dev/null
-+++ b/pkgs/development/python-modules/pypi-simple/default.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  hatchling,
-+  beautifulsoup4,
-+  mailbits,
-+  packaging,
-+  pydantic,
-+  requests,
-+  tqdm,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pypi-simple";
-+  version = "1.8.0";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "pypi_simple";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-Rm8vzQ1yOCKq46DM/aIuaP+M1/UKrmiRGUarHdHVh+E=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    beautifulsoup4
-+    mailbits
-+    packaging
-+    pydantic
-+    requests
-+  ];
-+
-+  optional-dependencies = {
-+    tqdm = [
-+      tqdm
-+    ];
-+  };
-+
-+  pythonImportsCheck = [
-+    "pypi_simple"
-+  ];
-+
-+  meta = {
-+    description = "PyPI Simple Repository API client library";
-+    homepage = "https://pypi.org/project/pypi-simple";
-+    changelog = "https://github.com/jwodder/pypi-simple/blob/master/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ booxter ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b2617f6fe06f..5058b15bc463 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15403,6 +15403,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/fr/fromager/package.nix b/pkgs/by-name/fr/fromager/package.nix
+index 91625a3276f2..34912d3be0d5 100644
+--- a/pkgs/by-name/fr/fromager/package.nix
++++ b/pkgs/by-name/fr/fromager/package.nix
+@@ -1,53 +1,55 @@
+ {
+   lib,
+-  stdenv,
+-  python3,
+   fetchFromGitHub,
++  python3Packages,
+   writableTmpDirAsHomeHook,
+ }:
  
-   pyphotonfile = callPackage ../development/python-modules/pyphotonfile { };
+-python3.pkgs.buildPythonApplication (finalAttrs: {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "fromager";
+-  version = "0.71.0";
++  version = "0.91.0";
+   pyproject = true;
  
-+  pypi-simple = callPackage ../development/python-modules/pypi-simple { };
-+
-   pypika = callPackage ../development/python-modules/pypika { };
+   src = fetchFromGitHub {
+     owner = "python-wheel-build";
+     repo = "fromager";
+     tag = finalAttrs.version;
+-    hash = "sha256-3zz37BZx8FcKNl8mSmClIrZxvL+2AS0hJDct6K7BhBE=";
++    hash = "sha256-N+4DbKNUpQdkJAfr0vwlfXJS8FLLBOXxuzkLoJblJM4=";
+   };
  
-   pypillowfight = callPackage ../development/python-modules/pypillowfight { };
+-  build-system = with python3.pkgs; [
++  build-system = with python3Packages; [
+     hatchling
+     hatch-vcs
+   ];
+ 
+-  dependencies = with python3.pkgs; [
++  dependencies = with python3Packages; [
+     click
+     elfdeps
+-    html5lib
++    license-expression
+     packaging
+-    pkginfo
++    packageurl-python
+     psutil
+     pydantic
++    pypi-simple
+     pyproject-hooks
+     pyyaml
+     requests
+-    requests-mock
+     resolvelib
+     rich
+-    setuptools
++    starlette
+     stevedore
+     tomlkit
+     tqdm
+     uv
++    uvicorn
+     wheel
+   ];
+ 
+-  nativeCheckInputs = with python3.pkgs; [
++  nativeCheckInputs = with python3Packages; [
+     pytestCheckHook
++    pytest-xdist
+     requests-mock
++    spdx-tools
+     twine
+     uv
+     writableTmpDirAsHomeHook
+@@ -57,21 +59,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     "fromager"
+   ];
+ 
+-  disabledTestPaths = [
+-    # Depends on wheel.cli module that is private since wheel 0.46.0
+-    "tests/test_wheels.py"
+-  ];
+-
+-  disabledTests = [
+-    # Accessing pypi.org (not allowed in sandbox)
+-    "test_get_build_backend_dependencies"
+-    "test_get_build_sdist_dependencies"
+-  ]
+-  ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
+-    # Assumes platform.machine() returns 'arm64' on ARM64, which is not true for Linux.
+-    # Re-enable once https://github.com/python-wheel-build/fromager/pull/849 is merged.
+-    "test_add_constraint_conflict"
+-  ];
++  # Upstream runs pytest with `--log-level DEBUG`, which this test suite
++  # relies on for caplog assertions against INFO records.
++  # Reported: https://github.com/python-wheel-build/fromager/issues/1274
++  pytestFlags = [ "--log-level=DEBUG" ];
+ 
+   meta = {
+     description = "Wheel maker";
