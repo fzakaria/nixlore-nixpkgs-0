@@ -1,126 +1,103 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/44] fancontrol-gui: drop
-Date: Sun, 26 Apr 2026 12:56:41 +0000
-Message-ID: <513691.patch.48d865097d18@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/44] k4dirstat: drop
+Date: Sun, 26 Apr 2026 12:56:42 +0000
+Message-ID: <513691.patch.28a644757564@nixpkgs.nixlore.dev>
 In-Reply-To: <513691@nixpkgs.nixlore.dev>
 References: <513691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691/commits/48d865097d189ff0d0cd2d71e2f30274df27fe55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691/commits/28a644757564b4f06c2382c3aff602f8e2a38882
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/fancontrol-gui/package.nix   | 67 --------------------
- pkgs/by-name/fa/fancontrol-gui/version.patch | 13 ----
+ pkgs/applications/misc/k4dirstat/default.nix | 51 --------------------
  pkgs/top-level/aliases.nix                   |  1 +
- 3 files changed, 1 insertion(+), 80 deletions(-)
- delete mode 100644 pkgs/by-name/fa/fancontrol-gui/package.nix
- delete mode 100644 pkgs/by-name/fa/fancontrol-gui/version.patch
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/applications/misc/k4dirstat/default.nix
 
-diff --git a/pkgs/by-name/fa/fancontrol-gui/package.nix b/pkgs/by-name/fa/fancontrol-gui/package.nix
+diff --git a/pkgs/applications/misc/k4dirstat/default.nix b/pkgs/applications/misc/k4dirstat/default.nix
 deleted file mode 100644
-index dd38a9b4cba7..000000000000
---- a/pkgs/by-name/fa/fancontrol-gui/package.nix
+index 53b4d511b73f..000000000000
+--- a/pkgs/applications/misc/k4dirstat/default.nix
 +++ /dev/null
-@@ -1,67 +0,0 @@
+@@ -1,51 +0,0 @@
 -{
--  cmake,
--  extra-cmake-modules,
--  fancontrol-gui,
--  fetchFromGitHub,
 -  lib,
--  libgcc,
--  libsForQt5,
--  nix-update-script,
 -  stdenv,
+-  fetchFromGitHub,
+-  extra-cmake-modules,
+-  wrapQtAppsHook,
+-  kiconthemes,
+-  kio,
+-  kjobwidgets,
+-  kxmlgui,
 -  testers,
+-  k4dirstat,
 -}:
--stdenv.mkDerivation (finalAttrs: {
--  pname = "fancontrol-gui";
--  version = "0.8";
+-
+-stdenv.mkDerivation rec {
+-  pname = "k4dirstat";
+-  version = "3.4.3";
 -
 -  src = fetchFromGitHub {
--    owner = "Maldela";
--    repo = "fancontrol-gui";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-hJaU8SL0b6GmTONGSIzUzzbex6KxHf2Np0bCX8YSSVM=";
+-    owner = "jeromerobert";
+-    repo = "k4dirstat";
+-    rev = version;
+-    hash = "sha256-TXMUtiPS7qRLm6cCy2ZntYrcNJ0fn6X+3o3P5u7oo08=";
 -  };
 -
--  buildInputs = with libsForQt5; [
--    libgcc
--    kcmutils
--    kdeclarative
--    kio
--    plasma-framework
--    qt5.qtdeclarative
--    qt5.qtquickcontrols
--    qt5.qtquickcontrols2
--  ];
--
 -  nativeBuildInputs = [
--    cmake
 -    extra-cmake-modules
--    libsForQt5.wrapQtAppsHook
+-    wrapQtAppsHook
 -  ];
 -
--  patches = [
--    ./version.patch
+-  buildInputs = [
+-    kiconthemes
+-    kio
+-    kjobwidgets
+-    kxmlgui
 -  ];
 -
--  postPatch = ''
--    substituteInPlace CMakeLists.txt \
--      --replace-fail "cmake_minimum_required(VERSION 3.0.2)" "cmake_minimum_required(VERSION 3.10)"
--  '';
--
--  passthru = {
--    tests.version = testers.testVersion {
--      package = fancontrol-gui;
--      command = "env QT_QPA_PLATFORM=minimal ${lib.getExe fancontrol-gui} --version";
--    };
--    updateScript = nix-update-script { };
+-  passthru.tests.version = testers.testVersion {
+-    package = k4dirstat;
+-    command = "k4dirstat -platform offscreen --version &>/dev/stdout";
 -  };
 -
 -  meta = {
--    description = "GUI for fancontrol with QT and KDE framework 5";
--    homepage = "https://github.com/Maldela/fancontrol-gui";
--    changelog = "https://github.com/Maldela/fancontrol-gui/releases/tag/v${finalAttrs.version}";
--    license = lib.licenses.gpl2Plus;
--    mainProgram = "fancontrol_gui";
--    maintainers = with lib.maintainers; [ dashietm ];
+-    homepage = "https://github.com/jeromerobert/k4dirstat";
+-    description = "Small utility program that sums up disk usage for directory trees";
+-    mainProgram = "k4dirstat";
+-    license = lib.licenses.gpl2;
+-    maintainers = [ lib.maintainers.raboof ];
 -    platforms = lib.platforms.linux;
 -  };
--})
-diff --git a/pkgs/by-name/fa/fancontrol-gui/version.patch b/pkgs/by-name/fa/fancontrol-gui/version.patch
-deleted file mode 100644
-index 9b0ea0943b8f..000000000000
---- a/pkgs/by-name/fa/fancontrol-gui/version.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/fancontrol-gui/src/main.cpp b/fancontrol-gui/src/main.cpp
--index 9f33fa0..ae0deb6 100644
----- a/fancontrol-gui/src/main.cpp
--+++ b/fancontrol-gui/src/main.cpp
--@@ -81,7 +81,7 @@ int main(int argc, char *argv[])
-- 
--     auto about = KAboutData(QStringLiteral("org.kde.fancontrol.gui"),
--                             i18n("Fancontrol-GUI"),
---                            QStringLiteral("0.7"),
--+                            QStringLiteral("0.8"),
--                             i18n("Graphical user interface for fancontrol"),
--                             KAboutLicense::KAboutLicense::GPL_V2,
--                             QStringLiteral("Copyright (C) 2015 Malte Veerman"),
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ed5fd3103afb..541d7e57902b 100644
+index 541d7e57902b..5e94e6eb17cc 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -690,6 +690,7 @@ mapAliases {
-   eww-wayland = throw "'eww-wayland' has been renamed to/replaced by 'eww'"; # Converted to throw 2025-10-27
-   f3d_egl = warnAlias "'f3d' now build with egl support by default, so `f3d_egl` is deprecated, consider using 'f3d' instead." f3d; # Added 2025-07-18
-   fabs = throw "'fabs' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
-+  fancontrol-gui = throw "'fancontrol-gui' has been removed due to outdated KF5 dependencies"; # Added 2026-05-01
-   fast-cli = throw "'fast-cli' has been removed because it was unmaintainable in nixpkgs"; # Added 2025-11-17
-   fastJson = warnAlias "'fastJson' has been renamed to 'libfastjson'" libfastjson; # Added 2026-02-08
-   fastnlo_toolkit = throw "'fastnlo_toolkit' has been renamed to/replaced by 'fastnlo-toolkit'"; # Converted to throw 2025-10-27
+@@ -1005,6 +1005,7 @@ mapAliases {
+   k3s_1_30 = throw "'k3s_1_30' has been removed from nixpkgs as it has reached end of life"; # Added 2025-09-01
+   k3s_1_31 = throw "'k3s_1_31' has been removed from nixpkgs as it has reached end of life"; # Added 2025-12-08
+   k3s_1_32 = throw "'k3s_1_32' has been removed from nixpkgs as it has reached end of life"; # Added 2026-03-31
++  k4dirstat = throw "'k4dirstat' has been removed due to outdated KF5 dependencies; consider using 'qdirstat' instead."; # Added 2026-05-01
+   kak-lsp = throw "'kak-lsp' has been renamed to/replaced by 'kakoune-lsp'"; # Converted to throw 2025-10-27
+   kanidm = throw "'kanidm' alias has been removed. You must use a versioned package, e.g. 'kanidm_1_x'."; # Added 2026-01-29
+   kanidm_1_4 = throw "'kanidm_1_4' has been removed as it has reached end of life"; # Added 2025-06-18
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e04af46a5ff5..15731668f354 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9659,8 +9659,6 @@ with pkgs;
+ 
+   okteta = libsForQt5.callPackage ../applications/editors/okteta { };
+ 
+-  k4dirstat = libsForQt5.callPackage ../applications/misc/k4dirstat { };
+-
+   klayout = libsForQt5.callPackage ../applications/misc/klayout { };
+ 
+   kotatogram-desktop =
