@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cog: 0.1.8 -> 0.1.9
-Date: Sun, 26 Apr 2026 08:23:34 +0000
-Message-ID: <513406.c4321616263@nixpkgs.nixlore.dev>
-In-Reply-To: <513406@nixpkgs.nixlore.dev>
-References: <513406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsgolint: 0.21.1 -> 0.22.0
+Date: Sun, 26 Apr 2026 08:27:18 +0000
+Message-ID: <513531.r4176711493@nixpkgs.nixlore.dev>
+In-Reply-To: <513531@nixpkgs.nixlore.dev>
+References: <513531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513406#issuecomment-4321616263
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513531#pullrequestreview-4176711493
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Zebradil wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Zebradil is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Zebradil is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>
