@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.5.2 -> 0.6.4
-Date: Sun, 26 Apr 2026 15:46:01 +0000
-Message-ID: <513088.merged.1777218361@nixpkgs.nixlore.dev>
-In-Reply-To: <513088@nixpkgs.nixlore.dev>
-References: <513088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 8.6.1 -> 8.8.0
+Date: Sun, 26 Apr 2026 18:00:55 +0000
+Message-ID: <513155.c4322649821@nixpkgs.nixlore.dev>
+In-Reply-To: <513155@nixpkgs.nixlore.dev>
+References: <513155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513088
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513155#issuecomment-4322649821
+X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c993d2a20113ce6acc310e6edc6382e08e420099.
+@Hythera @marcin-serwin [V8.8.0](https://github.com/signalapp/Signal-Desktop/releases/tag/v8.8.0) is out.
