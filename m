@@ -1,46 +1,38 @@
 From: "damhiya" <damhiya@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] coqPackages.mathcomp-analysis: add version guard
-Date: Sun, 26 Apr 2026 10:56:49 +0000
-Message-ID: <513668.patch.9c175b1c319e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] coqPackages.mathcomp-bigenough: add version guard
+Date: Sun, 26 Apr 2026 10:56:50 +0000
+Message-ID: <513668.patch.e0eee16f80e3@nixpkgs.nixlore.dev>
 In-Reply-To: <513668@nixpkgs.nixlore.dev>
 References: <513668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513668/commits/9c175b1c319e10f1ace39df3d34a75d9b3e853bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513668/commits/e0eee16f80e3b341159b7ae876153cb024d5f6b3
 X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../coq-modules/mathcomp-analysis/default.nix     | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ .../development/coq-modules/mathcomp-bigenough/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/coq-modules/mathcomp-analysis/default.nix b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
-index 0df390b8a9ee..2a6dde39b6e3 100644
---- a/pkgs/development/coq-modules/mathcomp-analysis/default.nix
-+++ b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
-@@ -230,17 +230,14 @@ let
-       );
-     in
-     patched-derivation;
+diff --git a/pkgs/development/coq-modules/mathcomp-bigenough/default.nix b/pkgs/development/coq-modules/mathcomp-bigenough/default.nix
+index 15bf8d24756d..3f2b27a0deaf 100644
+--- a/pkgs/development/coq-modules/mathcomp-bigenough/default.nix
++++ b/pkgs/development/coq-modules/mathcomp-bigenough/default.nix
+@@ -41,9 +41,14 @@ let
+       license = lib.licenses.cecill-b;
+     };
+   };
 +  useRocqPackages =
 +    if builtins.isNull version then
-+      coq.rocqPackages ? mathcomp-analysis
++      coq.rocqPackages ? mathcomp-bigenough
 +    else
-+      lib.versionAtLeast version "1.16.0";
++      lib.versionAtLeast version "1.0.4";
  in
- # this is just a wrapper for rocqPackages.mathcomp-analysis for Rocq >= 9.0
--if
--  coq.rocqPackages ? mathcomp-analysis
--  && !(lib.elem version [
--    "1.12.0"
--    "1.13.0"
--    "1.14.0"
--    "1.15.0"
--  ])
--then
+ # this is just a wrapper for rocqPackages.mathcomp-bigenough for Rocq >= 9.0
+-if coq.rocqPackages ? mathcomp-bigenough then
 +if useRocqPackages then
-   coq.rocqPackages.mathcomp-analysis.override {
-     inherit version single;
-     inherit
+   coq.rocqPackages.mathcomp-bigenough.override {
+     inherit version mathcomp-boot;
+     inherit (coq.rocqPackages) rocq-core;
