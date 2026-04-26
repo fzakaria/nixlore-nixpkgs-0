@@ -1,34 +1,15 @@
-From: "Coca162" <Coca162@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.soundcloud-v2: 1.6.2 -> 1.7.0
-Date: Sun, 26 Apr 2026 12:26:15 +0000
-Message-ID: <513666.c4322019522@nixpkgs.nixlore.dev>
-In-Reply-To: <513666@nixpkgs.nixlore.dev>
-References: <513666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Set mmap ASLR entropy to a safe default on AArch64
+Date: Sun, 26 Apr 2026 12:26:17 +0000
+Message-ID: <513672.merged.1777206377@nixpkgs.nixlore.dev>
+In-Reply-To: <513672@nixpkgs.nixlore.dev>
+References: <513672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513666#issuecomment-4322019522
-X-GitHub-Login: Coca162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513672
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 513666`
-Commit: `1b4e055f7b29927666b87f9e57d0efd45be21124`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.soundcloud-v2
-- python313Packages.soundcloud-v2.dist
-- python314Packages.soundcloud-v2
-- python314Packages.soundcloud-v2.dist
-- scdl
-- scdl.dist
-- spotdl
-- spotdl.dist
+Merged into staging-nixos as 074d5dc7eae786c0cbad5182d84d32d5812e0c31.
