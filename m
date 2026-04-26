@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.docx2python: 4.0.0 -> 3.6.2
-Date: Sat, 25 Apr 2026 23:02:56 +0000
-Message-ID: <507305.c4320763757@nixpkgs.nixlore.dev>
-In-Reply-To: <507305@nixpkgs.nixlore.dev>
-References: <507305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-networkd: Allow three value variant in ipv6AcceptRAConfig.RouteMetric option
+Date: Sun, 26 Apr 2026 12:01:10 +0000
+Message-ID: <507540.merged.1777204870@nixpkgs.nixlore.dev>
+In-Reply-To: <507540@nixpkgs.nixlore.dev>
+References: <507540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507305#issuecomment-4320763757
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507540
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was already https://github.com/NixOS/nixpkgs/pull/503599 opened.
+Merged into master as fbebe4cdf5d88a424099400049287435441d812c.
