@@ -1,17 +1,24 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-hello: fix background image path in stylesheet
-Date: Sun, 26 Apr 2026 13:17:25 +0000
-Message-ID: <513685.r4176961253@nixpkgs.nixlore.dev>
-In-Reply-To: <513685@nixpkgs.nixlore.dev>
-References: <513685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] openlist: 4.1.10 -> 4.2.1
+Date: Sun, 26 Apr 2026 13:19:27 +0000
+Message-ID: <513694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513685#pullrequestreview-4176961253
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513694
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs! 🌟
+Bot-based backport to `release-25.11`, triggered by a label in #509040.
 
-Diff LGTM, but the commit message needs to be fixed. Please see our [commit conventions](https://github.com/NixOS/nixpkgs/blob/4f5227c3cd154525a0ccd7de1fe1fb697d5e03d0/CONTRIBUTING.md#commit-conventions).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513694
+base-commit: 25f45c2192c8a80451010b2399550e1c88eab142
