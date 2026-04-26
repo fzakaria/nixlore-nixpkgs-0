@@ -1,57 +1,29 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poco: 1.15.1 -> 1.15.2
-Date: Sun, 26 Apr 2026 15:24:56 +0000
-Message-ID: <513282.c4322356404@nixpkgs.nixlore.dev>
-In-Reply-To: <513282@nixpkgs.nixlore.dev>
-References: <513282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spruce: 1.32.0 -> 1.35.0
+Date: Sun, 26 Apr 2026 15:26:09 +0000
+Message-ID: <513498.c4322358788@nixpkgs.nixlore.dev>
+In-Reply-To: <513498@nixpkgs.nixlore.dev>
+References: <513498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513282#issuecomment-4322356404
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513498#issuecomment-4322358788
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just built this PR on native `aarch64-linux` and it built without any issues. Seems like my GHA run was a bit flaky (wouldn't be the first time).
+@rissson wants to merge this PR.
 
-## `nixpkgs-review` result
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: rissson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rissson is a maintainer of all touched packages on the master branch.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 513282 -p poco`
-Commit: [`d49297937793263f392c1ac693d5b778d0e91300`](https://github.com/NixOS/nixpkgs/commit/d49297937793263f392c1ac693d5b778d0e91300) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d49297937793263f392c1ac693d5b778d0e91300..pull/513282/head))
-Merge: [`ebe4149d4c175ddf0f29ca4f8f373a37c6b048a5`](https://github.com/NixOS/nixpkgs/commit/ebe4149d4c175ddf0f29ca4f8f373a37c6b048a5)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24959477450
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- poco
-- poco.dev (poco.dev.dev)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- poco
-- poco.dev (poco.dev.dev)
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- poco
-- poco.dev (poco.dev.dev)
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- poco
-- poco.dev (poco.dev.dev)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
