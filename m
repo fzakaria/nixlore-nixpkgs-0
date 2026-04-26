@@ -1,27 +1,27 @@
-From: "Swaggeroo" <Swaggeroo@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deej: init at 0.9.10
-Date: Sun, 26 Apr 2026 17:30:37 +0000
-Message-ID: <511013.c4322594464@nixpkgs.nixlore.dev>
-In-Reply-To: <511013@nixpkgs.nixlore.dev>
-References: <511013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nmtrust: init at 0.1.0
+Date: Sun, 26 Apr 2026 18:06:41 +0000
+Message-ID: <510650.rc3143907897@nixpkgs.nixlore.dev>
+In-Reply-To: <510650.rc3143757668@nixpkgs.nixlore.dev>
+References: <510650@nixpkgs.nixlore.dev> <510650.rc3143757668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511013#issuecomment-4322594464
-X-GitHub-Login: Swaggeroo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510650#discussion_r3143907897
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/networking/nmtrust.nix b/nixos/modules/services/networking/nmtrust.nix
+> @@ -0,0 +1,381 @@
+> [...]
+> +  dispatcherScript = pkgs.writeShellScript "nmtrust-dispatcher" ''
+> +    case "$2" in
+> +      up|down|vpn-up|vpn-down|connectivity-change)
+> +        ${pkgs.systemd}/bin/systemd-run \
+> +          --no-block \
+> +          --on-active=1s \
+> +          --unit=nmtrust-apply-debounce \
+> +          ${pkgs.systemd}/bin/systemctl start nmtrust-apply.service \
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 511013`
-Commit: `e19c192b142b5e541450f5ff41dcc754262b802c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- deej
+you should also apply this change in other places
