@@ -1,15 +1,27 @@
-From: "M0streng0" <M0streng0@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jelu: init at 0.84.2
-Date: Mon, 20 Apr 2026 12:18:31 +0000
-Message-ID: <473285.c4280623988@nixpkgs.nixlore.dev>
-In-Reply-To: <473285@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
+Date: Sun, 26 Apr 2026 15:38:41 +0000
+Message-ID: <473267.rc3143720301@nixpkgs.nixlore.dev>
+In-Reply-To: <473267.rc2712573319@nixpkgs.nixlore.dev>
+References: <473267@nixpkgs.nixlore.dev> <473267.rc2712573319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#issuecomment-4280623988
-X-GitHub-Login: M0streng0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#discussion_r3143720301
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Hi! I've just applied the suggestion. Do you identify any other possible improvements to be done?
+> diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
+> @@ -139,17 +143,40 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+>    # Help openxr-loader find this runtime
+>    setupHook = writeText "setup-hook" ''
+>      export XDG_CONFIG_DIRS=@out@/etc/xdg''${XDG_CONFIG_DIRS:+:''${XDG_CONFIG_DIRS}}
+>    '';
+>  
+> +  # While it seems like you could use stdenv.hostPlatform.parsed.cpu.arch for the next variable, you can't, as this always sets the correct host CPU, even if you're using i686 packages on x86_64
+> +  # This may not be correct on every CPU architecture as per, https://registry.khronos.org/OpenXR/specs/1.1/loader.html#architecture-identifiers
+
+I think we should just create mappings for all these platforms matching the linked header.
