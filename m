@@ -1,83 +1,62 @@
 From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/35] joplin-desktop: fix for Yarn 4.14
-Date: Sun, 26 Apr 2026 17:17:13 +0000
-Message-ID: <513745.patch.3b80713ea8e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/35] r2modman: fix for Yarn 4.14
+Date: Sun, 26 Apr 2026 17:17:14 +0000
+Message-ID: <513745.patch.1cbe6ab531cb@nixpkgs.nixlore.dev>
 In-Reply-To: <513745@nixpkgs.nixlore.dev>
 References: <513745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/3b80713ea8e7ee837563b293633433593538b3bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/1cbe6ab531cb26bfd78a9783f71404d38846ed8c
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jo/joplin-desktop/package.nix    | 13 +++++++++-
- .../jo/joplin-desktop/release-data.json       |  2 +-
- .../jo/joplin-desktop/yarn-4.14-support.patch | 26 +++++++++++++++++++
- 3 files changed, 39 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/jo/joplin-desktop/yarn-4.14-support.patch
+ pkgs/by-name/r2/r2modman/package.nix          |  7 +++++--
+ .../r2/r2modman/yarn-4.14-support.patch       | 21 +++++++++++++++++++
+ 2 files changed, 26 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/r2/r2modman/yarn-4.14-support.patch
 
-diff --git a/pkgs/by-name/jo/joplin-desktop/package.nix b/pkgs/by-name/jo/joplin-desktop/package.nix
-index c0f31bf541f7..ce1c3589d199 100644
---- a/pkgs/by-name/jo/joplin-desktop/package.nix
-+++ b/pkgs/by-name/jo/joplin-desktop/package.nix
-@@ -47,10 +47,21 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (releaseData) hash;
-   };
- 
-+  patches = [
-+    # Remove after upstream updates to Yarn 4.14
-+    # https://github.com/laurent22/joplin/blob/dev/package.json#L103
-+    ./yarn-4.14-support.patch
-+  ];
-+
+diff --git a/pkgs/by-name/r2/r2modman/package.nix b/pkgs/by-name/r2/r2modman/package.nix
+index d6ae7ba2f694..5e16807f8899 100644
+--- a/pkgs/by-name/r2/r2modman/package.nix
++++ b/pkgs/by-name/r2/r2modman/package.nix
+@@ -25,13 +25,16 @@ stdenv.mkDerivation (finalAttrs: {
    missingHashes = ./missing-hashes.json;
- 
    offlineCache = yarn-berry.fetchYarnBerryDeps {
--    inherit (finalAttrs) src missingHashes postPatch;
-+    inherit (finalAttrs)
-+      src
-+      missingHashes
-+      patches
-+      postPatch
-+      ;
-     hash = releaseData.deps_hash;
+     inherit (finalAttrs) src patches missingHashes;
+-    yarnLock = "${finalAttrs.src}/yarn.lock";
+-    hash = "sha256-7ty3ESydrDzXrUIdgDC1DqYrkhRX5FsIeOJ0rWP5X0k=";
++    hash = "sha256-6WfpOAt9XRw4fC+Ix9OoDPvg7oIxcdKRX5ttIywG14E=";
    };
  
-diff --git a/pkgs/by-name/jo/joplin-desktop/release-data.json b/pkgs/by-name/jo/joplin-desktop/release-data.json
-index 31c0c409db70..71f8e781c5b7 100644
---- a/pkgs/by-name/jo/joplin-desktop/release-data.json
-+++ b/pkgs/by-name/jo/joplin-desktop/release-data.json
-@@ -9,5 +9,5 @@
-       "npmDepsHash": "sha256-xZJ0Oir1A6sLe0ztIyBu39Yy3D6sNrVaciOYG0k85l0="
-     }
-   },
--  "deps_hash": "sha256-iDclcCwzgmKOMxO4ZdmPyTKPoGY24+6gm19E4+pCB50="
-+  "deps_hash": "sha256-77uC3QvYzAI6GIBL7uAuf+p6i/M4VptN27NFY/zmeUg="
- }
-diff --git a/pkgs/by-name/jo/joplin-desktop/yarn-4.14-support.patch b/pkgs/by-name/jo/joplin-desktop/yarn-4.14-support.patch
+   patches = [
+     # Make it possible to launch Steam games from r2modman.
+     ./steam-launch-fix.patch
++
++    # Remove after upstream updates to Yarn 4.14
++    # https://github.com/ebkr/r2modmanPlus/blob/develop/package.json#L117
++    ./yarn-4.14-support.patch
+   ];
+ 
+   __darwinAllowLocalNetworking = true;
+diff --git a/pkgs/by-name/r2/r2modman/yarn-4.14-support.patch b/pkgs/by-name/r2/r2modman/yarn-4.14-support.patch
 new file mode 100644
-index 000000000000..dfcc07f08841
+index 000000000000..017f2d295ca9
 --- /dev/null
-+++ b/pkgs/by-name/jo/joplin-desktop/yarn-4.14-support.patch
-@@ -0,0 +1,26 @@
++++ b/pkgs/by-name/r2/r2modman/yarn-4.14-support.patch
+@@ -0,0 +1,21 @@
 +diff --git a/.yarnrc.yml b/.yarnrc.yml
 +--- a/.yarnrc.yml
 ++++ b/.yarnrc.yml
-+@@ -5,7 +5,10 @@ nodeLinker: node-modules
-+ compressionLevel: mixed
-+ enableGlobalCache: false
-+ 
-+-yarnPath: .yarn/releases/yarn-4.9.2.cjs
++@@ -1 +1,6 @@
++ nodeLinker: node-modules
+++
 ++approvedGitRepositories:
 ++  - "**"
 ++
 ++enableScripts: true
-+ 
-+ logFilters:
-+   # Disable useless non-actionable warnings.
 +diff --git a/yarn.lock b/yarn.lock
 +--- a/yarn.lock
 ++++ b/yarn.lock
@@ -87,5 +66,5 @@ index 000000000000..dfcc07f08841
 + __metadata:
 +-  version: 8
 ++  version: 9
-+   cacheKey: 10
++   cacheKey: 10c0
 + 
