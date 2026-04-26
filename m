@@ -1,28 +1,17 @@
-From: "andreashgk" <andreashgk@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iroh-relay: 0.98.0 -> 0.98.1
-Date: Sun, 26 Apr 2026 11:43:03 +0000
-Message-ID: <513637.c4321941194@nixpkgs.nixlore.dev>
-In-Reply-To: <513637@nixpkgs.nixlore.dev>
-References: <513637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgdog: 0.1.37 -> 0.1.38
+Date: Sun, 26 Apr 2026 11:45:03 +0000
+Message-ID: <513677.c4321944456@nixpkgs.nixlore.dev>
+In-Reply-To: <513677@nixpkgs.nixlore.dev>
+References: <513677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513637#issuecomment-4321941194
-X-GitHub-Login: andreashgk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513677#issuecomment-4321944456
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@NixOS/nixpkgs-merge-bot merge
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 513637`
-Commit: `57f79049c62f506715b80201fa55213da975477b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- iroh-dns-server
-- iroh-relay
+Already tested as part of #513675 (r-ryantm decided to make this PR right after me haha)
