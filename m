@@ -1,28 +1,28 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] free5gc-n3iwf: init at 1.3.3
-Date: Sun, 26 Apr 2026 20:51:11 +0000
-Message-ID: <513782.patch.5e76434b95a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] free5gc-nef: init at 1.2.3
+Date: Sun, 26 Apr 2026 20:51:12 +0000
+Message-ID: <513782.patch.97c7ef74b04d@nixpkgs.nixlore.dev>
 In-Reply-To: <513782@nixpkgs.nixlore.dev>
 References: <513782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513782/commits/5e76434b95a1e79d96ae9934ffcbbcabe7abe976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513782/commits/97c7ef74b04d0b2fb71925a397c9792aca1b934a
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/free5gc-n3iwf/package.nix | 53 +++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/fr/free5gc-n3iwf/package.nix
+ pkgs/by-name/fr/free5gc-nef/package.nix | 46 +++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/fr/free5gc-nef/package.nix
 
-diff --git a/pkgs/by-name/fr/free5gc-n3iwf/package.nix b/pkgs/by-name/fr/free5gc-n3iwf/package.nix
+diff --git a/pkgs/by-name/fr/free5gc-nef/package.nix b/pkgs/by-name/fr/free5gc-nef/package.nix
 new file mode 100644
-index 000000000000..1e4b5379778a
+index 000000000000..763653b4a191
 --- /dev/null
-+++ b/pkgs/by-name/fr/free5gc-n3iwf/package.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/by-name/fr/free5gc-nef/package.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
 +  buildGoModule,
@@ -31,25 +31,25 @@ index 000000000000..1e4b5379778a
 +  nix-update-script,
 +}:
 +buildGoModule (finalAttrs: {
-+  pname = "free5gc-n3iwf";
-+  version = "1.3.3";
++  pname = "free5gc-nef";
++  version = "1.2.3";
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "free5gc";
-+    repo = "n3iwf";
++    repo = "nef";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-BFr+d8YQNXcHcOgYZxuh+IFJ9/nMxEEDtTgbzhiFKCY=";
++    hash = "sha256-FaLL+RMAub8weCzE68UL6ZpjMf2GRfoekt1X2QjtVEw=";
 +  };
 +
-+  vendorHash = "sha256-tvMyRV/a40ubPoT1uGxZ1g2q4qJ3K9fof7Xt5IN8vC4=";
++  vendorHash = "sha256-GS86eLcF0hlnnMPFsKGfhsUDcnjMQVq30oe0KxEbAzQ=";
 +
 +  ldflags = [
 +    "-X github.com/free5gc/util/version.VERSION=v${finalAttrs.version}"
 +  ];
 +
 +  postInstall = ''
-+    mv -v $out/bin/cmd $out/bin/free5gc-n3iwf
++    mv -v $out/bin/cmd $out/bin/free5gc-nef
 +  '';
 +
 +  doInstallCheck = true;
@@ -57,22 +57,15 @@ index 000000000000..1e4b5379778a
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  versionCheckProgramArg = "irrelevant"; # has no version flag, empty string didn't work
 +
-+  checkFlags = [
-+    "-skip TestCheckIKEMessage"
-+    # --- FAIL: TestCheckIKEMessage (0.00s)
-+    #     Error Trace:    /build/source/internal/ike/server_test.go:170
-+    #     Error:          Received unexpected error: dial udp 10.100.100.2:500: connect: network is unreachable
-+  ];
-+
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
 +    description = "Open source 5G core network based on 3GPP R15";
 +    homepage = "https://free5gc.org/";
-+    changelog = "https://github.com/free5gc/n3iwf/releases/tag/${finalAttrs.src.tag}";
++    changelog = "https://github.com/free5gc/nef/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ felbinger ];
 +    platforms = lib.platforms.linux;
-+    mainProgram = "free5gc-n3iwf";
++    mainProgram = "free5gc-nef";
 +  };
 +})
