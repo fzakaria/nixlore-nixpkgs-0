@@ -1,78 +1,69 @@
 From: "dz" <dzmitry@lahoda.pro>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.triton: enable darwin
-Date: Sun, 26 Apr 2026 16:41:30 +0000
-Message-ID: <513735.patch.36707e871e04@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.xformers: fix torch 2.9 tests
+Date: Sun, 26 Apr 2026 16:41:31 +0000
+Message-ID: <513735.patch.6348e94298c2@nixpkgs.nixlore.dev>
 In-Reply-To: <513735@nixpkgs.nixlore.dev>
 References: <513735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513735/commits/36707e871e04387d3b02f44687c8ac393d1ad581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513735/commits/6348e94298c29c942f2fbb5ca8f4bd9b8452d8ff
 X-GitHub-Login: dzmitry-lahoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/triton/default.nix         | 33 +++++++++++++++----
- 1 file changed, 26 insertions(+), 7 deletions(-)
+ .../python-modules/xformers/default.nix       |  5 ++++
+ .../xformers/guard-fatal-signal-handler.patch | 27 +++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/xformers/guard-fatal-signal-handler.patch
 
-diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
-index 72e8df58f076..f2f5bb5dfb39 100644
---- a/pkgs/development/python-modules/triton/default.nix
-+++ b/pkgs/development/python-modules/triton/default.nix
-@@ -101,6 +101,19 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
-         --replace-fail "include(\''${PROJECT_SOURCE_DIR}/unittest/googletest.cmake)" ""\
-         --replace-fail "include(GoogleTest)" "find_package(GTest REQUIRED)"
-     ''
-+    # all substitutes are gated by apple/darwin in soure code
-+    # seems like apple sdk versioning in nix vs theirs
-+    + ''
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail \
-+          'set(PYTHON_LDFLAGS "-undefined dynamic_lookup")' \
-+          'set(PYTHON_LDFLAGS "LINKER:-undefined,dynamic_lookup")'
+diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
+index 323159a80690..fe73037bf4fa 100644
+--- a/pkgs/development/python-modules/xformers/default.nix
++++ b/pkgs/development/python-modules/xformers/default.nix
+@@ -51,6 +51,11 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+     hash = "sha256-UqpRHLN0INpW6sA8DbQCSeL8uhS+IoW60UPVUIh1NY0=";
+   };
+ 
++  patches = [
++    # https://github.com/facebookresearch/xformers/issues/1394
++    ./guard-fatal-signal-handler.patch
++  ];
 +
-+      substituteInPlace lib/Instrumentation/CMakeLists.txt test/lib/Instrumentation/CMakeLists.txt \
-+        --replace-fail \
-+          '"$<$<PLATFORM_ID:Darwin>:-undefined dynamic_lookup>"' \
-+          '"$<$<PLATFORM_ID:Darwin>:LINKER:-undefined,dynamic_lookup>"'
-+    ''
- 
-     # Hardcode the CC path so Triton's runtime JIT compilation doesn't break
-     # in environments without a compiler in PATH.
-@@ -222,14 +235,20 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
-       pname = "triton-pytest";
-       inherit (triton) version src;
- 
--      requiredSystemFeatures = [ "cuda" ];
-+      requiredSystemFeatures = [ ] ++ lib.optionals cudaSupport [ "cuda" ];
- 
-       nativeBuildInputs = [
--        (python.withPackages (ps: [
--          ps.scipy
--          ps.torchWithCuda
--          ps.triton-cuda
--        ]))
-+        (python.withPackages (
-+          ps:
-+          [
-+            ps.scipy
-+          ]
-+          ++ lib.optionals cudaSupport [
-+            ps.torchWithCuda
-+            ps.triton-cuda
-+          ]
-+        ))
+   # ModuleNotFoundError: No module named 'xformers.components'
+   postPatch = ''
+     touch xformers/components/__init__.py
+diff --git a/pkgs/development/python-modules/xformers/guard-fatal-signal-handler.patch b/pkgs/development/python-modules/xformers/guard-fatal-signal-handler.patch
+new file mode 100644
+index 000000000000..552d9034f9b2
+--- /dev/null
++++ b/pkgs/development/python-modules/xformers/guard-fatal-signal-handler.patch
+@@ -0,0 +1,27 @@
++diff --git a/tests/multiprocessing_utils.py b/tests/multiprocessing_utils.py
++index 7394cf5..c476e1c 100644
++--- a/tests/multiprocessing_utils.py
+++++ b/tests/multiprocessing_utils.py
++@@ -8,6 +8,7 @@ import gc
++ import multiprocessing
++ import os
++ import signal
+++import sys
++ from tempfile import _TemporaryFileWrapper, NamedTemporaryFile
++ from typing import Dict, List, Tuple
 +
-       ];
- 
-       dontBuild = true;
-@@ -399,7 +418,7 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
-     description = "Language and compiler for writing highly efficient custom Deep-Learning primitives";
-     homepage = "https://github.com/triton-lang/triton";
-     changelog = "https://github.com/triton-lang/triton/releases/tag/${finalAttrs.src.tag}";
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       GaetanLepage
++@@ -67,7 +68,13 @@ class SafeMpContext(multiprocessing.context.BaseContext):
++
++
++ def init_process_group(init_method: str, rank: int, world_size: int):
++-    torch._C._set_print_stack_traces_on_fatal_signal(True)
+++    if (
+++        sys.platform != "win32"
+++        and sys.platform != "darwin"
+++        and hasattr(torch._C, "_set_print_stack_traces_on_fatal_signal")
+++    ):
+++        # Windows and macOS do not support these signal handlers.
+++        torch._C._set_print_stack_traces_on_fatal_signal(True)
++
++     if torch.cuda.device_count() >= world_size:
++         backend = "nccl"
