@@ -1,43 +1,15 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "AngelPone" <AngelPone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] ocamlPackages.oui: 0-unstable-2025-10-08 -> 0-unstable-2025-11-20
-Date: Sun, 26 Apr 2026 11:48:08 +0000
-Message-ID: <513678.patch.a86776182273@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] [Backport release-25.11] opam: 2.4.1 -> 2.5.0 (#510571)
+Date: Sun, 26 Apr 2026 11:48:09 +0000
+Message-ID: <513678.patch.ed47d86aeb3f@nixpkgs.nixlore.dev>
 In-Reply-To: <513678@nixpkgs.nixlore.dev>
 References: <513678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/a86776182273ac0f82dd13d2f84f9145757dcd1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/ed47d86aeb3fa21f9162dff3e6424ad763fac2b4
 X-GitHub-Login: AngelPone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ee68d7c6eeae34c4bb8d757050d9c63d0ec921bd)
----
- pkgs/development/ocaml-modules/oui/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/oui/default.nix b/pkgs/development/ocaml-modules/oui/default.nix
-index 98c9d2e12c73..61515bc7968d 100644
---- a/pkgs/development/ocaml-modules/oui/default.nix
-+++ b/pkgs/development/ocaml-modules/oui/default.nix
-@@ -15,15 +15,15 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "oui";
--  version = "0-unstable-2025-10-08";
-+  version = "0-unstable-2025-12-02";
- 
--  minimalOCamlVersion = "4.10";
-+  minimalOCamlVersion = "4.13";
- 
-   src = fetchFromGitHub {
-     owner = "OCamlPro";
-     repo = "ocaml-universal-installer";
--    rev = "2fe2e33c3f8e1744fdd4dab04458043451bf9f62";
--    hash = "sha256-ALQIQ3Ab1Gs2xST9OwsO5IxixzgKlUg7uHZvfHMbv7Q=";
-+    rev = "202dae889c4850674f7b40ca8d541f98afa2ba0f";
-+    hash = "sha256-pwvp6bJF18NzKh/JSet05VHoJNZ7FKr0Hsi/RJ/TK4U=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit ed47d86aeb3fa21f9162dff3e6424ad763fac2b4 is a merge and has no patch of its own.]
