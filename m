@@ -1,32 +1,17 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] protobuf_35: Add back fix-upb-packed-enum-be.patch
-Date: Sun, 26 Apr 2026 21:47:07 +0000
-Message-ID: <513793.patch.654698b382a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protobuf*: Fix tests on big-endian again
+Date: Sun, 26 Apr 2026 21:52:08 +0000
+Message-ID: <513793.r4177509670@nixpkgs.nixlore.dev>
 In-Reply-To: <513793@nixpkgs.nixlore.dev>
 References: <513793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513793/commits/654698b382a3785d381d3678a41ee098a1822072
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513793#pullrequestreview-4177509670
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch isn't in 35.x, still needed there.
----
- pkgs/development/libraries/protobuf/generic.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
-index 3dbf28e70bea..47149383a4e5 100644
---- a/pkgs/development/libraries/protobuf/generic.nix
-+++ b/pkgs/development/libraries/protobuf/generic.nix
-@@ -73,6 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
-         url = "https://github.com/protocolbuffers/protobuf/commit/8282f0f8ecf8b847e5964a308e041ba3b049811c.patch";
-         hash = "sha256-4c/yLuAd29Cxrz6I9F2Lj02lW2bazIcGb+86uxZY7qA=";
-       })
-+    ]
-+    ++ lib.optionals ((lib.versionAtLeast version "33") && (lib.versionOlder version "36")) [
-       # Fix packed enum decoding on big-endian platforms
-       # https://github.com/protocolbuffers/protobuf/pull/25683
-       ./fix-upb-packed-enum-be.patch
+The PR's base branch is set to `master`, but this PR causes 4997 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
