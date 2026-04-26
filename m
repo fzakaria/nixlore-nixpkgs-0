@@ -1,27 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.unsloth: fix on darwin aarch64
-Date: Sun, 26 Apr 2026 18:48:41 +0000
-Message-ID: <513735.rc3143964213@nixpkgs.nixlore.dev>
-In-Reply-To: <513735.patch.6348e94298c2@nixpkgs.nixlore.dev>
-References: <513735@nixpkgs.nixlore.dev> <513735.patch.6348e94298c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchPnpmDeps: don't fail on empty lockfile
+Date: Sun, 26 Apr 2026 18:48:43 +0000
+Message-ID: <513736.c4322740208@nixpkgs.nixlore.dev>
+In-Reply-To: <513736@nixpkgs.nixlore.dev>
+References: <513736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513735#discussion_r3143964213
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513736#issuecomment-4322740208
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
-> @@ -55,6 +55,12 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
->    postPatch = ''
->      touch xformers/components/__init__.py
->      touch xformers/components/attention/__init__.py
-> +
-> +    # https://github.com/facebookresearch/xformers/issues/1394
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-```suggestion
-  ''
-  # https://github.com/facebookresearch/xformers/issues/1394
-  + ''
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-513736-to-release-25.11 origin/release-25.11
+cd .worktree/backport-513736-to-release-25.11
+git switch --create backport-513736-to-release-25.11
+git cherry-pick -x 37955437a78e6effe93022d70a131ff88e92a08e
 ```
