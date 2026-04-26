@@ -1,19 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wpa_supplicant: add extraConfigFiles to BindReadOnlyPaths
-Date: Sun, 26 Apr 2026 17:27:54 +0000
-Message-ID: <513435.r4177215389@nixpkgs.nixlore.dev>
-In-Reply-To: <513435@nixpkgs.nixlore.dev>
-References: <513435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homer: 26.4.1 -> 26.4.2
+Date: Sun, 26 Apr 2026 17:33:36 +0000
+Message-ID: <513489.r4177220518@nixpkgs.nixlore.dev>
+In-Reply-To: <513489@nixpkgs.nixlore.dev>
+References: <513489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513435#pullrequestreview-4177215389
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513489#pullrequestreview-4177220518
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good, thank you!
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
