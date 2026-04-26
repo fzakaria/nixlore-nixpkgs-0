@@ -1,29 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro: 0.11.131 -> 0.11.133
-Date: Sun, 26 Apr 2026 09:17:45 +0000
-Message-ID: <513454.c4321705500@nixpkgs.nixlore.dev>
-In-Reply-To: <513454@nixpkgs.nixlore.dev>
-References: <513454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: remove xcbuild build time dependency, part 2
+Date: Sun, 26 Apr 2026 09:21:08 +0000
+Message-ID: <513342.rc3143266954@nixpkgs.nixlore.dev>
+In-Reply-To: <513342.patch.c7f9da02abdc@nixpkgs.nixlore.dev>
+References: <513342@nixpkgs.nixlore.dev> <513342.patch.c7f9da02abdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513454#issuecomment-4321705500
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513342#discussion_r3143266954
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Vuks69 wants to merge this PR.
+> diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
+> @@ -72,6 +72,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      '';
+>    };
+>  
+> +  postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin) ''
+> +    substituteInPlace CMake/DolphinInjectVersionInfo.cmake \
+> +      --replace-fail "/usr/libexec/PlistBuddy" "${lib.getExe' re-plistbuddy "PListBuddy"}"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Vuks69 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Vuks69 is a maintainer of all touched packages on the master branch.
+OK it is not clear to me this is a build time dependency, but I trust you on that. In principle, it is possible to perform a correct substitution for a build time dependency like this, but you should use the `buildPackages.re-plistbuddy` attribute, and not the plain `re-plistbuddy`, as the latter defaults to the hostPlatform's `re-plistbuddy`. I'd personally keep it implicit and maybe even use:
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
+--replace-fail "/usr/libexec/" ""
+```
+
+Or at least:
+
+```
+--replace-fail "/usr/libexec/PlistBuddy" "PListBuddy"
+```
+
+(I noticed there's a `List` v.s `list` mismatch between Nixpkgs' `PListBuddy` executable and their expected command name?)
