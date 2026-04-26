@@ -1,19 +1,17 @@
-From: "djmaxus" <djmaxus@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-desktop: marked supported on Darwin but dependency isn't
-Date: Sun, 26 Apr 2026 18:41:21 +0000
-Message-ID: <513758.c4322725085@nixpkgs.nixlore.dev>
-In-Reply-To: <513758@nixpkgs.nixlore.dev>
-References: <513758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchPnpmDeps: don't fail on empty lockfile
+Date: Sun, 26 Apr 2026 18:42:32 +0000
+Message-ID: <513736.r4177285866@nixpkgs.nixlore.dev>
+In-Reply-To: <513736@nixpkgs.nixlore.dev>
+References: <513736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513758#issuecomment-4322725085
-X-GitHub-Login: djmaxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513736#pullrequestreview-4177285866
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Little clarification: I tried to add this package via standalone Home Manager, not via `nix-darwin` as such:
+Approved.
 
-```nix
-home.packages = [ pkgs.github-desktop ];
-```
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
