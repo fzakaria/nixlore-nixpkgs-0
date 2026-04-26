@@ -1,27 +1,30 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: fix btctl noninteractive regression
-Date: Sun, 26 Apr 2026 03:23:59 +0000
-Message-ID: <513361.rc3142922514@nixpkgs.nixlore.dev>
-In-Reply-To: <513361.rc3142906013@nixpkgs.nixlore.dev>
-References: <513361@nixpkgs.nixlore.dev> <513361.rc3142906013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-cli: 0.4.23 -> 0.4.24
+Date: Sun, 26 Apr 2026 03:25:19 +0000
+Message-ID: <513407.c4321166133@nixpkgs.nixlore.dev>
+In-Reply-To: <513407@nixpkgs.nixlore.dev>
+References: <513407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513361#discussion_r3142922514
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513407#issuecomment-4321166133
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/bluez/package.nix b/pkgs/by-name/bl/bluez/package.nix
-> @@ -32,10 +32,17 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      hash = "sha256-IW7P/o4nrIrh8807diCNzEVijRzgQfdMPNRF86oUPSg=";
-> +    })
-> +    # https://github.com/bluez/bluez/issues/1896
-> +    # Remove in the next release
-> +    (fetchpatch2 {
-> +      name = "fix-btctl-noninteractive-regression";
-> +      url = "https://git.kernel.org/pub/scm/bluetooth/bluez.git/patch/?id=b33e923b55e4d0e9d78a83cfcb541fd1f687ef54";
-> +      hash = "sha256-fF57c3bbsO2cbDN/v7gMToW7ZlDRQ/SlRsk1rWhPC7g=";
+## `nixpkgs-review` result
 
-I can get to this hash using `nix hash convert sha256:$(nix-prefetch-url 'https://git.kernel.org/pub/scm/bluetooth/bluez.git/patch/?id=b33e923b55e4d0e9d78a83cfcb541fd1f687ef54')` but fetchpatch2 is doing something? different.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513407`
+Commit: `2f5562f43d6b33730b4c25f63c099dacef15018a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-cli.dist
