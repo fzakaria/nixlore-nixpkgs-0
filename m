@@ -1,62 +1,56 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.filelock: 3.20.3 -> 3.29.0
-Date: Sun, 26 Apr 2026 18:03:25 +0000
-Message-ID: <513754.patch.a3c08d1a524b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.virtualenv: 20.36.1 -> 21.2.4
+Date: Sun, 26 Apr 2026 18:03:26 +0000
+Message-ID: <513754.patch.f1f6ff1f19c1@nixpkgs.nixlore.dev>
 In-Reply-To: <513754@nixpkgs.nixlore.dev>
 References: <513754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513754/commits/a3c08d1a524b0d43c00fb5093b89604aa71ae28d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513754/commits/f1f6ff1f19c10122c5c0b483625d21b5fb6b4a7d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tox-dev/filelock/compare/3.20.3...3.29.0
+Diff: https://github.com/pypa/virtualenv/compare/20.36.1...21.2.4
 
-Changelog: https://github.com/tox-dev/py-filelock/releases/tag/3.29.0
+Changelog: https://github.com/pypa/virtualenv/blob/21.2.4/docs/changelog.rst
 ---
- .../python-modules/filelock/default.nix            | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/virtualenv/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/filelock/default.nix b/pkgs/development/python-modules/filelock/default.nix
-index 54fc63da2f08..1ef40a71fc1f 100644
---- a/pkgs/development/python-modules/filelock/default.nix
-+++ b/pkgs/development/python-modules/filelock/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   hatch-vcs,
-   hatchling,
-   pytest-asyncio,
-@@ -12,12 +12,14 @@
+diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
+index a51ae2bbd75e..dbdb04131e0d 100644
+--- a/pkgs/development/python-modules/virtualenv/default.nix
++++ b/pkgs/development/python-modules/virtualenv/default.nix
+@@ -12,19 +12,20 @@
+   pytest-freezer,
+   pytest-mock,
+   pytestCheckHook,
++  python-discovery,
+   time-machine,
+ }:
  
  buildPythonPackage rec {
-   pname = "filelock";
--  version = "3.20.3";
-+  version = "3.29.0";
+   pname = "virtualenv";
+-  version = "20.36.1";
++  version = "21.2.4";
    pyproject = true;
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-GMV+6RXH7GHP8Oz38Phpk2x8MBkbsM9AbxNBd40INOE=";
-+  src = fetchFromGitHub {
-+    owner = "tox-dev";
-+    repo = "filelock";
-+    tag = version;
-+    hash = "sha256-efBEyjuCcLkHsfpG61eKN6ALk4QW4UMdNmD56rSgFLc=";
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = "virtualenv";
+     tag = version;
+-    hash = "sha256-8fiC7+9FzQnmoI+N4cA5kKBLH9tpU7LXZ7pVj8Bz8Wc=";
++    hash = "sha256-3Ed2h5zzjpm+D1fQW2urWYcO/6sFGuZtueQxUnIu3MY=";
    };
  
    build-system = [
-@@ -43,7 +45,7 @@ buildPythonPackage rec {
-     changelog = "https://github.com/tox-dev/py-filelock/releases/tag/${version}";
-     description = "Platform independent file lock for Python";
-     homepage = "https://github.com/benediktschmitt/py-filelock";
--    license = lib.licenses.unlicense;
-+    license = lib.licenses.mit;
-     maintainers = [ ];
-   };
- }
+@@ -36,6 +37,7 @@ buildPythonPackage rec {
+     distlib
+     filelock
+     platformdirs
++    python-discovery
+   ];
+ 
+   nativeCheckInputs = [
