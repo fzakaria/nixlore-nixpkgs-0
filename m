@@ -1,95 +1,29 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.11] wasm-pack: 0.13.1 -> 0.14.0, adopt
-Date: Sun, 26 Apr 2026 16:10:27 +0000
-Message-ID: <513703.c4322444438@nixpkgs.nixlore.dev>
-In-Reply-To: <513703@nixpkgs.nixlore.dev>
-References: <513703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.2.653 -> 4.2.770
+Date: Sun, 26 Apr 2026 16:11:11 +0000
+Message-ID: <513688.c4322445832@nixpkgs.nixlore.dev>
+In-Reply-To: <513688@nixpkgs.nixlore.dev>
+References: <513688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513703#issuecomment-4322444438
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513688#issuecomment-4322445832
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@zh4ngx wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: zh4ngx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: zh4ngx is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 513703`
-Commit: [`75c1c7f237e3f266c8ecc6c1b82d519b6493eed1`](https://github.com/NixOS/nixpkgs/commit/75c1c7f237e3f266c8ecc6c1b82d519b6493eed1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/75c1c7f237e3f266c8ecc6c1b82d519b6493eed1..pull/513703/head))
-Merge: [`a54e6414c1bb03d7c510fd04fdbbdafb7453427d`](https://github.com/NixOS/nixpkgs/commit/a54e6414c1bb03d7c510fd04fdbbdafb7453427d)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/24958672358
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- ente-desktop
-- ente-web
-- fluffychat-web
-- fluffychat-web.pubcache
-- lldap
-- lldap-cli
-- pagefind
-- perseus-cli
-- teleport (teleport_18)
-- teleport.client (teleport_18.client)
-- teleport_17
-- teleport_17.client
-- tpsecore
-- wasm-pack
-- yaak
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- ente-desktop
-- ente-web
-- fluffychat-web
-- fluffychat-web.pubcache
-- lldap
-- lldap-cli
-- pagefind
-- perseus-cli
-- teleport (teleport_18)
-- teleport.client (teleport_18.client)
-- teleport_17
-- teleport_17.client
-- tpsecore
-- wasm-pack
-- yaak
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 9 packages built:
-
-- ente-web
-- pagefind
-- perseus-cli
-- teleport (teleport_18)
-- teleport.client (teleport_18.client)
-- teleport_17
-- teleport_17.client
-- wasm-pack
-- yaak
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 9 packages built:
-
-- ente-web
-- pagefind
-- perseus-cli
-- teleport (teleport_18)
-- teleport.client (teleport_18.client)
-- teleport_17
-- teleport_17.client
-- wasm-pack
-- yaak
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
