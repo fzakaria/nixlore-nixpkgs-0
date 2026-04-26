@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wasm-pack: 0.13.1 -> 0.14.0, adopt
-Date: Sun, 26 Apr 2026 13:47:45 +0000
-Message-ID: <511209.merged.1777211265@nixpkgs.nixlore.dev>
+Date: Sun, 26 Apr 2026 14:00:47 +0000
+Message-ID: <511209.c4322191917@nixpkgs.nixlore.dev>
 In-Reply-To: <511209@nixpkgs.nixlore.dev>
 References: <511209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511209
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511209#issuecomment-4322191917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc82ff2aa265fd63a9fdec59fb5fe97c88750e22.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-511209-to-release-25.11 origin/release-25.11
+cd .worktree/backport-511209-to-release-25.11
+git switch --create backport-511209-to-release-25.11
+git cherry-pick -x aaa114d63786bbaebfa8e8f0ab303155cc7b24ac 61eb775af1a1db29025dcdc14584713fdff9c0c0
+```
