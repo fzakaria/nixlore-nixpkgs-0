@@ -1,35 +1,17 @@
-From: "Gerg-L" <GregLeyda@proton.me>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/x-windows: remove outdated comment about modesetting
-Date: Sun, 26 Apr 2026 18:54:52 +0000
-Message-ID: <513762.patch.6607b9bf9b98@nixpkgs.nixlore.dev>
-In-Reply-To: <513762@nixpkgs.nixlore.dev>
-References: <513762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cef-binary: 142.0.10 -> 147.0.10
+Date: Sun, 26 Apr 2026 18:55:44 +0000
+Message-ID: <513755.c4322754926@nixpkgs.nixlore.dev>
+In-Reply-To: <513755@nixpkgs.nixlore.dev>
+References: <513755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513762/commits/6607b9bf9b98a6fcdc10b48b33e4adb652a42237
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513755#issuecomment-4322754926
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/configuration/x-windows.chapter.md | 6 ------
- 1 file changed, 6 deletions(-)
+A few other packages based on CEF currently pin CEF, and therefore Chromium, to ancient versions because they haven't been updated in a long time. Imo we should work towards removing pins of security-critical components like Chromium where possible. In fact, I was explicitly discouraged from pinning CEF in a [previous PR](https://github.com/NixOS/nixpkgs/pull/468728#discussion_r2793392476). I also expected issues when unpinning CEF in that PR, but that was unwarranted, minus a minor patch I had to vendor.
 
-diff --git a/nixos/doc/manual/configuration/x-windows.chapter.md b/nixos/doc/manual/configuration/x-windows.chapter.md
-index ab0f50166333..8986bcdf3096 100644
---- a/nixos/doc/manual/configuration/x-windows.chapter.md
-+++ b/nixos/doc/manual/configuration/x-windows.chapter.md
-@@ -179,12 +179,6 @@ to set one. The recommended configuration for modern systems is:
- ```nix
- { services.xserver.videoDrivers = [ "modesetting" ]; }
- ```
--::: {.note}
--The `modesetting` driver doesn't currently provide a `TearFree` option (this
--will become available in an upcoming X.org release), So, without using a
--compositor (for example, see [](#opt-services.picom.enable)) you will
--experience screen tearing.
--:::
- 
- If you experience screen tearing no matter what, this configuration was
- reported to resolve the issue:
+I'm not a CEF expert, but looking at upstream cef-rs, the compatibility guarantees between cef-rs and CEF don't seem to be documented, so maybe it's worth a try? Of course I'm not sure how much work this would be for graphite, specifically. Just wanted to get your opinion on this before I sink too much time into this, maybe you've seen this issue before.
