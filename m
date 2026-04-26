@@ -1,10 +1,12 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ifstate: 2.2.5 -> 2.2.6
-Date: Sun, 26 Apr 2026 10:52:16 +0000
-Message-ID: <513667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ifstate: 2.2.5 -> 2.2.6
+Date: Sun, 26 Apr 2026 10:52:17 +0000
+Message-ID: <513667.patch.123af3f15123@nixpkgs.nixlore.dev>
+In-Reply-To: <513667@nixpkgs.nixlore.dev>
+References: <513667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513667/commits/123af3f15123ca42b6371f12103ee850dbe4b207
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,26 @@ Content-Transfer-Encoding: 8bit
 Diff: https://codeberg.org/routerkit/ifstate/compare/2.2.5...2.2.6
 
 Changelog: https://codeberg.org/liske/ifstate/src/tag/2.2.6/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513667
-base-commit: 521c09a80b662b02d549894e9e2fac6f09a2cbef
+ pkgs/by-name/if/ifstate/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/if/ifstate/package.nix b/pkgs/by-name/if/ifstate/package.nix
+index ff3e3042b26c..a1d813320f36 100644
+--- a/pkgs/by-name/if/ifstate/package.nix
++++ b/pkgs/by-name/if/ifstate/package.nix
+@@ -13,12 +13,12 @@
+ }:
+ 
+ let
+-  version = "2.2.5";
++  version = "2.2.6";
+   src = fetchFromCodeberg {
+     owner = "routerkit";
+     repo = "ifstate";
+     tag = version;
+-    hash = "sha256-KdOlKjs/Zv8TsCiMpA87gb7KKpl4Ohg512yiuNHcV9o=";
++    hash = "sha256-23WFKJUFYw+BZFzHXR5Vjx7Dd33CXua2u+GZV/b1K9E=";
+   };
+   docs = stdenv.mkDerivation {
+     pname = "ifstate-docs";
