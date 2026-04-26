@@ -1,23 +1,15 @@
-From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.unsloth: fix on darwin aarch64
-Date: Sun, 26 Apr 2026 19:54:15 +0000
-Message-ID: <513735.rc3144069952@nixpkgs.nixlore.dev>
-In-Reply-To: <513735.rc3143964213@nixpkgs.nixlore.dev>
-References: <513735@nixpkgs.nixlore.dev> <513735.rc3143964213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-gnome: 49.0 -> 50.0; gsettings-desktop-schemas: 49.1 -> 50.1
+Date: Sun, 26 Apr 2026 19:56:01 +0000
+Message-ID: <513727.c4322872461@nixpkgs.nixlore.dev>
+In-Reply-To: <513727@nixpkgs.nixlore.dev>
+References: <513727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513735#discussion_r3144069952
-X-GitHub-Login: dzmitry-lahoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513727#issuecomment-4322872461
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
-> @@ -55,6 +55,12 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
->    postPatch = ''
->      touch xformers/components/__init__.py
->      touch xformers/components/attention/__init__.py
-> +
-> +    # https://github.com/facebookresearch/xformers/issues/1394
-
-referencing my fork in PR to nixpkgs is not secure
+Hi there, we usually bump GNOME apps together when there is a major update (this time done in #501286), to avoid regressions.
