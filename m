@@ -1,65 +1,80 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] qt5.qtwebkit: drop
-Date: Sun, 26 Apr 2026 19:19:37 +0000
-Message-ID: <513769@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] qgis-ltr: drop withWebKit toggle
+Date: Sun, 26 Apr 2026 19:19:38 +0000
+Message-ID: <513769.patch.4dea84b5e680@nixpkgs.nixlore.dev>
+In-Reply-To: <513769@nixpkgs.nixlore.dev>
+References: <513769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513769/commits/4dea84b5e680b5858fe5428bd61b04388f858d8c
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- qgis-ltr: dropped withWebkit toggle
-- mythtv: dropped withWebkit toggle
-- nixnote2: dropped as unmaintained upstream
-- fontmatrix: dropped as archived upstream
-- quiterss: dropped as unmaintained upstream
-- cb2bib: dropped as no path off qtwebkit
-- apmplanner2: dropped as no path off qtwebkit
-- smtube: dropped as unmaintained upstream
-- goldendict: dropped as unmaintained in favor of goldendict-ng
-- openmodelica: dropped as unmaintained in nixpkgs
-  - Has had various attempts at bumping to a version that would support Qt6 + QtWebEngine but they haven't been reviewed/merged and it's complicated. Present state is effectively unmaintained and very out of date.
-
-Related:
-
-- #339510
-- #503463
-- #303609
-- #268371
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513769
-base-commit: ea3223afab7323e1448357780456fd2d559b1c6e
+ pkgs/applications/gis/qgis/ltr.nix           | 3 +--
+ pkgs/applications/gis/qgis/unwrapped-ltr.nix | 7 +++----
+ 2 files changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/gis/qgis/ltr.nix b/pkgs/applications/gis/qgis/ltr.nix
+index 7e8ce827e874..c94a12dfb25b 100644
+--- a/pkgs/applications/gis/qgis/ltr.nix
++++ b/pkgs/applications/gis/qgis/ltr.nix
+@@ -12,11 +12,10 @@
+   # unwrapped package parameters
+   withGrass ? false,
+   withServer ? false,
+-  withWebKit ? false,
+ }:
+ let
+   qgis-ltr-unwrapped = libsForQt5.callPackage ./unwrapped-ltr.nix {
+-    inherit withGrass withServer withWebKit;
++    inherit withGrass withServer;
+   };
+ in
+ 
+diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+index 27c94bef4440..77e6837da3a3 100644
+--- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
++++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+@@ -11,7 +11,6 @@
+ 
+   withGrass,
+   withServer,
+-  withWebKit,
+ 
+   darwin,
+   libtasn1,
+@@ -45,7 +44,6 @@
+   qtsensors,
+   qtserialport,
+   qtsvg,
+-  qtwebkit,
+   qtxmlpatterns,
+   qwt,
+   sqlite,
+@@ -150,7 +148,6 @@ mkDerivation rec {
+     zstd
+   ]
+   ++ lib.optional withGrass grass
+-  ++ lib.optional withWebKit qtwebkit
+   ++ lib.optional stdenv.hostPlatform.isDarwin libtasn1
+   ++ pythonBuildInputs;
+ 
+@@ -180,12 +177,14 @@ mkDerivation rec {
+ 
+     # See https://github.com/libspatialindex/libspatialindex/issues/276
+     "-DWITH_INTERNAL_SPATIALINDEX=True"
++
++    # Unmaintained & not in nixpkgs
++    "-DWITH_QTWEBKIT=OFF"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     "-DQGIS_MACAPP_BUNDLE=0" # Don't copy Qt into bundle; we fix paths in postFixup
+     "-DSQLITE3_INCLUDE_DIR=${sqlite.dev}/include" # FindSqlite3.cmake incorrectly assumes framework
+   ]
+-  ++ lib.optional (!withWebKit) "-DWITH_QTWEBKIT=OFF"
+   ++ lib.optional withServer [
+     "-DWITH_SERVER=True"
+     "-DQGIS_CGIBIN_SUBDIR=${placeholder "out"}/lib/cgi-bin"
