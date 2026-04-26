@@ -1,46 +1,27 @@
-From: "nicknb" <nicknb@posteo.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gurk-rs: 0.9.1 -> 0.9.3
-Date: Sun, 26 Apr 2026 13:48:19 +0000
-Message-ID: <513701.patch.04c94fd20625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gurk-rs: 0.9.1 -> 0.9.3
+Date: Sun, 26 Apr 2026 13:53:23 +0000
+Message-ID: <513701.c4322178115@nixpkgs.nixlore.dev>
 In-Reply-To: <513701@nixpkgs.nixlore.dev>
 References: <513701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513701/commits/04c94fd20625ee0a0f3d5eaea8382594227f91d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513701#issuecomment-4322178115
 X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/gurk-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gu/gurk-rs/package.nix b/pkgs/by-name/gu/gurk-rs/package.nix
-index 4449ee7fcfef..7b5aa0889746 100644
---- a/pkgs/by-name/gu/gurk-rs/package.nix
-+++ b/pkgs/by-name/gu/gurk-rs/package.nix
-@@ -14,20 +14,20 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gurk-rs";
--  version = "0.9.1";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "boxdot";
-     repo = "gurk-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qgAQsQKAOPJrDgqwY6cwP0EruByhsQnQAQsmGZ1C5P4=";
-+    hash = "sha256-tIR2HJAqpWewsQeD5kYriPCsGJci++LYDbmazqoQ/L0=";
-   };
- 
-   postPatch = ''
-     rm .cargo/config.toml
-   '';
- 
--  cargoHash = "sha256-O5R93pVG8mCrmuhebJ6Csn5CqdlFIIo00GEIT1QARbs=";
-+  cargoHash = "sha256-gmuQxqDsO4mqLYsv9ahVAfxRu7IJAG47jFNRksC/kfI=";
- 
-   nativeBuildInputs = [
-     protobuf
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513701`
+Commit: `3a1b129c47f7d422b7e8ea785b4da07f5bd5fe54`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gurk-rs
