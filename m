@@ -1,42 +1,17 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keyscope: 1.4.0 -> 1.4.2
-Date: Sun, 26 Apr 2026 19:07:08 +0000
-Message-ID: <513767.patch.f2b6601479f3@nixpkgs.nixlore.dev>
-In-Reply-To: <513767@nixpkgs.nixlore.dev>
-References: <513767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cef-binary: 142.0.10 -> 147.0.10
+Date: Sun, 26 Apr 2026 19:11:43 +0000
+Message-ID: <513755.c4322792317@nixpkgs.nixlore.dev>
+In-Reply-To: <513755@nixpkgs.nixlore.dev>
+References: <513755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513767/commits/f2b6601479f301d69bd79f76d5ac37985832a0f9
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513755#issuecomment-4322792317
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keyscope/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I completely get that, the problem is the setup we are running with Graphite, OSR with GPU acceleration etc. is relatively flaky while chromium is refactoring Linux rendering backends (I'm not a chromium expert but that's what my research while trying to update Graphites cef version suggests), 143-146 had issues that made them not useable for us. 
 
-diff --git a/pkgs/by-name/ke/keyscope/package.nix b/pkgs/by-name/ke/keyscope/package.nix
-index 7ad7b8bb246b..1c8d0d0e060c 100644
---- a/pkgs/by-name/ke/keyscope/package.nix
-+++ b/pkgs/by-name/ke/keyscope/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "keyscope";
--  version = "1.4.0";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "spectralops";
-     repo = "keyscope";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2DhKiQixhTCQD/SYIQa+o1kzEsslu6wAReuWr0rTrH8=";
-+    hash = "sha256-PjuBRxW42DIOyHPqs5sOFBUrPPzVVoYAeKtyIWfA+28=";
-   };
- 
--  cargoHash = "sha256-f4r0zZTkVDfycrGqRCaBQrncpAm0NP6XYkj3w7fzQeY=";
-+  cargoHash = "sha256-Oi/F89uRuwqWTa7E/PDVdj/VAnYYeG0BSs+pM41AXCU=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+And yes version incompatibility across cef versions is not that bad anymore, but still has some issues that are likely to break stuff in graphite unexpectedly.
