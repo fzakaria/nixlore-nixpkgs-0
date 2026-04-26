@@ -1,13 +1,13 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/acme: improve webroot handling
-Date: Sun, 26 Apr 2026 13:19:31 +0000
-Message-ID: <510615.rc3143534769@nixpkgs.nixlore.dev>
+Date: Sun, 26 Apr 2026 13:44:38 +0000
+Message-ID: <510615.rc3143567598@nixpkgs.nixlore.dev>
 In-Reply-To: <510615.rc3141880122@nixpkgs.nixlore.dev>
 References: <510615@nixpkgs.nixlore.dev> <510615.rc3141880122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510615#discussion_r3143534769
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510615#discussion_r3143567598
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +              inherit user;
 > +              group = "acme";
 
-The problem is that that means that nginx can't serve the challenge, because it has no read access to the directory, and the only way I could give it that access with the current setup is to make the cert's group nginx, which isn't appropriate.
+The right solution would still be group-based.
 
->Also, changing the ownership of all the directories preceding .well-known/acme-challenge would likely have undesirable consequences for some users.
+- Add the nginx user to the acme group, or create a new group if you are concerned about access to other certs.
+- Set the cert's group to the chosen group
 
-This doesn't change the ownership of any parents of the acme webroot, only of the webroot itself, .well-known, and acme-challenge.
+This will get you r/w for both acme and the nginx user.
+
+Another option that would be a considerably simpler change would be to set the acme-challenge directory to world-readable. I don't see any security concerns with that.
