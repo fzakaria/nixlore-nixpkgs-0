@@ -1,57 +1,29 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv.mkDerivation: small performance wins
-Date: Sun, 26 Apr 2026 20:55:07 +0000
-Message-ID: <513729.rc3144152322@nixpkgs.nixlore.dev>
-In-Reply-To: <513729.rc3144067737@nixpkgs.nixlore.dev>
-References: <513729@nixpkgs.nixlore.dev> <513729.rc3144067737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: fix on darwin aarch64
+Date: Sun, 26 Apr 2026 20:55:44 +0000
+Message-ID: <513735.rc3144153178@nixpkgs.nixlore.dev>
+In-Reply-To: <513735.rc3143964213@nixpkgs.nixlore.dev>
+References: <513735@nixpkgs.nixlore.dev> <513735.rc3143964213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513729#discussion_r3144152322
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513735#discussion_r3144153178
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -589,19 +596,19 @@ let
-> [...]
-> -          buildInputs = elemAt (elemAt dependencies 1) 1;
-> -          depsTargetTarget = head (elemAt dependencies 2);
-> +          depsBuildBuild = head buildDependencies;
-> +          nativeBuildInputs = elemAt buildDependencies 1;
-> +          depsBuildTarget = elemAt buildDependencies 2;
-> +          depsHostHost = head hostDependencies;
-> +          buildInputs = elemAt hostDependencies 1;
-> +          depsTargetTarget = head targetDependencies;
+> diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
+> @@ -55,6 +55,12 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+>    postPatch = ''
+>      touch xformers/components/__init__.py
+>      touch xformers/components/attention/__init__.py
+> +
+> +    # https://github.com/facebookresearch/xformers/issues/1394
 
-I wasn't sure on this (lots of extra variables), but the stats agree with you:
-```nix
-{
-  "attrset": {
-    "lookups": -30,
-    "merges": 0,
-    "mergeCopies": 0
-  },
-  "list": {
-    "concats": 0
-  },
-  "parser": {
-    "expressions": -35
-  },
-  "memory": {
-    "envs": 65880,
-    "list": -94624,
-    "sets": 0,
-    "symbols": 132,
-    "values": -321488,
-    "total": -350100
-  },
-  "speed": {
-    "primops": -11818,
-    "functionCalls": 0,
-    "thunksMade": -20093,
-    "thunksAvoided": -1232
-  }
-}
-```
-Darwin users also get only a single `concatLists`.
+What do you mean?
+Usually what we do is:
+- Submit a PR upstream
+- Reference the commit (yes, on your fork, but through the commit hash) using `fetchpatch`
+
+Everything is known at review time, and there's no way for you to change it without going through another nixpkgs PR.
+Nothing is unsafe about that (as long as you don't use the mutable PR link).
