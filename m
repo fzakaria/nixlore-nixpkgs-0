@@ -1,15 +1,44 @@
-From: "AngelPone" <AngelPone@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_085/100]_[Backport_release-25.11]_miracle-wm:_Point_meta?= =?utf-8?q?.homepage_to_the_actua=E2=80=A6?=
-Date: Sun, 26 Apr 2026 11:48:36 +0000
-Message-ID: <513678.patch.6d5dbbcbe04c@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] lix-diff: 1.4.1 -> 1.5.0
+Date: Sun, 26 Apr 2026 11:48:37 +0000
+Message-ID: <513678.patch.0f7fd9bc68ed@nixpkgs.nixlore.dev>
 In-Reply-To: <513678@nixpkgs.nixlore.dev>
 References: <513678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/6d5dbbcbe04cd526475f5eecacb6db533d6eb87e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/0f7fd9bc68ed4965f937f3690b60704361818ea3
 X-GitHub-Login: AngelPone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6d5dbbcbe04cd526475f5eecacb6db533d6eb87e is a merge and has no patch of its own.]
+Diff: https://github.com/tgirlcloud/lix-diff/compare/v1.4.1...v1.5.0
+(cherry picked from commit f37c0d1d23d2fc53d7e1127f0eb92eaaaf54bf6f)
+---
+ pkgs/by-name/li/lix-diff/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/lix-diff/package.nix b/pkgs/by-name/li/lix-diff/package.nix
+index 215b952f39ac..19ad58b5f7a1 100644
+--- a/pkgs/by-name/li/lix-diff/package.nix
++++ b/pkgs/by-name/li/lix-diff/package.nix
+@@ -6,16 +6,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lix-diff";
+-  version = "1.4.1";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tgirlcloud";
+     repo = "lix-diff";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-aLmCS+Q6B/DU6DZ0U/FfCOovwZTSTAG5vrCGHZ1Xsrk=";
++    hash = "sha256-x2Ec3Pm80IvTzl3gw0mwWRbW1nLZ2V70KegahSDNwH0=";
+   };
+ 
+-  cargoHash = "sha256-g50St9tX2IYaPmnjSE8AeSKqUF5Ou87Y5F0zVBK3Xxo=";
++  cargoHash = "sha256-1HjmS5wvlX4gGf6AZQnN+37Y3Nf8HVSOHWG2kZCVg1Y=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
