@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bestlem" <bestlem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plotpy: 2.8.4 -> 2.9.0
-Date: Sun, 26 Apr 2026 07:14:40 +0000
-Message-ID: <513140.merged.1777187680@nixpkgs.nixlore.dev>
-In-Reply-To: <513140@nixpkgs.nixlore.dev>
-References: <513140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direnv: disable checks on darwin
+Date: Sun, 26 Apr 2026 07:51:39 +0000
+Message-ID: <513081.c4321565621@nixpkgs.nixlore.dev>
+In-Reply-To: <513081@nixpkgs.nixlore.dev>
+References: <513081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513140
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513081#issuecomment-4321565621
+X-GitHub-Login: bestlem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52e763db75b9932598915acbd74117ee124e177b.
+> > I don’t like disabling checks on Darwin because of #208951.
+> 
+> If the result is an unusable binary that dies, I agree this doesn't make sense to push through. It's one thing if a test is flakey or not representative of real behavior, if the test hanging causing the build to fail is actually proving a regression that breaks the package... why would we hide that?
+
+An issue here is that a broken (in that it will not build as tests fail) version of direnv is now already in nixpkgs-unstable thus the regression has occured already.
