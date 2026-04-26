@@ -1,15 +1,15 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tailscale: harden using suggested hardening options
-Date: Sun, 26 Apr 2026 16:00:22 +0000
-Message-ID: <513525.c4322425289@nixpkgs.nixlore.dev>
+Date: Sun, 26 Apr 2026 16:00:31 +0000
+Message-ID: <513525.closed.1777219231@nixpkgs.nixlore.dev>
 In-Reply-To: <513525@nixpkgs.nixlore.dev>
 References: <513525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513525#issuecomment-4322425289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513525
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing this since I rely on tailscale ssh, thanks for the help
+Closed without merging.
