@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "karimKandil0" <karimKandil0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-networkd: Allow three value variant in ipv6AcceptRAConfig.RouteMetric option
-Date: Sun, 26 Apr 2026 12:01:10 +0000
-Message-ID: <507540.merged.1777204870@nixpkgs.nixlore.dev>
-In-Reply-To: <507540@nixpkgs.nixlore.dev>
-References: <507540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gatus: improve systemd hardening and set WorkingDirectory
+Date: Sun, 26 Apr 2026 14:12:56 +0000
+Message-ID: <507386.closed.1777212776@nixpkgs.nixlore.dev>
+In-Reply-To: <507386@nixpkgs.nixlore.dev>
+References: <507386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507540
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507386
+X-GitHub-Login: karimKandil0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbebe4cdf5d88a424099400049287435441d812c.
+Closed without merging.
