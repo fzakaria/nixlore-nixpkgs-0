@@ -1,22 +1,24 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/37] qt5.qtwebengine: drop
-Date: Sat, 25 Apr 2026 22:00:20 +0000
-Message-ID: <480196.rc3142638926@nixpkgs.nixlore.dev>
-In-Reply-To: <480196.rc3142572659@nixpkgs.nixlore.dev>
-References: <480196@nixpkgs.nixlore.dev> <480196.rc3142572659@nixpkgs.nixlore.dev>
+Date: Sun, 26 Apr 2026 13:25:01 +0000
+Message-ID: <480196.rc3143541722@nixpkgs.nixlore.dev>
+In-Reply-To: <480196.rc3142560651@nixpkgs.nixlore.dev>
+References: <480196@nixpkgs.nixlore.dev> <480196.rc3142560651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196#discussion_r3142638926
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480196#discussion_r3143541722
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1707,6 +1707,7 @@ mapAliases {
->    protonvpn-gui = warnAlias "'protonvpn-gui' has been renamed to/replaced by 'proton-vpn'" proton-vpn; # Added 2026-02-23
->    proxmark3-rrg = throw "'proxmark3-rrg' has been renamed to/replaced by 'proxmark3'"; # Converted to throw 2025-10-27
->    pscid = throw "'pscid' has been removed because it was unmaintained upstream"; # Added 2025-12-12
-> +  psi = throw "'psi' has been removed as it depended on EOL qt5 webengine"; # Added 2026-04-15
+> diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
+> @@ -96,5 +95,6 @@ mkDerivationWith python3.pkgs.buildPythonApplication {
+>      mainProgram = "openshot-qt";
+>      maintainers = [ ];
+>      platforms = lib.platforms.unix;
+> +    broken = true; # pyqtwebengine has been removed
 
-It has a build flag to use Qt 6 so maybe hopefully it will support Qt 6 WebEngine if someone migrates it? But mostly it seems better than nothing for existing users for now.
+https://github.com/OpenShot/openshot-qt/blob/930ff919762570eaf35a879574da8f8da9f196be/doc/developers.rst#configuring-your-development-environment
+
+At least development docs mention pyside6 as an option. This is likely a case of just needing the package recipe changed. I don't quite remember why i just put broken=true here though
