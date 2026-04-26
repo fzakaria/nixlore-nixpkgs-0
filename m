@@ -1,69 +1,61 @@
 From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/35] actual-server: fix for Yarn 4.14
-Date: Sun, 26 Apr 2026 17:16:52 +0000
-Message-ID: <513745.patch.fb00ceabf8c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/35] corepack: fix for Yarn 4.14
+Date: Sun, 26 Apr 2026 17:16:53 +0000
+Message-ID: <513745.patch.cb38921b4d65@nixpkgs.nixlore.dev>
 In-Reply-To: <513745@nixpkgs.nixlore.dev>
 References: <513745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/fb00ceabf8c4d85ac75b476c8a272d4ff1b6b1f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513745/commits/cb38921b4d659e45e326c8276bc94d18e1f87df2
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ac/actual-server/package.nix     | 10 ++++++--
- .../ac/actual-server/yarn-4.14-support.patch  | 23 +++++++++++++++++++
- 2 files changed, 31 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/ac/actual-server/yarn-4.14-support.patch
+ pkgs/by-name/co/corepack/package.nix             |  7 +++++--
+ pkgs/by-name/co/corepack/yarn-4.14-support.patch | 11 +++++++++++
+ 2 files changed, 16 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/co/corepack/yarn-4.14-support.patch
 
-diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
-index 11a35fdd5227..2c0948ac8eee 100644
---- a/pkgs/by-name/ac/actual-server/package.nix
-+++ b/pkgs/by-name/ac/actual-server/package.nix
-@@ -40,6 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   sourceRoot = "${src.name}/";
+diff --git a/pkgs/by-name/co/corepack/package.nix b/pkgs/by-name/co/corepack/package.nix
+index 5f6644896f49..b7b3845f2976 100644
+--- a/pkgs/by-name/co/corepack/package.nix
++++ b/pkgs/by-name/co/corepack/package.nix
+@@ -7,7 +7,6 @@
+   fetchFromGitHub,
+   nix-update-script,
+   versionCheckHook,
+-  fetchpatch2,
+   writeScriptBin,
+ }:
  
-+  patches = [
-+    # Remove after upstream updates to Yarn 4.14
-+    # https://github.com/actualbudget/actual/blob/master/package.json#L123
-+    ./yarn-4.14-support.patch
-+  ];
+@@ -30,6 +29,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     # We can use the built-in SQLite module instead (and skip the installCheck phase on version of
+     # Node.js that do not have built-in SQLite support).
+     ./use-builtin-sqlite.patch
 +
-   nativeBuildInputs = [
-     yarn-berry
-     nodejs
-@@ -98,8 +104,8 @@ stdenv.mkDerivation (finalAttrs: {
++    # Remove after upstream updates to Yarn 4.14
++    # https://github.com/nodejs/corepack/blob/main/package.json#L19
++    ./yarn-4.14-support.patch
+   ];
  
-   missingHashes = ./missing-hashes.json;
-   offlineCache = yarn-berry.fetchYarnBerryDeps {
--    inherit (finalAttrs) src missingHashes;
--    hash = "sha256-WWnf7HgTdyWrrHZA43hPjv8Q1PO1ETMKkd0eSu0pQ3M=";
-+    inherit (finalAttrs) src missingHashes patches;
-+    hash = "sha256-7Vlc9hPv7Sr2ZUw7fasl3xf7ZYU31oS4tWW46UBJ1F0=";
+   nativeBuildInputs = [
+@@ -49,7 +52,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       patches
+       src
+       ;
+-    hash = "sha256-cmY6e29ryLs0psZ/TEqRfs4RdB7eCzfXU7aUH+yCE/s=";
++    hash = "sha256-WIXXaam6OoIQrAUiLtF/Fst3vYTFj3mqBr7UxhUcXMI=";
    };
  
-   pname = "actual-server";
-diff --git a/pkgs/by-name/ac/actual-server/yarn-4.14-support.patch b/pkgs/by-name/ac/actual-server/yarn-4.14-support.patch
+   postPatch = ''
+diff --git a/pkgs/by-name/co/corepack/yarn-4.14-support.patch b/pkgs/by-name/co/corepack/yarn-4.14-support.patch
 new file mode 100644
-index 000000000000..e74e38dad8ba
+index 000000000000..2d23ed3e118c
 --- /dev/null
-+++ b/pkgs/by-name/ac/actual-server/yarn-4.14-support.patch
-@@ -0,0 +1,23 @@
-+diff --git a/.yarnrc.yml b/.yarnrc.yml
-+--- a/.yarnrc.yml
-++++ b/.yarnrc.yml
-+@@ -6,4 +6,7 @@ enableTransparentWorkspaces: false
-+ 
-+ nodeLinker: node-modules
-+ 
-+-yarnPath: .yarn/releases/yarn-4.10.3.cjs
-++approvedGitRepositories:
-++  - "**"
-++
-++enableScripts: true
++++ b/pkgs/by-name/co/corepack/yarn-4.14-support.patch
+@@ -0,0 +1,11 @@
 +diff --git a/yarn.lock b/yarn.lock
 +--- a/yarn.lock
 ++++ b/yarn.lock
@@ -73,5 +65,5 @@ index 000000000000..e74e38dad8ba
 + __metadata:
 +-  version: 8
 ++  version: 9
-+   cacheKey: 10
++   cacheKey: 10c0
 + 
