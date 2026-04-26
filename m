@@ -1,48 +1,43 @@
-From: "HugoReeves" <HugoReeves@users.noreply.github.com>
+From: "Hugo Reeves" <hugo@hugoreeves.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pi-coding-agent: 0.67.68 -> 0.70.2
-Date: Sun, 26 Apr 2026 09:15:18 +0000
-Message-ID: <513641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pi-coding-agent: 0.67.68 -> 0.70.2
+Date: Sun, 26 Apr 2026 09:15:19 +0000
+Message-ID: <513641.patch.30c106dae3c0@nixpkgs.nixlore.dev>
+In-Reply-To: <513641@nixpkgs.nixlore.dev>
+References: <513641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513641/commits/30c106dae3c012a580ecccecd6976d8eefb27ae4
 X-GitHub-Login: HugoReeves
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/badlogic/pi-mono/blob/v0.70.2/packages/coding-agent/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513641
-base-commit: a438e9aad0e6f6b27ab616208bdbf3d5a710248e
+ pkgs/by-name/pi/pi-coding-agent/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pi-coding-agent/package.nix b/pkgs/by-name/pi/pi-coding-agent/package.nix
+index 7be07adbf169..94683cca1bb1 100644
+--- a/pkgs/by-name/pi/pi-coding-agent/package.nix
++++ b/pkgs/by-name/pi/pi-coding-agent/package.nix
+@@ -10,16 +10,16 @@
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "pi-coding-agent";
+-  version = "0.67.68";
++  version = "0.70.2";
+ 
+   src = fetchFromGitHub {
+     owner = "badlogic";
+     repo = "pi-mono";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1k9tHb5Dle37a5qHm8xT14vI5cQZOb8ASGQ1KxzPCr4=";
++    hash = "sha256-qqmJloTp3mWuZBGgpwoyoFyXx6QD8xhJEwCZb7xFabM=";
+   };
+ 
+-  npmDepsHash = "sha256-xQQZECkDuiCdu0FlKbAKgk6EatLf2jMIXKDfRRwN/gA=";
++  npmDepsHash = "sha256-ImDvTC0Nm+IGYJuqjwUUfnOtA65uJvjlpP4h2Xt/2vE=";
+ 
+   npmWorkspace = "packages/coding-agent";
+ 
