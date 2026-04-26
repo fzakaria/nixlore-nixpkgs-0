@@ -1,19 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scrutiny{,-collector}: 0.9.0 -> 0.9.1; convert to finalAttrs
-Date: Sun, 26 Apr 2026 22:23:09 +0000
-Message-ID: <513448.r4177558644@nixpkgs.nixlore.dev>
-In-Reply-To: <513448@nixpkgs.nixlore.dev>
-References: <513448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installFonts: add `{include,exclude}Fonts`
+Date: Sun, 26 Apr 2026 22:50:31 +0000
+Message-ID: <513516.r4177592601@nixpkgs.nixlore.dev>
+In-Reply-To: <513516@nixpkgs.nixlore.dev>
+References: <513516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513448#pullrequestreview-4177558644
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513516#pullrequestreview-4177592601
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+LGTM! This is awesome :D
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Reviewed-by: pancaek <pancaek@users.noreply.github.com>
