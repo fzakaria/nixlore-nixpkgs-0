@@ -1,15 +1,15 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-tuwunel: 1.5.1 -> 1.6.0
-Date: Sun, 26 Apr 2026 09:26:03 +0000
-Message-ID: <510007.c4321719853@nixpkgs.nixlore.dev>
-In-Reply-To: <510007@nixpkgs.nixlore.dev>
-References: <510007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re-intentbuilderc: init at 1.0.1
+Date: Sun, 26 Apr 2026 12:22:30 +0000
+Message-ID: <509997.c4322012551@nixpkgs.nixlore.dev>
+In-Reply-To: <509997@nixpkgs.nixlore.dev>
+References: <509997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510007#issuecomment-4321719853
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509997#issuecomment-4322012551
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Already included in another PR
