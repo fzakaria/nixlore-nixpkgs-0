@@ -1,15 +1,41 @@
-From: "AngelPone" <AngelPone@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] [Backport release-25.11] floorp: 12.12.0 -> 12.12.1 (#510017)
-Date: Sun, 26 Apr 2026 11:47:47 +0000
-Message-ID: <513678.patch.c4be066e4b24@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.pypdf: 6.9.2 -> 6.10.0
+Date: Sun, 26 Apr 2026 11:47:48 +0000
+Message-ID: <513678.patch.e1f12b2a7c28@nixpkgs.nixlore.dev>
 In-Reply-To: <513678@nixpkgs.nixlore.dev>
 References: <513678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/c4be066e4b245192130c108b8bec2e2a77882997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/e1f12b2a7c28b99c64c2c616fb2761d12e367dd6
 X-GitHub-Login: AngelPone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c4be066e4b245192130c108b8bec2e2a77882997 is a merge and has no patch of its own.]
+(cherry picked from commit c53e99ffe9b6cb4dc4629b730bd98b253d4c0cdb)
+---
+ pkgs/development/python-modules/pypdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
+index a3130be60710..98ed96df1293 100644
+--- a/pkgs/development/python-modules/pypdf/default.nix
++++ b/pkgs/development/python-modules/pypdf/default.nix
+@@ -27,7 +27,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pypdf";
+-  version = "6.9.2";
++  version = "6.10.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
+     tag = version;
+     # fetch sample files used in tests
+     fetchSubmodules = true;
+-    hash = "sha256-1oiwQf9N6et/o81CyCAFX9UWG2sXC3a50++cGfvXdE4=";
++    hash = "sha256-eAbA6vIRJ/wX5r/X218UG2yEqtGTuDAKFpLB702HvM0=";
+   };
+ 
+   outputs = [
