@@ -1,45 +1,35 @@
-From: "Sapphire" <imsapphire0@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] wivrn: add libSDL2 and libudev to library path for lighthouse driver
-Date: Sun, 26 Apr 2026 11:47:14 +0000
-Message-ID: <513678.patch.44218d2539f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] nss_latest: 3.122 -> 3.122.1
+Date: Sun, 26 Apr 2026 11:47:15 +0000
+Message-ID: <513678.patch.4196f336fabb@nixpkgs.nixlore.dev>
 In-Reply-To: <513678@nixpkgs.nixlore.dev>
 References: <513678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/44218d2539f50d96a36d720bdbc4943ccf33935d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513678/commits/4196f336fabbb76ab52eaf2ff97fb3fc81507293
 X-GitHub-Login: AngelPone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a4cbc83450874fe8c1dd48065cc7a4ec15e0d8fc)
+https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_122_1.rst
+(cherry picked from commit b6776bbdd6e23196a316d22a1732111ef6687e74)
 ---
- pkgs/by-name/wi/wivrn/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/libraries/nss/latest.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
-index facfe5364883..ac7eb2e8fcfa 100644
---- a/pkgs/by-name/wi/wivrn/package.nix
-+++ b/pkgs/by-name/wi/wivrn/package.nix
-@@ -40,6 +40,7 @@
-   pkg-config,
-   python3,
-   qt6,
-+  sdl2-compat,
-   shaderc,
-   systemd,
-   udev,
-@@ -178,6 +179,13 @@ stdenv.mkDerivation (finalAttrs: {
-   dontWrapQtApps = true;
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index 38c9da81b18c..0edde5a0bf7f 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,8 +5,8 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
  
-   preFixup = lib.optional (!clientLibOnly) ''
-+    wrapProgram "$out/bin/wivrn-server" \
-+      --prefix LD_LIBRARY_PATH : ${
-+        lib.makeLibraryPath [
-+          sdl2-compat
-+          udev
-+        ]
-+      }
-     wrapQtApp "$out/bin/wivrn-dashboard" \
-       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ vulkan-loader ]}
-   '';
+ import ./generic.nix {
+-  version = "3.122";
+-  hash = "sha256-RJUaC1LZvmfUK/4D6/fD2ge9I4bm1+UGxgKG1mX1Fjc=";
++  version = "3.122.1";
++  hash = "sha256-ujWCx1fm5JbAUX90+3pekNxh12X9vJHRzHDKgP3UwL8=";
+   filename = "latest.nix";
+   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
+ }
