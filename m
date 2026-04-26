@@ -1,27 +1,36 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: remove xcbuild build time dependency, part 2
-Date: Sun, 26 Apr 2026 07:13:03 +0000
-Message-ID: <513342.rc3143133662@nixpkgs.nixlore.dev>
-In-Reply-To: <513342.patch.4649417945b3@nixpkgs.nixlore.dev>
-References: <513342@nixpkgs.nixlore.dev> <513342.patch.4649417945b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: harden using suggested hardening options
+Date: Sun, 26 Apr 2026 07:19:06 +0000
+Message-ID: <513525.rc3143139654@nixpkgs.nixlore.dev>
+In-Reply-To: <513525.patch.4b17549ed782@nixpkgs.nixlore.dev>
+References: <513525@nixpkgs.nixlore.dev> <513525.patch.4b17549ed782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513342#discussion_r3143133662
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513525#discussion_r3143139654
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
-> @@ -40,16 +37,16 @@ stdenv.mkDerivation rec {
->      chmod -R u+w macosx/*.nib
->      # pinentry_mac requires updated macros to correctly detect v2 API support in libassuan 3.x.
->      cp '${lib.getDev libassuan}/share/aclocal/libassuan.m4' m4/libassuan.m4
-> +    substituteInPlace macosx/copyInfoPlist.sh \
-> +      --replace-fail "/usr/libexec/PlistBuddy" "PlistBuddy"
-
-This seems more consistent with https://github.com/NixOS/nixpkgs/pull/503303.
+> diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+> @@ -142,6 +142,14 @@ in
+> [...]
+> +
+> +    users.users.tailscaled = {
+> +      isSystemUser = true;
+> +      group = "tailscaled";
+> +      extraGroups = [ "tss" ];
+> +    };
+> +    users.groups.tailscaled = { };
+> +    users.groups.tss = { };
 
 ```suggestion
-      --replace-fail "/usr/libexec/PlistBuddy" "${lib.getExe' re-plistbuddy "PListBuddy"}"
+    users.users.tailscaled = {
+      isSystemUser = true;
+      group = "tailscaled";
+      extraGroups = lib.mkIf (config.security.tpm2.enable) [ config.security.tpm2.tssGroup ];
+    };
+    users.groups.tailscaled = { };
 ```
+
+This shouldn't need to create that group, as it is already covered by the [security.tpm2.tssGroup](https://search.nixos.org/options?channel=unstable&include_modular_service_options=1&include_nixos_options=1&query=security.tpm2.&show=option:security.tpm2.tssGroup) option.
