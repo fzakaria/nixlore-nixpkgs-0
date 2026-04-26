@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: remove absolute path literals
-Date: Sun, 26 Apr 2026 19:41:30 +0000
-Message-ID: <511569.c4322846909@nixpkgs.nixlore.dev>
-In-Reply-To: <511569@nixpkgs.nixlore.dev>
-References: <511569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] contour: 0.6.2.8008 -> 0.6.3.8249
+Date: Sun, 26 Apr 2026 20:14:29 +0000
+Message-ID: <511697.r4177402737@nixpkgs.nixlore.dev>
+In-Reply-To: <511697@nixpkgs.nixlore.dev>
+References: <511697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511569#issuecomment-4322846909
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511697#pullrequestreview-4177402737
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/remove-all-absolute-path-literals-from-nixpkgs/77245/1
+Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
