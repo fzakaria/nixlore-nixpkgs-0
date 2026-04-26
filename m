@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pastadudes" <pastadudes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qalculate-gtk: fixing mac integration
-Date: Sun, 26 Apr 2026 06:58:13 +0000
-Message-ID: <512556.r4176636882@nixpkgs.nixlore.dev>
-In-Reply-To: <512556@nixpkgs.nixlore.dev>
-References: <512556@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: direnv
+Date: Sun, 26 Apr 2026 08:01:33 +0000
+Message-ID: <513019.c4321580941@nixpkgs.nixlore.dev>
+In-Reply-To: <513019@nixpkgs.nixlore.dev>
+References: <513019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512556#pullrequestreview-4176636882
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513019#issuecomment-4321580941
+X-GitHub-Login: pastadudes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please note the previous comment of mine regarding the amount of commits in the PR.
+yep mine hanged too just like this one
