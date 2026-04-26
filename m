@@ -1,115 +1,126 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/44] kup: drop
-Date: Sun, 26 Apr 2026 12:56:51 +0000
-Message-ID: <513691.patch.2ca91c9739bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/44] kwalletcli: drop
+Date: Sun, 26 Apr 2026 12:56:52 +0000
+Message-ID: <513691.patch.8451911b4ca9@nixpkgs.nixlore.dev>
 In-Reply-To: <513691@nixpkgs.nixlore.dev>
 References: <513691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691/commits/2ca91c9739bd0d8b8486d8bddb3d70dd5fe9ddd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691/commits/8451911b4ca9262384b60df13b7d71d3ab7ff3a7
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/kup/default.nix | 63 --------------------------
- pkgs/top-level/aliases.nix             |  1 +
- pkgs/top-level/all-packages.nix        |  2 -
- 3 files changed, 1 insertion(+), 65 deletions(-)
- delete mode 100644 pkgs/applications/misc/kup/default.nix
+ pkgs/tools/security/kwalletcli/default.nix | 73 ----------------------
+ pkgs/top-level/aliases.nix                 |  1 +
+ pkgs/top-level/all-packages.nix            |  3 -
+ 3 files changed, 1 insertion(+), 76 deletions(-)
+ delete mode 100644 pkgs/tools/security/kwalletcli/default.nix
 
-diff --git a/pkgs/applications/misc/kup/default.nix b/pkgs/applications/misc/kup/default.nix
+diff --git a/pkgs/tools/security/kwalletcli/default.nix b/pkgs/tools/security/kwalletcli/default.nix
 deleted file mode 100644
-index a956b7de416e..000000000000
---- a/pkgs/applications/misc/kup/default.nix
+index ea7902622c53..000000000000
+--- a/pkgs/tools/security/kwalletcli/default.nix
 +++ /dev/null
-@@ -1,63 +0,0 @@
+@@ -1,73 +0,0 @@
 -{
+-  fetchFromGitHub,
 -  lib,
 -  stdenv,
--  fetchFromGitLab,
--  extra-cmake-modules,
--  shared-mime-info,
+-  makeWrapper,
+-  pkg-config,
 -  wrapQtAppsHook,
 -  kcoreaddons,
--  kdbusaddons,
 -  ki18n,
--  kio,
--  solid,
--  kidletime,
--  knotifications,
--  kconfig,
--  kinit,
--  kjobwidgets,
--  kcmutils,
--  plasma-framework,
--  libgit2,
+-  kwallet,
+-  mksh,
+-  pinentry-qt,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "kup";
--  version = "0.10.0";
+-  pname = "kwalletcli";
+-  version = "3.03";
 -
--  src = fetchFromGitLab {
--    domain = "invent.kde.org";
--    repo = "kup";
--    owner = "system";
--    rev = "kup-${version}";
--    hash = "sha256-G/GXmcQI1OBnCE7saPHeHDAMeL2WR6nVttMlKV2e01I=";
+-  src = fetchFromGitHub {
+-    owner = "MirBSD";
+-    repo = pname;
+-    rev = "${pname}-${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    sha256 = "sha256-DUtaQITzHhQrqA9QJd0U/5EDjH0IzY9/kal/7SYQ/Ck=";
 -  };
 -
+-  postPatch = ''
+-    substituteInPlace GNUmakefile \
+-      --replace -I/usr/include/KF5/KCoreAddons -I${kcoreaddons.dev}/include/KF5/KCoreAddons \
+-      --replace -I/usr/include/KF5/KI18n       -I${ki18n.dev}/include/KF5/KI18n \
+-      --replace -I/usr/include/KF5/KWallet     -I${kwallet.dev}/include/KF5/KWallet \
+-      --replace /usr/bin                       $out/bin \
+-      --replace /usr/share/man                 $out/share/man
+-
+-    substituteInPlace pinentry-kwallet \
+-      --replace '/usr/bin/env mksh' ${mksh}/bin/mksh
+-
+-    substituteInPlace kwalletcli_getpin \
+-      --replace '/usr/bin/env mksh' ${mksh}/bin/mksh
+-  '';
+-
+-  makeFlags = [ "KDE_VER=5" ];
+-
 -  nativeBuildInputs = [
--    extra-cmake-modules
--    shared-mime-info
+-    makeWrapper
+-    pkg-config
 -    wrapQtAppsHook
 -  ];
--
--  buildInputs = [
+-  # if using just kwallet, cmake will be added as a buildInput and fail the build
+-  propagatedBuildInputs = [
 -    kcoreaddons
--    kdbusaddons
 -    ki18n
--    kio
--    solid
--    kidletime
--    knotifications
--    kconfig
--    kinit
--    kjobwidgets
--    plasma-framework
--    libgit2
--    kcmutils
+-    (lib.getLib kwallet)
 -  ];
 -
+-  preInstall = ''
+-    mkdir -p $out/bin $out/share/man/man1
+-  '';
+-
+-  postInstall = ''
+-    for program in pinentry-kwallet kwalletcli_getpin; do
+-      wrapProgram $out/bin/$program \
+-        --prefix PATH : $out/bin:${lib.makeBinPath [ pinentry-qt ]} \
+-        --set-default PINENTRY pinentry-qt
+-    done
+-  '';
+-
 -  meta = {
--    description = "Backup tool for KDE";
--    homepage = "https://apps.kde.org/kup";
--    license = lib.licenses.gpl2Plus;
--    maintainers = [ lib.maintainers.pwoelfel ];
+-    description = "Command-Line Interface to the KDE Wallet";
+-    homepage = "https://www.mirbsd.org/kwalletcli.htm";
+-    license = lib.licenses.miros;
+-    maintainers = with lib.maintainers; [ peterhoeg ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index f18fb7aca085..68c4e8da6a77 100644
+index 68c4e8da6a77..09042ed17c67 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1044,6 +1044,7 @@ mapAliases {
-   kube3d = throw "'kube3d' has been renamed to/replaced by 'k3d'"; # Converted to throw 2025-10-27
+@@ -1045,6 +1045,7 @@ mapAliases {
    kubei = throw "'kubei' has been renamed to/replaced by 'kubeclarity'"; # Converted to throw 2025-10-27
    kubo-migrator-all-fs-repo-migrations = throw "'kubo-migrator-all-fs-repo-migrations' has been renamed to/replaced by 'kubo-fs-repo-migrations'"; # Converted to throw 2025-10-27
-+  kup = throw "'kup' has been removed due to outdated KF5 dependencies. A Qt6 version is available at 'kdePackages.kup'."; # Added 2026-05-01
+   kup = throw "'kup' has been removed due to outdated KF5 dependencies. A Qt6 version is available at 'kdePackages.kup'."; # Added 2026-05-01
++  kwalletcli = throw "'kwalletcli' has been removed, as Plasma 5 has reached end of life"; # Added 2026-05-01
    kwm = throw "'kwm' has been removed since upstream is a 404"; # Added 2025-12-21
    ladspaH = warnAlias "'ladspaH' has been renamed to 'ladspa-header'" ladspa-header; # Added 2026-02-08
    languageMachines.frog = frog; # Added 2025-10-7
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e659ff15c90c..f6afda8adbab 100644
+index f6afda8adbab..9694dd4620ab 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9705,8 +9705,6 @@ with pkgs;
-     callPackage ../applications/networking/cluster/helm/plugins { }
-   );
+@@ -2633,9 +2633,6 @@ with pkgs;
  
--  kup = libsForQt5.callPackage ../applications/misc/kup { };
+   kronometer = kdePackages.callPackage ../tools/misc/kronometer { };
+ 
+-  kwalletcli = libsForQt5.callPackage ../tools/security/kwalletcli { };
 -
-   kvirc = libsForQt5.callPackage ../applications/networking/irc/kvirc { };
+-
+   limine-full = limine.override { enableAll = true; };
  
-   ladspaPlugins = callPackage ../applications/audio/ladspa-plugins {
+   loganalyzer = libsForQt5.callPackage ../development/tools/loganalyzer { };
