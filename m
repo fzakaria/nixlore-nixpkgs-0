@@ -1,54 +1,73 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] protobuf*: Fix tests on big-endian again
-Date: Sun, 26 Apr 2026 21:47:05 +0000
-Message-ID: <513793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] protobuf: Apply patch to fix BoolKeys test big-endian
+Date: Sun, 26 Apr 2026 21:47:06 +0000
+Message-ID: <513793.patch.717c0b5b7da5@nixpkgs.nixlore.dev>
+In-Reply-To: <513793@nixpkgs.nixlore.dev>
+References: <513793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513793/commits/717c0b5b7da5d4f9b8f3359d4c53d49828ab5019
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First commit fixes `protobuf_34` on big-endian. Second commit fixes `protobuf_35` on big-endian.
-
-1. Applies https://github.com/protocolbuffers/protobuf/pull/25862 to fix `protobuf_34`'s `BoolToKeys` test on big-endian archs. Branch name indicates that this might also affect 33.4+, but at least 33.5 builds fine as-is on my machine… :woman_shrugging:
-
-2. `protobuf_35` init excluded the `fix-upb-packed-enum-be.patch` from being applied to the new version, but it's still needed there and applies without issues. Pull it into a separate condition - it's part of the 36.0 RC, so `version < 36` seems like the correct upper limit.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] powerpc64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- (predates the new AI policy checkbox, but i don't use LLMs and have thus no usage to declare, so it would be checked)
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513793
-base-commit: ce8a82fb44caf6c885489dfdf3b47752cf9df4b6
+ .../protobuf/fix-BoolKeys-test-on-be.patch    | 32 +++++++++++++++++++
+ .../libraries/protobuf/generic.nix            |  4 +++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/libraries/protobuf/fix-BoolKeys-test-on-be.patch
+
+diff --git a/pkgs/development/libraries/protobuf/fix-BoolKeys-test-on-be.patch b/pkgs/development/libraries/protobuf/fix-BoolKeys-test-on-be.patch
+new file mode 100644
+index 000000000000..b8eaa6e94d73
+--- /dev/null
++++ b/pkgs/development/libraries/protobuf/fix-BoolKeys-test-on-be.patch
+@@ -0,0 +1,32 @@
++From 02774a2aea957c552383cc6cae43076f5436d867 Mon Sep 17 00:00:00 2001
++From: Sai Sindhuri Avulamanda <sai.sindhuri.avulamanda@ibm.com>
++Date: Wed, 11 Feb 2026 11:00:05 +0530
++Subject: [PATCH] Fix BoolKeys test to use integer-to-bool cast
++
++Signed-off-by: saisindhuri91 <Sai.Sindhuri.Avulamanda@ibm.com>
++---
++ upb/hash/test.cc | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/upb/hash/test.cc b/upb/hash/test.cc
++index 546df9d71c1f0..fcb7deaa8e4bc 100644
++--- a/upb/hash/test.cc
+++++ b/upb/hash/test.cc
++@@ -336,7 +336,7 @@ TEST(IntTableTest, BoolKeys) {
++   // First element.
++   EXPECT_TRUE(upb_inttable_next(&t, &key, &val, &iter));
++   bool key_bool;
++-  memcpy(&key_bool, &key, sizeof(key_bool));
+++  key_bool = static_cast<bool>(key);
++   EXPECT_EQ(key_bool, false);
++   EXPECT_EQ(upb_inttable_iter_key(&t, iter), false);
++   EXPECT_EQ(val.val, true);
++@@ -345,7 +345,7 @@ TEST(IntTableTest, BoolKeys) {
++ 
++   // Second element.
++   EXPECT_TRUE(upb_inttable_next(&t, &key, &val, &iter));
++-  memcpy(&key_bool, &key, sizeof(key_bool));
+++  key_bool = static_cast<bool>(key);
++   EXPECT_EQ(key_bool, true);
++   EXPECT_EQ(upb_inttable_iter_key(&t, iter), true);
++   EXPECT_EQ(val.val, false);
+diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
+index 59de3e5e7f76..3dbf28e70bea 100644
+--- a/pkgs/development/libraries/protobuf/generic.nix
++++ b/pkgs/development/libraries/protobuf/generic.nix
+@@ -83,6 +83,10 @@ stdenv.mkDerivation (finalAttrs: {
+       # entries in `linkarr_upb_AllExts` during test builds.
+       # Context: https://github.com/protocolbuffers/protobuf/issues/21021
+       ./fix-upb-linkarr-sentinel-init.patch
++
++      # Fix BoolKeys test on big-endian
++      # https://github.com/protocolbuffers/protobuf/pull/25862
++      ./fix-BoolKeys-test-on-be.patch
+     ];
+ 
+   postPatch =
