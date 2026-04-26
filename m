@@ -1,50 +1,76 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fromager: 0.71.0 -> 0.91.0; python3Packages.pypi-simple: init at 1.8.0; python3Packages.mailbits: init at 0.2.3
-Date: Sun, 26 Apr 2026 00:21:14 +0000
-Message-ID: <513528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.mailbits: init at 0.2.3
+Date: Sun, 26 Apr 2026 00:21:15 +0000
+Message-ID: <513528.patch.05bb94630248@nixpkgs.nixlore.dev>
+In-Reply-To: <513528@nixpkgs.nixlore.dev>
+References: <513528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513528/commits/05bb94630248c1d03e3f11ca1d115ca502759ec5
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **python3Packages.mailbits: init at 0.2.3**
-- **python3Packages.pypi-simple: init at 1.8.0**
-- **fromager: 0.71.0 -> 0.91.0**
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513528
-base-commit: c2d648625cd0c18a803a392855ce184514efe379
+ .../python-modules/mailbits/default.nix       | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mailbits/default.nix
+
+diff --git a/pkgs/development/python-modules/mailbits/default.nix b/pkgs/development/python-modules/mailbits/default.nix
+new file mode 100644
+index 000000000000..6e9e8f783aed
+--- /dev/null
++++ b/pkgs/development/python-modules/mailbits/default.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  hatchling,
++  attrs,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "mailbits";
++  version = "0.2.3";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-ExQL6Ugl1ECYbe4KbmU9gdO030sAWfvbbXi6jMsMTsA=";
++  };
++
++  build-system = [
++    hatchling
++  ];
++
++  dependencies = [
++    attrs
++  ];
++
++  pythonImportsCheck = [
++    "mailbits"
++  ];
++
++  meta = {
++    description = "Assorted e-mail utility functions";
++    homepage = "https://pypi.org/project/mailbits";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ booxter ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ca4b995a58d2..b2617f6fe06f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10022,6 +10022,8 @@ self: super: with self; {
+ 
+   mail-parser = callPackage ../development/python-modules/mail-parser { };
+ 
++  mailbits = callPackage ../development/python-modules/mailbits { };
++
+   mailcap-fix = callPackage ../development/python-modules/mailcap-fix { };
+ 
+   mailchecker = callPackage ../development/python-modules/mailchecker { };
