@@ -1,17 +1,19 @@
-From: "kilimnik" <kilimnik@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lk-jwt-service: 0.4.3 -> 0.4.4
-Date: Sun, 26 Apr 2026 17:09:53 +0000
-Message-ID: <513530.r4177198589@nixpkgs.nixlore.dev>
-In-Reply-To: <513530@nixpkgs.nixlore.dev>
-References: <513530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxcnc: module init
+Date: Sun, 26 Apr 2026 17:20:24 +0000
+Message-ID: <513364.c4322574866@nixpkgs.nixlore.dev>
+In-Reply-To: <513364@nixpkgs.nixlore.dev>
+References: <513364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513530#pullrequestreview-4177198589
-X-GitHub-Login: kilimnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#issuecomment-4322574866
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Discovered further issues with the module:
 
-Reviewed-by: kilimnik <kilimnik@users.noreply.github.com>
+> linux-rt has been removed due to lack of maintenance
+
+Hmmh. Removed from the module. It is not strictly necessary, but obviously useful. If https://github.com/NixOS/nixpkgs/pull/471091 lands some time, we could add an override of the kernel packages again.
