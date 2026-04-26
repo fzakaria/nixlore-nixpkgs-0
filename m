@@ -1,15 +1,39 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.formats.toml: strings are generated in single quotes, which isn't recognized by some programs
-Date: Sun, 26 Apr 2026 07:59:10 +0000
-Message-ID: <513610.c4321576868@nixpkgs.nixlore.dev>
-In-Reply-To: <513610@nixpkgs.nixlore.dev>
-References: <513610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dummyhttp: 1.1.2 -> 1.1.3
+Date: Sun, 26 Apr 2026 07:59:33 +0000
+Message-ID: <513622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513610#issuecomment-4321576868
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513622
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The output format change (seemingly mostly related to single/double quotes) also causes a lot of [test failures](https://github.com/nix-community/home-manager/pull/9174) in Home Manager. We can change our expected output files which should fix the tests (but of course won't do anything about programs not allowing single quotes). I'm reluctant to do this change, however, if we will change this again soon.
+Update dummyhttp to 1.1.3 / add missing build/test dependency
+
+## Things done
+
+AI Disclosure: No AI output was used in this PR, but antigravity was used to reproduce flaky test and provide patch upstream.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513622
+base-commit: fc6351d1c2684ae190bd01236b88f935f8ca43d0
