@@ -1,15 +1,15 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webex: 45.10.1.33646 -> 46.4.0.34620
-Date: Wed, 22 Apr 2026 08:14:33 +0000
-Message-ID: <493153.closed.1776845673@nixpkgs.nixlore.dev>
-In-Reply-To: <493153@nixpkgs.nixlore.dev>
-References: <493153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yarn2nix: remove more mentions of it
+Date: Sun, 26 Apr 2026 06:55:18 +0000
+Message-ID: <493108.c4321468784@nixpkgs.nixlore.dev>
+In-Reply-To: <493108@nixpkgs.nixlore.dev>
+References: <493108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493153
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493108#issuecomment-4321468784
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@leona-ya please see this PR which was supposed to be the PR that will ditch `yarn2nix` after #493026 is merged.
