@@ -1,27 +1,17 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hexer: init 1.0.7
-Date: Sun, 26 Apr 2026 04:34:42 +0000
-Message-ID: <513472.rc3142984173@nixpkgs.nixlore.dev>
-In-Reply-To: <513472.rc3142656651@nixpkgs.nixlore.dev>
-References: <513472@nixpkgs.nixlore.dev> <513472.rc3142656651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] noto-fonts-cjk-serif: use installFonts, finalAttrs and rootDir
+Date: Sun, 26 Apr 2026 05:13:09 +0000
+Message-ID: <513540.r4176550921@nixpkgs.nixlore.dev>
+In-Reply-To: <513540@nixpkgs.nixlore.dev>
+References: <513540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513472#discussion_r3142984173
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513540#pullrequestreview-4176550921
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/hexer/package.nix b/pkgs/by-name/he/hexer/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    description = "Multi-buffer editor for binary files with a Vi-like interface";
-> +    longDescription = ''
-> +      Hexer is a multi-buffer editor for binary files for Unix-like systems
-> +      that displays its buffer(s) as a hex dump.  The user interface is kept
-> +      similar to vi/ex.
-> +    '';
-> +    homepage = "https://gitlab.com/hexer/hexer";
-> +    license = lib.licenses.bsd3;
+Approved.
 
-thank you for the review
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
