@@ -1,117 +1,112 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/44] kdesvn: drop
-Date: Sun, 26 Apr 2026 12:56:44 +0000
-Message-ID: <513691.patch.52edaba901fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/44] kgraphviewer: drop
+Date: Sun, 26 Apr 2026 12:56:45 +0000
+Message-ID: <513691.patch.02124551116f@nixpkgs.nixlore.dev>
 In-Reply-To: <513691@nixpkgs.nixlore.dev>
 References: <513691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691/commits/52edaba901fc6eaf9e5bca0c549ea81da53be47f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691/commits/02124551116f60f2fc1d5e78ee4d3412984a1ad3
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/kd/kdesvn/package.nix | 79 ------------------------------
- pkgs/top-level/aliases.nix         |  1 +
- 2 files changed, 1 insertion(+), 79 deletions(-)
- delete mode 100644 pkgs/by-name/kd/kdesvn/package.nix
+ .../kgraphviewer/cmake-minimum-required.patch | 10 ----
+ pkgs/by-name/kg/kgraphviewer/package.nix      | 56 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ 3 files changed, 1 insertion(+), 66 deletions(-)
+ delete mode 100644 pkgs/by-name/kg/kgraphviewer/cmake-minimum-required.patch
+ delete mode 100644 pkgs/by-name/kg/kgraphviewer/package.nix
 
-diff --git a/pkgs/by-name/kd/kdesvn/package.nix b/pkgs/by-name/kd/kdesvn/package.nix
+diff --git a/pkgs/by-name/kg/kgraphviewer/cmake-minimum-required.patch b/pkgs/by-name/kg/kgraphviewer/cmake-minimum-required.patch
 deleted file mode 100644
-index eba7462c7c7a..000000000000
---- a/pkgs/by-name/kd/kdesvn/package.nix
+index 19ca4a46ec88..000000000000
+--- a/pkgs/by-name/kg/kgraphviewer/cmake-minimum-required.patch
 +++ /dev/null
-@@ -1,79 +0,0 @@
+@@ -1,10 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 03dfe43..33553f8 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -1,4 +1,4 @@
+--cmake_minimum_required(VERSION 3.0)
+-+cmake_minimum_required(VERSION 3.10)
+- cmake_policy(SET CMP0048 NEW)
+- project(kgraphviewer VERSION "2.4.3")
+- set(KGRAPHVIEWERLIB_SOVERION 3)
+diff --git a/pkgs/by-name/kg/kgraphviewer/package.nix b/pkgs/by-name/kg/kgraphviewer/package.nix
+deleted file mode 100644
+index 3247296c1608..000000000000
+--- a/pkgs/by-name/kg/kgraphviewer/package.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
 -{
--  stdenv,
 -  lib,
--  fetchFromGitLab,
+-  stdenv,
+-  fetchurl,
 -  cmake,
--  qt5,
--  apr,
--  aprutil,
--  subversion,
--  subversionClient,
--  libsForQt5,
 -  extra-cmake-modules,
+-  pkg-config,
+-  wrapGAppsHook3,
+-  libsForQt5,
+-  boost,
+-  graphviz,
 -}:
 -
--stdenv.mkDerivation {
--  pname = "kdesvn";
--  version = "2.1";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "kgraphviewer";
+-  version = "2.4.3";
 -
--  src = fetchFromGitLab {
--    domain = "invent.kde.org";
--    owner = "sdk";
--    repo = "kdesvn";
--    rev = "2028bc2f3621510db05e437e33f5cc225a7cd16b";
--    hash = "sha256-IaERXT648v2nTW89V6gpf7Dt95GJd92QmC50de+Knq8=";
+-  src = fetchurl {
+-    url = "mirror://kde/stable/kgraphviewer/${finalAttrs.version}/kgraphviewer-${finalAttrs.version}.tar.xz";
+-    sha256 = "1h6pgg89gvxl8gw7wmkabyqqrzad5pxyv5lsmn1fl4ir8lcc5q2l";
 -  };
 -
--  postPatch = ''
--    substituteInPlace CMakeLists.txt \
--      --replace-fail "cmake_minimum_required(VERSION 3.1.0)" "cmake_minimum_required(VERSION 3.10)"
--  '';
+-  patches = [ ./cmake-minimum-required.patch ];
 -
--  cmakeFlags = [
--    "-DSUBVERSION_INSTALL_PATH=${lib.getDev subversion}"
+-  buildInputs = [
+-    libsForQt5.qtbase
+-    libsForQt5.qtsvg
+-    boost
+-    graphviz
 -  ];
 -
 -  nativeBuildInputs = [
 -    cmake
--    qt5.wrapQtAppsHook
--    apr.dev
--    aprutil.dev
 -    extra-cmake-modules
+-    pkg-config
+-    wrapGAppsHook3
+-    libsForQt5.kdoctools
+-    libsForQt5.wrapQtAppsHook
 -  ];
 -
--  buildInputs = [
--    qt5.qtbase
--    subversion
--    subversionClient
--    libsForQt5.kbookmarks
--    libsForQt5.kcodecs
--    libsForQt5.kcompletion
--    libsForQt5.kconfig
--    libsForQt5.kconfigwidgets
--    libsForQt5.kcoreaddons
--    libsForQt5.kdbusaddons
--    libsForQt5.kdoctools
--    libsForQt5.ki18n
--    libsForQt5.kiconthemes
--    libsForQt5.kitemviews
--    libsForQt5.kjobwidgets
--    libsForQt5.kio
--    libsForQt5.knotifications
--    libsForQt5.kparts
--    libsForQt5.kservice
--    libsForQt5.ktextwidgets
--    libsForQt5.kwallet
--    libsForQt5.kwidgetsaddons
--    libsForQt5.kxmlgui
+-  propagatedBuildInputs = with libsForQt5; [
+-    kconfig
+-    kinit
+-    kio
+-    kparts
+-    kwidgetsaddons
 -  ];
 -
 -  meta = {
--    homepage = "https://invent.kde.org/sdk/kdesvn";
--    platforms = lib.platforms.unix;
--    badPlatforms = lib.platforms.darwin;
--    maintainers = with lib.maintainers; [ bot-wxt1221 ];
--    mainProgram = "kdesvn";
--    description = "Subversion client by KDE";
--    license = lib.licenses.agpl3Plus;
+-    description = "Graphviz dot graph viewer for KDE";
+-    mainProgram = "kgraphviewer";
+-    license = lib.licenses.gpl2;
+-    maintainers = [ ];
+-    platforms = lib.platforms.linux;
 -  };
--}
+-})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index e6c18937982d..b39fe34e6a92 100644
+index b39fe34e6a92..24d945dffaa1 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1023,6 +1023,7 @@ mapAliases {
-   kchmviewer = throw "'kchmviewer' has been removed as it was unmaintained upstream since 2022 and depended on qt5 webengine. Consider switching to 'uchmviewer', a fork of 'kchmviewer'."; # Added 2026-02-10
-   kcli = throw "kcli has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-28
-   kdeltacht = throw "'kdeltachat' has been removed as it depended on EOL qt5 webengine and was unmaintained"; # Added 2026-04-17
-+  kdesvn = throw "'kdesvn' has been removed due to outdated KF5 dependencies."; # Added 2026-05-01
+@@ -1026,6 +1026,7 @@ mapAliases {
+   kdesvn = throw "'kdesvn' has been removed due to outdated KF5 dependencies."; # Added 2026-05-01
    keepkey_agent = throw "'keepkey_agent' has been renamed to/replaced by 'keepkey-agent'"; # Converted to throw 2025-10-27
    keydb = throw "'keydb' has been removed as it was broken, vulnerable, and unmaintained upstream"; # Added 2025-11-08
++  kgraphviewer = throw "'kgraphviewer' has been removed due to outdated KF5 dependencies."; # Added 2026-05-01
    kgx = throw "'kgx' has been renamed to/replaced by 'gnome-console'"; # Converted to throw 2025-10-27
+   khd = throw "'khd' has been removed as it has been pulled upstream"; # Added 2025-12-18
+   khoj = throw "khoj has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-11
