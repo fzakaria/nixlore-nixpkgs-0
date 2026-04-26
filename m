@@ -1,51 +1,71 @@
 From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] osu-lazer-bin: 2026.418.0 -> 2026.425.0
-Date: Sun, 26 Apr 2026 09:59:54 +0000
-Message-ID: <513649.patch.d02cbd596700@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] osu-lazer: 2026.418.0 -> 2026.425.0
+Date: Sun, 26 Apr 2026 09:59:55 +0000
+Message-ID: <513649.patch.b07ca0a58171@nixpkgs.nixlore.dev>
 In-Reply-To: <513649@nixpkgs.nixlore.dev>
 References: <513649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513649/commits/d02cbd596700cb2ebbf8d67b15688cd59ff476f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513649/commits/b07ca0a581710fbdac8a964d08d2dad80d9c8db8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 27460f233507293b140acc0570cd9baeb02685d3)
+(cherry picked from commit 66fdd48f964383e305a3d10b08ca997f351020de)
 ---
- pkgs/by-name/os/osu-lazer-bin/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/os/osu-lazer/deps.json   |  4 ++--
+ pkgs/by-name/os/osu-lazer/package.nix | 11 ++++++++---
+ 2 files changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
-index 8f0abc373c93..b49b5ed29794 100644
---- a/pkgs/by-name/os/osu-lazer-bin/package.nix
-+++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
-@@ -10,23 +10,23 @@
+diff --git a/pkgs/by-name/os/osu-lazer/deps.json b/pkgs/by-name/os/osu-lazer/deps.json
+index 49c949ab609b..358463161316 100644
+--- a/pkgs/by-name/os/osu-lazer/deps.json
++++ b/pkgs/by-name/os/osu-lazer/deps.json
+@@ -631,8 +631,8 @@
+   },
+   {
+     "pname": "ppy.osu.Game.Resources",
+-    "version": "2026.411.0",
+-    "hash": "sha256-cc4GkPDnw22X2fPKSyULCflgvxS4cLqzx45j+KrZuiI="
++    "version": "2026.423.0",
++    "hash": "sha256-fzw3TLXkLkBpy2JKJ1cz2yyc6ncJQGAjFEXlw4n/jH0="
+   },
+   {
+     "pname": "ppy.osuTK.NS20",
+diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
+index 0602f4b3d7db..3f9519c5a13f 100644
+--- a/pkgs/by-name/os/osu-lazer/package.nix
++++ b/pkgs/by-name/os/osu-lazer/package.nix
+@@ -22,13 +22,13 @@
  
- let
-   pname = "osu-lazer-bin";
+ buildDotnetModule rec {
+   pname = "osu-lazer";
 -  version = "2026.418.0";
 +  version = "2026.425.0";
  
-   src =
-     {
-       aarch64-darwin = fetchzip {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Apple.Silicon.zip";
--        hash = "sha256-zJRKgFbaXdXD8INiaDDemlNfVilTAyUEjkPNVF5H85Q=";
-+        hash = "sha256-ZXivLSEpC6A6LOclb2PF12YbTwDNcL9E3fW+oHTAoVQ=";
-         stripRoot = false;
-       };
-       x86_64-darwin = fetchzip {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Intel.zip";
--        hash = "sha256-vUXvmfZd/dh4rzwcNgrVDnlrZxoJsBrjYt35hNz/WYw=";
-+        hash = "sha256-FAxkNOmRu32z0cx1AMrLl00npGIRK9+jUwE3Efi8ENI=";
-         stripRoot = false;
-       };
-       x86_64-linux = fetchurl {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.AppImage";
--        hash = "sha256-51zjZ7OxftIKl21d2xCjUhaQMtwyQK6vEGRPTXnqjXU=";
-+        hash = "sha256-JpuHeZdXHx5n93y87cUiuBFFXexIMx0gO2HMezXWy0A=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "osu-lazer-bin: ${stdenvNoCC.system} is unsupported.");
+   src = fetchFromGitHub {
+     owner = "ppy";
+     repo = "osu";
+     tag = "${version}-lazer";
+-    hash = "sha256-0l0MlfCyO81X/Rpjhjc9WyxdhEhTLZcqRSOgYSaK6wk=";
++    hash = "sha256-gYxsoMrdHQzy8Ny2pLUbJ/UMEHIZfvLnFjX4cKHa3ck=";
+   };
+ 
+   projectFile = "osu.Desktop/osu.Desktop.csproj";
+@@ -70,9 +70,14 @@ buildDotnetModule rec {
+   fixupPhase = ''
+     runHook preFixup
+ 
++    # Disabling error reporting.
++    # https://github.com/ppy/osu/commit/48434dd683d095c42c01def8ff7cb95ce0a85ce4
++    # Unhandled exception. System.ArgumentException: Invalid DSN: No public key provided.
++
+     wrapProgram $out/bin/osu! \
+       ${lib.optionalString nativeWayland "--set SDL_VIDEODRIVER wayland"} \
+-      --set OSU_EXTERNAL_UPDATE_PROVIDER 1
++      --set OSU_EXTERNAL_UPDATE_PROVIDER 1 \
++      --set OSU_DISABLE_ERROR_REPORTING 1
+ 
+     for i in 16 32 48 64 96 128 256 512 1024; do
+       install -D ./assets/lazer.png $out/share/icons/hicolor/''${i}x$i/apps/osu.png
