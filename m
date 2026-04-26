@@ -1,39 +1,48 @@
-From: "networkException" <git@nwex.de>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lk-jwt-service: 0.4.3 -> 0.4.4
-Date: Sun, 26 Apr 2026 00:28:23 +0000
-Message-ID: <513530.patch.98fb2de20fb5@nixpkgs.nixlore.dev>
-In-Reply-To: <513530@nixpkgs.nixlore.dev>
-References: <513530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tsgolint: 0.21.1 -> 0.22.0
+Date: Sun, 26 Apr 2026 00:34:38 +0000
+Message-ID: <513531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513530/commits/98fb2de20fb5c9db747507d464881f422e21d4d5
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513531
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/lk-jwt-service/releases/tag/v0.4.4
----
- pkgs/by-name/lk/lk-jwt-service/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/oxc-project/tsgolint/releases/tag/v0.22.0
 
-diff --git a/pkgs/by-name/lk/lk-jwt-service/package.nix b/pkgs/by-name/lk/lk-jwt-service/package.nix
-index 44c019d9b691..94bb93e10664 100644
---- a/pkgs/by-name/lk/lk-jwt-service/package.nix
-+++ b/pkgs/by-name/lk/lk-jwt-service/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "lk-jwt-service";
--  version = "0.4.3";
-+  version = "0.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "lk-jwt-service";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ThmQeXSzjpfPbgjvBITtracM4Hdx3gJbqhwk2OC7Y54=";
-+    hash = "sha256-BwFcknSXC3uZfSlS0a420/WpUn/ji2m9x65zKi3bumE=";
-   };
- 
-   vendorHash = "sha256-1D04GhXhGrOcRn8G+xY+3XEdgUBSWHis4DiKQ4gGNDw=";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513531
+base-commit: 0aacb00bef0c05fc311581b2e0a22f8ee58a7bef
