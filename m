@@ -1,15 +1,17 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-discord: refactor
-Date: Sun, 26 Apr 2026 00:14:26 +0000
-Message-ID: <469813.c4320869615@nixpkgs.nixlore.dev>
-In-Reply-To: <469813@nixpkgs.nixlore.dev>
-References: <469813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-docs-theme: 2025.12 -> 2026.4
+Date: Sun, 26 Apr 2026 16:43:26 +0000
+Message-ID: <469924.r4177170080@nixpkgs.nixlore.dev>
+In-Reply-To: <469924@nixpkgs.nixlore.dev>
+References: <469924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469813#issuecomment-4320869615
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469924#pullrequestreview-4177170080
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 What do you think? R we good to go?
+Approved.
+
+Reviewed-by: KAction <KAction@users.noreply.github.com>
