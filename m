@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hashicorp_aws: 6.38.0 -> 6.42.0
-Date: Sun, 26 Apr 2026 02:36:37 +0000
-Message-ID: <513565.patch.6aed63b8450e@nixpkgs.nixlore.dev>
-In-Reply-To: <513565@nixpkgs.nixlore.dev>
-References: <513565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leocad: fix meta attributes
+Date: Sun, 26 Apr 2026 02:37:10 +0000
+Message-ID: <513560.c4321099301@nixpkgs.nixlore.dev>
+In-Reply-To: <513560@nixpkgs.nixlore.dev>
+References: <513560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513565/commits/6aed63b8450ee1ee89c581bb351ebe656c9988ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513560#issuecomment-4321099301
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4bacebd6bb2f..ded39b538a63 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -499,13 +499,13 @@
-     "vendorHash": "sha256-MYVkNvJ+rbwGw0htClIbmxk3YX2OK/ZO/QOTyMRFiug="
-   },
-   "hashicorp_aws": {
--    "hash": "sha256-EaNOYM4qpWiAsemTOMpFFwJLcrlOxMVgjuECh4KhUsM=",
-+    "hash": "sha256-ztoQ8xF42QdVNNBEh1Gcpvs1WjRwNB1RDTbU97sQ5jo=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/aws",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-aws",
--    "rev": "v6.38.0",
-+    "rev": "v6.42.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-picwxtQOtsBX8SkA64+ekFNDC7zIpg0CG66kelO2THk="
-+    "vendorHash": "sha256-koqH8h1oixv+cH6y9Z5mjgIVGB/XWHSo/UCgQW6bh2U="
-   },
-   "hashicorp_awscc": {
-     "hash": "sha256-wRuw+7z/CyAyqL4b6iKLqMuon4UcNxf8pBYHbt90FGw=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 513560`
+Commit: [`9d7c37f0692d04fbc832cfabfc76efc25f28855f`](https://github.com/NixOS/nixpkgs/commit/9d7c37f0692d04fbc832cfabfc76efc25f28855f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d7c37f0692d04fbc832cfabfc76efc25f28855f..pull/513560/head))
+Merge: [`10a24aa04a6237386a15383a27dc929410644fcb`](https://github.com/NixOS/nixpkgs/commit/10a24aa04a6237386a15383a27dc929410644fcb)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/24946331198
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- leocad
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- leocad
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
