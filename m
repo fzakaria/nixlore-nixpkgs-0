@@ -1,17 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poco: 1.15.1 -> 1.15.2
-Date: Sun, 26 Apr 2026 15:31:20 +0000
-Message-ID: <513282.r4177098514@nixpkgs.nixlore.dev>
-In-Reply-To: <513282@nixpkgs.nixlore.dev>
-References: <513282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spruce: 1.32.0 -> 1.35.0
+Date: Sun, 26 Apr 2026 15:31:24 +0000
+Message-ID: <513498.merged.1777217484@nixpkgs.nixlore.dev>
+In-Reply-To: <513498@nixpkgs.nixlore.dev>
+References: <513498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513282#pullrequestreview-4177098514
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513498
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Merged into master as 9299b730c28bdc537bf8fe53d933a6e754db474f.
