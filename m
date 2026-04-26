@@ -1,15 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Set mmap ASLR entropy dynamically
-Date: Sun, 26 Apr 2026 21:32:44 +0000
-Message-ID: <513771.c4323049354@nixpkgs.nixlore.dev>
-In-Reply-To: <513771@nixpkgs.nixlore.dev>
-References: <513771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: fix on darwin aarch64
+Date: Sun, 26 Apr 2026 21:37:39 +0000
+Message-ID: <513735.rc3144206922@nixpkgs.nixlore.dev>
+In-Reply-To: <513735.rc3143964213@nixpkgs.nixlore.dev>
+References: <513735@nixpkgs.nixlore.dev> <513735.rc3143964213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513771#issuecomment-4323049354
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513735#discussion_r3144206922
+X-GitHub-Login: dzmitry-lahoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we just set the `ARCH_MMAP_RND_BITS` default appropriately in the relevant Kconfigs instead? (I wonder if there’s a good reason to not just have that be `ARCH_MMAP_RND_BITS_MAX`…)
+> diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
+> @@ -55,6 +55,12 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+>    postPatch = ''
+>      touch xformers/components/__init__.py
+>      touch xformers/components/attention/__init__.py
+> +
+> +    # https://github.com/facebookresearch/xformers/issues/1394
+
+i will not open PR to https://github.com/facebookresearch/xformers repo
