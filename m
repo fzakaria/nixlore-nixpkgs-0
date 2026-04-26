@@ -1,51 +1,37 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] various: inherit missing meta attributes
-Date: Sun, 26 Apr 2026 23:11:31 +0000
-Message-ID: <513814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.ua-parser-builtins: add missing meta attributes
+Date: Sun, 26 Apr 2026 23:11:32 +0000
+Message-ID: <513814.patch.92814621f02f@nixpkgs.nixlore.dev>
+In-Reply-To: <513814@nixpkgs.nixlore.dev>
+References: <513814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513814/commits/92814621f02fa92a05ae02a855f58845e4957c55
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continuity of:
-- #512901
-
-Adding the meta attributes in packages where no `meta.homepage` have been set.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513814
-base-commit: 10fe40201357ed49631f476e5e808e0ee85b4246
+ .../python-modules/ua-parser-builtins/default.nix      | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/ua-parser-builtins/default.nix b/pkgs/development/python-modules/ua-parser-builtins/default.nix
+index 8d75882f6868..0af3d13faca7 100644
+--- a/pkgs/development/python-modules/ua-parser-builtins/default.nix
++++ b/pkgs/development/python-modules/ua-parser-builtins/default.nix
+@@ -24,4 +24,14 @@ buildPythonPackage rec {
+     pyyaml
+     versioningit
+   ];
++
++  meta = {
++    inherit (ua-parser.meta)
++      description
++      homepage
++      license
++      changelog
++      ;
++    maintainers = [ ];
++  };
+ }
