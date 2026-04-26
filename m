@@ -1,49 +1,35 @@
-From: "moeleak" <moeleak@users.noreply.github.com>
+From: "MoeLeak" <i@leak.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vkpeak: init at 0-unstable-2026-01-12
-Date: Sun, 26 Apr 2026 14:53:49 +0000
-Message-ID: <513712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add moeleak
+Date: Sun, 26 Apr 2026 14:53:50 +0000
+Message-ID: <513712.patch.e01ca2766bb7@nixpkgs.nixlore.dev>
+In-Reply-To: <513712@nixpkgs.nixlore.dev>
+References: <513712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513712/commits/e01ca2766bb71c2776a20917ce2e0ae256261774
 X-GitHub-Login: moeleak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vkpeak is a tool which profiles Vulkan devices to find their peak capacities.
-https://github.com/nihui/vkpeak
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513712
-base-commit: 91e054ac33c9c3acc79392f788ddfe31a39d7eff
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 720795fe5e52..94b7f38c04a3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18220,6 +18220,12 @@
+     githubId = 14153763;
+     name = "modderme123";
+   };
++  moeleak = {
++    email = "i@leak.moe";
++    github = "moeleak";
++    githubId = 52288096;
++    name = "moeleak";
++  };
+   mofrim = {
+     email = "mofrim@posteo.de";
+     github = "mofrim";
