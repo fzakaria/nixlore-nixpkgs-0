@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: 46.0.7 -> 47.0.0
-Date: Sun, 26 Apr 2026 13:30:28 +0000
-Message-ID: <513205.c4322134729@nixpkgs.nixlore.dev>
-In-Reply-To: <513205@nixpkgs.nixlore.dev>
-References: <513205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aprutil: unbreak Darwin/LLVM compilation, unvendor patch
+Date: Sun, 26 Apr 2026 13:35:31 +0000
+Message-ID: <513395.c4322144461@nixpkgs.nixlore.dev>
+In-Reply-To: <513395@nixpkgs.nixlore.dev>
+References: <513395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513205#issuecomment-4322134729
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513395#issuecomment-4322144461
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, you're fine! The real question is "how did _I_ not catch this?" :p
+Alternative solution - set `env.NIX_CFLAGS_COMPILE = "-std=gnu17";` - the project doesn't look likely to make another release anytime soon, so it could prevent future compiler updates breaking it again.
