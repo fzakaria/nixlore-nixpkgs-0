@@ -1,26 +1,37 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv.mkDerivation: small performance wins
-Date: Sun, 26 Apr 2026 20:22:15 +0000
-Message-ID: <513729.rc3144104072@nixpkgs.nixlore.dev>
-In-Reply-To: <513729.rc3144065815@nixpkgs.nixlore.dev>
-References: <513729@nixpkgs.nixlore.dev> <513729.rc3144065815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] picocrypt-ng: 2.00 -> 2.08
+Date: Sun, 26 Apr 2026 20:23:42 +0000
+Message-ID: <513779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513729#discussion_r3144104072
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513779
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -823,9 +823,8 @@ let
->        );
->  
->      let
-> -      mainProgram = meta.mainProgram or null;
->        env' = env // {
-> -        ${if mainProgram != null then "NIX_MAIN_PROGRAM" else null} = mainProgram;
-> +        ${if meta ? mainProgram then "NIX_MAIN_PROGRAM" else null} = meta.mainProgram;
->        };
+update picocrypt-ng to 2.08
 
-`mainProgram = null` returns no results in nixpkgs, so I think it's worth the performance improvement. I have a patch if you disagree, though.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513779
+base-commit: b62a7aa26a18e29f391a5e61bc428a197b2d6233
