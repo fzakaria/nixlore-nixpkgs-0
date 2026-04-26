@@ -1,36 +1,88 @@
 From: "ventu06" <ventu06g@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add ventu06
-Date: Sun, 26 Apr 2026 20:42:47 +0000
-Message-ID: <513781.patch.8046089854ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] screenie: init at 20120406
+Date: Sun, 26 Apr 2026 20:42:48 +0000
+Message-ID: <513781.patch.4d8b1bd07b43@nixpkgs.nixlore.dev>
 In-Reply-To: <513781@nixpkgs.nixlore.dev>
 References: <513781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513781/commits/8046089854ab516b195eec59d2a138f8d83558e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513781/commits/4d8b1bd07b435affc1ea9d2894b668ebec995a1e
 X-GitHub-Login: ventu06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/sc/screenie/package.nix | 63 ++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/sc/screenie/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ab3230b9685a..fd237ee1cb0d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -28680,6 +28680,13 @@
-     githubId = 24815061;
-     name = "Kevin De Baerdemaeker";
-   };
-+  ventu06 = {
-+    name = "Eduardo Venturini";
-+    email = "ventu06g@gmail.com";
-+    github = "ventu06";
-+    githubId = 35201396;
-+    keys = [ { fingerprint = "65E8 A0BF 95E0 044E 952C  8D8C 0C22 EDEC CE5B 24CE"; } ];
+diff --git a/pkgs/by-name/sc/screenie/package.nix b/pkgs/by-name/sc/screenie/package.nix
+new file mode 100644
+index 000000000000..3c73acc8189d
+--- /dev/null
++++ b/pkgs/by-name/sc/screenie/package.nix
+@@ -0,0 +1,63 @@
++{
++  fetchurl,
++  lib,
++  stdenv,
++  runCommand,
++  perl,
++  screen,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "screenie";
++  version = "20120406";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchurl {
++    url = "https://downloads.sourceforge.net/project/screenie/screenie-${finalAttrs.version}.tar.gz";
++    hash = "sha256-g+XmSdOZTgPrkqDQoEoOx07jlzqDwcpLq5KPPTt22HA=";
 +  };
-   veprbl = {
-     email = "veprbl@gmail.com";
-     github = "veprbl";
++
++  buildInputs = [
++    perl
++    screen
++  ];
++
++  postPatch = ''
++    substituteInPlace screenie --replace-fail "my \$SCREEN = 'screen';" "my \$SCREEN = '${lib.getExe' screen "screen"}';"
++  '';
++
++  postInstall = ''
++    mkdir -p $out/{bin,share/man/man1}
++    cp screenie $out/bin/
++    cp screenie.1 $out/share/man/man1/
++  '';
++
++  passthru.tests = {
++    help =
++      runCommand "${finalAttrs.pname}-test-help"
++        {
++          nativeBuildInputs = [ finalAttrs.finalPackage ];
++        }
++        ''
++          screenie --help 2>&1 > help.txt || true
++          grep "screenie - terminal screen-session handler\." help.txt
++          touch $out
++        '';
++  };
++
++  meta = {
++    description = "Lightweight GNU screen wrapper";
++    homepage = "https://sourceforge.net/projects/screenie/";
++    license = lib.licenses.artistic1;
++    longDescription = ''
++      screenie is a small and lightweight screen wrapper designed to simplify session selection on a system with multiple screen sessions.
++      screenie provides simple interactive menu to select the existing screen session or to create a new one.
++    '';
++    mainProgram = "screenie";
++    maintainers = [ lib.maintainers.ventu06 ];
++    platforms = lib.platforms.unix;
++  };
++
++})
