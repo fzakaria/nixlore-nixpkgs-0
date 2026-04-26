@@ -1,17 +1,23 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krita: Adding a swatch group breaks the palette docker (Krita 6.0.0)
-Date: Sun, 26 Apr 2026 21:49:19 +0000
-Message-ID: <511894.c4323078001@nixpkgs.nixlore.dev>
-In-Reply-To: <511894@nixpkgs.nixlore.dev>
-References: <511894@nixpkgs.nixlore.dev>
+Subject: Re: openssh: /etc/ssh/authorized_keys.d/%u should be created even if services.openssh.enable = false
+Date: Sun, 26 Apr 2026 22:42:08 +0000
+Message-ID: <511741.c4323220167@nixpkgs.nixlore.dev>
+In-Reply-To: <511741@nixpkgs.nixlore.dev>
+References: <511741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511894#issuecomment-4323078001
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511741#issuecomment-4323220167
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I asked krita developer and they said you need to "backup and delete the resources database. The appimages from master have foreign keys constraint enabled". Sorry I don't use KDE I don't know exactly what they mean.
+Not sure if we should use `security.pam.services.sudo.sshAgentAuth` or [security.pam.sshAgentAuth.enable](https://search.nixos.org/options?channel=unstable&include_modular_service_options=1&include_nixos_options=1&query=sshagentauth&show=option:security.pam.sshAgentAuth.enable). Also we may want to check that the paths in [security.pam.sshAgentAuth.authorizedKeysFiles](https://search.nixos.org/options?channel=unstable&include_modular_service_options=1&include_nixos_options=1&query=sshagentauth&show=option:security.pam.sshAgentAuth.authorizedKeysFiles) overlap with the authorized_keys.d directories.
 
-Anyway, I think I managed to observe some behavior difference between official 6.0 version krita appimage (which is on qt 6.8) and krita-6.1.0-prealpha-1bc5daf47f-x86_64.AppImage (which is on qt 6.11) so I believe this is a qt bug. In 6.11 version it's not exactly broken in the same way you described but it's visually gliching for me (I cannot scroll down the palette list), let me leave a comment in the KDE ticket
+I am a fan of something like the second option you proposed, though:
+
+>Alternatively create the /etc/ssh/authorized_keys.d/* files only if at least one of security.pam.services.sudo.sshAgentAuth or services.openssh.enable is true.
+
+Notably, it would not be a breaking change.
+
+Any opinions @philiptaron?
