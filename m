@@ -1,50 +1,21 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] noto-fonts-cjk-serif: use installFonts, finalAttrs and rootDir
-Date: Sun, 26 Apr 2026 00:53:53 +0000
-Message-ID: <513540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installFonts: add `{include,exclude}Fonts`
+Date: Sun, 26 Apr 2026 00:53:54 +0000
+Message-ID: <513516.c4320938516@nixpkgs.nixlore.dev>
+In-Reply-To: <513516@nixpkgs.nixlore.dev>
+References: <513516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513540
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513516#issuecomment-4320938516
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Use `installFonts` as tracked in #495640.
-2. Move to `finalAttrs`.
-3. Replace `sparseCheckout`+`sourceRoot` with `rootDir`.
+```bash
+for f in "${excludeFonts[@]}"; do
+    find -name "$f" -delete
+done
+```
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/513540
-base-commit: 7a544fb75e975f756df7e7681512ed22dcf54c18
+could also do an exclude, I'm not sure which is preferred, maybe both? (I know we discussed this over discord, but just for completeness in the issue)
