@@ -1,31 +1,51 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3.pkgs.pyqtgraph: disable more failing tests reported upstream
-Date: Mon, 27 Apr 2026 10:20:45 +0000
-Message-ID: <513973.patch.571df72d2e54@nixpkgs.nixlore.dev>
-In-Reply-To: <513973@nixpkgs.nixlore.dev>
-References: <513973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retoc: init at 0.1.5
+Date: Mon, 27 Apr 2026 10:21:26 +0000
+Message-ID: <513969.c4326148944@nixpkgs.nixlore.dev>
+In-Reply-To: <513969@nixpkgs.nixlore.dev>
+References: <513969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513973/commits/571df72d2e5415206b410824eb10ad96bea23245
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513969#issuecomment-4326148944
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyqtgraph/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
-index d021a3e4c6c7..6ee92d850f6e 100644
---- a/pkgs/development/python-modules/pyqtgraph/default.nix
-+++ b/pkgs/development/python-modules/pyqtgraph/default.nix
-@@ -73,6 +73,8 @@ buildPythonPackage (finalAttrs: {
-     # See https://github.com/pyqtgraph/pyqtgraph/issues/3485
-     "test_maps_tick_values_to_local_times"
-     "test_maps_hour_ticks_to_local_times_when_skip_greater_than_one"
-+    "test_plotscene"
-+    "test_simple"
-   ]
-   ++ lib.optionals (!stdenv.hostPlatform.isx86) [
-     # small precision-related differences on other architectures,
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 513969`
+Commit: [`e115926f971676393d7f38dbf33a0e636bcc63f3`](https://github.com/NixOS/nixpkgs/commit/e115926f971676393d7f38dbf33a0e636bcc63f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e115926f971676393d7f38dbf33a0e636bcc63f3..pull/513969/head))
+Merge: [`9bf060f6d2a6539740626945e68527e9cca382b0`](https://github.com/NixOS/nixpkgs/commit/9bf060f6d2a6539740626945e68527e9cca382b0)
+
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/24989012303
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- retoc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- retoc
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- retoc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- retoc
