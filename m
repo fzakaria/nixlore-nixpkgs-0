@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: crashes associated with libgallium-25.2.6.so and nvidia cards
-Date: Tue, 21 Apr 2026 16:08:07 +0000
-Message-ID: <475673.c4290048031@nixpkgs.nixlore.dev>
-In-Reply-To: <475673@nixpkgs.nixlore.dev>
-References: <475673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gaphas: 5.1.1 -> 5.1.2
+Date: Mon, 27 Apr 2026 17:04:53 +0000
+Message-ID: <475665.c4328932932@nixpkgs.nixlore.dev>
+In-Reply-To: <475665@nixpkgs.nixlore.dev>
+References: <475665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475673#issuecomment-4290048031
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475665#issuecomment-4328932932
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I upgraded from Nixpkgs 24.11 to 25.11 and started to experience constant crashes. Each crash happens at least minutes/hours after starting up Firefox, making it tricky to reproduce.
-
-Sometimes it causes my LXQt desktop to freeze as well.
+Done in ac0ad7b1528247e635b813d21033e682a7c4712b
