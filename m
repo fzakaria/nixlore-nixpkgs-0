@@ -1,19 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto: 2.0.22 -> 2.1.2
-Date: Mon, 27 Apr 2026 08:15:54 +0000
-Message-ID: <511207.r4179221473@nixpkgs.nixlore.dev>
-In-Reply-To: <511207@nixpkgs.nixlore.dev>
-References: <511207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] apache-airflow: 3.1.7 - > 3.2.1
+Date: Mon, 27 Apr 2026 08:47:49 +0000
+Message-ID: <511550.c4325512815@nixpkgs.nixlore.dev>
+In-Reply-To: <511550@nixpkgs.nixlore.dev>
+References: <511550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511207#pullrequestreview-4179221473
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511550#issuecomment-4325512815
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This needs accompanying changes to the nixos module.
-
-I created https://github.com/NixOS/nixpkgs/pull/512073, cherry-picked the commit from this PR, and added the required module changes.
+@mweinelt can you maybe take a look, it fixes bunch of security issues found in outdated airflow (2 new today). The binary worked okay on a shallow check before I dropped fastapi update and rebased on fresh staging.
