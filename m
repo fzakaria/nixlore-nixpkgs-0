@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.11.7 -> 0.11.8
-Date: Mon, 27 Apr 2026 14:32:19 +0000
-Message-ID: <514030.c4327817367@nixpkgs.nixlore.dev>
-In-Reply-To: <514030@nixpkgs.nixlore.dev>
-References: <514030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebridge-config-ui-x: 5.18.0 -> 5.22.0
+Date: Mon, 27 Apr 2026 14:32:31 +0000
+Message-ID: <513802.merged.1777300351@nixpkgs.nixlore.dev>
+In-Reply-To: <513802@nixpkgs.nixlore.dev>
+References: <513802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514030#issuecomment-4327817367
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513802
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why does this cause so many rebuilds? Do we have packages that depend on uv rather than uv-build?
+Merged into master as 796d56c1b08fca60c71447244669028cff91d29d.
