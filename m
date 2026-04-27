@@ -1,50 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strace: 6.19 -> 7.0
-Date: Mon, 27 Apr 2026 09:49:06 +0000
-Message-ID: <513963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strace: 6.19 -> 7.0
+Date: Mon, 27 Apr 2026 09:49:07 +0000
+Message-ID: <513963.patch.018287dfea71@nixpkgs.nixlore.dev>
+In-Reply-To: <513963@nixpkgs.nixlore.dev>
+References: <513963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513963/commits/018287dfea7130629fc00fd92f4b270903e198ba
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ChangeLog: https://github.com/strace/strace/releases/tag/v7.0
-
-Also, colors :tada:
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513963
-base-commit: afac5ae535432f0bbbe82de7102d0b072a56e7cb
+ pkgs/by-name/st/strace/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/st/strace/package.nix b/pkgs/by-name/st/strace/package.nix
+index 9820ae631ab2..86f8b0fa4c42 100644
+--- a/pkgs/by-name/st/strace/package.nix
++++ b/pkgs/by-name/st/strace/package.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "strace";
+-  version = "6.19";
++  version = "7.0";
+ 
+   src = fetchurl {
+     url = "https://strace.io/files/${finalAttrs.version}/strace-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-4HbIUe7AlySG7IQhZP3FRUf50Xq9PRRJ3osSD10pkUM=";
++    hash = "sha256-bJJBm+Py7FYLMXKKRlIhfFmGTIZCunsbN3GxsBOtB0s=";
+   };
+ 
+   separateDebugInfo = true;
