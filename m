@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add documentation for fetcher `fetchMavenArtifact`
-Date: Sun, 26 Apr 2026 21:02:06 +0000
-Message-ID: <504117.c4322994213@nixpkgs.nixlore.dev>
-In-Reply-To: <504117@nixpkgs.nixlore.dev>
-References: <504117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.gcsfs: 2026.1.0 -> 2026.3.0
+Date: Mon, 27 Apr 2026 15:27:25 +0000
+Message-ID: <504196.c4328258390@nixpkgs.nixlore.dev>
+In-Reply-To: <504196@nixpkgs.nixlore.dev>
+References: <504196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504117#issuecomment-4322994213
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504196#issuecomment-4328258390
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not qualified to review this :)
+Does someone still have the source corresponding to the original hash?
