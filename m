@@ -1,15 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pygtfs: 0.1.10 -> 0.1.11
-Date: Mon, 27 Apr 2026 17:19:17 +0000
-Message-ID: <510632.merged.1777310357@nixpkgs.nixlore.dev>
-In-Reply-To: <510632@nixpkgs.nixlore.dev>
-References: <510632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] athens: 0.16.2 -> 0.17.0
+Date: Mon, 27 Apr 2026 20:57:34 +0000
+Message-ID: <510665.c4330399033@nixpkgs.nixlore.dev>
+In-Reply-To: <510665@nixpkgs.nixlore.dev>
+References: <510665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510632
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510665#issuecomment-4330399033
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31ed240e51c833cae5437a861750bb44c8dab9e4.
+The change broke `go.tests` eval in `master`:
+```
+$ nix build --no-link -f. go.tests
+error:
+       … while evaluating the attribute 'athens'
+         at pkgs/development/compilers/go/tests.nix:27:3:
+           26|   };
+           27|   athens = testers.testVersion { package = athens'; };
+             |   ^
+           28| }
+
+       … while evaluating the 'name' attribute of a derivation
+
+       … while evaluating a branch condition
+         at lib/strings.nix:2903:5:
+         2902|     # First detect the common case of already valid strings, to speed those up
+         2903|     if stringLength string <= 207 && okRegex string != null then
+             |     ^
+         2904|       unsafeDiscardStringContext string
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: function 'anonymous lambda' called with unexpected argument 'buildGoModule'
+       at pkgs/by-name/at/athens/package.nix:1:1:
+            1| {
+             | ^
+            2|   lib,
+```
