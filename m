@@ -1,53 +1,77 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] psysh: unbreak, update `vendorHash`
-Date: Mon, 27 Apr 2026 09:53:51 +0000
-Message-ID: <513966.patch.5d9a6478569d@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] psysh: 0.12.7 -> 0.12.19
+Date: Mon, 27 Apr 2026 09:53:52 +0000
+Message-ID: <513966.patch.2f419deece36@nixpkgs.nixlore.dev>
 In-Reply-To: <513966@nixpkgs.nixlore.dev>
 References: <513966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/5d9a6478569d6c745be570a119450ce0ea546cb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/2f419deece363cf948690f338a920fe3f96d2d70
 X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The vendorHash here is actually what would result if I ran
-`composer remove roave/security-advisories` in composerVendor's preBuild.
-(I cannot get a vendorHash otherwise, as the security advisory stops me
-from creating it.)
+composer.json and lock were moved to build directory
 
-(cherry picked from commit b42c44d76ca30d1a15ef90ccf31ef652e9f3e24d)
+(cherry picked from commit aae6550ebacef5e07acb20aeec5810c944418568)
 ---
- pkgs/by-name/ps/psysh/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/by-name/ps/psysh/package.nix | 23 +++++++----------------
+ 1 file changed, 7 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/by-name/ps/psysh/package.nix b/pkgs/by-name/ps/psysh/package.nix
-index a286afa171f5..8c77bd196f4f 100644
+index 8c77bd196f4f..2ac79df58436 100644
 --- a/pkgs/by-name/ps/psysh/package.nix
 +++ b/pkgs/by-name/ps/psysh/package.nix
-@@ -40,12 +40,12 @@ php.buildComposerProject2 (finalAttrs: {
+@@ -1,6 +1,5 @@
+ {
+   fetchFromGitHub,
+-  fetchurl,
+   lib,
+   php,
+   versionCheckHook,
+@@ -8,19 +7,14 @@
  
-     preBuild = ''
-       composer config platform.php 7.4
--      composer require --no-update symfony/polyfill-iconv:1.31 symfony/polyfill-mbstring:1.31
--      composer require --no-update --dev roave/security-advisories:dev-latest
--      composer update --lock --no-install
-+      composer require --no-cache --no-update symfony/polyfill-iconv:1.31 symfony/polyfill-mbstring:1.31
-+      composer require --no-cache --no-update --dev roave/security-advisories:dev-latest
-+      composer update --no-cache --lock --no-install
+ let
+   pname = "psysh";
+-  version = "0.12.7";
++  version = "0.12.19";
+ 
+   src = fetchFromGitHub {
+     owner = "bobthecow";
+     repo = "psysh";
+     tag = "v${version}";
+-    hash = "sha256-dgMUz7lB1XoJ08UvF9XMZGVXYcFK9sNnSb+pcwfeoqQ=";
+-  };
+-
+-  composerLock = fetchurl {
+-    name = "composer.lock";
+-    url = "https://github.com/bobthecow/psysh/releases/download/v${version}/composer-v${version}.lock";
+-    hash = "sha256-JYJksHKyKKhU248hLPaNXFCh3X+5QiT8iNKzeGc1ZPw=";
++    hash = "sha256-Gdye6+fdqqxgHqq79XJgSkywP1IMMAIVexh0kEol0Jw=";
++    forceFetchGit = true;
+   };
+ in
+ php.buildComposerProject2 (finalAttrs: {
+@@ -35,17 +29,14 @@ php.buildComposerProject2 (finalAttrs: {
+       src
+       version
+       pname
+-      composerLock
+       ;
+ 
+-    preBuild = ''
+-      composer config platform.php 7.4
+-      composer require --no-cache --no-update symfony/polyfill-iconv:1.31 symfony/polyfill-mbstring:1.31
+-      composer require --no-cache --no-update --dev roave/security-advisories:dev-latest
+-      composer update --no-cache --lock --no-install
++    preConfigure = ''
++      cp build/composer.json .
++      cp build/composer.lock .
      '';
  
--    vendorHash = "sha256-8l5bQ+VnLOtPUspMN1f+iXo7LldPTuYqyrAeW2aVoH8=";
-+    vendorHash = "sha256-jKQyQSg08uDTO2RzQCQlKzNiYtXyqiHNdjO+TwIjeUY=";
+-    vendorHash = "sha256-jKQyQSg08uDTO2RzQCQlKzNiYtXyqiHNdjO+TwIjeUY=";
++    vendorHash = "sha256-REcymcAZoTZcSSrMcjIe14pICwSIw1WR4nHWgYFILzI=";
    };
  
    doInstallCheck = true;
-@@ -58,7 +58,5 @@ php.buildComposerProject2 (finalAttrs: {
-     mainProgram = "psysh";
-     license = lib.licenses.mit;
-     homepage = "https://psysh.org/";
--    # `composerVendor` doesn't build
--    broken = true;
-   };
- })
