@@ -1,33 +1,34 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] immich-kiosk: migrate from fetcherVersion = 2 to fetcherVersion = 3
+Subject: [PATCH 00/10] various: migrate fetchPnpmDeps from fetcherVersion = 2 to fetcherVersion = 3 (part 3)
 Date: Mon, 27 Apr 2026 15:36:34 +0000
-Message-ID: <514073.patch.6f869fd6e659@nixpkgs.nixlore.dev>
-In-Reply-To: <514073@nixpkgs.nixlore.dev>
-References: <514073@nixpkgs.nixlore.dev>
+Message-ID: <514074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514073/commits/6f869fd6e659a617b0bc02f5d8ae5c3dd1768927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514074
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/immich-kiosk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Migrate various packages using `fetchPnpmDeps` from `fetcherVersion = 2` to `fetcherVersion = 3` and update their hashes accordingly.
 
-diff --git a/pkgs/by-name/im/immich-kiosk/package.nix b/pkgs/by-name/im/immich-kiosk/package.nix
-index c65ff71cbb01..4ef4132a37af 100644
---- a/pkgs/by-name/im/immich-kiosk/package.nix
-+++ b/pkgs/by-name/im/immich-kiosk/package.nix
-@@ -33,8 +33,8 @@ buildGoModule rec {
-       ;
-     pnpm = pnpm_9;
-     sourceRoot = "${src.name}/frontend";
--    hash = "sha256-ELIbM+tWOGntv8XmNvRZ/Q2iSRq0g9Kv5LnkwLPisPM=";
--    fetcherVersion = 2;
-+    hash = "sha256-8iKug4zsX3u0vS68osKRW6iOP+A3OdjI3yxNPIJaQqM=";
-+    fetcherVersion = 3;
-   };
- 
-   # Frontend is in a subdirectory
+`fetcherVersion = 2` produces an unpacked pnpm store. Version 3 produces a single zstd-compressed tarball, which is more reproducible and avoids touching individual store files at fixup time.
+
+Split across four PRs to keep each one reviewable.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514074
+base-commit: 0285cfff9886ad52d3298648c1cb8b523a2314df
