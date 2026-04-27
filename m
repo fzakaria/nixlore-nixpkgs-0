@@ -1,15 +1,23 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: direnv
-Date: Mon, 27 Apr 2026 13:45:06 +0000
-Message-ID: <513019.closed.1777297506@nixpkgs.nixlore.dev>
-In-Reply-To: <513019@nixpkgs.nixlore.dev>
-References: <513019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/resolvconf: Enable by default
+Date: Mon, 27 Apr 2026 13:57:39 +0000
+Message-ID: <512584.rc3147820020@nixpkgs.nixlore.dev>
+In-Reply-To: <512584.rc3143817549@nixpkgs.nixlore.dev>
+References: <512584@nixpkgs.nixlore.dev> <512584.rc3143817549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513019
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512584#discussion_r3147820020
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+> @@ -369,6 +356,8 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
+> 
+>  - `systemd.network.*` has been updated to support all configuration options from upstream `networkd` version 259.
+> 
+> +- `networking.resolvconf.enable` is no longer predicated on the existence of `environment.etc."resolv.conf"`, and instead is set to false explicitly when systemd-resolved is in use.
+> +
+
+I still see the previous phrasing though?
