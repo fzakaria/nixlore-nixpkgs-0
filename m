@@ -1,46 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/facter: do not run nix-shell with sudo
-Date: Mon, 27 Apr 2026 13:35:32 +0000
-Message-ID: <514029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/facter: do not run nix-shell with sudo
+Date: Mon, 27 Apr 2026 13:35:33 +0000
+Message-ID: <514029.patch.c722d594fb4c@nixpkgs.nixlore.dev>
+In-Reply-To: <514029@nixpkgs.nixlore.dev>
+References: <514029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514029/commits/c722d594fb4c2092c71f1cad0edd0acea5091b60
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514029
-base-commit: 03d1cfbcda103727510aec85d065187b8c8fcaf1
+ nixos/modules/hardware/facter/facter.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/hardware/facter/facter.md b/nixos/modules/hardware/facter/facter.md
+index fac440d64970..cf4fc93703a7 100644
+--- a/nixos/modules/hardware/facter/facter.md
++++ b/nixos/modules/hardware/facter/facter.md
+@@ -14,7 +14,7 @@ and system settings.
+ To generate a hardware report, run the following command as root on the target machine:
+ 
+ ```console
+-$ sudo nix-shell -p nixos-facter --run 'nixos-facter -o facter.json'
++$ nix-shell -p nixos-facter --run 'sudo nixos-facter -o facter.json'
+ ```
+ 
+ This scans your system and produces a JSON report containing:
