@@ -1,13 +1,13 @@
-From: "Kruemmelspalter" <Kruemmelspalter@users.noreply.github.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/logiops: init
-Date: Mon, 27 Apr 2026 11:52:52 +0000
-Message-ID: <511476.rc3147056039@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 12:01:20 +0000
+Message-ID: <511476.rc3147104641@nixpkgs.nixlore.dev>
 In-Reply-To: <511476.rc3147039935@nixpkgs.nixlore.dev>
 References: <511476@nixpkgs.nixlore.dev> <511476.rc3147039935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511476#discussion_r3147056039
-X-GitHub-Login: Kruemmelspalter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511476#discussion_r3147104641
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        serviceConfig.ExecStart = [
 > +          ""
 
-also, does the daemon need to run as root? otherwise it would make sense to change it to DynamicUser= with SupplementaryGroups= that give it permissions to access the devices
+> what is the empty string doing here? if it is to override the original ExecStart, wouldn't it make more sense to do `ExecStart = lib.mkForce [ "${lib.getExe cfg.package} -c ${configFile}" ];`?
+
+I couldn't find this approach used in the nixpkgs repository. I’d be happy to make changes if you can point out where this pattern is applied.
