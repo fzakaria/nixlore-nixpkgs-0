@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "andrew-myer" <andrew-myer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yardstick: 0.16.1 -> 0.16.2
-Date: Mon, 27 Apr 2026 15:50:31 +0000
-Message-ID: <514013.merged.1777305031@nixpkgs.nixlore.dev>
-In-Reply-To: <514013@nixpkgs.nixlore.dev>
-References: <514013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grype: 0.108.0 -> 0.111.1
+Date: Mon, 27 Apr 2026 15:51:26 +0000
+Message-ID: <513995.r4182331844@nixpkgs.nixlore.dev>
+In-Reply-To: <513995@nixpkgs.nixlore.dev>
+References: <513995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514013
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513995#pullrequestreview-4182331844
+X-GitHub-Login: andrew-myer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7183fd28ad41368f9087656b7cfcb7edde255331.
+Approved.
+
+Reviewed-by: andrew-myer <andrew-myer@users.noreply.github.com>
