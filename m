@@ -1,15 +1,16 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: fix cross-compilation
-Date: Mon, 27 Apr 2026 01:31:16 +0000
-Message-ID: <504885.merged.1777253476@nixpkgs.nixlore.dev>
-In-Reply-To: <504885@nixpkgs.nixlore.dev>
-References: <504885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msolve: guard SIMD instructions
+Date: Mon, 27 Apr 2026 07:21:08 +0000
+Message-ID: <504843.c4324999657@nixpkgs.nixlore.dev>
+In-Reply-To: <504843@nixpkgs.nixlore.dev>
+References: <504843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504885
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504843#issuecomment-4324999657
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7c27844356eabd605be94063cc29674cf201bed.
+Successfully created backport PR for `release-25.11`:
+- #513891
