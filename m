@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecspresso: 2.8.1 -> 2.8.2
-Date: Mon, 27 Apr 2026 19:55:42 +0000
-Message-ID: <513625.r4183786817@nixpkgs.nixlore.dev>
-In-Reply-To: <513625@nixpkgs.nixlore.dev>
-References: <513625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docling-ibm-models: 3.13.0 -> 3.13.2
+Date: Mon, 27 Apr 2026 19:56:18 +0000
+Message-ID: <513628.r4183791074@nixpkgs.nixlore.dev>
+In-Reply-To: <513628@nixpkgs.nixlore.dev>
+References: <513628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513625#pullrequestreview-4183786817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513628#pullrequestreview-4183791074
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
