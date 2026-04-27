@@ -1,35 +1,50 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sseclient-py: fix changelog URL
-Date: Mon, 27 Apr 2026 21:47:50 +0000
-Message-ID: <514216.patch.b0670f8a6464@nixpkgs.nixlore.dev>
-In-Reply-To: <514216@nixpkgs.nixlore.dev>
-References: <514216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pynzbgetapi: remove broken changelog URL
+Date: Mon, 27 Apr 2026 21:47:56 +0000
+Message-ID: <514217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514216/commits/b0670f8a64645d286acedcfff62d96c7c62187c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514217
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The src.tag attribute already contains the "sseclient-py-" prefix,
-so the changelog URL was being doubled and returned 404.
+Upstream has not tagged or released 0.4.0 on GitHub (latest tag is `0.3.0`, latest release is `0.2.0`), so no changelog page exists for this version.
 
-See https://github.com/NixOS/nixpkgs/issues/514132
+Part of #514132.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/sseclient-py/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/sseclient-py/default.nix b/pkgs/development/python-modules/sseclient-py/default.nix
-index 30803aaa6b10..8ba8a402e702 100644
---- a/pkgs/development/python-modules/sseclient-py/default.nix
-+++ b/pkgs/development/python-modules/sseclient-py/default.nix
-@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Pure-Python Server Side Events (SSE) client";
-     homepage = "https://github.com/mpetazzoni/sseclient";
--    changelog = "https://github.com/mpetazzoni/sseclient/releases/tag/sseclient-py-${finalAttrs.src.tag}";
-+    changelog = "https://github.com/mpetazzoni/sseclient/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ jamiemagee ];
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/514217
+base-commit: db2b4d10e7de4d688a29056374bb2f9eec5c1492
