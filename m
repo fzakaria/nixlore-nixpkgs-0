@@ -1,30 +1,49 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: fix incorrect changelogs
-Date: Mon, 27 Apr 2026 19:01:56 +0000
-Message-ID: <514132.c4329688756@nixpkgs.nixlore.dev>
-In-Reply-To: <514132@nixpkgs.nixlore.dev>
-References: <514132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport 25.11] wayle: init at 0.2.3
+Date: Mon, 27 Apr 2026 19:02:54 +0000
+Message-ID: <514137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329688756
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514137
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `wtcat` #512551
-- [x] `xnlinkfinder` #514548
-- [x] `yafc-ce` #514504
-- [ ] `yarr` @sikmir @christoph-heiss
-- [ ] `yatto` @gwg313
-- [x] https://github.com/NixOS/nixpkgs/pull/514212
-- [x] `yudit` #514355
-- [x] `zapper` #512551
-- [ ] `zed` #514399
-- [ ] `zf` @dit7ya @mmlb
-- [x] `zgrab2` #512551
-- [ ] `zigPackages.0.14`, `zigPackages.0.15`, `zig_0_14`, `zig_0_15` @RossComputerGuy
-- [ ] `zsh-powerlevel10k` #518666
-- [ ] `zulip-term` #516547
+This is a simple backport of #503416 and #514090
 
-you've reached the end :)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+(cherry-picked from 70946db)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514137
+base-commit: b8698d0d0cc86cc9f4cb35e41e2544bf90bcdfdc
