@@ -1,35 +1,31 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] stdenv.mkDerivation: check meta.mainProgram from original meta
-Date: Mon, 27 Apr 2026 04:07:00 +0000
-Message-ID: <513858.patch.fde4f1c5a058@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] stdenv.mkDerivation: avoid concat if separateDebugInfo' is false
+Date: Mon, 27 Apr 2026 04:07:01 +0000
+Message-ID: <513858.patch.26b51ec16dd3@nixpkgs.nixlore.dev>
 In-Reply-To: <513858@nixpkgs.nixlore.dev>
 References: <513858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513858/commits/fde4f1c5a0583e00bee4a91efb675deb9d74785d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513858/commits/26b51ec16dd3fa98121a02da6b34a86ad0420776
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We define a meta variable in the same let block as the result of
-the `commonMeta` call. Avoiding evaluating the result of that call
-until we need to is preferable.
 ---
- pkgs/stdenv/generic/make-derivation.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/stdenv/generic/make-derivation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index eaa2ca0d6afc..54282e05df77 100644
+index 54282e05df77..a64b1119fead 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -866,7 +866,8 @@ let
-       );
+@@ -399,7 +399,7 @@ let
+           } requires __structuredAttrs if {dis,}allowedRequisites or {dis,}allowedReferences is set"
+         else
+           actualValue;
+-      outputs' = outputs ++ optional separateDebugInfo' "debug";
++      outputs' = if separateDebugInfo' then outputs ++ [ "debug" ] else outputs;
  
-     let
--      env' = if meta ? mainProgram then env // { NIX_MAIN_PROGRAM = meta.mainProgram; } else env;
-+      env' =
-+        if attrs ? meta.mainProgram then env // { NIX_MAIN_PROGRAM = attrs.meta.mainProgram; } else env;
- 
-       derivationArg = makeDerivationArgument (
-         removeAttrs attrs [
+       concretizeFlagImplications =
+         flag: impliesFlags: list:
