@@ -1,21 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgbackrest: drop
-Date: Mon, 27 Apr 2026 13:18:54 +0000
-Message-ID: <514015.r4181211851@nixpkgs.nixlore.dev>
-In-Reply-To: <514015@nixpkgs.nixlore.dev>
-References: <514015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] expat: 2.7.5 -> 2.8.0
+Date: Mon, 27 Apr 2026 13:19:45 +0000
+Message-ID: <514025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514015#pullrequestreview-4181211851
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514025
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `staging-25.11`, triggered by a label in #513166.
 
-The release schedule has just started restricting breaking changes, so no.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-The upstream package has been archived *hours ago*. There is really **no point** in throwing the package out of Nixpkgs that quickly. It has not become more insecure in the last 4 hours, suddenly.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-We really need to give people a bit of time to react, see whether they want to fork it and so on.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514025
+base-commit: 2e431ef194f40ffd278aa9c8d8e779d010ee786c
