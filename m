@@ -1,17 +1,19 @@
-From: "GamerBene19" <GamerBene19@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-boot: systemd stage 1 does not support Yubikeys yet
-Date: Mon, 27 Apr 2026 18:08:52 +0000
-Message-ID: <513332.c4329373488@nixpkgs.nixlore.dev>
-In-Reply-To: <513332@nixpkgs.nixlore.dev>
-References: <513332@nixpkgs.nixlore.dev>
+Subject: Re: man-db/groff: manpages rendering much slower after recent nixpkgs bump
+Date: Mon, 27 Apr 2026 18:12:41 +0000
+Message-ID: <513348.c4329396807@nixpkgs.nixlore.dev>
+In-Reply-To: <513348@nixpkgs.nixlore.dev>
+References: <513348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513332#issuecomment-4329373488
-X-GitHub-Login: GamerBene19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513348#issuecomment-4329396807
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are no plans to support the old `yubikeySupport` mechanism, so it will be removed in 26.11.
+@thiagokokada are you comfortable with including the following patch in you nixpkgs groff build? [fix-grotty-performance-regression.patch](https://github.com/user-attachments/files/27136537/fix-grotty-performance-regression.patch)
 
-Are there other options to use a Yubikey for disk encrpytion, or is that something that will "simply" no longer be supported?
+With it processing the `configuration.nix.5` manpage with groff 1.24.1 to 4.19 seconds compared to 3.49 seconds using groff 1.23.0, which seems to be an improvement from the current state.
+
+If the patch works for you I'm happy to create the appropriate PR.
