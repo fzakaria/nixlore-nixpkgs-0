@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hurl: 7.1.0 -> 8.0.1
-Date: Mon, 27 Apr 2026 15:20:06 +0000
-Message-ID: <513991.r4182110849@nixpkgs.nixlore.dev>
-In-Reply-To: <513991@nixpkgs.nixlore.dev>
-References: <513991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owi: 0.2-unstable-2026-04-12 -> 0.2-unstable-2026-04-27
+Date: Mon, 27 Apr 2026 15:24:02 +0000
+Message-ID: <514053.merged.1777303442@nixpkgs.nixlore.dev>
+In-Reply-To: <514053@nixpkgs.nixlore.dev>
+References: <514053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513991#pullrequestreview-4182110849
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514053
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 6d1a40f49a12625e75c536f96e1071efb8e48195.
