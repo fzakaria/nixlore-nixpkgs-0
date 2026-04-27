@@ -1,19 +1,29 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frr: 10.5.3 -> 10.6.0
-Date: Mon, 27 Apr 2026 10:25:54 +0000
-Message-ID: <513968.r4180086176@nixpkgs.nixlore.dev>
-In-Reply-To: <513968@nixpkgs.nixlore.dev>
-References: <513968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] src-cli: 7.1.0 -> 7.2.0
+Date: Mon, 27 Apr 2026 10:27:29 +0000
+Message-ID: <513798.c4326191234@nixpkgs.nixlore.dev>
+In-Reply-To: <513798@nixpkgs.nixlore.dev>
+References: <513798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513968#pullrequestreview-4180086176
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513798#issuecomment-4326191234
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@keegancsmith wants to merge this PR.
 
-Are there any other reverse dependencies that do not build without zeromq? If yes, we should just disable the test(s) that fail because of zeromq.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: keegancsmith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: keegancsmith is a maintainer of all touched packages on the master branch.
 
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
