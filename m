@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: radare2 < 6.1.4 Command Injection via PDB Parser print_gvars()
-Date: Mon, 27 Apr 2026 15:11:29 +0000
-Message-ID: <510500.closed.1777302689@nixpkgs.nixlore.dev>
-In-Reply-To: <510500@nixpkgs.nixlore.dev>
-References: <510500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peergos: 1.22.0 -> 1.23.0
+Date: Mon, 27 Apr 2026 16:11:57 +0000
+Message-ID: <510200.c4328571795@nixpkgs.nixlore.dev>
+In-Reply-To: <510200@nixpkgs.nixlore.dev>
+References: <510200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510500
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510200#issuecomment-4328571795
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done in #510838.
