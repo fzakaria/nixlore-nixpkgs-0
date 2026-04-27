@@ -1,19 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: man-db/groff: manpages rendering much slower after recent nixpkgs bump
-Date: Mon, 27 Apr 2026 11:03:57 +0000
-Message-ID: <513348.c4326434102@nixpkgs.nixlore.dev>
-In-Reply-To: <513348@nixpkgs.nixlore.dev>
-References: <513348@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud: systemd-run in nextcloud-occ may leak secrets to the journal
+Date: Mon, 27 Apr 2026 11:09:17 +0000
+Message-ID: <513470.c4326467018@nixpkgs.nixlore.dev>
+In-Reply-To: <513470@nixpkgs.nixlore.dev>
+References: <513470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513348#issuecomment-4326434102
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513470#issuecomment-4326467018
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For what it's worth I've been running groff 1.24.1 on macOS aarch64 for quite some time now and have not noticed any performance regression.
+So, we can work around the immediate issue by adding `--description "OCC"` to it.
 
-I just want to confirm that I switched my darwin machine to 0726a0ecb6d4e08f6adced58726b95db924cef57 and I can reproduce a similar slowdown with `man 5 home-configuration.nix` from Home-Manager (not `man 5 configuration.nix` though, since nix-darwin manual is not big enough to cause the issue).
+That being said
 
-Now keep in mind that Home-Manager manual is still not as big as NixOS manual, so in this particular case the manpage shows in a few seconds instead of dozen of seconds. But it is still a regression compared to groff 1.23.0.
+* the cmdline is usually world-readable, so secrets shouldn't belong there in the first place (I agree that logs persist this so it makes things strictly worse, I'm only saying that while this has a security implication, I consider the severity relatively low).
+* this is not a complete solution: on systems with `polkit` this is not enough:
+
+```
+systemd-run --description "foo" -- /bin/sh -c 'echo hi'
+```
+
+```
+Apr 27 12:02:06 snens polkitd[1886]: Operator of unix-session:3 successfully authenticated as unix-user:ma27 to gain TEMPORARY authorization for action org.freedesktop.systemd1.manage-units for system-bus-name::1.32608 [systemd-run --description foo -- /bin/sh -c echo hi] (owned by unix-user:ma27)
+Apr 27 12:02:06 snens systemd[1]: Started foo.
+```
