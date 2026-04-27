@@ -1,22 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qemu: Add Canokey and Ceph support by default in the full QEMU package
-Date: Mon, 27 Apr 2026 21:32:13 +0000
-Message-ID: <514045.r4184325667@nixpkgs.nixlore.dev>
-In-Reply-To: <514045@nixpkgs.nixlore.dev>
-References: <514045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbao: patch to allow in-store plugin binaries
+Date: Mon, 27 Apr 2026 21:35:00 +0000
+Message-ID: <513848.c4330596272@nixpkgs.nixlore.dev>
+In-Reply-To: <513848@nixpkgs.nixlore.dev>
+References: <513848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514045#pullrequestreview-4184325667
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513848#issuecomment-4330596272
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Going to approve this. I think the check is overly paranoid. It wouldn't matter if it was removed entirely. As the path in the config is set by a trusted user - typically root. And if you can't trust root, your system is broken anyway.
 
-If I understand correctly, this will not be in 26.05 so the fact that release notes say canokey support in qemu is not enabled by default is still correct?
-If so, then this PR looks good to me.
-
-For reference, here are the reasons canokey was not enabled by default: https://github.com/NixOS/nixpkgs/pull/504226#pullrequestreview-4046955996 I have no personal opinion on the question.
-
-Reviewed-by: symphorien <symphorien@users.noreply.github.com>
+Furthermore, it looks like the config has the sha256sum, which means this is still somewhat paranoid.
