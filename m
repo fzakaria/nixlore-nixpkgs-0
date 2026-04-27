@@ -1,20 +1,28 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh_hpn: 10.2p1 -> 10.3p1
-Date: Mon, 27 Apr 2026 05:31:20 +0000
-Message-ID: <513862.c4324408862@nixpkgs.nixlore.dev>
-In-Reply-To: <513862@nixpkgs.nixlore.dev>
-References: <513862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.idea: 2026.1 -> 2026.1.1
+Date: Mon, 27 Apr 2026 05:36:03 +0000
+Message-ID: <513661.c4324424803@nixpkgs.nixlore.dev>
+In-Reply-To: <513661@nixpkgs.nixlore.dev>
+References: <513661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513862#issuecomment-4324408862
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513661#issuecomment-4324424803
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/nix/store/igzfaghv4an24b4n8ipl4k7cpyb9c6pp-vm-test-run-borgbackup
-/nix/store/nd7df08hpyv331zcjgrxmkw7clmdsy7y-vm-test-run-initrd-network-ssh
-/nix/store/95yhb1va7p83sj3rgdxwn2icynlzd749-vm-test-run-openssh
-/nix/store/x8w21nxk6sv6m05kxyr3j36wiv2378v9-openssh-with-hpn-test-10.3p1
+@jamesward wants to merge this PR.
 
-passthru tests work
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
