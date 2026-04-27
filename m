@@ -1,61 +1,55 @@
-From: "2kybe3" <kybe@kybe.xyz>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poedit: 3.6.2 -> 3.9
-Date: Mon, 27 Apr 2026 15:16:45 +0000
-Message-ID: <514064.patch.7bab02cbb930@nixpkgs.nixlore.dev>
-In-Reply-To: <514064@nixpkgs.nixlore.dev>
-References: <514064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harper: build harper-cli
+Date: Mon, 27 Apr 2026 15:17:06 +0000
+Message-ID: <514065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514064/commits/7bab02cbb9300f112e14f6ac30149c7ecf75b480
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514065
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vslavik/poedit/compare/v3.6.2-oss...v3.9-oss
----
- pkgs/by-name/po/poedit/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+Builds the CLI alongside the existing LSP.
 
-diff --git a/pkgs/by-name/po/poedit/package.nix b/pkgs/by-name/po/poedit/package.nix
-index f7522b1e1495..c105a1fb63b5 100644
---- a/pkgs/by-name/po/poedit/package.nix
-+++ b/pkgs/by-name/po/poedit/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  nix-update-script,
-   autoconf,
-   automake,
-   libtool,
-@@ -24,13 +25,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "poedit";
--  version = "3.6.2";
-+  version = "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "vslavik";
-     repo = "poedit";
-     rev = "v${finalAttrs.version}-oss";
--    hash = "sha256-Lb1R7GMB0GeS2xZASR7w4ee33mMEKP9gPabRHkHlIJI=";
-+    hash = "sha256-N/o57n624b+StXrT6jBxEFSGElcHdV6wrf/Y2JbA55k=";
-   };
- 
-   nativeBuildInputs = [
-@@ -77,6 +78,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "(.*)-oss"
-+    ];
-+  };
-+
-   meta = {
-     description = "Cross-platform gettext catalogs (.po files) editor";
-     mainProgram = "poedit";
+One thing to note is the version doesn't match:
+```shell
+> ./result/bin/harper-cli --version
+harper-cli 0.1.0
+```
+But that's an upstream issue.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514065
+base-commit: b22149fecc071b2f2229f8870ff467fc7f480798
