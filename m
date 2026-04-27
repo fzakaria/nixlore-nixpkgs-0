@@ -1,17 +1,24 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotbrowser: init at 0.5.0
-Date: Mon, 27 Apr 2026 09:42:24 +0000
-Message-ID: <513945.rc3146313858@nixpkgs.nixlore.dev>
-In-Reply-To: <513945@nixpkgs.nixlore.dev>
-References: <513945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] newsflash: 4.2.1 -> 5.0.0
+Date: Mon, 27 Apr 2026 09:42:30 +0000
+Message-ID: <513957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513945#discussion_r3146313858
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513957
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+Bot-based backport to `release-25.11`, triggered by a label in #500441.
 
-You should add yourself as maintainer in a separate commit (preferable the first commit)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513957
+base-commit: 89690775a316b6097aef745ee1846fd2b186f984
