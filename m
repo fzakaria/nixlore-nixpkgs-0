@@ -1,33 +1,33 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] shopify-cli: migrate from fetcherVersion = 2 to fetcherVersion = 3
+Subject: [PATCH 3/7] vesktop: migrate from fetcherVersion = 2 to fetcherVersion = 3
 Date: Mon, 27 Apr 2026 15:36:42 +0000
-Message-ID: <514074.patch.91dd24342f2d@nixpkgs.nixlore.dev>
-In-Reply-To: <514074@nixpkgs.nixlore.dev>
-References: <514074@nixpkgs.nixlore.dev>
+Message-ID: <514075.patch.d1572af9185c@nixpkgs.nixlore.dev>
+In-Reply-To: <514075@nixpkgs.nixlore.dev>
+References: <514075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514074/commits/91dd24342f2d0d20778e2449cb8186225c247332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514075/commits/d1572af9185c1228f73eaeec80553649948edbc7
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/shopify-cli/package.nix | 4 ++--
+ pkgs/by-name/ve/vesktop/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sh/shopify-cli/package.nix b/pkgs/by-name/sh/shopify-cli/package.nix
-index 28a6b33a7ac2..52bed4866986 100644
---- a/pkgs/by-name/sh/shopify-cli/package.nix
-+++ b/pkgs/by-name/sh/shopify-cli/package.nix
-@@ -28,8 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index bed9156bf587..857054812c2a 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -47,8 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
+       patches
+       ;
+     pnpm = pnpm_10_29_2;
 -    fetcherVersion = 2;
--    hash = "sha256-5rghSHGigsw193OJLiVegjNs1qDj+sCq1KJ1J8oPnrA=";
+-    hash = "sha256-o9dxtqXfCKTQpvNrbD/h0F3Hh39TEEA1qqYA9tN3j5I=";
 +    fetcherVersion = 3;
-+    hash = "sha256-gwEVlvr8hxgyCsGjxjz1UkbDZYYq1iukKTPJ7JHdo2U=";
++    hash = "sha256-Ue1K1KmRi4gF7E519deVY7QH+22dqlECMjdA7Z7qDCA=";
    };
  
    nativeBuildInputs = [
