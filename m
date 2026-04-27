@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mattermost: 10.11.15 -> 11.6.1
-Date: Mon, 27 Apr 2026 00:21:51 +0000
-Message-ID: <513665.c4323404370@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 00:22:52 +0000
+Message-ID: <513665.c4323407941@nixpkgs.nixlore.dev>
 In-Reply-To: <513665@nixpkgs.nixlore.dev>
 References: <513665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513665#issuecomment-4323404370
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513665#issuecomment-4323407941
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have the full package name that failed to resolve?
+Yes, it's `github.com/mattermost/mattermost/server/v8/platform/services/searchengine`
