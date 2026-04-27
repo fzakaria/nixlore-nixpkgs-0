@@ -1,78 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlx-lm: re-enable fixed test
-Date: Mon, 27 Apr 2026 08:32:22 +0000
-Message-ID: <513897.c4325417301@nixpkgs.nixlore.dev>
-In-Reply-To: <513897@nixpkgs.nixlore.dev>
-References: <513897@nixpkgs.nixlore.dev>
+Subject: Deskflow: clipboard deserialization global-buffer-overflow
+Date: Mon, 27 Apr 2026 08:36:19 +0000
+Message-ID: <513910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513897#issuecomment-4325417301
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513910
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- [CVE-2026-41476](https://nvd.nist.gov/vuln/detail/CVE-2026-41476)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1257)
+- affected package maintainers: cc @flacks
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Description
 
-Command: `nixpkgs-review pr 513897`
-Commit: `ac158898310fe4546b2950359191d11d459cc5b9`
+Deskflow is a keyboard and mouse sharing app.  Prior to 1.26.0.138, a remote memory-safety vulnerability in Deskflow's clipboard deserialization allows a connected peer to trigger an out-of-bounds read by sending a malformed clipboard update. The issue is in the implementation of src/lib/deskflow/IClipboard.cpp. This is reachable because ClipboardChunk::assemble() in src/lib/deskflow/ClipboardChunk.cpp validates only the outer clipboard transfer size. It does not validate the internal structure of the serialized clipboard blob, so malformed inner lengths reach IClipboard::unmarshall() unchanged. This vulnerability is fixed in 1.26.0.138.
 
----
-### `x86_64-linux`
+## References
 
-  :white_check_mark: 12 packages built:
+- [https://github.com/deskflow/deskflow/security/advisories/GHSA-3jp5-g964-cgmh](https://github.com/deskflow/deskflow/security/advisories/GHSA-3jp5-g964-cgmh) (`x_refsource_CONFIRM`)
 
-- exo
-- exo.dist
-- python313Packages.mlx-lm
-- python313Packages.mlx-lm.dist
-- python313Packages.mlx-vlm
-- python313Packages.mlx-vlm.dist
-- python314Packages.mlx-lm
-- python314Packages.mlx-lm.dist
-- python314Packages.mlx-vlm
-- python314Packages.mlx-vlm.dist
-- ramalama
-- ramalama.dist
+Affected packages
+- `deskflow` (1.24.0@nixos-25.11, 1.25.0@nixos-unstable)
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- exo
-- exo.dist
-- python313Packages.mlx-lm
-- python313Packages.mlx-lm.dist
-- python313Packages.mlx-vlm
-- python313Packages.mlx-vlm.dist
-- python314Packages.mlx-lm
-- python314Packages.mlx-lm.dist
-- python314Packages.mlx-vlm
-- python314Packages.mlx-vlm.dist
-- ramalama
-- ramalama.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- exo
-- exo.dist
-- python313Packages.mlx-lm
-- python313Packages.mlx-lm.dist
-- python313Packages.mlx-vlm
-- python313Packages.mlx-vlm.dist
-- python313Packages.xgrammar
-- python313Packages.xgrammar.dist
-- python314Packages.mlx-lm
-- python314Packages.mlx-lm.dist
-- python314Packages.mlx-vlm
-- python314Packages.mlx-vlm.dist
-- python314Packages.xgrammar
-- python314Packages.xgrammar.dist
-- ramalama
-- ramalama.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/513910
