@@ -1,19 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: man-db/groff: manpages rendering much slower after recent nixpkgs bump
-Date: Mon, 27 Apr 2026 20:08:20 +0000
-Message-ID: <513348.c4330113218@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 20:27:58 +0000
+Message-ID: <513348.c4330229854@nixpkgs.nixlore.dev>
 In-Reply-To: <513348@nixpkgs.nixlore.dev>
 References: <513348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513348#issuecomment-4330113218
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513348#issuecomment-4330229854
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think that undoing work that upstream has done in order to keep performance from a previous version is something that nixpkgs should avoid. A more sensible approach in my mind would be to offer more examples and context, so the issue can be addressed by upstream maintainers in a more holistic manner.
+I'm uncertain what the motivation for the collection of zsh related manpages was to split them into a number of sections, yet
+zsh(1) is an index page to 16 other manpages, including zshall(1), which appears to be large combination of all the sectioned manpages for zsh.
+Would such an approach remove NixOS's uniqueness in regard to the  large configuration.nix(5) and possibly improve the overall situation?
 
-Sorry, I disagree. We have a pretty different workload from other distros and NixOS is pretty unique in that regard.
+With "more examples" I meant providing (at least) one more example, i.e. `configuration.nix.5`, to upstream, which, as far as I know, they are unaware of.
 
-We also have pretty good example that affects most users of the system, so I am not sure why we need "more examples" instead of relying in `man 5 configuration.nix` alone.
+@pSub as the currently listed maintainer of the groff nixpkgs, what's your take on this?
