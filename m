@@ -1,46 +1,15 @@
 From: "eskytthe" <eskytthe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Backport 512332 to release 25.11
-Date: Mon, 27 Apr 2026 09:52:55 +0000
-Message-ID: <513966@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_001/100]_[Backport_release-25.11]_mattermost:_update_mat?= =?utf-8?q?termostLatest;_fix_ove=E2=80=A6?=
+Date: Mon, 27 Apr 2026 09:52:56 +0000
+Message-ID: <513966.patch.38ecaef18303@nixpkgs.nixlore.dev>
+In-Reply-To: <513966@nixpkgs.nixlore.dev>
+References: <513966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/38ecaef183032492f9af82cad3506f937f243ec4
 X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/513966
-base-commit: dfa1e6982e80e1b6a887a4e8d9f45dc9c98ede4d
+[nixlore: commit 38ecaef183032492f9af82cad3506f937f243ec4 is a merge and has no patch of its own.]
