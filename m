@@ -1,32 +1,23 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyhanko-certvalidator: fix changelog url
-Date: Mon, 27 Apr 2026 19:23:00 +0000
-Message-ID: <514152.patch.74d34ac12c65@nixpkgs.nixlore.dev>
-In-Reply-To: <514152@nixpkgs.nixlore.dev>
-References: <514152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.20.13 -> 0.20.14
+Date: Mon, 27 Apr 2026 19:23:11 +0000
+Message-ID: <514099.r4183600085@nixpkgs.nixlore.dev>
+In-Reply-To: <514099@nixpkgs.nixlore.dev>
+References: <514099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514152/commits/74d34ac12c6592b08e545b76eb524b40ae3594b6
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514099#pullrequestreview-4183600085
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #514132
----
- .../python-modules/pyhanko-certvalidator/default.nix            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyhanko-certvalidator/default.nix b/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
-index b05e4c384dd0..2429eefee5ff 100644
---- a/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
-+++ b/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
-@@ -66,7 +66,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python library for validating X.509 certificates and paths";
-     homepage = "https://github.com/MatthiasValvekens/pyHanko/tree/master/pkgs/pyhanko-certvalidator";
--    changelog = "https://github.com/MatthiasValvekens/pyhanko/blob/pyhanko-certvalidator/${src.tag}/docs/changelog.rst#pyhanko-certvalidator";
-+    changelog = "https://github.com/MatthiasValvekens/pyhanko/blob/${src.tag}/docs/changelog.rst#pyhanko-certvalidator";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.antonmosich ];
-   };
+Built on x86_64-linux and aarch64-linux, tested on x86_64-linux. Everything lgtm.
+
+@NixOS/nixpkgs-merge-bot merge
+
+CI seems to be having fun in light of current GitHub issues… let's hope this goes through.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
