@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] mattermost-desktop: add yayayayaka to maintainers
-Date: Mon, 27 Apr 2026 07:30:55 +0000
-Message-ID: <513894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] various: inherit missing meta attributes
+Date: Mon, 27 Apr 2026 07:30:56 +0000
+Message-ID: <513814.r4178931328@nixpkgs.nixlore.dev>
+In-Reply-To: <513814@nixpkgs.nixlore.dev>
+References: <513814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513894
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513814#pullrequestreview-4178931328
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #513008.
+Approved.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Thanks
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/513894
-base-commit: 16676b24a82acc8989dc9ed0a1e967a4f7d20c49
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
