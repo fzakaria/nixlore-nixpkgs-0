@@ -1,44 +1,44 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: fix incorrect changelogs
-Date: Mon, 27 Apr 2026 19:00:27 +0000
-Message-ID: <514132.c4329680549@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 19:00:35 +0000
+Message-ID: <514132.c4329681240@nixpkgs.nixlore.dev>
 In-Reply-To: <514132@nixpkgs.nixlore.dev>
 References: <514132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329680549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329681240
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `python313Packages.googletrans`, `python314Packages.googletrans` #514345
-- [ ] `python313Packages.gotailwind`, `python314Packages.gotailwind` @fabaff
-- [x] #514176
-- [x] `python313Packages.guidata`, `python314Packages.guidata` #514355
-- [ ] `python313Packages.hankel`, `python314Packages.hankel` #515571
-- [ ] `python313Packages.hatch-babel`, `python314Packages.hatch-babel`
-- [ ] `python313Packages.hatch-requirements-txt`, `python314Packages.hatch-requirements-txt`
-- [ ] `python313Packages.hdbscan`, `python314Packages.hdbscan`
-- [ ] `python313Packages.hickle`, `python314Packages.hickle` @bcdarwin
-- [ ] `python313Packages.hier-config`, `python314Packages.hier-config` #512551
-- [ ] `python313Packages.iaqualink`, `python314Packages.iaqualink` #512551
-- [ ] `python313Packages.ibis-framework`, `python314Packages.ibis-framework`  #514807
-- [ ] `python313Packages.id`, `python314Packages.id` @fabaff
-- [ ] `python313Packages.inflect`, `python314Packages.inflect` @Mic92
-- [ ] `python313Packages.irisclient`, `python314Packages.irisclient` #512551
-- [ ] `python313Packages.isoweek`, `python314Packages.isoweek` @MrMebelMan
-- [ ] `python313Packages.jaraco-context`, `python314Packages.jaraco-context` @fabaff
-- [ ] `python313Packages.jaraco-email`, `python314Packages.jaraco-email` #514592
-- [ ] `python313Packages.jedi`, `python314Packages.jedi`
-- [ ] `python313Packages.juliandate`, `python314Packages.juliandate` #512551
-- [ ] `python313Packages.l18n`, `python314Packages.l18n` #519509
-- [ ] `python313Packages.labelbox`, `python314Packages.labelbox` @Rakesh4G
-- [ ] `python313Packages.langchain-anthropic`, `python314Packages.langchain-anthropic` #514534
-- [ ] `python313Packages.langchain-perplexity`, `python314Packages.langchain-perplexity` #514534
-- [ ] `python313Packages.langchain-xai`, `python314Packages.langchain-xai` #514534
-- [ ] `python313Packages.lazr-restfulclient`, `python314Packages.lazr-restfulclient`
-- [ ] `python313Packages.ldfparser`, `python314Packages.ldfparser` @fabaff
-- [ ] `python313Packages.lime`, `python314Packages.lime` @khaser
-- [ ] `python313Packages.limnoria`, `python314Packages.limnoria`
-- [ ] `python313Packages.llama-stack-client`, `python314Packages.llama-stack-client` @fabaff
+- [ ] `python313Packages.llfuse`, `python314Packages.llfuse` @bjornfor @dotlambda
+- [ ] `python313Packages.llm-git`, `python314Packages.llm-git` @philiptaron
+- [ ] `python313Packages.logurich`, `python314Packages.logurich` #512551
+- [ ] `python313Packages.microsoft-kiota-authentication-azure`, `python314Packages.microsoft-kiota-authentication-azure` @fabaff
+- [ ] `python313Packages.microsoft-kiota-serialization-form`, `python314Packages.microsoft-kiota-serialization-form` @fabaff
+- [ ] `python313Packages.microsoft-kiota-serialization-json`, `python314Packages.microsoft-kiota-serialization-json` @fabaff
+- [ ] `python313Packages.microsoft-kiota-serialization-multipart`, `python314Packages.microsoft-kiota-serialization-multipart` @fabaff
+- [ ] `python313Packages.microsoft-kiota-serialization-text`, `python314Packages.microsoft-kiota-serialization-text` @fabaff
+- [ ] `python313Packages.minichain`, `python314Packages.minichain` @samuela
+- [ ] `python313Packages.mkdocs-awesome-nav`, `python314Packages.mkdocs-awesome-nav` @phaer
+- [ ] `python313Packages.monai-deploy`, `python314Packages.monai-deploy` @bcdarwin
+- [ ] `python313Packages.mrsqm`, `python314Packages.mrsqm`
+- [ ] `python313Packages.napari-plugin-engine`, `python314Packages.napari-plugin-engine` @SomeoneSerge
+- [ ] `python313Packages.nbdime`, `python314Packages.nbdime`
+- [ ] `python313Packages.nebula3-python`, `python314Packages.nebula3-python` @fabaff
+- [ ] `python313Packages.netaddr`, `python314Packages.netaddr` @fabaff
+- [ ] `python313Packages.nianet`, `python314Packages.nianet` @firefly-cpp
+- [ ] `python313Packages.nonbloat-db`, `python314Packages.nonbloat-db` @PerchunPak
+- [ ] `python313Packages.obspy`, `python314Packages.obspy` @matilde-ametrine
+- [ ] `python313Packages.openai-agents`, `python314Packages.openai-agents` @bryanhonof
+- [ ] `python313Packages.oryx`, `python314Packages.oryx` @GaetanLepage
+- [ ] `python313Packages.panflute`, `python314Packages.panflute`
+- [ ] `python313Packages.partftpy`, `python314Packages.partftpy` @shelvacu
+- [x] `python313Packages.paypal-checkout-serversdk`, `python314Packages.paypal-checkout-serversdk` @mweinelt https://github.com/NixOS/nixpkgs/pull/514166
+- [ ] `python313Packages.paypalrestsdk`, `python314Packages.paypalrestsdk`
+- [ ] `python313Packages.pg8000`, `python314Packages.pg8000`
+- [ ] `python313Packages.pip-tools`, `python314Packages.pip-tools` @zimbatm
+- [ ] `python313Packages.pkg-about`, `python314Packages.pkg-about` #516220
+- [x] `python313Packages.plotpy`, `python314Packages.plotpy` #514355
+- [ ] `python313Packages.pluginbase`, `python314Packages.pluginbase`
