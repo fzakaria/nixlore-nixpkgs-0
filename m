@@ -1,15 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellhub-agent: 0.24.1 -> 0.21.7
-Date: Mon, 27 Apr 2026 11:25:19 +0000
-Message-ID: <513944.merged.1777289119@nixpkgs.nixlore.dev>
-In-Reply-To: <513944@nixpkgs.nixlore.dev>
-References: <513944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dunst: fix config format
+Date: Mon, 27 Apr 2026 11:25:25 +0000
+Message-ID: <513983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513944
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513983
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ab7b5260be9c9d37535e5e77d33276f2abb8848.
+dunst expects config values to be double quoted, toml uses singe quotes, ini does not uses quotes at all
+
+Upstream dust even calls it file for the config parser. `ini.c`: https://github.com/dunst-project/dunst/blob/master/src/ini.c
+
+First sentence from `man 5 dunst`:
+> The configuration is divided into sections in an ini-like format.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513983
+base-commit: 0ab7b5260be9c9d37535e5e77d33276f2abb8848
