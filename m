@@ -1,48 +1,33 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/stage-1: Fix inconsistency with fonts and no earlySetup
-Date: Mon, 27 Apr 2026 04:09:36 +0000
-Message-ID: <513860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "nixos/console: Fix systemd-vconsole-setup"
+Date: Mon, 27 Apr 2026 04:09:37 +0000
+Message-ID: <513860.patch.7fda83d31629@nixpkgs.nixlore.dev>
+In-Reply-To: <513860@nixpkgs.nixlore.dev>
+References: <513860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513860/commits/7fda83d316291d4fafeef9ef1d83bbec0c571741
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`earlySetup` has to be `true` for fonts to be included in the initrd, so we should not have the `FONT=` line in `/etc/vconsole.conf` when they won't be there to set up.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This reverts commit ed6c1b08f9ff07d6e10406650b4924874a2757ec.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513860
-base-commit: 7754b2de768085c4e9985890ee94cacbf8db39f3
+ nixos/modules/config/console.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
+index 74653918f893..571f723a823f 100644
+--- a/nixos/modules/config/console.nix
++++ b/nixos/modules/config/console.nix
+@@ -189,9 +189,6 @@ in
+             "/etc/kbd/keymaps" = lib.mkIf (!cfg.earlySetup) {
+               source = "${consoleEnv config.boot.initrd.systemd.package.kbd}/share/keymaps";
+             };
+-            "/etc/kbd/consolefonts" = lib.mkIf (!cfg.earlySetup && cfg.font != null) {
+-              source = "${consoleEnv config.boot.initrd.systemd.package.kbd}/share/consolefonts";
+-            };
+           };
+           boot.initrd.systemd.additionalUpstreamUnits = [
+             "systemd-vconsole-setup.service"
