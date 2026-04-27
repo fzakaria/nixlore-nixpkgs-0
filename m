@@ -1,42 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alistral: 0.6.6 -> 0.6.7
-Date: Mon, 27 Apr 2026 14:14:40 +0000
-Message-ID: <514044.patch.7821669ceb7f@nixpkgs.nixlore.dev>
-In-Reply-To: <514044@nixpkgs.nixlore.dev>
-References: <514044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grype: 0.108.0 -> 0.111.1
+Date: Mon, 27 Apr 2026 14:15:42 +0000
+Message-ID: <513995.c4327693670@nixpkgs.nixlore.dev>
+In-Reply-To: <513995@nixpkgs.nixlore.dev>
+References: <513995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514044/commits/7821669ceb7fe22dfd67c974afb9e934941b5741
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513995#issuecomment-4327693670
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alistral/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/alistral/package.nix b/pkgs/by-name/al/alistral/package.nix
-index a40ee4ae233b..609ae97d936d 100644
---- a/pkgs/by-name/al/alistral/package.nix
-+++ b/pkgs/by-name/al/alistral/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "alistral";
--  version = "0.6.6";
-+  version = "0.6.7";
- 
-   src = fetchFromGitHub {
-     owner = "RustyNova016";
-     repo = "Alistral";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-b6htcjBdh4E9cCUw4ETl3AnmMO3yT6654PLKIGPOPlo=";
-+    hash = "sha256-XsN4UyIXkd0YVtO/q9EcFP/sBYkH9leISmbJZ93ef6E=";
-   };
- 
--  cargoHash = "sha256-Udbf0h8XZ8uD7MLTNRKaIJ8AdTvzq1dDQKPXWXunR/w=";
-+  cargoHash = "sha256-KFNFioZ/5moC5FNXw+hA+NrPjsqu+3V8A5mtZ4FZUHw=";
- 
-   buildNoDefaultFeatures = true;
-   # Would be cleaner with an "--all-features" option
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 513995`
+Commit: [`be9fcbf75c7554f3076b71349eeb1f075de0df66`](https://github.com/NixOS/nixpkgs/commit/be9fcbf75c7554f3076b71349eeb1f075de0df66) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/be9fcbf75c7554f3076b71349eeb1f075de0df66..pull/513995/head))
+Merge: [`ba1dd240a9a8c54e21809ec6293514103e0c2f9a`](https://github.com/NixOS/nixpkgs/commit/ba1dd240a9a8c54e21809ec6293514103e0c2f9a)
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/24998095680
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- grummage
+- grummage.dist
+- grype
+- sbomnix
+- sbomnix.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- grummage
+- grummage.dist
+- grype
+- sbomnix
+- sbomnix.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- grummage
+- grummage.dist
+- grype
+- sbomnix
+- sbomnix.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- grummage
+- grummage.dist
+- grype
+- sbomnix
+- sbomnix.dist
