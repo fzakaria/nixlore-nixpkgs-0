@@ -1,39 +1,60 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.tree-sitter-zeek: 0.2.12 -> 0.2.13
-Date: Mon, 27 Apr 2026 22:28:41 +0000
-Message-ID: <514232.patch.6c0e00ba91a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zeekscript: switch rev to tag
+Date: Mon, 27 Apr 2026 22:28:42 +0000
+Message-ID: <514232.patch.efa081c52117@nixpkgs.nixlore.dev>
 In-Reply-To: <514232@nixpkgs.nixlore.dev>
 References: <514232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514232/commits/6c0e00ba91a15ad74d038b74ffab430b508589e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514232/commits/efa081c5211733b56a2c795b7d875a11a113ddb1
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+As a bonus, this also allows removal of the custom update script.
 ---
- pkgs/development/python-modules/tree-sitter-zeek/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ze/zeekscript/package.nix | 16 +---------------
+ 1 file changed, 1 insertion(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tree-sitter-zeek/default.nix b/pkgs/development/python-modules/tree-sitter-zeek/default.nix
-index 00ebad4d7c94..ed820c6e1396 100644
---- a/pkgs/development/python-modules/tree-sitter-zeek/default.nix
-+++ b/pkgs/development/python-modules/tree-sitter-zeek/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/ze/zeekscript/package.nix b/pkgs/by-name/ze/zeekscript/package.nix
+index 661cda3bcba6..82719a04292f 100644
+--- a/pkgs/by-name/ze/zeekscript/package.nix
++++ b/pkgs/by-name/ze/zeekscript/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   python3,
+   fetchFromGitHub,
+-  writeScript,
+ }:
  
- buildPythonPackage rec {
-   pname = "tree-sitter-zeek";
--  version = "0.2.12";
-+  version = "0.2.13";
-   pyproject = true;
- 
+ python3.pkgs.buildPythonApplication rec {
+@@ -13,7 +12,7 @@ python3.pkgs.buildPythonApplication rec {
    src = fetchFromGitHub {
      owner = "zeek";
-     repo = "tree-sitter-zeek";
-     tag = "v${version}";
--    hash = "sha256-BWrzPMsUgbIvdWsafTtXApmGGr7Sdpb382iqhM8Etqk=";
-+    hash = "sha256-okm65ls/38PnzHpfdNT1McouaZ1r1dBflXcGUzaM9Z0=";
+     repo = "zeekscript";
+-    rev = "065edacf0321dd9a0cdd64285b93dec954bf448e";
++    tag = "v${version}";
+     hash = "sha256-uNVmY+yJy/4H/zRGqg68Pop2TcwZgsrT46cdx3bhKIo=";
    };
  
-   build-system = [ setuptools ];
+@@ -36,19 +35,6 @@ python3.pkgs.buildPythonApplication rec {
+     "zeekscript"
+   ];
+ 
+-  passthru.updateScript = writeScript "update-${pname}" ''
+-    #!/usr/bin/env nix-shell
+-    #!nix-shell -i bash -p git common-updater-scripts
+-    tmpdir="$(mktemp -d)"
+-    git clone "${src.gitRepoUrl}" "$tmpdir"
+-    pushd "$tmpdir"
+-    newVersion=$(cat VERSION)
+-    newRevision=$(git log -s -n 1 --pretty='format:%H' VERSION)
+-    popd
+-    rm -rf "$tmpdir"
+-    update-source-version "${pname}" "$newVersion" --rev="$newRevision"
+-  '';
+-
+   meta = {
+     description = "Zeek script formatter and analyzer";
+     homepage = "https://github.com/zeek/zeekscript";
