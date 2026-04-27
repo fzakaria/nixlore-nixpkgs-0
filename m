@@ -1,34 +1,33 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] various: migrate fetchPnpmDeps from fetcherVersion = 2 to fetcherVersion = 3 (part 1)
-Date: Mon, 27 Apr 2026 15:36:27 +0000
-Message-ID: <514072@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] astro-language-server: migrate from fetcherVersion = 2 to fetcherVersion = 3
+Date: Mon, 27 Apr 2026 15:36:28 +0000
+Message-ID: <514072.patch.e385cf78a807@nixpkgs.nixlore.dev>
+In-Reply-To: <514072@nixpkgs.nixlore.dev>
+References: <514072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514072/commits/e385cf78a8072ef9690b6d3c658d95d47b94c6af
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate various packages using `fetchPnpmDeps` from `fetcherVersion = 2` to `fetcherVersion = 3` and update their hashes accordingly.
-
-`fetcherVersion = 2` produces an unpacked pnpm store. Version 3 produces a single zstd-compressed tarball, which is more reproducible and avoids touching individual store files at fixup time.
-
-Split across four PRs to keep each one reviewable.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514072
-base-commit: 2a2d7f76ae9d33b4cb70713b6a1611d3d71b16a0
+ pkgs/by-name/as/astro-language-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/as/astro-language-server/package.nix b/pkgs/by-name/as/astro-language-server/package.nix
+index 06f8394fbbf6..270c56e614e6 100644
+--- a/pkgs/by-name/as/astro-language-server/package.nix
++++ b/pkgs/by-name/as/astro-language-server/package.nix
+@@ -38,8 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+       prePnpmInstall
+       ;
+     pnpm = pnpm_10;
+-    fetcherVersion = 2;
+-    hash = "sha256-DFoIq5+cKqnmWLJ6CHhfdQEAGjvpu72qb1CSWaExODI=";
++    fetcherVersion = 3;
++    hash = "sha256-1kdXt0Wc/ON//hwBYozRSMAyKQqEfSMfOI7XJyd9MBc=";
+   };
+ 
+   nativeBuildInputs = [
