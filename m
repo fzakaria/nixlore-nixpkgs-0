@@ -1,31 +1,48 @@
-From: "Markus Theil" <theil.markus@gmail.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sp800-90b-entropyassessment: remove orichter from maintainers
-Date: Mon, 27 Apr 2026 09:15:40 +0000
-Message-ID: <513942.patch.37216fe12647@nixpkgs.nixlore.dev>
-In-Reply-To: <513942@nixpkgs.nixlore.dev>
-References: <513942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mullvad-vpn: {2025.14 -> 2026.1, add jackr, airone01 as maintainers, modernize}
+Date: Mon, 27 Apr 2026 09:16:01 +0000
+Message-ID: <513943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513942/commits/37216fe12647b60d28817ab0c265229125c79878
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513943
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Markus Theil <theil.markus@gmail.com>
----
- pkgs/by-name/sp/sp800-90b-entropyassessment/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Looks like something went wrong with https://github.com/NixOS/nixpkgs/pull/512686
 
-diff --git a/pkgs/by-name/sp/sp800-90b-entropyassessment/package.nix b/pkgs/by-name/sp/sp800-90b-entropyassessment/package.nix
-index cbba4d1ca573..f2dff52adc3d 100644
---- a/pkgs/by-name/sp/sp800-90b-entropyassessment/package.nix
-+++ b/pkgs/by-name/sp/sp800-90b-entropyassessment/package.nix
-@@ -54,7 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = lib.platforms.linux;
-     license = lib.licenses.nistSoftware;
-     maintainers = with lib.maintainers; [
--      orichter
-       thillux
-     ];
-   };
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513943
+base-commit: 6c349f423eb145e01cf866e1d5e3b0d9117d0201
