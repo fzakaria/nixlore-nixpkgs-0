@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add spire-tpm-plugin support to spire NixOS module
-Date: Mon, 27 Apr 2026 13:40:58 +0000
-Message-ID: <514026.merged.1777297258@nixpkgs.nixlore.dev>
-In-Reply-To: <514026@nixpkgs.nixlore.dev>
-References: <514026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri-qt6.lomiri-ui-extras: 0.8.0 -> 0.8.1
+Date: Mon, 27 Apr 2026 13:42:18 +0000
+Message-ID: <513840.merged.1777297338@nixpkgs.nixlore.dev>
+In-Reply-To: <513840@nixpkgs.nixlore.dev>
+References: <513840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514026
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513840
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab9160b325ff1b25f67714f827c3d101064437bb.
+Merged into master as 01fcddad22b4db43e4350455aa0a901e9ba9866d.
