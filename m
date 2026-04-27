@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-desktop: 8.6.1 -> 8.8.0
-Date: Mon, 27 Apr 2026 17:24:25 +0000
-Message-ID: <513155.merged.1777310665@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 17:24:58 +0000
+Message-ID: <513155.c4329100098@nixpkgs.nixlore.dev>
 In-Reply-To: <513155@nixpkgs.nixlore.dev>
 References: <513155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513155#issuecomment-4329100098
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09326613d2fb447bcff2ab760d41ef84c75f026e.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-513155-to-release-25.11 origin/release-25.11
+cd .worktree/backport-513155-to-release-25.11
+git switch --create backport-513155-to-release-25.11
+git cherry-pick -x 26f89078e7cafd49ec0e84a17a7ae1027fb74685
+```
