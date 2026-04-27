@@ -1,42 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.jsonargparse: 4.48.0 -> 4.49.0
-Date: Mon, 27 Apr 2026 12:19:48 +0000
-Message-ID: <513992.patch.67721acce2f6@nixpkgs.nixlore.dev>
-In-Reply-To: <513992@nixpkgs.nixlore.dev>
-References: <513992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.1.66 -> 0.1.68
+Date: Mon, 27 Apr 2026 12:19:56 +0000
+Message-ID: <513993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513992/commits/67721acce2f6acf75f8c758c851e9fa2162b07c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513993
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/omni-us/jsonargparse/compare/v4.48.0...v4.49.0
+Diff: https://github.com/anthropics/claude-agent-sdk-python/compare/v0.1.66...v0.1.68
 
-Changelog: https://github.com/omni-us/jsonargparse/blob/v4.49.0/CHANGELOG.rst
+Changelog: https://github.com/anthropics/claude-agent-sdk-python/blob/v0.1.68/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/jsonargparse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jsonargparse/default.nix b/pkgs/development/python-modules/jsonargparse/default.nix
-index fb6f60699f4d..3c4acc76b029 100644
---- a/pkgs/development/python-modules/jsonargparse/default.nix
-+++ b/pkgs/development/python-modules/jsonargparse/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "jsonargparse";
--  version = "4.48.0";
-+  version = "4.49.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "omni-us";
-     repo = "jsonargparse";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bHvtZjNOfTt7B8FX8taIgyHhNWy/BAiBA8rpG5OjTVM=";
-+    hash = "sha256-1uaFarYJcx7J2/acuw/+6BuBUrZkCyBSrreNKV9bR5c=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/513993
+base-commit: c138071dd91fea4fd7235a8e2f27ae99b3fb8e4a
