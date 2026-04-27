@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.libtmux: 0.55.0 -> 0.55.1
-Date: Mon, 27 Apr 2026 18:36:37 +0000
-Message-ID: <514131.patch.0ea35e1cf967@nixpkgs.nixlore.dev>
-In-Reply-To: <514131@nixpkgs.nixlore.dev>
-References: <514131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leshade: init at 2.5.0
+Date: Mon, 27 Apr 2026 18:38:21 +0000
+Message-ID: <514067.c4329547285@nixpkgs.nixlore.dev>
+In-Reply-To: <514067@nixpkgs.nixlore.dev>
+References: <514067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514131/commits/0ea35e1cf967416b661991ed613bfef27a6d7236
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514067#issuecomment-4329547285
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libtmux/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
-index 36251d2b81f7..c6917416da86 100644
---- a/pkgs/development/python-modules/libtmux/default.nix
-+++ b/pkgs/development/python-modules/libtmux/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "libtmux";
--  version = "0.55.0";
-+  version = "0.55.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tmux-python";
-     repo = "libtmux";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-34YwI0QjewDeigHYLiTdEi8PgleW1VCiaQSQvrSpf/s=";
-+    hash = "sha256-A8mi0Q9ScbHmFRSvcF+wbn+lAO8B3/rU/+HvTXvxWPE=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 514067`
+Commit: [`e94631b27d0adbc789e904dd9c1be0ae70233790`](https://github.com/NixOS/nixpkgs/commit/e94631b27d0adbc789e904dd9c1be0ae70233790) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e94631b27d0adbc789e904dd9c1be0ae70233790..pull/514067/head))
+Merge: [`3871f9ef911f068f1b106893addbebdda34a1664`](https://github.com/NixOS/nixpkgs/commit/3871f9ef911f068f1b106893addbebdda34a1664)
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/25012346612
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- leshade
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- leshade
