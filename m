@@ -1,64 +1,82 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pamqp: 3.3.0 -> 4.0.0
-Date: Mon, 27 Apr 2026 14:24:34 +0000
-Message-ID: <514046.patch.474605041936@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.aiormq: 6.9.2 -> 9.6.4
+Date: Mon, 27 Apr 2026 14:24:35 +0000
+Message-ID: <514046.patch.4cd94659826a@nixpkgs.nixlore.dev>
 In-Reply-To: <514046@nixpkgs.nixlore.dev>
 References: <514046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514046/commits/47460504193652c97f8c2314fee66c69bddbb821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514046/commits/4cd94659826a441cfe9546fbfc979905c3bfd362
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gmr/pamqp/compare/3.3.0...4.0.0
+Diff: https://github.com/mosquito/aiormq/compare/6.9.2...9.6.4
 
-Changelog: https://github.com/gmr/pamqp/blob/4.0.0/docs/changelog.rst
+Changelog: https://github.com/mosquito/aiormq/releases/tag/9.6.4
 ---
- pkgs/development/python-modules/pamqp/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../python-modules/aiormq/default.nix         | 27 +++++++++----------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pamqp/default.nix b/pkgs/development/python-modules/pamqp/default.nix
-index 86accde29c63..d5bd70dd3192 100644
---- a/pkgs/development/python-modules/pamqp/default.nix
-+++ b/pkgs/development/python-modules/pamqp/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/aiormq/default.nix b/pkgs/development/python-modules/aiormq/default.nix
+index b06dc5fa3007..31e7a30b6fa2 100644
+--- a/pkgs/development/python-modules/aiormq/default.nix
++++ b/pkgs/development/python-modules/aiormq/default.nix
+@@ -1,44 +1,41 @@
+ {
    lib,
+-  aiomisc-pytest,
    buildPythonPackage,
    fetchFromGitHub,
--  setuptools,
-+  hatchling,
-   pytestCheckHook,
+-  pytestCheckHook,
+   pamqp,
++  uv-build,
+   yarl,
+-  poetry-core,
  }:
  
  buildPythonPackage rec {
--  version = "3.3.0";
-+  version = "4.0.0";
-   pname = "pamqp";
- 
+   pname = "aiormq";
+-  version = "6.9.2";
++  version = "9.6.4";
    pyproject = true;
-@@ -15,11 +15,11 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "gmr";
-     repo = "pamqp";
--    rev = version;
--    hash = "sha256-0vjiPBLd8afnATjmV2sINsBd4j7L544u5DA3jLiLSsY=";
-+    tag = version;
-+    hash = "sha256-0rRVbzC5G+lH6Okvw8PtoPZKD8LlobAGYvDEIDw0aFo=";
+     owner = "mosquito";
+     repo = "aiormq";
+     tag = version;
+-    hash = "sha256-ApwL3okhpc3Dtq4bfWCCnoikyRx+4zPI9XtJ+qPKQdg=";
++    hash = "sha256-GFeOwjSQ1+nxP9hgNoELoEInTmhhO0JnNeoe2qfWNcg=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ hatchling ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "uv_build>=0.10.4,<0.11.0" uv_build
++  '';
++
+   pythonRelaxDeps = [ "pamqp" ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
+-  build-system = [ poetry-core ];
++  build-system = [ uv-build ];
  
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
+   dependencies = [
+     pamqp
+     yarl
    ];
  
-   meta = {
--    changelog = "https://github.com/gmr/pamqp/blob/${src.rev}/docs/changelog.rst";
-+    changelog = "https://github.com/gmr/pamqp/blob/${src.tag}/docs/changelog.rst";
-     description = "RabbitMQ Focused AMQP low-level library";
-     homepage = "https://github.com/gmr/pamqp";
-     license = lib.licenses.bsd3;
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  checkInputs = [ aiomisc-pytest ];
+-
+-  # Tests attempt to connect to a RabbitMQ server
+-  disabledTestPaths = [
+-    "tests/test_channel.py"
+-    "tests/test_connection.py"
+-  ];
++  # Tests require running a RabbitMQ server.
++  # They rely on having AMQP_URL set or running Docker.
++  doCheck = false;
+ 
+   pythonImportsCheck = [ "aiormq" ];
+ 
