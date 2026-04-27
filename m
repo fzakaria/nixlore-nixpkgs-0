@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.4.6 -> 2026.4.20
-Date: Mon, 27 Apr 2026 05:41:28 +0000
-Message-ID: <513149.merged.1777268488@nixpkgs.nixlore.dev>
-In-Reply-To: <513149@nixpkgs.nixlore.dev>
-References: <513149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 8.6.1 -> 8.8.0
+Date: Mon, 27 Apr 2026 06:39:22 +0000
+Message-ID: <513155.c4324745722@nixpkgs.nixlore.dev>
+In-Reply-To: <513155@nixpkgs.nixlore.dev>
+References: <513155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513149
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513155#issuecomment-4324745722
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ea954c2e77c43d816ab1e482db304ffbb3ab186.
+Trying to test this myself but git is failing me 😑 please excuse my delay
