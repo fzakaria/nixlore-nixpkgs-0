@@ -1,365 +1,357 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/24] streamlink-twitch-gui-bin: migrate to by-name
-Date: Mon, 27 Apr 2026 13:46:17 +0000
-Message-ID: <514031.patch.10a60d825af3@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/24] hw-probe: migrate to by-name
+Date: Mon, 27 Apr 2026 13:46:18 +0000
+Message-ID: <514031.patch.7cf9c774850a@nixpkgs.nixlore.dev>
 In-Reply-To: <514031@nixpkgs.nixlore.dev>
 References: <514031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514031/commits/10a60d825af3fe1480faedc2ddab20e9ff220ee9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514031/commits/7cf9c774850a1eb6d3db3697499203d3331dbf05
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/streamlink-twitch-gui/bin.nix       | 159 ------------------
- .../st/streamlink-twitch-gui-bin/package.nix  | 159 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 159 insertions(+), 161 deletions(-)
- delete mode 100644 pkgs/applications/video/streamlink-twitch-gui/bin.nix
- create mode 100644 pkgs/by-name/st/streamlink-twitch-gui-bin/package.nix
+ pkgs/by-name/hw/hw-probe/package.nix   | 152 ++++++++++++++++++++++++
+ pkgs/tools/system/hw-probe/default.nix | 158 -------------------------
+ pkgs/top-level/all-packages.nix        |   2 -
+ 3 files changed, 152 insertions(+), 160 deletions(-)
+ create mode 100644 pkgs/by-name/hw/hw-probe/package.nix
+ delete mode 100644 pkgs/tools/system/hw-probe/default.nix
 
-diff --git a/pkgs/applications/video/streamlink-twitch-gui/bin.nix b/pkgs/applications/video/streamlink-twitch-gui/bin.nix
-deleted file mode 100644
-index 006b2635f597..000000000000
---- a/pkgs/applications/video/streamlink-twitch-gui/bin.nix
-+++ /dev/null
-@@ -1,159 +0,0 @@
--{
--  autoPatchelfHook,
--  fetchurl,
--  lib,
--  copyDesktopItems,
--  makeDesktopItem,
--  makeWrapper,
--  stdenv,
--  wrapGAppsHook3,
--  at-spi2-core,
--  atk,
--  alsa-lib,
--  cairo,
--  cups,
--  dbus,
--  expat,
--  gcc-unwrapped,
--  gdk-pixbuf,
--  glib,
--  pango,
--  gtk3-x11,
--  libudev0-shim,
--  libuuid,
--  libgbm,
--  nss,
--  nspr,
--  libxtst,
--  libxscrnsaver,
--  libxrender,
--  libxrandr,
--  libxi,
--  libxfixes,
--  libxext,
--  libxdamage,
--  libxcursor,
--  libxcomposite,
--  libx11,
--  libxcb,
--  streamlink,
--}:
--let
--  basename = "streamlink-twitch-gui";
--  runtimeLibs = lib.makeLibraryPath [
--    gtk3-x11
--    libudev0-shim
--  ];
--  runtimeBins = lib.makeBinPath [ streamlink ];
--
--in
--stdenv.mkDerivation rec {
--  pname = "${basename}-bin";
--  version = "2.5.3";
--
--  src =
--    {
--      x86_64-linux = fetchurl {
--        url = "https://github.com/streamlink/${basename}/releases/download/v${version}/${basename}-v${version}-linux64.tar.gz";
--        hash = "sha256-ue5Ehj/dLOIJNJVq0Pd6EbA1hkVPz5m+3chVvEXaH6U=";
--      };
--      i686-linux = fetchurl {
--        url = "https://github.com/streamlink/${basename}/releases/download/v${version}/${basename}-v${version}-linux32.tar.gz";
--        hash = "sha256-y252QhVsRakngdApOHgegMMhs61KTxL9gfPjBjaSKOI=";
--      };
--    }
--    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
--
--  nativeBuildInputs = [
--    at-spi2-core
--    atk
--    alsa-lib
--    autoPatchelfHook
--    cairo
--    copyDesktopItems
--    cups.lib
--    dbus.lib
--    expat
--    gcc-unwrapped
--    gdk-pixbuf
--    glib
--    pango
--    gtk3-x11
--    libgbm
--    nss
--    nspr
--    libuuid
--    libx11
--    libxcb
--    libxcomposite
--    libxcursor
--    libxdamage
--    libxext
--    libxfixes
--    libxi
--    libxrandr
--    libxrender
--    libxscrnsaver
--    libxtst
--    makeWrapper
--    wrapGAppsHook3
--  ];
--
--  buildInputs = [ streamlink ];
--
--  dontBuild = true;
--  dontConfigure = true;
--
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/{bin,opt/${basename},share}
--
--    # Install all files, remove unnecessary ones
--    cp -a . $out/opt/${basename}/
--    rm -r $out/opt/${basename}/{{add,remove}-menuitem.sh,credits.html,icons/}
--    ln -s $out/opt/${basename}/${basename} $out/bin/
--    for res in 16 32 48 64 128 256; do
--      install -Dm644 \
--        icons/icon-"$res".png \
--        $out/share/icons/hicolor/"$res"x"$res"/apps/${basename}.png
--    done
--    runHook postInstall
--  '';
--
--  preFixup = ''
--    gappsWrapperArgs+=(
--      --add-flags "--no-version-check" \
--      --prefix LD_LIBRARY_PATH : ${runtimeLibs} \
--      --prefix PATH : ${runtimeBins}
--    )
--  '';
--
--  desktopItems = [
--    (makeDesktopItem {
--      name = basename;
--      exec = basename;
--      icon = basename;
--      desktopName = "Streamlink Twitch GUI";
--      genericName = meta.description;
--      categories = [
--        "AudioVideo"
--        "Network"
--      ];
--    })
--  ];
--
--  meta = {
--    description = "Twitch.tv browser for Streamlink";
--    longDescription = "Browse Twitch.tv and watch streams in your videoplayer of choice";
--    homepage = "https://streamlink.github.io/streamlink-twitch-gui/";
--    downloadPage = "https://github.com/streamlink/streamlink-twitch-gui/releases";
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    license = lib.licenses.mit;
--    mainProgram = "streamlink-twitch-gui";
--    maintainers = [ ];
--    platforms = [
--      "x86_64-linux"
--      "i686-linux"
--    ];
--  };
--}
-diff --git a/pkgs/by-name/st/streamlink-twitch-gui-bin/package.nix b/pkgs/by-name/st/streamlink-twitch-gui-bin/package.nix
+diff --git a/pkgs/by-name/hw/hw-probe/package.nix b/pkgs/by-name/hw/hw-probe/package.nix
 new file mode 100644
-index 000000000000..006b2635f597
+index 000000000000..ca3e9322fc56
 --- /dev/null
-+++ b/pkgs/by-name/st/streamlink-twitch-gui-bin/package.nix
-@@ -0,0 +1,159 @@
++++ b/pkgs/by-name/hw/hw-probe/package.nix
+@@ -0,0 +1,152 @@
 +{
-+  autoPatchelfHook,
-+  fetchurl,
 +  lib,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  makeWrapper,
 +  stdenv,
-+  wrapGAppsHook3,
-+  at-spi2-core,
-+  atk,
-+  alsa-lib,
-+  cairo,
-+  cups,
-+  dbus,
-+  expat,
-+  gcc-unwrapped,
-+  gdk-pixbuf,
-+  glib,
-+  pango,
-+  gtk3-x11,
-+  libudev0-shim,
-+  libuuid,
-+  libgbm,
-+  nss,
-+  nspr,
-+  libxtst,
-+  libxscrnsaver,
-+  libxrender,
-+  libxrandr,
-+  libxi,
-+  libxfixes,
-+  libxext,
-+  libxdamage,
-+  libxcursor,
-+  libxcomposite,
-+  libx11,
-+  libxcb,
-+  streamlink,
++  fetchFromGitHub,
++  makeWrapper,
++
++  # Perl libraries
++  perlPackages,
++
++  # Required
++  coreutils,
++  curl, # Preferred to using the Perl HTTP libs - according to hw-probe.
++  dmidecode,
++  gnugrep,
++  gnutar,
++  hwinfo,
++  iproute2,
++  kmod,
++  pciutils,
++  perl,
++  smartmontools,
++  usbutils,
++  v4l-utils,
++  xz,
++
++  # Conditionally recommended
++  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
++  systemd,
++
++  # Recommended
++  withRecommended ? true, # Install recommended tools
++  mcelog,
++  hdparm,
++  acpica-tools,
++  drm_info,
++  mesa-demos,
++  memtester,
++  sysstat,
++  cpuid,
++  util-linuxMinimal,
++  xinput,
++  libva-utils,
++  inxi,
++  vulkan-tools,
++  i2c-tools,
++  opensc,
++
++  # Suggested
++  withSuggested ? false, # Install (most) suggested tools
++  hplip,
++  sane-backends,
++  # , pnputils # pnputils (lspnp) isn't currently in nixpkgs and appears to be poorly maintained
 +}:
-+let
-+  basename = "streamlink-twitch-gui";
-+  runtimeLibs = lib.makeLibraryPath [
-+    gtk3-x11
-+    libudev0-shim
-+  ];
-+  runtimeBins = lib.makeBinPath [ streamlink ];
 +
-+in
 +stdenv.mkDerivation rec {
-+  pname = "${basename}-bin";
-+  version = "2.5.3";
++  pname = "hw-probe";
++  version = "1.6.6";
 +
-+  src =
-+    {
-+      x86_64-linux = fetchurl {
-+        url = "https://github.com/streamlink/${basename}/releases/download/v${version}/${basename}-v${version}-linux64.tar.gz";
-+        hash = "sha256-ue5Ehj/dLOIJNJVq0Pd6EbA1hkVPz5m+3chVvEXaH6U=";
-+      };
-+      i686-linux = fetchurl {
-+        url = "https://github.com/streamlink/${basename}/releases/download/v${version}/${basename}-v${version}-linux32.tar.gz";
-+        hash = "sha256-y252QhVsRakngdApOHgegMMhs61KTxL9gfPjBjaSKOI=";
-+      };
-+    }
-+    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++  src = fetchFromGitHub {
++    owner = "linuxhw";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-8dLfk2k7xG2CXMHfMPrpgq43j3ttj5a0bgNPEahl2rQ=";
++  };
 +
-+  nativeBuildInputs = [
-+    at-spi2-core
-+    atk
-+    alsa-lib
-+    autoPatchelfHook
-+    cairo
-+    copyDesktopItems
-+    cups.lib
-+    dbus.lib
-+    expat
-+    gcc-unwrapped
-+    gdk-pixbuf
-+    glib
-+    pango
-+    gtk3-x11
-+    libgbm
-+    nss
-+    nspr
-+    libuuid
-+    libx11
-+    libxcb
-+    libxcomposite
-+    libxcursor
-+    libxdamage
-+    libxext
-+    libxfixes
-+    libxi
-+    libxrandr
-+    libxrender
-+    libxscrnsaver
-+    libxtst
-+    makeWrapper
-+    wrapGAppsHook3
-+  ];
++  makeFlags = [ "prefix=$(out)" ];
 +
-+  buildInputs = [ streamlink ];
++  nativeBuildInputs = [ makeWrapper ];
 +
-+  dontBuild = true;
-+  dontConfigure = true;
++  buildInputs = [ perl ];
 +
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/{bin,opt/${basename},share}
-+
-+    # Install all files, remove unnecessary ones
-+    cp -a . $out/opt/${basename}/
-+    rm -r $out/opt/${basename}/{{add,remove}-menuitem.sh,credits.html,icons/}
-+    ln -s $out/opt/${basename}/${basename} $out/bin/
-+    for res in 16 32 48 64 128 256; do
-+      install -Dm644 \
-+        icons/icon-"$res".png \
-+        $out/share/icons/hicolor/"$res"x"$res"/apps/${basename}.png
-+    done
-+    runHook postInstall
-+  '';
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --add-flags "--no-version-check" \
-+      --prefix LD_LIBRARY_PATH : ${runtimeLibs} \
-+      --prefix PATH : ${runtimeBins}
-+    )
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = basename;
-+      exec = basename;
-+      icon = basename;
-+      desktopName = "Streamlink Twitch GUI";
-+      genericName = meta.description;
-+      categories = [
-+        "AudioVideo"
-+        "Network"
++  makeWrapperArgs =
++    let
++      requiredPrograms = [
++        hwinfo
++        dmidecode
++        smartmontools
++        pciutils
++        usbutils
++        iproute2 # (ip)
++        coreutils # (sort)
++        gnugrep
++        curl
++        gnutar
++        v4l-utils
++        xz
++        kmod # (lsmod)
 +      ];
-+    })
-+  ];
++      recommendedPrograms = [
++        mcelog
++        hdparm
++        acpica-tools
++        drm_info
++        mesa-demos
++        memtester
++        sysstat # (iostat)
++        util-linuxMinimal # (rfkill)
++        xinput
++        libva-utils # (vainfo)
++        inxi
++        vulkan-tools
++        i2c-tools
++        opensc
++      ]
++      # cpuid is only compatible with i686 and x86_64
++      ++ lib.optional (lib.elem stdenv.hostPlatform.system cpuid.meta.platforms) cpuid;
++      conditionallyRecommendedPrograms = lib.optional systemdSupport systemd; # (systemd-analyze)
++      suggestedPrograms = [
++        hplip # (hp-probe)
++        sane-backends # (sane-find-scanner)
++        # pnputils # (lspnp)
++      ];
++      programs =
++        requiredPrograms
++        ++ conditionallyRecommendedPrograms
++        ++ lib.optionals withRecommended recommendedPrograms
++        ++ lib.optionals withSuggested suggestedPrograms;
++    in
++    [
++      "--set"
++      "PERL5LIB"
++      "${perlPackages.makePerlPath [
++        perlPackages.LWP
++        perlPackages.LWPProtocolHttps
++        perlPackages.HTTPMessage
++        perlPackages.URI
++        perlPackages.HTTPDate
++        perlPackages.TryTiny
++      ]}"
++      "--prefix"
++      "PATH"
++      ":"
++      "${lib.makeBinPath programs}"
++    ];
++
++  postInstall = ''
++    wrapProgram $out/bin/hw-probe \
++      $makeWrapperArgs
++  '';
 +
 +  meta = {
-+    description = "Twitch.tv browser for Streamlink";
-+    longDescription = "Browse Twitch.tv and watch streams in your videoplayer of choice";
-+    homepage = "https://streamlink.github.io/streamlink-twitch-gui/";
-+    downloadPage = "https://github.com/streamlink/streamlink-twitch-gui/releases";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.mit;
-+    mainProgram = "streamlink-twitch-gui";
-+    maintainers = [ ];
-+    platforms = [
-+      "x86_64-linux"
-+      "i686-linux"
++    description = "Probe for hardware, check operability and find drivers";
++    homepage = "https://github.com/linuxhw/hw-probe";
++    platforms = with lib.platforms; (linux ++ freebsd ++ netbsd ++ openbsd);
++    license = with lib.licenses; [
++      lgpl21
++      bsdOriginal
 +    ];
++    maintainers = with lib.maintainers; [ rehno-lindeque ];
++    mainProgram = "hw-probe";
 +  };
 +}
+diff --git a/pkgs/tools/system/hw-probe/default.nix b/pkgs/tools/system/hw-probe/default.nix
+deleted file mode 100644
+index 6cddbaf022fd..000000000000
+--- a/pkgs/tools/system/hw-probe/default.nix
++++ /dev/null
+@@ -1,158 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  makeWrapper,
+-  makePerlPath,
+-
+-  # Perl libraries
+-  LWP,
+-  LWPProtocolHttps,
+-  HTTPMessage,
+-  HTTPDate,
+-  URI,
+-  TryTiny,
+-
+-  # Required
+-  coreutils,
+-  curl, # Preferred to using the Perl HTTP libs - according to hw-probe.
+-  dmidecode,
+-  gnugrep,
+-  gnutar,
+-  hwinfo,
+-  iproute2,
+-  kmod,
+-  pciutils,
+-  perl,
+-  smartmontools,
+-  usbutils,
+-  v4l-utils,
+-  xz,
+-
+-  # Conditionally recommended
+-  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
+-  systemd,
+-
+-  # Recommended
+-  withRecommended ? true, # Install recommended tools
+-  mcelog,
+-  hdparm,
+-  acpica-tools,
+-  drm_info,
+-  mesa-demos,
+-  memtester,
+-  sysstat,
+-  cpuid,
+-  util-linuxMinimal,
+-  xinput,
+-  libva-utils,
+-  inxi,
+-  vulkan-tools,
+-  i2c-tools,
+-  opensc,
+-
+-  # Suggested
+-  withSuggested ? false, # Install (most) suggested tools
+-  hplip,
+-  sane-backends,
+-  # , pnputils # pnputils (lspnp) isn't currently in nixpkgs and appears to be poorly maintained
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "hw-probe";
+-  version = "1.6.6";
+-
+-  src = fetchFromGitHub {
+-    owner = "linuxhw";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-8dLfk2k7xG2CXMHfMPrpgq43j3ttj5a0bgNPEahl2rQ=";
+-  };
+-
+-  makeFlags = [ "prefix=$(out)" ];
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  buildInputs = [ perl ];
+-
+-  makeWrapperArgs =
+-    let
+-      requiredPrograms = [
+-        hwinfo
+-        dmidecode
+-        smartmontools
+-        pciutils
+-        usbutils
+-        iproute2 # (ip)
+-        coreutils # (sort)
+-        gnugrep
+-        curl
+-        gnutar
+-        v4l-utils
+-        xz
+-        kmod # (lsmod)
+-      ];
+-      recommendedPrograms = [
+-        mcelog
+-        hdparm
+-        acpica-tools
+-        drm_info
+-        mesa-demos
+-        memtester
+-        sysstat # (iostat)
+-        util-linuxMinimal # (rfkill)
+-        xinput
+-        libva-utils # (vainfo)
+-        inxi
+-        vulkan-tools
+-        i2c-tools
+-        opensc
+-      ]
+-      # cpuid is only compatible with i686 and x86_64
+-      ++ lib.optional (lib.elem stdenv.hostPlatform.system cpuid.meta.platforms) cpuid;
+-      conditionallyRecommendedPrograms = lib.optional systemdSupport systemd; # (systemd-analyze)
+-      suggestedPrograms = [
+-        hplip # (hp-probe)
+-        sane-backends # (sane-find-scanner)
+-        # pnputils # (lspnp)
+-      ];
+-      programs =
+-        requiredPrograms
+-        ++ conditionallyRecommendedPrograms
+-        ++ lib.optionals withRecommended recommendedPrograms
+-        ++ lib.optionals withSuggested suggestedPrograms;
+-    in
+-    [
+-      "--set"
+-      "PERL5LIB"
+-      "${makePerlPath [
+-        LWP
+-        LWPProtocolHttps
+-        HTTPMessage
+-        URI
+-        HTTPDate
+-        TryTiny
+-      ]}"
+-      "--prefix"
+-      "PATH"
+-      ":"
+-      "${lib.makeBinPath programs}"
+-    ];
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/hw-probe \
+-      $makeWrapperArgs
+-  '';
+-
+-  meta = {
+-    description = "Probe for hardware, check operability and find drivers";
+-    homepage = "https://github.com/linuxhw/hw-probe";
+-    platforms = with lib.platforms; (linux ++ freebsd ++ netbsd ++ openbsd);
+-    license = with lib.licenses; [
+-      lgpl21
+-      bsdOriginal
+-    ];
+-    maintainers = with lib.maintainers; [ rehno-lindeque ];
+-    mainProgram = "hw-probe";
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 71a70066814b..7e0171195d70 100644
+index 7e0171195d70..c7033cd074ba 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7101,8 +7101,6 @@ with pkgs;
+@@ -2423,8 +2423,6 @@ with pkgs;
  
-   stlink-gui = callPackage ../by-name/st/stlink/package.nix { withGUI = true; };
+   humanfriendly = with python3Packages; toPythonApplication humanfriendly;
  
--  streamlink-twitch-gui-bin = callPackage ../applications/video/streamlink-twitch-gui/bin.nix { };
+-  hw-probe = perlPackages.callPackage ../tools/system/hw-probe { };
 -
-   szurubooru = callPackage ../servers/web-apps/szurubooru { };
+   hyphen = callPackage ../development/libraries/hyphen { };
  
-   tclap = tclap_1_2;
+   hyphenDicts = recurseIntoAttrs (callPackages ../development/libraries/hyphen/dictionaries.nix { });
