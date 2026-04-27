@@ -1,63 +1,34 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.uv-build: 0.10.0 -> 0.11.8
-Date: Mon, 27 Apr 2026 14:49:50 +0000
-Message-ID: <514058.patch.a981ca525f7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cryptography.vectors: unpin uv-build
+Date: Mon, 27 Apr 2026 14:49:51 +0000
+Message-ID: <514058.patch.cb4c5b50109c@nixpkgs.nixlore.dev>
 In-Reply-To: <514058@nixpkgs.nixlore.dev>
 References: <514058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514058/commits/a981ca525f7b7ac6a79e1c0501c8d2455aa9b9a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514058/commits/cb4c5b50109cdfc9c59835a4b1f06f47d3e15bed
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/uv/compare/0.10.0...0.11.8
-
-Changelog: https://github.com/astral-sh/uv/blob/0.11.8/CHANGELOG.md
 ---
- pkgs/development/python-modules/uv-build/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/cryptography/vectors.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/uv-build/default.nix b/pkgs/development/python-modules/uv-build/default.nix
-index c37b17d316c7..bf45da4ab785 100644
---- a/pkgs/development/python-modules/uv-build/default.nix
-+++ b/pkgs/development/python-modules/uv-build/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
+index 42ae35c663dc..2167e96f5fbe 100644
+--- a/pkgs/development/python-modules/cryptography/vectors.nix
++++ b/pkgs/development/python-modules/cryptography/vectors.nix
+@@ -13,6 +13,11 @@ buildPythonPackage rec {
  
- buildPythonPackage (finalAttrs: {
-   pname = "uv-build";
--  version = "0.10.0";
-+  version = "0.11.8";
-   pyproject = true;
+   sourceRoot = "${src.name}/vectors";
  
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-nD26zqKMK5LNkeYdqVYteeYL4mYaQQ/QlyjbMDDhLAY=";
-+    hash = "sha256-wu9EA3z/qj29lfSj8wKE4p8XEAJQakQTg2AK8I/64us=";
-   };
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.7.19,<0.11.0" uv_build
++  '';
++
+   build-system = [ uv-build ];
  
-   nativeBuildInputs = [
-@@ -26,7 +26,7 @@ buildPythonPackage (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-lEynVemQHCI7ZKD2+1n4K/AtEYRld2+aRLkDMSX8ejM=";
-+    hash = "sha256-ygGRoZgD88Q2EkN0U4SDTwya96Ds3Pqy3Llj8cjGwnY=";
-   };
- 
-   buildAndTestSubdir = "crates/uv-build";
-@@ -47,9 +47,10 @@ buildPythonPackage (finalAttrs: {
-   };
- 
-   meta = {
-+    changelog = "https://github.com/astral-sh/uv/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "Minimal build backend for uv";
-     homepage = "https://docs.astral.sh/uv/reference/settings/#build-backend";
--    inherit (pkgs.uv.meta) changelog license;
-+    inherit (pkgs.uv.meta) license;
-     maintainers = with lib.maintainers; [ bengsparks ];
-   };
- })
+   # No tests included
