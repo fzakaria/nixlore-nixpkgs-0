@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phrase-cli: 2.60.0 -> 2.61.0
-Date: Mon, 27 Apr 2026 12:50:12 +0000
-Message-ID: <514010.patch.a8919ce6efde@nixpkgs.nixlore.dev>
-In-Reply-To: <514010@nixpkgs.nixlore.dev>
-References: <514010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.weatherflow4py: 1.5.2 -> 1.5.4
+Date: Mon, 27 Apr 2026 12:50:20 +0000
+Message-ID: <514011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514010/commits/a8919ce6efde6db28eb83c972a9994f64748b9b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514011
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phrase-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/jeeftor/weatherflow4py/compare/v1.5.2...v1.5.4
 
-diff --git a/pkgs/by-name/ph/phrase-cli/package.nix b/pkgs/by-name/ph/phrase-cli/package.nix
-index 4b4c211250ff..b438ee9e49bb 100644
---- a/pkgs/by-name/ph/phrase-cli/package.nix
-+++ b/pkgs/by-name/ph/phrase-cli/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "phrase-cli";
--  version = "2.60.0";
-+  version = "2.61.0";
- 
-   src = fetchFromGitHub {
-     owner = "phrase";
-     repo = "phrase-cli";
-     rev = finalAttrs.version;
--    sha256 = "sha256-9bwGtc6vQoxElrUm9Uf52Chy/fDUOSduIfbV5UjA09M=";
-+    sha256 = "sha256-VSkogD90hLgKw/3xXzfs4TktmoLf/RtfaJxEjk/uFsQ=";
-   };
- 
-   vendorHash = "sha256-w3XJUE1iM+yi4cMqMTUDhiafV5v42v4zBJzckv3Fd70=";
+Changelog: https://github.com/jeeftor/weatherflow4py/releases/tag/v1.5.4
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514011
+base-commit: 9dcfb2537b4b739f3985456b7395e821a088cfca
