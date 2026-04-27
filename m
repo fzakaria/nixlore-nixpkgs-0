@@ -1,12 +1,12 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/52] reuse: switch to python3Packages set from python3.pkgs
-Date: Mon, 27 Apr 2026 22:09:35 +0000
-Message-ID: <514227.patch.e271946392b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/52] safety-cli: switch to python3Packages set from python3.pkgs
+Date: Mon, 27 Apr 2026 22:09:36 +0000
+Message-ID: <514227.patch.c9fc90a498e8@nixpkgs.nixlore.dev>
 In-Reply-To: <514227@nixpkgs.nixlore.dev>
 References: <514227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514227/commits/e271946392b1c2b67322ab649cf4f82481229df2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514227/commits/c9fc90a498e8831a037a4b67d1689a834990988d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 14486aa99b8a..6a4d0d823d1d 100644
+index 6a4d0d823d1d..db43f9499471 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3232,7 +3232,7 @@ with pkgs;
-     resholve
-     ;
+@@ -3256,7 +3256,7 @@ with pkgs;
  
--  reuse = with python3.pkgs; toPythonApplication reuse;
-+  reuse = with python3Packages; toPythonApplication reuse;
+   s3-credentials = with python3Packages; toPythonApplication s3-credentials;
  
-   rmate = rubyPackages.rmate;
+-  safety-cli = with python3.pkgs; toPythonApplication safety;
++  safety-cli = with python3Packages; toPythonApplication safety;
+ 
+   sasview = callPackage ../applications/science/misc/sasview { };
  
