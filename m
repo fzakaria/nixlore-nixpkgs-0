@@ -1,48 +1,51 @@
-From: "LuckShiba" <LuckShiba@users.noreply.github.com>
+From: "LuckShiba" <luckshiba@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dgop: 0.2.0 -> 0.2.2
-Date: Mon, 27 Apr 2026 03:35:19 +0000
-Message-ID: <513853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dgop: 0.2.0 -> 0.2.2
+Date: Mon, 27 Apr 2026 03:35:20 +0000
+Message-ID: <513853.patch.7da09142decc@nixpkgs.nixlore.dev>
+In-Reply-To: <513853@nixpkgs.nixlore.dev>
+References: <513853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513853/commits/7da09142deccd24473a93106921b4de580d5269c
 X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated `dgop` from 0.2.0 to 0.2.2. Also removed a line that was making the build fail, since the binary is now called `dgop`, so no `mv` is needed.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513853
-base-commit: 845227898adf311db865c0cc954828a25b98e2ea
+ pkgs/by-name/dg/dgop/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/dg/dgop/package.nix b/pkgs/by-name/dg/dgop/package.nix
+index 88531c7831ae..33885162ae67 100644
+--- a/pkgs/by-name/dg/dgop/package.nix
++++ b/pkgs/by-name/dg/dgop/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "dgop";
+-  version = "0.2.0";
++  version = "0.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "AvengeMedia";
+     repo = "dgop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CxTvTx7WYKj9usa1uZDUmCqS9+W0QoIeTGDlkhHLVho=";
++    hash = "sha256-kYEFJvJApcgVgFu6QpSoNk2t0hv7AlmBARc5HPe/n+s=";
+   };
+ 
+-  vendorHash = "sha256-4GslUKwUCO8oOqylsclJmAZL/ds0plenzcTAwAXKtrc=";
++  vendorHash = "sha256-OxcSnBIDwbPbsXRHDML/Yaxcc5caoKMIDVHLFXaoSsc=";
+ 
+   ldflags = [
+     "-w"
+@@ -28,8 +28,6 @@ buildGoModule (finalAttrs: {
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   postInstall = ''
+-    mv $out/bin/{cli,dgop}
+-
+     installShellCompletion --cmd dgop \
+       --bash <($out/bin/dgop completion bash) \
+       --fish <($out/bin/dgop completion fish) \
