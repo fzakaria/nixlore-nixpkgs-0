@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lewismiddleton" <lewismiddleton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sydbox: 3.49.1 -> 3.51.2
-Date: Mon, 27 Apr 2026 19:07:00 +0000
-Message-ID: <504884.c4329718157@nixpkgs.nixlore.dev>
-In-Reply-To: <504884@nixpkgs.nixlore.dev>
-References: <504884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server: 1.21.11 -> 26.1
+Date: Mon, 27 Apr 2026 20:04:10 +0000
+Message-ID: <504757.c4330081178@nixpkgs.nixlore.dev>
+In-Reply-To: <504757@nixpkgs.nixlore.dev>
+References: <504757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504884#issuecomment-4329718157
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504757#issuecomment-4330081178
+X-GitHub-Login: lewismiddleton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6816
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504757`
+Commit: `f2ac38cd39c816a9be58a8cbe0bc47cc03942b13`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- minecraft-server (minecraftServers.vanilla, minecraftServers.vanilla-26-1)
