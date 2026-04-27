@@ -1,35 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptpad: 2025.9.0 -> 2026.10.0
-Date: Mon, 27 Apr 2026 12:04:44 +0000
-Message-ID: <511890.rc3147126631@nixpkgs.nixlore.dev>
-In-Reply-To: <511890.rc3146261802@nixpkgs.nixlore.dev>
-References: <511890@nixpkgs.nixlore.dev> <511890.rc3146261802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --elevate={sudo,run0} and polkit-stdin-agent
+Date: Mon, 27 Apr 2026 12:19:17 +0000
+Message-ID: <512018.rc3147211366@nixpkgs.nixlore.dev>
+In-Reply-To: <512018.rc3143877319@nixpkgs.nixlore.dev>
+References: <512018@nixpkgs.nixlore.dev> <512018.rc3143877319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511890#discussion_r3147126631
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512018#discussion_r3147211366
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
-> @@ -146,14 +151,19 @@ buildNpmPackage {
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/elevate.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/elevate.py
+> @@ -0,0 +1,472 @@
 > [...]
->      '';
->    };
->  
-> -  npmDepsHash = "sha256-d/2JKGdC/tgDOo4Qr/0g83lh5gW6Varr0vkZUZe+WTA=";
-> +  postPatch = ''
-> +    cp ${./package-lock.json} package-lock.json
-> +  '';
-> +
+> +    module. May raise :class:`ElevateError` (e.g. when *elevator* is
+> +    :data:`NO_ELEVATOR`); the CLI's top-level handler turns that into an
+> +    error message.
+> +    """
+> +    if not ask:
+> +        return elevator
+> +    password = getpass.getpass(f"[{elevator.name}] password for {host_label}: ")
+> +    return elevator.with_password(password)
 
-Hi,
-
-Yes, because of a problem with the new version.
-
-It's not my preferred method, but without it, there's no build.
-Basically, it requires:
-`rm package-lock.json & npm install --package-lock-only --ignore-scripts`
-
-Best Regards
+done
