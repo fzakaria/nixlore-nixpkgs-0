@@ -1,37 +1,31 @@
 From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] maintainers: add bartoostveen
-Date: Mon, 27 Apr 2026 09:54:07 +0000
-Message-ID: <513966.patch.d7fb10861a69@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] matrix-continuwuity: add bartoostveen as a maintainer
+Date: Mon, 27 Apr 2026 09:54:08 +0000
+Message-ID: <513966.patch.797022ead2b2@nixpkgs.nixlore.dev>
 In-Reply-To: <513966@nixpkgs.nixlore.dev>
 References: <513966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/d7fb10861a695935a61930edc5707d36a807caff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/797022ead2b21fda8e0e0e06035987aefb0a72df
 X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 44b67b0ba20968e4b54d74ab6e816d792bb9424b)
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/ma/matrix-continuwuity/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0a5c13c0ac99..92faad43fa52 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2954,6 +2954,14 @@
-     githubId = 75235;
-     name = "Michael Walker";
-   };
-+  bartoostveen = {
-+    name = "Bart Oostveen";
-+    github = "bartoostveen";
-+    githubId = 50515369;
-+    email = "bart@bartoostveen.nl";
-+    matrix = "@bart:bartoostveen.nl";
-+    keys = [ { fingerprint = "81FF AB19 BAA5 6FFD 6571  890B 992D 94B5 7AC4 3430"; } ];
-+  };
-   bartuka = {
-     email = "wand@hey.com";
-     github = "wandersoncferreira";
+diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+index 0808db452bdb..42f394a1c870 100644
+--- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
++++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+@@ -122,6 +122,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     changelog = "https://forgejo.ellis.link/continuwuation/continuwuity/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [
++      bartoostveen
+       nyabinary
+       snaki
+     ];
