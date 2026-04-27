@@ -1,21 +1,17 @@
-From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libarchive: 3.8.6 -> 3.8.7
-Date: Mon, 27 Apr 2026 14:40:25 +0000
-Message-ID: <509946.c4327879268@nixpkgs.nixlore.dev>
-In-Reply-To: <509946@nixpkgs.nixlore.dev>
-References: <509946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] s5cmd: inject version
+Date: Mon, 27 Apr 2026 14:40:27 +0000
+Message-ID: <509745.r4181819661@nixpkgs.nixlore.dev>
+In-Reply-To: <509745@nixpkgs.nixlore.dev>
+References: <509745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509946#issuecomment-4327879268
-X-GitHub-Login: samueldr-at-cyberus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509745#pullrequestreview-4181819661
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Nothing to be done, adding cross-references for search purposes.)
+Approved.
 
-CVE References:
-
- - [CVE-2026-4424](https://nvd.nist.gov/vuln/detail/CVE-2026-4424) ([#2898](https://redirect.github.com/libarchive/libarchive/pull/2898))
- - [CVE-2026-4426](https://nvd.nist.gov/vuln/detail/CVE-2026-4426) ([#2897](https://redirect.github.com/libarchive/libarchive/pull/2897))
- - [CVE-2026-5121](https://nvd.nist.gov/vuln/detail/CVE-2026-5121) ([#2934](https://redirect.github.com/libarchive/libarchive/pull/2934))
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
