@@ -1,41 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudfox: 2.0.3 -> 2.0.4
-Date: Mon, 27 Apr 2026 12:20:12 +0000
-Message-ID: <513994.patch.a50028cc0d41@nixpkgs.nixlore.dev>
-In-Reply-To: <513994@nixpkgs.nixlore.dev>
-References: <513994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shipwright: fix source hash mismatch
+Date: Mon, 27 Apr 2026 12:24:25 +0000
+Message-ID: <513791.c4326928842@nixpkgs.nixlore.dev>
+In-Reply-To: <513791@nixpkgs.nixlore.dev>
+References: <513791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513994/commits/a50028cc0d41dbb768d4ba1c87799507c90ee561
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513791#issuecomment-4326928842
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/BishopFox/cloudfox/compare/v2.0.3...v2.0.4
+## `nixpkgs-review` result
 
-Changelog: https://github.com/BishopFox/cloudfox/releases/tag/v2.0.4
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 513791`
+Commit: [`214ed6d17ee4aa4f4b8dd15680ecd3797133422d`](https://github.com/NixOS/nixpkgs/commit/214ed6d17ee4aa4f4b8dd15680ecd3797133422d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/214ed6d17ee4aa4f4b8dd15680ecd3797133422d..pull/513791/head))
+Merge: [`dcd2ccfcc7c684dd93aeb1017e7c93e621765765`](https://github.com/NixOS/nixpkgs/commit/dcd2ccfcc7c684dd93aeb1017e7c93e621765765)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/24992011835
+
 ---
- pkgs/by-name/cl/cloudfox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/cl/cloudfox/package.nix b/pkgs/by-name/cl/cloudfox/package.nix
-index 738d85a9d50c..c203d19d54dc 100644
---- a/pkgs/by-name/cl/cloudfox/package.nix
-+++ b/pkgs/by-name/cl/cloudfox/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cloudfox";
--  version = "2.0.3";
-+  version = "2.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "BishopFox";
-     repo = "cloudfox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cJUbI2DoSsU0NTa3+IB9TrZopwVww3nVZzekk6wk8VU=";
-+    hash = "sha256-6GP6NwgBesU9bN997pfQ3jdHeimxOIyBBmiP/v6RT94=";
-   };
- 
-   vendorHash = "sha256-RO/Xn8gDqCWVfI0yFuqHBj4rYh/fIMAJ80kKFj1ZFwI=";
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- shipwright
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- shipwright
