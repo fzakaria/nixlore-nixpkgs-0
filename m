@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vicinae: 0.20.13 -> 0.20.14
-Date: Mon, 27 Apr 2026 16:34:52 +0000
-Message-ID: <514099.patch.83d77c143fda@nixpkgs.nixlore.dev>
-In-Reply-To: <514099@nixpkgs.nixlore.dev>
-References: <514099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytt: 0.53.2 -> 0.54.0
+Date: Mon, 27 Apr 2026 16:35:03 +0000
+Message-ID: <514085.c4328729907@nixpkgs.nixlore.dev>
+In-Reply-To: <514085@nixpkgs.nixlore.dev>
+References: <514085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514099/commits/83d77c143fda139c5fb3182215a385e823e3e5bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514085#issuecomment-4328729907
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vicinae/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/vi/vicinae/package.nix b/pkgs/by-name/vi/vicinae/package.nix
-index 83e1a5c23b1a..d3c0625f96a9 100644
---- a/pkgs/by-name/vi/vicinae/package.nix
-+++ b/pkgs/by-name/vi/vicinae/package.nix
-@@ -21,13 +21,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vicinae";
--  version = "0.20.13";
-+  version = "0.20.14";
- 
-   src = fetchFromGitHub {
-     owner = "vicinaehq";
-     repo = "vicinae";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zRoOKeQ4ne7o7mILwb+5PKE75FhoqkG/HizWs7bKrDo=";
-+    hash = "sha256-HfYLb4RdervjyJSrCdHJqyBov4Huej2wd5G1NBulTdQ=";
-   };
- 
-   apiDeps = fetchNpmDeps {
+@NixOS/nixpkgs-merge-bot merge
