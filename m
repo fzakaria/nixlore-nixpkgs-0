@@ -1,17 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cuda_crt: do not patch math headers on >=13.2
-Date: Mon, 27 Apr 2026 15:45:40 +0000
-Message-ID: <513972.r4182294700@nixpkgs.nixlore.dev>
-In-Reply-To: <513972@nixpkgs.nixlore.dev>
-References: <513972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu: Add Canokey and Ceph support by default in the full QEMU package
+Date: Mon, 27 Apr 2026 15:47:26 +0000
+Message-ID: <514045.c4328397425@nixpkgs.nixlore.dev>
+In-Reply-To: <514045@nixpkgs.nixlore.dev>
+References: <514045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513972#pullrequestreview-4182294700
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514045#issuecomment-4328397425
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> There's no good reason to exclude it except if Ceph becomes cumbersome to maintain.
 
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Have you looked at the Ceph expression? :P  We can try it, but I'm not sure it'll be smooth sailing given how behind on dependency updates Ceph has historically been.
