@@ -1,48 +1,73 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssh_hpn: 10.2p1 -> 10.3p1
-Date: Mon, 27 Apr 2026 04:28:20 +0000
-Message-ID: <513862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssh_hpn: 10.2p1 -> 10.3p1
+Date: Mon, 27 Apr 2026 04:28:21 +0000
+Message-ID: <513862.patch.826411906eda@nixpkgs.nixlore.dev>
+In-Reply-To: <513862@nixpkgs.nixlore.dev>
+References: <513862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513862/commits/826411906eda26d7fab1a681ef1d84180d75c0bc
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just dropped in FreeBSD ports: https://github.com/freebsd/freebsd-ports/tree/294be7ad9ef5106b696d830e06b9f322bd79d6f5/security/openssh-portable
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513862
-base-commit: 5145da59949168369594170cea141de643b857cf
+ pkgs/tools/networking/openssh/default.nix | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index 6c9f80ea429c..2b3dfaa35343 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -40,33 +40,44 @@ in
+ 
+   openssh_hpn = common rec {
+     pname = "openssh-with-hpn";
+-    version = "10.2p1";
++    version = "10.3p1";
+     extraDesc = " with high performance networking patches";
+ 
+     src = fetchurl {
+       url = urlFor version;
+-      hash = "sha256-zMQsBBmTeVkmP6Hb0W2vwYxWuYTANWLSk3zlamD3mLI=";
++      hash = "sha256-VmgqNruS3PS08Bb9jsjnQFm3mo3iXBXWcNcx59GORfQ=";
+     };
+ 
+     extraPatches =
+       let
+-        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/7d4f03d56d19a19a15399a03b3ceca8a0f5924b4/security/openssh-portable/files/extra-patch-hpn";
++        urlBase = "https://raw.githubusercontent.com/freebsd/freebsd-ports/294be7ad9ef5106b696d830e06b9f322bd79d6f5/security/openssh-portable/files";
++        noBlocklistdHpnGluePatch = "${urlBase}/extra-patch-no-blocklistd-hpn-glue";
++        hpnPatch = "${urlBase}/extra-patch-hpn";
+       in
+       [
+         ./ssh-keysign-8.5.patch
+ 
++        # the blocklistd patch from FreeBSD ports is now required for HPN,
++        # unless we apply this HPN glue patch
++        (fetchpatch {
++          name = "ssh-no-blocklistd-hpn-glue.patch";
++          url = noBlocklistdHpnGluePatch;
++          extraPrefix = "";
++          hash = "sha256-+AeJ9fLmmT/P07JZvGaXpNft+2F9PoFsbzr+s9wfdro=";
++        })
++
+         # HPN Patch from FreeBSD ports
+         (fetchpatch {
+           name = "ssh-hpn-wo-channels.patch";
+-          inherit url;
++          url = hpnPatch;
+           stripLen = 1;
+           excludes = [ "channels.c" ];
+-          hash = "sha256-BGR0Jn1JoD/0q9/TKjygg9C3UWeVf0R2DrH0esMzmpY=";
++          hash = "sha256-dEYCSBcUXbSBzoMV/6QwLl5tj0c0/DPTtArchfRRQvM=";
+         })
+ 
+         (fetchpatch {
+           name = "ssh-hpn-channels.patch";
+-          inherit url;
++          url = hpnPatch;
+           extraPrefix = "";
+           includes = [ "channels.c" ];
+           hash = "sha256-pDLUbjv5XIyByEbiRAXC3WMUPKmn15af1stVmcvr7fE=";
