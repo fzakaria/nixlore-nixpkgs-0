@@ -1,48 +1,32 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] notmuch: update changelog URL
-Date: Mon, 27 Apr 2026 19:09:14 +0000
-Message-ID: <514142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] notmuch: update changelog URL
+Date: Mon, 27 Apr 2026 19:09:15 +0000
+Message-ID: <514142.patch.a945658951e1@nixpkgs.nixlore.dev>
+In-Reply-To: <514142@nixpkgs.nixlore.dev>
+References: <514142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514142/commits/a945658951e1a6c7027320f0fda262683458a9cb
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See #514132 for context.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514142
-base-commit: 5c1d37b4844e4662c877a18f9e90c179964ebc5c
+ pkgs/applications/networking/mailreaders/notmuch/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index 12e20aba7899..39c9e0f2d2e8 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -214,7 +214,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Mail indexer";
+     homepage = "https://notmuchmail.org/";
+-    changelog = "https://git.notmuchmail.org/git?p=notmuch;a=blob_plain;f=NEWS;hb=${finalAttrs.version}";
++    changelog = "https://notmuchmail.org/news/release-${finalAttrs.version}";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [
+       flokli
