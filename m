@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.authlib: 1.6.9 -> 1.6.11
-Date: Mon, 27 Apr 2026 12:46:44 +0000
-Message-ID: <513989.c4327071414@nixpkgs.nixlore.dev>
-In-Reply-To: <513989@nixpkgs.nixlore.dev>
-References: <513989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forge-mtg: 2.0.11 -> 2.0.12
+Date: Mon, 27 Apr 2026 12:47:26 +0000
+Message-ID: <513609.r4180996599@nixpkgs.nixlore.dev>
+In-Reply-To: <513609@nixpkgs.nixlore.dev>
+References: <513609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513989#issuecomment-4327071414
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513609#pullrequestreview-4180996599
+X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No new failures.
+Approved.
+
+Reviewed-by: dyegoaurelio <dyegoaurelio@users.noreply.github.com>
