@@ -1,23 +1,19 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/resolvconf: Enable by default
-Date: Mon, 27 Apr 2026 13:57:39 +0000
-Message-ID: <512584.rc3147820020@nixpkgs.nixlore.dev>
-In-Reply-To: <512584.rc3143817549@nixpkgs.nixlore.dev>
-References: <512584@nixpkgs.nixlore.dev> <512584.rc3143817549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink: disable broken tests on darwin
+Date: Mon, 27 Apr 2026 14:13:37 +0000
+Message-ID: <513047.r4181613135@nixpkgs.nixlore.dev>
+In-Reply-To: <513047@nixpkgs.nixlore.dev>
+References: <513047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512584#discussion_r3147820020
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513047#pullrequestreview-4181613135
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-> @@ -369,6 +356,8 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
-> 
->  - `systemd.network.*` has been updated to support all configuration options from upstream `networkd` version 259.
-> 
-> +- `networking.resolvconf.enable` is no longer predicated on the existence of `environment.etc."resolv.conf"`, and instead is set to false explicitly when systemd-resolved is in use.
-> +
+Approved.
 
-I still see the previous phrasing though?
+I can't really test this, but looks sound to me. Upstream has streamlink/streamlink#6908 now, but no tagged release yet, so this can work until that time.
+
+Reviewed-by: DeeUnderscore <DeeUnderscore@users.noreply.github.com>
