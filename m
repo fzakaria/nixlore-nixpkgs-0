@@ -1,15 +1,15 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Unify ldacbt and libldac-dec
-Date: Mon, 27 Apr 2026 14:35:34 +0000
-Message-ID: <514052.c4327841505@nixpkgs.nixlore.dev>
-In-Reply-To: <514052@nixpkgs.nixlore.dev>
-References: <514052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu: Add Canokey and Ceph support by default in the full QEMU package
+Date: Mon, 27 Apr 2026 14:36:07 +0000
+Message-ID: <514045.closed.1777300567@nixpkgs.nixlore.dev>
+In-Reply-To: <514045@nixpkgs.nixlore.dev>
+References: <514045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514052#issuecomment-4327841505
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514045
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Mic92 @qweered @K900
+Closed without merging.
