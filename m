@@ -1,13 +1,13 @@
-From: "Notarin" <Notarin@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] speakeasy-cli: 1.636.3 -> 1.761.9
-Date: Mon, 27 Apr 2026 11:23:39 +0000
-Message-ID: <495461.rc3146865910@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 11:47:07 +0000
+Message-ID: <495461.rc3147021988@nixpkgs.nixlore.dev>
 In-Reply-To: <495461.rc3146856190@nixpkgs.nixlore.dev>
 References: <495461@nixpkgs.nixlore.dev> <495461.rc3146856190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495461#discussion_r3146865910
-X-GitHub-Login: Notarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495461#discussion_r3147021988
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                  exit 0
 > +                fi
 
-Yeah I would manually fix it, probably by starting by staging specific lines, and tweaking lines with specific changes you need.
+Fixed this, but I am going to see If I can fix this somewhere in my config.
