@@ -1,15 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aquamarine: 0.10.0 -> 0.11.0
-Date: Mon, 27 Apr 2026 04:57:49 +0000
-Message-ID: <513663.c4324263014@nixpkgs.nixlore.dev>
-In-Reply-To: <513663@nixpkgs.nixlore.dev>
-References: <513663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-plugin-docs: 0.24.0 -> 0.25.0
+Date: Mon, 27 Apr 2026 04:58:13 +0000
+Message-ID: <513868.merged.1777265893@nixpkgs.nixlore.dev>
+In-Reply-To: <513868@nixpkgs.nixlore.dev>
+References: <513868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513663#issuecomment-4324263014
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513868
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hyprland is known for breaking its internal API frequently anyway. I noticed these plugins already fail during my other attempt to bump one of its dependencies too.
+Merged into master as 4db59e3fc8829be9ae98514984ddcbd6f2d25842.
