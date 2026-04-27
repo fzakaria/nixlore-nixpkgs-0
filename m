@@ -1,81 +1,33 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flint: 3.4.0 -> 3.5.0
-Date: Mon, 27 Apr 2026 13:29:09 +0000
-Message-ID: <513976.c4327355908@nixpkgs.nixlore.dev>
-In-Reply-To: <513976@nixpkgs.nixlore.dev>
-References: <513976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davfs2: pin autoconf at 2.69, 1.7.2 -> 1.7.3
+Date: Mon, 27 Apr 2026 13:29:12 +0000
+Message-ID: <513877.c4327356289@nixpkgs.nixlore.dev>
+In-Reply-To: <513877@nixpkgs.nixlore.dev>
+References: <513877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513976#issuecomment-4327355908
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513877#issuecomment-4327356289
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@azahi wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: azahi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: azahi is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 513976`
-Commit: `b680d10624387522ecba53bc2818237385c27bbf`
+> [!TIP]
+> Maintainers eligible to merge are:
+> - fgaz
 
----
-### `x86_64-linux`
-
-  :fast_forward: 8 packages marked as broken and skipped:
-
-- haskellPackages.Flint2
-- haskellPackages.Flint2-Examples
-- haskellPackages.Flint2-Examples.doc
-- haskellPackages.Flint2.doc
-- haskellPackages.camfort
-- haskellPackages.camfort.doc
-- haskellPackages.symengine
-- haskellPackages.symengine.doc
-
-  :x: 3 packages failed to build:
-
-- graphest
-- sage
-- sageWithDoc
-
-  :white_check_mark: 38 packages built:
-
-- flint
-- framac
-- haskellPackages.symengine-hs
-- haskellPackages.symengine-hs.doc
-- jasmin-compiler
-- jasmin-compiler.bin
-- jasmin-compiler.lib
-- mopsa (mopsa.bin, ocamlPackages.mopsa.bin)
-- msolve
-- nixpkgs-manual
-- normaliz
-- normaliz.dev
-- normaliz.lib
-- ocamlPackages.apron
-- ocamlPackages.apron.dev
-- ocamlPackages.elina
-- ocamlPackages.frama-c
-- ocamlPackages.frama-c-lannotate
-- ocamlPackages.frama-c-luncov
-- ocamlPackages.mopsa
-- polymake
-- pplite
-- python313Packages.firedrake
-- python313Packages.firedrake-fiat
-- python313Packages.firedrake-fiat.dist
-- python313Packages.firedrake.dist
-- python313Packages.symengine
-- python313Packages.symengine.dist
-- python314Packages.firedrake
-- python314Packages.firedrake-fiat
-- python314Packages.firedrake-fiat.dist
-- python314Packages.firedrake.dist
-- python314Packages.symengine
-- python314Packages.symengine.dist
-- s7
-- singular
-- symengine
-- symengine.dev
+:x: Pull Request could not be merged (#305350)
