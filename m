@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight: 2026.3.3 -> 2026.4.0
-Date: Mon, 27 Apr 2026 19:16:39 +0000
-Message-ID: <513856.c4329773771@nixpkgs.nixlore.dev>
-In-Reply-To: <513856@nixpkgs.nixlore.dev>
-References: <513856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] expat: 2.7.5 -> 2.8.0
+Date: Mon, 27 Apr 2026 19:17:56 +0000
+Message-ID: <514025.r4183566627@nixpkgs.nixlore.dev>
+In-Reply-To: <514025@nixpkgs.nixlore.dev>
+References: <514025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513856#issuecomment-4329773771
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514025#pullrequestreview-4183566627
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #514147
+Approved.
+
+Built `expat` on x86_64-linux and aarch64-linux, and `expat.passthru.tests` on x86_64-linux.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
