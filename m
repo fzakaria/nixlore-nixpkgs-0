@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-ui: 0.71.3 -> 0.71.4
-Date: Mon, 27 Apr 2026 13:55:39 +0000
-Message-ID: <514035.patch.2fcaf07e7ed8@nixpkgs.nixlore.dev>
-In-Reply-To: <514035@nixpkgs.nixlore.dev>
-References: <514035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudfox: 2.0.3 -> 2.0.4
+Date: Mon, 27 Apr 2026 13:55:53 +0000
+Message-ID: <513994.c4327549657@nixpkgs.nixlore.dev>
+In-Reply-To: <513994@nixpkgs.nixlore.dev>
+References: <513994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514035/commits/2fcaf07e7ed8630392c64f72842d8992829a2bae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513994#issuecomment-4327549657
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netbird/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
-index c67befca45d6..d2b9c19e7bba 100644
---- a/pkgs/by-name/ne/netbird/package.nix
-+++ b/pkgs/by-name/ne/netbird/package.nix
-@@ -67,13 +67,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "netbird-${componentName}";
--  version = "0.71.3";
-+  version = "0.71.4";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "netbird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1doOf/rgGbD/YtMY0+j1VM7933zR+G+Vyq6bF5fyuMg=";
-+    hash = "sha256-e/fe4wEjz7apA5RZ4nGIaunp0+5NVH4yMHK/l/MfcWI=";
-   };
- 
-   vendorHash = "sha256-NeZuj9o2yu5di+6jbNqCnAw0fI55GA5Otmr77c08QFc=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513994`
+Commit: `a50028cc0d41dbb768d4ba1c87799507c90ee561`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloudfox
