@@ -1,19 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: fix incorrect changelogs
-Date: Mon, 27 Apr 2026 19:30:06 +0000
-Message-ID: <514132.c4329856781@nixpkgs.nixlore.dev>
-In-Reply-To: <514132@nixpkgs.nixlore.dev>
-References: <514132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update: fix changelog
+Date: Mon, 27 Apr 2026 19:31:05 +0000
+Message-ID: <514141.c4329864831@nixpkgs.nixlore.dev>
+In-Reply-To: <514141@nixpkgs.nixlore.dev>
+References: <514141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329856781
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514141#issuecomment-4329864831
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@panchoh](https://github.com/panchoh) using `nix eval -f. emacs.meta.changelog` gives me the following url: https://www.gnu.org/savannah-checkouts/gnu/emacs/news/NEWS.30.2
-> 
-> which does not seems to be responding. Is the wepbage down?
+> Using `src.tag` in `meta` can break if overriding the package (see #367739).
 
-I can open that url in my browser.
+I agree with https://github.com/NixOS/nixpkgs/issues/367739#issuecomment-4276711710. The alternatives to using `finalAttrs.src` are also wrong, they just fail silently. The correct way to do it imo would be to manually override `meta.chaneglog` if you override `src` to not use `tag`. The issue only occurs if you want to evaluate `meta.changelog` after overriding `src`, which isn't that common in the first place.
