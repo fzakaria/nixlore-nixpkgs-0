@@ -1,31 +1,24 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fork-cleaner: correct changelog url
-Date: Mon, 27 Apr 2026 19:05:21 +0000
-Message-ID: <514138.patch.c79029cb0d50@nixpkgs.nixlore.dev>
-In-Reply-To: <514138@nixpkgs.nixlore.dev>
-References: <514138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] uriparser: 1.0.0 -> 1.0.1
+Date: Mon, 27 Apr 2026 19:06:44 +0000
+Message-ID: <514139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514138/commits/c79029cb0d504272c1d670c72db39056ee20567d
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514139
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fork-cleaner/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #514021.
 
-diff --git a/pkgs/by-name/fo/fork-cleaner/package.nix b/pkgs/by-name/fo/fork-cleaner/package.nix
-index 57e745155c6c..c5c39477f603 100644
---- a/pkgs/by-name/fo/fork-cleaner/package.nix
-+++ b/pkgs/by-name/fo/fork-cleaner/package.nix
-@@ -29,7 +29,7 @@ buildGoModule {
-   meta = {
-     description = "Quickly clean up unused forks on your GitHub account";
-     homepage = "https://github.com/caarlos0/fork-cleaner";
--    changelog = "https://github.com/caarlos0/fork-cleaner/releases/tag/${version}";
-+    changelog = "https://github.com/caarlos0/fork-cleaner/releases/tag/v${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ isabelroses ];
-     mainProgram = "fork-cleaner";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514139
+base-commit: f7aa2706e02de2061ad3c1c987081b38e8588439
