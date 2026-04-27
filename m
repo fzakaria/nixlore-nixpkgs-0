@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-commander: 1.18.5 -> 1.18.6
-Date: Mon, 27 Apr 2026 12:48:09 +0000
-Message-ID: <514007.patch.c9db2a17a893@nixpkgs.nixlore.dev>
-In-Reply-To: <514007@nixpkgs.nixlore.dev>
-References: <514007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php85Extensions.grpc: unbreak for PHP 8.5
+Date: Mon, 27 Apr 2026 12:48:45 +0000
+Message-ID: <514008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514007/commits/c9db2a17a893969f933c295a18d70cefe6e01c02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514008
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnome-commander/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+grpc 1.80.0 supports PHP 8.5. Remove the `broken = lib.versionAtLeast php.version "8.5"` flag.
 
-diff --git a/pkgs/by-name/gn/gnome-commander/package.nix b/pkgs/by-name/gn/gnome-commander/package.nix
-index eb3698d76dce..26914a1c6a96 100644
---- a/pkgs/by-name/gn/gnome-commander/package.nix
-+++ b/pkgs/by-name/gn/gnome-commander/package.nix
-@@ -19,14 +19,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-commander";
--  version = "1.18.5";
-+  version = "1.18.6";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = "gnome-commander";
-     tag = finalAttrs.version;
--    hash = "sha256-op9EeBj6axgIPvpwoG3aQF3DOQUVGMlBGHhuXsdG+AU=";
-+    hash = "sha256-nn4vKmMR6JS/HEHS8VOX7bM7z0WJlHM2+V7s+UvWQrA=";
-   };
- 
-   # hard-coded schema paths
+The `broken` flag was added in https://github.com/NixOS/nixpkgs/pull/481104 when PHP 8.5 was initialized at 8.5.2, at which point grpc was still on 1.76.0 and used `zend_exception_get_default()` which was removed in PHP 8.5.
+
+The C library was updated to 1.80.0 in https://github.com/NixOS/nixpkgs/pull/505044 which includes the PHP 8.5 compatibility fix.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514008
+base-commit: 009472a6ae61e12e1e92e1484f10fcf600b76d39
