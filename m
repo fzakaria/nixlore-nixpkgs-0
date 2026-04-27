@@ -1,46 +1,87 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_testing: 7.0-rc7 -> 7.1-rc1
-Date: Mon, 27 Apr 2026 15:03:28 +0000
-Message-ID: <514062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux/common-config: update for 7.1
+Date: Mon, 27 Apr 2026 15:03:29 +0000
+Message-ID: <514062.patch.be994ce8a873@nixpkgs.nixlore.dev>
+In-Reply-To: <514062@nixpkgs.nixlore.dev>
+References: <514062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514062/commits/be994ce8a873ccf624a26cc3377a51189ce9fc34
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Ham radio is gone, DMABUF_MOVE_NOTIFY is unconditional,
+NET_FOU is m on x86_64-linux but y on aarch64-linux,
+which throws off IPV6_FOU_TUNNEL now.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514062
-base-commit: 824cb750dd6ada80883357f1ab4a93803a82f44f
+ pkgs/os-specific/linux/kernel/common-config.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index b2370b662913..4761cdda962c 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -185,6 +185,7 @@ let
+       X86_INTEL_LPSS = yes;
+       X86_INTEL_PSTATE = yes;
+       X86_AMD_PSTATE = whenAtLeast "5.17" yes;
++      X86_AMD_PSTATE_DYNAMIC_EPP = whenAtLeast "7.1" yes;
+       # Intel DPTF (Dynamic Platform and Thermal Framework) Support
+       ACPI_DPTF = yes;
+ 
+@@ -318,13 +319,14 @@ let
+       IPV6_MROUTE = yes;
+       IPV6_MROUTE_MULTIPLE_TABLES = yes;
+       IPV6_PIMSM_V2 = yes;
+-      IPV6_FOU_TUNNEL = module;
++      IPV6_FOU_TUNNEL = yes;
+       IPV6_SEG6_LWTUNNEL = yes;
+       IPV6_SEG6_HMAC = yes;
+       IPV6_SEG6_BPF = yes;
+       NET_CLS_ACT = yes;
+       NET_CLS_BPF = module;
+       NET_ACT_BPF = module;
++      NET_FOU = yes;
+       NET_SCHED = yes;
+       NET_SCH_BPF = whenAtLeast "6.16" (whenPlatformHasEBPFJit yes);
+       L2TP_V3 = yes;
+@@ -403,8 +405,8 @@ let
+       MAC80211_DEBUGFS = yes;
+ 
+       # HAM radio
+-      HAMRADIO = yes;
+-      AX25 = module;
++      HAMRADIO = whenOlder "7.1" yes;
++      AX25 = whenOlder "7.1" module;
+     }
+     // lib.optionalAttrs (stdenv.hostPlatform.system == "aarch64-linux") {
+       # Not enabled by default, hides modules behind it
+@@ -565,6 +567,9 @@ let
+         # Enable CEC over DisplayPort
+         DRM_DP_CEC = whenOlder "6.10" yes;
+         DRM_DISPLAY_DP_AUX_CEC = whenAtLeast "6.10" yes;
++
++        # Enable RAS reporting via netlink
++        DRM_RAS = whenAtLeast "7.1" yes;
+       }
+       //
+         lib.optionalAttrs
+@@ -705,6 +710,7 @@ let
+       EXT4_FS_SECURITY = yes;
+ 
+       NTFS_FS = whenBetween "5.15" "6.9" no;
++      NTFS_FS_POSIX_ACL = whenAtLeast "7.1" yes;
+       NTFS3_LZX_XPRESS = whenAtLeast "5.15" yes;
+       NTFS3_FS_POSIX_ACL = whenAtLeast "5.15" yes;
+ 
+@@ -1379,7 +1385,7 @@ let
+         ) yes;
+ 
+         # required for P2P DMABUF
+-        DMABUF_MOVE_NOTIFY = lib.mkIf stdenv.hostPlatform.is64bit (whenAtLeast "6.6" yes);
++        DMABUF_MOVE_NOTIFY = lib.mkIf stdenv.hostPlatform.is64bit (whenBetween "6.6" "7.1" yes);
+         # required for P2P transfers between accelerators
+         HSA_AMD_P2P = lib.mkIf stdenv.hostPlatform.is64bit (whenAtLeast "6.6" yes);
+ 
