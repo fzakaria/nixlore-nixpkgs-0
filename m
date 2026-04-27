@@ -1,15 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkqueue: 2.6.3 -> 2.6.4
-Date: Mon, 27 Apr 2026 19:35:54 +0000
-Message-ID: <513172.merged.1777318554@nixpkgs.nixlore.dev>
-In-Reply-To: <513172@nixpkgs.nixlore.dev>
-References: <513172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 29.4.0 -> 29.4.1
+Date: Mon, 27 Apr 2026 21:49:40 +0000
+Message-ID: <513160.c4330668510@nixpkgs.nixlore.dev>
+In-Reply-To: <513160@nixpkgs.nixlore.dev>
+References: <513160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513172
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513160#issuecomment-4330668510
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5dece2b1d2674c6e0b28b4d2ed59781b5cba373e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513160 --package docker --package nixosTests.docker`
+Commit: `a1cf10948e1433e4b7124659193927e616d3a183`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.docker
+
+  :white_check_mark: 1 package built:
+
+- docker
