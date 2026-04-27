@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-review: 2.13.4 -> 2.13.5
-Date: Mon, 27 Apr 2026 20:29:53 +0000
-Message-ID: <514145.r4183983443@nixpkgs.nixlore.dev>
-In-Reply-To: <514145@nixpkgs.nixlore.dev>
-References: <514145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add soft-reboot.target and systemd-soft-reboot.service
+Date: Mon, 27 Apr 2026 20:30:28 +0000
+Message-ID: <514100.c4330244091@nixpkgs.nixlore.dev>
+In-Reply-To: <514100@nixpkgs.nixlore.dev>
+References: <514100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514145#pullrequestreview-4183983443
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514100#issuecomment-4330244091
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at https://github.com/jfmengels/node-elm-review/blob/v2.13.4/CHANGELOG.md, the entry for `2.13.4` and further seems to be missing.
+Can you please do `nixos-rebuild boot`and then `systemctl soft-reboot`
 
-Maybe we could use https://github.com/jfmengels/node-elm-review/releases/tag/v2.13.4 ?
+Does it end up in the new generation? very unlikely.
