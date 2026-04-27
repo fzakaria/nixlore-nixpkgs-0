@@ -1,41 +1,49 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kyverno: ServiceAccount token leaked to external servers via apiCall service URL
-Date: Mon, 27 Apr 2026 08:39:05 +0000
-Message-ID: <513932@nixpkgs.nixlore.dev>
+Subject: Ollama Tensor Model Transfer transfer.go digestToPath path traversal
+Date: Mon, 27 Apr 2026 08:39:12 +0000
+Message-ID: <513933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513933
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-41323](https://nvd.nist.gov/vuln/detail/CVE-2026-41323)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1277)
-- affected package maintainers: cc @Scrumplex, @LorenzBischof
+- [CVE-2026-7020](https://nvd.nist.gov/vuln/detail/CVE-2026-7020)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1278)
+- affected package maintainers: cc @dit7ya, @prusnak, @abysssol
 
 ## Description
 
-Kyverno is a policy engine designed for cloud native platform engineering teams. Prior to versions 1.18.0-rc1, 1.17.2-rc1, and 1.16.4, Kyverno's apiCall feature in ClusterPolicy automatically attaches the admission controller's ServiceAccount token to outgoing HTTP requests. The service URL has no validation — it can point anywhere, including attacker-controlled servers. Since the admission controller SA has permissions to patch webhook configurations, a stolen token leads to full cluster compromise. Versions 1.18.0-rc1, 1.17.2-rc1, and 1.16.4 patch the issue.
+A security flaw has been discovered in Ollama up to 0.20.2. This affects the function digestToPath of the file x/imagegen/transfer/transfer.go of the component Tensor Model Transfer Handler. The manipulation of the argument digest results in path traversal. The attack may be performed from remote. This attack is characterized by high complexity. The exploitability is reported as difficult. The exploit has been released to the public and may be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.
 
-## References
-
-- [https://github.com/kyverno/kyverno/security/advisories/GHSA-f9g8-6ppc-pqq4](https://github.com/kyverno/kyverno/security/advisories/GHSA-f9g8-6ppc-pqq4) (`x_refsource_CONFIRM`)
-- [https://github.com/kyverno/kyverno/commit/f70e8ac1e7acd2e3844f9553e4a884f07f953de0](https://github.com/kyverno/kyverno/commit/f70e8ac1e7acd2e3844f9553e4a884f07f953de0) (`x_refsource_MISC`)
-
-**8.1 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N
+**5.6 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L/E:P/RL:X/RC:R
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): None (N)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): Low (L)
+- Exploit Code Maturity (E): Proof-of-Concept (P)
+- Remediation Level (RL): Not Defined (X)
+- Report Confidence (RC): Reasonable (R)
 
 Affected packages
-- `kyverno` (1.17.1@nixos-25.11, 1.17.1@nixos-unstable)
+- `ollama` (0.12.11@nixos-25.11, 0.21.0@nixos-unstable)
+- `ollama-cpu` (0.12.11@nixos-25.11, 0.21.0@nixos-unstable)
+- `ollama-cuda` (0.12.11@nixos-25.11, 0.21.0@nixos-unstable)
+- `ollama-rocm` (0.12.11@nixos-25.11, 0.21.0@nixos-unstable)
+- `ollama-vulkan` (0.12.11@nixos-25.11, 0.21.0@nixos-unstable)
+- `pkgsRocm.ollama` (0.12.11@nixos-25.11, 0.21.0@nixos-unstable)
+
+## Additional comment
+```
+PoC: https://github.com/davidrxchester/CVE-2026-7020
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/513932
+GitHub: https://github.com/NixOS/nixpkgs/issues/513933
