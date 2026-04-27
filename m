@@ -1,17 +1,27 @@
-From: "andrew-myer" <andrew-myer@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grype: 0.108.0 -> 0.111.1
-Date: Mon, 27 Apr 2026 15:51:26 +0000
-Message-ID: <513995.r4182331844@nixpkgs.nixlore.dev>
-In-Reply-To: <513995@nixpkgs.nixlore.dev>
-References: <513995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu: Add Canokey and Ceph support by default in the full QEMU package
+Date: Mon, 27 Apr 2026 15:52:31 +0000
+Message-ID: <514045.rc3148564272@nixpkgs.nixlore.dev>
+In-Reply-To: <514045.rc3148473360@nixpkgs.nixlore.dev>
+References: <514045@nixpkgs.nixlore.dev> <514045.rc3148473360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513995#pullrequestreview-4182331844
-X-GitHub-Login: andrew-myer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514045#discussion_r3148564272
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/systemd-initrd-luks-fido2.nix b/nixos/tests/systemd-initrd-luks-fido2.nix
+> @@ -1,14 +1,11 @@
+> [...]
+>    ...
+>  }:
+>  {
+>    name = "systemd-initrd-luks-fido2";
+>  
+> -  qemu.package = hostPkgs.qemu_test.override { canokeySupport = true; };
+> -
+> +  # Non minimal QEMU contains Canokey by default now.
 
-Reviewed-by: andrew-myer <andrew-myer@users.noreply.github.com>
+To prevent a user who remembers that Canokey has been excluded for a long time to add back an override or to help a user who is seeing a breakage to do the right thing. It's mostly a hint.
