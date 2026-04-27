@@ -1,33 +1,34 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] vscode-extensions.rooveterinaryinc.roo-cline: migrate from fetcherVersion = 2 to fetcherVersion = 3
+Subject: [PATCH 0/7] various: migrate fetchPnpmDeps from fetcherVersion = 2 to fetcherVersion = 3 (part 4)
 Date: Mon, 27 Apr 2026 15:36:39 +0000
-Message-ID: <514074.patch.0e6dbf88d0b2@nixpkgs.nixlore.dev>
-In-Reply-To: <514074@nixpkgs.nixlore.dev>
-References: <514074@nixpkgs.nixlore.dev>
+Message-ID: <514075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514074/commits/0e6dbf88d0b20f25704df792b84790ed5c737f56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514075
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/rooveterinaryinc.roo-cline/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Migrate various packages using `fetchPnpmDeps` from `fetcherVersion = 2` to `fetcherVersion = 3` and update their hashes accordingly.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix b/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
-index fceb766b79ab..627b30007bdb 100644
---- a/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
-@@ -25,8 +25,8 @@ let
- 
-     pnpmDeps = fetchPnpmDeps {
-       inherit (finalAttrs) pname version src;
--      fetcherVersion = 2;
--      hash = "sha256-kQjxcqHEClQtG6x2QM1/zixN6rvcEivX8vicNydDdOw=";
-+      fetcherVersion = 3;
-+      hash = "sha256-t2sPuhn8xdk6hGfmViPGG+5TAhtBBOMYNoOb6DlPzws=";
-     };
- 
-     nativeBuildInputs = [
+`fetcherVersion = 2` produces an unpacked pnpm store. Version 3 produces a single zstd-compressed tarball, which is more reproducible and avoids touching individual store files at fixup time.
+
+Split across four PRs to keep each one reviewable.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514075
+base-commit: f4f40ee764efd448458bea3ee8b3de51dd2859aa
