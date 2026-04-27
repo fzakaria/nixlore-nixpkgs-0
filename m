@@ -1,61 +1,64 @@
 From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] matrix-continuwuity: 0.5.6 -> 0.5.7
-Date: Mon, 27 Apr 2026 09:54:09 +0000
-Message-ID: <513966.patch.ce528eead238@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] matrix-continuwuity: adjust rocksdb build with upstream
+Date: Mon, 27 Apr 2026 09:54:10 +0000
+Message-ID: <513966.patch.727510a4589a@nixpkgs.nixlore.dev>
 In-Reply-To: <513966@nixpkgs.nixlore.dev>
 References: <513966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/ce528eead23849bd0a86e6e076c0d0adb8915661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/727510a4589aa23f30c25d9961f5dec0093ac022
 X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f8a7f5a9e4584c5cf887df0e01f07bff0d55d742)
+(cherry picked from commit 2551cbd83adfd42cc0837d535b028285ba7c37bc)
 ---
- pkgs/by-name/ma/matrix-continuwuity/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../ma/matrix-continuwuity/package.nix        | 34 -------------------
+ 1 file changed, 34 deletions(-)
 
 diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-index 42f394a1c870..7b863c45dea2 100644
+index 7b863c45dea2..7177cf4369b4 100644
 --- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
 +++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-@@ -23,13 +23,13 @@ let
-     }).overrideAttrs
-       (
-         final: old: {
--          version = "10.5.1";
-+          version = "10.10.1";
-           src = fetchFromGitea {
-             domain = "forgejo.ellis.link";
-             owner = "continuwuation";
-             repo = "rocksdb";
--            rev = "10.5.fb";
--            hash = "sha256-X4ApGLkHF9ceBtBg77dimEpu720I79ffLoyPa8JMHaU=";
-+            rev = "10.10.fb";
-+            hash = "sha256-1ef75IDMs5Hba4VWEyXPJb02JyShy5k4gJfzGDhopRk=";
+@@ -33,40 +33,6 @@ let
            };
  
            patches = [ ];
-@@ -72,17 +72,17 @@ let
+-
+-          cmakeFlags =
+-            lib.subtractLists [
+-              # no real reason to have snappy or zlib, no one uses this
+-              (lib.cmakeBool "WITH_SNAPPY" true)
+-              (lib.cmakeBool "ZLIB" true)
+-              (lib.cmakeBool "WITH_ZLIB" true)
+-              # we dont need to use ldb or sst_dump (core_tools)
+-              (lib.cmakeBool "WITH_CORE_TOOLS" true)
+-              # we dont need to build rocksdb tests
+-              (lib.cmakeBool "WITH_TESTS" true)
+-              # we use rust-rocksdb via C interface and dont need C++ RTTI
+-              (lib.cmakeBool "USE_RTTI" true)
+-              # this doesn't exist in RocksDB
+-              (lib.cmakeBool "FORCE_SSE43" true)
+-            ] old.cmakeFlags
+-            ++ [
+-              # no real reason to have snappy, no one uses this
+-              (lib.cmakeBool "WITH_SNAPPY" false)
+-              (lib.cmakeBool "ZLIB" false)
+-              (lib.cmakeBool "WITH_ZLIB" false)
+-              # we dont need to use ldb or sst_dump (core_tools)
+-              (lib.cmakeBool "WITH_CORE_TOOLS" false)
+-              # we dont need to build rocksdb tests
+-              (lib.cmakeBool "WITH_TESTS" false)
+-              # we use rust-rocksdb via C interface and dont need C++ RTTI
+-              (lib.cmakeBool "USE_RTTI" false)
+-              (lib.cmakeBool "WITH_TRACE_TOOLS" false)
+-            ];
+-          outputs = [ "out" ];
+-
+-          # We aren't building tools, the original package uses this to make sure rocksdb
+-          # tools work as expected. Hence we override this and make it empty.
+-          preInstall = "";
+         }
+       );
  in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-continuwuity";
--  version = "0.5.6";
-+  version = "0.5.7";
- 
-   src = fetchFromGitea {
-     domain = "forgejo.ellis.link";
-     owner = "continuwuation";
-     repo = "continuwuity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-p6dL1wL9n+1ivUItdlZuLxTneDBjCHEdNr0ukau2rHI=";
-+    hash = "sha256-DrW31VesYipZlFpCoCv4Sj4BtKeAF9/UpWhZjBIrXH4=";
-   };
- 
--  cargoHash = "sha256-lLbnFA2WS96er84G2e9bGrYhhqe2zL3Npn1SXB3De2w=";
-+  cargoHash = "sha256-E4eqPTLTilqMdIJ9MHbMbu5zTpqEqNPPo3rMS+sA8uA=";
- 
-   nativeBuildInputs = [
-     pkg-config
