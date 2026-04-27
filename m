@@ -1,65 +1,31 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] writeTextFile: expose __getDeprecatedCheckPhase[-forceThrow]
-Date: Mon, 27 Apr 2026 15:43:35 +0000
-Message-ID: <514080.patch.7afc6c4879b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] tests.trivial-builders.writeTextFile.weird-name: use postInstallCheck
+Date: Mon, 27 Apr 2026 15:43:36 +0000
+Message-ID: <514080.patch.4bd303c66eda@nixpkgs.nixlore.dev>
 In-Reply-To: <514080@nixpkgs.nixlore.dev>
 References: <514080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514080/commits/7afc6c4879b0440339dbe953567be561e9ce2d45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514080/commits/4bd303c66eda13e092642e08be2dece05e016a16
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Expose passthru.__getDeprecatedCheckPhase to access checkPhase
-for derived constructor migration.
-
-Expose passthru.__getDeprecatedCheckPhase.forceThrow for tests.
 ---
- .../build-support/trivial-builders/default.nix | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ pkgs/build-support/trivial-builders/test/write-text-file.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 66daf3c4db7c..8d21740b87ad 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -126,7 +126,9 @@ rec {
-           n: alt:
-           let
-             handle =
--              if lib.oldestSupportedReleaseIsAtLeast 2611 then
-+              if finalAttrs.passthru.__getDeprecatedCheckPhase-forceThrow then
-+                throw
-+              else if lib.oldestSupportedReleaseIsAtLeast 2611 then
-                 throw
-               else if lib.oldestSupportedReleaseIsAtLeast 2605 then
-                 lib.warn
-@@ -136,7 +138,7 @@ rec {
-           in
-           lib.optionalString (finalAttrs ? ${n} && finalAttrs.${n} != "" && finalAttrs.${n} != null) (
-             handle ''
--              writeTextFile: ${name}: Deprecated ${n} found at ${pos.file}:${toString pos.line}
-+              ${finalAttrs.passthru.__getDeprecatedCheckPhase-constructorName}: ${name}: Deprecated ${n} found at ${pos.file}:${toString pos.line}
-                 Use ${alt} instead.
-             '' finalAttrs.${n}
-           );
-@@ -206,7 +208,17 @@ rec {
-           }
-           // meta
-           // derivationArgs.meta or { };
--        passthru = passthru // derivationArgs.passthru or { };
-+        passthru = {
-+          # Configure the checkPhase copatibility layer.
-+          # Enable us to test the error-throwing behaviour (and the corresponding mitigations) before turning it on globally.
-+          # TODO(@ShamrockLee): Remove after throwing is turned on globally.
-+          __getDeprecatedCheckPhase-forceThrow = false;
-+          # Facilitate derived build helpers' access to the deprecated checkPhase
-+          # TODO(@ShamrockLee) Remove after `checkPhase` is fully deprecated and no longer handled.
-+          __getDeprecatedCheckPhase = getDeprecatedPhase "checkPhase" "installCheckPhase";
-+        }
-+        // passthru
-+        // derivationArgs.passthru or { };
-       }
-       // removeAttrs derivationArgs [
-         "passAsFile"
+diff --git a/pkgs/build-support/trivial-builders/test/write-text-file.nix b/pkgs/build-support/trivial-builders/test/write-text-file.nix
+index ff57564e3aa9..fe9a2a7fefbd 100644
+--- a/pkgs/build-support/trivial-builders/test/write-text-file.nix
++++ b/pkgs/build-support/trivial-builders/test/write-text-file.nix
+@@ -46,7 +46,7 @@ lib.recurseIntoAttrs {
+     name = "weird-names";
+     destination = "/etc/${veryWeirdName}";
+     text = "passed!";
+-    checkPhase = ''
++    derivationArgs.postInstallCheck = ''
+       # intentionally hardcode everything here, to make sure
+       # Nix does not mess with file paths
+ 
