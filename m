@@ -1,17 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.test2ref: 1.1.1 -> 1.2.3
-Date: Mon, 27 Apr 2026 09:40:01 +0000
-Message-ID: <513821.r4179586039@nixpkgs.nixlore.dev>
-In-Reply-To: <513821@nixpkgs.nixlore.dev>
-References: <513821@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 09:40:27 +0000
+Message-ID: <513821.rc3146302997@nixpkgs.nixlore.dev>
+In-Reply-To: <513821.rc3146124077@nixpkgs.nixlore.dev>
+References: <513821@nixpkgs.nixlore.dev> <513821.rc3146124077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513821#pullrequestreview-4179586039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513821#discussion_r3146302997
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/test2ref/default.nix b/pkgs/development/python-modules/test2ref/default.nix
+> @@ -35,11 +42,18 @@ buildPythonPackage rec {
+> [...]
+>    ];
+>  
+> +  disabledTests = [
+> +    # AssertionError:
+> +    # Only in /build/pytest-of-nixbld/pytest-0/test_known0/ref: file0.txt
+> +    # Only in /build/pytest-of-nixbld/pytest-0/test_known0/ref: sub0
+> +    "test_known"
+> +  ];
 
-I can fix the commit log issues I have myself, but it will take me a few hours to reach this.
+Also, test failures should be reported upstream, also in `pyqtgraph`.
