@@ -1,37 +1,17 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idescriptor: 0.2.0 -> 0.5.0
-Date: Mon, 27 Apr 2026 12:25:06 +0000
-Message-ID: <513978.c4326932988@nixpkgs.nixlore.dev>
-In-Reply-To: <513978@nixpkgs.nixlore.dev>
-References: <513978@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.formats.toml: strings are generated in single quotes, which isn't recognized by some programs
+Date: Mon, 27 Apr 2026 12:25:09 +0000
+Message-ID: <513610.c4326933262@nixpkgs.nixlore.dev>
+In-Reply-To: <513610@nixpkgs.nixlore.dev>
+References: <513610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513978#issuecomment-4326932988
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513610#issuecomment-4326933262
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> It takes `''` as a literal while `""` respects the escapes.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 513978`
-Commit: [`f07455ebb688e7c02c9085c396918aea353ec8f3`](https://github.com/NixOS/nixpkgs/commit/f07455ebb688e7c02c9085c396918aea353ec8f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f07455ebb688e7c02c9085c396918aea353ec8f3..pull/513978/head))
-Merge: [`430b7125f41ac564d4783b4ff292871f271251b3`](https://github.com/NixOS/nixpkgs/commit/430b7125f41ac564d4783b4ff292871f271251b3)
-
-Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/24994047283
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- idescriptor
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- idescriptor
+isn't that the whole point? because, for example, in my Starship config i supply values unescaped (only with Nix-related escapes), and they generate properly: escaped in double quotes (with Remarshal), unescaped in single quotes (with Go-toml)
