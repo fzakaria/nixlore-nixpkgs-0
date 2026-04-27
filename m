@@ -1,37 +1,29 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dash: 0.5.13.2 -> 0.5.13.3
-Date: Mon, 27 Apr 2026 20:48:32 +0000
-Message-ID: <514187.patch.35149e9e848b@nixpkgs.nixlore.dev>
-In-Reply-To: <514187@nixpkgs.nixlore.dev>
-References: <514187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_13_0: 13.0.2 -> 13.0.3
+Date: Mon, 27 Apr 2026 20:48:47 +0000
+Message-ID: <514134.c4330350343@nixpkgs.nixlore.dev>
+In-Reply-To: <514134@nixpkgs.nixlore.dev>
+References: <514134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514187/commits/35149e9e848b0ce8deee3890129e9f1184ef0718
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514134#issuecomment-4330350343
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://git.kernel.org/pub/scm/utils/dash/dash.git/log/?h=v0.5.13.3
----
- pkgs/by-name/da/dash/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/da/dash/package.nix b/pkgs/by-name/da/dash/package.nix
-index 6235e5193f8a..eb5da071f472 100644
---- a/pkgs/by-name/da/dash/package.nix
-+++ b/pkgs/by-name/da/dash/package.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dash";
--  version = "0.5.13.2";
-+  version = "0.5.13.3";
- 
-   src = fetchurl {
-     url = "http://gondor.apana.org.au/~herbert/dash/files/dash-${finalAttrs.version}.tar.gz";
--    hash = "sha256-5xNoJrHu1s4xk+iv+i9wsbK5Fo3ZH/p9209G6eYgVP4=";
-+    hash = "sha256-qDcnwSmaxMPZ1Dl5OTs6TrACddVjauAlJueXnVHW+9E=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514134 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package cudaPackages_13_0.cudatoolkit --package cudaPackages_13_2.tests.redists-unpacked --package cudaPackages_13_0.tests.redists-installed`
+Commit: `4ed0f75b073d7d6ec5a14340b5ce911e0c514cd4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cudaPackages_13_0.cudatoolkit
+- cudaPackages_13_0.tests.redists-installed
+- cudaPackages_13_2.tests.redists-unpacked
