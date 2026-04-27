@@ -1,36 +1,17 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fanficfare: add pillow for image resizing
-Date: Mon, 27 Apr 2026 18:24:49 +0000
-Message-ID: <514129.patch.80525f28242c@nixpkgs.nixlore.dev>
-In-Reply-To: <514129@nixpkgs.nixlore.dev>
-References: <514129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/getty: pass --issue-file explicitly
+Date: Mon, 27 Apr 2026 18:28:31 +0000
+Message-ID: <514127.r4183297977@nixpkgs.nixlore.dev>
+In-Reply-To: <514127@nixpkgs.nixlore.dev>
+References: <514127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514129/commits/80525f28242c834049c264ebcedde8bcfa26468c
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514127#pullrequestreview-4183297977
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without Pillow, fanficfare prompts on every run with "include_images
-enabled, but PIL/Pillow (Python Image Library) isn't found. Images will
-be included full size in original format. Continue? (y/n)" and falls
-back to embedding original-resolution images, which inflates EPUB size.
-Adding pillow to propagatedBuildInputs silences the prompt and enables
-the intended image-resizing path.
----
- pkgs/by-name/fa/fanficfare/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/fa/fanficfare/package.nix b/pkgs/by-name/fa/fanficfare/package.nix
-index a6326c62baaf..d0a95a54cc6a 100644
---- a/pkgs/by-name/fa/fanficfare/package.nix
-+++ b/pkgs/by-name/fa/fanficfare/package.nix
-@@ -25,6 +25,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     cloudscraper
-     html5lib
-     html2text
-+    pillow
-     requests
-     requests-file
-     urllib3
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
