@@ -1,49 +1,48 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.cli-helpers: convert to pyproject = true
-Date: Mon, 27 Apr 2026 13:17:47 +0000
-Message-ID: <514023.patch.f8564c194551@nixpkgs.nixlore.dev>
-In-Reply-To: <514023@nixpkgs.nixlore.dev>
-References: <514023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gickup: 0.10.40 -> 0.10.41
+Date: Mon, 27 Apr 2026 13:17:54 +0000
+Message-ID: <514024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514023/commits/f8564c1945511f02a4119dbb794d7fecff6e7e43
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514024
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cli-helpers/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Changelog: https://github.com/cooperspencer/gickup/releases/tag/v0.10.41
 
-diff --git a/pkgs/development/python-modules/cli-helpers/default.nix b/pkgs/development/python-modules/cli-helpers/default.nix
-index 923e7155452c..a346bc46f72c 100644
---- a/pkgs/development/python-modules/cli-helpers/default.nix
-+++ b/pkgs/development/python-modules/cli-helpers/default.nix
-@@ -6,13 +6,14 @@
-   mock,
-   pytestCheckHook,
-   pygments,
-+  setuptools,
-   tabulate,
- }:
- 
- buildPythonPackage rec {
-   pname = "cli-helpers";
-   version = "2.14.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     pname = "cli_helpers";
-@@ -20,7 +21,9 @@ buildPythonPackage rec {
-     hash = "sha256-eY4HMfL01CV2fLEqOtlmvyi13nelZRZiBhu0pmvujzU=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     configobj
-     tabulate
-   ]
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514024
+base-commit: 30fdbc1eb97f6f1a0fafeb89d891a994f9ff3ba1
