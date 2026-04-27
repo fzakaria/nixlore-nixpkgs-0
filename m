@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lua-https: init at 0-unstable-2025-02-28
-Date: Sun, 26 Apr 2026 12:10:51 +0000
-Message-ID: <503542.merged.1777205451@nixpkgs.nixlore.dev>
-In-Reply-To: <503542@nixpkgs.nixlore.dev>
-References: <503542@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Release_schedule?=
+Date: Mon, 27 Apr 2026 07:23:12 +0000
+Message-ID: <503391.c4325010660@nixpkgs.nixlore.dev>
+In-Reply-To: <503391@nixpkgs.nixlore.dev>
+References: <503391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503542
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503391#issuecomment-4325010660
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c8355b14e5335f061c217ff14d40a227cfe9547.
+All breaking changes are now restricted, with the exception of desktop environment updates.
