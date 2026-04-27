@@ -1,29 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forge-mtg: 2.0.11 -> 2.0.12
+Subject: [PATCH 1/1] phrase-cli: 2.60.0 -> 2.61.0
 Date: Mon, 27 Apr 2026 12:50:12 +0000
-Message-ID: <513609.c4327092916@nixpkgs.nixlore.dev>
-In-Reply-To: <513609@nixpkgs.nixlore.dev>
-References: <513609@nixpkgs.nixlore.dev>
+Message-ID: <514010.patch.a8919ce6efde@nixpkgs.nixlore.dev>
+In-Reply-To: <514010@nixpkgs.nixlore.dev>
+References: <514010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513609#issuecomment-4327092916
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514010/commits/a8919ce6efde6db28eb83c972a9994f64748b9b7
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dyegoaurelio wants to merge this PR.
+---
+ pkgs/by-name/ph/phrase-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: dyegoaurelio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: dyegoaurelio is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/by-name/ph/phrase-cli/package.nix b/pkgs/by-name/ph/phrase-cli/package.nix
+index 4b4c211250ff..b438ee9e49bb 100644
+--- a/pkgs/by-name/ph/phrase-cli/package.nix
++++ b/pkgs/by-name/ph/phrase-cli/package.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "phrase-cli";
+-  version = "2.60.0";
++  version = "2.61.0";
+ 
+   src = fetchFromGitHub {
+     owner = "phrase";
+     repo = "phrase-cli";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-9bwGtc6vQoxElrUm9Uf52Chy/fDUOSduIfbV5UjA09M=";
++    sha256 = "sha256-VSkogD90hLgKw/3xXzfs4TktmoLf/RtfaJxEjk/uFsQ=";
+   };
+ 
+   vendorHash = "sha256-w3XJUE1iM+yi4cMqMTUDhiafV5v42v4zBJzckv3Fd70=";
