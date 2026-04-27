@@ -1,37 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strace: 6.19 -> 7.0
-Date: Mon, 27 Apr 2026 09:49:07 +0000
-Message-ID: <513963.patch.018287dfea71@nixpkgs.nixlore.dev>
-In-Reply-To: <513963@nixpkgs.nixlore.dev>
-References: <513963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rtf-tokenize: 1.0.0 -> 1.0.1
+Date: Mon, 27 Apr 2026 09:49:17 +0000
+Message-ID: <513831.c4325918215@nixpkgs.nixlore.dev>
+In-Reply-To: <513831@nixpkgs.nixlore.dev>
+References: <513831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513963/commits/018287dfea7130629fc00fd92f4b270903e198ba
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513831#issuecomment-4325918215
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/strace/strace/releases/tag/v7.0
----
- pkgs/by-name/st/strace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/st/strace/package.nix b/pkgs/by-name/st/strace/package.nix
-index 9820ae631ab2..86f8b0fa4c42 100644
---- a/pkgs/by-name/st/strace/package.nix
-+++ b/pkgs/by-name/st/strace/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "strace";
--  version = "6.19";
-+  version = "7.0";
- 
-   src = fetchurl {
-     url = "https://strace.io/files/${finalAttrs.version}/strace-${finalAttrs.version}.tar.xz";
--    hash = "sha256-4HbIUe7AlySG7IQhZP3FRUf50Xq9PRRJ3osSD10pkUM=";
-+    hash = "sha256-bJJBm+Py7FYLMXKKRlIhfFmGTIZCunsbN3GxsBOtB0s=";
-   };
- 
-   separateDebugInfo = true;
+Also feel free to add yourself as a maintainer to `python3Packages.plover-stroke` (probably in a separate PR)
