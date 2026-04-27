@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: 1.467.0 -> 1.477.0
-Date: Mon, 27 Apr 2026 09:33:14 +0000
-Message-ID: <511184.merged.1777282394@nixpkgs.nixlore.dev>
-In-Reply-To: <511184@nixpkgs.nixlore.dev>
-References: <511184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] python3Packages.py-netgear-plus: 0.4.7 -> 0.6.4
+Date: Mon, 27 Apr 2026 09:57:05 +0000
+Message-ID: <511196.rc3146395526@nixpkgs.nixlore.dev>
+In-Reply-To: <511196.patch.894ee5a4f90b@nixpkgs.nixlore.dev>
+References: <511196@nixpkgs.nixlore.dev> <511196.patch.894ee5a4f90b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511184
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511196#discussion_r3146395526
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fed54261b0f4923235c9bb340b23ec1f4a1e2384.
+> diff --git a/pkgs/development/python-modules/py-netgear-plus/default.nix b/pkgs/development/python-modules/py-netgear-plus/default.nix
+> @@ -10,14 +10,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "py-netgear-plus";
+> -  version = "0.4.7";
+> +  version = "0.6.1";
+
+0.6.3 has been released
