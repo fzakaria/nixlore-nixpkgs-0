@@ -1,16 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minimal-bootstrap: shrink bootstrap closure
-Date: Mon, 27 Apr 2026 09:09:06 +0000
-Message-ID: <513872.c4325656888@nixpkgs.nixlore.dev>
-In-Reply-To: <513872@nixpkgs.nixlore.dev>
-References: <513872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.test2ref: 1.1.1 -> 1.2.3
+Date: Mon, 27 Apr 2026 09:09:18 +0000
+Message-ID: <513821.rc3146119918@nixpkgs.nixlore.dev>
+In-Reply-To: <513821.patch.c446952cb03a@nixpkgs.nixlore.dev>
+References: <513821@nixpkgs.nixlore.dev> <513821.patch.c446952cb03a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513872#issuecomment-4325656888
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513821#discussion_r3146119918
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reasoning appears sound and the change looks good.
-I've not done a build yet. I'll build up to `hello` later :slightly_smiling_face:
+> diff --git a/pkgs/development/python-modules/test2ref/default.nix b/pkgs/development/python-modules/test2ref/default.nix
+> @@ -2,22 +2,29 @@
+> [...]
+> +
+> +  # build-system
+>    pdm-backend,
+> +
+> +  # dependencies
+>    binaryornot,
+> +
+> +  # tests
+
+I strongly endorse this categorization but I don't like it being part of the version bump commit.
