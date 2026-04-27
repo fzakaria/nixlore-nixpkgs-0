@@ -1,48 +1,46 @@
-From: "jacobmichels" <jacobmichels@users.noreply.github.com>
+From: "Jacob Michels" <jacob.michels2025@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtk: 0.37.1 -> 0.37.2
-Date: Mon, 27 Apr 2026 04:59:03 +0000
-Message-ID: <513870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtk: 0.37.1 -> 0.37.2
+Date: Mon, 27 Apr 2026 04:59:04 +0000
+Message-ID: <513870.patch.37d78747ad51@nixpkgs.nixlore.dev>
+In-Reply-To: <513870@nixpkgs.nixlore.dev>
+References: <513870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513870/commits/37d78747ad5197ebf10add5c1eac4b444496af41
 X-GitHub-Login: jacobmichels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Routine package bump. Changelog: https://github.com/rtk-ai/rtk/blob/v0.37.2/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/rtk-ai/rtk/blob/v0.37.2/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513870
-base-commit: 4db59e3fc8829be9ae98514984ddcbd6f2d25842
+ pkgs/by-name/rt/rtk/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/rt/rtk/package.nix b/pkgs/by-name/rt/rtk/package.nix
+index 1c79051414da..7cbb7c0a123a 100644
+--- a/pkgs/by-name/rt/rtk/package.nix
++++ b/pkgs/by-name/rt/rtk/package.nix
+@@ -12,19 +12,19 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rtk";
+-  version = "0.37.1";
++  version = "0.37.2";
+ 
+   src = fetchFromGitHub {
+     owner = "rtk-ai";
+     repo = "rtk";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-uKf3GLabsZ094VviTXF90FohLiyXFqTV/hHlm/l+ICQ=";
++    hash = "sha256-rNuu8B5TnKZHrbVSV8HkcTeTdcol26259GGJEPEMPZY=";
+   };
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
+-  cargoHash = "sha256-Vr1WKy+poeJnqjV7LvekC/jV1jolJDgxwNUp229EEWk=";
++  cargoHash = "sha256-61+PNuVF8H5+9PHc3MBt8V80ieBBi8HzSC9Gc/WUSzM=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
