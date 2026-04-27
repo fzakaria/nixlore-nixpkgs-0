@@ -1,48 +1,97 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] leshade: init at 2.5.0
-Date: Mon, 27 Apr 2026 15:19:59 +0000
-Message-ID: <514067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] leshade: init at 2.5.0
+Date: Mon, 27 Apr 2026 15:20:00 +0000
+Message-ID: <514067.patch.c1babfe93b28@nixpkgs.nixlore.dev>
+In-Reply-To: <514067@nixpkgs.nixlore.dev>
+References: <514067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514067/commits/c1babfe93b287d2e6f99cd3d99e99b3a69605709
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds LeShade, a ReShade manager for Linux. https://github.com/Ishidawg/LeShade
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514067
-base-commit: 3f1f592c3d4ffe1657baff17e4677ed6713d3a55
+ pkgs/by-name/le/leshade/package.nix | 72 +++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/le/leshade/package.nix
+
+diff --git a/pkgs/by-name/le/leshade/package.nix b/pkgs/by-name/le/leshade/package.nix
+new file mode 100644
+index 000000000000..4010b0fc3639
+--- /dev/null
++++ b/pkgs/by-name/le/leshade/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  qt6,
++}:
++
++python3.pkgs.buildPythonApplication (finalAttrs: {
++  pname = "leshade";
++  version = "2.5.0";
++
++  pyproject = false;
++
++  src = fetchFromGitHub {
++    owner = "Ishidawg";
++    repo = "LeShade";
++    tag = finalAttrs.version;
++    hash = "sha256-QhfXs003/70zMWzYp1pZXICYHlt0GQnwCx4QgDDlsik=";
++  };
++
++  dontWrapQtApps = true;
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtwayland
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    pyside6
++    certifi
++  ];
++
++  makeWrapperArgs = [
++    "--prefix"
++    "PYTHONPATH"
++    ":"
++    (placeholder "out" + "/share/leshade")
++  ];
++
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
++
++  postInstall = ''
++    rm $out/bin/leshade
++    cp $out/share/leshade/main.py $out/bin/leshade
++    chmod +x $out/bin/leshade
++
++    substituteInPlace $out/share/applications/leshade.desktop \
++      --replace-fail "Icon=io.github.ishidawg.LeShade" "Icon=leshade"
++  '';
++
++  meta = {
++    description = "ReShade manager for Linux";
++    mainProgram = "leshade";
++    homepage = "https://github.com/Ishidawg/LeShade";
++    changelog = "https://github.com/Ishidawg/LeShade/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ amadejkastelic ];
++    platforms = lib.platforms.linux;
++  };
++})
