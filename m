@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-libertine-g: use installFonts
-Date: Mon, 27 Apr 2026 21:44:56 +0000
-Message-ID: <513555.merged.1777326296@nixpkgs.nixlore.dev>
-In-Reply-To: <513555@nixpkgs.nixlore.dev>
-References: <513555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groff: fix cross-compiling error
+Date: Mon, 27 Apr 2026 22:28:20 +0000
+Message-ID: <513451.r4184547871@nixpkgs.nixlore.dev>
+In-Reply-To: <513451@nixpkgs.nixlore.dev>
+References: <513451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513555
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513451#pullrequestreview-4184547871
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d732a51587acf409af22c0a7f676702cd988ffaf.
+Approved.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
