@@ -1,44 +1,42 @@
-From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
+From: "bauer-at-work" <bauer-at-work@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_nono_0.35.0_=E2=86=92_0.43.0?=
-Date: Mon, 27 Apr 2026 08:24:03 +0000
-Message-ID: <513907@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_hurl_7.1.0_=E2=86=92_8.0.0?=
+Date: Mon, 27 Apr 2026 08:25:53 +0000
+Message-ID: <513908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513907
-X-GitHub-Login: koalalorenzo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513908
+X-GitHub-Login: bauer-at-work
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Unstable (26.05)
+- Stable (25.11)
 
 ### Package name
 
-nono
+hurl
 
 ### Upstream version
 
-0.43.0
+8.0.0
 
 ### Nixpkgs version
 
-0.35
+7.1.0
 
 ### Changelog
 
-https://github.com/always-further/nono/blob/main/CHANGELOG.md
+https://github.com/Orange-OpenSource/hurl/releases/tag/8.0.0
 
 ### Additional context
 
-would love to get nono upgraded for both darwin and linux on nixpkgs before 26.05 release!
-
-There is a PR for an older version: https://github.com/NixOS/nixpkgs/pull/511814 
+_No response_
 
 ### Notify maintainers
 
-@06kellyjac 
+@eonpatapon @Defelo
 
 ---
 
@@ -59,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/513907
+GitHub: https://github.com/NixOS/nixpkgs/issues/513908
