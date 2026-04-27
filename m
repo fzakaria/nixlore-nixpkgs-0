@@ -1,64 +1,96 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] umami: use pnpm build and ignore unneeded steps
-Date: Mon, 27 Apr 2026 09:53:00 +0000
-Message-ID: <513966.patch.deede64fb1b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] garage_2: 2.2.0 -> 2.3.0
+Date: Mon, 27 Apr 2026 09:53:01 +0000
+Message-ID: <513966.patch.3414965bd523@nixpkgs.nixlore.dev>
 In-Reply-To: <513966@nixpkgs.nixlore.dev>
 References: <513966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/deede64fb1b8a4eeeb062b66a5c91e3bc2da8679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/3414965bd5239b136dab07cce6b8c817beb0a2fe
 X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 45ff8698441f6f1111d539f6ff17f7a30d9c742a)
----
- pkgs/by-name/um/umami/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Changelog: https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v2.3.0
 
-diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
-index 0f3e55b27ef0..058505f9846e 100644
---- a/pkgs/by-name/um/umami/package.nix
-+++ b/pkgs/by-name/um/umami/package.nix
-@@ -121,6 +121,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+Co-authored-by: Adam C. Stephens <adam@valkor.net>
+(cherry picked from commit 1339fb9d7de2e2aa5b284b79e29955a171af5063)
+---
+ pkgs/tools/filesystems/garage/default.nix | 29 +++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
+index 800384e25b8f..1c1a53e69fc7 100644
+--- a/pkgs/tools/filesystems/garage/default.nix
++++ b/pkgs/tools/filesystems/garage/default.nix
+@@ -2,12 +2,15 @@
+   lib,
+   rustPlatform,
+   fetchFromGitea,
++  fetchpatch2,
++  installShellFiles,
+   openssl,
+   pkg-config,
+   protobuf,
+   cacert,
+   nix-update-script,
+   nixosTests,
++  stdenv,
+ }:
+ let
+   generic =
+@@ -34,6 +37,7 @@ let
+       inherit cargoHash cargoPatches;
  
-   # Needs to be non-empty during build
-   env.DATABASE_URL = "postgresql://";
-+  # No DB is available during build
-+  env.SKIP_DB_CHECK = "1";
+       nativeBuildInputs = [
++        installShellFiles
+         protobuf
+         pkg-config
+       ];
+@@ -48,7 +52,7 @@ let
+ 
+       OPENSSL_NO_VENDOR = true;
+ 
+-      # See https://git.deuxfleurs.fr/Deuxfleurs/garage/src/tag/v2.2.0/nix/compile.nix#L71-L78
++      # See https://git.deuxfleurs.fr/Deuxfleurs/garage/src/tag/v2.3.0/nix/compile.nix#L71-L78
+       # on version changes for checking if changes are required here
+       buildFeatures = [
+         "bundled-libs"
+@@ -64,6 +68,16 @@ let
+         "telemetry-otlp"
+       ];
+ 
++      postInstall =
++        lib.optionalString
++          ((lib.versionAtLeast version "2.3.0") && (stdenv.buildPlatform.canExecute stdenv.hostPlatform))
++          ''
++            installShellCompletion --cmd garage \
++              --bash <($out/bin/garage completions bash) \
++              --fish <($out/bin/garage completions fish) \
++              --zsh <($out/bin/garage completions zsh)
++          '';
 +
-+  # Geocities is handled manually
-+  env.SKIP_BUILD_GEO = "1";
+       passthru = {
+         tests = nixosTests."garage_${lib.versions.major version}";
+         updateScript = nix-update-script {
+@@ -99,9 +113,16 @@ rec {
+   };
  
-   # Allow prisma-cli to find prisma-engines without having to download them
-   # Only needed at build time for `prisma generate`.
-@@ -130,10 +135,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   buildPhase = ''
-     runHook preBuild
+   garage_2 = generic {
+-    version = "2.2.0";
+-    hash = "sha256-UaWHZPV0/Jgeiwvvr9V9Gqthn5KXErLx8gL4JdBRDVs=";
+-    cargoHash = "sha256-U6Wipvlw3XdKUBNZMznENJ9m+9fzP9Nb6217+Kytu7s=";
++    version = "2.3.0";
++    hash = "sha256-CqHcaVGgXL/jjqq7XN+kzEp6xoNgwBfGpMKYbTd78Ys=";
++    cargoHash = "sha256-ANh97G/2/KtCMN4gldteq6ROduk1AQJkI5zS9n97OJY=";
++    cargoPatches = [
++      (fetchpatch2 {
++        # fix: prevent depending on aws-lc via reqwest
++        url = "https://git.deuxfleurs.fr/Deuxfleurs/garage/commit/7c18abb664d891cdb696b478058b7506e3d53f44.patch";
++        hash = "sha256-f/+vDOC+kcmJVLtx1Y6OepoJBZhX30DULwSLnyQN5aI=";
++      })
++    ];
+   };
  
--    pnpm build-db-client # prisma generate
--
--    pnpm build-tracker
--    pnpm build-app
-+    pnpm build
- 
-     runHook postBuild
-   '';
-@@ -161,8 +163,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       --replace-fail "import 'dotenv/config';" "" \
-       --replace-fail "from 'prisma/config';" "from '${finalAttrs.passthru.prisma}/lib/prisma/packages/config';"
- 
--    ln -s ${finalAttrs.passthru.geocities} $out/geo
--
-     mkdir -p $out/bin
-     # Run database migrations before starting umami.
-     # Add openssl to PATH since it is required for prisma to make SSL connections.
-@@ -170,6 +170,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     makeWrapper ${nodejs}/bin/node $out/bin/umami-server  \
-       --set NODE_ENV production \
-       --set NEXT_TELEMETRY_DISABLED 1 \
-+      --set GEOLITE_DB_PATH ${lib.escapeShellArg "${finalAttrs.passthru.geocities}/GeoLite2-City.mmdb"} \
-       --prefix PATH : ${
-         lib.makeBinPath [
-           openssl
+   garage = garage_1;
