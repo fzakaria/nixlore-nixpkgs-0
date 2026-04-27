@@ -1,64 +1,48 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsonpath: 0.9.1-unstable-2024-11-15 -> 0.10.0
-Date: Mon, 27 Apr 2026 11:07:42 +0000
-Message-ID: <513979.patch.106e92d0ff13@nixpkgs.nixlore.dev>
-In-Reply-To: <513979@nixpkgs.nixlore.dev>
-References: <513979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] odoo: fix websocket support for real-time connections
+Date: Mon, 27 Apr 2026 11:08:49 +0000
+Message-ID: <513980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513979/commits/106e92d0ff13f7b36adc8045083a1b346eef59cb
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513980
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rs/rsonpath/package.nix | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+The current module and packages can support the multi-process web server that odoo recommends in production setups. This also causes the discuss app to fail to establish the websocket connection and display an error message around the window.
 
-diff --git a/pkgs/by-name/rs/rsonpath/package.nix b/pkgs/by-name/rs/rsonpath/package.nix
-index cdcf2f612a33..ba8ec459c122 100644
---- a/pkgs/by-name/rs/rsonpath/package.nix
-+++ b/pkgs/by-name/rs/rsonpath/package.nix
-@@ -2,25 +2,20 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
--  unstableGitUpdater,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rsonpath";
--  version = "0.9.1-unstable-2024-11-15";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "rsonquery";
-     repo = "rsonpath";
--    rev = "979e6374a68747dfba7b87b61bbe77951f749659";
--    hash = "sha256-YQCbkdv7PRf5hVXAGUg6DrtaCLIyS9nUGXsl8XHpKZU=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Lh58U5A4EeD+tQ3CZNE7YabwGIJ14Cv5dqbJ64JYNDk=";
-   };
- 
--  passthru.updateScript = unstableGitUpdater {
--    tagPrefix = "v";
--  };
--
--  cargoHash = "sha256-9pSn0f0VWsBg1z1UYGRtMb1z23htRm7qLmO80zvSjN8=";
-+  cargoHash = "sha256-w1AODL95+O0jhzXvNrL9I+i2+jcZX3SvJDKrLWkI7c8=";
- 
-   cargoBuildFlags = [ "-p=rsonpath" ];
-   cargoTestFlags = finalAttrs.cargoBuildFlags;
-@@ -28,9 +23,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   meta = {
-     description = "Experimental JSONPath engine for querying massive streamed datasets";
-     homepage = "https://github.com/v0ldek/rsonpath";
--    changelog = "https://github.com/v0ldek/rsonpath/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/v0ldek/rsonpath/blob/${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ tbutter ];
-     mainProgram = "rq";
-   };
- })
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513980
+base-commit: 54fee0b8f333d86f86beafe0132c1b34c5493abf
