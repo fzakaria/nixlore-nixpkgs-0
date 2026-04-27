@@ -1,15 +1,39 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] moonlight: 2026.3.3 -> 2026.4.0
-Date: Mon, 27 Apr 2026 19:31:35 +0000
-Message-ID: <514147.merged.1777318295@nixpkgs.nixlore.dev>
-In-Reply-To: <514147@nixpkgs.nixlore.dev>
-References: <514147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kapow: 1.5.10 -> 1.7.0
+Date: Mon, 27 Apr 2026 19:32:15 +0000
+Message-ID: <514157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514147
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514157
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 20946f4dc06e0ba73fd83618f691ea11dc8dcdab.
+Update kapow to 1.7.0
+
+Update qt5 to qt6
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514157
+base-commit: 8c76b3591ca57fd8feab2f40db14b392cc305fe1
