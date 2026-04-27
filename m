@@ -1,32 +1,19 @@
-From: "Sashanoraa" <sasha@noraa.gay>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fre: fix `meta.changelog` URL
-Date: Mon, 27 Apr 2026 19:29:40 +0000
-Message-ID: <514156.patch.b427f9132a82@nixpkgs.nixlore.dev>
-In-Reply-To: <514156@nixpkgs.nixlore.dev>
-References: <514156@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: fix incorrect changelogs
+Date: Mon, 27 Apr 2026 19:30:06 +0000
+Message-ID: <514132.c4329856781@nixpkgs.nixlore.dev>
+In-Reply-To: <514132@nixpkgs.nixlore.dev>
+References: <514132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514156/commits/b427f9132a82e7369ded9042c564cf286b2e9239
-X-GitHub-Login: gaykitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329856781
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to: #514132
----
- pkgs/by-name/fr/fre/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> [@panchoh](https://github.com/panchoh) using `nix eval -f. emacs.meta.changelog` gives me the following url: https://www.gnu.org/savannah-checkouts/gnu/emacs/news/NEWS.30.2
+> 
+> which does not seems to be responding. Is the wepbage down?
 
-diff --git a/pkgs/by-name/fr/fre/package.nix b/pkgs/by-name/fr/fre/package.nix
-index 84e305c8d01a..78eec456b62e 100644
---- a/pkgs/by-name/fr/fre/package.nix
-+++ b/pkgs/by-name/fr/fre/package.nix
-@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   meta = {
-     description = "CLI tool for tracking your most-used directories and files";
-     homepage = "https://github.com/camdencheek/fre";
--    changelog = "https://github.com/camdencheek/fre/blob/${finalAttrs.version}/CHANGELOG.md";
-+    changelog = "https://github.com/camdencheek/fre/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ gaykitty ];
-     mainProgram = "fre";
+I can open that url in my browser.
