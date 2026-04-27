@@ -1,13 +1,13 @@
-From: "frantathefranta" <frantathefranta@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talos-pilot: init at 0.1.9
-Date: Mon, 27 Apr 2026 16:32:55 +0000
-Message-ID: <514082.c4328716153@nixpkgs.nixlore.dev>
-In-Reply-To: <514082@nixpkgs.nixlore.dev>
-References: <514082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bentoml: remove uv from dependencies
+Date: Mon, 27 Apr 2026 16:34:01 +0000
+Message-ID: <514078.c4328723203@nixpkgs.nixlore.dev>
+In-Reply-To: <514078@nixpkgs.nixlore.dev>
+References: <514078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514082#issuecomment-4328716153
-X-GitHub-Login: frantathefranta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514078#issuecomment-4328723203
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,33 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 514082`
-Commit: `decd7e0ff493ae9d87765fdb16e20a4ed145caf4`
+Command: `nixpkgs-review pr 514078`
+Commit: `98bb286c3515aafe45d7200b5d2c64c6507e4f9a`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- talos-pilot
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- talos-pilot
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- talos-pilot
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- talos-pilot
+- openllm
+- openllm.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
