@@ -1,15 +1,25 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunar-client: 3.6.6 -> 3.6.7
-Date: Mon, 27 Apr 2026 10:34:00 +0000
-Message-ID: <513619.c4326230655@nixpkgs.nixlore.dev>
-In-Reply-To: <513619@nixpkgs.nixlore.dev>
-References: <513619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPluginsUpdater: generate plugin licenses
+Date: Mon, 27 Apr 2026 10:35:55 +0000
+Message-ID: <513747.rc3146609385@nixpkgs.nixlore.dev>
+In-Reply-To: <513747.rc3143888054@nixpkgs.nixlore.dev>
+References: <513747@nixpkgs.nixlore.dev> <513747.rc3143888054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513619#issuecomment-4326230655
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513747#discussion_r3146609385
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
+> @@ -234,14 +234,19 @@ def prefetch(self, ref: str) -> str:
+>  
+>      def as_nix(self, plugin: "Plugin") -> str:
+>          ref_attr = (
+> -            f'tag = "{plugin.tag}";' if plugin.tag is not None else f'rev = "{plugin.commit}";'
+> +            f'tag = "{plugin.tag}";'
+> +            if plugin.tag is not None
+> +            else f'rev = "{plugin.commit}";'
+
+Oh, right, this string has `"` inside. Sorry
