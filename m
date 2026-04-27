@@ -1,61 +1,78 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "MAOUnoMUSUME" <MAOUnoMUSUME@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gui-for-singbox: 1.21.0 -> 1.23.2, migrate to fetcherVersion = 3
-Date: Mon, 27 Apr 2026 15:54:00 +0000
-Message-ID: <514083.patch.778b658f1ade@nixpkgs.nixlore.dev>
-In-Reply-To: <514083@nixpkgs.nixlore.dev>
-References: <514083@nixpkgs.nixlore.dev>
+Subject: krita: beta version as main package
+Date: Mon, 27 Apr 2026 15:54:16 +0000
+Message-ID: <514084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514083/commits/778b658f1ade9204b3beb01f0e1a499f185a243f
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514084
+X-GitHub-Login: MAOUnoMUSUME
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream deleted the v1.21.0 tag, so the package was unbuildable. Bump
-to the latest released tag and migrate fetchPnpmDeps to fetcherVersion = 3
-in the same change.
----
- pkgs/by-name/gu/gui-for-singbox/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gu/gui-for-singbox/package.nix b/pkgs/by-name/gu/gui-for-singbox/package.nix
-index b0db33032e12..3f679c18e26c 100644
---- a/pkgs/by-name/gu/gui-for-singbox/package.nix
-+++ b/pkgs/by-name/gu/gui-for-singbox/package.nix
-@@ -18,13 +18,13 @@
- 
- let
-   pname = "gui-for-singbox";
--  version = "1.21.0";
-+  version = "1.23.2";
- 
-   src = fetchFromGitHub {
-     owner = "GUI-for-Cores";
-     repo = "GUI.for.SingBox";
-     tag = "v${version}";
--    hash = "sha256-IGsH8QHoj2CvrSEc9eIisxySXQkjPSDBXsCPOXqANVM=";
-+    hash = "sha256-CEJ0yzF2smBlLgZ4EH5UWV4Pc4vA2ZH80TjoudUKWZM=";
-   };
- 
-   metaCommon = {
-@@ -53,8 +53,8 @@ let
-         sourceRoot
-         ;
-       pnpm = pnpm_10;
--      fetcherVersion = 2;
--      hash = "sha256-dWqwEnXPT+5N+36szm4AF1ChM9M6UJltct+EtQAofGQ=";
-+      fetcherVersion = 3;
-+      hash = "sha256-m9Rmc9Ww4jb2aQ+RXOwF71daZ6puspdMM/xidnk/YHs=";
-     };
- 
-     buildPhase = ''
-@@ -91,7 +91,7 @@ buildGo126Module {
-       --subst-var out
-   '';
- 
--  vendorHash = "sha256-EeIxt0BzSaZh1F38btUXN9kAvj12nlqEerVgWVGkiuk=";
-+  vendorHash = "sha256-9uWrctbQ+vujb1Q8zT7Bv7rVyNY1rCM577c9caOKRNo=";
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
+- Unstable (26.05)
+
+### Describe the bug
+
+The main package shouldn't be a beta version. 
+
+### Steps to reproduce
+
+Install `krita` from `nixos-unstable`.
+
+### Expected behaviour
+
+`krita` should point to the current stable version.
+The beta version should be named `krita-beta` or `krita-6`.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.19.11-zen1, NixOS, 26.05 (Yarara), 26.05.20260414.4bd9165`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.6`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/0d1kf07ph2ply64i1y247f9q2an9cw00-source`
+
+
+### Notify maintainers
+
+@sifmelcara 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/514084
