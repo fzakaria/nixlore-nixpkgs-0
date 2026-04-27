@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] resources: 1.9.0 -> 1.9.1
-Date: Mon, 27 Apr 2026 11:17:20 +0000
-Message-ID: <513961.c4326515081@nixpkgs.nixlore.dev>
-In-Reply-To: <513961@nixpkgs.nixlore.dev>
-References: <513961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pika-backup: 0.7.5 -> 0.7.6
+Date: Mon, 27 Apr 2026 11:17:24 +0000
+Message-ID: <513960.c4326515539@nixpkgs.nixlore.dev>
+In-Reply-To: <513960@nixpkgs.nixlore.dev>
+References: <513960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513961#issuecomment-4326515081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513960#issuecomment-4326515539
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,4 +26,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: michaelgrahamevans is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: michaelgrahamevans is a maintainer of all touched packages on the release-25.11 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
