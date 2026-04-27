@@ -1,44 +1,45 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: fix incorrect changelogs
-Date: Mon, 27 Apr 2026 18:58:52 +0000
-Message-ID: <514132.c4329671505@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 18:58:59 +0000
+Message-ID: <514132.c4329672213@nixpkgs.nixlore.dev>
 In-Reply-To: <514132@nixpkgs.nixlore.dev>
 References: <514132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329671505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329672213
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] `calcurse` #514344
-- [x] `cargo-docset` #514202
-- [ ] `cargo-info` #514344
-- [ ] `cargo-play` @JarvisCraft
-- [ ] `cargo-psp` @griffi-gh
-- [ ] `cargo-public-api` @matthiasbeyer
-- [ ] `carl` @MatthewCroughan
-- [x] `cartridges` #514363
-- [x] `castget` #514355
-- [ ] `cataclysm-dda` @mnacamura @DeeUnderscore
-- [ ] `chatgpt` @wattmto
-- [ ] `checkpwn` #501930
-- [ ] `cherrytree` #514815
-- [ ] `cjose` @midchildan
-- [ ] `cobra-cli` @ivankovnatsky
-- [x] `comrak` #514262
-- [ ] `contour` @moni-dz
-- [ ] `cq` #514815
-- [ ] `cryptopp`
-- [x] `csharp-ls` @GaetanLepage https://github.com/NixOS/nixpkgs/pull/518995
-- [ ] `cudaPackages.libnpp_plus` @ConnorBaker @GaetanLepage @SomeoneSerge @YorikSar @samuela
-- [ ] `ddd` @emilytrau
-- [ ] `ddm` false positive (CF protection)
-- [ ] `discordchatexporter-cli` #514815
-- [ ] `discordchatexporter-desktop` #514815
-- [ ] `distant` @GaetanLepage
-- [ ] `dmtx-utils` @7c6f434c
-- [ ] `dnote` @Bot-wxt1221
-- [ ] `dns-collector` @paepckehh
-- [x] `dnsight`, `python313Packages.dnsight`, `python314Packages.dnsight` #512551
+- [ ] `docker-color-output` #514975
+- [ ] `donpapi` @fabaff
+- [ ] `dopamine` #512142
+- [ ] `dyndnsc` #514815
+- [ ] `ec2stepshell` @fabaff
+- [ ] `ell` @Mic92
+- [x]  #514145
+- [x] ~~`emacs`, `emacs-gtk`, `emacs-nox`, `emacs-pgtk`, `emacs30`,`emacs30-gtk3`, `emacs30-nox`, `emacs30-pgtk`~~
+      reported as a false positive
+- [ ] `emissary` #510027
+- [ ] `enc` @rvnstn
+- [ ] #514162
+- [ ] `erofs-utils` @nikstur @jmbaur
+- [x] #514154
+- [ ] `ettercap` #514711
+- [x] `exabgp` #514166
+- [ ] `exactaudiocopy` @brendanreis
+- [ ] `fable` @anpin @mdarocha
+- [ ] `fac`
+- [ ] `factoriolab` @PatrickDaG
+- [ ] `fh` #514308
+- [ ] `fichub-cli` @Samasaur1
+- [x] `filebeat8` #514331
+- [x] `floorp-bin` #514342
+- [ ] `floorp-bin-unwrapped` @christoph-heiss
+- [ ] `fmt`, `fmt_10`, `fmt_11`, `fmt_12` #514815
+- [x] #514138
+- [ ] `foundry` @beeb @mitchmindtree @msanft
+- [x] `foxmarks` #514349
+- [ ] `fplll` @timokau @7c6f434c @collares
+- [ ] `frawk` #514815
