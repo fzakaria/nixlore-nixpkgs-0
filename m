@@ -1,32 +1,33 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dgraph: Pre-Auth Full Database Exfiltration via DQL Injection in NQuad Lang Field
-Date: Mon, 27 Apr 2026 08:39:00 +0000
-Message-ID: <513931@nixpkgs.nixlore.dev>
+Subject: Kyverno: ServiceAccount token leaked to external servers via apiCall service URL
+Date: Mon, 27 Apr 2026 08:39:05 +0000
+Message-ID: <513932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513932
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-41328](https://nvd.nist.gov/vuln/detail/CVE-2026-41328)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1276)
-- affected package maintainers: cc @sarahec, @sigma
+- [CVE-2026-41323](https://nvd.nist.gov/vuln/detail/CVE-2026-41323)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1277)
+- affected package maintainers: cc @Scrumplex, @LorenzBischof
 
 ## Description
 
-Dgraph is an open source distributed GraphQL database. Prior to 25.3.3, a vulnerability has been found in Dgraph that gives an unauthenticated attacker full read access to every piece of data in the database. This affects Dgraph's default configuration where ACL is not enabled. The attack requires two HTTP POSTs to port 8080. The first sets up a schema predicate with @unique @index(exact) @lang via /alter (also unauthenticated in default config). The second sends a crafted JSON mutation to /mutate?commitNow=true where a JSON key contains the predicate name followed by @ and a DQL injection payload in the language tag position. The injection exploits the addQueryIfUnique function in edgraph/server.go, which constructs DQL queries using fmt.Sprintf with unsanitized predicateName that includes the raw pred.Lang value. The Lang field is extracted from JSON mutation keys by x.PredicateLang(), which splits on @, and is never validated by any function in the codebase. The attacker injects a closing parenthesis to escape the eq() function, adds an arbitrary named query block, and uses a # comment to neutralize trailing template syntax. The injected query executes server-side and its results are returned in the HTTP response. This vulnerability is fixed in 25.3.3.
+Kyverno is a policy engine designed for cloud native platform engineering teams. Prior to versions 1.18.0-rc1, 1.17.2-rc1, and 1.16.4, Kyverno's apiCall feature in ClusterPolicy automatically attaches the admission controller's ServiceAccount token to outgoing HTTP requests. The service URL has no validation — it can point anywhere, including attacker-controlled servers. Since the admission controller SA has permissions to patch webhook configurations, a stolen token leads to full cluster compromise. Versions 1.18.0-rc1, 1.17.2-rc1, and 1.16.4 patch the issue.
 
 ## References
 
-- [https://github.com/dgraph-io/dgraph/security/advisories/GHSA-x92x-px7w-4gx4](https://github.com/dgraph-io/dgraph/security/advisories/GHSA-x92x-px7w-4gx4) (`x_refsource_CONFIRM`)
+- [https://github.com/kyverno/kyverno/security/advisories/GHSA-f9g8-6ppc-pqq4](https://github.com/kyverno/kyverno/security/advisories/GHSA-f9g8-6ppc-pqq4) (`x_refsource_CONFIRM`)
+- [https://github.com/kyverno/kyverno/commit/f70e8ac1e7acd2e3844f9553e4a884f07f953de0](https://github.com/kyverno/kyverno/commit/f70e8ac1e7acd2e3844f9553e4a884f07f953de0) (`x_refsource_MISC`)
 
-**9.1 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N
+**8.1 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): High (H)
@@ -34,7 +35,7 @@ Dgraph is an open source distributed GraphQL database. Prior to 25.3.3, a vulner
 - Availability (A): None (N)
 
 Affected packages
-- `dgraph` (25.0.0@nixos-25.11, 25.3.2@nixos-unstable)
+- `kyverno` (1.17.1@nixos-25.11, 1.17.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/513931
+GitHub: https://github.com/NixOS/nixpkgs/issues/513932
