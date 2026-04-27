@@ -1,27 +1,27 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: build zig module
-Date: Mon, 27 Apr 2026 13:16:16 +0000
-Message-ID: <512390.rc3147549877@nixpkgs.nixlore.dev>
-In-Reply-To: <512390.rc3143619152@nixpkgs.nixlore.dev>
-References: <512390@nixpkgs.nixlore.dev> <512390.rc3143619152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: expanded error message when no options defined
+Date: Mon, 27 Apr 2026 13:17:18 +0000
+Message-ID: <512256.rc3147556621@nixpkgs.nixlore.dev>
+In-Reply-To: <512256.rc3146172541@nixpkgs.nixlore.dev>
+References: <512256@nixpkgs.nixlore.dev> <512256.rc3146172541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512390#discussion_r3147549877
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512256#discussion_r3147556621
+X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  libExt = stdenv.hostPlatform.extensions.sharedLibrary;
-> +in
-> +melpaBuild {
-> +  inherit src pname version;
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -360,7 +360,11 @@ let
+>                throw ''
+>                  ${baseMsg}
+>  
+> -                It seems as if you're trying to declare an option by placing it into `config' rather than `options'!
+> +                It seems that your are providing `config` definitions in a module when no options are declared!
 > +
-> +  postInstall = ''
-> +    output=$(echo $out/share/emacs/site-lisp/elpa/ghostel-*)
-> +    install -T ${module}/lib/libghostel-module${libExt} $output/ghostel-module${libExt}
+> +                To resolve this, verify that:
+> +                - The option is declared in `options', not only defined in `config'.
 
-In the build.zig, that is a copy step manually, which is defined by author. It isn't a standard install method. The zig hook will follow `b.installArtifact`, which should be generated same as the nix.
+Actually, why don't we put documentation links in errors more???
+I could take you suggestion and then slap a link at the bottom as a reference to the manual, which should be a great catchall.
