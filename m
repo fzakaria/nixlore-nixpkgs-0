@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: 6.19 -> 7.0
-Date: Mon, 27 Apr 2026 11:25:32 +0000
-Message-ID: <513963.reopened.1777289132@nixpkgs.nixlore.dev>
-In-Reply-To: <513963@nixpkgs.nixlore.dev>
-References: <513963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellhub-agent: 0.24.1 -> 0.21.7
+Date: Mon, 27 Apr 2026 11:25:51 +0000
+Message-ID: <513944.c4326564966@nixpkgs.nixlore.dev>
+In-Reply-To: <513944@nixpkgs.nixlore.dev>
+References: <513944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513944#issuecomment-4326564966
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-513944-to-release-25.11 origin/release-25.11
+cd .worktree/backport-513944-to-release-25.11
+git switch --create backport-513944-to-release-25.11
+git cherry-pick -x 7d7f5df897e89c23f6a89e0d8a264025285989c8
+```
