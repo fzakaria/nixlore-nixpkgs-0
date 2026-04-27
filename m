@@ -1,48 +1,31 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-update: fix changelog
-Date: Mon, 27 Apr 2026 19:08:17 +0000
-Message-ID: <514141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-update: fix changelog
+Date: Mon, 27 Apr 2026 19:08:18 +0000
+Message-ID: <514141.patch.075d3e302054@nixpkgs.nixlore.dev>
+In-Reply-To: <514141@nixpkgs.nixlore.dev>
+References: <514141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514141/commits/075d3e302054f17bb1029737a1e09d59d9819f89
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#514132
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514141
-base-commit: 5c1d37b4844e4662c877a18f9e90c179964ebc5c
+ pkgs/by-name/ni/nix-update/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ni/nix-update/package.nix b/pkgs/by-name/ni/nix-update/package.nix
+index 5d24ca971e50..8a48256d8237 100644
+--- a/pkgs/by-name/ni/nix-update/package.nix
++++ b/pkgs/by-name/ni/nix-update/package.nix
+@@ -49,7 +49,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   meta = {
+     description = "Swiss-knife for updating nix packages";
+     homepage = "https://github.com/Mic92/nix-update/";
+-    changelog = "https://github.com/Mic92/nix-update/releases/tag/${finalAttrs.version}";
++    changelog = "https://github.com/Mic92/nix-update/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       figsoda
