@@ -1,46 +1,45 @@
-From: "emilylange" <git@emilylange.de>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] openbao: 2.5.2 -> 2.5.3
-Date: Mon, 27 Apr 2026 09:54:20 +0000
-Message-ID: <513966.patch.03c5205c99cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] wasm-bindgen-cli_0_2_118: init
+Date: Mon, 27 Apr 2026 09:54:21 +0000
+Message-ID: <513966.patch.3da18ad29e45@nixpkgs.nixlore.dev>
 In-Reply-To: <513966@nixpkgs.nixlore.dev>
 References: <513966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/03c5205c99cf1a8072c7ba5cc2e446dded9d577a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/3da18ad29e457038d4d17353bafd51c65301fe33
 X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openbao/openbao/releases/tag/v2.5.3
-
-diff: https://github.com/openbao/openbao/compare/v2.5.2...v2.5.3
-(cherry picked from commit f9573cd5a4c2dedf36e7812834ef5e8bf6406d53)
+(cherry picked from commit c532e06d496da4ee447dc2362be5c2d768780a50)
 ---
- pkgs/by-name/op/openbao/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../wa/wasm-bindgen-cli_0_2_118/package.nix   | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+ create mode 100644 pkgs/by-name/wa/wasm-bindgen-cli_0_2_118/package.nix
 
-diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
-index 7fe8b2aa5d89..ce257386f9da 100644
---- a/pkgs/by-name/op/openbao/package.nix
-+++ b/pkgs/by-name/op/openbao/package.nix
-@@ -14,16 +14,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "openbao";
--  version = "2.5.2";
-+  version = "2.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "openbao";
-     repo = "openbao";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fqsCQf9wFlzMWC4XV1BclWlYG649VhhZBKlGrdsbqKc=";
-+    hash = "sha256-VpW27vWKtqabJiNxuyx3PGDThHF6MOlxxfzD1UksX6I=";
-   };
- 
--  vendorHash = "sha256-0L+0U4tM7/ObNjXcSZcvIw7Y/RwYs2iRsLA2zSYmexU=";
-+  vendorHash = "sha256-imP8GJjm8udJ1RXfGhVJX7YZ9J47p/vdKjKjMfMgTXA=";
- 
-   proxyVendor = true;
- 
+diff --git a/pkgs/by-name/wa/wasm-bindgen-cli_0_2_118/package.nix b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_118/package.nix
+new file mode 100644
+index 000000000000..fecd0e919564
+--- /dev/null
++++ b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_118/package.nix
+@@ -0,0 +1,19 @@
++{
++  buildWasmBindgenCli,
++  fetchCrate,
++  rustPlatform,
++}:
++
++buildWasmBindgenCli rec {
++  src = fetchCrate {
++    pname = "wasm-bindgen-cli";
++    version = "0.2.118";
++    hash = "sha256-ve783oYH0TGv8Z8lIPdGjItzeLDQLOT5uv/jbFOlZpI=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src;
++    inherit (src) pname version;
++    hash = "sha256-EYDfuBlH3zmTxACBL+sjicRna84CvoesKSQVcYiG9P0=";
++  };
++}
