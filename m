@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjpeg: 3.1.4 -> 3.1.90
-Date: Mon, 27 Apr 2026 13:44:02 +0000
-Message-ID: <513990.c4327462449@nixpkgs.nixlore.dev>
-In-Reply-To: <513990@nixpkgs.nixlore.dev>
-References: <513990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: fix sigsuspend probe under autoconf 2.73 / C23
+Date: Mon, 27 Apr 2026 13:45:04 +0000
+Message-ID: <513971.merged.1777297504@nixpkgs.nixlore.dev>
+In-Reply-To: <513971@nixpkgs.nixlore.dev>
+References: <513971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513990#issuecomment-4327462449
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513971
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bot doesn't understand that this is a **beta** which we don't want &ndash; or at least not as the default libjpeg.
+Merged into master as a504cf2719ebe4a488dbf07f3d9cdd1461543017.
