@@ -1,76 +1,83 @@
-From: "zacoons" <zac@zacoons.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.gdsfactory: 9.39.3 -> 9.40.2
-Date: Mon, 27 Apr 2026 00:23:46 +0000
-Message-ID: <513822.patch.9071f4fe7875@nixpkgs.nixlore.dev>
-In-Reply-To: <513822@nixpkgs.nixlore.dev>
-References: <513822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] installFonts: make preInstall hook
+Date: Mon, 27 Apr 2026 00:29:46 +0000
+Message-ID: <513823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513822/commits/9071f4fe7875fd1fad5190f49a7b92ff7b4c65a9
-X-GitHub-Login: zacoons
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513823
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gdsfactory/default.nix | 4 ++--
- pkgs/development/python-modules/gplugins/default.nix   | 3 +--
- pkgs/top-level/python-packages.nix                     | 4 ++--
- 3 files changed, 5 insertions(+), 6 deletions(-)
+this is the current hook ordering
+```
+Running phase: installPhase
+drv preInstall
+no Makefile or custom installPhase, doing nothing
+drv postInstall
+installFonts: hook running
+```
+```
+Running phase: installPhase
+drv preInstall
+installFonts: hook running
+no Makefile or custom installPhase, doing nothing
+drv postInstall
+```
+ and this is as a preInstall hook
+done this way, we can use postInstall to manipulate the resulting files from the hook.
 
-diff --git a/pkgs/development/python-modules/gdsfactory/default.nix b/pkgs/development/python-modules/gdsfactory/default.nix
-index f3ccebb09c33..f651a1bbc0ff 100644
---- a/pkgs/development/python-modules/gdsfactory/default.nix
-+++ b/pkgs/development/python-modules/gdsfactory/default.nix
-@@ -48,14 +48,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "gdsfactory";
--  version = "9.39.3";
-+  version = "9.40.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gdsfactory";
-     repo = "gdsfactory";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WwZ0GikpRfg7wpr08QdqdTvZtsNBnwcC5pxiddfG6rM=";
-+    hash = "sha256-mLJOsmcn1lGWJfmOypmNXTM1Ga4rufGSxfZLLbQ/fgI=";
-   };
- 
-   build-system = [
-diff --git a/pkgs/development/python-modules/gplugins/default.nix b/pkgs/development/python-modules/gplugins/default.nix
-index 46fd384383d4..54a224e95b29 100644
---- a/pkgs/development/python-modules/gplugins/default.nix
-+++ b/pkgs/development/python-modules/gplugins/default.nix
-@@ -50,7 +50,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/gdsfactory/gplugins";
-     changelog = "https://github.com/gdsfactory/gplugins/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = [ ];
-   };
- }
--
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f6be19d48581..ffc93f849b72 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6090,8 +6090,6 @@ self: super: with self; {
- 
-   gdsfactory = callPackage ../development/python-modules/gdsfactory { };
- 
--  gplugins = callPackage ../development/python-modules/gplugins { };
--
-   gdstk = callPackage ../development/python-modules/gdstk { };
- 
-   ge25519 = callPackage ../development/python-modules/ge25519 { };
-@@ -6623,6 +6621,8 @@ self: super: with self; {
- 
-   gpiozero = callPackage ../development/python-modules/gpiozero { };
- 
-+  gplugins = callPackage ../development/python-modules/gplugins { };
-+
-   gprof2dot = callPackage ../development/python-modules/gprof2dot { inherit (pkgs) graphviz; };
- 
-   gps3 = callPackage ../development/python-modules/gps3 { };
+this is useful eg. in #513541
+
+I used `grep -rlZP "postInstall|preInstall" pkgs | xargs -0 grep -l "installFonts"` to find files which may need adjustment due to this, and the only one that ended up changing was fira-sans:
+```
+pkgs/by-name/lo/lora/package.nix
+pkgs/by-name/at/atkinson-hyperlegible-mono/package.nix
+pkgs/by-name/at/atkinson-hyperlegible-next/package.nix
+pkgs/by-name/cm/cm_unicode/package.nix
+pkgs/by-name/sn/sniglet/package.nix
+pkgs/by-name/eb/eb-garamond/package.nix
+pkgs/by-name/fi/fira-code/package.nix
+pkgs/by-name/fi/fira-sans/package.nix
+pkgs/by-name/ap/apl387/package.nix
+pkgs/by-name/br/bront_fonts/package.nix
+pkgs/by-name/fa/fantasque-sans-mono/package.nix
+pkgs/by-name/xk/xkcd-font/package.nix
+pkgs/by-name/xi/xits-math/package.nix
+```
+leaving as a draft while I think about this
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513823
+base-commit: 32ff23b7ead295ae5cca5d731ff87ecce73eee44
