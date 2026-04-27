@@ -1,23 +1,16 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.20.13 -> 0.20.14
-Date: Mon, 27 Apr 2026 19:23:11 +0000
-Message-ID: <514099.r4183600085@nixpkgs.nixlore.dev>
-In-Reply-To: <514099@nixpkgs.nixlore.dev>
-References: <514099@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: fix incorrect changelogs
+Date: Mon, 27 Apr 2026 19:24:13 +0000
+Message-ID: <514132.c4329816950@nixpkgs.nixlore.dev>
+In-Reply-To: <514132@nixpkgs.nixlore.dev>
+References: <514132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514099#pullrequestreview-4183600085
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329816950
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built on x86_64-linux and aarch64-linux, tested on x86_64-linux. Everything lgtm.
-
-@NixOS/nixpkgs-merge-bot merge
-
-CI seems to be having fun in light of current GitHub issues… let's hope this goes through.
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+`fsverity-utils` @ https://git.kernel.org/pub/scm/fs/fsverity/fsverity-utils.git/tree/NEWS.md is also a false positive.
+At least for this package it may be caused by the https://github.com/TecharoHQ/anubis proxy they front it with.
