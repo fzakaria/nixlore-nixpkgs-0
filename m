@@ -1,34 +1,31 @@
 From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fork-cleaner: remove allowGoRefrences
-Date: Mon, 27 Apr 2026 19:05:20 +0000
-Message-ID: <514138.patch.a760365563dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fork-cleaner: correct changelog url
+Date: Mon, 27 Apr 2026 19:05:21 +0000
+Message-ID: <514138.patch.c79029cb0d50@nixpkgs.nixlore.dev>
 In-Reply-To: <514138@nixpkgs.nixlore.dev>
 References: <514138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514138/commits/a760365563dc8e0e068fe073b3177efbdbd7cf45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514138/commits/c79029cb0d504272c1d670c72db39056ee20567d
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-its just wrong
 ---
- pkgs/by-name/fo/fork-cleaner/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/fo/fork-cleaner/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/fo/fork-cleaner/package.nix b/pkgs/by-name/fo/fork-cleaner/package.nix
-index 07c561ec15d2..57e745155c6c 100644
+index 57e745155c6c..c5c39477f603 100644
 --- a/pkgs/by-name/fo/fork-cleaner/package.nix
 +++ b/pkgs/by-name/fo/fork-cleaner/package.nix
-@@ -19,10 +19,6 @@ buildGoModule {
- 
-   vendorHash = "sha256-+OlrXYjBiXtbMf/IRzj06J1yq2XdlQk54lnJtCmqymw=";
- 
--  # allowGoReference adds the flag `-trimpath` which is also denoted by, fork-cleaner goreleaser config
--  #  <https://github.com/caarlos0/fork-cleaner/blob/645345bf97d751614270de4ade698ddbc53509c1/goreleaser.yml#L38>
--  allowGoReference = true;
--
-   ldflags = [
-     "-s"
-     "-w"
+@@ -29,7 +29,7 @@ buildGoModule {
+   meta = {
+     description = "Quickly clean up unused forks on your GitHub account";
+     homepage = "https://github.com/caarlos0/fork-cleaner";
+-    changelog = "https://github.com/caarlos0/fork-cleaner/releases/tag/${version}";
++    changelog = "https://github.com/caarlos0/fork-cleaner/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ isabelroses ];
+     mainProgram = "fork-cleaner";
