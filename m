@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snakefmt: 1.0.0 -> 1.1.0
-Date: Mon, 27 Apr 2026 19:30:57 +0000
-Message-ID: <513265.merged.1777318257@nixpkgs.nixlore.dev>
-In-Reply-To: <513265@nixpkgs.nixlore.dev>
-References: <513265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libation: 13.3.4 -> 13.3.5
+Date: Mon, 27 Apr 2026 19:32:57 +0000
+Message-ID: <513496.r4183654506@nixpkgs.nixlore.dev>
+In-Reply-To: <513496@nixpkgs.nixlore.dev>
+References: <513496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513496#pullrequestreview-4183654506
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b880adca608621b687748e26ba0f27ce12f7d42f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
