@@ -1,32 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pip-tools: fix failing test
-Date: Mon, 27 Apr 2026 11:51:34 +0000
-Message-ID: <513988.patch.8c3b5b13876e@nixpkgs.nixlore.dev>
-In-Reply-To: <513988@nixpkgs.nixlore.dev>
-References: <513988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onnxscript: use pynvml instead of deprecated nvidia-ml-py
+Date: Mon, 27 Apr 2026 11:52:07 +0000
+Message-ID: <513986.c4326721390@nixpkgs.nixlore.dev>
+In-Reply-To: <513986@nixpkgs.nixlore.dev>
+References: <513986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513988/commits/8c3b5b13876ea5397d61cda1fd5d1384e12aac2a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513986#issuecomment-4326721390
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one apparently wants to fetch setuptools from pypi. Not sure why it
-only started failing just now.
----
- pkgs/development/python-modules/pip-tools/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pip-tools/default.nix b/pkgs/development/python-modules/pip-tools/default.nix
-index a79b25be092a..7f9c214dfaab 100644
---- a/pkgs/development/python-modules/pip-tools/default.nix
-+++ b/pkgs/development/python-modules/pip-tools/default.nix
-@@ -74,6 +74,7 @@ buildPythonPackage rec {
-     "test_iter_dependencies_after_combine_install_requirements"
-     "test_iter_dependencies_after_combine_install_requirements_extras"
-     "test_name_collision"
-+    "test_build_project_metadata_upgrading_raises_error"
-     # Assertion error
-     "test_compile_recursive_extras"
-     "test_compile_build_targets_setuptools_no_wheel_dep"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513986`
+Commit: `674601df48d14b8608f2e64d0aa25aec2c403f65`
