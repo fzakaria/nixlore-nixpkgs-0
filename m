@@ -1,59 +1,48 @@
-From: "VZstless" <VZstless@users.noreply.github.com>
+From: "alemonmk" <alemonmk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dillo: 3.2.0 -> 3.3.0, add update script
-Date: Mon, 27 Apr 2026 02:18:36 +0000
-Message-ID: <513845.c4323754545@nixpkgs.nixlore.dev>
-In-Reply-To: <513845@nixpkgs.nixlore.dev>
-References: <513845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openbao: patch to allow in-store plugin binaries
+Date: Mon, 27 Apr 2026 02:21:34 +0000
+Message-ID: <513848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513845#issuecomment-4323754545
-X-GitHub-Login: VZstless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513848
+X-GitHub-Login: alemonmk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Add a condition into plugin initialization logic to allow plugin binaries to live in store. Fixes #513847.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 513845`
-Commit: [`062624d590dd52a05740005be14fd858201c724e`](https://github.com/NixOS/nixpkgs/commit/062624d590dd52a05740005be14fd858201c724e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/062624d590dd52a05740005be14fd858201c724e..pull/513845/head))
-Merge: [`4f6132137c604e8d4f612c0c5b048cd631347ac0`](https://github.com/NixOS/nixpkgs/commit/4f6132137c604e8d4f612c0c5b048cd631347ac0)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/atlarator/nixpkgs-review-gha/actions/runs/24973249749
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- dillo
-- dillo.doc
-- dillo.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- dillo
-- dillo.doc
-- dillo.man
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- dillo
-- dillo.doc
-- dillo.man
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- dillo
-- dillo.doc
-- dillo.man
+GitHub: https://github.com/NixOS/nixpkgs/pull/513848
+base-commit: 22d7cb34825f1e9e9614d6f1f1e416e848635e4b
