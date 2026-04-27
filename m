@@ -1,15 +1,19 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bintools-wrapper
-Date: Mon, 27 Apr 2026 14:22:43 +0000
-Message-ID: <506295.c4327746506@nixpkgs.nixlore.dev>
-In-Reply-To: <506295@nixpkgs.nixlore.dev>
-References: <506295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libguestfs: 1.56.2 -> 1.58.1; guestfs-tools: 1.52.3 -> 1.54.0
+Date: Mon, 27 Apr 2026 14:32:38 +0000
+Message-ID: <506530.r4181757014@nixpkgs.nixlore.dev>
+In-Reply-To: <506530@nixpkgs.nixlore.dev>
+References: <506530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506295#issuecomment-4327746506
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506530#pullrequestreview-4181757014
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This repro does not reproduce the issue, but I've ran into some xxd cross-compilation problems that were fixed by https://github.com/NixOS/nixpkgs/pull/501313, please try again on unstable.
+Approved.
+
+I'm in the middle of bisecting nixpkgs but it looks like this PR doesn't cause any breakage. Hence, approving.
+
+Reviewed-by: thefossguy <thefossguy@users.noreply.github.com>
