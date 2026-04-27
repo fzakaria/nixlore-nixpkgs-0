@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gptscript: 0.9.8 -> 0.9.9
-Date: Mon, 27 Apr 2026 20:06:09 +0000
-Message-ID: <513882.r4183857413@nixpkgs.nixlore.dev>
-In-Reply-To: <513882@nixpkgs.nixlore.dev>
-References: <513882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dcp: 0.23.0 -> 0.23.2
+Date: Mon, 27 Apr 2026 20:06:55 +0000
+Message-ID: <513883.r4183862236@nixpkgs.nixlore.dev>
+In-Reply-To: <513883@nixpkgs.nixlore.dev>
+References: <513883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513882#pullrequestreview-4183857413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513883#pullrequestreview-4183862236
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
