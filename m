@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh: sigsuspend autoconf probe fails in new darwin stdenv sandbox
-Date: Mon, 27 Apr 2026 10:12:12 +0000
-Message-ID: <513543.c4326074069@nixpkgs.nixlore.dev>
-In-Reply-To: <513543@nixpkgs.nixlore.dev>
-References: <513543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.marcusolsson-calendar-panel: 4.2.0 -> 4.2.3
+Date: Mon, 27 Apr 2026 11:03:51 +0000
+Message-ID: <513437.r4180302529@nixpkgs.nixlore.dev>
+In-Reply-To: <513437@nixpkgs.nixlore.dev>
+References: <513437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513543#issuecomment-4326074069
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513437#pullrequestreview-4180302529
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/513971
+Approved.
+
+Reviewed-by: nagisa <nagisa@users.noreply.github.com>
