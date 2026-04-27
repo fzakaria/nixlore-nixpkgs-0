@@ -1,10 +1,12 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frr: 10.5.3 -> 10.6.0
-Date: Mon, 27 Apr 2026 10:04:30 +0000
-Message-ID: <513968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frr: 10.5.3 -> 10.6.0
+Date: Mon, 27 Apr 2026 10:04:31 +0000
+Message-ID: <513968.patch.5f3bd4a2f46a@nixpkgs.nixlore.dev>
+In-Reply-To: <513968@nixpkgs.nixlore.dev>
+References: <513968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513968/commits/5f3bd4a2f46a0066fad27e70961049d0f8257f83
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,68 @@ Content-Transfer-Encoding: 8bit
 Changelog: https://github.com/FRRouting/frr/releases/tag/frr-10.6.0
 
 While there, recheck config flags and dependencies:
-- ZeroMQ prevents tests from completion and is also disabled by ArchLinux.
-- Scripting with Lua and Config rollbacks seem to be useful features, so enable them from now on.
+- ZeroMQ prevents tests from completion and is also disabled by
+  ArchLinux.
+- Scripting with Lua and Config rollbacks seem to be useful features,
+  so enable them from now on.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513968
-base-commit: c3f6396eeaded944d1d8c0199fdd003b1e630aae
+ pkgs/by-name/fr/frr/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fr/frr/package.nix b/pkgs/by-name/fr/frr/package.nix
+index c29ae1c0ac7c..bd0dd47c3d2a 100644
+--- a/pkgs/by-name/fr/frr/package.nix
++++ b/pkgs/by-name/fr/frr/package.nix
+@@ -31,7 +31,8 @@
+   readline,
+   rtrlib,
+   protobufc,
+-  zeromq,
++  sqlite,
++  lua53Packages,
+ 
+   # tests
+   net-tools,
+@@ -80,13 +81,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "frr";
+-  version = "10.5.3";
++  version = "10.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "FRRouting";
+     repo = "frr";
+     rev = "frr-${finalAttrs.version}";
+-    hash = "sha256-nVXoRApW8EZtP1HiGJ5JBJaoQXVISfPK2k+xmCtdVH0=";
++    hash = "sha256-o0h9adGvb9FEcAMYrjrjTb7MMozdXriOsK6fE0fGjss=";
+   };
+ 
+   # Without the std explicitly set, we may run into abseil-cpp
+@@ -119,7 +120,8 @@ stdenv.mkDerivation (finalAttrs: {
+     python3
+     readline
+     rtrlib
+-    zeromq
++    lua53Packages.lua
++    sqlite
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     libcap
+@@ -148,11 +150,14 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   configureFlags = [
++    "--disable-zeromq"
+     "--disable-silent-rules"
+     "--enable-configfile-mask=0640"
+     "--enable-group=frr"
+     "--enable-logfile-mask=0640"
+     "--enable-multipath=${toString numMultipath}"
++    "--enable-config-rollbacks"
++    "--enable-scripting"
+     "--enable-user=frr"
+     "--enable-vty-group=frrvty"
+     "--localstatedir=/var"
