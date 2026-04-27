@@ -1,27 +1,29 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-25.11] obsidian: pin electron to 39; add prince213 as maintainer
-Date: Mon, 27 Apr 2026 06:32:48 +0000
-Message-ID: <511137.c4324690961@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 06:33:47 +0000
+Message-ID: <511137.c4324699208@nixpkgs.nixlore.dev>
 In-Reply-To: <511137@nixpkgs.nixlore.dev>
 References: <511137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511137#issuecomment-4324690961
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511137#issuecomment-4324699208
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@w-lfchen wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: w-lfchen is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: w-lfchen is a maintainer of all touched packages on the release-25.11 branch.
 
-Command: `nixpkgs-review pr 511137`
-Commit: `ccbb89559302533980045a16bc329708fe731f66`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- obsidian
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
