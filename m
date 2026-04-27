@@ -1,29 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-test-driver: add release notes for 26.05
-Date: Mon, 27 Apr 2026 13:44:07 +0000
-Message-ID: <513051.rc3147728779@nixpkgs.nixlore.dev>
-In-Reply-To: <513051.rc3146373786@nixpkgs.nixlore.dev>
-References: <513051@nixpkgs.nixlore.dev> <513051.rc3146373786@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: direnv
+Date: Mon, 27 Apr 2026 13:45:06 +0000
+Message-ID: <513019.closed.1777297506@nixpkgs.nixlore.dev>
+In-Reply-To: <513019@nixpkgs.nixlore.dev>
+References: <513019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513051#discussion_r3147728779
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513019
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-> @@ -51,6 +51,13 @@
-> [...]
->  
-> +- The NixOS integration test driver now supports `systemd-nspawn` containers as an alternative backend to QEMU virtual machines ([#470248](https://github.com/NixOS/nixpkgs/pull/470248), [#478109](https://github.com/NixOS/nixpkgs/pull/478109), [#479968](https://github.com/NixOS/nixpkgs/pull/479968)).
-> +  Most NixOS integration tests do not require a full VM, and switching them to containers can considerably reduce test time and resource usage.
-> +  Container-based tests also run fine on Nix builders that are themselves VMs without KVM, and because containers can bind-mount host device nodes, they make it possible to exercise GPU/CUDA workloads from within NixOS integration tests.
-> +  See [the NixOS manual section on writing tests](https://nixos.org/manual/nixos/stable/#sec-writing-nixos-tests) for details on how to opt in and on the limitations of the container backend.
-> +
-> +  This was implemented, and upstreamed by Jacek Galowicz ([@tfc](https://github.com/tfc)), Kierán Meinhardt ([@kmein](https://github.com/kmein)), and Jeremy Fleischman ([@jfly](https://github.com/jfly)) with prior art from the [clan.lol](https://clan.lol) project.
-> +
-
-In the 19.09 release notes, when we ported the driver to python, it was also mentioned like this: https://nixos.org/manual/nixos/stable/release-notes#sec-release-19.09
-
-Why is it not acceptable this time?
+Closed.
