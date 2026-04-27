@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtk: 0.37.1 -> 0.37.2
-Date: Mon, 27 Apr 2026 07:15:27 +0000
-Message-ID: <513870.merged.1777274127@nixpkgs.nixlore.dev>
-In-Reply-To: <513870@nixpkgs.nixlore.dev>
-References: <513870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] msolve: guard SIMD instructions
+Date: Mon, 27 Apr 2026 07:21:05 +0000
+Message-ID: <513891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513870
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513891
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b70e154eb4f5ad3987a99238f544b7391472d54e.
+Bot-based backport to `release-25.11`, triggered by a label in #504843.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513891
+base-commit: 16676b24a82acc8989dc9ed0a1e967a4f7d20c49
