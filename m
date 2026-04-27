@@ -1,17 +1,15 @@
-From: "pvh-belnet" <pvh-belnet@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue decrypting disk after installation
-Date: Sat, 25 Apr 2026 14:40:28 +0000
-Message-ID: <472976.c4319851411@nixpkgs.nixlore.dev>
-In-Reply-To: <472976@nixpkgs.nixlore.dev>
-References: <472976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heptabase: 1.75.7 -> 1.81.4
+Date: Mon, 27 Apr 2026 16:58:12 +0000
+Message-ID: <473016.c4328895345@nixpkgs.nixlore.dev>
+In-Reply-To: <473016@nixpkgs.nixlore.dev>
+References: <473016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472976#issuecomment-4319851411
-X-GitHub-Login: pvh-belnet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473016#issuecomment-4328895345
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have the same issue with nixos-graphical-25.11.9586.10e7ad5bbcb4-x86_64-linux.iso
-Use all defaults + disk encryption. When you enter the passphrase at boot, they don't recognize it. 
-Graphic interface choosed Plamsa.
+Done in ce4d183e5e9e2e08d710df2a4c05785f87ab50ec.
