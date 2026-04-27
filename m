@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruqola: 2.7.0 -> 2.7.1
-Date: Mon, 27 Apr 2026 21:39:05 +0000
-Message-ID: <514167.merged.1777325945@nixpkgs.nixlore.dev>
-In-Reply-To: <514167@nixpkgs.nixlore.dev>
-References: <514167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] modrinth-app-unwrapped: 0.12.6 -> 0.13.3
+Date: Mon, 27 Apr 2026 21:40:57 +0000
+Message-ID: <514213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514213
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdb48a3ea0a9915d50310721cdf9281b5a901907.
+Bot-based backport to `release-25.11`, triggered by a label in #511621.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514213
+base-commit: 20946f4dc06e0ba73fd83618f691ea11dc8dcdab
