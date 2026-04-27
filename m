@@ -1,44 +1,44 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: fix incorrect changelogs
-Date: Mon, 27 Apr 2026 19:00:35 +0000
-Message-ID: <514132.c4329681240@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 19:00:44 +0000
+Message-ID: <514132.c4329681971@nixpkgs.nixlore.dev>
 In-Reply-To: <514132@nixpkgs.nixlore.dev>
 References: <514132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329681240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329681971
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] `python313Packages.llfuse`, `python314Packages.llfuse` @bjornfor @dotlambda
-- [ ] `python313Packages.llm-git`, `python314Packages.llm-git` @philiptaron
-- [ ] `python313Packages.logurich`, `python314Packages.logurich` #512551
-- [ ] `python313Packages.microsoft-kiota-authentication-azure`, `python314Packages.microsoft-kiota-authentication-azure` @fabaff
-- [ ] `python313Packages.microsoft-kiota-serialization-form`, `python314Packages.microsoft-kiota-serialization-form` @fabaff
-- [ ] `python313Packages.microsoft-kiota-serialization-json`, `python314Packages.microsoft-kiota-serialization-json` @fabaff
-- [ ] `python313Packages.microsoft-kiota-serialization-multipart`, `python314Packages.microsoft-kiota-serialization-multipart` @fabaff
-- [ ] `python313Packages.microsoft-kiota-serialization-text`, `python314Packages.microsoft-kiota-serialization-text` @fabaff
-- [ ] `python313Packages.minichain`, `python314Packages.minichain` @samuela
-- [ ] `python313Packages.mkdocs-awesome-nav`, `python314Packages.mkdocs-awesome-nav` @phaer
-- [ ] `python313Packages.monai-deploy`, `python314Packages.monai-deploy` @bcdarwin
-- [ ] `python313Packages.mrsqm`, `python314Packages.mrsqm`
-- [ ] `python313Packages.napari-plugin-engine`, `python314Packages.napari-plugin-engine` @SomeoneSerge
-- [ ] `python313Packages.nbdime`, `python314Packages.nbdime`
-- [ ] `python313Packages.nebula3-python`, `python314Packages.nebula3-python` @fabaff
-- [ ] `python313Packages.netaddr`, `python314Packages.netaddr` @fabaff
-- [ ] `python313Packages.nianet`, `python314Packages.nianet` @firefly-cpp
-- [ ] `python313Packages.nonbloat-db`, `python314Packages.nonbloat-db` @PerchunPak
-- [ ] `python313Packages.obspy`, `python314Packages.obspy` @matilde-ametrine
-- [ ] `python313Packages.openai-agents`, `python314Packages.openai-agents` @bryanhonof
-- [ ] `python313Packages.oryx`, `python314Packages.oryx` @GaetanLepage
-- [ ] `python313Packages.panflute`, `python314Packages.panflute`
-- [ ] `python313Packages.partftpy`, `python314Packages.partftpy` @shelvacu
-- [x] `python313Packages.paypal-checkout-serversdk`, `python314Packages.paypal-checkout-serversdk` @mweinelt https://github.com/NixOS/nixpkgs/pull/514166
-- [ ] `python313Packages.paypalrestsdk`, `python314Packages.paypalrestsdk`
-- [ ] `python313Packages.pg8000`, `python314Packages.pg8000`
-- [ ] `python313Packages.pip-tools`, `python314Packages.pip-tools` @zimbatm
-- [ ] `python313Packages.pkg-about`, `python314Packages.pkg-about` #516220
-- [x] `python313Packages.plotpy`, `python314Packages.plotpy` #514355
-- [ ] `python313Packages.pluginbase`, `python314Packages.pluginbase`
+- [ ] `python313Packages.pook`, `python314Packages.pook` #512551
+- [ ] `python313Packages.postgrest`, `python313Packages.postgrest-py`, `python314Packages.postgrest`, `python314Packages.postgrest-py` #512551
+- [ ] `python313Packages.ppf-datamatrix`, `python314Packages.ppf-datamatrix` #512551
+- [ ] `python313Packages.pprintpp`, `python314Packages.pprintpp` @jbaum98
+- [ ] `python313Packages.precis-i18n`, `python314Packages.precis-i18n`
+- [ ] `python313Packages.protobuf5`, `python314Packages.protobuf5` @SuperSandro2000
+- [ ] `python313Packages.psd-tools`, `python314Packages.psd-tools` @onny
+- [ ] `python313Packages.py-cpuinfo`, `python314Packages.py-cpuinfo`
+- [ ] `python313Packages.py-ecc`, `python314Packages.py-ecc`
+- [ ] `python313Packages.pybloomfilter3`, `python314Packages.pybloomfilter3` @jokatzke
+- [x] `python313Packages.pycycling`, `python314Packages.pycycling` @viraptor https://github.com/NixOS/nixpkgs/pull/514376
+- [ ] `python313Packages.pyecoforest`, `python314Packages.pyecoforest` @fabaff
+- [ ] `python313Packages.pyfume`, `python314Packages.pyfume` @fabaff
+- [ ] `python313Packages.pygls`, `python313Packages.pygls_2`, `python314Packages.pygls`, `python314Packages.pygls_2` #514571
+- [ ] `python313Packages.pygls_1`, `python314Packages.pygls_1` #514571
+- [x] #514152
+- [ ] `python313Packages.pyisemail`, `python314Packages.pyisemail` @fabaff
+- [ ] `python313Packages.pyjpegls`, `python314Packages.pyjpegls` #512551
+- [ ] `python313Packages.pymatreader`, `python314Packages.pymatreader`
+- [ ] `python313Packages.pymavlink`, `python314Packages.pymavlink` @lopsided98
+- [ ] `python313Packages.pynisher`, `python314Packages.pynisher` @PsyanticY
+- [ ] `python313Packages.pynmea2`, `python314Packages.pynmea2`
+- [x] #514217
+- [ ] `python313Packages.pyorc`, `python314Packages.pyorc`
+- [ ] `python313Packages.pypdf2`, `python314Packages.pypdf2`
+- [ ] `python313Packages.pyproject-metadata`, `python314Packages.pyproject-metadata`
+- [ ] `python313Packages.pysensibo`, `python314Packages.pysensibo` @fabaff
+- [x] #514201
+- [ ] `python313Packages.pyside6-qtads`, `python314Packages.pyside6-qtads` @spencerpogo
+- [ ] `python313Packages.pysnmpcrypto`, `python314Packages.pysnmpcrypto`
