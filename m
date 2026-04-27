@@ -1,34 +1,33 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] various: migrate fetchPnpmDeps from fetcherVersion = 2 to fetcherVersion = 3 (part 4)
-Date: Mon, 27 Apr 2026 15:36:39 +0000
-Message-ID: <514075@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] nrm: migrate from fetcherVersion = 2 to fetcherVersion = 3
+Date: Mon, 27 Apr 2026 15:36:40 +0000
+Message-ID: <514073.patch.ed42a812d3a3@nixpkgs.nixlore.dev>
+In-Reply-To: <514073@nixpkgs.nixlore.dev>
+References: <514073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514073/commits/ed42a812d3a3b285bf53673081cb53a968103b54
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate various packages using `fetchPnpmDeps` from `fetcherVersion = 2` to `fetcherVersion = 3` and update their hashes accordingly.
-
-`fetcherVersion = 2` produces an unpacked pnpm store. Version 3 produces a single zstd-compressed tarball, which is more reproducible and avoids touching individual store files at fixup time.
-
-Split across four PRs to keep each one reviewable.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514075
-base-commit: f4f40ee764efd448458bea3ee8b3de51dd2859aa
+ pkgs/by-name/nr/nrm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/nr/nrm/package.nix b/pkgs/by-name/nr/nrm/package.nix
+index 3c300672becc..7e814d867a14 100644
+--- a/pkgs/by-name/nr/nrm/package.nix
++++ b/pkgs/by-name/nr/nrm/package.nix
+@@ -30,8 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+-    fetcherVersion = 2;
+-    hash = "sha256-PENYS5xO2LwT3+TGl/wU2r0ALEj/JQfbkpf/0MJs0uw=";
++    fetcherVersion = 3;
++    hash = "sha256-DvhUXkh9Ijuik9uWzPOtM1idSNSaJxDiRHWpUMepf3U=";
+   };
+ 
+   buildPhase = ''
