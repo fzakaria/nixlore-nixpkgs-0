@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.idea: 2026.1 -> 2026.1.1
-Date: Mon, 27 Apr 2026 05:36:03 +0000
-Message-ID: <513661.c4324424803@nixpkgs.nixlore.dev>
-In-Reply-To: <513661@nixpkgs.nixlore.dev>
-References: <513661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rtf-tokenize: 1.0.0 -> 1.0.1
+Date: Mon, 27 Apr 2026 05:36:08 +0000
+Message-ID: <513831.c4324425170@nixpkgs.nixlore.dev>
+In-Reply-To: <513831@nixpkgs.nixlore.dev>
+References: <513831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513661#issuecomment-4324424803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513831#issuecomment-4324425170
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jamesward wants to merge this PR.
+@Pandapip1 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,6 +23,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Pandapip1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
 :x: Pull Request could not be merged (#305350)
