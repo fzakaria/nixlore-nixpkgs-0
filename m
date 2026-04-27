@@ -1,44 +1,44 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: fix incorrect changelogs
-Date: Mon, 27 Apr 2026 19:00:53 +0000
-Message-ID: <514132.c4329682749@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 19:01:03 +0000
+Message-ID: <514132.c4329683636@nixpkgs.nixlore.dev>
 In-Reply-To: <514132@nixpkgs.nixlore.dev>
 References: <514132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329682749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329683636
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] `python313Packages.pytest-docker-tools`, `python314Packages.pytest-docker-tools` @fabaff
-- [ ] `python313Packages.pytest-insta`, `python314Packages.pytest-insta` #512551
-- [x] `python313Packages.pytest-run-parallel`, `python314Packages.pytest-run-parallel` @mweinelt https://github.com/NixOS/nixpkgs/pull/514166
-- [ ] `python313Packages.python-codon-tables`, `python314Packages.python-codon-tables` @prusnak
-- [x] #514172
-- [ ] `python313Packages.python-hosts`, `python314Packages.python-hosts` @PsyanticY
-- [ ] `python313Packages.python-libnmap`, `python314Packages.python-libnmap` @fabaff
-- [ ] `python313Packages.python-obfuscator`, `python314Packages.python-obfuscator` #512551
-- [ ] `python313Packages.python-telegram-bot`, `python314Packages.python-telegram-bot` @veprbl @pingiun
-- [ ] `python313Packages.pythonocc-core`, `python314Packages.pythonocc-core`
-- [ ] `python313Packages.pytrydan`, `python314Packages.pytrydan` @fabaff
-- [ ] `python313Packages.pywebpush`, `python314Packages.pywebpush` @peterhoeg
-- [ ] `python313Packages.pywikibot`, `python314Packages.pywikibot` @tomodachi94
-- [ ] `python313Packages.qpageview`, `python314Packages.qpageview` @camillemndn
-- [x] `python313Packages.quart`, `python314Packages.quart` @mweinelt https://github.com/NixOS/nixpkgs/pull/514166
-- [ ] `python313Packages.real-ladybug`, `python314Packages.real-ladybug` @hamidr
-- [ ] `python313Packages.realtime`, `python314Packages.realtime` #512551
-- [ ] `python313Packages.relatorio`, `python314Packages.relatorio` @johbo
-- [ ] `python313Packages.reportlab`, `python314Packages.reportlab`
-- [ ] `python313Packages.requests-cache`, `python314Packages.requests-cache` @fabaff
-- [ ] `python313Packages.rich-argparse-plus`, `python314Packages.rich-argparse-plus` @fabaff
-- [ ] `python313Packages.robotframework-pythonlibcore`, `python314Packages.robotframework-pythonlibcore` @dotlambda
-- [ ] `python313Packages.schwifty`, `python314Packages.schwifty` @milibopp
-- [ ] `python313Packages.seaborn`, `python314Packages.seaborn`
-- [ ] `python313Packages.setuptools-git-versioning`, `python314Packages.setuptools-git-versioning`
-- [ ] `python313Packages.setuptools-scm`, `python314Packages.setuptools-scm` @NickCao
-- [ ] `python313Packages.shodan`, `python314Packages.shodan` @fabaff @lihop
-- [x] `python313Packages.siphashc`, `python314Packages.siphashc` @erictapen https://github.com/NixOS/nixpkgs/pull/514380
-- [ ] `python313Packages.smpplib`, `python314Packages.smpplib`
-- [ ] `python313Packages.snorkel`, `python314Packages.snorkel` @happysalada
+- [x] `python313Packages.socid-extractor`, `python314Packages.socid-extractor` #512551
+- [ ] `python313Packages.spacy-curated-transformers`, `python314Packages.spacy-curated-transformers` @danieldk
+- [ ] `python313Packages.sparse`, `python314Packages.sparse` @GaetanLepage
+- [ ] `python313Packages.spglib`, `python314Packages.spglib` @PsyanticY
+- [ ] `python313Packages.sphinx-last-updated-by-git`, `python314Packages.sphinx-last-updated-by-git` #515573
+- [ ] `python313Packages.sphinxcontrib-confluencebuilder`, `python314Packages.sphinxcontrib-confluencebuilder` @graysonhead
+- [ ] `python313Packages.sqlalchemy_1_3`, `python314Packages.sqlalchemy_1_3`
+- [ ] `python313Packages.sqlalchemy_1_4`, `python314Packages.sqlalchemy_1_4`
+- [ ] `python313Packages.sse-starlette`, `python314Packages.sse-starlette` @fabaff
+- [x] #514216
+- [ ] `python313Packages.starlette-context`, `python314Packages.starlette-context` #512551
+- [ ] `python313Packages.starlette-wtf`, `python314Packages.starlette-wtf`
+- [ ] `python313Packages.stix2-patterns`, `python314Packages.stix2-patterns` @fabaff
+- [ ] `python313Packages.stm32loader`, `python314Packages.stm32loader`, `stm32loader`
+- [ ] `python313Packages.stomp-py`, `python314Packages.stomp-py` @veprbl
+- [x] `python313Packages.storage3`, `python314Packages.storage3` #512551
+- [ ] `python313Packages.streamlit-card`, `python314Packages.streamlit-card` @fabaff
+- [x] `python313Packages.supabase-auth`, `python314Packages.supabase-auth` #512551
+- [x] `python313Packages.supabase-functions`, `python314Packages.supabase-functions` #512551
+- [ ] `python313Packages.swh-core`, `python314Packages.swh-core` @drupol
+- [ ] `python313Packages.swh-objstorage`, `python314Packages.swh-objstorage` @drupol
+- [ ] `python313Packages.swh-scanner`, `python314Packages.swh-scanner` @drupol
+- [ ] `python313Packages.swh-scheduler`, `python314Packages.swh-scheduler` @drupol
+- [ ] `python313Packages.swh-shard`, `python314Packages.swh-shard` @dotlambda @drupol
+- [ ] `python313Packages.swh-storage`, `python314Packages.swh-storage` @drupol
+- [x] `python313Packages.teamcity-messages`, `python314Packages.teamcity-messages` #512551
+- [ ] `python313Packages.telethon`, `python314Packages.telethon` @nyanloutre
+- [ ] `python313Packages.terminaltexteffects`, `python314Packages.terminaltexteffects`, `terminaltexteffects`
+- [ ] `python313Packages.textualeffects`, `python314Packages.textualeffects` @gaelj
+- [ ] `python313Packages.tftpy`, `python314Packages.tftpy` @otavio
