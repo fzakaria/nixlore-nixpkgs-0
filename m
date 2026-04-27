@@ -1,15 +1,31 @@
-From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] forge-mtg: 2.0.11 -> 2.0.12
-Date: Mon, 27 Apr 2026 13:22:19 +0000
-Message-ID: <514016.c4327309095@nixpkgs.nixlore.dev>
-In-Reply-To: <514016@nixpkgs.nixlore.dev>
-References: <514016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grype: 0.108.0 -> 0.111.1
+Date: Mon, 27 Apr 2026 13:23:30 +0000
+Message-ID: <513995.c4327317058@nixpkgs.nixlore.dev>
+In-Reply-To: <513995@nixpkgs.nixlore.dev>
+References: <513995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514016#issuecomment-4327309095
-X-GitHub-Login: dyegoaurelio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513995#issuecomment-4327317058
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513995`
+Commit: `ab3c38bdf5f2a3092e43bc1badb523f29a83c2f2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- grummage
+- grummage.dist
+- grype
+- sbomnix
+- sbomnix.dist
