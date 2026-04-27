@@ -1,39 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.joserfc: disable failing tests
-Date: Mon, 27 Apr 2026 22:56:31 +0000
-Message-ID: <514243.patch.f5be35adeb5d@nixpkgs.nixlore.dev>
-In-Reply-To: <514243@nixpkgs.nixlore.dev>
-References: <514243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytt: 0.53.2 -> 0.54.0
+Date: Mon, 27 Apr 2026 22:57:19 +0000
+Message-ID: <514085.c4331066400@nixpkgs.nixlore.dev>
+In-Reply-To: <514085@nixpkgs.nixlore.dev>
+References: <514085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514243/commits/f5be35adeb5d9a5c8939f184020670358bf171b0
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514085#issuecomment-4331066400
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test inputs don't match cryptography's expectations of what a private key
-is supposed to look like.
----
- pkgs/development/python-modules/joserfc/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+@techknowlogick wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/joserfc/default.nix b/pkgs/development/python-modules/joserfc/default.nix
-index 16fd842083c6..342a93b6bd00 100644
---- a/pkgs/development/python-modules/joserfc/default.nix
-+++ b/pkgs/development/python-modules/joserfc/default.nix
-@@ -36,6 +36,14 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ] ++ lib.concatAttrValues optional-dependencies;
- 
-+  disabledTests = [
-+    # https://github.com/authlib/joserfc/issues/94
-+    "test_ECDH_ES_with_EC_key"
-+    "test_import_p512_key"
-+    "test_ec_incorrect_curve"
-+    "test_ES512"
-+  ];
-+
-   pythonImportsCheck = [ "joserfc" ];
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: techknowlogick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: techknowlogick is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
