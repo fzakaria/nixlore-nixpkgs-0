@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pika-backup: 0.7.5 -> 0.7.6
-Date: Mon, 27 Apr 2026 09:43:43 +0000
-Message-ID: <498122.c4325881742@nixpkgs.nixlore.dev>
-In-Reply-To: <498122@nixpkgs.nixlore.dev>
-References: <498122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mosquitto: restart when acl files change
+Date: Mon, 27 Apr 2026 22:08:29 +0000
+Message-ID: <498075.r4184477176@nixpkgs.nixlore.dev>
+In-Reply-To: <498075@nixpkgs.nixlore.dev>
+References: <498075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498122#issuecomment-4325881742
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498075#pullrequestreview-4184477176
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #513960
+Approved.
+
+Nice, I was just hitting this issue!
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
