@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pgbackrest: project was archived
-Date: Mon, 27 Apr 2026 14:58:30 +0000
-Message-ID: <514043.c4328015447@nixpkgs.nixlore.dev>
-In-Reply-To: <514043@nixpkgs.nixlore.dev>
-References: <514043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimal-bootstrap: shrink bootstrap closure
+Date: Mon, 27 Apr 2026 14:58:38 +0000
+Message-ID: <513872.c4328016470@nixpkgs.nixlore.dev>
+In-Reply-To: <513872@nixpkgs.nixlore.dev>
+References: <513872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514043#issuecomment-4328015447
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513872#issuecomment-4328016470
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See my opinion about immediate removal *within hours* here: https://github.com/NixOS/nixpkgs/pull/514015#pullrequestreview-4181211851
+Changes look good to me, though may want to wait on someone testing on non-x86_64-linux just to be sure.
