@@ -1,33 +1,33 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] serve: migrate from fetcherVersion = 2 to fetcherVersion = 3
+Subject: [PATCH 1/7] svelte-language-server: migrate from fetcherVersion = 2 to fetcherVersion = 3
 Date: Mon, 27 Apr 2026 15:36:40 +0000
-Message-ID: <514074.patch.cd560ce3768f@nixpkgs.nixlore.dev>
-In-Reply-To: <514074@nixpkgs.nixlore.dev>
-References: <514074@nixpkgs.nixlore.dev>
+Message-ID: <514075.patch.a7c31c90054f@nixpkgs.nixlore.dev>
+In-Reply-To: <514075@nixpkgs.nixlore.dev>
+References: <514075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514074/commits/cd560ce3768fb4e7eb5d8686d2ce546bea6fd7ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514075/commits/a7c31c90054fd5be7693a88d40b10824f9480dd3
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/serve/package.nix | 4 ++--
+ pkgs/by-name/sv/svelte-language-server/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/se/serve/package.nix b/pkgs/by-name/se/serve/package.nix
-index bfbfc44ddb32..7c7cd1eb0713 100644
---- a/pkgs/by-name/se/serve/package.nix
-+++ b/pkgs/by-name/se/serve/package.nix
-@@ -23,8 +23,8 @@ buildNpmPackage (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_9;
+diff --git a/pkgs/by-name/sv/svelte-language-server/package.nix b/pkgs/by-name/sv/svelte-language-server/package.nix
+index b7122901b341..533851c95ed9 100644
+--- a/pkgs/by-name/sv/svelte-language-server/package.nix
++++ b/pkgs/by-name/sv/svelte-language-server/package.nix
+@@ -29,8 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
+       src
+       pnpmWorkspaces
+       ;
 -    fetcherVersion = 2;
--    hash = "sha256-IJMu0XHwEn2TZP/He79FFGl/PeXOCTD51lIgmImpyKo=";
+-    hash = "sha256-v2X2WOEdrDwGO2q9IEjONpHeDFqVp3jGFYYjZ5uFLSE=";
 +    fetcherVersion = 3;
-+    hash = "sha256-N5oasGilHECndJZYdRHZFvAa4aYwmPtOTBZtcty4g/k=";
++    hash = "sha256-x0yIANla1KURJ4fgxAe9WUJl/sPAsUcARubTJQ5uEpQ=";
    };
  
-   nativeBuildInputs = [ pnpm_9 ];
+   nativeBuildInputs = [
