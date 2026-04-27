@@ -1,123 +1,48 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/24] sslscan: migrate to by-name
-Date: Mon, 27 Apr 2026 13:46:24 +0000
-Message-ID: <514031.patch.76f1cf127f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <514031@nixpkgs.nixlore.dev>
-References: <514031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-compose: 5.0.2 -> 5.1.3
+Date: Mon, 27 Apr 2026 13:49:40 +0000
+Message-ID: <514032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514031/commits/76f1cf127f7c3889ecde16ebcaf78abfe04e871f
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514032
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/sslscan/package.nix     | 38 +++++++++++++++++++++++++
- pkgs/tools/security/sslscan/default.nix | 36 -----------------------
- pkgs/top-level/all-packages.nix         |  4 ---
- 3 files changed, 38 insertions(+), 40 deletions(-)
- create mode 100644 pkgs/by-name/ss/sslscan/package.nix
- delete mode 100644 pkgs/tools/security/sslscan/default.nix
+Supersedes #493727 and adopt package.
 
-diff --git a/pkgs/by-name/ss/sslscan/package.nix b/pkgs/by-name/ss/sslscan/package.nix
-new file mode 100644
-index 000000000000..50184a3ffd3d
---- /dev/null
-+++ b/pkgs/by-name/ss/sslscan/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  openssl,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "sslscan";
-+  version = "2.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "rbsec";
-+    repo = "sslscan";
-+    tag = version;
-+    hash = "sha256-qrd0NJS7M3nKFpAOpd8raGLrMj6PixTqiuus25lv+PA=";
-+  };
-+
-+  buildInputs = [
-+    (openssl.override { withZlib = true; })
-+  ];
-+
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+  ];
-+
-+  meta = {
-+    description = "Tests SSL/TLS services and discover supported cipher suites";
-+    mainProgram = "sslscan";
-+    homepage = "https://github.com/rbsec/sslscan";
-+    changelog = "https://github.com/rbsec/sslscan/blob/${version}/Changelog";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [
-+      fpletz
-+    ];
-+  };
-+}
-diff --git a/pkgs/tools/security/sslscan/default.nix b/pkgs/tools/security/sslscan/default.nix
-deleted file mode 100644
-index cbd08a4441db..000000000000
---- a/pkgs/tools/security/sslscan/default.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  openssl,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "sslscan";
--  version = "2.2.2";
--
--  src = fetchFromGitHub {
--    owner = "rbsec";
--    repo = "sslscan";
--    tag = version;
--    hash = "sha256-qrd0NJS7M3nKFpAOpd8raGLrMj6PixTqiuus25lv+PA=";
--  };
--
--  buildInputs = [ openssl ];
--
--  makeFlags = [
--    "PREFIX=$(out)"
--    "CC=${stdenv.cc.targetPrefix}cc"
--  ];
--
--  meta = {
--    description = "Tests SSL/TLS services and discover supported cipher suites";
--    mainProgram = "sslscan";
--    homepage = "https://github.com/rbsec/sslscan";
--    changelog = "https://github.com/rbsec/sslscan/blob/${version}/Changelog";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [
--      fpletz
--    ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2a950cf2509d..5f84e846f418 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3109,10 +3109,6 @@ with pkgs;
-     python3Packages.callPackage ../applications/science/robotics/sumorobot-manager
-       { };
- 
--  sslscan = callPackage ../tools/security/sslscan {
--    openssl = openssl.override { withZlib = true; };
--  };
--
-   staticjinja = with python3.pkgs; toPythonApplication staticjinja;
- 
-   stoken = callPackage ../tools/security/stoken (config.stoken or { });
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514032
+base-commit: fb3ab0ee64cd9b813095e60808b49f344a7791c7
