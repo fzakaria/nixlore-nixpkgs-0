@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nwjsmith" <nwjsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: disable broken tests on darwin
-Date: Mon, 27 Apr 2026 14:58:41 +0000
-Message-ID: <513047.c4328016898@nixpkgs.nixlore.dev>
-In-Reply-To: <513047@nixpkgs.nixlore.dev>
-References: <513047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.17.0 -> 0.17.1
+Date: Mon, 27 Apr 2026 15:07:20 +0000
+Message-ID: <512762.r4182027428@nixpkgs.nixlore.dev>
+In-Reply-To: <512762@nixpkgs.nixlore.dev>
+References: <512762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513047#issuecomment-4328016898
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512762#pullrequestreview-4182027428
+X-GitHub-Login: nwjsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does that patch apply cleanly?
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: nwjsmith <nwjsmith@users.noreply.github.com>
