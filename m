@@ -1,102 +1,152 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] stdenv/darwin: remove no-ops
-Date: Mon, 27 Apr 2026 04:06:55 +0000
-Message-ID: <513858.patch.ada7d723b195@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] stdenv.mkDerivation: avoid checking dependency list for empty lists
+Date: Mon, 27 Apr 2026 04:06:56 +0000
+Message-ID: <513858.patch.7b8b8413eaee@nixpkgs.nixlore.dev>
 In-Reply-To: <513858@nixpkgs.nixlore.dev>
 References: <513858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513858/commits/ada7d723b1957d69e6235487d359abc416229bc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513858/commits/7b8b8413eaeed0840ee56ead9143dcc383adafb6
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/darwin/default.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ pkgs/stdenv/generic/make-derivation.nix | 116 ++++++++++++++++--------
+ 1 file changed, 80 insertions(+), 36 deletions(-)
 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 385a315f9c87..3cf47e5a7334 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -261,7 +261,6 @@ let
-     inherit (prevStage."llvmPackages_${llvmVersion}") compiler-rt libcxx;
-   };
-   llvmLibrariesDarwinDepsNoCC = prevStage: { inherit (prevStage.darwin) libcxx; };
--  llvmLibrariesDeps = _: { };
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index ed6d984d5f15..e02b6e436a68 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -468,24 +468,44 @@ let
  
-   llvmToolsPackages = prevStage: {
-     inherit (prevStage."llvmPackages_${llvmVersion}")
-@@ -666,7 +665,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-     assert allDeps isBuiltByBootstrapFilesCompiler [
-       (stage1Packages prevStage)
-       (darwinPackages prevStage)
--      (llvmLibrariesDeps prevStage)
-       (llvmToolsDeps prevStage)
-       (sdkPackages prevStage)
-       (sdkDarwinPackages prevStage)
-@@ -739,7 +737,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-     ];
+         outputs = outputs';
  
-     assert allDeps isBuiltByNixpkgsCompiler [
--      (llvmLibrariesDeps prevStage)
-       (llvmLibrariesPackages prevStage)
-     ];
+-        buildBuildOutputs = map (drv: getDev drv.__spliced.buildBuild or drv) (
+-          checkDependencyList "depsBuildBuild" depsBuildBuild
+-        );
+-        buildHostOutputs = map (drv: getDev drv.__spliced.buildHost or drv) (
+-          checkDependencyList "nativeBuildInputs" nativeBuildInputs'
+-        );
+-        buildTargetOutputs = map (drv: getDev drv.__spliced.buildTarget or drv) (
+-          checkDependencyList "depsBuildTarget" depsBuildTarget
+-        );
+-        hostHostOutputs = map (drv: getDev drv.__spliced.hostHost or drv) (
+-          checkDependencyList "depsHostHost" depsHostHost
+-        );
+-        hostTargetOutputs = map (drv: getDev drv.__spliced.hostTarget or drv) (
+-          checkDependencyList "buildInputs" buildInputs'
+-        );
+-        targetTargetOutputs = map (drv: getDev drv.__spliced.targetTarget or drv) (
+-          checkDependencyList "depsTargetTarget" depsTargetTarget
+-        );
++        buildBuildOutputs =
++          if depsBuildBuild == [ ] then
++            [ ]
++          else
++            map (drv: getDev drv.__spliced.buildBuild or drv) (
++              checkDependencyList "depsBuildBuild" depsBuildBuild
++            );
++        buildHostOutputs =
++          if nativeBuildInputs' == [ ] then
++            [ ]
++          else
++            map (drv: getDev drv.__spliced.buildHost or drv) (
++              checkDependencyList "nativeBuildInputs" nativeBuildInputs'
++            );
++        buildTargetOutputs =
++          if depsBuildTarget == [ ] then
++            [ ]
++          else
++            map (drv: getDev drv.__spliced.buildTarget or drv) (
++              checkDependencyList "depsBuildTarget" depsBuildTarget
++            );
++        hostHostOutputs =
++          if depsHostHost == [ ] then
++            [ ]
++          else
++            map (drv: getDev drv.__spliced.hostHost or drv) (checkDependencyList "depsHostHost" depsHostHost);
++        hostTargetOutputs =
++          if buildInputs' == [ ] then
++            [ ]
++          else
++            map (drv: getDev drv.__spliced.hostTarget or drv) (checkDependencyList "buildInputs" buildInputs');
++        targetTargetOutputs =
++          if depsTargetTarget == [ ] then
++            [ ]
++          else
++            map (drv: getDev drv.__spliced.targetTarget or drv) (
++              checkDependencyList "depsTargetTarget" depsTargetTarget
++            );
+         allDependencies = concatLists [
+           buildBuildOutputs
+           buildHostOutputs
+@@ -495,24 +515,48 @@ let
+           targetTargetOutputs
+         ];
  
-@@ -757,7 +754,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-           (stage1Packages prevStage)
-           (disallowedPackages prevStage)
-           (bintoolsPackages prevStage)
--          (llvmLibrariesDeps prevStage)
-           (llvmToolsDeps prevStage)
-           {
-             inherit (prevStage) ccWrapperStdenv;
-@@ -818,7 +814,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-     ];
- 
-     assert allDeps isBuiltByNixpkgsCompiler [
--      (llvmLibrariesDeps prevStage)
-       (llvmLibrariesPackages prevStage)
-       (sdkPackages prevStage)
-       (sdkDarwinPackages prevStage)
-@@ -837,7 +832,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-         mergeDisjointAttrs [
-           (stage1Packages prevStage)
-           (disallowedPackages prevStage)
--          (llvmLibrariesDeps prevStage)
-           (sdkPackages prevStage)
-           {
-             inherit (prevStage) ccWrapperStdenv;
-@@ -894,7 +888,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
- 
-     assert allDeps isBuiltByNixpkgsCompiler [
-       (bintoolsPackages prevStage)
--      (llvmLibrariesDeps prevStage)
-       (llvmLibrariesPackages prevStage)
-       (llvmToolsDeps prevStage)
-       (llvmToolsPackages prevStage)
-@@ -915,7 +908,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-         mergeDisjointAttrs [
-           (bintoolsPackages prevStage)
-           (disallowedPackages prevStage)
--          (llvmLibrariesDeps prevStage)
-           (llvmToolsDeps prevStage)
-           (sdkPackages prevStage)
-           (sdkPackagesNoCC prevStage)
-@@ -965,7 +957,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-       (lib.filterAttrs (_: pkg: lib.getName pkg != "pkg-config-wrapper") (stage1Packages prevStage)) # pkg-config is a wrapper
-       (bintoolsPackages prevStage)
-       (darwinPackages prevStage)
--      (llvmLibrariesDeps prevStage)
-       (llvmLibrariesPackages prevStage)
-       (llvmToolsDeps prevStage)
-       (llvmToolsPackages prevStage)
-@@ -1099,7 +1090,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-         overrides =
-           self: super:
-           mergeDisjointAttrs [
--            (llvmLibrariesDeps prevStage)
-             (llvmToolsDeps prevStage)
-             (sdkPackages prevStage)
-             (sdkPackagesNoCC prevStage)
+-        propagatedBuildBuildOutputs = map (drv: getDev drv.__spliced.buildBuild or drv) (
+-          checkDependencyList "depsBuildBuildPropagated" depsBuildBuildPropagated
+-        );
+-        propagatedBuildHostOutputs = map (drv: getDev drv.__spliced.buildHost or drv) (
+-          checkDependencyList "propagatedNativeBuildInputs" propagatedNativeBuildInputs
+-        );
+-        propagatedBuildTargetOutputs = map (drv: getDev drv.__spliced.buildTarget or drv) (
+-          checkDependencyList "depsBuildTargetPropagated" depsBuildTargetPropagated
+-        );
+-        propagatedHostHostOutputs = map (drv: getDev drv.__spliced.hostHost or drv) (
+-          checkDependencyList "depsHostHostPropagated" depsHostHostPropagated
+-        );
+-        propagatedHostTargetOutputs = map (drv: getDev drv.__spliced.hostTarget or drv) (
+-          checkDependencyList "propagatedBuildInputs" propagatedBuildInputs
+-        );
+-        propagatedTargetTargetOutputs = map (drv: getDev drv.__spliced.targetTarget or drv) (
+-          checkDependencyList "depsTargetTargetPropagated" depsTargetTargetPropagated
+-        );
++        propagatedBuildBuildOutputs =
++          if depsBuildBuildPropagated == [ ] then
++            [ ]
++          else
++            map (drv: getDev drv.__spliced.buildBuild or drv) (
++              checkDependencyList "depsBuildBuildPropagated" depsBuildBuildPropagated
++            );
++        propagatedBuildHostOutputs =
++          if propagatedNativeBuildInputs == [ ] then
++            [ ]
++          else
++            map (drv: getDev drv.__spliced.buildHost or drv) (
++              checkDependencyList "propagatedNativeBuildInputs" propagatedNativeBuildInputs
++            );
++        propagatedBuildTargetOutputs =
++          if depsBuildTargetPropagated == [ ] then
++            [ ]
++          else
++            map (drv: getDev drv.__spliced.buildTarget or drv) (
++              checkDependencyList "depsBuildTargetPropagated" depsBuildTargetPropagated
++            );
++        propagatedHostHostOutputs =
++          if depsHostHostPropagated == [ ] then
++            [ ]
++          else
++            map (drv: getDev drv.__spliced.hostHost or drv) (
++              checkDependencyList "depsHostHostPropagated" depsHostHostPropagated
++            );
++        propagatedHostTargetOutputs =
++          if propagatedBuildInputs == [ ] then
++            [ ]
++          else
++            map (drv: getDev drv.__spliced.hostTarget or drv) (
++              checkDependencyList "propagatedBuildInputs" propagatedBuildInputs
++            );
++        propagatedTargetTargetOutputs =
++          if depsTargetTargetPropagated == [ ] then
++            [ ]
++          else
++            map (drv: getDev drv.__spliced.targetTarget or drv) (
++              checkDependencyList "depsTargetTargetPropagated" depsTargetTargetPropagated
++            );
+         allPropagatedDependencies = concatLists [
+           propagatedBuildBuildOutputs
+           propagatedBuildHostOutputs
