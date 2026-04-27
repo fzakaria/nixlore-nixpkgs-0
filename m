@@ -1,44 +1,44 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: fix incorrect changelogs
-Date: Mon, 27 Apr 2026 19:00:10 +0000
-Message-ID: <514132.c4329679005@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 19:00:19 +0000
+Message-ID: <514132.c4329679835@nixpkgs.nixlore.dev>
 In-Reply-To: <514132@nixpkgs.nixlore.dev>
 References: <514132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329679005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329679835
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] `python313Packages.camelot`, `python314Packages.camelot` @2gn
-- [ ] `python313Packages.cashaddress`, `python314Packages.cashaddress` @fabaff
-- [x] `python313Packages.censys`, `python314Packages.censys` #512551
-- [ ] `python313Packages.cloudscraper`, `python314Packages.cloudscraper` @kini
-- [ ] `python313Packages.colcon-test-result`, `python314Packages.colcon-test-result` @Guelakais
-- [ ] `python313Packages.colormath`, `python314Packages.colormath` @JonathanReeve
-- [ ] `python313Packages.compreffor`, `python314Packages.compreffor`
-- [ ] `python313Packages.confection`, `python314Packages.confection` @fabaff
-- [x] `python313Packages.container-inspector`, `python314Packages.container-inspector` #512551
-- [x] `python313Packages.crate`, `python314Packages.crate` #514355
-- [ ] `python313Packages.cssselect`, `python314Packages.cssselect`
-- [ ] `python313Packages.cuda-bindings`, `python314Packages.cuda-bindings` @GaetanLepage #529296
-- [x] `python313Packages.curio`, `python314Packages.curio` #514812
-- [x] `python313Packages.cwl-upgrader`, `python314Packages.cwl-upgrader` #512551
-- [x] `python313Packages.cwl-utils`, `python314Packages.cwl-utils` #512551
-- [ ] `python313Packages.cyclonedds-python`, `python314Packages.cyclonedds-python` @okvik
-- [ ] `python313Packages.cymem`, `python314Packages.cymem` @NickCao
-- [ ] `python313Packages.datasalad`, `python314Packages.datasalad` @gador
-- [x] #514198
-- [ ] `python313Packages.dbt-bigquery`, `python314Packages.dbt-bigquery`
-- [ ] `python313Packages.dbt-redshift`, `python314Packages.dbt-redshift`
-- [ ] `python313Packages.demoji`, `python314Packages.demoji` @fabaff
-- [ ] `python313Packages.dict2xml`, `python314Packages.dict2xml` @JohnAZoidberg
-- [ ] `python313Packages.diffsync`, `python314Packages.diffsync` @clerie
-- [ ] `python313Packages.diofant`, `python314Packages.diofant` @suhr
-- [ ] `python313Packages.dirsearch`, `python314Packages.dirsearch` #515003
-- [ ] `python313Packages.dissect-cramfs`, `python314Packages.dissect-cramfs` @fabaff
-- [ ] `python313Packages.django-filingcabinet`, `python314Packages.django-filingcabinet` @onny
-- [x] `python313Packages.django-ical`, `python314Packages.django-ical` #514382
-- [x] `python313Packages.django-modeltranslation`, `python314Packages.django-modeltranslation` #512551
+- [ ] `python313Packages.django-oauth-toolkit`, `python314Packages.django-oauth-toolkit` @mmai
+- [ ] `python313Packages.django-pgpubsub`, `python314Packages.django-pgpubsub` @RaitoBezarius
+- [ ] `python313Packages.django-rest-registration`, `python314Packages.django-rest-registration` #519509
+- [x] `python313Packages.django-vtasks`, `python314Packages.django-vtasks` @Defelo @felbinger
+- [x] `python313Packages.dotwiz`, `python314Packages.dotwiz` #512551
+- [ ] `python313Packages.dploot`, `python314Packages.dploot` @vncsb
+- [ ] `python313Packages.dsmr-parser`, `python314Packages.dsmr-parser` @fabaff
+- [x] `python313Packages.dulwich`, `python314Packages.dulwich` #514200
+- [ ] `python313Packages.e3-testsuite`, `python314Packages.e3-testsuite` @heijligen
+- [x] `python313Packages.emoji-country-flag`, `python314Packages.emoji-country-flag` #512551
+- [ ] `python313Packages.enocean-async`, `python314Packages.enocean-async` #514588
+- [ ] `python313Packages.enterpriseattack`, `python314Packages.enterpriseattack` @fabaff
+- [x] `python313Packages.epicstore-api`, `python314Packages.epicstore-api` #514590
+- [ ] `python313Packages.favicon`, `python314Packages.favicon`
+- [ ] `python313Packages.feedparser`, `python314Packages.feedparser`
+- [ ] `python313Packages.flask-login`, `python314Packages.flask-login`
+- [ ] `python313Packages.flask-mongoengine`, `python314Packages.flask-mongoengine`
+- [ ] `python313Packages.flask-session2`, `python314Packages.flask-session2` @ethancedwards8
+- [x] `python313Packages.freebox-api`, `python314Packages.freebox-api` #512551
+- [ ] `python313Packages.freenub`, `python314Packages.freenub` @fabaff
+- [ ] `python313Packages.garth`, `python314Packages.garth` @fabaff
+- [ ] `python313Packages.gehomesdk`, `python314Packages.gehomesdk` @fabaff
+- [ ] `python313Packages.google-cloud-appengine-logging`, `python314Packages.google-cloud-appengine-logging` @fabaff
+- [x] `python313Packages.google-cloud-asset`, `python314Packages.google-cloud-asset` @sarahec
+- [ ] `python313Packages.google-cloud-bigquery-storage`, `python314Packages.google-cloud-bigquery-storage`
+- [ ] `python313Packages.google-cloud-datacatalog`, `python314Packages.google-cloud-datacatalog` #514537
+- [ ] `python313Packages.google-cloud-datastore`, `python314Packages.google-cloud-datastore`
+- [ ] `python313Packages.google-cloud-dns`, `python314Packages.google-cloud-dns`
+- [ ] `python313Packages.google-cloud-firestore`, `python314Packages.google-cloud-firestore` #514551
+- [x] `python313Packages.googleapis-common-protos`, `python314Packages.googleapis-common-protos` #514803
