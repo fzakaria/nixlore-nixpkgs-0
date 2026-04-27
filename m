@@ -1,15 +1,24 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: fix incorrect changelogs
-Date: Mon, 27 Apr 2026 23:44:20 +0000
-Message-ID: <514132.c4331283910@nixpkgs.nixlore.dev>
-In-Reply-To: <514132@nixpkgs.nixlore.dev>
-References: <514132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mattermost-desktop: 6.1.1 -> 6.1.2
+Date: Mon, 27 Apr 2026 23:51:08 +0000
+Message-ID: <514253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4331283910
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514253
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Known issue for Plexamp FYI. The update script is naive and I'm not good enough at bash to fix it. (I didn't write it)
+Bot-based backport to `release-25.11`, triggered by a label in #512646.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514253
+base-commit: 814c725e4700a038a586f2b2500a7accb2c81fee
