@@ -1,26 +1,42 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: 23.0.0-unstable-2026-04-19 -> 23.0.0-unstable-2026-05-03
+Subject: [PATCH 013/100] python3Packages.stackprinter: 0.2.12 -> 0.2.13
 Date: Mon, 27 Apr 2026 09:53:08 +0000
-Message-ID: <513861.rc3146374190@nixpkgs.nixlore.dev>
-In-Reply-To: <513861.patch.0dc14b72b399@nixpkgs.nixlore.dev>
-References: <513861@nixpkgs.nixlore.dev> <513861.patch.0dc14b72b399@nixpkgs.nixlore.dev>
+Message-ID: <513966.patch.da8deebda9b6@nixpkgs.nixlore.dev>
+In-Reply-To: <513966@nixpkgs.nixlore.dev>
+References: <513966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513861#discussion_r3146374190
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/da8deebda9b6e07613c3f1c01762d1022c7148a4
+X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-> @@ -28,9 +28,9 @@ let
->      "21.1.8".officialRelease.sha256 = "sha256-pgd8g9Yfvp7abjCCKSmIn1smAROjqtfZaJkaUkBSKW0=";
->      "22.1.2".officialRelease.sha256 = "sha256-z6YcxgDd3F3JwfU5Y/wMw5MK+ZPISI3KLwHwUaraTuw=";
->      "23.0.0-git".gitRelease = {
-> -      rev = "1b2ccf9c6c79d6e57ba6f0a4cf8a3bd1075edebb";
-> -      rev-version = "23.0.0-unstable-2026-04-19";
-> -      sha256 = "sha256-GLGH/FIwyEf48tRcEAnbs7SZceOexYbZH8hHA34hPIE=";
-> +      rev = "09306f776fc04272e3ef8a5fdb09b06a84713ffd";
-> +      rev-version = "23.0.0-unstable-2026-04-2626";
+https://github.com/cknd/stackprinter/releases/tag/0.2.13
+Diff: https://github.com/cknd/stackprinter/compare/0.2.12...0.2.13
+(cherry picked from commit 64c5a3f73123758907915166a0609975a459eb99)
+---
+ pkgs/development/python-modules/stackprinter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-that doesn't look right
+diff --git a/pkgs/development/python-modules/stackprinter/default.nix b/pkgs/development/python-modules/stackprinter/default.nix
+index 189cc0ab2641..f4a34a60b3fb 100644
+--- a/pkgs/development/python-modules/stackprinter/default.nix
++++ b/pkgs/development/python-modules/stackprinter/default.nix
+@@ -10,14 +10,14 @@
+ }:
+ buildPythonPackage rec {
+   pname = "stackprinter";
+-  version = "0.2.12";
++  version = "0.2.13";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cknd";
+     repo = "stackprinter";
+     tag = version;
+-    hash = "sha256-Offow68i2Nh65sh5ZowlSdV1SKF2RIfwlRv4z1bCu+k=";
++    hash = "sha256-R6s1YBbb52oK1zIQtRR80W+6Ca/gATtC6S3rUEC4Mes=";
+   };
+ 
+   build-system = [
