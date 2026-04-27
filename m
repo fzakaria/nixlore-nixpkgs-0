@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.actron-neo-api: 0.5.4 -> 0.5.5
-Date: Mon, 27 Apr 2026 16:12:05 +0000
-Message-ID: <514033.c4328572726@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 16:12:08 +0000
+Message-ID: <514033.c4328573034@nixpkgs.nixlore.dev>
 In-Reply-To: <514033@nixpkgs.nixlore.dev>
 References: <514033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514033#issuecomment-4328572726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514033#issuecomment-4328573034
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
