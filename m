@@ -1,32 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_testing: 7.0-rc7 -> 7.1-rc1
-Date: Mon, 27 Apr 2026 15:03:30 +0000
-Message-ID: <514062.patch.103e650eac46@nixpkgs.nixlore.dev>
-In-Reply-To: <514062@nixpkgs.nixlore.dev>
-References: <514062@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vcmi
+Date: Mon, 27 Apr 2026 15:04:15 +0000
+Message-ID: <514061.c4328070655@nixpkgs.nixlore.dev>
+In-Reply-To: <514061@nixpkgs.nixlore.dev>
+References: <514061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514062/commits/103e650eac4600aec7d98728741f85c79a33e461
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514061#issuecomment-4328070655
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 9b6e64e0d713..40fcca2e4067 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "7.0-rc7",
--        "hash": "sha256:0d4199hy9z3md6ia1p2awy89y2fqpwvgadn0j850f4xckz2hqdgf",
-+        "version": "7.1-rc1",
-+        "hash": "sha256:030ip35npihl5az979w2cqymj5hl8h9na2930fa4ar4zkny83jzk",
-         "lts": false
-     },
-     "6.1": {
+Could be a GCC bug or something Qt MOC generation related. Not a gcc14->gcc15 regression, though.
