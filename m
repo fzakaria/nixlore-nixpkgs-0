@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fitbit-web-api: 2.13.5 -> 2.15.0
-Date: Mon, 27 Apr 2026 06:56:15 +0000
-Message-ID: <513880.merged.1777272975@nixpkgs.nixlore.dev>
-In-Reply-To: <513880@nixpkgs.nixlore.dev>
-References: <513880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nh: allow independent nh clean service
+Date: Mon, 27 Apr 2026 07:00:06 +0000
+Message-ID: <513757.r4178756778@nixpkgs.nixlore.dev>
+In-Reply-To: <513757@nixpkgs.nixlore.dev>
+References: <513757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513880
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513757#pullrequestreview-4178756778
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97dc827e46baa534dcf209e9fe1ecb0fce8d85ec.
+Approved.
+
+Reviewed-by: faukah <faukah@users.noreply.github.com>
