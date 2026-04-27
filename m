@@ -1,22 +1,15 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] orca-slicer: add nanum font dependency
-Date: Mon, 27 Apr 2026 02:14:52 +0000
-Message-ID: <500649.rc3144606045@nixpkgs.nixlore.dev>
-In-Reply-To: <500649.rc3144416705@nixpkgs.nixlore.dev>
-References: <500649@nixpkgs.nixlore.dev> <500649.rc3144416705@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 02:20:39 +0000
+Message-ID: <500649.merged.1777256439@nixpkgs.nixlore.dev>
+In-Reply-To: <500649@nixpkgs.nixlore.dev>
+References: <500649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500649#discussion_r3144606045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500649
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
-> @@ -218,6 +226,7 @@ stdenv.mkDerivation (finalAttrs: {
->          ]
->        }"
->        --set WEBKIT_DISABLE_COMPOSITING_MODE 1
-> +      --set FONTCONFIG_FILE "${fontsConf}"
-
-I checked and it still discovers fonts just fine!
+Merged into master as 22d7cb34825f1e9e9614d6f1f1e416e848635e4b.
