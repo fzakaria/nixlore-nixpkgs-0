@@ -1,51 +1,69 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.serialx: 1.2.3 -> 1.5.0
-Date: Mon, 27 Apr 2026 01:49:27 +0000
-Message-ID: <513843.patch.720e6f005771@nixpkgs.nixlore.dev>
-In-Reply-To: <513843@nixpkgs.nixlore.dev>
-References: <513843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {log4shib,opensaml-cpp,shibboleth-sp,xml-security-c,xml-tooling-c}: migrate source to codeberg, adopt, fix build failure
+Date: Mon, 27 Apr 2026 01:53:48 +0000
+Message-ID: <513836.c4323688392@nixpkgs.nixlore.dev>
+In-Reply-To: <513836@nixpkgs.nixlore.dev>
+References: <513836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513843/commits/720e6f005771ef174fba3b43d4902b1e5b1cab85
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513836#issuecomment-4323688392
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/puddly/serialx/compare/v1.2.3...v1.5.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/puddly/serialx/releases/tag/v1.5.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 513836`
+Commit: [`caab3601a0268125487fb5d7571476e64d476a74`](https://github.com/NixOS/nixpkgs/commit/caab3601a0268125487fb5d7571476e64d476a74) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/caab3601a0268125487fb5d7571476e64d476a74..pull/513836/head))
+Merge: [`992e505279833be55e6de7f6581ccc1e25e1cf07`](https://github.com/NixOS/nixpkgs/commit/992e505279833be55e6de7f6581ccc1e25e1cf07)
+
+Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/24972324236
+
 ---
- pkgs/development/python-modules/serialx/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/serialx/default.nix b/pkgs/development/python-modules/serialx/default.nix
-index f06d9064ab79..dc05c2455149 100644
---- a/pkgs/development/python-modules/serialx/default.nix
-+++ b/pkgs/development/python-modules/serialx/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "serialx";
--  version = "1.2.3";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "puddly";
-     repo = "serialx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FroHqWuNGna5FxP4PXZzhADaNNRQnVjG9S5JJq4CVkQ=";
-+    hash = "sha256-ttKnjpF3SYo2QIKMuPU2EuTTp/Hq0s+4gvNdXdNApbs=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-@@ -62,6 +62,8 @@ buildPythonPackage (finalAttrs: {
-   disabledTests = [
-     # tries to access /sys/class/tty in sandbox
-     "test_compat_tools_module"
-+    # connects to 192.0.2.1
-+    "test_async_socket_connect_timeout"
-   ];
- 
-   meta = {
+  :white_check_mark: 6 packages built:
+
+- autenticacao-gov-pt-bin
+- log4shib
+- opensaml-cpp
+- shibboleth-sp
+- xml-security-c
+- xml-tooling-c
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- autenticacao-gov-pt-bin
+- log4shib
+- opensaml-cpp
+- shibboleth-sp
+- xml-security-c
+- xml-tooling-c
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- log4shib
+- opensaml-cpp
+- shibboleth-sp
+- xml-security-c
+- xml-tooling-c
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- log4shib
+- opensaml-cpp
+- shibboleth-sp
+- xml-security-c
+- xml-tooling-c
