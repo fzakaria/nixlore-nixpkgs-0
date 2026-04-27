@@ -1,31 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.actron-neo-api: 0.5.4 -> 0.5.5
-Date: Mon, 27 Apr 2026 16:12:08 +0000
-Message-ID: <514033.c4328573034@nixpkgs.nixlore.dev>
-In-Reply-To: <514033@nixpkgs.nixlore.dev>
-References: <514033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hurl: 7.1.0 -> 8.0.1
+Date: Mon, 27 Apr 2026 16:19:41 +0000
+Message-ID: <513991.rc3148729077@nixpkgs.nixlore.dev>
+In-Reply-To: <513991.rc3148356482@nixpkgs.nixlore.dev>
+References: <513991@nixpkgs.nixlore.dev> <513991.rc3148356482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514033#issuecomment-4328573034
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513991#discussion_r3148729077
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+> @@ -107,6 +107,8 @@
+>  
+>  - `nodePackages.coc-go` and `nodePackages.coc-tsserver`, along with their vim plugins, have been removed from nixpkgs due to being unmaintained.
+>  
+> +- `hurl` has been updated to `8.0.0` which has some breaking changes. See [upstream changelog](https://github.com/Orange-OpenSource/hurl/releases/tag/8.0.0) for details.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+<del>gonna do once it gets created.<del/>
 
-Command: `nixpkgs-review pr 514033`
-Commit: `b20841087b9e0c6fc67ac791ccc4a5a9c2b24d7d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.actron-neo-api
-- python313Packages.actron-neo-api.dist
-- python314Packages.actron-neo-api
-- python314Packages.actron-neo-api.dist
-- tests.home-assistant-components.actron_air
+i have updated the release-notes and undrafted this too verify it compiles fine. still gotta wait until the next branch-off.
