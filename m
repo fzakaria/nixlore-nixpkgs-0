@@ -1,22 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmix: ensure build info pointing to dev outputs is removed
-Date: Mon, 27 Apr 2026 13:12:10 +0000
-Message-ID: <512074.c4327241133@nixpkgs.nixlore.dev>
-In-Reply-To: <512074@nixpkgs.nixlore.dev>
-References: <512074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: build zig module
+Date: Mon, 27 Apr 2026 13:16:16 +0000
+Message-ID: <512390.rc3147549877@nixpkgs.nixlore.dev>
+In-Reply-To: <512390.rc3143619152@nixpkgs.nixlore.dev>
+References: <512390@nixpkgs.nixlore.dev> <512390.rc3143619152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512074#issuecomment-4327241133
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512390#discussion_r3147549877
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @markuskowa diff looks great to me, and tests have all succeeded besides `nixosTests.slurm` on `aarch64-linux`:
-> 
-> https://logs.ofborg.org/?key=nixos/nixpkgs.512074&attempt_id=6659e367-d0f3-444d-8ece-38d61dfac435
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  libExt = stdenv.hostPlatform.extensions.sharedLibrary;
+> +in
+> +melpaBuild {
+> +  inherit src pname version;
+> +
+> +  postInstall = ''
+> +    output=$(echo $out/share/emacs/site-lisp/elpa/ghostel-*)
+> +    install -T ${module}/lib/libghostel-module${libExt} $output/ghostel-module${libExt}
 
-
-I am not sure what causes the test failure on `aarch64-linux` (it does not look like pmix is causing it).
-
-I rebased the branch onto a newer master to see what happens.
+In the build.zig, that is a copy step manually, which is defined by author. It isn't a standard install method. The zig hook will follow `b.installArtifact`, which should be generated same as the nix.
