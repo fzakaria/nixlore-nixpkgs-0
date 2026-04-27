@@ -1,27 +1,34 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dumpyara: init at 1.1.0
-Date: Mon, 27 Apr 2026 04:23:41 +0000
-Message-ID: <443108.rc3144855885@nixpkgs.nixlore.dev>
-In-Reply-To: <443108.rc3144592954@nixpkgs.nixlore.dev>
-References: <443108@nixpkgs.nixlore.dev> <443108.rc3144592954@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 04:43:10 +0000
+Message-ID: <443108.c4324178251@nixpkgs.nixlore.dev>
+In-Reply-To: <443108@nixpkgs.nixlore.dev>
+References: <443108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443108#discussion_r3144855885
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443108#issuecomment-4324178251
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/du/dumpyara/package.nix b/pkgs/by-name/du/dumpyara/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    lz4
-> +    protobuf5
-> +    py7zr
-> +    sebaubuntu-libs
-> +    zstandard
-> +  ];
-> +
-> +  makeWrapperArgs = [
+## `nixpkgs-review` result
 
-Looks like I didn't test the package properly after enabling __structuredAttrs. Should be fixed now :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 443108`
+Commit: `2da27b8c58f189e1249902f0182e4a1cc333c94b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- dumpyara
+- dumpyara.dist
+- python313Packages.sebaubuntu-libs
+- python313Packages.sebaubuntu-libs.dist
+- python314Packages.sebaubuntu-libs
+- python314Packages.sebaubuntu-libs.dist
+
+LGTM now.
