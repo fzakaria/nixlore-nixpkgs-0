@@ -1,19 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dunst: fix config format
-Date: Mon, 27 Apr 2026 15:59:29 +0000
-Message-ID: <513983.r4182383881@nixpkgs.nixlore.dev>
-In-Reply-To: <513983@nixpkgs.nixlore.dev>
-References: <513983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.1.66 -> 0.1.68
+Date: Mon, 27 Apr 2026 16:01:03 +0000
+Message-ID: <513993.merged.1777305663@nixpkgs.nixlore.dev>
+In-Reply-To: <513993@nixpkgs.nixlore.dev>
+References: <513993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513983#pullrequestreview-4182383881
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513993
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-yup, i'll close mine in favour of this
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Merged into master as 5afde07c9685fa9c4f8cb3a2b9a4e14e0806b933.
