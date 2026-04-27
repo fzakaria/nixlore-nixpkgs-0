@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyads: restrict update script to stable versions
-Date: Mon, 27 Apr 2026 05:22:16 +0000
-Message-ID: <511978.c4324380056@nixpkgs.nixlore.dev>
-In-Reply-To: <511978@nixpkgs.nixlore.dev>
-References: <511978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_latest: 25.9.0 -> 26.0.0-rc.1
+Date: Mon, 27 Apr 2026 07:56:20 +0000
+Message-ID: <511783.merged.1777276580@nixpkgs.nixlore.dev>
+In-Reply-To: <511783@nixpkgs.nixlore.dev>
+References: <511783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511978#issuecomment-4324380056
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511783
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2976
+Merged into staging as 71d49971f9bf17919eecb1620de4bc20837c52dd.
