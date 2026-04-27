@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.15.4 -> 1.16.0
-Date: Mon, 27 Apr 2026 21:57:22 +0000
-Message-ID: <514004.c4330705520@nixpkgs.nixlore.dev>
-In-Reply-To: <514004@nixpkgs.nixlore.dev>
-References: <514004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu: Add Canokey and Ceph support by default in the full QEMU package
+Date: Mon, 27 Apr 2026 21:59:11 +0000
+Message-ID: <514045.c4330713491@nixpkgs.nixlore.dev>
+In-Reply-To: <514045@nixpkgs.nixlore.dev>
+References: <514045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514004#issuecomment-4330705520
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514045#issuecomment-4330713491
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #514221
+That's an interesting analysis from @philiptaron but I truly wonder what is the threat model here. U2F emulation more than often really occur in testing and development scenarios.
+
+I doubt people would do production workloads like this.
