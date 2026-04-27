@@ -1,55 +1,54 @@
 From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: 2.20.14 -> 2.20.15
-Date: Mon, 27 Apr 2026 11:58:23 +0000
-Message-ID: <513981.c4326759899@nixpkgs.nixlore.dev>
-In-Reply-To: <513981@nixpkgs.nixlore.dev>
-References: <513981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hurl: 7.1.0 -> 8.0.1
+Date: Mon, 27 Apr 2026 11:59:03 +0000
+Message-ID: <513991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513981#issuecomment-4326759899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513991
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/Orange-OpenSource/hurl/compare/7.1.0...8.0.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelogs: 
+- https://github.com/Orange-OpenSource/hurl/releases/tag/8.0.0
+- https://github.com/Orange-OpenSource/hurl/releases/tag/8.0.1
 
-Command: `nixpkgs-review pr 513981`
-Commit: [`c53d001015d9964bf4db8e79e494e8655a5e566b`](https://github.com/NixOS/nixpkgs/commit/c53d001015d9964bf4db8e79e494e8655a5e566b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c53d001015d9964bf4db8e79e494e8655a5e566b..pull/513981/head))
-Merge: [`3d753d86e03c5cfaa1c568a96abb0fecaee34440`](https://github.com/NixOS/nixpkgs/commit/3d753d86e03c5cfaa1c568a96abb0fecaee34440)
+Closes: #513908
 
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/24992112210
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [X] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- paperless-ngx
-- paperless-ngx.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- paperless-ngx
-- paperless-ngx.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- paperless-ngx
-- paperless-ngx.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- paperless-ngx
-- paperless-ngx.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/513991
+base-commit: 554b454a251e5b822d0d75f651b0962802423749
