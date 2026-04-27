@@ -1,55 +1,43 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "Cathal Mullan" <contact@cathal.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harper: build harper-cli
-Date: Mon, 27 Apr 2026 15:17:06 +0000
-Message-ID: <514065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harper: build harper-cli
+Date: Mon, 27 Apr 2026 15:17:07 +0000
+Message-ID: <514065.patch.2e6136f3d356@nixpkgs.nixlore.dev>
+In-Reply-To: <514065@nixpkgs.nixlore.dev>
+References: <514065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514065/commits/2e6136f3d3564608d3332d709ea996bc938b4ed4
 X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds the CLI alongside the existing LSP.
-
-One thing to note is the version doesn't match:
-```shell
-> ./result/bin/harper-cli --version
-harper-cli 0.1.0
-```
-But that's an upstream issue.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514065
-base-commit: b22149fecc071b2f2229f8870ff467fc7f480798
+ pkgs/by-name/ha/harper/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ha/harper/package.nix b/pkgs/by-name/ha/harper/package.nix
+index 61e1a5c3ca60..a29356e421e8 100644
+--- a/pkgs/by-name/ha/harper/package.nix
++++ b/pkgs/by-name/ha/harper/package.nix
+@@ -17,10 +17,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-9AA2uln9cnMzFvPbxiD05sfdAZKO7xzoJSfQbeRNE9Y=";
+   };
+ 
+-  buildAndTestSubdir = "harper-ls";
+-
+   cargoHash = "sha256-P90qKrV4YK1ATwclbJ8wX+rcCdE1QetNNL96/IXeIMA=";
+ 
++  cargoBuildFlags = [
++    "--package=harper-cli"
++    "--package=harper-ls"
++  ];
++
++  cargoTestFlags = [
++    "--package=harper-cli"
++    "--package=harper-ls"
++  ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+   nativeInstallCheckInputs = [
