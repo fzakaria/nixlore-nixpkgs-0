@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.uv-build: 0.10.0 -> 0.11.8
-Date: Mon, 27 Apr 2026 14:49:49 +0000
-Message-ID: <514058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.uv-build: 0.10.0 -> 0.11.8
+Date: Mon, 27 Apr 2026 14:49:50 +0000
+Message-ID: <514058.patch.a981ca525f7b@nixpkgs.nixlore.dev>
+In-Reply-To: <514058@nixpkgs.nixlore.dev>
+References: <514058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514058/commits/a981ca525f7b7ac6a79e1c0501c8d2455aa9b9a6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,49 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/astral-sh/uv/compare/0.10.0...0.11.8
 
 Changelog: https://github.com/astral-sh/uv/blob/0.11.8/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514058
-base-commit: 156ab5ede7643be92c93072b3d50d7df62324a5c
+ pkgs/development/python-modules/uv-build/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uv-build/default.nix b/pkgs/development/python-modules/uv-build/default.nix
+index c37b17d316c7..bf45da4ab785 100644
+--- a/pkgs/development/python-modules/uv-build/default.nix
++++ b/pkgs/development/python-modules/uv-build/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "uv-build";
+-  version = "0.10.0";
++  version = "0.11.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "uv";
+     tag = finalAttrs.version;
+-    hash = "sha256-nD26zqKMK5LNkeYdqVYteeYL4mYaQQ/QlyjbMDDhLAY=";
++    hash = "sha256-wu9EA3z/qj29lfSj8wKE4p8XEAJQakQTg2AK8I/64us=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -26,7 +26,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-lEynVemQHCI7ZKD2+1n4K/AtEYRld2+aRLkDMSX8ejM=";
++    hash = "sha256-ygGRoZgD88Q2EkN0U4SDTwya96Ds3Pqy3Llj8cjGwnY=";
+   };
+ 
+   buildAndTestSubdir = "crates/uv-build";
+@@ -47,9 +47,10 @@ buildPythonPackage (finalAttrs: {
+   };
+ 
+   meta = {
++    changelog = "https://github.com/astral-sh/uv/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Minimal build backend for uv";
+     homepage = "https://docs.astral.sh/uv/reference/settings/#build-backend";
+-    inherit (pkgs.uv.meta) changelog license;
++    inherit (pkgs.uv.meta) license;
+     maintainers = with lib.maintainers; [ bengsparks ];
+   };
+ })
