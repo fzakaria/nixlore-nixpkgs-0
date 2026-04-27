@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost-desktop: add yayayayaka to maintainers
-Date: Mon, 27 Apr 2026 07:30:57 +0000
-Message-ID: <513008.c4325053326@nixpkgs.nixlore.dev>
-In-Reply-To: <513008@nixpkgs.nixlore.dev>
-References: <513008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runzip: fix Darwin build by setting `CFLAGS=-std=gnu17`
+Date: Mon, 27 Apr 2026 07:38:53 +0000
+Message-ID: <512937.merged.1777275533@nixpkgs.nixlore.dev>
+In-Reply-To: <512937@nixpkgs.nixlore.dev>
+References: <512937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513008#issuecomment-4325053326
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512937
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #513894
+Merged into master as 111e5111231ef3ecf052f311f0f8cb2e65d9ea93.
