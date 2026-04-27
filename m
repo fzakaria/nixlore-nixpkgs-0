@@ -1,17 +1,15 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbgpd: 6.8p0 -> 9.0 (+ refactorings)
-Date: Mon, 27 Apr 2026 08:54:37 +0000
-Message-ID: <509502.c4325557867@nixpkgs.nixlore.dev>
-In-Reply-To: <509502@nixpkgs.nixlore.dev>
-References: <509502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqmi: enable strictDeps
+Date: Mon, 27 Apr 2026 09:42:18 +0000
+Message-ID: <509396.c4325870761@nixpkgs.nixlore.dev>
+In-Reply-To: <509396@nixpkgs.nixlore.dev>
+References: <509396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509502#issuecomment-4325557867
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509396#issuecomment-4325870761
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, then it should be one imo. Each commit should be an atomic logical change, but they should work independently. Now we just wait for a committer to come along :)
-
-fixed
+Thanks! Should we use `bashNonInteractive` instead for fixing up the shebang? That's what I've used in similar PRs (didn't diff this one yet because I was looking for the feedback first).
