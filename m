@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skl2onnx: 1.19.1 -> 1.20.0
-Date: Mon, 27 Apr 2026 09:39:27 +0000
-Message-ID: <505944.merged.1777282767@nixpkgs.nixlore.dev>
-In-Reply-To: <505944@nixpkgs.nixlore.dev>
-References: <505944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-dftd3: 1.2.1 -> 1.3.2
+Date: Mon, 27 Apr 2026 18:39:08 +0000
+Message-ID: <506025.c4329552072@nixpkgs.nixlore.dev>
+In-Reply-To: <506025@nixpkgs.nixlore.dev>
+References: <506025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505944
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506025#issuecomment-4329552072
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfa1e6982e80e1b6a887a4e8d9f45dc9c98ede4d.
+The `python3Packages.simple-dftd3` does not look good. Does it need to be updated separately?
