@@ -1,46 +1,41 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.onnxscript: use pynvml instead of deprecated nvidia-ml-py
-Date: Mon, 27 Apr 2026 11:46:20 +0000
-Message-ID: <513986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.onnxscript: use pynvml instead of deprecated nvidia-ml-py
+Date: Mon, 27 Apr 2026 11:46:21 +0000
+Message-ID: <513986.patch.674601df48d1@nixpkgs.nixlore.dev>
+In-Reply-To: <513986@nixpkgs.nixlore.dev>
+References: <513986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513986/commits/674601df48d14b8608f2e64d0aa25aec2c403f65
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513986
-base-commit: 86b83eeaea5482b8a0b851c0b3f66aaf30e1b501
+ pkgs/development/python-modules/onnxscript/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/onnxscript/default.nix b/pkgs/development/python-modules/onnxscript/default.nix
+index 0cce49403530..a8e6baec1378 100644
+--- a/pkgs/development/python-modules/onnxscript/default.nix
++++ b/pkgs/development/python-modules/onnxscript/default.nix
+@@ -15,7 +15,8 @@
+   onnx-ir,
+   packaging,
+   typing-extensions,
+-  pynvml,
++  # cuda-only:
++  nvidia-ml-py,
+ 
+   # tests
+   onnxruntime,
+@@ -58,7 +59,7 @@ buildPythonPackage (finalAttrs: {
+     typing-extensions
+   ]
+   ++ lib.optionals cudaSupport [
+-    pynvml
++    nvidia-ml-py
+   ];
+ 
+   pythonImportsCheck = [ "onnxscript" ];
