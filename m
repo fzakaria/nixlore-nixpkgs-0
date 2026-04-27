@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-update: fix changelog
-Date: Mon, 27 Apr 2026 19:21:36 +0000
-Message-ID: <514141.c4329801907@nixpkgs.nixlore.dev>
-In-Reply-To: <514141@nixpkgs.nixlore.dev>
-References: <514141@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: fix incorrect changelogs
+Date: Mon, 27 Apr 2026 19:21:46 +0000
+Message-ID: <514132.c4329802750@nixpkgs.nixlore.dev>
+In-Reply-To: <514132@nixpkgs.nixlore.dev>
+References: <514132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514141#issuecomment-4329801907
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329802750
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/7d8e1b71-ceb3-432c-9a51-165a114c614c
+I can confirm that all `emacs*` targets listed here are false positives, since they already provide the aforementioned `meta` entries for both `homepage` and `changelog`.
 
-we have been pushing GitHub to the edge... :sweat_smile:
+Is it possible that there are more false positives?
