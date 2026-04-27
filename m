@@ -1,15 +1,15 @@
-From: "thislooksfun" <thislooksfun@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-rpi: warn to drop in the future
-Date: Sun, 26 Apr 2026 07:17:19 +0000
-Message-ID: <477665.c4321512690@nixpkgs.nixlore.dev>
-In-Reply-To: <477665@nixpkgs.nixlore.dev>
-References: <477665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-napalm-plugin: 0.3.3 -> 0.3.4
+Date: Mon, 27 Apr 2026 17:08:27 +0000
+Message-ID: <477678.c4328955454@nixpkgs.nixlore.dev>
+In-Reply-To: <477678@nixpkgs.nixlore.dev>
+References: <477678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477665#issuecomment-4321512690
-X-GitHub-Login: thislooksfun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477678#issuecomment-4328955454
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change [removed the rpi kernel build from Hydra](https://hydra.nixos.org/eval/1824175#tabs-removed), which means that now installing / updating NixOS on a Raspberry Pi takes _hours_ since it needs to compile the kernel from scratch, which is not a task pis are good at. Can this change please be reverted until and unless a properly cached replacement exists? Otherwise updating NixOS on an rpi will turn from a 10-minute task to an overnight "hope that pi isn't needed for anything critical, and you better point a fan at it so it doesn't melt" job, which effectively makes NixOS on rpi unusable.
+Done in ffe261d05a5b25ea19e1a3e3ae623c977e714916.
