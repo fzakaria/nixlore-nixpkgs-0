@@ -1,15 +1,19 @@
 From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] newsflash: 4.2.1 -> 5.0.0
-Date: Mon, 27 Apr 2026 10:29:49 +0000
-Message-ID: <513957.closed.1777285789@nixpkgs.nixlore.dev>
-In-Reply-To: <513957@nixpkgs.nixlore.dev>
-References: <513957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] resources: 1.9.0 -> 1.9.1
+Date: Mon, 27 Apr 2026 10:30:57 +0000
+Message-ID: <513961.r4180113165@nixpkgs.nixlore.dev>
+In-Reply-To: <513961@nixpkgs.nixlore.dev>
+References: <513961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513961#pullrequestreview-4180113165
 X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: michaelgrahamevans <michaelgrahamevans@users.noreply.github.com>
