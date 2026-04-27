@@ -1,57 +1,40 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "Ameer Taweel" <ameertaweel2002@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/filesystem: remove absolute path literals
-Date: Mon, 27 Apr 2026 22:05:43 +0000
-Message-ID: <514225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/filesystem: remove absolute path literals
+Date: Mon, 27 Apr 2026 22:05:44 +0000
+Message-ID: <514225.patch.c6e1981fa23b@nixpkgs.nixlore.dev>
+In-Reply-To: <514225@nixpkgs.nixlore.dev>
+References: <514225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514225/commits/c6e1981fa23b96e41b794260476427239150bb27
 X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Absolute path literals are not portable.
-Nix complains about the changed lines if the option `lint-absolute-path-literals` is set to `warn`.
-
-`lint-absolute-path-literals` Option Documentation:
-https://nix.dev/manual/nix/2.34/command-ref/conf-file.html#conf-lint-absolute-path-literals
-
-I'm making several PRs to Nixpkgs to resolve all instances of this issue.
-
-Relevant Discussion:
-[Remove All Absolute Path Literals From Nixpkgs](https://discourse.nixos.org/t/remove-all-absolute-path-literals-from-nixpkgs/77245/8)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514225
-base-commit: 7f44b96573fa4374bfb00eb77a8b83d43bca1b25
+ lib/filesystem.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+index 27f3ab1c5ce1..5e31e8e2311c 100644
+--- a/lib/filesystem.nix
++++ b/lib/filesystem.nix
+@@ -201,7 +201,7 @@ in
+         in
+         if builtins.length matches != 0 then
+           { inherit path matches; }
+-        else if path == /. then
++        else if toString path == "/" then
+           null
+         else
+           go (dirOf path);
+@@ -211,7 +211,7 @@ in
+           base = baseNameOf file;
+           type = (builtins.readDir parent).${base} or null;
+         in
+-        file == /. || type == "directory";
++        toString file == "/" || type == "directory";
+     in
+     go (if isDir then file else parent);
+ 
