@@ -1,45 +1,48 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poedit: 3.6.2 -> 3.9
-Date: Mon, 27 Apr 2026 15:25:35 +0000
-Message-ID: <514064.c4328245124@nixpkgs.nixlore.dev>
-In-Reply-To: <514064@nixpkgs.nixlore.dev>
-References: <514064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: clean up rebuild avoidance
+Date: Mon, 27 Apr 2026 15:27:25 +0000
+Message-ID: <514068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514064#issuecomment-4328245124
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514068
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Cleaning up after https://github.com/NixOS/nixpkgs/pull/504471.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 514064`
-Commit: [`7bab02cbb9300f112e14f6ac30149c7ecf75b480`](https://github.com/NixOS/nixpkgs/commit/7bab02cbb9300f112e14f6ac30149c7ecf75b480) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7bab02cbb9300f112e14f6ac30149c7ecf75b480..pull/514064/head))
-Merge: [`e42a7adde78f2438f496ebb97b1e399d30e4e715`](https://github.com/NixOS/nixpkgs/commit/e42a7adde78f2438f496ebb97b1e399d30e4e715)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/25003495671
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- poedit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- poedit
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/514068
+base-commit: 38168f0151f12a48504cc0c3f3398cd1d9f08c0f
