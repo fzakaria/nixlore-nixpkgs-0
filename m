@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noriskclient-launcher-unwrapped: 0.6.17 -> 0.6.19
-Date: Fri, 24 Apr 2026 18:27:02 +0000
-Message-ID: <485665.c4315405893@nixpkgs.nixlore.dev>
-In-Reply-To: <485665@nixpkgs.nixlore.dev>
-References: <485665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jetbrains.jdk: 21.0.9-1163.86 -> 25.0.2-b329.72
+Date: Mon, 27 Apr 2026 10:00:08 +0000
+Message-ID: <485812.c4325991387@nixpkgs.nixlore.dev>
+In-Reply-To: <485812@nixpkgs.nixlore.dev>
+References: <485812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485665#issuecomment-4315405893
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485812#issuecomment-4325991387
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #513138
+This PR fixes #513904 (tested with #513654)
