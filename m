@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.cloudflare_cloudflare: 5.18.0 -> 5.19.0
-Date: Mon, 27 Apr 2026 05:30:02 +0000
-Message-ID: <513874.patch.daf90ebb0e4b@nixpkgs.nixlore.dev>
-In-Reply-To: <513874@nixpkgs.nixlore.dev>
-References: <513874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh_hpn: 10.2p1 -> 10.3p1
+Date: Mon, 27 Apr 2026 05:31:20 +0000
+Message-ID: <513862.c4324408862@nixpkgs.nixlore.dev>
+In-Reply-To: <513862@nixpkgs.nixlore.dev>
+References: <513862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513874/commits/daf90ebb0e4bf4b74e957c343bdc32415056a506
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513862#issuecomment-4324408862
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+/nix/store/igzfaghv4an24b4n8ipl4k7cpyb9c6pp-vm-test-run-borgbackup
+/nix/store/nd7df08hpyv331zcjgrxmkw7clmdsy7y-vm-test-run-initrd-network-ssh
+/nix/store/95yhb1va7p83sj3rgdxwn2icynlzd749-vm-test-run-openssh
+/nix/store/x8w21nxk6sv6m05kxyr3j36wiv2378v9-openssh-with-hpn-test-10.3p1
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 3f80e197ffaa..19e5573de7b9 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -200,13 +200,13 @@
-     "vendorHash": "sha256-sagrygtfsZWQUuIuGTUldZYYR5OhQfpZDxDKZAaIR4Y="
-   },
-   "cloudflare_cloudflare": {
--    "hash": "sha256-D5Kk6xCz3CQWbGHjLKU/+SPBzCYFQlphCTMG6+LvFek=",
-+    "hash": "sha256-2hlL7N6jP7or3l0HczbRhnAmMYJ0XQTXl0f+sIFdlZc=",
-     "homepage": "https://registry.terraform.io/providers/cloudflare/cloudflare",
-     "owner": "cloudflare",
-     "repo": "terraform-provider-cloudflare",
--    "rev": "v5.18.0",
-+    "rev": "v5.19.0",
-     "spdx": "Apache-2.0",
--    "vendorHash": "sha256-8d6cnbdPhfc/9B8JUq1HbReOYBauY6SQf3xKqgK1PeQ="
-+    "vendorHash": "sha256-Gkb493fesB/jOdvnQrwt4MrNKO+YlR3+9Mu5TiaG084="
-   },
-   "cloudfoundry-community_cloudfoundry": {
-     "hash": "sha256-1nYncJLVU/f9WD6Quh9IieIXgixPzbPk4zbtI1zmf9g=",
+passthru tests work
