@@ -1,27 +1,27 @@
-From: "Notarin" <Notarin@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/modules: expanded error message when no options defined
-Date: Mon, 27 Apr 2026 13:17:18 +0000
-Message-ID: <512256.rc3147556621@nixpkgs.nixlore.dev>
-In-Reply-To: <512256.rc3146172541@nixpkgs.nixlore.dev>
-References: <512256@nixpkgs.nixlore.dev> <512256.rc3146172541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: build zig module
+Date: Mon, 27 Apr 2026 13:18:08 +0000
+Message-ID: <512390.rc3147562355@nixpkgs.nixlore.dev>
+In-Reply-To: <512390.rc3146481578@nixpkgs.nixlore.dev>
+References: <512390@nixpkgs.nixlore.dev> <512390.rc3146481578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512256#discussion_r3147556621
-X-GitHub-Login: Notarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512390#discussion_r3147562355
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -360,7 +360,11 @@ let
->                throw ''
->                  ${baseMsg}
->  
-> -                It seems as if you're trying to declare an option by placing it into `config' rather than `options'!
-> +                It seems that your are providing `config` definitions in a module when no options are declared!
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "dakra";
+> +    repo = "ghostel";
+> +    rev = "fdfb68f70ca6f43277ef8a0ba4103631857e4ad4";
+> +    hash = "sha256-u3zUj5uUHqFEP7mjmADNB6n6n/LmGR6ne0ylalop8WI=";
+> +  };
 > +
-> +                To resolve this, verify that:
-> +                - The option is declared in `options', not only defined in `config'.
+> +  module = stdenv.mkDerivation (finalAttrs: {
 
-Actually, why don't we put documentation links in errors more???
-I could take you suggestion and then slap a link at the bottom as a reference to the manual, which should be a great catchall.
+Sadly, the zig hook cannot work with other existing defined phases now.
