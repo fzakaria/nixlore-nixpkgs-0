@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lixPackageSets: add nixos-rebuild-ng
-Date: Mon, 27 Apr 2026 00:49:01 +0000
-Message-ID: <506655.merged.1777250941@nixpkgs.nixlore.dev>
-In-Reply-To: <506655@nixpkgs.nixlore.dev>
-References: <506655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iprange: 1.0.4 -> 2.0.0
+Date: Mon, 27 Apr 2026 16:08:53 +0000
+Message-ID: <506730.c4328549522@nixpkgs.nixlore.dev>
+In-Reply-To: <506730@nixpkgs.nixlore.dev>
+References: <506730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506655
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506730#issuecomment-4328549522
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 247e1a42feac66ca0c78e581b252634ba4a36ed2.
+Done in #509763.
