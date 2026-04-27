@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wire-desktop: build from source
-Date: Sat, 25 Apr 2026 11:56:24 +0000
-Message-ID: <499529.merged.1777118184@nixpkgs.nixlore.dev>
-In-Reply-To: <499529@nixpkgs.nixlore.dev>
-References: <499529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davfs2: 1.7.2 -> 1.7.3
+Date: Mon, 27 Apr 2026 13:01:25 +0000
+Message-ID: <499427.c4327165948@nixpkgs.nixlore.dev>
+In-Reply-To: <499427@nixpkgs.nixlore.dev>
+References: <499427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499529
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499427#issuecomment-4327165948
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f3f38678f5a70706bdf882b25e3730498269e3c.
+#513877
