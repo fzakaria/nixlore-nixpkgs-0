@@ -1,15 +1,19 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jetbrains.jdk: 21.0.9-1163.86 -> 25.0.2-b329.72
-Date: Mon, 27 Apr 2026 10:00:08 +0000
-Message-ID: <485812.c4325991387@nixpkgs.nixlore.dev>
-In-Reply-To: <485812@nixpkgs.nixlore.dev>
-References: <485812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] collabora-desktop: init at 25.04.9.2-2
+Date: Mon, 27 Apr 2026 10:13:04 +0000
+Message-ID: <485564.c4326080433@nixpkgs.nixlore.dev>
+In-Reply-To: <485564@nixpkgs.nixlore.dev>
+References: <485564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485812#issuecomment-4325991387
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485564#issuecomment-4326080433
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR fixes #513904 (tested with #513654)
+> split the collabora-online related commits from this pr into #513025.
+> 
+> Please review @imincik
+
+Building now.
