@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.11] liferea: 1.16.6 -> 1.16.8
-Date: Mon, 27 Apr 2026 14:43:55 +0000
-Message-ID: <513958.merged.1777301035@nixpkgs.nixlore.dev>
-In-Reply-To: <513958@nixpkgs.nixlore.dev>
-References: <513958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.test2ref: 1.1.1 -> 1.2.3
+Date: Mon, 27 Apr 2026 14:44:51 +0000
+Message-ID: <513821.c4327913539@nixpkgs.nixlore.dev>
+In-Reply-To: <513821@nixpkgs.nixlore.dev>
+References: <513821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513958
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513821#issuecomment-4327913539
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as a201ba628e1df16c5a079a74dccdaad125d722c7.
+Sure, done! Np :)
