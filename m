@@ -1,31 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] exabgp: fix changelog url
-Date: Mon, 27 Apr 2026 19:54:09 +0000
-Message-ID: <514166.patch.957646504dcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.paypal-checkout-serversdk: drop changelog url
+Date: Mon, 27 Apr 2026 19:54:10 +0000
+Message-ID: <514166.patch.93c42fbbbc90@nixpkgs.nixlore.dev>
 In-Reply-To: <514166@nixpkgs.nixlore.dev>
 References: <514166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514166/commits/957646504dcbbbd45a6da73807ed0063a8262245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514166/commits/93c42fbbbc90db7714880f44fe8ef4821e327cb0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The repo was removed, but the package is still used in Pretix for the
+time being.
 ---
- pkgs/by-name/ex/exabgp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/paypal-checkout-serversdk/default.nix         | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/ex/exabgp/package.nix b/pkgs/by-name/ex/exabgp/package.nix
-index b76227ccf976..e89e1bfea0e4 100644
---- a/pkgs/by-name/ex/exabgp/package.nix
-+++ b/pkgs/by-name/ex/exabgp/package.nix
-@@ -64,7 +64,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+diff --git a/pkgs/development/python-modules/paypal-checkout-serversdk/default.nix b/pkgs/development/python-modules/paypal-checkout-serversdk/default.nix
+index 7db5b1a863ad..d8709d0478a7 100644
+--- a/pkgs/development/python-modules/paypal-checkout-serversdk/default.nix
++++ b/pkgs/development/python-modules/paypal-checkout-serversdk/default.nix
+@@ -43,7 +43,6 @@ buildPythonPackage rec {
+   ];
+ 
    meta = {
-     description = "BGP swiss army knife of networking";
-     homepage = "https://github.com/Exa-Networks/exabgp";
--    changelog = "https://github.com/Exa-Networks/exabgp/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-+    changelog = "https://github.com/Exa-Networks/exabgp/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
-     mainProgram = "exabgp";
-     maintainers = with lib.maintainers; [
+-    changelog = "https://github.com/paypal/Checkout-Python-SDK/releases/tag/${version}";
+     description = "Python SDK for Checkout RESTful APIs";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ hexa ];
