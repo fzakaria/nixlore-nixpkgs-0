@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] impression: 3.5.4 -> 3.5.5
-Date: Mon, 27 Apr 2026 11:17:17 +0000
-Message-ID: <513952.c4326514822@nixpkgs.nixlore.dev>
-In-Reply-To: <513952@nixpkgs.nixlore.dev>
-References: <513952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] resources: 1.9.0 -> 1.9.1
+Date: Mon, 27 Apr 2026 11:17:20 +0000
+Message-ID: <513961.c4326515081@nixpkgs.nixlore.dev>
+In-Reply-To: <513961@nixpkgs.nixlore.dev>
+References: <513961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513952#issuecomment-4326514822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513961#issuecomment-4326515081
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
