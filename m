@@ -1,40 +1,33 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: migrate qt6 packages to by-name
-Date: Mon, 27 Apr 2026 00:15:06 +0000
-Message-ID: <513819.c4323385644@nixpkgs.nixlore.dev>
-In-Reply-To: <513819@nixpkgs.nixlore.dev>
-References: <513819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mattermost: 10.11.15 -> 11.6.1
+Date: Mon, 27 Apr 2026 00:15:26 +0000
+Message-ID: <513665.c4323386466@nixpkgs.nixlore.dev>
+In-Reply-To: <513665@nixpkgs.nixlore.dev>
+References: <513665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513819#issuecomment-4323385644
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513665#issuecomment-4323386466
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 513819`
-Commit: [`8e71e20c195a217dcdd094cdcc71310eaf847551`](https://github.com/NixOS/nixpkgs/commit/8e71e20c195a217dcdd094cdcc71310eaf847551) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e71e20c195a217dcdd094cdcc71310eaf847551..pull/513819/head))
-Merge: [`ec29104787e72753b3ba32bd1cbe3bb77b346105`](https://github.com/NixOS/nixpkgs/commit/ec29104787e72753b3ba32bd1cbe3bb77b346105)
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/24970583829
-
+Command: `nixpkgs-review pr 513665`
+Commit: `bbf6d7a7fe9d28e060992304379e035fa31fd269`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
 
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+  :fast_forward: 2 packages blacklisted:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+  :white_check_mark: 2 packages built:
+
+- mattermost (mattermostLatest)
+- mmctl
