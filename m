@@ -1,15 +1,15 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lstk: 0.5.7 -> 0.5.8
-Date: Mon, 27 Apr 2026 14:43:50 +0000
-Message-ID: <513982.closed.1777301030@nixpkgs.nixlore.dev>
-In-Reply-To: <513982@nixpkgs.nixlore.dev>
-References: <513982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.11] liferea: 1.16.6 -> 1.16.8
+Date: Mon, 27 Apr 2026 14:43:55 +0000
+Message-ID: <513958.merged.1777301035@nixpkgs.nixlore.dev>
+In-Reply-To: <513958@nixpkgs.nixlore.dev>
+References: <513958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513982
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513958
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-25.11 as a201ba628e1df16c5a079a74dccdaad125d722c7.
