@@ -1,15 +1,17 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.11.7 -> 0.11.8
-Date: Mon, 27 Apr 2026 15:08:50 +0000
-Message-ID: <514030.c4328110519@nixpkgs.nixlore.dev>
-In-Reply-To: <514030@nixpkgs.nixlore.dev>
-References: <514030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-matter-hub: 2.0.41 -> 2.0.42
+Date: Mon, 27 Apr 2026 15:08:52 +0000
+Message-ID: <513809.r4182040995@nixpkgs.nixlore.dev>
+In-Reply-To: <513809@nixpkgs.nixlore.dev>
+References: <513809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514030#issuecomment-4328110519
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513809#pullrequestreview-4182040995
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the change to zarr @dotlambda
+Approved.
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
