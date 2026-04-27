@@ -1,40 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] openasar: 0-unstable-2026-03-28 -> 0-unstable-2026-04-18
-Date: Mon, 27 Apr 2026 09:53:04 +0000
-Message-ID: <513966.patch.3ca8ef93c847@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] authelia: 4.39.18 -> 4.39.19
+Date: Mon, 27 Apr 2026 09:53:05 +0000
+Message-ID: <513966.patch.8064a46756d1@nixpkgs.nixlore.dev>
 In-Reply-To: <513966@nixpkgs.nixlore.dev>
 References: <513966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/3ca8ef93c847fc8b90a7b0c114fe08c519ac109a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/8064a46756d1759c9fe5caa019d35709134f7183
 X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 072321f59f920904656e47d3599d0cd6287c4b8c)
+(cherry picked from commit c04cd6afd5ace4856cfecadb48b2678b2e818c56)
 ---
- pkgs/by-name/op/openasar/package.nix | 6 +++---
+ pkgs/by-name/au/authelia/sources.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/openasar/package.nix b/pkgs/by-name/op/openasar/package.nix
-index 944a6d3264cd..5cf613960499 100644
---- a/pkgs/by-name/op/openasar/package.nix
-+++ b/pkgs/by-name/op/openasar/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "openasar";
--  version = "0-unstable-2026-03-28";
-+  version = "0-unstable-2026-04-18";
+diff --git a/pkgs/by-name/au/authelia/sources.nix b/pkgs/by-name/au/authelia/sources.nix
+index 095d522635ad..cd9372cc2662 100644
+--- a/pkgs/by-name/au/authelia/sources.nix
++++ b/pkgs/by-name/au/authelia/sources.nix
+@@ -1,14 +1,14 @@
+ { fetchFromGitHub }:
+ rec {
+   pname = "authelia";
+-  version = "4.39.18";
++  version = "4.39.19";
  
    src = fetchFromGitHub {
-     owner = "GooseMod";
-     repo = "OpenAsar";
--    rev = "2fa6bb6145320cb72c033bfffbf8162c5386a32f";
--    hash = "sha256-uzIbtoWCBbVpIxfc75H4isOOTJItH01S7hWzb17oDcg=";
-+    rev = "6232c4f44ddf26d1256ae201aa539eadccd71b24";
-+    hash = "sha256-ktS0aqv9BSFuZ44A1ux3QsXAHO5z7B33psaJ3Q7+nYk=";
+     owner = "authelia";
+     repo = "authelia";
+     rev = "v${version}";
+-    hash = "sha256-IROdncF3TC1X9000jw0RGtrcFrzqRpG7g2QuLGQ/Q4k=";
++    hash = "sha256-wMOurdgdjykFekn0Pej3meM6WSzq9tJ+kZV9sVDvRwM=";
    };
- 
-   postPatch = ''
+   vendorHash = "sha256-ZDsLRMip2B8PPZu8VxW+91FVvwC2rXzohhAZFifT26g=";
+-  pnpmDepsHash = "sha256-ki/jXNT9dIno1UIcDgBcsLdiKcaiw/dwnff3t9xv07o=";
++  pnpmDepsHash = "sha256-HMrC5V+Ak2dF1uPtbh8kgFc8kZI2FPMmZHJciWRYx9w=";
+ }
