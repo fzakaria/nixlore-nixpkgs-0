@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] forge-mtg: 2.0.11 -> 2.0.12
-Date: Mon, 27 Apr 2026 13:29:43 +0000
-Message-ID: <514016.c4327359765@nixpkgs.nixlore.dev>
-In-Reply-To: <514016@nixpkgs.nixlore.dev>
-References: <514016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flint: 3.4.0 -> 3.5.0
+Date: Mon, 27 Apr 2026 13:30:50 +0000
+Message-ID: <513976.c4327367359@nixpkgs.nixlore.dev>
+In-Reply-To: <513976@nixpkgs.nixlore.dev>
+References: <513976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514016#issuecomment-4327359765
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513976#issuecomment-4327367359
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dyegoaurelio wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: dyegoaurelio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: dyegoaurelio is a maintainer of all touched packages on the release-25.11 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Depends on https://github.com/sagemath/sage/pull/42089
