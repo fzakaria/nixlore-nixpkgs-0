@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 8.6.1 -> 8.8.0
-Date: Mon, 27 Apr 2026 17:24:58 +0000
-Message-ID: <513155.c4329100098@nixpkgs.nixlore.dev>
-In-Reply-To: <513155@nixpkgs.nixlore.dev>
-References: <513155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.12.6 -> 1.12.7
+Date: Mon, 27 Apr 2026 19:21:20 +0000
+Message-ID: <513153.r4183589280@nixpkgs.nixlore.dev>
+In-Reply-To: <513153@nixpkgs.nixlore.dev>
+References: <513153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513155#issuecomment-4329100098
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513153#pullrequestreview-4183589280
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-513155-to-release-25.11 origin/release-25.11
-cd .worktree/backport-513155-to-release-25.11
-git switch --create backport-513155-to-release-25.11
-git cherry-pick -x 26f89078e7cafd49ec0e84a17a7ae1027fb74685
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
