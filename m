@@ -1,23 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prefect: 3.4.5 -> 3.4.24; python3Packages.prefect: init at 3.4.24
-Date: Mon, 27 Apr 2026 15:47:04 +0000
-Message-ID: <449048.rc3148532311@nixpkgs.nixlore.dev>
-In-Reply-To: <449048.patch.55dc9cfe7e78@nixpkgs.nixlore.dev>
-References: <449048@nixpkgs.nixlore.dev> <449048.patch.55dc9cfe7e78@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tatsu: 5.13.1 -> 5.15.1
+Date: Mon, 27 Apr 2026 16:21:09 +0000
+Message-ID: <449050.c4328641090@nixpkgs.nixlore.dev>
+In-Reply-To: <449050@nixpkgs.nixlore.dev>
+References: <449050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449048#discussion_r3148532311
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449050#issuecomment-4328641090
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12144,6 +12144,8 @@ self: super: with self; {
->  
->    precisely = callPackage ../development/python-modules/precisely { };
->  
-> +  prefect = toPythonModule pkgs.prefect;
-
-Why was this nonsense merged?
-This way `python314Packages.prefect` is still using Python 3.13.
+Done in b63fa8ab087cf5b5018092c15a2e2422bb43ad88.
