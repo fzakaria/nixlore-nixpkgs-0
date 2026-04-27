@@ -1,17 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/getty: pass --issue-file explicitly
-Date: Mon, 27 Apr 2026 18:28:31 +0000
-Message-ID: <514127.r4183297977@nixpkgs.nixlore.dev>
-In-Reply-To: <514127@nixpkgs.nixlore.dev>
-References: <514127@nixpkgs.nixlore.dev>
+Subject: Re: nixos/getty: getty no longer shows /etc/issue
+Date: Mon, 27 Apr 2026 18:29:09 +0000
+Message-ID: <514060.c4329489671@nixpkgs.nixlore.dev>
+In-Reply-To: <514060@nixpkgs.nixlore.dev>
+References: <514060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514127#pullrequestreview-4183297977
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514060#issuecomment-4329489671
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+> Yeah, I think this was caused by an update of util-linux, I'm looking into it.
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+yeah strace doesn't show /etc/issue being read by getty at all. oh you already figured it out noice
