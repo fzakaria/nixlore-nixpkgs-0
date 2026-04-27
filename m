@@ -1,27 +1,71 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: build zig module
-Date: Mon, 27 Apr 2026 00:10:23 +0000
-Message-ID: <512390.rc3144395323@nixpkgs.nixlore.dev>
-In-Reply-To: <512390.rc3143613286@nixpkgs.nixlore.dev>
-References: <512390@nixpkgs.nixlore.dev> <512390.rc3143613286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] COSMIC stable 1.0.11
+Date: Mon, 27 Apr 2026 01:58:20 +0000
+Message-ID: <512264.c4323699986@nixpkgs.nixlore.dev>
+In-Reply-To: <512264@nixpkgs.nixlore.dev>
+References: <512264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512390#discussion_r3144395323
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512264#issuecomment-4323699986
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +
-> +    nativeBuildInputs = [ zig.hook ];
-> +
-> +    deps = zig.fetchDeps {
-> +      inherit (finalAttrs) src pname version;
-> +      fetchAll = true;
-> +      hash = "sha256-ghN/UMACgkFQQEr4nH5gbbJbt/+2bz6tL2bJpbw9mGE=";
-> +    };
+## `nixpkgs-review` result
 
-It cannot update fetchDeps. Let it update src only for now. The deps hash is updated manually or creating a manual script (if there are methods).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512264`
+Commit: `c66f5d931ed1c6daab0f4870e5ea0429545a18c7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 45 packages built:
+
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-applet-caffeine
+- cosmic-ext-applet-external-monitor-brightness
+- cosmic-ext-applet-minimon
+- cosmic-ext-applet-privacy-indicator
+- cosmic-ext-applet-sysinfo
+- cosmic-ext-applet-weather
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-icons
+- cosmic-idle
+- cosmic-initial-setup
+- cosmic-launcher
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-randr
+- cosmic-reader
+- cosmic-screenshot
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-store
+- cosmic-term
+- cosmic-wallpapers
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- examine
+- forecast
+- libcosmicAppHook
+- miro
+- oboete
+- quick-webapps
+- tasks
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug
