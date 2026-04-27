@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-duo: 8.67.0 -> 8.89.0
-Date: Mon, 27 Apr 2026 17:56:55 +0000
-Message-ID: <511943.c4329307840@nixpkgs.nixlore.dev>
-In-Reply-To: <511943@nixpkgs.nixlore.dev>
-References: <511943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: override speexdsp to disable fftw in build
+Date: Mon, 27 Apr 2026 19:29:23 +0000
+Message-ID: <511820.r4183632616@nixpkgs.nixlore.dev>
+In-Reply-To: <511820@nixpkgs.nixlore.dev>
+References: <511820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511943#issuecomment-4329307840
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511820#pullrequestreview-4183632616
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6815
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
