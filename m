@@ -1,37 +1,47 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] tree-sitter-grammars.tree-sitter-cel: 0-unstable-2024-02-13 -> 0-unstable-2026-03-04
-Date: Mon, 27 Apr 2026 22:47:36 +0000
-Message-ID: <514242.patch.c6de381cd611@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] tree-sitter-grammars.tree-sitter-dart: 0-unstable-2025-10-04 -> 0-unstable-2026-03-14
+Date: Mon, 27 Apr 2026 22:47:37 +0000
+Message-ID: <514242.patch.de42789f484a@nixpkgs.nixlore.dev>
 In-Reply-To: <514242@nixpkgs.nixlore.dev>
 References: <514242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514242/commits/c6de381cd61117c51e7ffa53c15f98791d6948b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514242/commits/de42789f484a83bfd16024cdd7d9938b4916a3cb
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/bufbuild/tree-sitter-cel/compare/df0585025e6f50cdb07347f5009ae3f47c652890...fd2e8efaa07e71e46dcc1d5c4c85556a742d8c36
+diff: https://github.com/usernobody14/tree-sitter-dart/compare/d4d8f3e337d8be23be27ffc35a0aef972343cd54...0fc19c3a57b1109802af41d2b8f60d8835c5da3a
 ---
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tr/tree-sitter/grammars/grammar-sources.nix     | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index b20e0fce15d0..e6086fcb3882 100644
+index e6086fcb3882..4534646b6c49 100644
 --- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
 +++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -237,10 +237,10 @@
+@@ -410,20 +410,13 @@
    };
  
-   cel = {
--    version = "0-unstable-2024-02-13";
-+    version = "0-unstable-2026-03-04";
-     url = "github:bufbuild/tree-sitter-cel";
--    rev = "df0585025e6f50cdb07347f5009ae3f47c652890";
--    hash = "sha256-Fyq56kzu1bL44QhrF3ZnKWgsoPRh3tjTRi2CynNQGfw=";
-+    rev = "fd2e8efaa07e71e46dcc1d5c4c85556a742d8c36";
-+    hash = "sha256-f/Gpsp+Se3lSguz89vWDf3gGaefnwpHCp4Bzfz6y29I=";
+   dart = {
+-    version = "0-unstable-2025-10-04";
++    version = "0-unstable-2026-03-14";
+     url = "github:usernobody14/tree-sitter-dart";
+-    rev = "d4d8f3e337d8be23be27ffc35a0aef972343cd54";
+-    hash = "sha256-1ftYqCor1A0PsQ0AJLVqtxVRZxaXqE/NZ5yy7SizZCY=";
++    rev = "0fc19c3a57b1109802af41d2b8f60d8835c5da3a";
++    hash = "sha256-yK4XfjVPABFHf8MjoDge6bmapcybhdIF+49rlXFP+pw=";
      meta = {
-       license = lib.licenses.asl20;
-       maintainers = with lib.maintainers; [
+       license = lib.licenses.mit;
+     };
+-    patches = [
+-      (fetchpatch {
+-        name = "Fix invalid `tree-sitter.json`";
+-        url = "https://github.com/UserNobody14/tree-sitter-dart/commit/81638dbbdb76a0e88ea8c31b95ec76b9625ddb84.diff";
+-        hash = "sha256-oaxuKQPN/gprO4OFWYItkj5dqd2xlq3SV6qr4YkSFjM=";
+-      })
+-    ];
+   };
+ 
+   dbml = {
