@@ -1,54 +1,60 @@
-From: "airone01" <airone01@proton.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-compose: 5.0.2 -> 5.1.3
-Date: Mon, 27 Apr 2026 13:49:41 +0000
-Message-ID: <514032.patch.b9a2cf2eda6f@nixpkgs.nixlore.dev>
-In-Reply-To: <514032@nixpkgs.nixlore.dev>
-References: <514032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tailscale: 0.6.2 -> 0.8.0
+Date: Mon, 27 Apr 2026 13:49:53 +0000
+Message-ID: <514005.c4327505661@nixpkgs.nixlore.dev>
+In-Reply-To: <514005@nixpkgs.nixlore.dev>
+References: <514005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514032/commits/b9a2cf2eda6f94e1b1161617d83ea154d20b7ae9
-X-GitHub-Login: airone01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514005#issuecomment-4327505661
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally adopt package.
----
- pkgs/applications/virtualization/docker/compose.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
-index b4247dda6234..d8d22f0c15ed 100644
---- a/pkgs/applications/virtualization/docker/compose.nix
-+++ b/pkgs/applications/virtualization/docker/compose.nix
-@@ -4,19 +4,18 @@
-   fetchFromGitHub,
-   versionCheckHook,
- }:
--
- buildGoModule rec {
-   pname = "docker-compose";
--  version = "5.0.2";
-+  version = "5.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = "compose";
-     tag = "v${version}";
--    hash = "sha256-2lyjTNd4jf+wTtnFZaRT10ga0MHZondzb+0cM0ftCuY=";
-+    hash = "sha256-9c/epAjLJMQhLXcray5JylVVQVXZ04mgpCBCXJULqTU=";
-   };
- 
--  vendorHash = "sha256-A9RHSM6BmcaIVHWOou50T1+N/Vh8H1+KtSKeh/ZJ2JQ=";
-+  vendorHash = "sha256-LL4gz1Sy0ITnMh/zz/pUoshOeobg8+yPh//QM7qgVbI=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
-@@ -46,6 +45,6 @@ buildGoModule rec {
-     mainProgram = "docker-compose";
-     homepage = "https://github.com/docker/compose";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ airone01 ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514005`
+Commit: `2f757fc6c00dcfe5054173100f96398f24d97fa3`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.home-assistant-components.tailscale
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.tailscale
+- python313Packages.tailscale.dist
+- python314Packages.tailscale
+- python314Packages.tailscale.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+tests.home-assistant-components.tailscale
+<pre>  /build/source/tests/conftest.py:154: DeprecationWarning: &#x27;asyncio.set_event_loop_policy&#x27; is deprecated and slated for removal in Python 3.16
+    asyncio.set_event_loop_policy(runner.HassEventLoopPolicy(False))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/components/tailscale/test_binary_sensor.py::test_tailscale_binary_sensors - mashumaro.exceptions.InvalidFieldValue: Field &quot;devices&quot; of type dict[str, D...
+ERROR tests/components/tailscale/test_config_flow.py::test_full_user_flow - mashumaro.exceptions.InvalidFieldValue: Field &quot;devices&quot; of type dict[str, D...
+ERROR tests/components/tailscale/test_config_flow.py::test_full_flow_with_authentication_error - mashumaro.exceptions.InvalidFieldValue: Field &quot;devices&quot; of type dict[str, D...
+ERROR tests/components/tailscale/test_config_flow.py::test_connection_error - mashumaro.exceptions.InvalidFieldValue: Field &quot;devices&quot; of type dict[str, D...
+ERROR tests/components/tailscale/test_config_flow.py::test_reauth_flow - mashumaro.exceptions.InvalidFieldValue: Field &quot;devices&quot; of type dict[str, D...
+ERROR tests/components/tailscale/test_config_flow.py::test_reauth_with_authentication_error - mashumaro.exceptions.InvalidFieldValue: Field &quot;devices&quot; of type dict[str, D...
+ERROR tests/components/tailscale/test_config_flow.py::test_reauth_api_error - mashumaro.exceptions.InvalidFieldValue: Field &quot;devices&quot; of type dict[str, D...
+ERROR tests/components/tailscale/test_coordinator.py::test_remove_stale_devices - mashumaro.exceptions.InvalidFieldValue: Field &quot;devices&quot; of type dict[str, D...
+ERROR tests/components/tailscale/test_coordinator.py::test_no_devices_removed_when_all_present - mashumaro.exceptions.InvalidFieldValue: Field &quot;devices&quot; of type dict[str, D...
+ERROR tests/components/tailscale/test_diagnostics.py::test_diagnostics - mashumaro.exceptions.InvalidFieldValue: Field &quot;devices&quot; of type dict[str, D...
+ERROR tests/components/tailscale/test_init.py::test_load_unload_config_entry - mashumaro.exceptions.InvalidFieldValue: Field &quot;devices&quot; of type dict[str, D...
+ERROR tests/components/tailscale/test_init.py::test_config_entry_not_ready - mashumaro.exceptions.InvalidFieldValue: Field &quot;devices&quot; of type dict[str, D...
+ERROR tests/components/tailscale/test_init.py::test_config_entry_authentication_failed - mashumaro.exceptions.InvalidFieldValue: Field &quot;devices&quot; of type dict[str, D...
+ERROR tests/components/tailscale/test_sensor.py::test_tailscale_sensors - mashumaro.exceptions.InvalidFieldValue: Field &quot;devices&quot; of type dict[str, D...
+======================== 2 warnings, 14 errors in 0.74s ========================</pre>
