@@ -1,17 +1,17 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: fix incorrect changelogs
-Date: Mon, 27 Apr 2026 19:21:46 +0000
-Message-ID: <514132.c4329802750@nixpkgs.nixlore.dev>
-In-Reply-To: <514132@nixpkgs.nixlore.dev>
-References: <514132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nonbloat-db: drop
+Date: Mon, 27 Apr 2026 19:21:55 +0000
+Message-ID: <514144.c4329803749@nixpkgs.nixlore.dev>
+In-Reply-To: <514144@nixpkgs.nixlore.dev>
+References: <514144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4329802750
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514144#issuecomment-4329803749
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that all `emacs*` targets listed here are false positives, since they already provide the aforementioned `meta` entries for both `homepage` and `changelog`.
+CI failed to automatically label this PR, probably because GitHub feels sick right now (as usual)
 
-Is it possible that there are more false positives?
+It is not important, so this PR can still be merged
