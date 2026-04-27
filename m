@@ -1,51 +1,36 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retoc: init at 0.1.5
+Subject: [PATCH 2/2] sage: add patch for flint 3.5.0
 Date: Mon, 27 Apr 2026 10:33:03 +0000
-Message-ID: <513969.c4326224148@nixpkgs.nixlore.dev>
-In-Reply-To: <513969@nixpkgs.nixlore.dev>
-References: <513969@nixpkgs.nixlore.dev>
+Message-ID: <513976.patch.eea406900056@nixpkgs.nixlore.dev>
+In-Reply-To: <513976@nixpkgs.nixlore.dev>
+References: <513976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513969#issuecomment-4326224148
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513976/commits/eea406900056aa72a93ab34af686146039f88422
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 513969`
-Commit: [`dbe1bd45ee9594a859c3e3690188095fb4765c98`](https://github.com/NixOS/nixpkgs/commit/dbe1bd45ee9594a859c3e3690188095fb4765c98) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dbe1bd45ee9594a859c3e3690188095fb4765c98..pull/513969/head))
-Merge: [`bfc05f8d2879997bd9e7b15d011556dd1449a363`](https://github.com/NixOS/nixpkgs/commit/bfc05f8d2879997bd9e7b15d011556dd1449a363)
-
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/24989515993
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/sa/sage/sage-src.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-  :white_check_mark: 1 package built:
-
-- retoc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- retoc
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- retoc
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- retoc
+diff --git a/pkgs/by-name/sa/sage/sage-src.nix b/pkgs/by-name/sa/sage/sage-src.nix
+index 1694721ef286..085ee20c9ad4 100644
+--- a/pkgs/by-name/sa/sage/sage-src.nix
++++ b/pkgs/by-name/sa/sage/sage-src.nix
+@@ -131,6 +131,13 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/sagemath/sage/commit/ff58afe27c80c067a8965e1d70966e25d0355aaf.patch?full_index=1";
+       hash = "sha256-gWoXwhUVXL2RSVLPRbxtlP0LCSEkJ9z1PJ1wKLXef1k=";
+     })
++
++    # https://github.com/sagemath/sage/pull/42089, landed in 10.10.beta0
++    (fetchpatch2 {
++      name = "flint-3.5.0-update.patch";
++      url = "https://github.com/sagemath/sage/commit/f1cf1552c2c7636fa069fbc47c5bfc937753f7b2.patch?full_index=1";
++      hash = "sha256-Z3SU6cSCnnaTZLcTh0LNb672HyBqhBd6+iYUEeK1cGQ=";
++    })
+   ];
+ 
+   patches = nixPatches ++ bugfixPatches ++ packageUpgradePatches;
