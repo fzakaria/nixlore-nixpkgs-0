@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pystiebeleltron: 0.2.5 -> 0.3.0
-Date: Mon, 27 Apr 2026 20:07:38 +0000
-Message-ID: <513885.r4183866308@nixpkgs.nixlore.dev>
-In-Reply-To: <513885@nixpkgs.nixlore.dev>
-References: <513885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.firsttris.vscode-jest-runner: 0.4.147 -> 0.4.148
+Date: Mon, 27 Apr 2026 20:08:41 +0000
+Message-ID: <513811.r4183872376@nixpkgs.nixlore.dev>
+In-Reply-To: <513811@nixpkgs.nixlore.dev>
+References: <513811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513885#pullrequestreview-4183866308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513811#pullrequestreview-4183872376
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
