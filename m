@@ -1,12 +1,12 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/52] dot2tex: switch to python3Packages set from python3.pkgs
-Date: Mon, 27 Apr 2026 22:09:43 +0000
-Message-ID: <514227.patch.f4d8b6fe6f5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/52] openai-whisper: switch to python3Packages set from python3.pkgs
+Date: Mon, 27 Apr 2026 22:09:44 +0000
+Message-ID: <514227.patch.8791eb2106c5@nixpkgs.nixlore.dev>
 In-Reply-To: <514227@nixpkgs.nixlore.dev>
 References: <514227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514227/commits/f4d8b6fe6f5d1771e899c59ff960633554bccb37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514227/commits/8791eb2106c546f180eb6c92ee480440b3bccd0c
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7da61d7e27ed..0149ca1211ca 100644
+index 0149ca1211ca..501772446e0c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5607,7 +5607,7 @@ with pkgs;
+@@ -5742,7 +5742,7 @@ with pkgs;
  
-   doit = with python3Packages; toPythonApplication doit;
+   openai = with python3Packages; toPythonApplication openai;
  
--  dot2tex = with python3.pkgs; toPythonApplication dot2tex;
-+  dot2tex = with python3Packages; toPythonApplication dot2tex;
+-  openai-whisper = with python3.pkgs; toPythonApplication openai-whisper;
++  openai-whisper = with python3Packages; toPythonApplication openai-whisper;
  
-   doxygen_gui = lowPrio (doxygen.override { withGui = true; });
- 
+   openocd-rp2040 = openocd.overrideAttrs (old: {
+     pname = "openocd-rp2040";
