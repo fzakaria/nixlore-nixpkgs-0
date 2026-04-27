@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytt: 0.53.2 -> 0.54.0
-Date: Mon, 27 Apr 2026 22:57:19 +0000
-Message-ID: <514085.c4331066400@nixpkgs.nixlore.dev>
-In-Reply-To: <514085@nixpkgs.nixlore.dev>
-References: <514085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.26.0 -> 1.26.1
+Date: Mon, 27 Apr 2026 22:57:20 +0000
+Message-ID: <514088.c4331066458@nixpkgs.nixlore.dev>
+In-Reply-To: <514088@nixpkgs.nixlore.dev>
+References: <514088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514085#issuecomment-4331066400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514088#issuecomment-4331066458
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
