@@ -1,50 +1,31 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "Simon Gardling" <titaniumtown@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] string-view-lite + variant-lite: fix changelog link
-Date: Mon, 27 Apr 2026 19:20:50 +0000
-Message-ID: <514150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] string-view-lite: fix changelog link
+Date: Mon, 27 Apr 2026 19:20:51 +0000
+Message-ID: <514150.patch.310d16142a02@nixpkgs.nixlore.dev>
+In-Reply-To: <514150@nixpkgs.nixlore.dev>
+References: <514150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514150/commits/310d16142a0282083feebb450d2380381bd8b03b
 X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses the string-view-lite and variant-lite entries in #514132
-
-I am the sole maintainer of both packages.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514150
-base-commit: daa642c1dcb3e0c635590da4a7a40d7105cc9c17
+ pkgs/by-name/st/string-view-lite/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/st/string-view-lite/package.nix b/pkgs/by-name/st/string-view-lite/package.nix
+index 2d50c921411b..947805fc48f6 100644
+--- a/pkgs/by-name/st/string-view-lite/package.nix
++++ b/pkgs/by-name/st/string-view-lite/package.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "C++17-like string_view for C++98, C++11 and later in a single-file header-only library";
+     homepage = "https://github.com/martinmoene/string-view-lite";
+-    changelog = "https://github.com/martinmoene/string-view-lite/blob/v${finalAttrs.version}/CHANGES.txt";
++    changelog = "https://github.com/martinmoene/string-view-lite/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.boost;
+     maintainers = with lib.maintainers; [ titaniumtown ];
+   };
