@@ -1,17 +1,15 @@
-From: "nyukuru" <nyukuru@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dunst: generate config in INI instead of TOML
-Date: Mon, 27 Apr 2026 14:07:08 +0000
-Message-ID: <513634.r4181566312@nixpkgs.nixlore.dev>
-In-Reply-To: <513634@nixpkgs.nixlore.dev>
-References: <513634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plus42: 1.3.13 -> 1.3.14
+Date: Mon, 27 Apr 2026 14:08:54 +0000
+Message-ID: <513846.c4327644689@nixpkgs.nixlore.dev>
+In-Reply-To: <513846@nixpkgs.nixlore.dev>
+References: <513846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513634#pullrequestreview-4181566312
-X-GitHub-Login: nyukuru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513846#issuecomment-4327644689
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nyukuru <nyukuru@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
