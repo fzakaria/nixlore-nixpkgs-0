@@ -1,198 +1,272 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/24] ape,apeClex: migrate to by-name
-Date: Mon, 27 Apr 2026 13:46:07 +0000
-Message-ID: <514031.patch.11816e4dec5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/24] p4c: migrate to by-name
+Date: Mon, 27 Apr 2026 13:46:08 +0000
+Message-ID: <514031.patch.2ba0b2e17333@nixpkgs.nixlore.dev>
 In-Reply-To: <514031@nixpkgs.nixlore.dev>
 References: <514031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514031/commits/11816e4dec5cf79d1c549d092fa0377f8dd4417f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514031/commits/2ba0b2e17333b5925831f9daa59ee0ba114f1e57
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/ape/apeclex.nix | 15 --------
- pkgs/applications/misc/ape/default.nix | 52 --------------------------
- pkgs/by-name/ap/ape/apeclex.nix        | 15 ++++++++
- pkgs/by-name/ap/ape/package.nix        | 52 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  3 +-
- 5 files changed, 68 insertions(+), 69 deletions(-)
- delete mode 100644 pkgs/applications/misc/ape/apeclex.nix
- delete mode 100644 pkgs/applications/misc/ape/default.nix
- create mode 100644 pkgs/by-name/ap/ape/apeclex.nix
- create mode 100644 pkgs/by-name/ap/ape/package.nix
+ pkgs/by-name/p4/p4c/package.nix            | 112 +++++++++++++++++++++
+ pkgs/development/compilers/p4c/default.nix | 111 --------------------
+ pkgs/top-level/all-packages.nix            |   4 -
+ 3 files changed, 112 insertions(+), 115 deletions(-)
+ create mode 100644 pkgs/by-name/p4/p4c/package.nix
+ delete mode 100644 pkgs/development/compilers/p4c/default.nix
 
-diff --git a/pkgs/applications/misc/ape/apeclex.nix b/pkgs/applications/misc/ape/apeclex.nix
-deleted file mode 100644
-index 1f59e8dcf0af..000000000000
---- a/pkgs/applications/misc/ape/apeclex.nix
-+++ /dev/null
-@@ -1,15 +0,0 @@
--{
--  lib,
--  attemptoClex,
--  callPackage,
--}:
--
--callPackage ./. {
--  pname = "ape-clex";
--  lexiconPath = "${attemptoClex}/clex_lexicon.pl";
--  description = "Parser for Attempto Controlled English (ACE) with a large lexicon (~100,000 entries)";
--  license = with lib.licenses; [
--    lgpl3
--    gpl3
--  ];
--}
-diff --git a/pkgs/applications/misc/ape/default.nix b/pkgs/applications/misc/ape/default.nix
-deleted file mode 100644
-index b8af52d2aa47..000000000000
---- a/pkgs/applications/misc/ape/default.nix
-+++ /dev/null
-@@ -1,52 +0,0 @@
--{
--  lib,
--  stdenv,
--  swi-prolog,
--  makeWrapper,
--  fetchFromGitHub,
--  lexiconPath ? "prolog/lexicon/clex_lexicon.pl",
--  pname ? "ape",
--  description ? "Parser for Attempto Controlled English (ACE)",
--  license ? lib.licenses.lgpl3,
--}:
--
--stdenv.mkDerivation {
--  inherit pname;
--  version = "2019-08-10";
--
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ swi-prolog ];
--
--  src = fetchFromGitHub {
--    owner = "Attempto";
--    repo = "APE";
--    rev = "113b81621262d7a395779465cb09397183e6f74c";
--    sha256 = "0xyvna2fbr18hi5yvm0zwh77q02dfna1g4g53z9mn2rmlfn2mhjh";
--  };
--
--  patchPhase = ''
--    # We move the file first to avoid "same file" error in the default case
--    cp ${lexiconPath} new_lexicon.pl
--    rm prolog/lexicon/clex_lexicon.pl
--    cp new_lexicon.pl prolog/lexicon/clex_lexicon.pl
--  '';
--
--  buildPhase = ''
--    make SHELL=${stdenv.shell} build
--  '';
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp ape.exe $out
--    makeWrapper $out/ape.exe $out/bin/ape --add-flags ace
--  '';
--
--  meta = {
--    description = description;
--    homepage = "https://github.com/Attempto/APE";
--    license = license;
--    platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ yrashk ];
--    mainProgram = "ape";
--  };
--}
-diff --git a/pkgs/by-name/ap/ape/apeclex.nix b/pkgs/by-name/ap/ape/apeclex.nix
+diff --git a/pkgs/by-name/p4/p4c/package.nix b/pkgs/by-name/p4/p4c/package.nix
 new file mode 100644
-index 000000000000..267f8d8037e1
+index 000000000000..b514d899afa2
 --- /dev/null
-+++ b/pkgs/by-name/ap/ape/apeclex.nix
-@@ -0,0 +1,15 @@
-+{
-+  lib,
-+  attemptoClex,
-+  callPackage,
-+}:
-+
-+callPackage ./package.nix {
-+  pname = "ape-clex";
-+  lexiconPath = "${attemptoClex}/clex_lexicon.pl";
-+  description = "Parser for Attempto Controlled English (ACE) with a large lexicon (~100,000 entries)";
-+  license = with lib.licenses; [
-+    lgpl3
-+    gpl3
-+  ];
-+}
-diff --git a/pkgs/by-name/ap/ape/package.nix b/pkgs/by-name/ap/ape/package.nix
-new file mode 100644
-index 000000000000..b8af52d2aa47
---- /dev/null
-+++ b/pkgs/by-name/ap/ape/package.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/by-name/p4/p4c/package.nix
+@@ -0,0 +1,112 @@
 +{
 +  lib,
 +  stdenv,
-+  swi-prolog,
-+  makeWrapper,
 +  fetchFromGitHub,
-+  lexiconPath ? "prolog/lexicon/clex_lexicon.pl",
-+  pname ? "ape",
-+  description ? "Parser for Attempto Controlled English (ACE)",
-+  license ? lib.licenses.lgpl3,
++  fetchpatch,
++  cmake,
++  boehmgc,
++  bison,
++  flex,
++  protobuf_21,
++  gmp,
++  boost,
++  python3,
++  doxygen,
++  graphviz,
++  libbpf,
++  libllvm,
++  enableDocumentation ? true,
++  enableBPF ? true,
++  enableDPDK ? true,
++  enableBMV2 ? true,
++  enableGraphBackend ? true,
++  enableP4Tests ? true,
++  enableGTests ? true,
++  enableMultithreading ? false,
 +}:
-+
-+stdenv.mkDerivation {
-+  inherit pname;
-+  version = "2019-08-10";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ swi-prolog ];
++let
++  toCMakeBoolean = v: if v then "ON" else "OFF";
++  protobuf = protobuf_21;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "p4c";
++  version = "1.2.4.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "Attempto";
-+    repo = "APE";
-+    rev = "113b81621262d7a395779465cb09397183e6f74c";
-+    sha256 = "0xyvna2fbr18hi5yvm0zwh77q02dfna1g4g53z9mn2rmlfn2mhjh";
++    owner = "p4lang";
++    repo = "p4c";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-Whdryz1Gt0ymE7cj+mI95lW3Io9yBvLqcWa04gu5zEw=";
++    fetchSubmodules = true;
 +  };
 +
-+  patchPhase = ''
-+    # We move the file first to avoid "same file" error in the default case
-+    cp ${lexiconPath} new_lexicon.pl
-+    rm prolog/lexicon/clex_lexicon.pl
-+    cp new_lexicon.pl prolog/lexicon/clex_lexicon.pl
++  patches = [
++    # Fix gcc-13 build:
++    #   https://github.com/p4lang/p4c/pull/4084
++    (fetchpatch {
++      name = "gcc-13.patch";
++      url = "https://github.com/p4lang/p4c/commit/6756816100b7c51e3bf717ec55114a8e8575ba1d.patch";
++      hash = "sha256-wWM1qjgQCNMPdrhQF38jzFgODUsAcaHTajdbV7L3y8o=";
++    })
++  ];
++
++  postFetch = ''
++    rm -rf backends/ebpf/runtime/contrib/libbpf
++    rm -rf control-plane/p4runtime
 +  '';
 +
-+  buildPhase = ''
-+    make SHELL=${stdenv.shell} build
-+  '';
++  cmakeFlags = [
++    "-DENABLE_BMV2=${toCMakeBoolean enableBMV2}"
++    "-DENABLE_EBPF=${toCMakeBoolean enableBPF}"
++    "-DENABLE_UBPF=${toCMakeBoolean enableBPF}"
++    "-DENABLE_DPDK=${toCMakeBoolean enableDPDK}"
++    "-DENABLE_P4C_GRAPHS=${toCMakeBoolean enableGraphBackend}"
++    "-DENABLE_P4TEST=${toCMakeBoolean enableP4Tests}"
++    "-DENABLE_DOCS=${toCMakeBoolean enableDocumentation}"
++    "-DENABLE_GC=ON"
++    "-DENABLE_GTESTS=${toCMakeBoolean enableGTests}"
++    "-DENABLE_PROTOBUF_STATIC=OFF" # static protobuf has been removed since 3.21.6
++    "-DENABLE_MULTITHREAD=${toCMakeBoolean enableMultithreading}"
++    "-DENABLE_GMP=ON"
++  ];
 +
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp ape.exe $out
-+    makeWrapper $out/ape.exe $out/bin/ape --add-flags ace
-+  '';
++  checkTarget = "check";
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    bison
++    flex
++    cmake
++    protobuf
++    python3
++  ]
++  ++ lib.optionals enableDocumentation [
++    doxygen
++    graphviz
++  ]
++  ++ lib.optionals enableBPF [
++    libllvm
++    libbpf
++  ];
++
++  buildInputs = [
++    protobuf
++    boost
++    boehmgc
++    gmp
++    flex
++  ];
 +
 +  meta = {
-+    description = description;
-+    homepage = "https://github.com/Attempto/APE";
-+    license = license;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ yrashk ];
-+    mainProgram = "ape";
++    changelog = "https://github.com/p4lang/p4c/releases";
++    description = "Reference compiler for the P4 programming language";
++    homepage = "https://github.com/p4lang/p4c";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      raitobezarius
++      govanify
++    ];
++    platforms = lib.platforms.linux;
 +  };
-+}
++})
+diff --git a/pkgs/development/compilers/p4c/default.nix b/pkgs/development/compilers/p4c/default.nix
+deleted file mode 100644
+index 2bb196df1263..000000000000
+--- a/pkgs/development/compilers/p4c/default.nix
++++ /dev/null
+@@ -1,111 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  cmake,
+-  boehmgc,
+-  bison,
+-  flex,
+-  protobuf,
+-  gmp,
+-  boost,
+-  python3,
+-  doxygen,
+-  graphviz,
+-  libbpf,
+-  libllvm,
+-  enableDocumentation ? true,
+-  enableBPF ? true,
+-  enableDPDK ? true,
+-  enableBMV2 ? true,
+-  enableGraphBackend ? true,
+-  enableP4Tests ? true,
+-  enableGTests ? true,
+-  enableMultithreading ? false,
+-}:
+-let
+-  toCMakeBoolean = v: if v then "ON" else "OFF";
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "p4c";
+-  version = "1.2.4.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "p4lang";
+-    repo = "p4c";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-Whdryz1Gt0ymE7cj+mI95lW3Io9yBvLqcWa04gu5zEw=";
+-    fetchSubmodules = true;
+-  };
+-
+-  patches = [
+-    # Fix gcc-13 build:
+-    #   https://github.com/p4lang/p4c/pull/4084
+-    (fetchpatch {
+-      name = "gcc-13.patch";
+-      url = "https://github.com/p4lang/p4c/commit/6756816100b7c51e3bf717ec55114a8e8575ba1d.patch";
+-      hash = "sha256-wWM1qjgQCNMPdrhQF38jzFgODUsAcaHTajdbV7L3y8o=";
+-    })
+-  ];
+-
+-  postFetch = ''
+-    rm -rf backends/ebpf/runtime/contrib/libbpf
+-    rm -rf control-plane/p4runtime
+-  '';
+-
+-  cmakeFlags = [
+-    "-DENABLE_BMV2=${toCMakeBoolean enableBMV2}"
+-    "-DENABLE_EBPF=${toCMakeBoolean enableBPF}"
+-    "-DENABLE_UBPF=${toCMakeBoolean enableBPF}"
+-    "-DENABLE_DPDK=${toCMakeBoolean enableDPDK}"
+-    "-DENABLE_P4C_GRAPHS=${toCMakeBoolean enableGraphBackend}"
+-    "-DENABLE_P4TEST=${toCMakeBoolean enableP4Tests}"
+-    "-DENABLE_DOCS=${toCMakeBoolean enableDocumentation}"
+-    "-DENABLE_GC=ON"
+-    "-DENABLE_GTESTS=${toCMakeBoolean enableGTests}"
+-    "-DENABLE_PROTOBUF_STATIC=OFF" # static protobuf has been removed since 3.21.6
+-    "-DENABLE_MULTITHREAD=${toCMakeBoolean enableMultithreading}"
+-    "-DENABLE_GMP=ON"
+-  ];
+-
+-  checkTarget = "check";
+-
+-  strictDeps = true;
+-
+-  nativeBuildInputs = [
+-    bison
+-    flex
+-    cmake
+-    protobuf
+-    python3
+-  ]
+-  ++ lib.optionals enableDocumentation [
+-    doxygen
+-    graphviz
+-  ]
+-  ++ lib.optionals enableBPF [
+-    libllvm
+-    libbpf
+-  ];
+-
+-  buildInputs = [
+-    protobuf
+-    boost
+-    boehmgc
+-    gmp
+-    flex
+-  ];
+-
+-  meta = {
+-    changelog = "https://github.com/p4lang/p4c/releases";
+-    description = "Reference compiler for the P4 programming language";
+-    homepage = "https://github.com/p4lang/p4c";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [
+-      raitobezarius
+-      govanify
+-    ];
+-    platforms = lib.platforms.linux;
+-  };
+-})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index abcab84e7a1c..83d51e990a04 100644
+index 83d51e990a04..3b76d55a700b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11587,8 +11587,7 @@ with pkgs;
+@@ -2917,10 +2917,6 @@ with pkgs;
  
-   xml2rfc = with python3Packages; toPythonApplication xml2rfc;
+   optifine = optifinePackages.optifine-latest;
  
--  ape = callPackage ../applications/misc/ape { };
--  apeClex = callPackage ../applications/misc/ape/apeclex.nix { };
-+  apeClex = callPackage ../by-name/ap/ape/apeclex.nix { };
+-  p4c = callPackage ../development/compilers/p4c {
+-    protobuf = protobuf_21;
+-  };
+-
+   packagekit = callPackage ../tools/package-management/packagekit { };
  
-   # Unix tools
-   unixtools = recurseIntoAttrs (callPackages ./unixtools.nix { });
+   pakcs = callPackage ../development/compilers/pakcs { };
