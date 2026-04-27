@@ -1,31 +1,48 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprwayland-scanner: fix changelog url
-Date: Mon, 27 Apr 2026 20:44:55 +0000
-Message-ID: <514185.patch.db6d75c94796@nixpkgs.nixlore.dev>
-In-Reply-To: <514185@nixpkgs.nixlore.dev>
-References: <514185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] kernel updates for 2026-04-27
+Date: Mon, 27 Apr 2026 20:45:00 +0000
+Message-ID: <514186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514185/commits/db6d75c947967d5eeafea17fdc04e7ddb9309e28
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514186
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprwayland-scanner/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/hy/hyprwayland-scanner/package.nix b/pkgs/by-name/hy/hyprwayland-scanner/package.nix
-index 52dc4fed646d..752e54bb2134 100644
---- a/pkgs/by-name/hy/hyprwayland-scanner/package.nix
-+++ b/pkgs/by-name/hy/hyprwayland-scanner/package.nix
-@@ -34,7 +34,7 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     homepage = "https://github.com/hyprwm/hyprwayland-scanner";
-     description = "Hyprland version of wayland-scanner in and for C++";
--    changelog = "https://github.com/hyprwm/hyprwayland-scanner/releases/tag/${finalAttrs.version}";
-+    changelog = "https://github.com/hyprwm/hyprwayland-scanner/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.bsd3;
-     teams = [ lib.teams.hyprland ];
-     mainProgram = "hyprwayland-scanner";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+cc @NixOS/linux-kernel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514186
+base-commit: e1bd5e9e7d2934ed96deb707dbeeb840439ea630
