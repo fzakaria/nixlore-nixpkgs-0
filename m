@@ -1,22 +1,17 @@
-From: "MrFaul" <MrFaul@users.noreply.github.com>
+From: "7591yj" <7591yj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openthread-border-router: init at 0-unstable-2025-06-12
-Date: Mon, 27 Apr 2026 11:14:39 +0000
-Message-ID: <502388.c4326498433@nixpkgs.nixlore.dev>
-In-Reply-To: <502388@nixpkgs.nixlore.dev>
-References: <502388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gexiv2_0_16: init at 0.16.0
+Date: Mon, 27 Apr 2026 17:10:06 +0000
+Message-ID: <502190.c4328971242@nixpkgs.nixlore.dev>
+In-Reply-To: <502190@nixpkgs.nixlore.dev>
+References: <502190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502388#issuecomment-4326498433
-X-GitHub-Login: MrFaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502190#issuecomment-4328971242
+X-GitHub-Login: 7591yj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inbuild OTBR support is all over the product page,
-sry to be blunt but RTFM.
-
-We shouldn't hijack this thread with device specifics, it would have no end.
-I managed to get old ConBee II running, I'm sure you'll figure it out too.
-
-Oh but one important side note, be sure you pass BT to your Matter server <- this should be included in the wiki stub.
-Commissiong might fail otherwise.
+First of all, thank you for the review and sorry for the late reply.
+I would be happy to maintain the package, although this would be my first time contributing to the project. 
+If that is not an issue, I have added myself to `meta.maintainers` in the last commit.
