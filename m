@@ -1,27 +1,17 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: build zig module
-Date: Mon, 27 Apr 2026 13:18:08 +0000
-Message-ID: <512390.rc3147562355@nixpkgs.nixlore.dev>
-In-Reply-To: <512390.rc3146481578@nixpkgs.nixlore.dev>
-References: <512390@nixpkgs.nixlore.dev> <512390.rc3146481578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usbvfiod: fix links for homepage and changelog
+Date: Mon, 27 Apr 2026 13:39:10 +0000
+Message-ID: <512367.r4181356475@nixpkgs.nixlore.dev>
+In-Reply-To: <512367@nixpkgs.nixlore.dev>
+References: <512367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512390#discussion_r3147562355
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512367#pullrequestreview-4181356475
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "dakra";
-> +    repo = "ghostel";
-> +    rev = "fdfb68f70ca6f43277ef8a0ba4103631857e4ad4";
-> +    hash = "sha256-u3zUj5uUHqFEP7mjmADNB6n6n/LmGR6ne0ylalop8WI=";
-> +  };
-> +
-> +  module = stdenv.mkDerivation (finalAttrs: {
+Approved.
 
-Sadly, the zig hook cannot work with other existing defined phases now.
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>
