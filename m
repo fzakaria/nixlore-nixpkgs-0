@@ -1,67 +1,21 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh: fix sigsuspend probe under autoconf 2.73 / C23
-Date: Mon, 27 Apr 2026 10:11:45 +0000
-Message-ID: <513971.patch.19b2d2acefe3@nixpkgs.nixlore.dev>
-In-Reply-To: <513971@nixpkgs.nixlore.dev>
-References: <513971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lpac, easylpac: fix Darwin build
+Date: Mon, 27 Apr 2026 10:14:03 +0000
+Message-ID: <513669.c4326088421@nixpkgs.nixlore.dev>
+In-Reply-To: <513669@nixpkgs.nixlore.dev>
+References: <513669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513971/commits/19b2d2acefe30e969cbaa46cdf00409ec1cecc9f
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513669#issuecomment-4326088421
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-autoconf 2.73 makes AC_PROG_CC pick -std=gnu23, which rejects the K&R
-handler in the zsh_cv_sys_sigsuspend probe. The compile failure flips
-the probe to "no", defines BROKEN_POSIX_SIGSUSPEND, and the resulting
-racy pause() fallback hangs $(...) on a lost SIGCHLD.
+> I don't have a Mac to test with - I suppose since OSX is missing libmbim and libqmi support, only USB PC/SC readers can be used? Anyway, once you update the PR to include the now-merged 0.8.0.3 EasyLPAC this all seems good.
 
-Upstream dropped the probe in 8dd271fdec52; that does not apply on 5.9
-with the PCRE backports here, so just prototype the handler.
+The drop-down selection allowed me to choose between at and pcsc. I don't have the USB reader with me, so I couldn't test actual communication on MacOS, but I'm somewhat confident it'll work, as pcsclite stuff is provided by the apple framework.
 
-Fixes #513543
-Fixes #513019
----
- .../zs/zsh/fix-sigsuspend-probe-c23.patch       | 17 +++++++++++++++++
- pkgs/by-name/zs/zsh/package.nix                 |  3 +++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/by-name/zs/zsh/fix-sigsuspend-probe-c23.patch
+Edit: I got a 'regular size' smart card reader, and EasyLPAC can indeed show it in the device selection. I didn't try to fit the pins of a eSIM SIM card to it, but this should be sufficient as a test case:
 
-diff --git a/pkgs/by-name/zs/zsh/fix-sigsuspend-probe-c23.patch b/pkgs/by-name/zs/zsh/fix-sigsuspend-probe-c23.patch
-new file mode 100644
-index 000000000000..46c060b235d2
---- /dev/null
-+++ b/pkgs/by-name/zs/zsh/fix-sigsuspend-probe-c23.patch
-@@ -0,0 +1,17 @@
-+Prototype the K&R handler so the probe still compiles under -std=gnu23
-+(selected by autoconf 2.73). Upstream removed the probe in 8dd271fdec52,
-+which does not apply against 5.9 with the PCRE backports.
-+
-+https://github.com/NixOS/nixpkgs/issues/513543
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -2334,8 +2334,7 @@ if test x$signals_style = xPOSIX_SIGNALS; then
-+ #include <signal.h>
-+ #include <unistd.h>
-+ int child=0;
-+-void handler(sig)
-+-    int sig;
-++void handler(int sig)
-+ {if(sig==SIGCHLD) child=1;}
-+ int main() {
-+     struct sigaction act;
-diff --git a/pkgs/by-name/zs/zsh/package.nix b/pkgs/by-name/zs/zsh/package.nix
-index fda96e5f40e5..1ec13496c599 100644
---- a/pkgs/by-name/zs/zsh/package.nix
-+++ b/pkgs/by-name/zs/zsh/package.nix
-@@ -63,6 +63,9 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-bl1PG9Zk1wK+2mfbCBhD3OEpP8HQboqEO8sLFqX8DmA=";
-       excludes = [ "ChangeLog" ];
-     })
-+    # autoconf 2.73 picks -std=gnu23, breaking the K&R sigsuspend probe and
-+    # causing $(...) hangs. Drop with the next zsh release.
-+    ./fix-sigsuspend-probe-c23.patch
-   ]
-   ++ lib.optionals stdenv.cc.isGNU [
-     # Fixes compilation with gcc >= 14.
+https://github.com/user-attachments/assets/ce4c0d77-1c8f-447d-9af1-44db0a852f47
