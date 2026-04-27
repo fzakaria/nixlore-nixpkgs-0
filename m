@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pgbackrest: project was archived
-Date: Mon, 27 Apr 2026 19:45:26 +0000
-Message-ID: <514043.c4329962044@nixpkgs.nixlore.dev>
-In-Reply-To: <514043@nixpkgs.nixlore.dev>
-References: <514043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openfga-sdk: 0.10.1 -> 0.10.2
+Date: Mon, 27 Apr 2026 19:46:03 +0000
+Message-ID: <513575.merged.1777319163@nixpkgs.nixlore.dev>
+In-Reply-To: <513575@nixpkgs.nixlore.dev>
+References: <513575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514043#issuecomment-4329962044
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513575
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, scheduling for 26.11. That should be sufficient time.
-
-Would still be good to notify users that pgbackrest is abandoned. E.g. via module warnings.
+Merged into master as 4c6a92addc352436017479fc59a262a8bfd45837.
