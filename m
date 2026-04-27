@@ -1,15 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gws: 0.22.1 -> 0.22.3
-Date: Mon, 27 Apr 2026 16:07:42 +0000
-Message-ID: <504669.closed.1777306062@nixpkgs.nixlore.dev>
-In-Reply-To: <504669@nixpkgs.nixlore.dev>
-References: <504669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sydbox: 3.49.1 -> 3.51.2
+Date: Mon, 27 Apr 2026 19:07:00 +0000
+Message-ID: <504884.c4329718157@nixpkgs.nixlore.dev>
+In-Reply-To: <504884@nixpkgs.nixlore.dev>
+References: <504884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504669
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504884#issuecomment-4329718157
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6816
