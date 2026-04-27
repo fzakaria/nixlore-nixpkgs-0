@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ed-odyssey-materials-helper: 3.6.6 -> 3.6.7
-Date: Mon, 27 Apr 2026 09:33:43 +0000
-Message-ID: <513951.patch.87f88ccefa0e@nixpkgs.nixlore.dev>
-In-Reply-To: <513951@nixpkgs.nixlore.dev>
-References: <513951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] impression: 3.5.4 -> 3.5.5
+Date: Mon, 27 Apr 2026 09:34:25 +0000
+Message-ID: <513952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513951/commits/87f88ccefa0e1314082f5326ad45370a275adf65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513952
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/ed-odyssey-materials-helper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #472173.
 
-diff --git a/pkgs/by-name/ed/ed-odyssey-materials-helper/package.nix b/pkgs/by-name/ed/ed-odyssey-materials-helper/package.nix
-index 72b8ac4404d2..6c94b65e627e 100644
---- a/pkgs/by-name/ed/ed-odyssey-materials-helper/package.nix
-+++ b/pkgs/by-name/ed/ed-odyssey-materials-helper/package.nix
-@@ -22,13 +22,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "ed-odyssey-materials-helper";
--  version = "3.6.6";
-+  version = "3.6.7";
- 
-   src = fetchFromGitHub {
-     owner = "jixxed";
-     repo = "ed-odyssey-materials-helper";
-     tag = version;
--    hash = "sha256-ljCN2tW7iH+kTiSXwUt+OsAhjYKlAy0W5x/JDmQeR6M=";
-+    hash = "sha256-7Hg9DkriLsg9zGG4VL5q2qUkm61kN+kOeGz8Ji7QGjk=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513952
+base-commit: e5dc0645c0d33cd074172d8d9b77aa6533d67ca2
