@@ -1,152 +1,91 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] stdenv.mkDerivation: avoid checking dependency list for empty lists
-Date: Mon, 27 Apr 2026 04:06:56 +0000
-Message-ID: <513858.patch.7b8b8413eaee@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] stdenv.mkDerivation: only run fold if an invalid type or list is passed
+Date: Mon, 27 Apr 2026 04:06:57 +0000
+Message-ID: <513858.patch.ec66d5fc0969@nixpkgs.nixlore.dev>
 In-Reply-To: <513858@nixpkgs.nixlore.dev>
 References: <513858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513858/commits/7b8b8413eaeed0840ee56ead9143dcc383adafb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513858/commits/ec66d5fc09695751f00f12f17347ccf76163ee43
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/make-derivation.nix | 116 ++++++++++++++++--------
- 1 file changed, 80 insertions(+), 36 deletions(-)
+ pkgs/stdenv/generic/make-derivation.nix | 34 ++++++++++++++++---------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index ed6d984d5f15..e02b6e436a68 100644
+index e02b6e436a68..7f0b8c2809ad 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -468,24 +468,44 @@ let
+@@ -13,6 +13,7 @@ stdenv:
+ let
+   # Lib attributes are inherited to the lexical scope for performance reasons.
+   inherit (lib)
++    all
+     assertMsg
+     attrNames
+     concatLists
+@@ -31,6 +32,7 @@ let
+     isDerivation
+     isInt
+     isList
++    isPath
+     isString
+     mapAttrs
+     mapNullable
+@@ -44,7 +46,6 @@ let
+     toFunction
+     unique
+     zipAttrsWith
+-    isPath
+     seq
+     ;
  
-         outputs = outputs';
+@@ -226,6 +227,8 @@ let
+   # TODO(@Ericson2314): Make always true and remove / resolve #178468
+   defaultStrictDeps = if config.strictDepsByDefault then true else hostPlatform != buildPlatform;
  
--        buildBuildOutputs = map (drv: getDev drv.__spliced.buildBuild or drv) (
--          checkDependencyList "depsBuildBuild" depsBuildBuild
--        );
--        buildHostOutputs = map (drv: getDev drv.__spliced.buildHost or drv) (
--          checkDependencyList "nativeBuildInputs" nativeBuildInputs'
--        );
--        buildTargetOutputs = map (drv: getDev drv.__spliced.buildTarget or drv) (
--          checkDependencyList "depsBuildTarget" depsBuildTarget
--        );
--        hostHostOutputs = map (drv: getDev drv.__spliced.hostHost or drv) (
--          checkDependencyList "depsHostHost" depsHostHost
--        );
--        hostTargetOutputs = map (drv: getDev drv.__spliced.hostTarget or drv) (
--          checkDependencyList "buildInputs" buildInputs'
--        );
--        targetTargetOutputs = map (drv: getDev drv.__spliced.targetTarget or drv) (
--          checkDependencyList "depsTargetTarget" depsTargetTarget
--        );
-+        buildBuildOutputs =
-+          if depsBuildBuild == [ ] then
-+            [ ]
-+          else
-+            map (drv: getDev drv.__spliced.buildBuild or drv) (
-+              checkDependencyList "depsBuildBuild" depsBuildBuild
-+            );
-+        buildHostOutputs =
-+          if nativeBuildInputs' == [ ] then
-+            [ ]
-+          else
-+            map (drv: getDev drv.__spliced.buildHost or drv) (
-+              checkDependencyList "nativeBuildInputs" nativeBuildInputs'
-+            );
-+        buildTargetOutputs =
-+          if depsBuildTarget == [ ] then
-+            [ ]
-+          else
-+            map (drv: getDev drv.__spliced.buildTarget or drv) (
-+              checkDependencyList "depsBuildTarget" depsBuildTarget
-+            );
-+        hostHostOutputs =
-+          if depsHostHost == [ ] then
-+            [ ]
-+          else
-+            map (drv: getDev drv.__spliced.hostHost or drv) (checkDependencyList "depsHostHost" depsHostHost);
-+        hostTargetOutputs =
-+          if buildInputs' == [ ] then
-+            [ ]
-+          else
-+            map (drv: getDev drv.__spliced.hostTarget or drv) (checkDependencyList "buildInputs" buildInputs');
-+        targetTargetOutputs =
-+          if depsTargetTarget == [ ] then
-+            [ ]
-+          else
-+            map (drv: getDev drv.__spliced.targetTarget or drv) (
-+              checkDependencyList "depsTargetTarget" depsTargetTarget
-+            );
-         allDependencies = concatLists [
-           buildBuildOutputs
-           buildHostOutputs
-@@ -495,24 +515,48 @@ let
-           targetTargetOutputs
-         ];
- 
--        propagatedBuildBuildOutputs = map (drv: getDev drv.__spliced.buildBuild or drv) (
--          checkDependencyList "depsBuildBuildPropagated" depsBuildBuildPropagated
--        );
--        propagatedBuildHostOutputs = map (drv: getDev drv.__spliced.buildHost or drv) (
--          checkDependencyList "propagatedNativeBuildInputs" propagatedNativeBuildInputs
--        );
--        propagatedBuildTargetOutputs = map (drv: getDev drv.__spliced.buildTarget or drv) (
--          checkDependencyList "depsBuildTargetPropagated" depsBuildTargetPropagated
--        );
--        propagatedHostHostOutputs = map (drv: getDev drv.__spliced.hostHost or drv) (
--          checkDependencyList "depsHostHostPropagated" depsHostHostPropagated
--        );
--        propagatedHostTargetOutputs = map (drv: getDev drv.__spliced.hostTarget or drv) (
--          checkDependencyList "propagatedBuildInputs" propagatedBuildInputs
--        );
--        propagatedTargetTargetOutputs = map (drv: getDev drv.__spliced.targetTarget or drv) (
--          checkDependencyList "depsTargetTargetPropagated" depsTargetTargetPropagated
--        );
-+        propagatedBuildBuildOutputs =
-+          if depsBuildBuildPropagated == [ ] then
-+            [ ]
-+          else
-+            map (drv: getDev drv.__spliced.buildBuild or drv) (
-+              checkDependencyList "depsBuildBuildPropagated" depsBuildBuildPropagated
-+            );
-+        propagatedBuildHostOutputs =
-+          if propagatedNativeBuildInputs == [ ] then
-+            [ ]
-+          else
-+            map (drv: getDev drv.__spliced.buildHost or drv) (
-+              checkDependencyList "propagatedNativeBuildInputs" propagatedNativeBuildInputs
-+            );
-+        propagatedBuildTargetOutputs =
-+          if depsBuildTargetPropagated == [ ] then
-+            [ ]
-+          else
-+            map (drv: getDev drv.__spliced.buildTarget or drv) (
-+              checkDependencyList "depsBuildTargetPropagated" depsBuildTargetPropagated
-+            );
-+        propagatedHostHostOutputs =
-+          if depsHostHostPropagated == [ ] then
-+            [ ]
-+          else
-+            map (drv: getDev drv.__spliced.hostHost or drv) (
-+              checkDependencyList "depsHostHostPropagated" depsHostHostPropagated
-+            );
-+        propagatedHostTargetOutputs =
-+          if propagatedBuildInputs == [ ] then
-+            [ ]
-+          else
-+            map (drv: getDev drv.__spliced.hostTarget or drv) (
-+              checkDependencyList "propagatedBuildInputs" propagatedBuildInputs
-+            );
-+        propagatedTargetTargetOutputs =
-+          if depsTargetTargetPropagated == [ ] then
-+            [ ]
-+          else
-+            map (drv: getDev drv.__spliced.targetTarget or drv) (
-+              checkDependencyList "depsTargetTargetPropagated" depsTargetTargetPropagated
-+            );
-         allPropagatedDependencies = concatLists [
-           propagatedBuildBuildOutputs
-           propagatedBuildHostOutputs
++  isSingularDependency = dep: dep == null || isDerivation dep || isString dep || isPath dep;
++
+   canExecuteHostOnBuild = buildPlatform.canExecute hostPlatform;
+   defaultHardeningFlags =
+     if stdenvHasCC then
+@@ -429,17 +432,24 @@ let
+       checkDependencyList = checkDependencyList' [ ];
+       checkDependencyList' =
+         positions: name: deps:
+-        seq (foldl' (
+-          index: dep:
+-          if dep == null || isDerivation dep || isString dep || isPath dep then
+-            index + 1
+-          else if isList dep then
+-            seq (checkDependencyList' ([ index ] ++ positions) name dep) (index + 1)
+-          else
+-            throw "Dependency is not of a valid type: ${
+-              concatMapStrings (ix: "element ${toString ix} of ") ([ index ] ++ positions)
+-            }${name} for ${attrs.name or attrs.pname}"
+-        ) 1 deps) deps;
++        if all isSingularDependency deps then
++          deps
++        else
++          # iterate again with the index if an invalid type was passed, or we
++          # need to recurse into a sublist. making sublists take longer is
++          # worth it, since nobody uses them and handling them makes normal
++          # dependencies slower
++          seq (foldl' (
++            index: dep:
++            if isSingularDependency dep then
++              index + 1
++            else if isList dep then
++              seq (checkDependencyList' ([ index ] ++ positions) name dep) (index + 1)
++            else
++              throw "Dependency is not of a valid type: ${
++                concatMapStrings (ix: "element ${toString ix} of ") ([ index ] ++ positions)
++              }${name} for ${attrs.name or attrs.pname}"
++          ) 1 deps) deps;
+     in
+     if erroneousHardeningFlags != [ ] then
+       abort (
