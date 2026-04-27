@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluent-reader: 1.2.1 -> 1.2.2
-Date: Mon, 27 Apr 2026 00:58:23 +0000
-Message-ID: <513835.patch.079f50225317@nixpkgs.nixlore.dev>
-In-Reply-To: <513835@nixpkgs.nixlore.dev>
-References: <513835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 0.28.2 -> 0.34.1
+Date: Mon, 27 Apr 2026 00:59:43 +0000
+Message-ID: <513830.c4323500786@nixpkgs.nixlore.dev>
+In-Reply-To: <513830@nixpkgs.nixlore.dev>
+References: <513830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513835/commits/079f50225317d32ac119275555d930039abdc172
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513830#issuecomment-4323500786
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluent-reader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/fluent-reader/package.nix b/pkgs/by-name/fl/fluent-reader/package.nix
-index 282835570157..4da9aa2f4341 100644
---- a/pkgs/by-name/fl/fluent-reader/package.nix
-+++ b/pkgs/by-name/fl/fluent-reader/package.nix
-@@ -6,11 +6,11 @@
- 
- let
-   pname = "fluent-reader";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchurl {
-     url = "https://github.com/yang991178/fluent-reader/releases/download/v${version}/Fluent.Reader.${version}.AppImage";
--    hash = "sha256-83bqDyiPcAKIEejIPLSVLb8hxAtNogF98nYbOCjZtsg=";
-+    hash = "sha256-AJxE1X6X/KJg/6xWZQJyvgHj9TabFBk2TQdotDs4iWQ=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 513830`
+Commit: [`fce9e8eb7fd9ed4bb2639241dc4038dc65456904`](https://github.com/NixOS/nixpkgs/commit/fce9e8eb7fd9ed4bb2639241dc4038dc65456904) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fce9e8eb7fd9ed4bb2639241dc4038dc65456904..pull/513830/head))
+Merge: [`246887e156faad163053186bdb0446197bde6c8b`](https://github.com/NixOS/nixpkgs/commit/246887e156faad163053186bdb0446197bde6c8b)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/24971373718
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- resterm
