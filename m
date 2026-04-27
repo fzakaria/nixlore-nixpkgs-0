@@ -1,97 +1,45 @@
-From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leshade: init at 2.5.0
-Date: Mon, 27 Apr 2026 15:20:00 +0000
-Message-ID: <514067.patch.c1babfe93b28@nixpkgs.nixlore.dev>
-In-Reply-To: <514067@nixpkgs.nixlore.dev>
-References: <514067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poedit: 3.6.2 -> 3.9
+Date: Mon, 27 Apr 2026 15:25:35 +0000
+Message-ID: <514064.c4328245124@nixpkgs.nixlore.dev>
+In-Reply-To: <514064@nixpkgs.nixlore.dev>
+References: <514064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514067/commits/c1babfe93b287d2e6f99cd3d99e99b3a69605709
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514064#issuecomment-4328245124
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/leshade/package.nix | 72 +++++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/le/leshade/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/le/leshade/package.nix b/pkgs/by-name/le/leshade/package.nix
-new file mode 100644
-index 000000000000..4010b0fc3639
---- /dev/null
-+++ b/pkgs/by-name/le/leshade/package.nix
-@@ -0,0 +1,72 @@
-+{
-+  lib,
-+  python3,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  qt6,
-+}:
-+
-+python3.pkgs.buildPythonApplication (finalAttrs: {
-+  pname = "leshade";
-+  version = "2.5.0";
-+
-+  pyproject = false;
-+
-+  src = fetchFromGitHub {
-+    owner = "Ishidawg";
-+    repo = "LeShade";
-+    tag = finalAttrs.version;
-+    hash = "sha256-QhfXs003/70zMWzYp1pZXICYHlt0GQnwCx4QgDDlsik=";
-+  };
-+
-+  dontWrapQtApps = true;
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtwayland
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    pyside6
-+    certifi
-+  ];
-+
-+  makeWrapperArgs = [
-+    "--prefix"
-+    "PYTHONPATH"
-+    ":"
-+    (placeholder "out" + "/share/leshade")
-+  ];
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+  '';
-+
-+  postInstall = ''
-+    rm $out/bin/leshade
-+    cp $out/share/leshade/main.py $out/bin/leshade
-+    chmod +x $out/bin/leshade
-+
-+    substituteInPlace $out/share/applications/leshade.desktop \
-+      --replace-fail "Icon=io.github.ishidawg.LeShade" "Icon=leshade"
-+  '';
-+
-+  meta = {
-+    description = "ReShade manager for Linux";
-+    mainProgram = "leshade";
-+    homepage = "https://github.com/Ishidawg/LeShade";
-+    changelog = "https://github.com/Ishidawg/LeShade/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ amadejkastelic ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 514064`
+Commit: [`7bab02cbb9300f112e14f6ac30149c7ecf75b480`](https://github.com/NixOS/nixpkgs/commit/7bab02cbb9300f112e14f6ac30149c7ecf75b480) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7bab02cbb9300f112e14f6ac30149c7ecf75b480..pull/514064/head))
+Merge: [`e42a7adde78f2438f496ebb97b1e399d30e4e715`](https://github.com/NixOS/nixpkgs/commit/e42a7adde78f2438f496ebb97b1e399d30e4e715)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/25003495671
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- poedit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- poedit
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
