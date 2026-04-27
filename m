@@ -1,54 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rafaelrc7" <contact@rafaelrc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] zvm: 0.8.11 -> 0.8.14
-Date: Mon, 27 Apr 2026 09:53:47 +0000
-Message-ID: <513966.patch.c6762d73788c@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] irpf: Remove unnecessary internal file version
+Date: Mon, 27 Apr 2026 09:53:48 +0000
+Message-ID: <513966.patch.23f5fd2f62fd@nixpkgs.nixlore.dev>
 In-Reply-To: <513966@nixpkgs.nixlore.dev>
 References: <513966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/c6762d73788ced5f2ca44f4a5ed7154499a993a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/23f5fd2f62fd309fe080a9b3a0ec4370fba83127
 X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream requires go 1.26 now.
+Starting in 2026, the upstream package started to include a version in
+the pgd-updater file name. At first I chose to track this version in an
+internal variable. However, I believe this is not necessary, and it is
+simple just to copy the file using a wildcard.
 
-(cherry picked from commit 5367f990bdc5b00e676954a0638e6c0c0dcf1bf6)
+(cherry picked from commit ae6d6010b45aa3c9957c688858c83924b2eead38)
 ---
- pkgs/by-name/zv/zvm/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ir/irpf/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/zv/zvm/package.nix b/pkgs/by-name/zv/zvm/package.nix
-index 3f55670b027d..69630e9cc845 100644
---- a/pkgs/by-name/zv/zvm/package.nix
-+++ b/pkgs/by-name/zv/zvm/package.nix
-@@ -1,23 +1,23 @@
- {
-   lib,
--  buildGoModule,
-+  buildGo126Module,
-   fetchFromGitHub,
-   versionCheckHook,
-   nix-update-script,
- }:
+diff --git a/pkgs/by-name/ir/irpf/package.nix b/pkgs/by-name/ir/irpf/package.nix
+index 9a3862f1d188..2a62d3245a62 100644
+--- a/pkgs/by-name/ir/irpf/package.nix
++++ b/pkgs/by-name/ir/irpf/package.nix
+@@ -14,9 +14,6 @@
+ let
+   # The officially recommended version is Java 17
+   java = jdk17;
+-
+-  # It's not clear yet if this version follows the app version, further updates will probably solve this question
+-  pgd-updater-version = "1.0.0";
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "irpf";
+@@ -59,7 +56,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
  
--buildGoModule rec {
-+buildGo126Module rec {
-   pname = "zvm";
--  version = "0.8.11";
-+  version = "0.8.14";
+     cp --no-preserve=mode -r help lib lib-modulos "$BASEDIR"
  
-   src = fetchFromGitHub {
-     owner = "tristanisham";
-     repo = "zvm";
-     tag = "v${version}";
--    hash = "sha256-RMXF69zqqNK3tifbeDM7dxkiHMws7n+PeeHvCUK7/OU=";
-+    hash = "sha256-MAE7zs60DFIicYRtMhstzsOiS2flVv+dyPJVmcyAEio=";
-   };
+-    install -Dm644 irpf.jar Leia-me.htm offline.png online.png pgd-updater-${pgd-updater-version}.jar "$BASEDIR"
++    install -Dm644 irpf.jar Leia-me.htm offline.png online.png pgd-updater-*.*.*.jar "$BASEDIR"
  
--  vendorHash = "sha256-dM9FiUucSBkk8L93HfzoHQ1EyyRmAZjfedvOyRBDFBA=";
-+  vendorHash = "sha256-29hFuQnLPdLkAG4x5QWqXqBIGtppi/rj3OuTfMBgTAI=";
- 
-   doInstallCheck = true;
-   versionCheckProgramArg = "--version";
+     # make xdg-open overrideable at runtime
+     makeWrapper ${lib.getExe java} $out/bin/irpf \
