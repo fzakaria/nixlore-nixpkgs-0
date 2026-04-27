@@ -1,30 +1,51 @@
-From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
+From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] shibboleth-sp: fix build failure
-Date: Mon, 27 Apr 2026 01:00:47 +0000
-Message-ID: <513836.patch.35ef5570b4cf@nixpkgs.nixlore.dev>
-In-Reply-To: <513836@nixpkgs.nixlore.dev>
-References: <513836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hello: enable __structuredAttrs
+Date: Mon, 27 Apr 2026 01:02:50 +0000
+Message-ID: <513834.c4323508125@nixpkgs.nixlore.dev>
+In-Reply-To: <513834@nixpkgs.nixlore.dev>
+References: <513834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513836/commits/35ef5570b4cf5440a7cace8388395ea7abee0e19
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513834#issuecomment-4323508125
+X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shibboleth-sp/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sh/shibboleth-sp/package.nix b/pkgs/by-name/sh/shibboleth-sp/package.nix
-index 8e99a8e0578b..3de29985c7f6 100644
---- a/pkgs/by-name/sh/shibboleth-sp/package.nix
-+++ b/pkgs/by-name/sh/shibboleth-sp/package.nix
-@@ -69,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--with-saml=${opensaml-cpp}"
-     "--with-boost=${boost.dev}"
-     "--with-fastcgi"
-+    "--with-boost=${boost.dev}"
-     "CXXFLAGS=-std=c++14"
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513834`
+Commit: `1d3923eb606d15cfcdfe605c08b02e3a796e06e1`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.checkpointBuildTools
+
+  :white_check_mark: 21 packages built:
+
+- hello (tests.config.allowPkgsInPermittedInsecurePackages)
+- tests.arrayUtilities.getRunpathEntries.hello
+- tests.arrayUtilities.getRunpathEntries.staticElfFileFails
+- tests.devShellTools.unstructuredDerivationInputEnv
+- tests.devShellTools.valueToString
+- tests.hardeningFlags-clang.stackClashProtectionExplicitDisabled
+- tests.hardeningFlags-clang.stackClashProtectionStdenvUnsupp
+- tests.hardeningFlags.stackClashProtectionExplicitDisabled (tests.hardeningFlags-gcc.stackClashProtectionExplicitDisabled)
+- tests.hardeningFlags.stackClashProtectionExplicitEnabled (tests.hardeningFlags-gcc.stackClashProtectionExplicitEnabled)
+- tests.hardeningFlags.stackClashProtectionStdenvUnsupp (tests.hardeningFlags-gcc.stackClashProtectionStdenvUnsupp)
+- tests.pkgs-lib.formats
+- tests.pkgs-lib.formats-tests
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.testers.testBuildFailure.helloDoesNotFail
+- tests.trivial-builders.concat
+- tests.trivial-builders.linkFarm
+- tests.trivial-builders.references
+- tests.trivial-builders.writeClosure-union
+- tests.trivial-builders.writeShellApplication
+- tests.trivial-builders.writeStringReferencesToFile
