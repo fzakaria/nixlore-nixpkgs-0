@@ -1,75 +1,59 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] stdenv.mkDerivation: invert conditions, move stdenv check upwards
-Date: Mon, 27 Apr 2026 04:06:51 +0000
-Message-ID: <513858.patch.efa31b9d8b44@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] stdenv.mkDerivation: check if host suffix is necessary
+Date: Mon, 27 Apr 2026 04:06:52 +0000
+Message-ID: <513858.patch.9e49230e6dcc@nixpkgs.nixlore.dev>
 In-Reply-To: <513858@nixpkgs.nixlore.dev>
 References: <513858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513858/commits/efa31b9d8b442e92afc0609827816110638d0b50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513858/commits/9e49230e6dcc8315535b4e2c5ade12e87f6d9ab9
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Rather than precomputing what the stdenv host suffix should be, we check
+the condition first. This is even better than turning the concats into
+multiple comparisons (although I'm going to do that as well), since if
+hostPlatform == buildPlatform, we never have to evaluate any further.
 ---
- pkgs/stdenv/generic/make-derivation.nix | 32 +++++++++++++------------
- 1 file changed, 17 insertions(+), 15 deletions(-)
+ pkgs/stdenv/generic/make-derivation.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index f7c935168852..d4493b9aaf4f 100644
+index d4493b9aaf4f..101d25e5bfaf 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -229,7 +229,9 @@ let
+@@ -229,9 +229,8 @@ let
    canExecuteHostOnBuild = buildPlatform.canExecute hostPlatform;
    defaultHardeningFlags =
      (if stdenvHasCC then stdenv.cc else { }).defaultHardeningFlags or knownHardeningFlags;
--  stdenvHostSuffix = optionalString (hostPlatform != buildPlatform) "-${hostPlatform.config}";
-+  stdenvHostSuffix = optionalString (
-+    hostPlatform != buildPlatform && stdenvHasCC
-+  ) "-${hostPlatform.config}";
+-  stdenvHostSuffix = optionalString (
+-    hostPlatform != buildPlatform && stdenvHasCC
+-  ) "-${hostPlatform.config}";
++  hostSuffixNecessary = hostPlatform != buildPlatform && stdenvHasCC;
++  stdenvHostSuffix = "-${hostPlatform.config}";
    stdenvStaticMarker = optionalString isStatic "-static";
    userHook = config.stdenv.userHook or null;
  
-@@ -398,19 +400,6 @@ let
-           actualValue;
-       outputs' = outputs ++ optional separateDebugInfo' "debug";
- 
--      noNonNativeDeps =
--        (
--          depsBuildTarget
--          ++ depsBuildTargetPropagated
--          ++ depsHostHost
--          ++ depsHostHostPropagated
--          ++ buildInputs
--          ++ propagatedBuildInputs
--          ++ depsTargetTarget
--          ++ depsTargetTargetPropagated
--        ) == [ ];
--      dontAddHostSuffix = attrs ? outputHash && !noNonNativeDeps || !stdenvHasCC;
--
-       concretizeFlagImplications =
-         flag: impliesFlags: list:
-         if elem flag list then (list ++ impliesFlags) else list;
-@@ -539,7 +528,20 @@ let
-               # suffix. But we have some weird ones with run-time deps that are
+@@ -529,8 +528,10 @@ let
                # just used for their side-affects. Those might as well since the
                # hash can't be the same. See #32986.
--              hostSuffix = optionalString (!dontAddHostSuffix) stdenvHostSuffix;
-+              hostSuffix = optionalString (
-+                !(attrs ? outputHash)
-+                ||
-+                  (
-+                    depsBuildTarget
-+                    ++ depsBuildTargetPropagated
-+                    ++ depsHostHost
-+                    ++ depsHostHostPropagated
-+                    ++ buildInputs
-+                    ++ propagatedBuildInputs
-+                    ++ depsTargetTarget
-+                    ++ depsTargetTargetPropagated
-+                  ) == [ ]
-+              ) stdenvHostSuffix;
+               hostSuffix = optionalString (
+-                !(attrs ? outputHash)
+-                ||
++                hostSuffixNecessary &&
++                (
++                  !(attrs ? outputHash)
++                  ||
+                   (
+                     depsBuildTarget
+                     ++ depsBuildTargetPropagated
+@@ -541,6 +542,7 @@ let
+                     ++ depsTargetTarget
+                     ++ depsTargetTargetPropagated
+                   ) == [ ]
++                )
+               ) stdenvHostSuffix;
  
                # Disambiguate statically built packages. This was originally
-               # introduce as a means to prevent nix-env to get confused between
