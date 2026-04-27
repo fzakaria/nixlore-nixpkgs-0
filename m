@@ -1,12 +1,12 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/52] autoflake: switch to python3Packages set from python3.pkgs
-Date: Mon, 27 Apr 2026 22:09:18 +0000
-Message-ID: <514227.patch.784c1f857390@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/52] beautysh: switch to python3Packages set from python3.pkgs
+Date: Mon, 27 Apr 2026 22:09:19 +0000
+Message-ID: <514227.patch.0e9aee2c8e0d@nixpkgs.nixlore.dev>
 In-Reply-To: <514227@nixpkgs.nixlore.dev>
 References: <514227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514227/commits/784c1f857390f5cd285a1d7e06dbd22baf698c45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514227/commits/0e9aee2c8e0de79a1eb1b118e9265f2345226b88
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 180c5cac6ae0..727ade61b0a4 100644
+index 727ade61b0a4..6b4f1e8e4590 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1413,7 +1413,7 @@ with pkgs;
+@@ -1573,7 +1573,7 @@ with pkgs;
  
-   authentik-outposts = recurseIntoAttrs (callPackages ../by-name/au/authentik/outposts.nix { });
+   bat-extras = recurseIntoAttrs (lib.makeScope newScope (import ../tools/misc/bat-extras));
  
--  autoflake = with python3.pkgs; toPythonApplication autoflake;
-+  autoflake = with python3Packages; toPythonApplication autoflake;
+-  beautysh = with python3.pkgs; toPythonApplication beautysh;
++  beautysh = with python3Packages; toPythonApplication beautysh;
  
-   azure-cli-extensions = recurseIntoAttrs azure-cli.extensions;
- 
+   inherit (callPackages ../misc/logging/beats/7.x.nix { })
+     auditbeat7
