@@ -1,15 +1,31 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shairport-sync: 5.0.2 -> 5.0.4
-Date: Mon, 27 Apr 2026 16:11:59 +0000
-Message-ID: <514017.merged.1777306319@nixpkgs.nixlore.dev>
-In-Reply-To: <514017@nixpkgs.nixlore.dev>
-References: <514017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.actron-neo-api: 0.5.4 -> 0.5.5
+Date: Mon, 27 Apr 2026 16:12:05 +0000
+Message-ID: <514033.c4328572726@nixpkgs.nixlore.dev>
+In-Reply-To: <514033@nixpkgs.nixlore.dev>
+References: <514033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514017
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514033#issuecomment-4328572726
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 883113188b9dd4162c5aa3ae4d85eb2e22a78772.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514033`
+Commit: `b20841087b9e0c6fc67ac791ccc4a5a9c2b24d7d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.actron-neo-api
+- python313Packages.actron-neo-api.dist
+- python314Packages.actron-neo-api
+- python314Packages.actron-neo-api.dist
+- tests.home-assistant-components.actron_air
