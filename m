@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/filesystem: remove absolute path literals
-Date: Mon, 27 Apr 2026 22:10:45 +0000
-Message-ID: <514225.c4330768016@nixpkgs.nixlore.dev>
-In-Reply-To: <514225@nixpkgs.nixlore.dev>
-References: <514225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/sources: remove absolute path literals
+Date: Mon, 27 Apr 2026 22:10:46 +0000
+Message-ID: <514226.c4330768060@nixpkgs.nixlore.dev>
+In-Reply-To: <514226@nixpkgs.nixlore.dev>
+References: <514226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514225#issuecomment-4330768016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514226#issuecomment-4330768060
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
