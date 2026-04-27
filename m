@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libtmux: 0.55.0 -> 0.55.1
-Date: Mon, 27 Apr 2026 18:42:35 +0000
-Message-ID: <514131.c4329574666@nixpkgs.nixlore.dev>
-In-Reply-To: <514131@nixpkgs.nixlore.dev>
-References: <514131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nixl: override pkgs.nixl with the proper python interpreter
+Date: Mon, 27 Apr 2026 18:44:54 +0000
+Message-ID: <514103.r4183389879@nixpkgs.nixlore.dev>
+In-Reply-To: <514103@nixpkgs.nixlore.dev>
+References: <514103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514131#issuecomment-4329574666
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514103#pullrequestreview-4183389879
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@otavio wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
