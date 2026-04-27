@@ -1,15 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_13: 13.0.3 -> 13.2.0
-Date: Mon, 27 Apr 2026 10:18:29 +0000
-Message-ID: <513905.c4326123952@nixpkgs.nixlore.dev>
-In-Reply-To: <513905@nixpkgs.nixlore.dev>
-References: <513905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.test2ref: 1.1.1 -> 1.2.3
+Date: Mon, 27 Apr 2026 10:19:11 +0000
+Message-ID: <513821.rc3146520094@nixpkgs.nixlore.dev>
+In-Reply-To: <513821.rc3146125804@nixpkgs.nixlore.dev>
+References: <513821@nixpkgs.nixlore.dev> <513821.rc3146125804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513905#issuecomment-4326123952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513821#discussion_r3146520094
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Waiting for https://github.com/NixOS/nixpkgs/pull/513972~~
+> diff --git a/pkgs/development/python-modules/test2ref/default.nix b/pkgs/development/python-modules/test2ref/default.nix
+> @@ -2,22 +2,29 @@
+> [...]
+>  
+> -buildPythonPackage rec {
+> +buildPythonPackage (finalAttrs: {
+>    pname = "test2ref";
+> -  version = "1.1.1";
+> +  version = "1.2.3";
+>    pyproject = true;
+> +  __structuredAttrs = true;
+
+Done.
