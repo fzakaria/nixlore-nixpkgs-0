@@ -1,36 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liferea: 1.16.7 -> 1.16.8
-Date: Mon, 27 Apr 2026 08:17:23 +0000
-Message-ID: <513906.patch.c1685b3e6309@nixpkgs.nixlore.dev>
-In-Reply-To: <513906@nixpkgs.nixlore.dev>
-References: <513906@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_nono_0.35.0_=E2=86=92_0.43.0?=
+Date: Mon, 27 Apr 2026 08:24:03 +0000
+Message-ID: <513907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513906/commits/c1685b3e6309f5bf7fb97ef8e7c3d78e2117a1a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513907
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/liferea/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/li/liferea/package.nix b/pkgs/by-name/li/liferea/package.nix
-index 904c0af98d6e..beeee532908e 100644
---- a/pkgs/by-name/li/liferea/package.nix
-+++ b/pkgs/by-name/li/liferea/package.nix
-@@ -26,11 +26,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "liferea";
--  version = "1.16.7";
-+  version = "1.16.8";
- 
-   src = fetchurl {
-     url = "https://github.com/lwindolf/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
--    hash = "sha256-571mxEqnPVvuJ/r8hU4brtJhiVPxbBOPXhWL3XWmUTI=";
-+    hash = "sha256-DCLWutoUp7tjPfDw1T/6l2tzk1ntDOBpyJxtD/Clhns=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (26.05)
+
+### Package name
+
+nono
+
+### Upstream version
+
+0.43.0
+
+### Nixpkgs version
+
+0.35
+
+### Changelog
+
+https://github.com/always-further/nono/blob/main/CHANGELOG.md
+
+### Additional context
+
+would love to get nono upgraded for both darwin and linux on nixpkgs before 26.05 release!
+
+There is a PR for an older version: https://github.com/NixOS/nixpkgs/pull/511814 
+
+### Notify maintainers
+
+@06kellyjac 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/513907
