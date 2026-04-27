@@ -1,19 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gn: 0-unstable-2026-02-05 -> 0-unstable-2026-03-05
-Date: Mon, 27 Apr 2026 20:28:33 +0000
-Message-ID: <513600.r4183977237@nixpkgs.nixlore.dev>
-In-Reply-To: <513600@nixpkgs.nixlore.dev>
-References: <513600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vscjava.vscode-maven: 0.45.2 -> 0.45.3
+Date: Mon, 27 Apr 2026 20:31:07 +0000
+Message-ID: <514019.merged.1777321867@nixpkgs.nixlore.dev>
+In-Reply-To: <514019@nixpkgs.nixlore.dev>
+References: <514019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513600#pullrequestreview-4183977237
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514019
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`python3Packages.home-assistant-chip-wheels` builds too :)
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Merged into master as 5cc1b2d01e1e7b1fce3ec5d7908f56069213a44c.
