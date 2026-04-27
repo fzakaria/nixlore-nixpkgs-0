@@ -1,12 +1,12 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/52] beancount: switch to python3Packages set from python3.pkgs
-Date: Mon, 27 Apr 2026 22:09:52 +0000
-Message-ID: <514227.patch.fd26693c81a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/52] beancount_2: switch to python3Packages set from python3.pkgs
+Date: Mon, 27 Apr 2026 22:09:53 +0000
+Message-ID: <514227.patch.0ac32dff5c9a@nixpkgs.nixlore.dev>
 In-Reply-To: <514227@nixpkgs.nixlore.dev>
 References: <514227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514227/commits/fd26693c81a2d62a938faea18e01abe35ea7f5ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514227/commits/0ac32dff5c9afd8ad4ef3081314860b97c304327
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 82027fe78a14..ad5244a33859 100644
+index ad5244a33859..d55e4dbfd255 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10819,7 +10819,7 @@ with pkgs;
-     withGui = false;
-   };
+@@ -10821,7 +10821,7 @@ with pkgs;
  
--  beancount = with python3.pkgs; toPythonApplication beancount;
-+  beancount = with python3Packages; toPythonApplication beancount;
+   beancount = with python3Packages; toPythonApplication beancount;
  
-   beancount_2 = with python3.pkgs; toPythonApplication beancount_2;
+-  beancount_2 = with python3.pkgs; toPythonApplication beancount_2;
++  beancount_2 = with python3Packages; toPythonApplication beancount_2;
+ 
+   beancount-black = with python3.pkgs; toPythonApplication beancount-black;
  
