@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vcmi
-Date: Mon, 27 Apr 2026 15:04:15 +0000
-Message-ID: <514061.c4328070655@nixpkgs.nixlore.dev>
-In-Reply-To: <514061@nixpkgs.nixlore.dev>
-References: <514061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zarr: don't depend on uv
+Date: Mon, 27 Apr 2026 15:04:55 +0000
+Message-ID: <514059.merged.1777302295@nixpkgs.nixlore.dev>
+In-Reply-To: <514059@nixpkgs.nixlore.dev>
+References: <514059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514061#issuecomment-4328070655
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514059
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could be a GCC bug or something Qt MOC generation related. Not a gcc14->gcc15 regression, though.
+Merged into master as 6d2eb87720810459dcb06e5dbf06666a40ce1dbf.
