@@ -1,56 +1,36 @@
-From: "Lemon Lam" <alemonmk@users.noreply.github.com>
+From: "KiKoS0" <KiKoS0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbao: patch to allow in-store plugin binaries
-Date: Mon, 27 Apr 2026 02:21:35 +0000
-Message-ID: <513848.patch.3c0198e57366@nixpkgs.nixlore.dev>
-In-Reply-To: <513848@nixpkgs.nixlore.dev>
-References: <513848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] inngest: init at 1.34.0
+Date: Mon, 27 Apr 2026 02:34:47 +0000
+Message-ID: <513849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513848/commits/3c0198e57366b60bd942f6c0031db65d5cf857bf
-X-GitHub-Login: alemonmk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513849
+X-GitHub-Login: KiKoS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../openbao/openbao-plugin-path-validation.patch  | 15 +++++++++++++++
- pkgs/by-name/op/openbao/package.nix               |  4 ++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/by-name/op/openbao/openbao-plugin-path-validation.patch
+Adds [inngest](https://github.com/inngest/inngest) to nixpkgs, superseding #414522 (outdated version) and #512002 (closed in favor of #414522 because it source builds)
 
-diff --git a/pkgs/by-name/op/openbao/openbao-plugin-path-validation.patch b/pkgs/by-name/op/openbao/openbao-plugin-path-validation.patch
-new file mode 100644
-index 000000000000..047d5daec2e3
---- /dev/null
-+++ b/pkgs/by-name/op/openbao/openbao-plugin-path-validation.patch
-@@ -0,0 +1,15 @@
-+diff --git a/vault/plugin_catalog.go b/vault/plugin_catalog.go
-+index 4d22cb2355..d7ad6b2064 100644
-+--- a/vault/plugin_catalog.go
-++++ b/vault/plugin_catalog.go
-+@@ -1101,7 +1101,9 @@ func (c *PluginCatalog) setInternal(ctx context.Context, name string, pluginType
-+ 		}
-+ 	case false:
-+ 		if symAbs != c.directory {
-+-			return nil, errors.New("cannot execute files outside of configured plugin directory")
-++			if !strings.HasPrefix(symAbs, "/nix/store/") {
-++				return nil, errors.New("cannot execute files outside of configured plugin directory")
-++			}
-+ 		}
-+ 	}
-+ 
-diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
-index 224c4117a7ea..c8ae353bf46d 100644
---- a/pkgs/by-name/op/openbao/package.nix
-+++ b/pkgs/by-name/op/openbao/package.nix
-@@ -27,6 +27,10 @@ buildGoModule (finalAttrs: {
- 
-   proxyVendor = true;
- 
-+  patches = [
-+    ./openbao-plugin-path-validation.patch
-+  ];
-+
-   subPackages = [ "." ];
- 
-   tags = lib.optional withHsm "hsm" ++ lib.optional withUi "ui";
+---
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests
+  - [x] Package tests at `passthru.tests` (`testVersion` passes)
+  - [ ] Tests in lib/tests or pkgs/test
+- [ ] Ran `nixpkgs-review` on this PR
+- [x] Tested basic functionality of all binary files (`inngest --version`, `inngest dev` MCP endpoint verified)
+- Nixpkgs Release Notes — N/A (new package)
+- NixOS Release Notes — N/A (no module)
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/513849
+base-commit: 5bb269961be47a31475c9485ad83f0bbb1b5f368
