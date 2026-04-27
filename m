@@ -1,15 +1,15 @@
-From: "karlbeecken" <karlbeecken@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2026.3.3 -> 2026.4.0
-Date: Mon, 27 Apr 2026 08:53:36 +0000
-Message-ID: <510390.c4325551238@nixpkgs.nixlore.dev>
-In-Reply-To: <510390@nixpkgs.nixlore.dev>
-References: <510390@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: where-is-my-sddm-theme
+Date: Mon, 27 Apr 2026 12:02:33 +0000
+Message-ID: <510489.closed.1777291353@nixpkgs.nixlore.dev>
+In-Reply-To: <510489@nixpkgs.nixlore.dev>
+References: <510489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510390#issuecomment-4325551238
-X-GitHub-Login: karlbeecken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510489
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened #513695 with my proposed changes, and also bump to 2026.4.3, which was released in the meantime
+Closed.
