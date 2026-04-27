@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.iamdata: 0.1.202604251 -> 0.1.202604261
-Date: Mon, 27 Apr 2026 13:02:32 +0000
-Message-ID: <513753.c4327173346@nixpkgs.nixlore.dev>
-In-Reply-To: <513753@nixpkgs.nixlore.dev>
-References: <513753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tesla-fleet-api: 1.4.5 -> 1.4.6
+Date: Mon, 27 Apr 2026 13:02:41 +0000
+Message-ID: <513997.c4327174362@nixpkgs.nixlore.dev>
+In-Reply-To: <513997@nixpkgs.nixlore.dev>
+References: <513997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513753#issuecomment-4327173346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513997#issuecomment-4327174362
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,21 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 513753`
-Commit: `ad9a4655d2f2dea660facd61dab64e265e661e4c`
+Command: `nixpkgs-review pr 513997`
+Commit: `027d190e2229ff6ff9ad4bc420256823359ffa1e`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 7 packages built:
 
-- prowler
-- prowler.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
-- python314Packages.iamdata
-- python314Packages.iamdata.dist
-- python314Packages.py-iam-expand
-- python314Packages.py-iam-expand.dist
+- python313Packages.tesla-fleet-api
+- python313Packages.tesla-fleet-api.dist
+- python314Packages.tesla-fleet-api
+- python314Packages.tesla-fleet-api.dist
+- tests.home-assistant-components.tesla_fleet
+- tests.home-assistant-components.teslemetry
+- tests.home-assistant-components.tessie
