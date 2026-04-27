@@ -1,19 +1,17 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-tools: 1.35.0 -> 1.36.0
-Date: Mon, 27 Apr 2026 08:46:25 +0000
-Message-ID: <513186.r4179427611@nixpkgs.nixlore.dev>
-In-Reply-To: <513186@nixpkgs.nixlore.dev>
-References: <513186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.108.0 -> 0.111.1
+Date: Mon, 27 Apr 2026 12:39:29 +0000
+Message-ID: <513130.c4327024381@nixpkgs.nixlore.dev>
+In-Reply-To: <513130@nixpkgs.nixlore.dev>
+References: <513130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513186#pullrequestreview-4179427611
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513130#issuecomment-4327024381
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sorry I didn't see this.
 
-LGTM
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+#513995 resolves the outstanding build failures
