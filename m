@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uv: 0.11.7 -> 0.11.8
-Date: Mon, 27 Apr 2026 15:15:12 +0000
-Message-ID: <514030.closed.1777302912@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 15:15:17 +0000
+Message-ID: <514030.reopened.1777302917@nixpkgs.nixlore.dev>
 In-Reply-To: <514030@nixpkgs.nixlore.dev>
 References: <514030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
