@@ -1,15 +1,15 @@
-From: "alemonmk" <alemonmk@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbao: patch to allow in-store plugin binaries
-Date: Mon, 27 Apr 2026 11:43:24 +0000
-Message-ID: <513848.c4326670776@nixpkgs.nixlore.dev>
-In-Reply-To: <513848@nixpkgs.nixlore.dev>
-References: <513848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authlib: 1.6.9 -> 1.7.0
+Date: Mon, 27 Apr 2026 11:45:44 +0000
+Message-ID: <513635.merged.1777290344@nixpkgs.nixlore.dev>
+In-Reply-To: <513635@nixpkgs.nixlore.dev>
+References: <513635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513848#issuecomment-4326670776
-X-GitHub-Login: alemonmk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513635
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just realized that `/nix/store` is pretty much world-writable. Maybe I should just use their OCI images, but it's very tedious to get a sha256sum of some file in a container image (probably skill issue). If there's a easier way to do it, I'm all for not packaging plugins & patching this.
+Merged into master as 86b83eeaea5482b8a0b851c0b3f66aaf30e1b501.
