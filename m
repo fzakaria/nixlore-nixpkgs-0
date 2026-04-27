@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Evans" <michaelgrahamevans@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] elastic: 1.0.1 -> 1.0.2
-Date: Mon, 27 Apr 2026 09:25:39 +0000
-Message-ID: <513950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elastic: 1.0.1 -> 1.0.2
+Date: Mon, 27 Apr 2026 09:25:40 +0000
+Message-ID: <513950.patch.ae8faecef97e@nixpkgs.nixlore.dev>
+In-Reply-To: <513950@nixpkgs.nixlore.dev>
+References: <513950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513950/commits/ae8faecef97e9112694c0e3feecd110a425c963c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #502725.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 974bc0f74981590c6cab3351711aec3d9dfae8be)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513950
-base-commit: e5dc0645c0d33cd074172d8d9b77aa6533d67ca2
+ pkgs/by-name/el/elastic/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/el/elastic/package.nix b/pkgs/by-name/el/elastic/package.nix
+index 17f81a1f5530..33963653f69a 100644
+--- a/pkgs/by-name/el/elastic/package.nix
++++ b/pkgs/by-name/el/elastic/package.nix
+@@ -19,14 +19,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "elastic";
+-  version = "1.0.1";
++  version = "1.0.2";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "elastic";
+     rev = finalAttrs.version;
+-    hash = "sha256-ydRKkVYQ1f6Jlymej1Wzoppo6E0FEUvIfrfnDqLRcPY=";
++    hash = "sha256-zOqOAUbPjyVl/96oVBhsjBrSMGt+NEbraznNGu374dM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -54,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Design spring animations";
+     homepage = "https://gitlab.gnome.org/World/elastic/";
++    changelog = "https://gitlab.gnome.org/World/elastic/-/releases/${finalAttrs.version}";
+     mainProgram = "app.drey.Elastic";
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.unix;
