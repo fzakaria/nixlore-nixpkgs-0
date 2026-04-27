@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.elevenlabs: 2.43.0 -> 2.45.0
-Date: Mon, 27 Apr 2026 17:33:08 +0000
-Message-ID: <514039.c4329152913@nixpkgs.nixlore.dev>
-In-Reply-To: <514039@nixpkgs.nixlore.dev>
-References: <514039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pamqp: 3.3.0 -> 4.0.0
+Date: Mon, 27 Apr 2026 17:34:46 +0000
+Message-ID: <514046.c4329163947@nixpkgs.nixlore.dev>
+In-Reply-To: <514046@nixpkgs.nixlore.dev>
+References: <514046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514039#issuecomment-4329152913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514046#issuecomment-4329163947
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 514039`
-Commit: `20a1dabdd7b187b0d057ff0ee308521a8b548347`
+Command: `nixpkgs-review pr 514046`
+Commit: `f9ba31af4ebc45c1a18dfeb43a14ff391a2ed422`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 16 packages built:
 
-- python313Packages.elevenlabs
-- python313Packages.elevenlabs.dist
-- python314Packages.elevenlabs
-- python314Packages.elevenlabs.dist
-- tests.home-assistant-components.elevenlabs
+- python313Packages.aio-pika
+- python313Packages.aio-pika.dist
+- python313Packages.aioamqp
+- python313Packages.aioamqp.dist
+- python313Packages.aiormq
+- python313Packages.aiormq.dist
+- python313Packages.pamqp
+- python313Packages.pamqp.dist
+- python314Packages.aio-pika
+- python314Packages.aio-pika.dist
+- python314Packages.aioamqp
+- python314Packages.aioamqp.dist
+- python314Packages.aiormq
+- python314Packages.aiormq.dist
+- python314Packages.pamqp
+- python314Packages.pamqp.dist
