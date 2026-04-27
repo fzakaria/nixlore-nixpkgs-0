@@ -1,15 +1,17 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] installFonts: add `{include,exclude}Fonts`
-Date: Mon, 27 Apr 2026 01:10:59 +0000
-Message-ID: <513516.r4177750222@nixpkgs.nixlore.dev>
-In-Reply-To: <513516@nixpkgs.nixlore.dev>
-References: <513516@nixpkgs.nixlore.dev>
+Subject: Re: zsh: sigsuspend autoconf probe fails in new darwin stdenv sandbox
+Date: Mon, 27 Apr 2026 02:07:34 +0000
+Message-ID: <513543.c4323723590@nixpkgs.nixlore.dev>
+In-Reply-To: <513543@nixpkgs.nixlore.dev>
+References: <513543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513516#pullrequestreview-4177750222
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513543#issuecomment-4323723590
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@jwiegley *Please* don’t post AI output without even as much as a disclaimer… it’s a waste of time for everyone involved.
+
+If you’d like to use AI to help debug, that’s totally fine! At the very least, though, write up things in your own words, or make it very obvious that a comment is AI output.
