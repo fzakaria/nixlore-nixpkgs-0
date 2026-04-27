@@ -1,50 +1,40 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildFHSEnv: make output store paths from derivations writable
-Date: Mon, 27 Apr 2026 21:36:09 +0000
-Message-ID: <514211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildFHSEnv: make output store paths from derivations writable
+Date: Mon, 27 Apr 2026 21:36:10 +0000
+Message-ID: <514211.patch.370cd6d53d72@nixpkgs.nixlore.dev>
+In-Reply-To: <514211@nixpkgs.nixlore.dev>
+References: <514211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514211/commits/370cd6d53d720809ee71270ed2f9b1259cee1e4a
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 This makes FHS wrappers behave more like normal programs when used
 inside derivations. Instead of failing to write to "$out" claiming it's
 "read only", they'll now succeed!
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514211
-base-commit: 8aeddaccc8ba175d14afcf3f279baa03a679c6ab
+ pkgs/build-support/build-fhsenv-bubblewrap/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+index 214656bbb955..63cda069dda2 100644
+--- a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
++++ b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+@@ -242,6 +242,14 @@ let
+         fi
+       done
+ 
++      # Make output store paths from derivations writable.
++      # Intentional word splitting.
++      for output in $outputs; do
++          if [ -e "''${!output}" ]; then
++              auto_mounts+=(--bind "''${!output}" "''${!output}")
++          fi
++      done
++
+       declare -a x11_args
+       # Always mount a tmpfs on /tmp/.X11-unix
+       # Rationale: https://github.com/flatpak/flatpak/blob/be2de97e862e5ca223da40a895e54e7bf24dbfb9/common/flatpak-run.c#L277
