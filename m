@@ -1,22 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider auditing pushes to PR branches in CI
-Date: Mon, 27 Apr 2026 05:27:04 +0000
-Message-ID: <513833.c4324395462@nixpkgs.nixlore.dev>
-In-Reply-To: <513833@nixpkgs.nixlore.dev>
-References: <513833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rtf-tokenize: 1.0.0 -> 1.0.1
+Date: Mon, 27 Apr 2026 05:27:06 +0000
+Message-ID: <513831.r4178330433@nixpkgs.nixlore.dev>
+In-Reply-To: <513831@nixpkgs.nixlore.dev>
+References: <513831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513833#issuecomment-4324395462
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513831#pullrequestreview-4178330433
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-> As far as I'm aware [...] there isn't a good way (that I know of) to get the PR from a merge queue event.
+Does not contain any code changes
 
-You can use the search endpoint and [query for commit hashes](https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests#search-by-commit-sha).
-
-I'm unsure whether a SHA-hash search can also return false positives, such as PRs that _reference_ the commit. Maybe we'd need to make a second request (per result) [getting the PR's commits](https://docs.github.com/en/rest/pulls/pulls#list-commits-on-a-pull-request)?
-
-The search endpoint also has [its own ratelimit](https://docs.github.com/en/rest/search/search#rate-limit) (30/min), separate from other endpoints.
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
