@@ -1,41 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kyverno Controller Denial of Service via forEach Mutation Panic
-Date: Mon, 27 Apr 2026 08:37:08 +0000
-Message-ID: <513921@nixpkgs.nixlore.dev>
+Subject: melange has Path Traversal via .PKGINFO in --persist-lint-results
+Date: Mon, 27 Apr 2026 08:37:10 +0000
+Message-ID: <513922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513922
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-41485](https://nvd.nist.gov/vuln/detail/CVE-2026-41485)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1267)
-- affected package maintainers: cc @Scrumplex, @LorenzBischof
+- [CVE-2026-29051](https://nvd.nist.gov/vuln/detail/CVE-2026-29051)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1268)
+- affected package maintainers: cc @developer-guy
 
 ## Description
 
-Kyverno is a policy engine designed for cloud native platform engineering teams. Prior to versions 1.17.2 and 1.16.4, an unchecked type assertion in the `forEach` mutation handler allows any user with permission to create a `Policy` or `ClusterPolicy` to crash the cluster-wide background controller into a persistent CrashLoopBackOff. The same bug also causes the admission controller to drop connections and block all matching resource operations. The crash loop persists until the policy is deleted. The vulnerability is confined to the legacy engine, and CEL-based policies are unaffected. Versions 1.17.2 and 1.16.4 fix the issue.
+melange allows users to build apk packages using declarative pipelines. Starting in version 0.32.0 and prior to version 0.43.4, `melange lint --persist-lint-results` (opt-in flag, also usable via `melange build --persist-lint-results`) constructs output file paths by joining `--out-dir` with the `arch` and `pkgname` values read from the `.PKGINFO` control file of the APK being linted. In affected versions these values were not validated for path separators or `..` sequences, so an attacker who can supply an APK to a melange-based lint/build pipeline (e.g. CI that lints third-party APKs, or build-as-a-service) could cause melange to write `lint-<pkgname>-<pkgver>-r<epoch>.json` to an arbitrary `.json` path reachable by the melange process. The written file is a JSON lint report whose content is partially attacker-influenced. There is no direct code-execution path, but the write can clobber other JSON artifacts on the filesystem. The issue only affects deployments that explicitly pass `--persist-lint-results`; the flag is off by default. The issue is fixed in melange v0.43.4 by validating `arch` and `pkgname` for `..`, `/`, and `filepath.Separator` before path construction in `pkg/linter/results.go` (commit 84f3b45). As a workaround, do not pass `--persist-lint-results` when linting or building APKs whose `.PKGINFO` contents are not fully trusted. Running melange as a low-privileged user and confining writes to an isolated directory also limits impact.
 
 ## References
 
-- [https://github.com/kyverno/kyverno/security/advisories/GHSA-fpjq-c37h-cqcv](https://github.com/kyverno/kyverno/security/advisories/GHSA-fpjq-c37h-cqcv) (`x_refsource_CONFIRM`)
-- [https://github.com/kyverno/kyverno/commit/76c8fdbe87328722e099e1fd44c3f21c9f7809cb](https://github.com/kyverno/kyverno/commit/76c8fdbe87328722e099e1fd44c3f21c9f7809cb) (`x_refsource_MISC`)
+- [https://github.com/chainguard-dev/melange/security/advisories/GHSA-q2pw-xx38-p64j](https://github.com/chainguard-dev/melange/security/advisories/GHSA-q2pw-xx38-p64j) (`x_refsource_CONFIRM`)
+- [https://github.com/chainguard-dev/melange/commit/84f3b450ce6e472c4abb8dc4c26d0ce8ac1259ac](https://github.com/chainguard-dev/melange/commit/84f3b450ce6e472c4abb8dc4c26d0ce8ac1259ac) (`x_refsource_MISC`)
 
-**7.7 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:N/A:H
+**4.4 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:L
 - CVSS version: 3.1
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Changed (C)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
 - Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+- Integrity (I): Low (L)
+- Availability (A): Low (L)
 
 Affected packages
-- `kyverno` (1.17.1@nixos-25.11, 1.17.1@nixos-unstable)
+- `melange` (0.41.1@nixos-25.11, 0.41.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/513921
+GitHub: https://github.com/NixOS/nixpkgs/issues/513922
