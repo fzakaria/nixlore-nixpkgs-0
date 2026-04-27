@@ -1,60 +1,40 @@
-From: "bauer-at-work" <bauer-at-work@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_hurl_7.1.0_=E2=86=92_8.0.0?=
-Date: Mon, 27 Apr 2026 08:25:53 +0000
-Message-ID: <513908@nixpkgs.nixlore.dev>
+Subject: OpenPrinting CUPS: Heap out-of-bounds read in SNMP supply-level polling leaks stack memory to authenticated users
+Date: Mon, 27 Apr 2026 08:30:02 +0000
+Message-ID: <513909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513908
-X-GitHub-Login: bauer-at-work
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513909
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+- [CVE-2026-41079](https://nvd.nist.gov/vuln/detail/CVE-2026-41079)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1256)
 
-- Stable (25.11)
+## Description
 
-### Package name
+OpenPrinting CUPS is an open source printing system for Linux and other Unix-like operating systems. Prior to 2.4.17, a network-adjacent attacker can send a crafted SNMP response to the CUPS SNMP backend that causes an out-of-bounds read of up to 176 bytes past a stack buffer. The leaked memory is converted from UTF-16 to UTF-8 and stored as printer supply description strings, which are subsequently visible to authenticated users via IPP Get-Printer-Attributes responses and the CUPS web interface. This vulnerability is fixed in 2.4.17.
 
-hurl
+## References
 
-### Upstream version
+- [https://github.com/OpenPrinting/cups/security/advisories/GHSA-6wpw-g8g6-wvrv](https://github.com/OpenPrinting/cups/security/advisories/GHSA-6wpw-g8g6-wvrv) (`x_refsource_CONFIRM`)
+- [https://github.com/OpenPrinting/cups/commit/b7c2525a885f528d243c3a92197ca99609b3f080](https://github.com/OpenPrinting/cups/commit/b7c2525a885f528d243c3a92197ca99609b3f080) (`x_refsource_MISC`)
 
-8.0.0
+**4.3 MEDIUM** | CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Adjacent (A)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 
-### Nixpkgs version
-
-7.1.0
-
-### Changelog
-
-https://github.com/Orange-OpenSource/hurl/releases/tag/8.0.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@eonpatapon @Defelo
+Affected packages
+- `cups` (2.4.16@nixos-25.11, 2.4.16@nixos-unstable)
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/513908
+GitHub: https://github.com/NixOS/nixpkgs/issues/513909
