@@ -1,17 +1,15 @@
-From: "juboba" <juboba@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phrase-cli: 2.60.0 -> 2.61.0
-Date: Mon, 27 Apr 2026 13:40:00 +0000
-Message-ID: <514010.r4181362259@nixpkgs.nixlore.dev>
-In-Reply-To: <514010@nixpkgs.nixlore.dev>
-References: <514010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davfs2: pin autoconf at 2.69, 1.7.2 -> 1.7.3
+Date: Mon, 27 Apr 2026 13:40:58 +0000
+Message-ID: <513877.merged.1777297258@nixpkgs.nixlore.dev>
+In-Reply-To: <513877@nixpkgs.nixlore.dev>
+References: <513877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514010#pullrequestreview-4181362259
-X-GitHub-Login: juboba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513877
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: juboba <juboba@users.noreply.github.com>
+Merged into master as 6c02740f284278aa4c074ffc856f3739532ad6f7.
