@@ -1,31 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arduino-cli: fix meta.changelog
-Date: Mon, 27 Apr 2026 20:10:26 +0000
-Message-ID: <514173.patch.a823506446f1@nixpkgs.nixlore.dev>
-In-Reply-To: <514173@nixpkgs.nixlore.dev>
-References: <514173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add soft-reboot.target and systemd-soft-reboot.service
+Date: Mon, 27 Apr 2026 20:11:52 +0000
+Message-ID: <514100.c4330136987@nixpkgs.nixlore.dev>
+In-Reply-To: <514100@nixpkgs.nixlore.dev>
+References: <514100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514173/commits/a823506446f1910aea29dcf67c69c136363ee4bf
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514100#issuecomment-4330136987
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arduino-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Last time we tried this, it was all still very broken. Did you test this? Is it possible to add a VM test?
 
-diff --git a/pkgs/by-name/ar/arduino-cli/package.nix b/pkgs/by-name/ar/arduino-cli/package.nix
-index 5e139aa09234..e13ab6f12ba1 100644
---- a/pkgs/by-name/ar/arduino-cli/package.nix
-+++ b/pkgs/by-name/ar/arduino-cli/package.nix
-@@ -78,7 +78,7 @@ let
-       inherit (finalAttrs.src.meta) homepage;
-       description = "Arduino from the command line";
-       mainProgram = "arduino-cli";
--      changelog = "https://github.com/arduino/arduino-cli/releases/tag/${finalAttrs.version}";
-+      changelog = "https://github.com/arduino/arduino-cli/releases/tag/${finalAttrs.src.tag}";
-       license = with lib.licenses; [
-         gpl3Only
-         asl20
+It worked on my NixOS Config. And I dont see a reason why it would be broken but sure I could try adding a test.
