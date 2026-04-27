@@ -1,67 +1,32 @@
-From: "Franta Bartik" <fb@franta.us>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] talos-pilot: init at 0.1.9
-Date: Mon, 27 Apr 2026 15:53:32 +0000
-Message-ID: <514082.patch.decd7e0ff493@nixpkgs.nixlore.dev>
-In-Reply-To: <514082@nixpkgs.nixlore.dev>
-References: <514082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gui-for-singbox: 1.21.0 -> 1.23.2, migrate to fetcherVersion = 3
+Date: Mon, 27 Apr 2026 15:53:59 +0000
+Message-ID: <514083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514082/commits/decd7e0ff493ae9d87765fdb16e20a4ed145caf4
-X-GitHub-Login: frantathefranta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514083
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/talos-pilot/package.nix | 42 +++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/ta/talos-pilot/package.nix
+Upstream deleted the v1.21.0 tag, leaving the package unbuildable (the source fetch returned 404). Bump to the latest tag `v1.23.2` and migrate `fetchPnpmDeps` from `fetcherVersion = 2` to `fetcherVersion = 3` in the same change. Source, pnpm deps, and Go vendor hashes regenerated.
 
-diff --git a/pkgs/by-name/ta/talos-pilot/package.nix b/pkgs/by-name/ta/talos-pilot/package.nix
-new file mode 100644
-index 000000000000..3103674cfde0
---- /dev/null
-+++ b/pkgs/by-name/ta/talos-pilot/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  protobuf,
-+  nix-update-script,
-+  testers,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "talos-pilot";
-+  version = "0.1.9";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Handfish";
-+    repo = "talos-pilot";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-OZF74efMWQkZgSbOnzyygzt4pRADY1liWVpvnzWns8Y=";
-+  };
-+
-+  cargoHash = "sha256-loCYAgZhNtYs8aBbOJMLkS9i0XglOn6BrodLQROPMPQ=";
-+
-+  nativeBuildInputs = [
-+    protobuf
-+  ];
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+    };
-+  };
-+
-+  meta = {
-+    description = "Talos TUI for real-time node monitoring, log streaming, etcd health, and diagnostics";
-+    homepage = "https://github.com/Handfish/talos-pilot";
-+    changelog = "https://github.com/Handfish/talos-pilot/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ frantathefranta ];
-+    mainProgram = "talos-pilot";
-+  };
-+})
+Builds and runs on x86_64-linux.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514083
+base-commit: df27d2f34c3573c6bf1bff9098c732e08255a4cb
