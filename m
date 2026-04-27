@@ -1,27 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] holesail: init at 1.10.1
-Date: Wed, 22 Apr 2026 06:02:15 +0000
-Message-ID: <432474.rc3121875795@nixpkgs.nixlore.dev>
-In-Reply-To: <432474.rc3117877102@nixpkgs.nixlore.dev>
-References: <432474@nixpkgs.nixlore.dev> <432474.rc3117877102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: XDG Base Directory Specification environment variables
+Date: Mon, 27 Apr 2026 21:04:10 +0000
+Message-ID: <432111.c4330436223@nixpkgs.nixlore.dev>
+In-Reply-To: <432111@nixpkgs.nixlore.dev>
+References: <432111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432474#discussion_r3121875795
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432111#issuecomment-4330436223
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/holesail/package.nix b/pkgs/by-name/ho/holesail/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  '';
-> +
-> +  npmDepsHash = "sha256-WRgC0IH/1Tuw69HQ7Nyf07lAI6SjOpYkIkux9vj8gLw=";
-> +
-> +  npmPackFlags = [ "--ignore-scripts" ];
-> +
-> +  dontNpmBuild = true;
-> +
-
-Timeline: very soon now.
+Should probably work on this more after 26.05 is out :p
