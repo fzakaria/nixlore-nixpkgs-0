@@ -1,18 +1,24 @@
-From: "secufoe" <secufoe@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Only patchShebangs if interpreter/shell is in [native]buildInputs
-Date: Mon, 27 Apr 2026 07:41:43 +0000
-Message-ID: <513898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] thunderbird-latest-unwrapped: 149.0.2 -> 150.0
+Date: Mon, 27 Apr 2026 07:42:35 +0000
+Message-ID: <513899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513898
-X-GitHub-Login: secufoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513899
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently `patchShebangs` will patch all `sh` shebangs in native builds and insert the bash from stdenv. However this leads to inconsistent behavior between native builds and cross builds. In cross builds it will only work if some provider of `sh` is in `buildInputs`, otherwise the shebang will be left untouched (silently).
+Bot-based backport to `release-25.11`, triggered by a label in #513307.
 
-I propose only using interpreters explicitly added to the [native]buildInputs. This would make the package's intentions very clear and avoid inconsistencies in cross builds.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/513898
+GitHub: https://github.com/NixOS/nixpkgs/pull/513899
+base-commit: 583a002ae93cdd20eb4002bf07bb0cc42f08c546
