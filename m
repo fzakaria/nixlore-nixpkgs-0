@@ -1,46 +1,44 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vaultwarden: 1.35.7 -> 1.35.8
-Date: Mon, 27 Apr 2026 18:01:09 +0000
-Message-ID: <514120.patch.47025c47019c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vaultwarden.webvault: 2026.2.0+0 -> 2026.3.1+0
+Date: Mon, 27 Apr 2026 18:01:10 +0000
+Message-ID: <514120.patch.299f55b767ca@nixpkgs.nixlore.dev>
 In-Reply-To: <514120@nixpkgs.nixlore.dev>
 References: <514120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514120/commits/47025c47019c28a6f78c5ecfcd6ff7206efd3e64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514120/commits/299f55b767cac910877da3bb021d165f38f1a3ee
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dani-garcia/vaultwarden/compare/1.35.7...1.35.8
-
-Changelog: https://github.com/dani-garcia/vaultwarden/releases/tag/1.35.8
-(cherry picked from commit cfec45c39f7ce84f73a6520ebc639e4fd9081270)
+Diff: https://github.com/vaultwarden/vw_web_builds/compare/v2026.2.0+0...v2026.3.1+0
+(cherry picked from commit 2be731f138c1ca149ca6b7b8105c044ea231c3ca)
 ---
- pkgs/by-name/va/vaultwarden/package.nix | 6 +++---
+ pkgs/by-name/va/vaultwarden/webvault.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/va/vaultwarden/package.nix b/pkgs/by-name/va/vaultwarden/package.nix
-index c12d0dd1ae48..d6a79758bd58 100644
---- a/pkgs/by-name/va/vaultwarden/package.nix
-+++ b/pkgs/by-name/va/vaultwarden/package.nix
-@@ -19,16 +19,16 @@ in
+diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
+index c988cf8c78a4..208efdd0f7c1 100644
+--- a/pkgs/by-name/va/vaultwarden/webvault.nix
++++ b/pkgs/by-name/va/vaultwarden/webvault.nix
+@@ -10,16 +10,16 @@
  
- rustPackages_1_94.rustPlatform.buildRustPackage rec {
-   pname = "vaultwarden";
--  version = "1.35.7";
-+  version = "1.35.8";
+ buildNpmPackage rec {
+   pname = "vaultwarden-webvault";
+-  version = "2026.2.0+0";
++  version = "2026.3.1+0";
  
    src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = "vaultwarden";
-     tag = version;
--    hash = "sha256-HJDpGsKLsVbeUPqTAph5luROpz7ioJXs/PV5nwtmAz8=";
-+    hash = "sha256-bEPwH0+b4cQTh1hNiiX2qvTNeRxxShm2JXNKNfn4xm8=";
+     owner = "vaultwarden";
+     repo = "vw_web_builds";
+     tag = "v${version}";
+-    hash = "sha256-rXBDv8ecImA6qdM5JVYy5QJHRj0jP7zinj/8gWRREtQ=";
++    hash = "sha256-nUhSoqf655eOs+rKqAZB0XzPD6ePL6CIxVAnB5dmJAs=";
    };
  
--  cargoHash = "sha256-LSmzR3X04i2dmPwj1ivPm/YeNtxGhfwsEXG93iVvhrI=";
-+  cargoHash = "sha256-gcE3qfSVCk08haADyqOff4R0ekd9Q6RB59LUtow9Yi4=";
+-  npmDepsHash = "sha256-PATpmxIHYSgmuOj8dOoa7ynzkGw5l7z62DiulJmufJY=";
++  npmDepsHash = "sha256-dlYN2aiv6XbDXQVstfI6XIe+X5Q1lqs62eNalGTGx7k=";
  
-   # used for "Server Installed" version in admin panel
-   env.VW_VERSION = version;
+   nativeBuildInputs = [
+     python3
