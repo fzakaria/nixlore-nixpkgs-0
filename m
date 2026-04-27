@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stfl" <stfl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] contracts: init
-Date: Sun, 26 Apr 2026 18:56:54 +0000
-Message-ID: <506343.c4322757016@nixpkgs.nixlore.dev>
-In-Reply-To: <506343@nixpkgs.nixlore.dev>
-References: <506343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogcli: 0.11.0 -> 0.12.0
+Date: Mon, 27 Apr 2026 05:21:15 +0000
+Message-ID: <506056.c4324376778@nixpkgs.nixlore.dev>
+In-Reply-To: <506056@nixpkgs.nixlore.dev>
+References: <506056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#issuecomment-4322757016
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506056#issuecomment-4324376778
+X-GitHub-Login: stfl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/pre-rfc-decouple-services-using-structured-typing/58257/45
++1
+also there is gogcli 0.13 already
