@@ -1,42 +1,50 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: Build rusty-v8 on big-parallel
-Date: Mon, 27 Apr 2026 14:48:38 +0000
-Message-ID: <514057.patch.b606761c748f@nixpkgs.nixlore.dev>
-In-Reply-To: <514057@nixpkgs.nixlore.dev>
-References: <514057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.uv-build: 0.10.0 -> 0.11.8
+Date: Mon, 27 Apr 2026 14:49:49 +0000
+Message-ID: <514058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514057/commits/b606761c748fb05cfa7296256db01ffb2009fbbe
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514058
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After the switch to building rusty-v8 from source and some hiccups with
-test failures on Hydra, we have recurring timeouts on Hydra.
+Diff: https://github.com/astral-sh/uv/compare/0.10.0...0.11.8
 
-rusty-v8 is mostly busy compiling c/c++ code. That is highly
-parallelizable, and that part is without any log output.
-The solution against the timeouts and to speed things up is to build
-rusty-v8 on big-parallel.
+Changelog: https://github.com/astral-sh/uv/blob/0.11.8/CHANGELOG.md
 
-Builds on an older 32-core Intel CPU take 30 minutes, builds on the
-default Hydra dual-core environments apparently and logically take
-easily more than three hours.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/de/deno/librusty_v8.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/de/deno/librusty_v8.nix b/pkgs/by-name/de/deno/librusty_v8.nix
-index bb03c5ff2090..24f839daf75f 100644
---- a/pkgs/by-name/de/deno/librusty_v8.nix
-+++ b/pkgs/by-name/de/deno/librusty_v8.nix
-@@ -159,6 +159,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  requiredSystemFeatures = [ "big-parallel" ];
-+
-   meta = {
-     description = "Rust bindings for the V8 JavaScript engine";
-     homepage = "https://github.com/denoland/rusty_v8";
+GitHub: https://github.com/NixOS/nixpkgs/pull/514058
+base-commit: 156ab5ede7643be92c93072b3d50d7df62324a5c
