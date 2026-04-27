@@ -1,15 +1,15 @@
 From: "eskytthe" <eskytthe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] [Backport release-25.11] hyprmon: 0.0.14 -> 0.0.15 (#511646)
-Date: Mon, 27 Apr 2026 09:54:01 +0000
-Message-ID: <513966.patch.71a83f61c40e@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] [release-25.11] erlang_26: 26.2.5.19 -> 26.2.5.20 (#512206)
+Date: Mon, 27 Apr 2026 09:54:02 +0000
+Message-ID: <513966.patch.c054ce501934@nixpkgs.nixlore.dev>
 In-Reply-To: <513966@nixpkgs.nixlore.dev>
 References: <513966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/71a83f61c40e6b705a12ca8425e7fef30bbd1bc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513966/commits/c054ce50193416763a4110065ac1a3a456d029a7
 X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 71a83f61c40e6b705a12ca8425e7fef30bbd1bc6 is a merge and has no patch of its own.]
+[nixlore: commit c054ce50193416763a4110065ac1a3a456d029a7 is a merge and has no patch of its own.]
