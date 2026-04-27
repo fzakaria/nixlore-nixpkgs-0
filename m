@@ -1,37 +1,37 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] tree-sitter-grammars.tree-sitter-slint: 0-unstable-2025-12-09 -> 0-unstable-2026-04-17
-Date: Mon, 27 Apr 2026 22:47:49 +0000
-Message-ID: <514242.patch.32af6eee4a8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] tree-sitter-grammars.tree-sitter-typespec: 0-unstable-2025-06-21 -> 0-unstable-2026-01-01
+Date: Mon, 27 Apr 2026 22:47:50 +0000
+Message-ID: <514242.patch.a7da61c45152@nixpkgs.nixlore.dev>
 In-Reply-To: <514242@nixpkgs.nixlore.dev>
 References: <514242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514242/commits/32af6eee4a8bb5a90274a70725d7394dd511c91b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514242/commits/a7da61c451529e01feff25e68132ae201daca98e
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/slint-ui/tree-sitter-slint/compare/10fb0f188d7950400773c06ba6c31075866e14bf...68b25244cec6eb9d7f8f790ef781c29c822d8f84
+diff: https://github.com/happenslol/tree-sitter-typespec/compare/814c98283fd92a248ba9d49ebfe61bc672a35875...395bef1e1eb4dd18365401642beb534e8a244056
 ---
  pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 1ea61e308be8..6e676d50a511 100644
+index 6e676d50a511..08a443d4e9de 100644
 --- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
 +++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -2372,10 +2372,10 @@
+@@ -2793,10 +2793,10 @@
    };
  
-   slint = {
--    version = "0-unstable-2025-12-09";
-+    version = "0-unstable-2026-04-17";
-     url = "github:slint-ui/tree-sitter-slint";
--    rev = "10fb0f188d7950400773c06ba6c31075866e14bf";
--    hash = "sha256-60DfIx7aQqe0/ocxbpr00eU3IPs23E8TUILcVGrBYVs=";
-+    rev = "68b25244cec6eb9d7f8f790ef781c29c822d8f84";
-+    hash = "sha256-ugdB7gN3zTAGLm9Jk2hjuuZWxIYxEWYXW72qLpXM+1Q=";
+   typespec = {
+-    version = "0-unstable-2025-06-21";
++    version = "0-unstable-2026-01-01";
+     url = "github:happenslol/tree-sitter-typespec";
+-    rev = "814c98283fd92a248ba9d49ebfe61bc672a35875";
+-    hash = "sha256-3/zNoawx1DsKmG0KFvJD+o80IMBsJd2VV2ng+fSrV1c=";
++    rev = "395bef1e1eb4dd18365401642beb534e8a244056";
++    hash = "sha256-N+clb40CgGzjyvC9b/qMhbSUZ6VsLJzK7N1k5iq2seY=";
      meta = {
        license = lib.licenses.mit;
-     };
+       maintainers = with lib.maintainers; [
