@@ -1,52 +1,46 @@
-From: "Marek Fajkus" <marek.faj@gmail.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elmPackages.elm-review: 2.13.4 -> 2.13.5
-Date: Mon, 27 Apr 2026 19:13:33 +0000
-Message-ID: <514145.patch.ab2f514873a3@nixpkgs.nixlore.dev>
-In-Reply-To: <514145@nixpkgs.nixlore.dev>
-References: <514145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] colmap: 4.0.3 -> 4.0.4
+Date: Mon, 27 Apr 2026 19:15:59 +0000
+Message-ID: <514146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514145/commits/ab2f514873a3665b753a898c90e5036318e49cbc
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514146
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and fix changelog url, see #514132
----
- .../compilers/elm/packages/elm-review/default.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/compilers/elm/packages/elm-review/default.nix b/pkgs/development/compilers/elm/packages/elm-review/default.nix
-index 8c13a4ec29be..cb2b178dc335 100644
---- a/pkgs/development/compilers/elm/packages/elm-review/default.nix
-+++ b/pkgs/development/compilers/elm/packages/elm-review/default.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "elm-review";
--  version = "2.13.4";
-+  version = "2.13.5";
- 
-   src = fetchFromGitHub {
-     owner = "jfmengels";
-     repo = "node-elm-review";
-     rev = "v${version}";
--    hash = "sha256-rhNLIShZERxrzdTdrPcthTQ+gHUikgR0jchBfcBDGTo=";
-+    hash = "sha256-IjaPJ9ic/5Z8pdtziNwLqzXfnSmgkurjC6afmNIX4LU=";
-   };
- 
--  npmDepsHash = "sha256-mI94fYNKZ9Jx1Iyo/VjZqaXQ64tZA2S8mtn5l6TtCSc=";
-+  npmDepsHash = "sha256-eY9U9mLVL9tizN8touWQfLqFAJJ8pHaSHVD//cvNdhE=";
- 
-   postPatch = ''
-     sed -i "s/elm-tooling install/echo 'skipping elm-tooling install'/g" package.json
-@@ -32,7 +32,7 @@ buildNpmPackage rec {
-   };
- 
-   meta = {
--    changelog = "https://github.com/jfmengels/node-elm-review/blob/v${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/jfmengels/node-elm-review/blob/main/CHANGELOG.md";
-     description = "Analyzes Elm projects, to help find mistakes before your users find them";
-     mainProgram = "elm-review";
-     homepage = "https://github.com/jfmengels/node-elm-review";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514146
+base-commit: 250fefee30de2adc4a6a89f416b10075458aa838
