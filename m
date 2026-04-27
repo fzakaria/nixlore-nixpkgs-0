@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starboard: 0.15.32 -> 0.15.33
-Date: Mon, 27 Apr 2026 20:26:44 +0000
-Message-ID: <513996.merged.1777321604@nixpkgs.nixlore.dev>
-In-Reply-To: <513996@nixpkgs.nixlore.dev>
-References: <513996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.sonarsource.sonarlint-vscode: 5.1.0 -> 5.2.0
+Date: Mon, 27 Apr 2026 20:28:26 +0000
+Message-ID: <514009.merged.1777321706@nixpkgs.nixlore.dev>
+In-Reply-To: <514009@nixpkgs.nixlore.dev>
+References: <514009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514009
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fa6272f9b80e749ea1b5276a249e76597ae7336.
+Merged into master as 47875a7c43d257129b13c53760512d7d36f893fe.
