@@ -1,29 +1,81 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: RClone: Unauthenticated operations/fsinfo allows attacker-controlled backend instantiation and local command execution
-Date: Mon, 27 Apr 2026 08:37:42 +0000
-Message-ID: <513929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fastflowlm: init at 1.0.15
+Date: Mon, 27 Apr 2026 08:37:59 +0000
+Message-ID: <513841.c4325450806@nixpkgs.nixlore.dev>
+In-Reply-To: <513841@nixpkgs.nixlore.dev>
+References: <513841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513929
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#issuecomment-4325450806
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-41179](https://nvd.nist.gov/vuln/detail/CVE-2026-41179)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-1275)
-- affected package maintainers: cc @SuperSandro2000
+## `nixpkgs-review` result
 
-## Description
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Rclone is a command-line program to sync files and directories to and from different cloud storage providers. Starting in version 1.48.0 and prior to version 1.73.5, the RC endpoint `operations/fsinfo` is exposed without `AuthRequired: true` and accepts attacker-controlled `fs` input. Because `rc.GetFs(...)` supports inline backend definitions, an unauthenticated attacker can instantiate an attacker-controlled backend on demand. For the WebDAV backend, `bearer_token_command` is executed during backend initialization, making single-request unauthenticated local command execution possible on reachable RC deployments without global HTTP authentication. Version 1.73.5 patches the issue.
+Command: `nixpkgs-review pr 513841`
+Commit: [`f14aeddb7a0ab0b19cdcbced2ca840f0de578ca8`](https://github.com/NixOS/nixpkgs/commit/f14aeddb7a0ab0b19cdcbced2ca840f0de578ca8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f14aeddb7a0ab0b19cdcbced2ca840f0de578ca8..pull/513841/head))
+Merge: [`1e1c06863f2ed0bbdee984cda3052f843b36743b`](https://github.com/NixOS/nixpkgs/commit/1e1c06863f2ed0bbdee984cda3052f843b36743b)
 
-## References
-
-- [https://github.com/rclone/rclone/security/advisories/GHSA-jfwf-28xr-xw6q](https://github.com/rclone/rclone/security/advisories/GHSA-jfwf-28xr-xw6q) (`x_refsource_CONFIRM`)
-
-Affected packages
-- `rclone` (1.72.1@nixos-25.11, 1.73.5@nixos-unstable)
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/24983900837
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/513929
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- fastflowlm
+- tokenizers-cpp
+- xrt
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- fastflowlm
+- xrt
+
+  :white_check_mark: 1 package built:
+
+- tokenizers-cpp
+
+---
+
+Error logs: `aarch64-linux`
+
+xrt
+<pre>  does not exist.
+
+CMake Error at runtime_src/xdp/profile/plugin/device_offload/hw_emu/CMakeLists.txt:24 (add_dependencies):
+  The dependency target &quot;xrt_hwemu&quot; of target
+  &quot;xdp_hw_emu_device_offload_plugin&quot; does not exist.
+
+-- Generating done (0.3s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+    PROTOC_EXE
+    Protobuf_PROTOC_EXE
+    XRT_NATIVE_BUILD
+    XRT_SKIP_SUBMODULE_UPDATE
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.</pre>
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tokenizers-cpp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tokenizers-cpp
