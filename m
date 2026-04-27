@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nawk: 20251225 -> 20260426
-Date: Mon, 27 Apr 2026 12:46:42 +0000
-Message-ID: <514006.patch.74fd429309a1@nixpkgs.nixlore.dev>
-In-Reply-To: <514006@nixpkgs.nixlore.dev>
-References: <514006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.authlib: 1.6.9 -> 1.6.11
+Date: Mon, 27 Apr 2026 12:46:44 +0000
+Message-ID: <513989.c4327071414@nixpkgs.nixlore.dev>
+In-Reply-To: <513989@nixpkgs.nixlore.dev>
+References: <513989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514006/commits/74fd429309a197219b0b0388ec2cca124c1b7a91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513989#issuecomment-4327071414
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nawk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/na/nawk/package.nix b/pkgs/by-name/na/nawk/package.nix
-index c73ca513597b..34c175abefdf 100644
---- a/pkgs/by-name/na/nawk/package.nix
-+++ b/pkgs/by-name/na/nawk/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nawk";
--  version = "20251225";
-+  version = "20260426";
- 
-   src = fetchFromGitHub {
-     owner = "onetrueawk";
-     repo = "awk";
-     rev = finalAttrs.version;
--    hash = "sha256-8QocZx6Diy3xLakZQxqmWdOywvhVYRjSndY5EiV+dng=";
-+    hash = "sha256-ndhSOl4xEwbDQ51g7yuwe3MOfmQrzePuanmyXYhWp+I=";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+No new failures.
