@@ -1,48 +1,25 @@
-From: "pokon548" <pokon548@users.noreply.github.com>
+From: "Bu Kun" <65808665+pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] animeko: 5.3.2 -> 5.4.3
-Date: Mon, 27 Apr 2026 08:44:42 +0000
-Message-ID: <513936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] animeko: 5.3.2 -> 5.4.3
+Date: Mon, 27 Apr 2026 08:44:43 +0000
+Message-ID: <513936.patch.9f8746cb2897@nixpkgs.nixlore.dev>
+In-Reply-To: <513936@nixpkgs.nixlore.dev>
+References: <513936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513936/commits/9f8746cb2897201bd4f9694abd69475cdf54701b
 X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `animeko` to `5.4.3`. This also make `animeko` compatible with upcoming [jetbrain's jdk](https://github.com/NixOS/nixpkgs/pull/485812)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/513936
-base-commit: f86a612cb49b3ca434c9b87f2049797656a0138d
+ pkgs/by-name/an/animeko/deps.json   | 6195 ++++++++++-----------------
+ pkgs/by-name/an/animeko/package.nix |   17 +-
+ 2 files changed, 2192 insertions(+), 4020 deletions(-)
+
+[nixlore: this patch is 402129 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/an/animeko/deps.json b/pkgs/by-name/an/animeko/deps.json
+diff --git a/pkgs/by-name/an/animeko/package.nix b/pkgs/by-name/an/animeko/package.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/9f8746cb2897201bd4f9694abd69475cdf54701b.patch
