@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix-tlspol: 1.9.1 -> 1.10.0
-Date: Tue, 28 Apr 2026 20:03:39 +0000
-Message-ID: <514523.c4338652747@nixpkgs.nixlore.dev>
-In-Reply-To: <514523@nixpkgs.nixlore.dev>
-References: <514523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vega-lite: 6.4.2 -> 6.4.3
+Date: Tue, 28 Apr 2026 20:03:49 +0000
+Message-ID: <514287.merged.1777406629@nixpkgs.nixlore.dev>
+In-Reply-To: <514287@nixpkgs.nixlore.dev>
+References: <514287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514523#issuecomment-4338652747
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514287
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test looks fine from where I stand.
+Merged into master as f354c399e925224b88d46f743b1166bb25707cad.
