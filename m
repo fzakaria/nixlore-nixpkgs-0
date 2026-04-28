@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.11] nuclei: 3.5.1 -> 3.8.0
-Date: Tue, 28 Apr 2026 08:53:12 +0000
-Message-ID: <512431.merged.1777366392@nixpkgs.nixlore.dev>
-In-Reply-To: <512431@nixpkgs.nixlore.dev>
-References: <512431@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_ProjectDiscovery_Nuclei_3_before_3.8.0_allows_DSL_expressio?= =?utf-8?q?n_injection._This_=E2=80=A6?=
+Date: Tue, 28 Apr 2026 08:54:08 +0000
+Message-ID: <512401.closed.1777366448@nixpkgs.nixlore.dev>
+In-Reply-To: <512401@nixpkgs.nixlore.dev>
+References: <512401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512431
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512401
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c0fbaa80c5f0671ed342fbaea291e61ef572f826.
+Closed.
