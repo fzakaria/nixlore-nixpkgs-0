@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fabric-ai: 1.4.448 -> 1.4.451
-Date: Tue, 28 Apr 2026 16:33:15 +0000
-Message-ID: <514462.patch.c3e0cf83e8c5@nixpkgs.nixlore.dev>
-In-Reply-To: <514462@nixpkgs.nixlore.dev>
-References: <514462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.prefect: 3.5.0 -> 3.7.0
+Date: Tue, 28 Apr 2026 16:36:19 +0000
+Message-ID: <514306.rc3155743563@nixpkgs.nixlore.dev>
+In-Reply-To: <514306.patch.c69e85dc5553@nixpkgs.nixlore.dev>
+References: <514306@nixpkgs.nixlore.dev> <514306.patch.c69e85dc5553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514462/commits/c3e0cf83e8c55749b5aaf967208eff5fb43e630a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514306#discussion_r3155743563
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fabric-ai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/prefect/default.nix b/pkgs/development/python-modules/prefect/default.nix
+> @@ -0,0 +1,267 @@
+> [...]
+> +    sqlalchemy = [
+> +      # prefect-sqlalchemy
+> +    ];
+> +  };
+> +
+> +  makeWrapperArgs = [
+> +    # Add the installed directories to the python path so the worker can find them
+> +    "--prefix PYTHONPATH : ${makePythonPath finalAttrs.passthru.dependencies}"
 
-diff --git a/pkgs/by-name/fa/fabric-ai/package.nix b/pkgs/by-name/fa/fabric-ai/package.nix
-index 21804902d488..14c19781b51d 100644
---- a/pkgs/by-name/fa/fabric-ai/package.nix
-+++ b/pkgs/by-name/fa/fabric-ai/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fabric-ai";
--  version = "1.4.448";
-+  version = "1.4.451";
- 
-   src = fetchFromGitHub {
-     owner = "danielmiessler";
-     repo = "fabric";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4soF/1a5w9Wm8sGUZlDO4Y0JaKV9ro4F8mXxV8HtG3A=";
-+    hash = "sha256-5eKARPLPD24MQLMlSIa76R7YoR1axCmn5vL9V7Zly5o=";
-   };
- 
--  vendorHash = "sha256-MxQfHrF9iwoQEa0p24FnmdfHyiCOYpMRv3EukV3Onzo=";
-+  vendorHash = "sha256-oSHrn2Oad6XuIFjrqeC4NGC/rasCu+49xADY15YNSbc=";
- 
-   # Fabric introduced plugin tests that fail in the nix build sandbox.
-   doCheck = false;
+I don't understand why this is needed.
