@@ -1,21 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper: build harper-cli
-Date: Tue, 28 Apr 2026 12:45:17 +0000
-Message-ID: <514065.r4188854092@nixpkgs.nixlore.dev>
-In-Reply-To: <514065@nixpkgs.nixlore.dev>
-References: <514065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: build rusty-v8 on big-parallel
+Date: Tue, 28 Apr 2026 12:47:40 +0000
+Message-ID: <514057.merged.1777380460@nixpkgs.nixlore.dev>
+In-Reply-To: <514057@nixpkgs.nixlore.dev>
+References: <514057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514065#pullrequestreview-4188854092
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514057
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Don't mind the vscode extensions failed build. Just the usual hash mismatch.
-
-harper-cli builds and runs fine. Thank you @CathalMullan!
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Merged into master as 563adfa17c48e8783715f248a90198921d1d11d9.
