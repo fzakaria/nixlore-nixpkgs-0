@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diamond-deluxe" <diamond-deluxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feishu-cli: 1.21.0 -> 1.22.0
-Date: Tue, 28 Apr 2026 18:55:37 +0000
-Message-ID: <514507.patch.7c6a1accb3a4@nixpkgs.nixlore.dev>
-In-Reply-To: <514507@nixpkgs.nixlore.dev>
-References: <514507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yafc-ce: 2.16.0 -> 2.18.1
+Date: Tue, 28 Apr 2026 18:57:23 +0000
+Message-ID: <514504.c4338213470@nixpkgs.nixlore.dev>
+In-Reply-To: <514504@nixpkgs.nixlore.dev>
+References: <514504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514507/commits/7c6a1accb3a488b79771342468d65c9043bbd1f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514504#issuecomment-4338213470
+X-GitHub-Login: diamond-deluxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/feishu-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fe/feishu-cli/package.nix b/pkgs/by-name/fe/feishu-cli/package.nix
-index ef26179f3473..e6f66c86adc1 100644
---- a/pkgs/by-name/fe/feishu-cli/package.nix
-+++ b/pkgs/by-name/fe/feishu-cli/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "feishu-cli";
--  version = "1.21.0";
-+  version = "1.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "riba2534";
-     repo = "feishu-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4+YEU0gRL3WF19a949QweVIdtXt8BWMummjK9ypBHXQ=";
-+    hash = "sha256-n7CqaVpuzJg5oPI7RixvDp8xSA93292yY9K8jmzd+68=";
-   };
- 
-   vendorHash = "sha256-MZv772U+3+Fcanaiuhz+OCqfIsYyCG7B4iZOnEftbi8=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514504`
+Commit: `9028b9d77abcb27d8f2507a8e14763f0775bd94b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yafc-ce
