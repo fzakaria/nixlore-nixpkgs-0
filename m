@@ -1,39 +1,39 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] python3Packages.langchain-aws: 1.4.4 -> 1.4.5
-Date: Tue, 28 Apr 2026 00:34:22 +0000
-Message-ID: <514264.patch.531765a3da58@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] python3Packages.langchain-classic: 1.0.3 -> 1.0.4
+Date: Tue, 28 Apr 2026 00:34:23 +0000
+Message-ID: <514264.patch.7d9dd0c5b87d@nixpkgs.nixlore.dev>
 In-Reply-To: <514264@nixpkgs.nixlore.dev>
 References: <514264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514264/commits/531765a3da586796604f14364b178cc2658796e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514264/commits/7d9dd0c5b87dcf4e91fcbd6f60390fa653046d6f
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain-aws/default.nix | 4 ++--
+ pkgs/development/python-modules/langchain-classic/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
-index 0093d2ea8d3a..50b832ae2fbd 100644
---- a/pkgs/development/python-modules/langchain-aws/default.nix
-+++ b/pkgs/development/python-modules/langchain-aws/default.nix
-@@ -29,14 +29,14 @@
+diff --git a/pkgs/development/python-modules/langchain-classic/default.nix b/pkgs/development/python-modules/langchain-classic/default.nix
+index a61b7276651f..86c1fdf06a0f 100644
+--- a/pkgs/development/python-modules/langchain-classic/default.nix
++++ b/pkgs/development/python-modules/langchain-classic/default.nix
+@@ -42,14 +42,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "langchain-aws";
--  version = "1.4.4";
-+  version = "1.4.5";
+   pname = "langchain-classic";
+-  version = "1.0.3";
++  version = "1.0.4";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langchain-aws";
-     tag = "langchain-aws==${finalAttrs.version}";
--    hash = "sha256-QXWODYzyQTVAAIHL4h2cgEqSBl4lBByoT1+DWMatYWE=";
-+    hash = "sha256-ok8rCSzvjKR2Sr6XCdmULWyySkJ4Jdy3+LzKSOzUMlE=";
+     repo = "langchain";
+     tag = "langchain-classic==${finalAttrs.version}";
+-    hash = "sha256-vCYdBBN9vU8gWedCxKXnzLzZ5C7pYl3KyECBNAQggto=";
++    hash = "sha256-yIu0P1GJBTEJ/Sq2ZTn7btoLiBgDCaNXJT9/W4maYtg=";
    };
  
-   postPatch = ''
+   sourceRoot = "${finalAttrs.src.name}/libs/langchain";
