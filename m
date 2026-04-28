@@ -1,19 +1,15 @@
-From: "ChaoticLeah" <ChaoticLeah@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.21.7 -> 1.22.2
-Date: Tue, 28 Apr 2026 08:26:39 +0000
-Message-ID: <512160.r4187006274@nixpkgs.nixlore.dev>
-In-Reply-To: <512160@nixpkgs.nixlore.dev>
-References: <512160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmix: ensure build info pointing to dev outputs is removed
+Date: Tue, 28 Apr 2026 08:41:31 +0000
+Message-ID: <512074.c4333672840@nixpkgs.nixlore.dev>
+In-Reply-To: <512074@nixpkgs.nixlore.dev>
+References: <512074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512160#pullrequestreview-4187006274
-X-GitHub-Login: ChaoticLeah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512074#issuecomment-4333672840
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built and ran and have been running a server with it for the past few days. It seems stable.
-
-Reviewed-by: ChaoticLeah <ChaoticLeah@users.noreply.github.com>
+I think this is good enough.
