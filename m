@@ -1,47 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kimai: 2.55.0 -> 2.56.0
-Date: Tue, 28 Apr 2026 07:31:51 +0000
-Message-ID: <514340.patch.7fa1eb373833@nixpkgs.nixlore.dev>
-In-Reply-To: <514340@nixpkgs.nixlore.dev>
-References: <514340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newlisp: change upstream to Debian
+Date: Tue, 28 Apr 2026 07:31:58 +0000
+Message-ID: <514276.c4333218133@nixpkgs.nixlore.dev>
+In-Reply-To: <514276@nixpkgs.nixlore.dev>
+References: <514276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514340/commits/7fa1eb373833c5a7546d3b94bdc87c9b2e41e136
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514276#issuecomment-4333218133
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kimai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > The original upstream [www.newlisp.org](http://www.newlisp.org) [does not resolve](https://radar.cloudflare.com/scan/61ab7bae-c727-4d50-96a0-702b35552f73/summary). So I have to change it to the [source archive by Debian](https://packages.debian.org/trixie/source/newlisp).
+> 
+> Is there a precedent of using debian package mirrors as an upstream source in nixpkgs?
+> 
+> Wikipedia does list a github mirror for newlisp, but with a dead homepage, dead forum and >6 years without any upstream release it might be good to drop unless in active use?
 
-diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
-index 1e4e75ed0014..3bdeb4c32106 100644
---- a/pkgs/by-name/ki/kimai/package.nix
-+++ b/pkgs/by-name/ki/kimai/package.nix
-@@ -7,13 +7,13 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "kimai";
--  version = "2.55.0";
-+  version = "2.56.0";
- 
-   src = fetchFromGitHub {
-     owner = "kimai";
-     repo = "kimai";
-     tag = finalAttrs.version;
--    hash = "sha256-p4Y5hCWr5BVOGYUJtFJhhDftm+A/CWxbdBhPgOR1TcY=";
-+    hash = "sha256-rax67E/Zr50ejSAjA4Aa1NDsAbJYuAAE4k8hji5UhOg=";
-   };
- 
-   php = php.buildEnv {
-@@ -38,7 +38,7 @@ php.buildComposerProject2 (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-Vlaqe3FTItRZDiYWzOVDL+q7HZ8TgpiLPFTDzUyL4LY=";
-+  vendorHash = "sha256-XHicbYXOfCPFIMKrhyBpchd89anj6kG1/7prpER7aCo=";
- 
-   composerNoPlugins = false;
-   postInstall = ''
+I've been considering dropping it for a long time. Actually I added it simply because [all the mainstream repositories did](https://repology.org/project/newlisp/packages). Sadly Nixpkgs does not collect download metrics, so it should not be dropped unless there is a strong motivation.
+
+By the way, it shouldn't have been too long since the website died, since [Fedora](https://src.fedoraproject.org/rpms/newlisp/blob/rawhide/f/newlisp.spec), [FreeBSD](https://github.com/freebsd/freebsd-ports/blob/97139ae3ab8693d34776ff97fb685bdd51c2c31c/lang/newlisp/Makefile), [Homebrew](https://github.com/Homebrew/homebrew-core/blob/d569f4936238617bed476a31a1021956a5e4b324/Formula/n/newlisp.rb), [Void](https://github.com/void-linux/void-packages/blob/17aa7d68f1dcf7e01afc121633c8db788d913caa/srcpkgs/newlisp/template) all have not coped with the problem. Maybe we should mark it deprecated for now, and wait for a tacit agreement?
