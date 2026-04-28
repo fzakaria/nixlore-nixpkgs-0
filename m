@@ -1,45 +1,23 @@
-From: "Gigahawk" <Gigahawk@users.noreply.github.com>
+From: "rekyuu" <rekyuu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprcap: init at 1.5.1
-Date: Tue, 28 Apr 2026 17:09:01 +0000
-Message-ID: <508733.c4337536752@nixpkgs.nixlore.dev>
-In-Reply-To: <508733@nixpkgs.nixlore.dev>
-References: <508733@nixpkgs.nixlore.dev>
+Subject: Re: blender 5.1.0: segfault on startup due to LLVM version mismatch (LLVM 19 via OSL + LLVM 21)
+Date: Tue, 28 Apr 2026 21:30:19 +0000
+Message-ID: <508671.c4339216152@nixpkgs.nixlore.dev>
+In-Reply-To: <508671@nixpkgs.nixlore.dev>
+References: <508671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508733#issuecomment-4337536752
-X-GitHub-Login: Gigahawk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508671#issuecomment-4339216152
+X-GitHub-Login: rekyuu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+2f1ec9fe15f3e5ae4adf631d685c6261ba001eac worked for me. Was able to open a project and perform a render.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Tested using
 
-Command: `nixpkgs-review pr 508733`
-Commit: [`b4ba7feb23cf289be542c6ea4d12697ca19bf4d4`](https://github.com/NixOS/nixpkgs/commit/b4ba7feb23cf289be542c6ea4d12697ca19bf4d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b4ba7feb23cf289be542c6ea4d12697ca19bf4d4..pull/508733/head))
-Merge: [`b4045da2698259b46c9260bcf8858a2f95e364cf`](https://github.com/NixOS/nixpkgs/commit/b4045da2698259b46c9260bcf8858a2f95e364cf)
+```sh
+$ nix run --impure --expr '(builtins.getFlake "github:nixos/nixpkgs/2f1ec9fe15f3e5ae4adf631d685c6261ba001eac").legacyPackages.${builtins.currentSystem}.blender' .
+```
 
-Logs: https://github.com/Gigahawk/nixpkgs-review-gha/actions/runs/25066647858
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hyprcap
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hyprcap
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+I'll also compile with `rocmSupport` and see if I get a similar issue.
