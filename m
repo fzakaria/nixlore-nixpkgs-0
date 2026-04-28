@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.eightyone: 0-unstable-2026-03-31 -> 0-unstable-2026-04-20
-Date: Tue, 28 Apr 2026 10:20:41 +0000
-Message-ID: <514378.patch.ae103431f00a@nixpkgs.nixlore.dev>
-In-Reply-To: <514378@nixpkgs.nixlore.dev>
-References: <514378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.axisregistry: point at Github release changelogs
+Date: Tue, 28 Apr 2026 10:21:29 +0000
+Message-ID: <514354.rc3153274212@nixpkgs.nixlore.dev>
+In-Reply-To: <514354.rc3152798039@nixpkgs.nixlore.dev>
+References: <514354@nixpkgs.nixlore.dev> <514354.rc3152798039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514378/commits/ae103431f00a5e43aea3d859fea5f04954d518b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514354#discussion_r3153274212
+X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/eightyone.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/axisregistry/default.nix b/pkgs/development/python-modules/axisregistry/default.nix
+> @@ -40,7 +40,6 @@ buildPythonPackage rec {
+>    meta = {
+>      description = "Google Fonts registry of OpenType variation axis tags";
+>      homepage = "https://github.com/googlefonts/axisregistry";
+> -    changelog = "https://github.com/googlefonts/axisregistry/blob/v${version}/CHANGELOG.md";
 
-diff --git a/pkgs/applications/emulators/libretro/cores/eightyone.nix b/pkgs/applications/emulators/libretro/cores/eightyone.nix
-index 21b32cc816ac..d249284baa13 100644
---- a/pkgs/applications/emulators/libretro/cores/eightyone.nix
-+++ b/pkgs/applications/emulators/libretro/cores/eightyone.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "81";
--  version = "0-unstable-2026-03-31";
-+  version = "0-unstable-2026-04-20";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "81-libretro";
--    rev = "f9e5fa3bef9a6d6e1e19a4b1c7e5922467b582a2";
--    hash = "sha256-c/0L0NLAFyyjQcPNmmfHW29i1As4Wk2/U3qKtClk1VE=";
-+    rev = "fa7094910d040baa5fd8b11dbf6a1a618330ecd9";
-+    hash = "sha256-TuAx8frehC9h+s77xcigydMxvHXLzIc/q1y4vK8/WuI=";
-   };
- 
-   meta = {
+Is there any point to this? The "changelogs" recorded in the most recent three tags are:
+
+```
+Fixes v0.4.15. Forgot to pull in changes
+```
+
+```
+Changes since previous release:
+
+- update publish-release.yml https://github.com/googlefonts/axisregistry/pull/198
+```
+
+```
+changes since last time
+```
+
+Does not seem like upstream has any interest in writing out any meaningful changelogs.
