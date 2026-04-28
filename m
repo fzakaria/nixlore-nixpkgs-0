@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "xilec" <xilec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootdev-cli: 1.26.0 -> 1.28.0
-Date: Mon, 27 Apr 2026 16:10:40 +0000
-Message-ID: <507674.closed.1777306240@nixpkgs.nixlore.dev>
-In-Reply-To: <507674@nixpkgs.nixlore.dev>
-References: <507674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: init at 0.8.3
+Date: Tue, 28 Apr 2026 01:36:06 +0000
+Message-ID: <507754.c4331718290@nixpkgs.nixlore.dev>
+In-Reply-To: <507754@nixpkgs.nixlore.dev>
+References: <507754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507674
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507754#issuecomment-4331718290
+X-GitHub-Login: xilec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@philocalyst NixOS/nixpkgs#507754 title says `0.8.8` — looks like a typo (should be 0.8.3 now).
