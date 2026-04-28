@@ -1,15 +1,15 @@
 From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnetfilter_conntrack: 1.1.0 -> 1.1.1
-Date: Tue, 28 Apr 2026 15:11:48 +0000
-Message-ID: <486903.closed.1777389108@nixpkgs.nixlore.dev>
-In-Reply-To: <486903@nixpkgs.nixlore.dev>
-References: <486903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harmonoid: 0.3.21 -> 0.3.22
+Date: Tue, 28 Apr 2026 15:12:42 +0000
+Message-ID: <486825.c4336598811@nixpkgs.nixlore.dev>
+In-Reply-To: <486825@nixpkgs.nixlore.dev>
+References: <486825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486825#issuecomment-4336598811
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in #502784.
