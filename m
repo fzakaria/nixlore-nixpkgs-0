@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fairywren: 0-unstable-2026-04-17 -> 0-unstable-2026-04-27
-Date: Tue, 28 Apr 2026 14:31:48 +0000
-Message-ID: <514388.c4336224050@nixpkgs.nixlore.dev>
-In-Reply-To: <514388@nixpkgs.nixlore.dev>
-References: <514388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-tools: 100.16.0 -> 100.16.1
+Date: Tue, 28 Apr 2026 14:31:49 +0000
+Message-ID: <514374.c4336224252@nixpkgs.nixlore.dev>
+In-Reply-To: <514374@nixpkgs.nixlore.dev>
+References: <514374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514388#issuecomment-4336224050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514374#issuecomment-4336224252
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
