@@ -1,17 +1,21 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openspec: 1.3.0 -> 1.3.1
-Date: Tue, 28 Apr 2026 12:12:13 +0000
-Message-ID: <514348.r4188596229@nixpkgs.nixlore.dev>
-In-Reply-To: <514348@nixpkgs.nixlore.dev>
-References: <514348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser: 15.0.10 -> 15.0.11
+Date: Tue, 28 Apr 2026 12:12:28 +0000
+Message-ID: <514383.r4188597806@nixpkgs.nixlore.dev>
+In-Reply-To: <514383@nixpkgs.nixlore.dev>
+References: <514383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514348#pullrequestreview-4188596229
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514383#pullrequestreview-4188597806
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Hashes and signatures verified locally. Built and tested various pages on x86_64-linux, and everything looks good to me.
+
+Also see Tor Browser at #514403.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
