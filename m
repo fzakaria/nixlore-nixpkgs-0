@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] staging-nixos merge for 2026-04-27
-Date: Tue, 28 Apr 2026 00:33:41 +0000
-Message-ID: <514238.merged.1777336421@nixpkgs.nixlore.dev>
-In-Reply-To: <514238@nixpkgs.nixlore.dev>
-References: <514238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bravado-core: 6.6.1 -> 6.3.1
+Date: Tue, 28 Apr 2026 00:34:00 +0000
+Message-ID: <514255.r4184980339@nixpkgs.nixlore.dev>
+In-Reply-To: <514255@nixpkgs.nixlore.dev>
+References: <514255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514238
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514255#pullrequestreview-4184980339
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75748ff7f591a934affe5f30993555fa68ea8b61.
+Huh they must have pulled the v6.6.1 tag: https://github.com/Yelp/bravado-core/tree/v6.6.1 returns 404
