@@ -1,17 +1,17 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] phosh: 0.51.0 -> 0.54.0
-Date: Tue, 28 Apr 2026 11:20:35 +0000
-Message-ID: <512512.rc3153660115@nixpkgs.nixlore.dev>
-In-Reply-To: <512512.rc3139939969@nixpkgs.nixlore.dev>
-References: <512512@nixpkgs.nixlore.dev> <512512.rc3139939969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidianPlugins & obsidianThemes: init
+Date: Tue, 28 Apr 2026 12:10:24 +0000
+Message-ID: <512118.c4335071977@nixpkgs.nixlore.dev>
+In-Reply-To: <512118@nixpkgs.nixlore.dev>
+References: <512118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512512#discussion_r3153660115
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512118#issuecomment-4335071977
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qr/qrcodegen/qrcodegen.pc b/pkgs/by-name/qr/qrcodegen/qrcodegen.pc
+i think it'd be better to first have a working version in a separate flake or the nur. if it works fine and there is enough interest, we can still integrate it into nixpkgs at a later date
 
-It should be fine for the time being.
+would love to have some other maintainer opinions though
