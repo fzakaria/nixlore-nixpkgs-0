@@ -1,15 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vinyl-cache_9: init at 9.0.0
-Date: Tue, 28 Apr 2026 12:35:08 +0000
-Message-ID: <510889.merged.1777379708@nixpkgs.nixlore.dev>
-In-Reply-To: <510889@nixpkgs.nixlore.dev>
-References: <510889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] types.attrList: init
+Date: Tue, 28 Apr 2026 14:30:49 +0000
+Message-ID: <510698.r4189713341@nixpkgs.nixlore.dev>
+In-Reply-To: <510698@nixpkgs.nixlore.dev>
+References: <510698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510889
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510698#pullrequestreview-4189713341
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1997c5f274478d1f548df6a55f5bb1f9f755d72c.
+Approved.
+
+rebased https://github.com/NixOS/nixpkgs/pull/509595 on top of this and played around with it. seems cool and do what needs to be done :)
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
