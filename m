@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] annotation-mono: 0.2 -> 0.4
-Date: Tue, 28 Apr 2026 06:33:00 +0000
-Message-ID: <514326.patch.fbed4a375958@nixpkgs.nixlore.dev>
-In-Reply-To: <514326@nixpkgs.nixlore.dev>
-References: <514326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] perlPackages.CryptX: 0.087 -> 0.088
+Date: Tue, 28 Apr 2026 06:33:05 +0000
+Message-ID: <514327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514326/commits/fbed4a375958ce30157d578ff4f62ec39cacdb40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514327
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/annotation-mono/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #513690.
 
-diff --git a/pkgs/by-name/an/annotation-mono/package.nix b/pkgs/by-name/an/annotation-mono/package.nix
-index 23cb7cd7211c..f4f9982202e6 100644
---- a/pkgs/by-name/an/annotation-mono/package.nix
-+++ b/pkgs/by-name/an/annotation-mono/package.nix
-@@ -5,11 +5,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "annotation-mono";
--  version = "0.2";
-+  version = "0.4";
- 
-   src = fetchzip {
-     url = "https://github.com/qwerasd205/AnnotationMono/releases/download/v${finalAttrs.version}/AnnotationMono_v${finalAttrs.version}.zip";
--    hash = "sha256-81BcPYE4C9kuetiCzgGPl59WO4QkBML7dwAkD1DCCZo=";
-+    hash = "sha256-6DEYTYAENNY/5oD9us9f7VtPae/it7qrFC3/UT1J+Qg=";
-     stripRoot = false;
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514327
+base-commit: f6c5a4707879244789968f6c5d016aa0aa997355
