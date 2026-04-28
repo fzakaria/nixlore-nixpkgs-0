@@ -1,58 +1,48 @@
-From: "Conor Knowles" <dev@conorknowles.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] efitools: patch make output parameter name
-Date: Tue, 28 Apr 2026 22:46:22 +0000
-Message-ID: <514576.patch.7b4a250d7138@nixpkgs.nixlore.dev>
-In-Reply-To: <514576@nixpkgs.nixlore.dev>
-References: <514576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ibm-plex: keep hinted fonts in output
+Date: Tue, 28 Apr 2026 22:46:55 +0000
+Message-ID: <514577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514576/commits/7b4a250d71382643ed429213beec5cff8042ffca
-X-GitHub-Login: ConorHK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514577
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch the Make.rules to use --output-target instead of --target
+Fixes the issue introduced in #512780, where both hinted and unhinted fonts are removed resulting in no output for some IBM Plex families.
 
-https://bugs.debian.org/1122408
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../ef/efitools/objcopy-output-target.patch       | 15 +++++++++++++++
- pkgs/by-name/ef/efitools/package.nix              |  3 +++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/by-name/ef/efitools/objcopy-output-target.patch
-
-diff --git a/pkgs/by-name/ef/efitools/objcopy-output-target.patch b/pkgs/by-name/ef/efitools/objcopy-output-target.patch
-new file mode 100644
-index 000000000000..66b36d64ef15
---- /dev/null
-+++ b/pkgs/by-name/ef/efitools/objcopy-output-target.patch
-@@ -0,0 +1,15 @@
-+Use --output-target instead of --target in objcopy invocation.
-+Newer binutils dropped support for --target as an output format specifier.
-+
-+Bug-Debian: https://bugs.debian.org/1122408
-+--- a/Make.rules
-++++ b/Make.rules
-+@@ -26,7 +26,7 @@
-+ LDSCRIPT	= elf_$(ARCH)_efi.lds
-+ LDFLAGS		+= -shared -Bsymbolic $(CRTOBJS) -L $(CRTPATH) -L /usr/lib -L /usr/lib64 -T $(LDSCRIPT)
-+ LOADLIBES	= -lefi -lgnuefi $(shell $(CC) $(ARCH3264) -print-libgcc-file-name)
-+-FORMAT		= --target=efi-app-$(ARCH)
-++FORMAT		= --output-target=efi-app-$(ARCH)
-+ OBJCOPY		= objcopy
-+ MYGUID		= 11111111-2222-3333-4444-123456789abc
-+ INSTALL		= install
-diff --git a/pkgs/by-name/ef/efitools/package.nix b/pkgs/by-name/ef/efitools/package.nix
-index 89c451277b8e..89787fdb0bee 100644
---- a/pkgs/by-name/ef/efitools/package.nix
-+++ b/pkgs/by-name/ef/efitools/package.nix
-@@ -36,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # Fix build with gcc15
-     ./remove-redundant-bool.patch
-+
-+    # https://bugs.debian.org/1122408
-+    ./objcopy-output-target.patch
-   ];
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/514577
+base-commit: 210463a8f5e8284b33f2df0c4234dfb2aae607a8
