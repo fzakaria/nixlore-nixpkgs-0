@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprpanel: 0-unstable-2026-03-23 -> 0-unstable-2026-04-23
+Subject: Re: [PATCH 0/1] sparkle: 1.26.3 -> 1.26.4
 Date: Tue, 28 Apr 2026 09:46:35 +0000
-Message-ID: <514321.merged.1777369595@nixpkgs.nixlore.dev>
-In-Reply-To: <514321@nixpkgs.nixlore.dev>
-References: <514321@nixpkgs.nixlore.dev>
+Message-ID: <514357.merged.1777369595@nixpkgs.nixlore.dev>
+In-Reply-To: <514357@nixpkgs.nixlore.dev>
+References: <514357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514357
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6cadbea1768724edad8509fdf970bc2e1e5169e.
+Merged into master as 170bede2c6f335abfc2ff094addceea0ff7f40d2.
