@@ -1,15 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.requests-hardened: 1.2.0 -> 1.2.2
-Date: Tue, 28 Apr 2026 21:19:57 +0000
-Message-ID: <514468.c4339139714@nixpkgs.nixlore.dev>
-In-Reply-To: <514468@nixpkgs.nixlore.dev>
-References: <514468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.decoders: fix changelog urls
+Date: Tue, 28 Apr 2026 21:26:26 +0000
+Message-ID: <514522.merged.1777411586@nixpkgs.nixlore.dev>
+In-Reply-To: <514522@nixpkgs.nixlore.dev>
+References: <514522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514468#issuecomment-4339139714
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514522
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-42175
+Merged into master as c10b9142f0d5f6bc455134a509f4d8f0bad057d9.
