@@ -1,43 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] talosctl: 1.12.5 -> 1.12.6
-Date: Tue, 28 Apr 2026 17:18:49 +0000
-Message-ID: <514478.patch.21526929c3c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] talosctl: remove myself from maintainers
+Date: Tue, 28 Apr 2026 17:18:50 +0000
+Message-ID: <514478.patch.dcf8e2f32880@nixpkgs.nixlore.dev>
 In-Reply-To: <514478@nixpkgs.nixlore.dev>
 References: <514478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514478/commits/21526929c3c66039688c17feb75cfa74f50bcdeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514478/commits/dcf8e2f328801ead6213ee61db898a702ec2803e
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 223e5ff3d2fd1efc941e37c416fdcd45ded935c7)
+(cherry picked from commit b737775109045386a101b25646705831bdcb5823)
 ---
- pkgs/by-name/ta/talosctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ta/talosctl/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/ta/talosctl/package.nix b/pkgs/by-name/ta/talosctl/package.nix
-index 94e02008cb05..e2b168478576 100644
+index e2b168478576..75b1b51e332c 100644
 --- a/pkgs/by-name/ta/talosctl/package.nix
 +++ b/pkgs/by-name/ta/talosctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "talosctl";
--  version = "1.12.5";
-+  version = "1.12.6";
- 
-   src = fetchFromGitHub {
-     owner = "siderolabs";
-     repo = "talos";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mGfaf64he6/eK8JMHOCUSKaAEnsxoceYWDHhsD8WQ9Q=";
-+    hash = "sha256-eVA2ZRCC3Lw4EvSHi0ohEoRHudpAi+Ps4zcIfXQWlGE=";
+@@ -54,7 +54,6 @@ buildGoModule (finalAttrs: {
+     homepage = "https://www.talos.dev/";
+     license = lib.licenses.mpl20;
+     maintainers = with lib.maintainers; [
+-      flokli
+       johanot
+     ];
    };
- 
--  vendorHash = "sha256-3po3MWqi2w2jEp+OlMQN53XUqMK4YVzv1K132TdV2bc=";
-+  vendorHash = "sha256-gul+sTsi0kVt8BGjuEAaqAnreDP9wql0dBOfMYuxRWY=";
- 
-   ldflags = [
-     "-s"
