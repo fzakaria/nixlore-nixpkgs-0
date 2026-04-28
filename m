@@ -1,48 +1,46 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3.pkgs.pyqt6: 6.9.0 -> 6.11.0
-Date: Tue, 28 Apr 2026 08:12:04 +0000
-Message-ID: <514351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3.pkgs.pyqt6: use finalAttrs
+Date: Tue, 28 Apr 2026 08:12:05 +0000
+Message-ID: <514351.patch.6b07fb09c243@nixpkgs.nixlore.dev>
+In-Reply-To: <514351@nixpkgs.nixlore.dev>
+References: <514351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514351/commits/6b07fb09c2435d07b9656c3874fcd0670222817a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is a good practice to make PyQt6's version match that of Qt itself.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514351
-base-commit: 09387aa1b92c0739a62e4d73c41355398b9eaf98
+ pkgs/development/python-modules/pyqt/6.x.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
+index 5d6bd6d8337e..4fabf245e520 100644
+--- a/pkgs/development/python-modules/pyqt/6.x.nix
++++ b/pkgs/development/python-modules/pyqt/6.x.nix
+@@ -24,7 +24,7 @@
+   withPdf ? true,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pyqt6";
+   version = "6.9.0";
+   pyproject = true;
+@@ -66,7 +66,7 @@ buildPythonPackage rec {
+     EOF
+ 
+     substituteInPlace pyproject.toml \
+-      --replace-fail 'version = "${version}"' 'version = "${lib.versions.pad 3 version}"'
++      --replace-fail 'version = "${finalAttrs.version}"' 'version = "${lib.versions.pad 3 finalAttrs.version}"'
+   '';
+ 
+   enableParallelBuilding = true;
+@@ -166,4 +166,4 @@ buildPythonPackage rec {
+     inherit (mesa.meta) platforms;
+     maintainers = with lib.maintainers; [ LunNova ];
+   };
+-}
++})
