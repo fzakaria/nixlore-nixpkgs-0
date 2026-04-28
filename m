@@ -1,86 +1,37 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xen: 4.20.2 -> 4.20.3
-Date: Tue, 28 Apr 2026 14:05:43 +0000
-Message-ID: <514428.patch.0828d1a85448@nixpkgs.nixlore.dev>
-In-Reply-To: <514428@nixpkgs.nixlore.dev>
-References: <514428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ueransim: 3.2.6 -> 3.2.8
+Date: Tue, 28 Apr 2026 14:07:08 +0000
+Message-ID: <514426.c4335972798@nixpkgs.nixlore.dev>
+In-Reply-To: <514426@nixpkgs.nixlore.dev>
+References: <514426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514428/commits/0828d1a8544812649f5ec26369daa61b1d089922
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514426#issuecomment-4335972798
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Plus XSAs 483, 484, 486 and 488. See https://xenbits.xenproject.org/xsa.
+## `nixpkgs-review` result
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 514426`
+Commit: [`5045b7ac19dfa15582d8af39e48e60a48287d3b4`](https://github.com/NixOS/nixpkgs/commit/5045b7ac19dfa15582d8af39e48e60a48287d3b4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5045b7ac19dfa15582d8af39e48e60a48287d3b4..pull/514426/head))
+Merge: [`066a8574e9c7abd7d750bbfc0cd93aeaf9f9e734`](https://github.com/NixOS/nixpkgs/commit/066a8574e9c7abd7d750bbfc0cd93aeaf9f9e734)
+
+Logs: https://github.com/theobori/nixpkgs-review-gha/actions/runs/25057358929
+
 ---
- pkgs/by-name/xe/xen/package.nix | 30 +++++++++++++++---------------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index 4c124470a9e3..e763b223f603 100644
---- a/pkgs/by-name/xe/xen/package.nix
-+++ b/pkgs/by-name/xe/xen/package.nix
-@@ -173,7 +173,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xen";
--  version = "4.20.2";
-+  version = "4.20.3";
- 
-   # This attribute can be overriden to correct the file paths in
-   # `passthru` when building an unstable Xen.
-@@ -186,28 +186,28 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     (replaceVars ./0002-scripts-external-executable-calls.patch scriptDeps)
- 
--    # XSA #477
-+    # XSA #483
-     (fetchpatch {
--      url = "https://xenbits.xenproject.org/xsa/xsa477.patch";
--      hash = "sha256-c9i61GvHPiLwMGvd+5IKgUwyu/NPub+mtnxUPHW/HhI=";
-+      url = "https://xenbits.xenproject.org/xsa/xsa483.patch";
-+      hash = "sha256-pZkSQKAjEIa/EHlCa2hD+3kofzpVHtFxcdp/TiWu9i8=";
-     })
- 
--    # XSA #479
-+    # XSA #484
-     (fetchpatch {
--      url = "https://xenbits.xenproject.org/xsa/xsa479.patch";
--      hash = "sha256-2o6RYyT4Nrg1le6BUOQ3AwedorCvxvKao2uMYWrUV1Y=";
-+      url = "https://xenbits.xenproject.org/xsa/xsa484.patch";
-+      hash = "sha256-6zkTBHKfpAK2poSycEFSb3pE9pDpZwBxAe5Jf862j+U=";
-     })
- 
--    # XSA #480
-+    # XSA #486
-     (fetchpatch {
--      url = "https://xenbits.xenproject.org/xsa/xsa480.patch";
--      hash = "sha256-mHoY+Y8klwLYOo4LZCwYcNsB1BcBbSa1nQOn3NueDdI=";
-+      url = "https://xenbits.xenproject.org/xsa/xsa486.patch";
-+      hash = "sha256-8EC1lv2JAYqchX5sHbO3NbP7haEyu1V0/72KwALG+BA=";
-     })
- 
--    # XSA #481
-+    # XSA #488
-     (fetchpatch {
--      url = "https://xenbits.xenproject.org/xsa/xsa481.patch";
--      hash = "sha256-QpRXS4rFuML2TawH7yhUmg8U4C1ATt4xiLLs91duuO8=";
-+      url = "https://xenbits.xenproject.org/xsa/xsa488-4.20.patch";
-+      hash = "sha256-QttKWdmWC6Zn5k2hd6RIMCpLWv71HB/A9mCbDP+i8to=";
-     })
- 
-     # patch `libxl` to search for `qemu-system-i386` properly. (Before 4.21)
-@@ -228,8 +228,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "xen-project";
-     repo = "xen";
--    tag = "RELEASE-4.20.2";
--    hash = "sha256-ZDPjsEAEH5bW0156MVvOKUeqg+mwdce0GFdUTBH39Qc=";
-+    tag = "RELEASE-4.20.3";
-+    hash = "sha256-+qTHIsDD2A5lVwmpJ7artnzdviT1XN05CYeu7JFxfqc=";
-   };
- 
-   strictDeps = true;
+  :white_check_mark: 1 package built:
+
+- ueransim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ueransim
