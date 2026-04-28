@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: nixos/programs/fish: remove references to __fish_datadir
-Date: Tue, 28 Apr 2026 14:25:59 +0000
-Message-ID: <509034.merged.1777386359@nixpkgs.nixlore.dev>
-In-Reply-To: <509034@nixpkgs.nixlore.dev>
-References: <509034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libhighscore: 0-unstable-2026-01-30 -> 0-unstable-2026-04-01
+Date: Tue, 28 Apr 2026 15:38:16 +0000
+Message-ID: <508989.c4336797590@nixpkgs.nixlore.dev>
+In-Reply-To: <508989@nixpkgs.nixlore.dev>
+References: <508989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509034
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508989#issuecomment-4336797590
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a4a1b6b42696f3bef4eff931d2c82435e9d6e0e.
+tested
