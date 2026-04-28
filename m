@@ -1,15 +1,19 @@
-From: "ChemicalCarnivore" <ChemicalCarnivore@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt6.qtwebengine: dependent apps hang on start with GBM warning on NVIDIA
-Date: Tue, 28 Apr 2026 12:44:20 +0000
-Message-ID: <508998.c4335329086@nixpkgs.nixlore.dev>
-In-Reply-To: <508998@nixpkgs.nixlore.dev>
-References: <508998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: nixos/programs/fish: remove references to __fish_datadir
+Date: Tue, 28 Apr 2026 14:17:52 +0000
+Message-ID: <509034.r4189597404@nixpkgs.nixlore.dev>
+In-Reply-To: <509034@nixpkgs.nixlore.dev>
+References: <509034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508998#issuecomment-4335329086
-X-GitHub-Login: ChemicalCarnivore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509034#pullrequestreview-4189597404
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1107
+Approved.
+
+The impact here seems very limited, (given it's just the foreign-env setup) and the change is very sensible given how long ago it was deprecated. LGTM.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
