@@ -1,57 +1,43 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/10]_[25.11]_talosctl:_1.11.5_=E2=86=92_1.12.6?=
-Date: Tue, 28 Apr 2026 17:18:40 +0000
-Message-ID: <514478@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] talosctl: 1.11.5 -> 1.11.6
+Date: Tue, 28 Apr 2026 17:18:41 +0000
+Message-ID: <514478.patch.e6a5312ae8bf@nixpkgs.nixlore.dev>
+In-Reply-To: <514478@nixpkgs.nixlore.dev>
+References: <514478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514478/commits/e6a5312ae8bf5abef071a940434afe6583be88c1
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a manual backport of:
- - #471434
- - #473711
- - #483551
- - #487704 (partial, manually cherry-picked only changes to `pkgs/by-name/ta/talosctl/package.nix`)
- - #488192
- - #496882
- - #498485 (two commits)
- - #501393
- - #501564
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 6a43094a5d05d6f0e2232d340baa9bae555ef232)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514478
-base-commit: d6648ccb6fb1ff51bd0fb8c868e9e0a47d867237
+ pkgs/by-name/ta/talosctl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ta/talosctl/package.nix b/pkgs/by-name/ta/talosctl/package.nix
+index 838591f41aa2..66166e727b2b 100644
+--- a/pkgs/by-name/ta/talosctl/package.nix
++++ b/pkgs/by-name/ta/talosctl/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule rec {
+   pname = "talosctl";
+-  version = "1.11.5";
++  version = "1.11.6";
+ 
+   src = fetchFromGitHub {
+     owner = "siderolabs";
+     repo = "talos";
+     tag = "v${version}";
+-    hash = "sha256-53WZ1w7+FUhFY9YzfKcVle5Kjng+hlHuNn4klev+pqQ=";
++    hash = "sha256-RPmveQ52PqpD/OG/7SsJbKlZjggRU8uBqJyNmOszWtg=";
+   };
+ 
+-  vendorHash = "sha256-ocU7vpSdUdVzOFcqa+QWRdcP9SnC6WtV/ruheSGUfg4=";
++  vendorHash = "sha256-tGlGlTMIsBLQGvIYU/zEE0devM0j31ER8L8hacXvTz4=";
+ 
+   ldflags = [
+     "-s"
