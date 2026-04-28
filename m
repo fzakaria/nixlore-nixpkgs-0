@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cc-wrapper: fix `import std` support with Clang + LLVM libc++
-Date: Tue, 28 Apr 2026 06:22:49 +0000
-Message-ID: <514323.closed.1777357369@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2026 06:22:50 +0000
+Message-ID: <514323.reopened.1777357370@nixpkgs.nixlore.dev>
 In-Reply-To: <514323@nixpkgs.nixlore.dev>
 References: <514323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
