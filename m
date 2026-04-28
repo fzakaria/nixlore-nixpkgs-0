@@ -1,25 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] renode: fix changelog URL
-Date: Tue, 28 Apr 2026 14:53:11 +0000
-Message-ID: <514427.rc3155075993@nixpkgs.nixlore.dev>
-In-Reply-To: <514427.patch.31e27c6026d9@nixpkgs.nixlore.dev>
-References: <514427@nixpkgs.nixlore.dev> <514427.patch.31e27c6026d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide changelogs fixes
+Date: Tue, 28 Apr 2026 14:54:25 +0000
+Message-ID: <514355.rc3155083488@nixpkgs.nixlore.dev>
+In-Reply-To: <514355.patch.baa2722e3c79@nixpkgs.nixlore.dev>
+References: <514355@nixpkgs.nixlore.dev> <514355.patch.baa2722e3c79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514427#discussion_r3155075993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514355#discussion_r3155083488
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
-> @@ -182,7 +182,7 @@ buildDotnetModule rec {
->    passthru.updateScript = ./update.sh;
->  
->    meta = {
-> -    changelog = "https://github.com/renode/renode/blob/${version}/CHANGELOG.rst";
-> +    changelog = "https://github.com/renode/renode/blob/v${version}/CHANGELOG.rst";
+> diff --git a/pkgs/by-name/ca/castget/package.nix b/pkgs/by-name/ca/castget/package.nix
+> @@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        primarily intended for automatic, unattended downloading of podcasts.
+>      '';
+>      homepage = "https://castget.johndal.com/";
+> -    changelog = "https://github.com/mlj/castget/blob/${finalAttrs.version}/CHANGES.md";
+> +    changelog = "https://github.com/mlj/castget/blob/master/CHANGES.md";
 
 ```suggestion
-    changelog = "https://github.com/renode/renode/blob/${src.tag}/CHANGELOG.rst";
+    changelog = "https://github.com/mlj/castget/blob/${src.rev}/CHANGES.md";
 ```
+maybe?
