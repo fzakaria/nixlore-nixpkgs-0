@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv.mkDerivation: follow-up performance improvements
-Date: Tue, 28 Apr 2026 18:06:30 +0000
-Message-ID: <513858.c4337917898@nixpkgs.nixlore.dev>
-In-Reply-To: <513858@nixpkgs.nixlore.dev>
-References: <513858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ariadne: 1.0.1 -> 1.1.0.dev1
+Date: Tue, 28 Apr 2026 18:57:38 +0000
+Message-ID: <513892.c4338214754@nixpkgs.nixlore.dev>
+In-Reply-To: <513892@nixpkgs.nixlore.dev>
+References: <513892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513858#issuecomment-4337917898
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513892#issuecomment-4338214754
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is now exclusively focused on `stdenv.mkDerivation`, and good for review. Apologies for all the notification spam.
+This appears to be a dev release. I'll skip until it becomes mainline.
