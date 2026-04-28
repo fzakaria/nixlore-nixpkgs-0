@@ -1,31 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rriski" <rriski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openshot-qt: 3.5.1-unstable-2026-07-23 -> 4.3.0
-Date: Tue, 28 Apr 2026 16:43:16 +0000
-Message-ID: <514465.patch.febaa7dc86dc@nixpkgs.nixlore.dev>
-In-Reply-To: <514465@nixpkgs.nixlore.dev>
-References: <514465@nixpkgs.nixlore.dev>
+Subject: vim: broken jjdescription.vim syntax file - get(:g, ...) should be get(g:, ...)
+Date: Tue, 28 Apr 2026 16:43:24 +0000
+Message-ID: <514466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514465/commits/febaa7dc86dc4e367f6d5265990b6f77a30a7fea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514466
+X-GitHub-Login: rriski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openshot-qt/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The syntax file at `share/vim/vim92/syntax/jjdescription.vim` contains invalid vimscript.
 
-diff --git a/pkgs/by-name/op/openshot-qt/package.nix b/pkgs/by-name/op/openshot-qt/package.nix
-index ff1bc60b15fc..a25d81f2abd5 100644
---- a/pkgs/by-name/op/openshot-qt/package.nix
-+++ b/pkgs/by-name/op/openshot-qt/package.nix
-@@ -10,7 +10,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "openshot-qt";
--  version = "3.5.1-unstable-2026-07-23";
-+  version = "4.3.0";
-   src = fetchFromGitHub {
-     owner = "OpenShot";
-     repo = "openshot-qt";
+The bug is on line 27:
+`vim
+get(:g, 'gitcommit_summary_length', 50)
+`
+
+Should be:
+`vim
+get(g:, 'gitcommit_summary_length', 50)
+`
+
+The extra colon between `get` and `,` causes E121 undefined variable error when editing .jjdescription files.
+
+Steps to reproduce:
+1. Open any .jjdescription file in vim/neovim
+2. Error: E121: Undefined variable: :g
+
+Version: vim-9.2.0340 (nixpkgs unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/514466
