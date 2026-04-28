@@ -1,27 +1,31 @@
 From: "Chad Gregory" <hey@chad-gregory.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Update to 5.13.0
-Date: Tue, 28 Apr 2026 19:03:21 +0000
-Message-ID: <514508.patch.6aae4e7909a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] phpPackages.{sqlsrv,pdo_sqlsrv}: 5.12.0 -> 5.13.0
+Date: Tue, 28 Apr 2026 19:03:22 +0000
+Message-ID: <514508.patch.f9c424faad05@nixpkgs.nixlore.dev>
 In-Reply-To: <514508@nixpkgs.nixlore.dev>
 References: <514508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514508/commits/6aae4e7909a3c582132fd9ee110a98d17517031e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514508/commits/f9c424faad05d4ab92f7f86b8d6f7de8c3deaeb0
 X-GitHub-Login: shaqaruden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/pdo_sqlsrv/default.nix | 4 ++--
- pkgs/development/php-packages/sqlsrv/default.nix     | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/php-packages/pdo_sqlsrv/default.nix | 11 +++++------
+ pkgs/development/php-packages/sqlsrv/default.nix     |  9 ++++-----
+ 2 files changed, 9 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/php-packages/pdo_sqlsrv/default.nix b/pkgs/development/php-packages/pdo_sqlsrv/default.nix
-index 947e14216d53..0b62b67fa7b8 100644
+index 947e14216d53..61721e810fd0 100644
 --- a/pkgs/development/php-packages/pdo_sqlsrv/default.nix
 +++ b/pkgs/development/php-packages/pdo_sqlsrv/default.nix
-@@ -10,8 +10,8 @@
+@@ -6,22 +6,21 @@
+   unixodbc,
+   php,
+ }:
+-
  buildPecl {
    pname = "pdo_sqlsrv";
  
@@ -30,13 +34,30 @@ index 947e14216d53..0b62b67fa7b8 100644
 +  version = "5.13.0";
 +  sha256 = "sha256-76hZvMSNl/JSaNvevx2yXyVhDX+jaz7pEHPByZQR4kw=";
  
-   internalDeps = [ php.extensions.pdo ];
+-  internalDeps = [ php.extensions.pdo ];
++  internalDeps = [php.extensions.pdo];
  
+-  buildInputs = [ unixodbc ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
++  buildInputs = [unixodbc] ++ lib.optionals stdenv.hostPlatform.isDarwin [libiconv];
+ 
+   meta = {
+     description = "Microsoft Drivers for PHP for SQL Server";
+     license = lib.licenses.mit;
+     homepage = "https://github.com/Microsoft/msphpsql";
+-    teams = [ lib.teams.php ];
++    teams = [lib.teams.php];
+     broken = lib.versionAtLeast php.version "8.5";
+   };
+ }
 diff --git a/pkgs/development/php-packages/sqlsrv/default.nix b/pkgs/development/php-packages/sqlsrv/default.nix
-index 7aa6f0047bae..9c4a60329097 100644
+index 7aa6f0047bae..17c7bd613a25 100644
 --- a/pkgs/development/php-packages/sqlsrv/default.nix
 +++ b/pkgs/development/php-packages/sqlsrv/default.nix
-@@ -9,8 +9,8 @@
+@@ -5,19 +5,18 @@
+   unixodbc,
+   libiconv,
+ }:
+-
  buildPecl {
    pname = "sqlsrv";
  
@@ -45,5 +66,14 @@ index 7aa6f0047bae..9c4a60329097 100644
 +  version = "5.13.0";
 +  sha256 = "sha256-MdbCg1oFp7btDw3bZ1VsqRRlKlelccJokfAtitmbflw=";
  
-   buildInputs = [ unixodbc ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+-  buildInputs = [ unixodbc ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
++  buildInputs = [unixodbc] ++ lib.optionals stdenv.hostPlatform.isDarwin [libiconv];
  
+   meta = {
+     description = "Microsoft Drivers for PHP for SQL Server";
+     license = lib.licenses.mit;
+     homepage = "https://github.com/Microsoft/msphpsql";
+-    teams = [ lib.teams.php ];
++    teams = [lib.teams.php];
+   };
+ }
