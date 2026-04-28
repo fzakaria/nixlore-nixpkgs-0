@@ -1,39 +1,29 @@
-From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cups: 2.4.16 -> 2.4.19
-Date: Tue, 28 Apr 2026 10:25:16 +0000
-Message-ID: <514379.patch.fe6b3b95c3e3@nixpkgs.nixlore.dev>
-In-Reply-To: <514379@nixpkgs.nixlore.dev>
-References: <514379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-newt: 1.10.4 -> 1.12.0
+Date: Tue, 28 Apr 2026 10:26:20 +0000
+Message-ID: <514304.c4334376918@nixpkgs.nixlore.dev>
+In-Reply-To: <514304@nixpkgs.nixlore.dev>
+References: <514304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514379/commits/fe6b3b95c3e35b6abb3c8df2b8c00f7058290a9e
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514304#issuecomment-4334376918
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OpenPrinting/cups/releases/tag/v2.4.17 (8 CVEs)
-https://github.com/OpenPrinting/cups/releases/tag/v2.4.18
-https://github.com/OpenPrinting/cups/releases/tag/v2.4.19
----
- pkgs/by-name/cu/cups/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@jackrosenberg wants to merge this PR.
 
-diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
-index e57e7f5329f6..dd12a5dcef57 100644
---- a/pkgs/by-name/cu/cups/package.nix
-+++ b/pkgs/by-name/cu/cups/package.nix
-@@ -25,11 +25,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cups";
--  version = "2.4.16";
-+  version = "2.4.19";
- 
-   src = fetchurl {
-     url = "https://github.com/OpenPrinting/cups/releases/download/v${finalAttrs.version}/cups-${finalAttrs.version}-source.tar.gz";
--    hash = "sha256-AzlYcgS0+UKN0FkuswHewL+epuqNzl2WkNVr5YWrqS0=";
-+    hash = "sha256-ggmEsSpn+YcFeFquLdE0f+CsCXgoAB1Fg/9kV0rtY4k=";
-   };
- 
-   __structuredAttrs = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jackrosenberg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jackrosenberg is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
