@@ -1,15 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jai: 0.2.026 -> 0.2.029
-Date: Tue, 28 Apr 2026 21:37:49 +0000
-Message-ID: <512122.merged.1777412269@nixpkgs.nixlore.dev>
-In-Reply-To: <512122@nixpkgs.nixlore.dev>
-References: <512122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] switch-to-configuration-ng: stop removed drop-in template instances
+Date: Tue, 28 Apr 2026 21:53:34 +0000
+Message-ID: <512360.c4339361512@nixpkgs.nixlore.dev>
+In-Reply-To: <512360@nixpkgs.nixlore.dev>
+References: <512360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512122
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512360#issuecomment-4339361512
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9802ed195e24cd7c63dc6d7219de3241ceced277.
+> > > I figured switchTest had a bit too much going on, and a separate test made testing iterations much quicker. 
+> > 
+> > Totally agree, it's a pain to iterate on. It does however block the unstable channel, which is nice to have. I think we should refactor that test at some point to be less intensive to evaluate, and include the test here
+> 
+> Ideally we would be able to address individual subtests when working on a feature, and still have an attr that combines them all that we can use as a channel blocker or when testing a PR. I think some tests already work like that.
+
+That sounds cool, do you know which ones do that? I'm interested to check it out
