@@ -1,31 +1,31 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] python3Packages.rtf-tokenize: init at 1.0.0
-Date: Tue, 28 Apr 2026 16:37:13 +0000
-Message-ID: <514463.patch.30454d0a8582@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] python3Packages.plover-stroke: init at 1.1.0
+Date: Tue, 28 Apr 2026 16:37:14 +0000
+Message-ID: <514463.patch.53f04eda3b05@nixpkgs.nixlore.dev>
 In-Reply-To: <514463@nixpkgs.nixlore.dev>
 References: <514463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514463/commits/30454d0a8582737d3905a5186d070606349919c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514463/commits/53f04eda3b05f4d8670c482a0bc77b2881c62d0f
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Yueh-Shun Li <shamrocklee@posteo.net>
-(cherry picked from commit 3603c9b403333304be83769edb0c3f51d71c38de)
+(cherry picked from commit 4d05dc3e571388c5314ccc07e747a6097dab13c1)
 ---
- .../python-modules/rtf-tokenize/default.nix   | 51 +++++++++++++++++++
+ .../python-modules/plover-stroke/default.nix  | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/rtf-tokenize/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/plover-stroke/default.nix
 
-diff --git a/pkgs/development/python-modules/rtf-tokenize/default.nix b/pkgs/development/python-modules/rtf-tokenize/default.nix
+diff --git a/pkgs/development/python-modules/plover-stroke/default.nix b/pkgs/development/python-modules/plover-stroke/default.nix
 new file mode 100644
-index 000000000000..f6701180dabc
+index 000000000000..a97dfa33f5bd
 --- /dev/null
-+++ b/pkgs/development/python-modules/rtf-tokenize/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/plover-stroke/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  python,
@@ -33,6 +33,8 @@ index 000000000000..f6701180dabc
 +  fetchFromGitHub,
 +  setuptools,
 +  pytestCheckHook,
++  pytest-qt,
++  pyside6,
 +  versionCheckHook,
 +  which,
 +}:
@@ -40,20 +42,24 @@ index 000000000000..f6701180dabc
 +buildPythonPackage (finalAttrs: {
 +  __structuredAttrs = true;
 +
-+  pname = "rtf-tokenize";
-+  version = "1.0.0";
++  pname = "plover-stroke";
++  version = "1.1.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "openstenoproject";
-+    repo = "rtf_tokenize";
++    repo = "plover_stroke";
 +    tag = finalAttrs.version;
-+    hash = "sha256-zwD2sRYTY1Kmm/Ag2hps9VRdUyQoi4zKtDPR+F52t9A=";
++    hash = "sha256-A75OMzmEn0VmDAvmQCp6/7uptxzwWJTwsih3kWlYioA=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-qt
++    pyside6
++  ];
 +
 +  doInstallCheck = true;
 +
@@ -68,25 +74,25 @@ index 000000000000..f6701180dabc
 +    versionCheckProgram="$(which ls)"
 +  '';
 +
-+  pythonImportsCheck = [ "rtf_tokenize" ];
++  pythonImportsCheck = [ "plover_stroke" ];
 +
 +  meta = {
-+    description = "Simple RTF tokenizer package for Python";
-+    homepage = "https://github.com/openstenoproject/rtf_tokenize";
-+    license = lib.licenses.gpl2Plus; # https://github.com/openstenoproject/rtf_tokenize/issues/1
++    description = "Helper class for working with steno strokes";
++    homepage = "https://github.com/openstenoproject/plover_stroke";
++    license = lib.licenses.gpl2Plus; # https://github.com/openstenoproject/plover_stroke/issues/4
 +    maintainers = with lib.maintainers; [ pandapip1 ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e8e1bac97cb1..733ad64fa9b6 100644
+index 733ad64fa9b6..f528da826bba 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16529,6 +16529,8 @@ self: super: with self; {
+@@ -12170,6 +12170,8 @@ self: super: with self; {
  
-   rtb-data = callPackage ../development/python-modules/rtb-data { };
+   plotpy = callPackage ../development/python-modules/plotpy { };
  
-+  rtf-tokenize = callPackage ../development/python-modules/rtf-tokenize { };
++  plover-stroke = callPackage ../development/python-modules/plover-stroke { };
 +
-   rtfde = callPackage ../development/python-modules/rtfde { };
+   pluggy = callPackage ../development/python-modules/pluggy { };
  
-   rtfunicode = callPackage ../development/python-modules/rtfunicode { };
+   pluginbase = callPackage ../development/python-modules/pluginbase { };
