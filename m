@@ -1,27 +1,23 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Set mmap ASLR entropy dynamically
+Subject: Re: [PATCH 0/1] php85Extensions.grpc: unbreak for PHP 8.5
 Date: Tue, 28 Apr 2026 07:19:00 +0000
-Message-ID: <513771.rc3152233632@nixpkgs.nixlore.dev>
-In-Reply-To: <513771.rc3149643646@nixpkgs.nixlore.dev>
-References: <513771@nixpkgs.nixlore.dev> <513771.rc3149643646@nixpkgs.nixlore.dev>
+Message-ID: <514008.rc3152233641@nixpkgs.nixlore.dev>
+In-Reply-To: <514008.rc3150320721@nixpkgs.nixlore.dev>
+References: <514008@nixpkgs.nixlore.dev> <514008.rc3150320721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513771#discussion_r3152233632
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514008#discussion_r3152233641
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
-> @@ -66,11 +66,30 @@ in
-> [...]
-> +      {
-> +        "sysctl.d/60-nixos.conf".text = lib.concatStrings (
-> +          lib.mapAttrsToList (
-> +            n: v: lib.optionalString (v != null) "${n}=${if v == false then "0" else toString v}\n"
-> +          ) config.boot.kernel.sysctl
-> +        );
-> +      }
-> +      (lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 {
+> diff --git a/pkgs/development/php-packages/grpc/default.nix b/pkgs/development/php-packages/grpc/default.nix
+> @@ -27,6 +27,6 @@ buildPecl {
+>      homepage = "https://github.com/grpc/grpc/tree/master/src/php/ext/grpc";
+>      license = lib.licenses.asl20;
+>      teams = [ lib.teams.php ];
+> -    broken = lib.versionAtLeast php.version "8.5";
+> +    # grpc >= 1.80.0 supports PHP 8.5
 
-This simply mirrors the intent described in https://github.com/NixOS/nixpkgs/pull/510943.
+Got it, removed
