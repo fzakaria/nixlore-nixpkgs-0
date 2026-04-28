@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ueransim: 3.2.6 -> 3.2.8
-Date: Tue, 28 Apr 2026 13:53:01 +0000
-Message-ID: <514426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ueransim: 3.2.6 -> 3.2.8
+Date: Tue, 28 Apr 2026 13:53:02 +0000
+Message-ID: <514426.patch.5045b7ac19df@nixpkgs.nixlore.dev>
+In-Reply-To: <514426@nixpkgs.nixlore.dev>
+References: <514426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514426/commits/5045b7ac19dfa15582d8af39e48e60a48287d3b4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #511834.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6aae5e74f82931c3e7392bcf7b1ae482954bdb2f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514426
-base-commit: fe26e4c9d2a1780f1ca60e426cf361f6953a936b
+ pkgs/by-name/ue/ueransim/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ue/ueransim/package.nix b/pkgs/by-name/ue/ueransim/package.nix
+index deee199ecad7..9b4e019e8b76 100644
+--- a/pkgs/by-name/ue/ueransim/package.nix
++++ b/pkgs/by-name/ue/ueransim/package.nix
+@@ -6,18 +6,18 @@
+   fetchFromGitHub,
+   lksctp-tools,
+   iproute2,
+-  unstableGitUpdater,
++  nix-update-script,
+   makeWrapper,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ueransim";
+-  version = "3.2.6-unstable-2024-08-27";
++  version = "3.2.8";
+ 
+   src = fetchFromGitHub {
+     owner = "aligungr";
+     repo = "ueransim";
+-    rev = "528061fe10389876da58d3bd15e8cba6d7c152a9";
+-    hash = "sha256-8OxJzEcpFT6e/nQw1VK9kBdw9ulXedCpUEaBxIAN9cA=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-dnFGPEgnmbx+ehfeas1Imv8G7s8snd7P2h70E3PtmuY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  passthru.updateScript = unstableGitUpdater { };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Open source 5G UE and RAN (gNodeB) implementation";
