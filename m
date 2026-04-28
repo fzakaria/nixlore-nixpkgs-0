@@ -1,19 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] switch-to-configuration-ng: stop removed drop-in template instances
-Date: Tue, 28 Apr 2026 21:18:59 +0000
-Message-ID: <512360.c4339134529@nixpkgs.nixlore.dev>
-In-Reply-To: <512360@nixpkgs.nixlore.dev>
-References: <512360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove dritter
+Date: Tue, 28 Apr 2026 21:19:53 +0000
+Message-ID: <512182.r4192514546@nixpkgs.nixlore.dev>
+In-Reply-To: <512182@nixpkgs.nixlore.dev>
+References: <512182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512360#issuecomment-4339134529
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512182#pullrequestreview-4192514546
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I figured switchTest had a bit too much going on, and a separate test made testing iterations much quicker. 
-> 
-> Totally agree, it's a pain to iterate on. It does however block the unstable channel, which is nice to have. I think we should refactor that test at some point to be less intensive to evaluate, and include the test here
+Approved.
 
-Ideally we would be able to address individual subtests when working on a feature, and still have an attr that combines them all that we can use as a channel blocker or when testing a PR. I think some tests already work like that.
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
