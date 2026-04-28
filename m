@@ -1,15 +1,17 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "oskarwires" <oskarwires@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ueransim: backport `gcc-15` fix
-Date: Tue, 28 Apr 2026 15:05:25 +0000
-Message-ID: <514438.c4336541126@nixpkgs.nixlore.dev>
-In-Reply-To: <514438@nixpkgs.nixlore.dev>
-References: <514438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.119 -> 2.1.121
+Date: Tue, 28 Apr 2026 15:06:14 +0000
+Message-ID: <514322.r4190002006@nixpkgs.nixlore.dev>
+In-Reply-To: <514322@nixpkgs.nixlore.dev>
+References: <514322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514438#issuecomment-4336541126
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514322#pullrequestreview-4190002006
+X-GitHub-Login: oskarwires
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: oskarwires <oskarwires@users.noreply.github.com>
