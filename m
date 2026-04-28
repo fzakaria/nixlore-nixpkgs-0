@@ -1,32 +1,43 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] plover.dev: get rid of with lib in meta
-Date: Tue, 28 Apr 2026 16:37:17 +0000
-Message-ID: <514463.patch.1712c9beba2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] plover.dev: add additional meta information
+Date: Tue, 28 Apr 2026 16:37:18 +0000
+Message-ID: <514463.patch.3acc21a47388@nixpkgs.nixlore.dev>
 In-Reply-To: <514463@nixpkgs.nixlore.dev>
 References: <514463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514463/commits/1712c9beba2acff3ed530f52b15eafee8ad3fba5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514463/commits/3acc21a47388fa5d568236dc3cbcce578d7eff9e
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3113377e4bfb732630cbfcf425a41daf82ffedb1)
+(cherry picked from commit e27c0ae0d5128e835caa212da367ea9f427cce19)
 ---
- pkgs/applications/misc/plover/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/plover/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/plover/default.nix b/pkgs/applications/misc/plover/default.nix
-index a8abe7ed114f..7216535f3749 100644
+index 7216535f3749..dcdf08f8814b 100644
 --- a/pkgs/applications/misc/plover/default.nix
 +++ b/pkgs/applications/misc/plover/default.nix
-@@ -73,7 +73,7 @@
+@@ -66,14 +66,17 @@
+ 
+       pythonImportsCheck = [ "plover" ];
+ 
+-      meta = with lib; {
+-        broken = stdenv.hostPlatform.isDarwin;
++      meta = {
+         description = "OpenSteno Plover stenography software";
++        homepage = "https://www.openstenoproject.org/plover/";
++        mainProgram = "plover";
+         maintainers = with lib.maintainers; [
            twey
            kovirobi
          ];
--        license = licenses.gpl2Plus;
-+        license = lib.licenses.gpl2Plus;
+         license = lib.licenses.gpl2Plus;
++        platforms = lib.platforms.unix;
++        broken = stdenv.hostPlatform.isDarwin;
        };
      }
    );
