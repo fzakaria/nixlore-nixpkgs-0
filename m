@@ -1,56 +1,51 @@
-From: "Bwc9876" <Bwc9876@users.noreply.github.com>
+From: "Ben C" <ben@bwc9876.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] owmods-gui: 0.15.4 -> 0.15.6
-Date: Tue, 28 Apr 2026 19:26:45 +0000
-Message-ID: <514516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] owmods-gui: 0.15.4 -> 0.15.6
+Date: Tue, 28 Apr 2026 19:26:46 +0000
+Message-ID: <514516.patch.3acc323bb3f0@nixpkgs.nixlore.dev>
+In-Reply-To: <514516@nixpkgs.nixlore.dev>
+References: <514516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514516/commits/3acc323bb3f0ffeb670475e5d2bf3d75a1a3dd7f
 X-GitHub-Login: Bwc9876
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Bump Version, Add Updater Script, Add MacOS Support
-
-- Added checkbox for the new OWML setting "Disable Version Popup"
-- Added a new button in the overflow menu to open the OWML logs folder
-- Fixed de-bouncing on search bar not syncing properly between tabs
-- Fixed "Copy Unique Name" not functioning
-- Fixed remote mods not being sorted correctly
-- Adds nix-update-script for future auto-updates.
-- Add MacOS build support, tested
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514516
-base-commit: 920aeb9de0f5e8c099b946210e00f6e3e1395ebb
+ pkgs/by-name/ow/owmods-gui/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ow/owmods-gui/package.nix b/pkgs/by-name/ow/owmods-gui/package.nix
+index e195e9702fa9..16110dc08277 100644
+--- a/pkgs/by-name/ow/owmods-gui/package.nix
++++ b/pkgs/by-name/ow/owmods-gui/package.nix
+@@ -18,16 +18,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "owmods-gui";
+-  version = "0.15.4";
++  version = "0.15.6";
+ 
+   src = fetchFromGitHub {
+     owner = "ow-mods";
+     repo = "ow-mod-man";
+     tag = "gui_v${finalAttrs.version}";
+-    hash = "sha256-1m648o9hm7j/etNNhGy2Yq9paz6ZHWDxVBLGdzGMbZQ=";
++    hash = "sha256-2jf9yjvWvE6If2ChdbgdLwSJtyj4AYSKkV9E7jgQ3G8=";
+   };
+ 
+-  cargoHash = "sha256-/id7DC3W22musOI4r4b0RPqSnIQVn1yHYLZcTilShVk=";
++  cargoHash = "sha256-UsqkamsWyJ+SUOD8Ab0wZIfcL6NBe0kKbLXSm7rFOGM=";
+ 
+   buildNoDefaultFeatures = true;
+   buildFeatures = [
+@@ -64,7 +64,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         src = "${finalAttrs.src}/owmods_gui/frontend";
+ 
+         packageJSON = "${finalAttrs.src}/owmods_gui/frontend/package.json";
+-        npmDepsHash = "sha256-PDpL8Cdl6U17wPBGmyg5kYP5zh1NXRPVnaW4WrFD3oM=";
++        npmDepsHash = "sha256-Ske3EFiLDPMLI2ln65pZL22pExT/OfT0v0x+TxiZjQo=";
+ 
+         postBuild = ''
+           cp -r ../dist/ $out
