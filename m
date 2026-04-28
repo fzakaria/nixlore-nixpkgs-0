@@ -1,48 +1,50 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] super-productivity: 18.2.8 -> 18.3.0
-Date: Tue, 28 Apr 2026 20:43:59 +0000
-Message-ID: <514543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] super-productivity: 18.2.8 -> 18.3.0
+Date: Tue, 28 Apr 2026 20:44:00 +0000
+Message-ID: <514543.patch.c79c3dfbf0ec@nixpkgs.nixlore.dev>
+In-Reply-To: <514543@nixpkgs.nixlore.dev>
+References: <514543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514543/commits/c79c3dfbf0ec8d5e901edd5e2f005bd465a04eab
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog: https://github.com/super-productivity/super-productivity/releases/tag/v18.3.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514543
-base-commit: 595fd786b02942e98a816e5ec720faacd574089e
+ pkgs/by-name/su/super-productivity/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
+index f53298c5901a..2f2e7b4892e6 100644
+--- a/pkgs/by-name/su/super-productivity/package.nix
++++ b/pkgs/by-name/su/super-productivity/package.nix
+@@ -18,7 +18,7 @@ let
+ in
+ buildNpmPackage rec {
+   pname = "super-productivity";
+-  version = "18.2.8";
++  version = "18.3.0";
+ 
+   inherit nodejs;
+ 
+@@ -26,7 +26,7 @@ buildNpmPackage rec {
+     owner = "johannesjo";
+     repo = "super-productivity";
+     tag = "v${version}";
+-    hash = "sha256-BNvlYqX3uSMGUlNk1GwZqujYppWkxg91M/3qXrJIwtk=";
++    hash = "sha256-3HzvVfbcNaXmjtqPxgWuR/yTD2vLa1+5cghk1MIPbMQ=";
+ 
+     postFetch = ''
+       find $out -name package-lock.json -exec ${lib.getExe npm-lockfile-fix} -r {} \;
+@@ -69,7 +69,7 @@ buildNpmPackage rec {
+       dontInstall = true;
+ 
+       outputHashMode = "recursive";
+-      hash = "sha256-YOLcmQkWbDdnx9POc6nkSaMpJaI1rdcuCdsnTdVIrtM=";
++      hash = "sha256-HAS7Nn2DLYLG8JeidWBVZAbP2fb0GwzQan7WOvJ5iLs=";
+     }
+   );
+ 
