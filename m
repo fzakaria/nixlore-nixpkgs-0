@@ -1,20 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluetooth: add "auto" option to powerOnBoot for persisting power state
-Date: Mon, 27 Apr 2026 22:28:21 +0000
-Message-ID: <506168.r4184547944@nixpkgs.nixlore.dev>
-In-Reply-To: <506168@nixpkgs.nixlore.dev>
-References: <506168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyqt6-charts: 6.10.0 -> 6.11.0
+Date: Tue, 28 Apr 2026 08:12:27 +0000
+Message-ID: <506505.c4333455455@nixpkgs.nixlore.dev>
+In-Reply-To: <506505@nixpkgs.nixlore.dev>
+References: <506505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506168#pullrequestreview-4184547944
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506505#issuecomment-4333455455
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+PyQt 6.9.0 -> 6.11.0 happens at:
 
-I'll leave some time for others to review, but it looks good to go.
-Ping me again if no one else replies.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+- https://github.com/NixOS/nixpkgs/pull/514351
