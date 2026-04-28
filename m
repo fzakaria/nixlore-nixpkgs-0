@@ -1,31 +1,31 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/42] ngrok: update changelog
-Date: Tue, 28 Apr 2026 22:01:15 +0000
-Message-ID: <514568.patch.a40699fe8088@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/42] openssh: update changelog
+Date: Tue, 28 Apr 2026 22:01:16 +0000
+Message-ID: <514568.patch.e26464f08a93@nixpkgs.nixlore.dev>
 In-Reply-To: <514568@nixpkgs.nixlore.dev>
 References: <514568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514568/commits/a40699fe80880276774a4e30f478349fe7d3a5a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514568/commits/e26464f08a93dc269ba1f4b901396e950fc4e858
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ng/ngrok/package.nix | 2 +-
+ pkgs/tools/networking/openssh/common.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ng/ngrok/package.nix b/pkgs/by-name/ng/ngrok/package.nix
-index a2f5fc51df92..49fb9d4b2073 100644
---- a/pkgs/by-name/ng/ngrok/package.nix
-+++ b/pkgs/by-name/ng/ngrok/package.nix
-@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Allows you to expose a web server running on your local machine to the internet";
-     homepage = "https://ngrok.com/";
-     downloadPage = "https://ngrok.com/download";
--    changelog = "https://ngrok.com/docs/agent/changelog/";
-+    changelog = "https://ngrok.com/docs/agent/changelog";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     license = lib.licenses.unfree;
-     platforms = lib.platforms.unix;
+diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+index deeab329d6cd..eae951e43890 100644
+--- a/pkgs/tools/networking/openssh/common.nix
++++ b/pkgs/tools/networking/openssh/common.nix
+@@ -308,7 +308,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Implementation of the SSH protocol${extraDesc}";
+     homepage = "https://www.openssh.com/";
+-    changelog = "https://www.openssh.com/releasenotes.html";
++    changelog = "https://www.openssh.org/releasenotes.html";
+     license = lib.licenses.bsd2;
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
+     maintainers = extraMeta.maintainers or [ ];
