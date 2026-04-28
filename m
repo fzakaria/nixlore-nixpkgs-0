@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_ClassiCube_1.3.7_=E2=86=92_1.3.8?=
-Date: Tue, 28 Apr 2026 16:50:19 +0000
-Message-ID: <501846.closed.1777395019@nixpkgs.nixlore.dev>
-In-Reply-To: <501846@nixpkgs.nixlore.dev>
-References: <501846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/firefox-syncserver: add PostgreSQL backend support
+Date: Tue, 28 Apr 2026 18:09:03 +0000
+Message-ID: <501943.c4337933246@nixpkgs.nixlore.dev>
+In-Reply-To: <501943@nixpkgs.nixlore.dev>
+References: <501943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501846
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#issuecomment-4337933246
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you for your further review @mweinelt, I'm on it!
