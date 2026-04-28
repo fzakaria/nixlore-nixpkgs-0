@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.pygame-ce: 2.5.6 -> 2.5.7, & more fixes
-Date: Tue, 28 Apr 2026 23:03:49 +0000
-Message-ID: <514437.merged.1777417429@nixpkgs.nixlore.dev>
-In-Reply-To: <514437@nixpkgs.nixlore.dev>
-References: <514437@nixpkgs.nixlore.dev>
+Subject: Re: aligungr UERANSIM Radio Link Simulation Layer rls_pdu.cpp DecodeRlsMessage uncaught exception
+Date: Tue, 28 Apr 2026 23:09:20 +0000
+Message-ID: <514413.c4339740175@nixpkgs.nixlore.dev>
+In-Reply-To: <514413@nixpkgs.nixlore.dev>
+References: <514413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514437
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514413#issuecomment-4339740175
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 646d0f5d0c9f346516989ddf8a808dce0cc42313.
+Fixed with PR https://github.com/NixOS/nixpkgs/pull/514442. Now, `ueransim` has the version `3.2.8` on branch `release-25.11`.
