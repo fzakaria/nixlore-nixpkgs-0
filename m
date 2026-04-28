@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv-migrate: remove extra v prefix from ldflags
-Date: Tue, 28 Apr 2026 15:13:35 +0000
-Message-ID: <514338.merged.1777389215@nixpkgs.nixlore.dev>
-In-Reply-To: <514338@nixpkgs.nixlore.dev>
-References: <514338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ueransim: backport `gcc-15` fix
+Date: Tue, 28 Apr 2026 15:13:49 +0000
+Message-ID: <514438.r4190058186@nixpkgs.nixlore.dev>
+In-Reply-To: <514438@nixpkgs.nixlore.dev>
+References: <514438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514338
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514438#pullrequestreview-4190058186
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97347cde06b7e91f8051e4addf001051a283cb9d.
+Approved.
+
+Reviewed-by: theobori <theobori@users.noreply.github.com>
