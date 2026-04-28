@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.libXpm: 3.5.17 -> 3.5.18
-Date: Sat, 25 Apr 2026 05:43:20 +0000
-Message-ID: <483984.c4318189473@nixpkgs.nixlore.dev>
-In-Reply-To: <483984@nixpkgs.nixlore.dev>
-References: <483984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjpeg_original: 9f -> 10
+Date: Tue, 28 Apr 2026 15:20:17 +0000
+Message-ID: <483822.c4336657155@nixpkgs.nixlore.dev>
+In-Reply-To: <483822@nixpkgs.nixlore.dev>
+References: <483822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483984#issuecomment-4318189473
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483822#issuecomment-4336657155
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference: https://lists.x.org/archives/xorg/2026-January/062183.html
+Done in #485806.
