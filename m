@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] highscore-sameboy: 0-unstable-2026-02-17 -> 0-unstable-2026-04-01
-Date: Tue, 28 Apr 2026 16:20:48 +0000
-Message-ID: <497980.c4337137203@nixpkgs.nixlore.dev>
-In-Reply-To: <497980@nixpkgs.nixlore.dev>
-References: <497980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] highscore-nestopia: 0-unstable-2025-12-30 -> 0-unstable-2026-03-03
+Date: Tue, 28 Apr 2026 16:20:51 +0000
+Message-ID: <497979.c4337137515@nixpkgs.nixlore.dev>
+In-Reply-To: <497979@nixpkgs.nixlore.dev>
+References: <497979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497980#issuecomment-4337137203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497979#issuecomment-4337137515
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
