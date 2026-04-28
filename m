@@ -1,121 +1,68 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.pygame-gui: cleanup, fix
-Date: Tue, 28 Apr 2026 14:41:37 +0000
-Message-ID: <514437.patch.80bd21c54cd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.pysdl2: 0.9.17-unstable-2025-04-03 -> 0.9.17-unstable-2025-11-18
+Date: Tue, 28 Apr 2026 14:41:38 +0000
+Message-ID: <514437.patch.8f448975c144@nixpkgs.nixlore.dev>
 In-Reply-To: <514437@nixpkgs.nixlore.dev>
 References: <514437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514437/commits/80bd21c54cd29c643ca840aae33d138c18cc648c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514437/commits/8f448975c14464e13187f8487c50d86fc6c235ac
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pygame-gui/default.nix     | 56 ++++++++++++++-----
- 1 file changed, 43 insertions(+), 13 deletions(-)
+ .../python-modules/pysdl2/default.nix           | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygame-gui/default.nix b/pkgs/development/python-modules/pygame-gui/default.nix
-index ea2fd3040bfe..be21cc0d92af 100644
---- a/pkgs/development/python-modules/pygame-gui/default.nix
-+++ b/pkgs/development/python-modules/pygame-gui/default.nix
-@@ -3,43 +3,57 @@
-   pkgs,
-   stdenv,
-   buildPythonPackage,
--  nix-update-script,
-   fetchFromGitHub,
-+
-+  # build-system
-   setuptools,
-+
-+  # dependencies
-   pygame-ce,
-   python-i18n,
-+
-+  # tests
+diff --git a/pkgs/development/python-modules/pysdl2/default.nix b/pkgs/development/python-modules/pysdl2/default.nix
+index 66fb3a4664aa..d14b516513e2 100644
+--- a/pkgs/development/python-modules/pysdl2/default.nix
++++ b/pkgs/development/python-modules/pysdl2/default.nix
+@@ -19,18 +19,17 @@
    pytestCheckHook,
-+  writableTmpDirAsHomeHook,
-+
-+  # passthru
-+  nix-update-script,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "pygame-gui";
-   version = "0614";
+   pname = "pysdl2";
+-  version = "0.9.17-unstable-2025-04-03";
++  version = "0.9.17-unstable-2025-11-18";
    pyproject = true;
+-
+-  pythonImportsCheck = [ "sdl2" ];
 +  __structuredAttrs = true;
-   # nixpkgs-update: no auto update
  
    src = fetchFromGitHub {
-     owner = "MyreMylar";
-     repo = "pygame_gui";
--    tag = "v_${version}";
-+    tag = "v_${finalAttrs.version}";
-     hash = "sha256-wLvWaJuXMXk7zOaSZfIpsXhQt+eCjOtlh8IRuKbR75o=";
+     owner = "py-sdl";
+     repo = "py-sdl2";
+-    rev = "6414ee1c5f4a6eb91b71f5f9e35d469eee395b9f";
+-    hash = "sha256-E6Jpuin4bqDkvFTaZTsTNkNQJd2e5fuTf2oLsQ71uQ0=";
++    rev = "3d0672135fab3ca58e2f00c0a76b7b25cb818784";
++    hash = "sha256-SgorCWZmJk13LNlTmh5Aomik14PTZdWliU3GWtkTASE=";
    };
  
--  nativeBuildInputs = [ setuptools ];
--
--  propagatedBuildInputs = [
--    pygame-ce
--    python-i18n
--  ];
--
-   postPatch = ''
-     substituteInPlace pygame_gui/core/utility.py \
-       --replace-fail "xsel" "${lib.getExe pkgs.xsel}"
-   '';
+   patches = [
+@@ -72,6 +71,8 @@ buildPythonPackage rec {
+     PYTHONFAULTHANDLER = "1";
+   };
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  build-system = [
-+    setuptools
-+  ];
++  pythonImportsCheck = [ "sdl2" ];
 +
-+  dependencies = [
-+    pygame-ce
-+    python-i18n
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
+   nativeCheckInputs = [
+     numpy
+     pillow
+@@ -91,10 +92,10 @@ buildPythonPackage rec {
+   ];
  
-   preCheck = ''
--    export HOME=$TMPDIR
-     export SDL_VIDEODRIVER=dummy
-   '';
- 
-@@ -54,6 +68,22 @@ buildPythonPackage rec {
-     "test_process_event_text_ctrl_v_select_range"
-     "test_process_event_text_ctrl_a"
-     "test_process_event_text_ctrl_x"
-+
-+    # Pixel-level rendering mismatches with pygame-ce 2.5.7
-+    "test_clear"
-+    "test_creation_grow_to_fit_width"
-+    "test_draw_ui"
-+    "test_on_hovered"
-+    "test_on_unhovered"
-+    "test_process_event_mouse_buttons"
-+    "test_set_active"
-+    "test_set_cursor_from_click_pos"
-+    "test_set_cursor_position"
-+    "test_set_default_text_colour"
-+    "test_set_inactive"
-+    "test_set_text"
-+    "test_split"
-+    "test_split_index"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # fails to determine "/" as an existing path
-@@ -79,4 +109,4 @@ buildPythonPackage rec {
-       pbsds
-     ];
+   meta = {
+-    changelog = "https://github.com/py-sdl/py-sdl2/compare/0.9.17..${src.rev}";
++    changelog = "https://github.com/py-sdl/py-sdl2/compare/0.9.17..${finalAttrs.src.rev}";
+     description = "Wrapper around the SDL2 library and as such similar to the discontinued PySDL project";
+     homepage = "https://github.com/py-sdl/py-sdl2";
+     license = lib.licenses.publicDomain;
+     maintainers = with lib.maintainers; [ pmiddend ];
    };
 -}
 +})
