@@ -1,15 +1,15 @@
-From: "asdfer-1234" <asdfer-1234@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tetrio-plus: 0.27.7 -> 0.28.1
-Date: Tue, 28 Apr 2026 02:41:21 +0000
-Message-ID: <509295.c4331986023@nixpkgs.nixlore.dev>
-In-Reply-To: <509295@nixpkgs.nixlore.dev>
-References: <509295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] kamailio: 6.0.3 -> 6.0.6
+Date: Tue, 28 Apr 2026 06:50:33 +0000
+Message-ID: <509376.c4332992015@nixpkgs.nixlore.dev>
+In-Reply-To: <509376@nixpkgs.nixlore.dev>
+References: <509376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509295#issuecomment-4331986023
-X-GitHub-Login: asdfer-1234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509376#issuecomment-4332992015
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i also have no idea to build nix packages of these kind or basically any kind sorry... just think this pr as an issue calling for update
+Moving to merge, no reviews after 2 weeks, minimal version upgrades.
