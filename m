@@ -1,10 +1,12 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor-browser: 15.0.10 -> 15.0.11
-Date: Tue, 28 Apr 2026 12:27:02 +0000
-Message-ID: <514403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor-browser: 15.0.10 -> 15.0.11
+Date: Tue, 28 Apr 2026 12:27:03 +0000
+Message-ID: <514403.patch.0f0f5f6a2ce2@nixpkgs.nixlore.dev>
+In-Reply-To: <514403@nixpkgs.nixlore.dev>
+References: <514403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514403/commits/0f0f5f6a2ce29199b90de92df2382167a3a3b5d5
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,42 +17,51 @@ Changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/ra
 Firefox ESR: https://www.firefox.com/en-US/firefox/140.10.1/releasenotes/
 Firefox diff: https://gitlab.torproject.org/tpo/applications/tor-browser/-/compare/FIREFOX_140_10_0esr_BUILD1...FIREFOX_140_10_1esr_BUILD1
 
-(Related to #514132) We also update the changelog url to work for the current Tor Project GitLab, instead of the old interface. We use the general maintenance branch for the major version instead of the tags per-version since the per-version tags include build numbers, which we do not track.
-
-Mullvad Browser was opened by r-ryantm at #514383.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] i686-linux
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+We also update the changelog url to work for the current Tor Project
+GitLab, instead of the old interface. We use the general maintenance
+branch for the major version instead of the tags per-version since the
+per-version tags include build numbers, which we do not track.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514403
-base-commit: 634cdc8eb3e6b2738065888438cedaff5540d8d8
+ pkgs/by-name/to/tor-browser/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
+index bc6aea8cdb1a..2541b229cae6 100644
+--- a/pkgs/by-name/to/tor-browser/package.nix
++++ b/pkgs/by-name/to/tor-browser/package.nix
+@@ -102,7 +102,7 @@ let
+     ++ lib.optionals mediaSupport [ ffmpeg_7 ]
+   );
+ 
+-  version = "15.0.10";
++  version = "15.0.11";
+ 
+   sources = {
+     x86_64-linux = fetchurl {
+@@ -112,7 +112,7 @@ let
+         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+       ];
+-      hash = "sha256-PlGjkyO2MoLWo7eAgoNMfd52dM7v9VKyfCxXbj3qqu4=";
++      hash = "sha256-+1ZpJcVkqqP2WE3kyAJ7Ip3CmM2JIpUos1wgvLjND24=";
+     };
+ 
+     i686-linux = fetchurl {
+@@ -122,7 +122,7 @@ let
+         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+       ];
+-      hash = "sha256-rangtzd7oee+2b7zdmKYJD8al4G3FYo+bdq8JgBn5oE=";
++      hash = "sha256-dZeTAkmvI5+mu7u9DrUj/JTvLHE4hiNVqd5AyVbZptg=";
+     };
+   };
+ 
+@@ -347,7 +347,7 @@ stdenv.mkDerivation rec {
+     description = "Privacy-focused browser routing traffic through the Tor network";
+     mainProgram = "tor-browser";
+     homepage = "https://www.torproject.org/";
+-    changelog = "https://gitweb.torproject.org/builders/tor-browser-build.git/plain/projects/tor-browser/Bundle-Data/Docs/ChangeLog.txt?h=maint-${version}";
++    changelog = "https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/maint-${lib.versions.majorMinor version}/projects/browser/Bundle-Data/Docs-TBB/ChangeLog.txt";
+     platforms = lib.attrNames sources;
+     maintainers = with lib.maintainers; [
+       c4patino
