@@ -1,29 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ueransim: backport `gcc-15` fix
-Date: Tue, 28 Apr 2026 15:08:11 +0000
-Message-ID: <514438.c4336563203@nixpkgs.nixlore.dev>
-In-Reply-To: <514438@nixpkgs.nixlore.dev>
-References: <514438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newlisp: change upstream to Debian
+Date: Tue, 28 Apr 2026 15:09:11 +0000
+Message-ID: <514276.c4336572965@nixpkgs.nixlore.dev>
+In-Reply-To: <514276@nixpkgs.nixlore.dev>
+References: <514276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514438#issuecomment-4336563203
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514276#issuecomment-4336572965
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@theobori wants to merge this PR.
+> so it should not be dropped unless there is a strong motivation.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: theobori is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: theobori is a maintainer of all touched packages on the release-25.11 branch.
+It is dead software that is not maintained for years. That is a pretty strong reason in itself already.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+> Maybe we should mark it deprecated for now
+
+eval will fail if a trace is shown when the package is being used.
