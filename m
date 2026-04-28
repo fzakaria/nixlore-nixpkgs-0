@@ -1,27 +1,35 @@
-From: "LuckShiba" <LuckShiba@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dgop: 0.2.0 -> 0.2.2
-Date: Tue, 28 Apr 2026 00:57:57 +0000
-Message-ID: <513853.c4331559494@nixpkgs.nixlore.dev>
-In-Reply-To: <513853@nixpkgs.nixlore.dev>
-References: <513853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2026-04-15 -> 0-unstable-2026-04-23
+Date: Tue, 28 Apr 2026 01:03:29 +0000
+Message-ID: <513947.r4185090846@nixpkgs.nixlore.dev>
+In-Reply-To: <513947@nixpkgs.nixlore.dev>
+References: <513947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513853#issuecomment-4331559494
-X-GitHub-Login: LuckShiba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513947#pullrequestreview-4185090846
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 513853`
-Commit: `7da09142deccd24473a93106921b4de580d5269c`
+Command: `nixpkgs-review pr 513947`
+Commit: `5e82105e73a5f05d93c272b784e0c65579a68e4a`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- dgop
+- _2ship2harkinian
+- sdl_gamecontrollerdb
+- shipwright
+- spaghettikart
+- starship-sf64
+
+Reviewed-by: qubitnano <qubitnano@users.noreply.github.com>
