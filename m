@@ -1,15 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gpytorch: 1.14.3 -> 1.15.1
-Date: Mon, 27 Apr 2026 16:27:41 +0000
-Message-ID: <467912.closed.1777307261@nixpkgs.nixlore.dev>
-In-Reply-To: <467912@nixpkgs.nixlore.dev>
-References: <467912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamedig: init at 5.3.3-unstable-2026-11-16
+Date: Tue, 28 Apr 2026 20:04:09 +0000
+Message-ID: <467867.r4192005748@nixpkgs.nixlore.dev>
+In-Reply-To: <467867@nixpkgs.nixlore.dev>
+References: <467867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467912
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467867#pullrequestreview-4192005748
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The PR's base branch is set to `master`, but this PR causes 13096 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
