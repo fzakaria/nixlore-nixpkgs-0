@@ -1,108 +1,121 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.pettingzoo: 1.25.0 -> 1.26.1
-Date: Tue, 28 Apr 2026 14:41:36 +0000
-Message-ID: <514437.patch.399d6c39013c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.pygame-gui: cleanup, fix
+Date: Tue, 28 Apr 2026 14:41:37 +0000
+Message-ID: <514437.patch.80bd21c54cd2@nixpkgs.nixlore.dev>
 In-Reply-To: <514437@nixpkgs.nixlore.dev>
 References: <514437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514437/commits/399d6c39013cdc7031e575b46ca08d748a022dc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514437/commits/80bd21c54cd29c643ca840aae33d138c18cc648c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Farama-Foundation/PettingZoo/compare/1.25.0...1.26.1
-
-Changelog: https://github.com/Farama-Foundation/PettingZoo/releases/tag/1.26.1
 ---
- .../python-modules/pettingzoo/default.nix     | 28 +++++++++----------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ .../python-modules/pygame-gui/default.nix     | 56 ++++++++++++++-----
+ 1 file changed, 43 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pettingzoo/default.nix b/pkgs/development/python-modules/pettingzoo/default.nix
-index ad3ab0ca58e9..9ce13d12861b 100644
---- a/pkgs/development/python-modules/pettingzoo/default.nix
-+++ b/pkgs/development/python-modules/pettingzoo/default.nix
-@@ -12,7 +12,7 @@
-   numpy,
- 
-   # optional-dependencies
--  pygame,
-+  pygame-ce,
-   pymunk,
-   chess,
-   rlcard,
-@@ -31,16 +31,17 @@
+diff --git a/pkgs/development/python-modules/pygame-gui/default.nix b/pkgs/development/python-modules/pygame-gui/default.nix
+index ea2fd3040bfe..be21cc0d92af 100644
+--- a/pkgs/development/python-modules/pygame-gui/default.nix
++++ b/pkgs/development/python-modules/pygame-gui/default.nix
+@@ -3,43 +3,57 @@
+   pkgs,
+   stdenv,
+   buildPythonPackage,
+-  nix-update-script,
+   fetchFromGitHub,
++
++  # build-system
+   setuptools,
++
++  # dependencies
+   pygame-ce,
+   python-i18n,
++
++  # tests
    pytestCheckHook,
++  writableTmpDirAsHomeHook,
++
++  # passthru
++  nix-update-script,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "pettingzoo";
--  version = "1.25.0";
-+  version = "1.26.1";
+   pname = "pygame-gui";
+   version = "0614";
    pyproject = true;
 +  __structuredAttrs = true;
+   # nixpkgs-update: no auto update
  
    src = fetchFromGitHub {
-     owner = "Farama-Foundation";
-     repo = "PettingZoo";
--    tag = version;
--    hash = "sha256-hQe/TMlLG//Bn8aaSo0/FPOUvOEyKfztuTIS7SMsUQ4=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-WrfjkDnmir6bZvtMD7MVQKVoGvK+lutlOoNe9SNQ8jU=";
+     owner = "MyreMylar";
+     repo = "pygame_gui";
+-    tag = "v_${version}";
++    tag = "v_${finalAttrs.version}";
+     hash = "sha256-wLvWaJuXMXk7zOaSZfIpsXhQt+eCjOtlh8IRuKbR75o=";
    };
  
-   build-system = [
-@@ -53,26 +54,25 @@ buildPythonPackage rec {
-   ];
+-  nativeBuildInputs = [ setuptools ];
+-
+-  propagatedBuildInputs = [
+-    pygame-ce
+-    python-i18n
+-  ];
+-
+   postPatch = ''
+     substituteInPlace pygame_gui/core/utility.py \
+       --replace-fail "xsel" "${lib.getExe pkgs.xsel}"
+   '';
  
-   optional-dependencies = {
--    all = lib.concatAttrValues (lib.removeAttrs optional-dependencies [ "all" ]);
-     atari = [
-       # multi-agent-ale-py
--      pygame
-+      pygame-ce
-     ];
-     butterfly = [
--      pygame
-+      pygame-ce
-       pymunk
-     ];
-     classic = [
-       chess
--      pygame
-+      pygame-ce
-       rlcard
-       shimmy
-     ];
--    mpe = [ pygame ];
-+    mpe = [ pygame-ce ];
-     other = [ pillow ];
-     sisl = [
-       pybox2d
--      pygame
-+      pygame-ce
-       pymunk
-       scipy
-     ];
-@@ -91,7 +91,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     chess
--    pygame
+-  nativeCheckInputs = [ pytestCheckHook ];
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
 +    pygame-ce
-     pymunk
-     pytest-markdown-docs
-     pytest-xdist
-@@ -118,8 +118,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "API standard for multi-agent reinforcement learning environments, with popular reference environments and related utilities";
-     homepage = "https://github.com/Farama-Foundation/PettingZoo";
--    changelog = "https://github.com/Farama-Foundation/PettingZoo/releases/tag/${version}";
-+    changelog = "https://github.com/Farama-Foundation/PettingZoo/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
++    python-i18n
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    writableTmpDirAsHomeHook
++  ];
+ 
+   preCheck = ''
+-    export HOME=$TMPDIR
+     export SDL_VIDEODRIVER=dummy
+   '';
+ 
+@@ -54,6 +68,22 @@ buildPythonPackage rec {
+     "test_process_event_text_ctrl_v_select_range"
+     "test_process_event_text_ctrl_a"
+     "test_process_event_text_ctrl_x"
++
++    # Pixel-level rendering mismatches with pygame-ce 2.5.7
++    "test_clear"
++    "test_creation_grow_to_fit_width"
++    "test_draw_ui"
++    "test_on_hovered"
++    "test_on_unhovered"
++    "test_process_event_mouse_buttons"
++    "test_set_active"
++    "test_set_cursor_from_click_pos"
++    "test_set_cursor_position"
++    "test_set_default_text_colour"
++    "test_set_inactive"
++    "test_set_text"
++    "test_split"
++    "test_split_index"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # fails to determine "/" as an existing path
+@@ -79,4 +109,4 @@ buildPythonPackage rec {
+       pbsds
+     ];
    };
 -}
 +})
