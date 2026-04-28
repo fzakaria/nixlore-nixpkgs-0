@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warmup-s3-archives: 1.1.0 -> 1.1.4
-Date: Tue, 28 Apr 2026 17:03:15 +0000
-Message-ID: <514473.patch.527e71dfbfb7@nixpkgs.nixlore.dev>
-In-Reply-To: <514473@nixpkgs.nixlore.dev>
-References: <514473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret2: 0.9.5 -> 0.9.5.1
+Date: Tue, 28 Apr 2026 17:04:42 +0000
+Message-ID: <514373.c4337488183@nixpkgs.nixlore.dev>
+In-Reply-To: <514373@nixpkgs.nixlore.dev>
+References: <514373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514473/commits/527e71dfbfb7239a68d4215d2d74d68f47f2eff1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514373#issuecomment-4337488183
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/warmup-s3-archives/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/warmup-s3-archives/package.nix b/pkgs/by-name/wa/warmup-s3-archives/package.nix
-index 0f81dac52b8a..4371ab758bfe 100644
---- a/pkgs/by-name/wa/warmup-s3-archives/package.nix
-+++ b/pkgs/by-name/wa/warmup-s3-archives/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "warmup-s3-archives";
--  version = "1.1.0";
-+  version = "1.1.4";
- 
-   src = fetchFromGitLab {
-     owner = "philipmw";
-     repo = "warmup-s3-archives";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0moqSc87B3LFL7P5qoSqvdkf+RwLbiWkzGhjR2jgTR4=";
-+    hash = "sha256-O2gLnCQ7Y7PKFeXlQqzL6FAoj7m7UI5NpKcYTexaKo4=";
-   };
- 
--  cargoHash = "sha256-sWSsxGj8+tSNs2JlhDZt+ulo89rPqZM8FjHpbUdeC5w=";
-+  cargoHash = "sha256-cOUIbeGAhAiAPbXU8OxCuaczJcUGkjPaTKRvMceeM+Y=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514373`
+Commit: `2e715f610bbcd1566a950f3a186914413b9c73e7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zapret2
+- zapret2.doc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zapret2
+- zapret2.doc
