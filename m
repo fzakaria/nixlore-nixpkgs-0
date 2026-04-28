@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lets use the new `installFonts` hook
-Date: Mon, 27 Apr 2026 06:12:24 +0000
-Message-ID: <495640.c4324561007@nixpkgs.nixlore.dev>
-In-Reply-To: <495640@nixpkgs.nixlore.dev>
-References: <495640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-bin: 34.1.0 -> 34.2.1
+Date: Tue, 28 Apr 2026 15:28:42 +0000
+Message-ID: <495847.c4336723155@nixpkgs.nixlore.dev>
+In-Reply-To: <495847@nixpkgs.nixlore.dev>
+References: <495847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495640#issuecomment-4324561007
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495847#issuecomment-4336723155
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Come across a package using `rename`, which is a handy tool to move file with regex. This would add a build dep, but makes it simpler :)
+Done in #505425.
