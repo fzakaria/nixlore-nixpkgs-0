@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cypress: 14.5.4 -> 15.19.0
-Date: Sun, 19 Apr 2026 19:15:11 +0000
-Message-ID: <437895.c4276624230@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2026 09:06:32 +0000
+Message-ID: <437895.c4333836697@nixpkgs.nixlore.dev>
 In-Reply-To: <437895@nixpkgs.nixlore.dev>
 References: <437895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437895#issuecomment-4276624230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437895#issuecomment-4333836697
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,8 +31,8 @@ meta.homepage for cypress is: https://www.cypress.io
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 15.14.0 with grep in /nix/store/hwsj4xgfn7s6ra3sbqapbhvbjks7j3m1-cypress-15.14.0
-- found 15.14.0 in filename of file in /nix/store/hwsj4xgfn7s6ra3sbqapbhvbjks7j3m1-cypress-15.14.0
+- found 15.14.1 with grep in /nix/store/lnj1ns44s0y1nph10ynf1yzxjwarficg-cypress-15.14.1
+- found 15.14.1 in filename of file in /nix/store/lnj1ns44s0y1nph10ynf1yzxjwarficg-cypress-15.14.1
 
 ---
 
@@ -51,7 +51,7 @@ cypress
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/hwsj4xgfn7s6ra3sbqapbhvbjks7j3m1-cypress-15.14.0 \
+nix-store -r /nix/store/lnj1ns44s0y1nph10ynf1yzxjwarficg-cypress-15.14.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -63,16 +63,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A cypress https://github.com/r-ryantm/nixpkgs/archive/4a2dabad8194761ccf2601c9992a5644e33b4b2d.tar.gz
+nix-build -A cypress https://github.com/r-ryantm/nixpkgs/archive/46047f866849b5df893607d72267a9f613092038.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/4a2dabad8194761ccf2601c9992a5644e33b4b2d#cypress
+nix build github:r-ryantm/nixpkgs/46047f866849b5df893607d72267a9f613092038#cypress
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/hwsj4xgfn7s6ra3sbqapbhvbjks7j3m1-cypress-15.14.0
-ls -la /nix/store/hwsj4xgfn7s6ra3sbqapbhvbjks7j3m1-cypress-15.14.0/bin
+ls -la /nix/store/lnj1ns44s0y1nph10ynf1yzxjwarficg-cypress-15.14.1
+ls -la /nix/store/lnj1ns44s0y1nph10ynf1yzxjwarficg-cypress-15.14.1/bin
 ```
 ---
 
@@ -90,7 +90,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `4a2dabad8194761ccf2601c9992a5644e33b4b2d`
+Commit: `46047f866849b5df893607d72267a9f613092038`
 
 ---
 ### `x86_64-linux`
