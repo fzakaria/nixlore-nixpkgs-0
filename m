@@ -1,18 +1,58 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jetbrains.jdk: 21.0.9-1163.86 -> 25.0.2-b329.72
-Date: Mon, 27 Apr 2026 13:28:03 +0000
-Message-ID: <485812.c4327348295@nixpkgs.nixlore.dev>
-In-Reply-To: <485812@nixpkgs.nixlore.dev>
-References: <485812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] collabora-desktop: init at 25.04.9.2-2
+Date: Tue, 28 Apr 2026 07:24:10 +0000
+Message-ID: <485564.c4333173529@nixpkgs.nixlore.dev>
+In-Reply-To: <485564@nixpkgs.nixlore.dev>
+References: <485564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485812#issuecomment-4327348295
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485564#issuecomment-4333173529
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I personally think both this PR and the remaining IDE updates to 2026.1.x are fine to merge and even backport after branch-off. 
-The changes in this PR are no breaking changes to anything, except potentially the JetBrains IDEs, which aren't fully functional right now without this PR. 
+## `nixpkgs-review` result
 
-But I'm also fine with leaving this until branch-off. Would still prefer if we backport it to 26.05 then.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485564`
+Commit: `2e856a6efef189212218ed3ed8473f48c11a3cba`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 28 packages built:
+
+- collabora-desktop
+- collabora-online
+- convertx
+- gotenberg
+- gotenberg.hyphen
+- libreoffice (libreoffice-still)
+- libreoffice-collabora
+- libreoffice-collabora-coda
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt (libreoffice-qt-still)
+- libreoffice-qt-fresh
+- libreoffice-qt-fresh-unwrapped
+- libreoffice-qt-still-unwrapped
+- libreoffice-still-unwrapped
+- lomiri.lomiri-docviewer-app
+- nixpkgs-manual
+- paperwork
+- paperwork.dist
+- python313Packages.paperwork-backend
+- python313Packages.paperwork-backend.dist
+- python313Packages.paperwork-shell
+- python313Packages.paperwork-shell.dist
+- python314Packages.paperwork-backend
+- python314Packages.paperwork-backend.dist
+- python314Packages.paperwork-shell
+- python314Packages.paperwork-shell.dist
+- unoconv
