@@ -1,15 +1,19 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg: invalid signature on aarch64-darwin
-Date: Tue, 28 Apr 2026 13:45:56 +0000
-Message-ID: <511265.c4335796764@nixpkgs.nixlore.dev>
-In-Reply-To: <511265@nixpkgs.nixlore.dev>
-References: <511265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] starship: 1.24.2 -> 1.25.0
+Date: Tue, 28 Apr 2026 14:23:44 +0000
+Message-ID: <511147.r4189648699@nixpkgs.nixlore.dev>
+In-Reply-To: <511147@nixpkgs.nixlore.dev>
+References: <511147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511265#issuecomment-4335796764
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511147#pullrequestreview-4189648699
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is likely the same as https://github.com/NixOS/nixpkgs/issues/208951
+Approved.
+
+Also a fish user, and this update works locally. LGTM.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
