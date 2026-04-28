@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSEnv: make output store paths from derivations writable
-Date: Tue, 28 Apr 2026 06:18:06 +0000
-Message-ID: <514211.c4332814080@nixpkgs.nixlore.dev>
-In-Reply-To: <514211@nixpkgs.nixlore.dev>
-References: <514211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport 25.11] wayle: init at 0.2.3
+Date: Tue, 28 Apr 2026 06:19:23 +0000
+Message-ID: <514137.r4186310570@nixpkgs.nixlore.dev>
+In-Reply-To: <514137@nixpkgs.nixlore.dev>
+References: <514137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514211#issuecomment-4332814080
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514137#pullrequestreview-4186310570
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ❌ 19 packages failed to build:
+Approved.
 
-These already fail on the base branch.
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
