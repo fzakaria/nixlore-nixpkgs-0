@@ -1,26 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.unsloth: fix on darwin aarch64
-Date: Tue, 28 Apr 2026 14:29:09 +0000
-Message-ID: <513735.rc3154898706@nixpkgs.nixlore.dev>
-In-Reply-To: <513735.rc3143964213@nixpkgs.nixlore.dev>
-References: <513735@nixpkgs.nixlore.dev> <513735.rc3143964213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbao: patch to allow in-store plugin binaries
+Date: Tue, 28 Apr 2026 14:44:12 +0000
+Message-ID: <513848.r4189839093@nixpkgs.nixlore.dev>
+In-Reply-To: <513848@nixpkgs.nixlore.dev>
+References: <513848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513735#discussion_r3154898706
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513848#pullrequestreview-4189839093
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
-> @@ -55,6 +55,12 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
->    postPatch = ''
->      touch xformers/components/__init__.py
->      touch xformers/components/attention/__init__.py
-> +
-> +    # https://github.com/facebookresearch/xformers/issues/1394
+Changes requested.
 
-> i will not open PR to https://github.com/facebookresearch/xformers repo
+I'm sorry, but this approach is inherently flawed.
 
-Sure, if you don't want, that's perfectly fine.
-May I know why (I'm just curious).
+You still need the sha256 checksum of your plugin in your `/nix/store` and keep that updated e.g. after a channel bump, assuming a source build.
+
+And even if you resort to `builtins.hashFile` at eval time, I would expect you to still run into version conflicts of the plugin catalog or OpenBao being upset because you ripped all the previous version from under its feet, assuming `pkgs.buildEnv` from #513847.
+
+What you could do instead is copying your plugin into the `plugin_dir`. This has the upside of not breaking other aspects of OpenBao at runtime and allows you to mix pre-downloaded declarative plugins _alongside_ OCI plugins.
+
+There are various ways to accomplish this. Consider looking into `systemd.tmpfiles.settings` or simply `systemd.services.openbao.preStart`, depending on how you want a `switch-to-configuration` to apply your change, since `openbao.service` won't restart on change[^1].
+
+[^1]: https://github.com/NixOS/nixpkgs/blob/fb51242fcce98df5e6f30091d3dbd59a9bbd249c/nixos/modules/services/security/openbao.nix#L105
