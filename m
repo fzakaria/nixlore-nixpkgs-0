@@ -1,15 +1,28 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mattermost-desktop: 6.1.1 -> 6.1.2
-Date: Tue, 28 Apr 2026 07:39:32 +0000
-Message-ID: <514253.merged.1777361972@nixpkgs.nixlore.dev>
-In-Reply-To: <514253@nixpkgs.nixlore.dev>
-References: <514253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-review: 2.13.4 -> 2.13.5
+Date: Tue, 28 Apr 2026 07:43:45 +0000
+Message-ID: <514145.c4333284540@nixpkgs.nixlore.dev>
+In-Reply-To: <514145@nixpkgs.nixlore.dev>
+References: <514145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514253
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514145#issuecomment-4333284540
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d914f042abaa536d6179a0cbdc132e0c03a80270.
+@turboMaCk wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: turboMaCk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
