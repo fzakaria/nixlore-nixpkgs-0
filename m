@@ -1,27 +1,34 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] nixos/kopia: init module
-Date: Tue, 28 Apr 2026 17:59:29 +0000
-Message-ID: <494870.rc3156213650@nixpkgs.nixlore.dev>
-In-Reply-To: <494870.patch.fc76e9d4f6bd@nixpkgs.nixlore.dev>
-References: <494870@nixpkgs.nixlore.dev> <494870.patch.fc76e9d4f6bd@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2026 18:01:11 +0000
+Message-ID: <494870.rc3156221896@nixpkgs.nixlore.dev>
+In-Reply-To: <494870.patch.d27350a7f7b1@nixpkgs.nixlore.dev>
+References: <494870@nixpkgs.nixlore.dev> <494870.patch.d27350a7f7b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#discussion_r3156213650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#discussion_r3156221896
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/kopia/snapshot-service.nix b/nixos/modules/services/backup/kopia/snapshot-service.nix
-> @@ -0,0 +1,180 @@
+> diff --git a/nixos/tests/kopia.nix b/nixos/tests/kopia.nix
+> @@ -0,0 +1,455 @@
 > [...]
-> +          serviceConfig = {
-> +            Type = "oneshot";
-> +            User = backup.user;
-> +            StateDirectory = "kopia/${name}";
-> +            PrivateTmp = true;
-> +            NoNewPrivileges = true;
-> +            ProtectSystem = "strict";
-> +            ReadWritePaths = [
+> +    installPhase = ''
+> +      mkdir $out
+> +      echo some_file > $out/some_file
+> +      echo some_other_file > $out/some_other_file
+> +      mkdir $out/a_dir
+> +      echo a_file > $out/a_dir/a_file
+> +    '';
+> +  };
 
-I may be wrong on this, but for all `ReadWritePaths` instances; don't these need to contain the secret file paths as well?
+```suggestion
+  testDir = pkgs.runCommand "test-files-to-backup" {} ''
+    mkdir -p $out/a_dir
+    echo some_file > $out/some_file
+    echo some_other_file > $out/some_other_file
+    echo a_file > $out/a_dir/a_file
+  '';
+```
