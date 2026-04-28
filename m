@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] eden: 0.1.1 -> 0.2.0
-Date: Mon, 27 Apr 2026 21:16:09 +0000
-Message-ID: <501957.c4330499888@nixpkgs.nixlore.dev>
-In-Reply-To: <501957@nixpkgs.nixlore.dev>
-References: <501957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: 1.24.0 -> 1.25.0
+Date: Tue, 28 Apr 2026 08:39:56 +0000
+Message-ID: <501905.merged.1777365596@nixpkgs.nixlore.dev>
+In-Reply-To: <501905@nixpkgs.nixlore.dev>
+References: <501905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501957#issuecomment-4330499888
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501905
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should probably just merge RC's considering how long it takes for a release to come out :p
+Merged into staging as a4b811cc11b42f15a9d2edbb98786a8b4e9febf8.
