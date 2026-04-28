@@ -1,24 +1,92 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] rustPlatform.buildRustPackage: fix cargoDeps inherited attribute overriding
-Date: Tue, 28 Apr 2026 16:15:17 +0000
-Message-ID: <514458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.buildRustPackage: fix cargoDeps inherited attribute overriding
+Date: Tue, 28 Apr 2026 16:15:18 +0000
+Message-ID: <514458.patch.a9f85804ea56@nixpkgs.nixlore.dev>
+In-Reply-To: <514458@nixpkgs.nixlore.dev>
+References: <514458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514458/commits/a9f85804ea561c9ed72a55e7a83105754edf0ecf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #435239.
+Make `<rust-package>.cargoDeps` reference the overridden
+`<rust-package>.src` and other attributes.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Let `stdenv.mkDerivation` handle the name of `<rust-package>.cargoDeps`.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Make Rust package overriding *possible*
+before making further design decisions about the
+`<pkg>.overrideAttrs` interface.
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 04c3e0defa78848cccbf0b38e8a47e9a1cb626bd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514458
-base-commit: d6648ccb6fb1ff51bd0fb8c868e9e0a47d867237
+ .../rust/build-rust-package/default.nix       | 37 +++++++++----------
+ 1 file changed, 18 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index 06f96b75ce05..ab0fec1a2a95 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -16,6 +16,9 @@
+ }:
+ 
+ let
++  getOptionalAttrs =
++    names: attrs: lib.getAttrs (lib.intersectLists names (lib.attrNames attrs)) attrs;
++
+   interpolateString =
+     s:
+     if lib.isList s then
+@@ -39,16 +42,9 @@ lib.extendMkDerivation {
+   extendDrvArgs =
+     finalAttrs:
+     {
+-      name ? "${args.pname}-${args.version}",
+-
+       # Name for the vendored dependencies tarball
+-      cargoDepsName ? name,
++      cargoDepsName ? null,
+ 
+-      src ? null,
+-      srcs ? null,
+-      preUnpack ? null,
+-      unpackPhase ? null,
+-      postUnpack ? null,
+       cargoPatches ? [ ],
+       patches ? [ ],
+       sourceRoot ? null,
+@@ -115,17 +111,20 @@ lib.extendMkDerivation {
+           throw "cargoHash, cargoVendorDir, cargoDeps, or cargoLock must be set"
+         else
+           fetchCargoVendor (
+-            {
+-              inherit
+-                src
+-                srcs
+-                sourceRoot
+-                cargoRoot
+-                preUnpack
+-                unpackPhase
+-                postUnpack
+-                ;
+-              name = cargoDepsName;
++            getOptionalAttrs [
++              "name"
++              "pname"
++              "version"
++              "src"
++              "srcs"
++              "sourceRoot"
++              "cargoRoot"
++              "preUnpack"
++              "unpackPhase"
++              "postUnpack"
++            ] finalAttrs
++            // {
++              ${if cargoDepsName != null then "name" else null} = cargoDepsName;
+               patches = cargoPatches;
+               hash = args.cargoHash;
+             }
