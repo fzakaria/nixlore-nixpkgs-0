@@ -1,17 +1,24 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap: trim python and glibc closure further
-Date: Tue, 28 Apr 2026 13:48:33 +0000
-Message-ID: <514298.c4335817239@nixpkgs.nixlore.dev>
-In-Reply-To: <514298@nixpkgs.nixlore.dev>
-References: <514298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ueransim: 3.2.6 -> 3.2.8
+Date: Tue, 28 Apr 2026 13:53:01 +0000
+Message-ID: <514426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514298#issuecomment-4335817239
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514426
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since I can't see what went wrong with the 1 test I'm going to consider it a false negative. Could easily be my builders having a tantrum.
+Bot-based backport to `release-25.11`, triggered by a label in #511834.
 
-I've also had some flakiness with that one even before, probably nothing to worry about :)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514426
+base-commit: fe26e4c9d2a1780f1ca60e426cf361f6953a936b
