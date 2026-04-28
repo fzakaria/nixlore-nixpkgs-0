@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] openssh_gssapi: 10.2p1 -> 10.3p1
-Date: Tue, 28 Apr 2026 06:58:10 +0000
-Message-ID: <513867.merged.1777359490@nixpkgs.nixlore.dev>
-In-Reply-To: <513867@nixpkgs.nixlore.dev>
-References: <513867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_13: 13.0.3 -> 13.2.0
+Date: Tue, 28 Apr 2026 07:13:49 +0000
+Message-ID: <513905.c4333115136@nixpkgs.nixlore.dev>
+In-Reply-To: <513905@nixpkgs.nixlore.dev>
+References: <513905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513867
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513905#issuecomment-4333115136
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as ab89719f1d3eb41752190517062b2e1f7776a4d0.
+Checks look good: https://hydra.nixos-cuda.org/eval/7398
