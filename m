@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-25.11] pdudaemon: init at 1.1.1
-Date: Tue, 28 Apr 2026 09:01:13 +0000
-Message-ID: <514361.closed.1777366873@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2026 09:01:15 +0000
+Message-ID: <514361.reopened.1777366875@nixpkgs.nixlore.dev>
 In-Reply-To: <514361@nixpkgs.nixlore.dev>
 References: <514361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
