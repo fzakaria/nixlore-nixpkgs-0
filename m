@@ -1,57 +1,60 @@
-From: "Daniel Goertzen" <daniel.goertzen@gmail.com>
+From: "thegu5" <thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-lc: restore postFixup dropped in 1.65.0 bump
-Date: Tue, 28 Apr 2026 15:39:22 +0000
-Message-ID: <514443.patch.9830d0171493@nixpkgs.nixlore.dev>
-In-Reply-To: <514443@nixpkgs.nixlore.dev>
-References: <514443@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pnpm_10.33.2_=E2=86=92_11.0.0?=
+Date: Tue, 28 Apr 2026 15:40:36 +0000
+Message-ID: <514444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514443/commits/9830d0171493ca91693ee6adba812d8fb43dde7e
-X-GitHub-Login: goertzenator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514444
+X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 6ff493e7a8c3 ("aws-lc: 1.56.0 -> 1.65.0") silently removed
-postFixup along with the version bump (no mention in the message).
-The hook clears a broken INTERFACE_INCLUDE_DIRECTORIES baked into
-AWS-LC's *-targets.cmake files, where _IMPORT_PREFIX is hardcoded to
-\$out (which has no headers under multi-output splitting) instead of
-\$dev. Without the fix, downstream CMake consumers using
-find_dependency(LibCrypto) fail to locate aws-lc headers.
+### Nixpkgs version
 
-The pattern is updated to match AWS-LC's current cmake output format,
-which prepends a generator expression that wasn't present in older
-versions — likely why the bump's --replace-fail was silently failing.
-Both crypto-targets.cmake and ssl-targets.cmake are covered.
+- Unstable (26.05)
 
-Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+### Package name
+
+pnpm
+
+### Upstream version
+
+11.0.0
+
+### Nixpkgs version
+
+10.33.2
+
+### Changelog
+
+https://github.com/pnpm/pnpm/releases/tag/v11.0.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@Scrumplex @gepbird
+
 ---
- pkgs/by-name/aw/aws-lc/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-index 82c9506c9ca5..86f5e7d7b1d1 100644
---- a/pkgs/by-name/aw/aws-lc/package.nix
-+++ b/pkgs/by-name/aw/aws-lc/package.nix
-@@ -54,6 +54,20 @@ stdenv.mkDerivation (finalAttrs: {
-     ]
-   );
- 
-+  # AWS-LC's generated *-targets.cmake files hardcode _IMPORT_PREFIX to $out
-+  # and set INTERFACE_INCLUDE_DIRECTORIES to "$out/include", but headers live
-+  # in $dev/include under multi-output splitting. Clear the broken claim so
-+  # consumers fall back to stdenv's normal include-path propagation via
-+  # buildInputs (which correctly resolves to $dev/include).
-+  postFixup = ''
-+    for f in $out/lib/{crypto,ssl}/cmake/*/*-targets.cmake; do
-+      substituteInPlace "$f" \
-+        --replace-fail \
-+          'INTERFACE_INCLUDE_DIRECTORIES "\$<\$<BOOL:1>:>;''${_IMPORT_PREFIX}/include"' \
-+          'INTERFACE_INCLUDE_DIRECTORIES ""'
-+    done
-+  '';
-+
-   __darwinAllowLocalNetworking = true;
- 
-   passthru = {
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/514444
