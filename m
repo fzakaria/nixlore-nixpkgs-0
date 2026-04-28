@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr: 3.3.8 -> 3.4.10
-Date: Tue, 28 Apr 2026 17:03:52 +0000
-Message-ID: <513704.c4337478113@nixpkgs.nixlore.dev>
-In-Reply-To: <513704@nixpkgs.nixlore.dev>
-References: <513704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Set mmap ASLR entropy dynamically
+Date: Tue, 28 Apr 2026 17:12:10 +0000
+Message-ID: <513771.rc3155960993@nixpkgs.nixlore.dev>
+In-Reply-To: <513771.patch.89f2772cfb4a@nixpkgs.nixlore.dev>
+References: <513771@nixpkgs.nixlore.dev> <513771.patch.89f2772cfb4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513704#issuecomment-4337478113
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513771#discussion_r3155960993
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paperdigits wants to merge this PR.
+> diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
+> @@ -66,11 +66,32 @@ in
+> [...]
+> +    environment.etc = {
+> +      "sysctl.d/55-nixos-aslr-entropy.conf".source =
+> +        pkgs.runCommand "55-nixos-aslr-entropy.conf"
+> +          {
+> +            inherit (config.boot.kernelPackages.kernel) configfile;
+> +          }
+> +          ''
+> +            mmap_rnd_bits_max=$(grep "^CONFIG_ARCH_MMAP_RND_BITS_MAX=" $configfile | grep --only-matching "[0-9]*$")
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: paperdigits is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+I think `HAVE_ARCH_MMAP_RND_BITS` won't be set for eg s390 so this can error on unusual arches.
