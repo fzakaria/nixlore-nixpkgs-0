@@ -1,26 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed: Update meta.changelog url
-Date: Tue, 28 Apr 2026 15:07:58 +0000
-Message-ID: <514399.rc3155168447@nixpkgs.nixlore.dev>
-In-Reply-To: <514399.patch.7a1746dc57e2@nixpkgs.nixlore.dev>
-References: <514399@nixpkgs.nixlore.dev> <514399.patch.7a1746dc57e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ueransim: backport `gcc-15` fix
+Date: Tue, 28 Apr 2026 15:08:11 +0000
+Message-ID: <514438.c4336563203@nixpkgs.nixlore.dev>
+In-Reply-To: <514438@nixpkgs.nixlore.dev>
+References: <514438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514399#discussion_r3155168447
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514438#issuecomment-4336563203
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed/package.nix b/pkgs/by-name/ze/zed/package.nix
-> @@ -43,7 +43,7 @@ buildGoModule (finalAttrs: {
->    meta = {
->      description = "Novel data lake based on super-structured data";
->      homepage = "https://zed.brimdata.io";
-> -    changelog = "https://github.com/brimdata/zed/blob/v${finalAttrs.version}/CHANGELOG.md";
-> +    changelog = "https://github.com/${finalAttrs.src.owner}/${finalAttrs.src.repo}/blob/v${finalAttrs.version}/CHANGELOG.md";
+@theobori wants to merge this PR.
 
-```suggestion
-    changelog = "https://github.com/brimdata/zed-archive/blob/v${finalAttrs.version}/CHANGELOG.md";
-```
-that link is clickable in review
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: theobori is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: theobori is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
