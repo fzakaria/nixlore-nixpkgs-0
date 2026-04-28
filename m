@@ -1,15 +1,15 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python2Packages.buildPytonPackage: restructure with lib.extendMkDerivation
-Date: Sun, 26 Apr 2026 07:20:43 +0000
-Message-ID: <481423.c4321517913@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2026 17:55:20 +0000
+Message-ID: <481423.c4337841967@nixpkgs.nixlore.dev>
 In-Reply-To: <481423@nixpkgs.nixlore.dev>
 References: <481423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481423#issuecomment-4321517913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481423#issuecomment-4337841967
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now the instantiation fails with the "unsupported interpreter" message, which is an intention behaviour introduced in PR #479971.
+@doronbehar Is it okay to merge this PR? This is blocking the backport of PR #271387 (`python3Packages.buildPythonPackage (finalAttrs: { })`)?
