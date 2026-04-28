@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] polyml: drop old versions, migrate to by-name and various fixes.
-Date: Tue, 28 Apr 2026 00:04:54 +0000
-Message-ID: <509550.c4331361173@nixpkgs.nixlore.dev>
-In-Reply-To: <509550@nixpkgs.nixlore.dev>
-References: <509550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] equibop: port some changes from vesktop
+Date: Tue, 28 Apr 2026 00:11:13 +0000
+Message-ID: <509523.c4331385338@nixpkgs.nixlore.dev>
+In-Reply-To: <509523@nixpkgs.nixlore.dev>
+References: <509523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509550#issuecomment-4331361173
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509523#issuecomment-4331385338
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2980
+Any reason why the `LD_LIBRARY_PATH` prefix was removed when wrapping? Does the autopatchelf hook do it itself or something?
