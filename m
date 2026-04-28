@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plow: 1.3.2 -> 1.4.0
-Date: Tue, 28 Apr 2026 20:05:23 +0000
-Message-ID: <514519.r4192012389@nixpkgs.nixlore.dev>
-In-Reply-To: <514519@nixpkgs.nixlore.dev>
-References: <514519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.foam.foam-vscode: 0.38.0 -> 0.39.0
+Date: Tue, 28 Apr 2026 20:06:22 +0000
+Message-ID: <514475.r4192017739@nixpkgs.nixlore.dev>
+In-Reply-To: <514475@nixpkgs.nixlore.dev>
+References: <514475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514519#pullrequestreview-4192012389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514475#pullrequestreview-4192017739
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
