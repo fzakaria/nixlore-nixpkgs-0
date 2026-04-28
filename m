@@ -1,29 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 2.2.3 -> 2.3.2
-Date: Tue, 28 Apr 2026 11:15:29 +0000
-Message-ID: <513886.c4334709940@nixpkgs.nixlore.dev>
-In-Reply-To: <513886@nixpkgs.nixlore.dev>
-References: <513886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.11] librechat: mark vulnerable
+Date: Tue, 28 Apr 2026 11:19:37 +0000
+Message-ID: <513974.rc3153654074@nixpkgs.nixlore.dev>
+In-Reply-To: <513974.rc3153244248@nixpkgs.nixlore.dev>
+References: <513974@nixpkgs.nixlore.dev> <513974.rc3153244248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513886#issuecomment-4334709940
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513974#discussion_r3153654074
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@savyajha wants to merge this PR.
+> diff --git a/pkgs/by-name/li/librechat/package.nix b/pkgs/by-name/li/librechat/package.nix
+> @@ -92,5 +92,9 @@ buildNpmPackage rec {
+>      license = lib.licenses.mit;
+>      maintainers = with lib.maintainers; [ niklaskorz ];
+>      mainProgram = "librechat-server";
+> +    knownVulnerabilities = [
+> +      "CVE-2026-34371"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: savyajha is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: savyajha is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+It doesn't, I have checked the source code. The file path is passed unsanitized in both 0.8.0 and 0.8.3.
