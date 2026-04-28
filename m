@@ -1,15 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "av-gal" <av-gal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] tree-sitter-grammars: unstable 2026-04-28 updates
-Date: Tue, 28 Apr 2026 18:39:49 +0000
-Message-ID: <514242.c4338112198@nixpkgs.nixlore.dev>
-In-Reply-To: <514242@nixpkgs.nixlore.dev>
-References: <514242@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: fix incorrect changelogs
+Date: Tue, 28 Apr 2026 18:47:45 +0000
+Message-ID: <514132.c4338158480@nixpkgs.nixlore.dev>
+In-Reply-To: <514132@nixpkgs.nixlore.dev>
+References: <514132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514242#issuecomment-4338112198
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4338158480
+X-GitHub-Login: av-gal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`tree-sitter-git-rebase` failed to build for me (aarch64-darwin) with the error `jq: error: Could not open file tree-sitter.json: No such file or directory`.
+autobrr is fixed upstream with autobrr/autobrr.com#341.
