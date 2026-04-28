@@ -1,51 +1,53 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] novnc: 1.6.0 -> 1.7.0
-Date: Tue, 28 Apr 2026 19:15:50 +0000
-Message-ID: <514512.c4338335309@nixpkgs.nixlore.dev>
-In-Reply-To: <514512@nixpkgs.nixlore.dev>
-References: <514512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] pdudaemon: init at 1.1.1
+Date: Tue, 28 Apr 2026 19:16:27 +0000
+Message-ID: <514361.c4338339438@nixpkgs.nixlore.dev>
+In-Reply-To: <514361@nixpkgs.nixlore.dev>
+References: <514361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514512#issuecomment-4338335309
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514361#issuecomment-4338339438
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## `nixpkgs-review` result for [#514361](https://github.com/NixOS/nixpkgs/pull/514361)
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 514512`
-Commit: [`33adf02e929dbbe0151253cc2b8601a0a99c4279`](https://github.com/NixOS/nixpkgs/commit/33adf02e929dbbe0151253cc2b8601a0a99c4279) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/33adf02e929dbbe0151253cc2b8601a0a99c4279..pull/514512/head))
-Merge: [`e6bb862033e47fb571bc1e426b905b4c8d4faf29`](https://github.com/NixOS/nixpkgs/commit/e6bb862033e47fb571bc1e426b905b4c8d4faf29)
+Command: `nixpkgs-review pr 514361`
+Commit: [`1270df7b528db9dc9ac2a0001468cbd6c7c338a1`](https://github.com/NixOS/nixpkgs/commit/1270df7b528db9dc9ac2a0001468cbd6c7c338a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1270df7b528db9dc9ac2a0001468cbd6c7c338a1..pull/514361/head))
+Merge: [`860478c510c94a61b8497c03495746e088ba4ce1`](https://github.com/NixOS/nixpkgs/commit/860478c510c94a61b8497c03495746e088ba4ce1)
 
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/25072391489
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/25071957667
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 2 packages blacklisted:
 
-- novnc
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- pdudaemon
+- pdudaemon.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 2 packages blacklisted:
 
-- novnc
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- pdudaemon
+- pdudaemon.dist
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- novnc
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- novnc
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
