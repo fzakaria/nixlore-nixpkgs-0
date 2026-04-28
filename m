@@ -1,31 +1,31 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/42] facter: update changelog
-Date: Tue, 28 Apr 2026 22:01:06 +0000
-Message-ID: <514568.patch.09f710e17e17@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/42] github-desktop: update changelog
+Date: Tue, 28 Apr 2026 22:01:07 +0000
+Message-ID: <514568.patch.63ee6a153411@nixpkgs.nixlore.dev>
 In-Reply-To: <514568@nixpkgs.nixlore.dev>
 References: <514568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514568/commits/09f710e17e17b11e7c821735b33838ef9e7d2889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514568/commits/63ee6a1534116540a8c4266f89a2acca7b57821c
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/facter/package.nix | 2 +-
+ pkgs/by-name/gi/github-desktop/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fa/facter/package.nix b/pkgs/by-name/fa/facter/package.nix
-index f6f17d982e27..92e34623e2d4 100644
---- a/pkgs/by-name/fa/facter/package.nix
-+++ b/pkgs/by-name/fa/facter/package.nix
-@@ -54,7 +54,7 @@ bundlerApp {
-   };
- 
+diff --git a/pkgs/by-name/gi/github-desktop/package.nix b/pkgs/by-name/gi/github-desktop/package.nix
+index d63484b3d085..3081056cb3dc 100644
+--- a/pkgs/by-name/gi/github-desktop/package.nix
++++ b/pkgs/by-name/gi/github-desktop/package.nix
+@@ -197,7 +197,7 @@ stdenv.mkDerivation (finalAttrs: {
    meta = {
--    changelog = "https://www.puppet.com/docs/puppet/latest/release_notes_facter.html";
-+    changelog = "https://help.puppet.com/core//current/Content/PuppetCore/puppet_index.htm";
-     description = "System inventory tool";
-     homepage = "https://github.com/puppetlabs/facter";
-     license = lib.licenses.asl20;
+     description = "GUI for managing Git and GitHub";
+     homepage = "https://desktop.github.com";
+-    changelog = "https://desktop.github.com/release-notes";
++    changelog = "https://desktop.github.com/release-notes/";
+     downloadPage = "https://desktop.github.com/download";
+     license = lib.licenses.mit;
+     mainProgram = "github-desktop";
