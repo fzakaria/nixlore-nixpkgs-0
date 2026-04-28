@@ -1,22 +1,29 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbao: patch to allow in-store plugin binaries
-Date: Tue, 28 Apr 2026 14:58:57 +0000
-Message-ID: <513848.c4336467452@nixpkgs.nixlore.dev>
-In-Reply-To: <513848@nixpkgs.nixlore.dev>
-References: <513848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs-lib/formats: reimplement toml.generate with Rust
+Date: Tue, 28 Apr 2026 15:27:07 +0000
+Message-ID: <513796.c4336712008@nixpkgs.nixlore.dev>
+In-Reply-To: <513796@nixpkgs.nixlore.dev>
+References: <513796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513848#issuecomment-4336467452
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513796#issuecomment-4336712008
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe I should just use their OCI images, but it's very tedious to get a sha256sum of some file in a container image (probably skill issue). If there's a easier way to do it, I'm all for not packaging plugins & patching this.
+> Looks nice and simple but the code should not be bundled inside Nixpkgs. I would suggest making a proper project.
 
-In your example from #513847, you used `secrets-aws` from https://github.com/openbao/openbao-plugins.
-https://github.com/openbao/openbao-plugins publishes the same binaries via GitHub release assets and OCI images.
+I personally disagree. The use case is pretty specific to nixpkgs, and there are existing examples like `formats.hocon` and `formats.libconfig` that serve a similar purpose.
 
-Meaning the checksum for https://github.com/openbao/openbao-plugins/pkgs/container/openbao-plugin-secrets-aws/544394368?tag=v0.2.0 is also in `checksums-secrets-aws.txt` from https://github.com/openbao/openbao-plugins/releases/tag/secrets-aws-v0.2.0.
+> Did you measure runtime performance as well?
 
-Does that make using OCI images for plugins easier for you?
+ran the same command as the one in #512319, looks like it performs somewhere between yj/go-toml and remarshal
+
+```
+            cpuTime  nrFunctionCalls   nrThunks
+ rust impl   0.522s        329,022      669,902
+ go-toml     0.305s        159,022      287,805
+```
+
+The decrease in eval speed is probably due to `importCargoLock`, if using `cargoHash` would be preferred please let me know
