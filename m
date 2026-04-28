@@ -1,34 +1,29 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/netbox: increase start timeout
-Date: Tue, 28 Apr 2026 19:48:23 +0000
-Message-ID: <514527.patch.9bdc55cfb71d@nixpkgs.nixlore.dev>
-In-Reply-To: <514527@nixpkgs.nixlore.dev>
-References: <514527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-codspeed: 4.5.0 -> 4.6.0
+Date: Tue, 28 Apr 2026 19:48:33 +0000
+Message-ID: <514457.c4338555200@nixpkgs.nixlore.dev>
+In-Reply-To: <514457@nixpkgs.nixlore.dev>
+References: <514457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514527/commits/9bdc55cfb71dc8a74c57ec4bc97d024c6c799a84
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514457#issuecomment-4338555200
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The service kept failing on my machine when running the test,
-which means it would propaply fail on a potato machine,
-and we should be nice to potatoes!
----
- nixos/modules/services/web-apps/netbox.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@Hythera wants to merge this PR.
 
-diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
-index d380ab60bc41..65f761373cda 100644
---- a/nixos/modules/services/web-apps/netbox.nix
-+++ b/nixos/modules/services/web-apps/netbox.nix
-@@ -393,7 +393,7 @@ in
-                 ${lib.concatStringsSep " " cfg.gunicornArgs}
-             '';
-             PrivateTmp = true;
--            TimeoutStartSec = lib.mkDefault "5min";
-+            TimeoutStartSec = lib.mkDefault "10min";
-           };
-         };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
