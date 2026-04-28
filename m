@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.11.7 -> 0.11.8
-Date: Tue, 28 Apr 2026 02:41:45 +0000
-Message-ID: <514030.c4331987595@nixpkgs.nixlore.dev>
-In-Reply-To: <514030@nixpkgs.nixlore.dev>
-References: <514030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] screenie: init at 20120406
+Date: Tue, 28 Apr 2026 03:09:43 +0000
+Message-ID: <513781.c4332091740@nixpkgs.nixlore.dev>
+In-Reply-To: <513781@nixpkgs.nixlore.dev>
+References: <513781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514030#issuecomment-4331987595
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513781#issuecomment-4332091740
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Working on an update of `prefect`
+> Package is 14 years outdated and was removed from Fedora 43 https://repology.org/project/screenie/versions, are we sure we want this?
 
-Please also fix the way `python3Packages.prefect` is defined.
+Indeed, nice catch, I would say no we don't want.
