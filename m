@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "thislooksfun" <thislooksfun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nextdns: 4.1.0 -> 5.0.0
-Date: Mon, 27 Apr 2026 17:08:54 +0000
-Message-ID: <477939.closed.1777309734@nixpkgs.nixlore.dev>
-In-Reply-To: <477939@nixpkgs.nixlore.dev>
-References: <477939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-rpi: warn to drop in the future
+Date: Tue, 28 Apr 2026 05:49:02 +0000
+Message-ID: <477665.c4332676080@nixpkgs.nixlore.dev>
+In-Reply-To: <477665@nixpkgs.nixlore.dev>
+References: <477665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477939
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477665#issuecomment-4332676080
+X-GitHub-Login: thislooksfun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Ma27 I see you disagree with my request. I would like to ask: what is your reasoning for that disagreement? I laid out my reasoning for the request, but a thumbs-down doesn't give me any information about why it is being denied.
