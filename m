@@ -1,17 +1,17 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-review: 2.13.4 -> 2.13.5
-Date: Tue, 28 Apr 2026 07:19:10 +0000
-Message-ID: <514145.c4333144866@nixpkgs.nixlore.dev>
-In-Reply-To: <514145@nixpkgs.nixlore.dev>
-References: <514145@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: fix incorrect changelogs
+Date: Tue, 28 Apr 2026 07:23:32 +0000
+Message-ID: <514132.c4333169901@nixpkgs.nixlore.dev>
+In-Reply-To: <514132@nixpkgs.nixlore.dev>
+References: <514132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514145#issuecomment-4333144866
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4333169901
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about simply linking to without worrying about the version we ship https://github.com/jfmengels/node-elm-review/blob/main/CHANGELOG.md That gives most useful information - all the changes before and even after users could refer to.
+@NeverBehave @endgame Hi, this may be a case where my script its the limit, because i had to fetch the links multiple times (testing, checking, ...). It is very possible that i was either flagged as a bot, and that CF blocked my fetches.
 
-If we link just to the release tag we loose all the intermediete versions that coud have happened in between.
+I do think that a changelog that is easily fetch-able would be a net benefit if you can set one :)
