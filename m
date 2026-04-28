@@ -1,48 +1,31 @@
-From: "ryanccn" <ryanccn@users.noreply.github.com>
+From: "Ryan Cao" <hello@ryanccn.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibm-plex: keep hinted fonts in output
-Date: Tue, 28 Apr 2026 22:46:55 +0000
-Message-ID: <514577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibm-plex: keep hinted fonts in output
+Date: Tue, 28 Apr 2026 22:46:56 +0000
+Message-ID: <514577.patch.d438068c8974@nixpkgs.nixlore.dev>
+In-Reply-To: <514577@nixpkgs.nixlore.dev>
+References: <514577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514577/commits/d438068c8974d6dc3c624999136330cdbdbb46ff
 X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the issue introduced in #512780, where both hinted and unhinted fonts are removed resulting in no output for some IBM Plex families.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514577
-base-commit: 210463a8f5e8284b33f2df0c4234dfb2aae607a8
+ pkgs/by-name/ib/ibm-plex/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ib/ibm-plex/package.nix b/pkgs/by-name/ib/ibm-plex/package.nix
+index aa16c8884815..56b6d2a6510c 100644
+--- a/pkgs/by-name/ib/ibm-plex/package.nix
++++ b/pkgs/by-name/ib/ibm-plex/package.nix
+@@ -30,7 +30,7 @@ stdenvNoCC.mkDerivation {
+       }
+     ) selectedFamilies;
+     postBuild = ''
+-      find "$out" \( -name hinted -or -name unhinted -or -name split \) -exec rm -fr {} +
++      find "$out" \( -name unhinted -or -name split \) -exec rm -fr {} +
+     '';
+   };
+ 
