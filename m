@@ -1,40 +1,19 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpExtensions.spx: fix changelog url; switch to tag
-Date: Tue, 28 Apr 2026 06:42:34 +0000
-Message-ID: <514329.c4332952354@nixpkgs.nixlore.dev>
-In-Reply-To: <514329@nixpkgs.nixlore.dev>
-References: <514329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newlisp: change upstream to Debian
+Date: Tue, 28 Apr 2026 06:42:52 +0000
+Message-ID: <514276.c4332953772@nixpkgs.nixlore.dev>
+In-Reply-To: <514276@nixpkgs.nixlore.dev>
+References: <514276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514329#issuecomment-4332952354
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514276#issuecomment-4332953772
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> The original upstream www.newlisp.org [does not resolve](https://radar.cloudflare.com/scan/61ab7bae-c727-4d50-96a0-702b35552f73/summary). So I have to change it to the [source archive by Debian](https://packages.debian.org/trixie/source/newlisp).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Is there a precedent of using debian package mirrors as an upstream source in nixpkgs?
 
-Command: `nixpkgs-review pr 514329`
-Commit: [`c9c75639a8f8092b920e86e75f16ca291137f111`](https://github.com/NixOS/nixpkgs/commit/c9c75639a8f8092b920e86e75f16ca291137f111) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9c75639a8f8092b920e86e75f16ca291137f111..pull/514329/head))
-Merge: [`5369eac7765928acc03837f617c1ccb945b7d0fb`](https://github.com/NixOS/nixpkgs/commit/5369eac7765928acc03837f617c1ccb945b7d0fb)
-
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/25037870783
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Wikipedia does list a github mirror for newlisp, but with a dead homepage, dead forum and >6 years without any upstream release it might be good to drop unless in active use?
