@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goshs: 2.0.3 -> 2.0.5
-Date: Tue, 28 Apr 2026 05:53:17 +0000
-Message-ID: <514135.merged.1777355597@nixpkgs.nixlore.dev>
-In-Reply-To: <514135@nixpkgs.nixlore.dev>
-References: <514135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add soft-reboot.target and systemd-soft-reboot.service
+Date: Tue, 28 Apr 2026 05:53:34 +0000
+Message-ID: <514100.c4332694096@nixpkgs.nixlore.dev>
+In-Reply-To: <514100@nixpkgs.nixlore.dev>
+References: <514100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514135
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514100#issuecomment-4332694096
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b7c9a4ff4c551b05813aa8beba1a1376095013d.
+> The problem is: part of NixOS activation happens in the initrd; but soft-reboot skips the initrd.
+
+oh. I always used soft-reboot if something goes wrong and I need to restart my machine but not fully repeat the boot process but I guess the usecase with having it reboot into a new generation doesnt work right now.
