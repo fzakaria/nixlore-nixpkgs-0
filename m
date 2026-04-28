@@ -1,111 +1,91 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python3Packages.fakeredis: 2.33.0 -> 2.35.1
-Date: Tue, 28 Apr 2026 03:59:06 +0000
-Message-ID: <514306.patch.51d066a573fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python3Packages.burner-redis: init at 0.1.6
+Date: Tue, 28 Apr 2026 03:59:07 +0000
+Message-ID: <514306.patch.4a5e26bc8315@nixpkgs.nixlore.dev>
 In-Reply-To: <514306@nixpkgs.nixlore.dev>
 References: <514306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514306/commits/51d066a573feb4e68219fa58000a8f4c9a162fdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514306/commits/4a5e26bc8315c579d3ff50bbbb030de708c52cb4
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fakeredis/default.nix      | 43 ++++++++-----------
- 1 file changed, 17 insertions(+), 26 deletions(-)
+ .../python-modules/burner-redis/default.nix   | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/burner-redis/default.nix
 
-diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
-index f2cb17ddb590..74e0f892129b 100644
---- a/pkgs/development/python-modules/fakeredis/default.nix
-+++ b/pkgs/development/python-modules/fakeredis/default.nix
-@@ -2,30 +2,32 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/burner-redis/default.nix b/pkgs/development/python-modules/burner-redis/default.nix
+new file mode 100644
+index 000000000000..c8ffe4e2c8dc
+--- /dev/null
++++ b/pkgs/development/python-modules/burner-redis/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
 +  pytestCheckHook,
-+  redisTestHook,
++  rustPlatform,
 +
-+  hatchling,
-   hypothesis,
-   jsonpath-ng,
-   lupa,
--  hatchling,
-+  numpy,
-   pyprobables,
-   pytest-asyncio,
-   pytest-mock,
--  pytestCheckHook,
-   redis,
--  redisTestHook,
-   sortedcontainers,
-   valkey,
- }:
- 
--buildPythonPackage rec {
++  pytest-asyncio,
++  redis,
++}:
++
 +buildPythonPackage (finalAttrs: {
-   pname = "fakeredis";
--  version = "2.33.0";
-+  version = "2.35.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
--    owner = "dsoftwareinc";
-+    owner = "cunla";
-     repo = "fakeredis-py";
--    tag = "v${version}";
--    hash = "sha256-uvbvrziVdoa/ip8MbZG8GcpN1FoINxUV+SDVRmg78Qs=";
++  pname = "burner-redis";
++  version = "0.1.6";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "prefectlabs";
++    repo = "burner-redis";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-euhWKXFERpRoXX7G81ffAygt5e1mt7uy9Y9zAGacu38=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -42,6 +44,10 @@ buildPythonPackage rec {
-     cf = [ pyprobables ];
-     probabilistic = [ pyprobables ];
-     valkey = [ valkey ];
-+    vectorset = [
-+      jsonpath-ng
-+      numpy
-+    ];
-   };
- 
-   nativeCheckInputs = [
-@@ -58,23 +64,8 @@ buildPythonPackage rec {
-   disabledTestMarks = [ "slow" ];
- 
-   disabledTests = [
--    "test_init_args" # AttributeError: module 'fakeredis' has no attribute 'FakeValkey'
--    "test_async_init_kwargs" # AttributeError: module 'fakeredis' has no attribute 'FakeAsyncValkey'"
--
-     # redis.exceptions.ResponseError: unknown command 'evalsha'
-     "test_async_lock"
--
--    # AssertionError: assert [0, b'1'] == [0, 1.0]
--    "test_zrank_redis7_2"
--    "test_zrevrank_redis7_2"
--
--    # KeyError: 'tot-mem'
--    "test_acl_log_auth_exist"
--    "test_acl_log_invalid_channel"
--    "test_acl_log_invalid_key"
--    "test_client_id"
--    "test_client_info"
--    "test_client_list"
-   ];
- 
-   preCheck = ''
-@@ -83,9 +74,9 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "Fake implementation of Redis API";
--    homepage = "https://github.com/dsoftwareinc/fakeredis-py";
--    changelog = "https://github.com/cunla/fakeredis-py/releases/tag/${src.tag}";
-+    homepage = "https://github.com/cunla/fakeredis-py";
-+    changelog = "https://github.com/cunla/fakeredis-py/releases/tag/${finalAttrs.src.tag}";
-     license = with lib.licenses; [ bsd3 ];
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
++    hash = "sha256-soXwXxo8vVGEEM5iDNFa86zlPA+e74b+AS9diUoOdME=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-0qdmcoRje7OkHnGhO8CaR/g38yL9K8Jc+1KjfW4xPTQ=";
++  };
++
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  pythonImportsCheck = [ "burner_redis" ];
++
++  doCheck = true;
++  nativeCheckInputs = [
++    pytestCheckHook
++
++    pytest-asyncio
++    redis
++  ];
++
++  meta = {
++    description = "Embedded, in-process Redis-compatible database";
++    homepage = "https://github.com/prefectlabs/burner-redis";
++    downloadPage = "https://github.com/prefectlabs/burner-redis/releases";
++    changelog = "https://github.com/prefectlabs/burner-redis/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ prince213 ];
++  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8c0b456452dc..4f5a793f86e2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2405,6 +2405,8 @@ self: super: with self; {
+ 
+   bundlewrap-teamvault = callPackage ../development/python-modules/bundlewrap-teamvault { };
+ 
++  burner-redis = callPackage ../development/python-modules/burner-redis { };
++
+   busylight-core = callPackage ../development/python-modules/busylight-core { };
+ 
+   busylight-for-humans = callPackage ../development/python-modules/busylight-for-humans { };
