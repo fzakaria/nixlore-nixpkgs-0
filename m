@@ -1,48 +1,56 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-tibber-exporter: 3.10.0 -> 3.10.2
-Date: Tue, 28 Apr 2026 16:09:15 +0000
-Message-ID: <514454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-tibber-exporter: 3.10.0 -> 3.10.2
+Date: Tue, 28 Apr 2026 16:09:16 +0000
+Message-ID: <514454.patch.8f920e524fac@nixpkgs.nixlore.dev>
+In-Reply-To: <514454@nixpkgs.nixlore.dev>
+References: <514454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514454/commits/8f920e524fac5f13ca4ca0fdb7fbabb091e8738b
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/terjesannum/tibber-exporter/compare/tibber-exporter-3.10.1...tibber-exporter-3.10.2
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514454
-base-commit: ea4c20b1d2b03b6eaf189013cdeed44c1bedfe93
+ .../pr/prometheus-tibber-exporter/package.nix       | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix b/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix
+index e52f456a1fc2..174abda37cd2 100644
+--- a/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix
++++ b/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix
+@@ -8,13 +8,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "prometheus-tibber-exporter";
+-  version = "3.10.0";
++  version = "3.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "terjesannum";
+     repo = "tibber-exporter";
+     tag = "tibber-exporter-${finalAttrs.version}";
+-    hash = "sha256-Ndg2BxWdL5DKa2eHjY0rIdrfJ+SJlzvOUZDtWUBSR6g=";
++    hash = "sha256-by7/c2a/8jM4ShoeQnYC+L+EVLk2NwQoRTAMiZZcMn0=";
+     leaveDotGit = true;
+     postFetch = ''
+       cd "$out"
+@@ -37,9 +37,14 @@ buildGoModule (finalAttrs: {
+     "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
+   ];
+ 
+-  vendorHash = "sha256-JTJTapsqBj0FO2Gcx8O1eWJf9hMbeWzjtO0HYcDdzQo=";
++  vendorHash = "sha256-rjM2M9auiyFvGcq/D8N5YPoFOPeC9r1Y1JPssT7nvew=";
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "tibber-exporter-(.*)"
++    ];
++  };
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
