@@ -1,48 +1,49 @@
-From: "shaqaruden" <shaqaruden@users.noreply.github.com>
+From: "Chad Gregory" <hey@chad-gregory.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] php.extensions.pdo_sqlsrv, php.extensions.sqlsrv: 5.10.1, 5.12.0 -> 5.13.0
-Date: Tue, 28 Apr 2026 19:03:20 +0000
-Message-ID: <514508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Update to 5.13.0
+Date: Tue, 28 Apr 2026 19:03:21 +0000
+Message-ID: <514508.patch.6aae4e7909a3@nixpkgs.nixlore.dev>
+In-Reply-To: <514508@nixpkgs.nixlore.dev>
+References: <514508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514508/commits/6aae4e7909a3c582132fd9ee110a98d17517031e
 X-GitHub-Login: shaqaruden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update SQLSRV/PDO_SQLSRV from 5.12.0/5.10.1 to 5.13.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514508
-base-commit: 9b481b0ed62325ec0921e059a676e3ef9096d3c7
+ pkgs/development/php-packages/pdo_sqlsrv/default.nix | 4 ++--
+ pkgs/development/php-packages/sqlsrv/default.nix     | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/php-packages/pdo_sqlsrv/default.nix b/pkgs/development/php-packages/pdo_sqlsrv/default.nix
+index 947e14216d53..0b62b67fa7b8 100644
+--- a/pkgs/development/php-packages/pdo_sqlsrv/default.nix
++++ b/pkgs/development/php-packages/pdo_sqlsrv/default.nix
+@@ -10,8 +10,8 @@
+ buildPecl {
+   pname = "pdo_sqlsrv";
+ 
+-  version = "5.10.1";
+-  sha256 = "sha256-x4VBlqI2vINQijRvjG7x35mbwh7rvYOL2wUTIV4GKK0=";
++  version = "5.13.0";
++  sha256 = "sha256-76hZvMSNl/JSaNvevx2yXyVhDX+jaz7pEHPByZQR4kw=";
+ 
+   internalDeps = [ php.extensions.pdo ];
+ 
+diff --git a/pkgs/development/php-packages/sqlsrv/default.nix b/pkgs/development/php-packages/sqlsrv/default.nix
+index 7aa6f0047bae..9c4a60329097 100644
+--- a/pkgs/development/php-packages/sqlsrv/default.nix
++++ b/pkgs/development/php-packages/sqlsrv/default.nix
+@@ -9,8 +9,8 @@
+ buildPecl {
+   pname = "sqlsrv";
+ 
+-  version = "5.12.0";
+-  sha256 = "sha256-qeu4gLKlWNPWaE9uaALFPFv/pJ4e5g0Uc6cST8nLcq0=";
++  version = "5.13.0";
++  sha256 = "sha256-MdbCg1oFp7btDw3bZ1VsqRRlKlelccJokfAtitmbflw=";
+ 
+   buildInputs = [ unixodbc ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+ 
