@@ -1,12 +1,12 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] nixos/kopia: init module
-Date: Tue, 28 Apr 2026 17:37:23 +0000
-Message-ID: <494870.rc3156092756@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2026 17:37:51 +0000
+Message-ID: <494870.rc3156095050@nixpkgs.nixlore.dev>
 In-Reply-To: <494870.patch.d27350a7f7b1@nixpkgs.nixlore.dev>
 References: <494870@nixpkgs.nixlore.dev> <494870.patch.d27350a7f7b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#discussion_r3156092756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#discussion_r3156095050
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,9 +15,9 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/tests/kopia.nix b/nixos/tests/kopia.nix
 > @@ -0,0 +1,455 @@
 > [...]
-> +            username = "kopia";
-> +            passwordFile = sftpPasswordFile;
-> +            knownHostsFile = "/root/.ssh/known_hosts";
+> +            url = "http://server:8080/file-creds/";
+> +            usernameFile = webdavUsernameFile;
+> +            passwordFile = webdavPasswordFile;
 > +          };
 > +          inherit passwordFile;
 > +          paths = [ "/opt" ];
@@ -26,14 +26,12 @@ Content-Transfer-Encoding: 8bit
 
 Redundant now after dropping non-file secrets
 ```suggestion
-        # Test: SFTP backend
-        sftp = {
-          repository.sftp = {
-            host = "server";
-            path = "/home/kopia/repo";
+        # Test: WebDAV backend
+        webdav = {
+          repository.webdav = {
+            url = "http://server:8080/";
             username = "kopia";
-            passwordFile = sftpPasswordFile;
-            knownHostsFile = "/root/.ssh/known_hosts";
+            passwordFile = webdavPasswordFile;
           };
           inherit passwordFile;
           paths = [ "/opt" ];
