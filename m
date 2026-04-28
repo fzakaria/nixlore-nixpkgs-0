@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "JustinKnueppel" <JustinKnueppel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/sources: remove absolute path literals
-Date: Tue, 28 Apr 2026 14:28:34 +0000
-Message-ID: <514226.merged.1777386514@nixpkgs.nixlore.dev>
-In-Reply-To: <514226@nixpkgs.nixlore.dev>
-References: <514226@nixpkgs.nixlore.dev>
+Subject: Re: pkgsi686Linux.openldap: test checks won't let it compile on x86_64
+Date: Tue, 28 Apr 2026 14:36:57 +0000
+Message-ID: <514113.c4336280713@nixpkgs.nixlore.dev>
+In-Reply-To: <514113@nixpkgs.nixlore.dev>
+References: <514113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514226
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514113#issuecomment-4336280713
+X-GitHub-Login: JustinKnueppel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fad35427aab934c7dab594e2bca2f6307072133f.
+Would it make sense to add `test017-syncreplication-refresh` to the list of flaky tests [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/op/openldap/package.nix#L121)? I'm getting the same build error but I can't rebuild my system with a generic `doCheck = false` overrideAttrs as I run out of memory due to the large number of packages that depend on openldap
