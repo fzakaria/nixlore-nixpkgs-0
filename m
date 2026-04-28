@@ -1,15 +1,32 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "encode42" <encode42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: faugus-launcher: winetricks launched through the program won't start
-Date: Tue, 28 Apr 2026 21:47:27 +0000
-Message-ID: <514470.c4339328981@nixpkgs.nixlore.dev>
-In-Reply-To: <514470@nixpkgs.nixlore.dev>
-References: <514470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.13.3 -> 0.13.6
+Date: Tue, 28 Apr 2026 21:49:11 +0000
+Message-ID: <514510.r4192701669@nixpkgs.nixlore.dev>
+In-Reply-To: <514510@nixpkgs.nixlore.dev>
+References: <514510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514470#issuecomment-4339328981
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514510#pullrequestreview-4192701669
+X-GitHub-Login: encode42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's going to try using the `winetricks` in your version of Proton. You can see the path `protonfixes/files/bin/winetricks` in the logs. GE-Proton10-34 works for me, but I've had an issue with another version with a different error message. Maybe try using another Proton version to see if that works better?
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514510`
+Commit: `ba56246e9dab8e620d0bcfbccdd309ebc77488c0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- modrinth-app
+- modrinth-app-unwrapped
+
+Reviewed-by: encode42 <encode42@users.noreply.github.com>
