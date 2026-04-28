@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.office: init at 0-unstable-2026-04-22
-Date: Tue, 28 Apr 2026 05:48:07 +0000
-Message-ID: <514300.c4332672704@nixpkgs.nixlore.dev>
-In-Reply-To: <514300@nixpkgs.nixlore.dev>
-References: <514300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.close-and-restore-tab: init at 0-unstable-2026-04-22
+Date: Tue, 28 Apr 2026 05:48:08 +0000
+Message-ID: <514301.c4332672752@nixpkgs.nixlore.dev>
+In-Reply-To: <514301@nixpkgs.nixlore.dev>
+References: <514301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514300#issuecomment-4332672704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514301#issuecomment-4332672752
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
