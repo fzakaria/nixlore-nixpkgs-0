@@ -1,17 +1,15 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qemu: Add Canokey and Ceph support by default in the full QEMU package
-Date: Tue, 28 Apr 2026 00:07:12 +0000
-Message-ID: <514045.c4331370312@nixpkgs.nixlore.dev>
-In-Reply-To: <514045@nixpkgs.nixlore.dev>
-References: <514045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.systems.equals: only filter functions once
+Date: Tue, 28 Apr 2026 00:14:54 +0000
+Message-ID: <513844.c4331399720@nixpkgs.nixlore.dev>
+In-Reply-To: <513844@nixpkgs.nixlore.dev>
+References: <513844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514045#issuecomment-4331370312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513844#issuecomment-4331399720
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve seen the Ceph/`qemuFull` build regress often enough that I wouldn’t feel great having it on by default. IIRC it’s also a substantial closure size increase?
-
-If we want to expand Canokey I’d feel better about tying it to the NixOS test runner where it’s most likely to be useful. I didn’t come away with a fantastic impression of its maintenance status last time I dealt with it, and the dodgy patched vendored Mbed TLS still worries me even if it’s not a security‐critical component.
+It surprises me a bit that the stats don’t look significantly better here than in https://github.com/NixOS/nixpkgs/actions/runs/24053542532?pr=507394 (though I only skimmed). I wonder if that one would unambiguously win out if its function was inlined. Weird, since it seems like it should be doing strictly more allocations.
