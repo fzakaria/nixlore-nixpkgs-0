@@ -1,15 +1,25 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] various: migrate packages to by-name
-Date: Tue, 28 Apr 2026 19:35:38 +0000
-Message-ID: <514031.c4338473169@nixpkgs.nixlore.dev>
-In-Reply-To: <514031@nixpkgs.nixlore.dev>
-References: <514031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maven: add fixed point evaluation to buildMavenPackage
+Date: Tue, 28 Apr 2026 19:59:07 +0000
+Message-ID: <513696.r4191977542@nixpkgs.nixlore.dev>
+In-Reply-To: <513696@nixpkgs.nixlore.dev>
+References: <513696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514031#issuecomment-4338473169
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513696#pullrequestreview-4191977542
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just checked upstream <https://github.com/netdata/netdata/blob/90f88d722bcf84c153a6a64873070cf559b4a8bc/packaging/installer/methods/source.md?plain=1#L36-L37> I think `netdata` does not need the `protobuf` override anymore. I also found a commit to fix version 30 <https://github.com/netdata/netdata/commit/a6cc2215f49be2f862cbd8747555b561dc0d6eef>. I managed to build both versions with the latest `protobuf` version.
+Approved.
+
+Code looks good to me, and I think is a good idea to mode towards for builders.
+
+(Note to self: Steal this for my own builder helpers)
+
+I haven't personally built any packages with `buildMavenPackage`, so can merge after someone who has more Maven experience reviews.
+
+Maybe Nitpick: Unsure if it is best practice to include the formatting changes in the main commit, or to separate the just-formatting-changes into a separate commit.
+
+Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>
