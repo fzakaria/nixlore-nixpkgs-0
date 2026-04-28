@@ -1,15 +1,28 @@
-From: "psentee" <psentee@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsi686Linux.openldap: test checks won't let it compile on x86_64
-Date: Tue, 28 Apr 2026 11:22:23 +0000
-Message-ID: <514113.c4334763657@nixpkgs.nixlore.dev>
-In-Reply-To: <514113@nixpkgs.nixlore.dev>
-References: <514113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.140.0 -> 1.141.0
+Date: Tue, 28 Apr 2026 11:36:03 +0000
+Message-ID: <514077.c4334848225@nixpkgs.nixlore.dev>
+In-Reply-To: <514077@nixpkgs.nixlore.dev>
+References: <514077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514113#issuecomment-4334763657
-X-GitHub-Login: psentee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514077#issuecomment-4334848225
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's also some recent discussion (with a "disable tests" workaround but without a proper fix so far) under an earlier, closed #372569
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514077`
+Commit: `b92899478f21f2fd693a7760a37d2ba4ea730713`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- victoriametrics
+- vmagent
