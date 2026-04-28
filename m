@@ -1,17 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
-Date: Sun, 26 Apr 2026 15:41:14 +0000
-Message-ID: <473267.r4177107194@nixpkgs.nixlore.dev>
-In-Reply-To: <473267@nixpkgs.nixlore.dev>
-References: <473267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crosstool-ng: init at 1.28.0
+Date: Tue, 28 Apr 2026 03:20:39 +0000
+Message-ID: <473480.c4332131795@nixpkgs.nixlore.dev>
+In-Reply-To: <473480@nixpkgs.nixlore.dev>
+References: <473480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#pullrequestreview-4177107194
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473480#issuecomment-4332131795
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can get this over the finish line with a few changes.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-What if we also add support for the use case you made this for to the NixOS module?
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2981
