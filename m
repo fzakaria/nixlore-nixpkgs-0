@@ -1,47 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] surfer: 0.6.0 -> 0.7.0
-Date: Tue, 28 Apr 2026 00:58:03 +0000
-Message-ID: <514270.patch.4c3b93c56c4e@nixpkgs.nixlore.dev>
-In-Reply-To: <514270@nixpkgs.nixlore.dev>
-References: <514270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fishPlugins.hydro: add HigherOrderLogic as maintainer; add update script
+Date: Tue, 28 Apr 2026 01:02:10 +0000
+Message-ID: <514271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514270/commits/4c3b93c56c4e7695a78056ea062115500d03ff3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514271
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/surfer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add myself as maintainer, also add update script.
 
-diff --git a/pkgs/by-name/su/surfer/package.nix b/pkgs/by-name/su/surfer/package.nix
-index 0c32b51c09ad..5d06f57f0bf7 100644
---- a/pkgs/by-name/su/surfer/package.nix
-+++ b/pkgs/by-name/su/surfer/package.nix
-@@ -17,13 +17,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "surfer";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitLab {
-     owner = "surfer-project";
-     repo = "surfer";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-83UKSD9Z4pT0OXLqIgquuJ8W6+U29ZzWG1SOrAOK9ic=";
-+    hash = "sha256-WO0TWmUaKqUh+Cr75Hrxa2x4V9xZhzHY5PzlIRNUzZA=";
-     fetchSubmodules = true;
-   };
- 
-@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libxi
-   ];
- 
--  cargoHash = "sha256-UuZpgW8di79mTNpDJ7K12IC5Xa3YX9ex2BYd62pUh1o=";
-+  cargoHash = "sha256-WK3+YlBfHTo48+JBEBrgR23PTmyCZo98wg35VZmBdWA=";
- 
-   # Avoid the network attempt from skia. See: https://github.com/cargo2nix/cargo2nix/issues/318
-   doCheck = false;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514271
+base-commit: 2ca2b09ef294aae2f3935a568b9a228bfd5ac05f
