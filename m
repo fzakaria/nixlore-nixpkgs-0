@@ -1,21 +1,17 @@
 From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] switch-to-configuration-ng: stop removed drop-in template instances
-Date: Tue, 28 Apr 2026 21:53:34 +0000
-Message-ID: <512360.c4339361512@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2026 21:55:08 +0000
+Message-ID: <512360.r4192738934@nixpkgs.nixlore.dev>
 In-Reply-To: <512360@nixpkgs.nixlore.dev>
 References: <512360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512360#issuecomment-4339361512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512360#pullrequestreview-4192738934
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > I figured switchTest had a bit too much going on, and a separate test made testing iterations much quicker. 
-> > 
-> > Totally agree, it's a pain to iterate on. It does however block the unstable channel, which is nice to have. I think we should refactor that test at some point to be less intensive to evaluate, and include the test here
-> 
-> Ideally we would be able to address individual subtests when working on a feature, and still have an attr that combines them all that we can use as a channel blocker or when testing a PR. I think some tests already work like that.
+Approved.
 
-That sounds cool, do you know which ones do that? I'm interested to check it out
+Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
