@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux/common-config: RANDOMIZE_KSTACK_OFFSET_DEFAULT=y
-Date: Tue, 28 Apr 2026 19:48:45 +0000
-Message-ID: <514525.closed.1777405725@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2026 19:48:47 +0000
+Message-ID: <514525.reopened.1777405727@nixpkgs.nixlore.dev>
 In-Reply-To: <514525@nixpkgs.nixlore.dev>
 References: <514525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
