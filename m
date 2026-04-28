@@ -1,17 +1,17 @@
-From: "sharpenedblade" <sharpenedblade@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opkssh: 0.13.0 -> 0.14.0
-Date: Tue, 28 Apr 2026 21:39:14 +0000
-Message-ID: <514228.c4339281341@nixpkgs.nixlore.dev>
-In-Reply-To: <514228@nixpkgs.nixlore.dev>
-References: <514228@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: fix incorrect changelogs
+Date: Tue, 28 Apr 2026 21:40:43 +0000
+Message-ID: <514132.c4339289181@nixpkgs.nixlore.dev>
+In-Reply-To: <514132@nixpkgs.nixlore.dev>
+References: <514132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514228#issuecomment-4339281341
-X-GitHub-Login: sharpenedblade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4339289181
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @sharpenedblade can you update the commit message to be: `opkssh: 0.13.0 -> 0.14.0`
+@figsoda I have collected a list of the 658 changelogs that has redirect.
 
-Done
+- https://gist.github.com/Sigmanificient/69dfb937802af246636a896368a8ef1f
