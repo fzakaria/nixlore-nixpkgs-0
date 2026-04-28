@@ -1,15 +1,17 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bant: 0.2.5 -> 0.2.6
-Date: Tue, 28 Apr 2026 19:58:05 +0000
-Message-ID: <514509.c4338617613@nixpkgs.nixlore.dev>
-In-Reply-To: <514509@nixpkgs.nixlore.dev>
-References: <514509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stripe: 15.0.1 -> 15.1.0
+Date: Tue, 28 Apr 2026 19:58:13 +0000
+Message-ID: <514310.r4191970981@nixpkgs.nixlore.dev>
+In-Reply-To: <514310@nixpkgs.nixlore.dev>
+References: <514310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514509#issuecomment-4338617613
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514310#pullrequestreview-4191970981
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
