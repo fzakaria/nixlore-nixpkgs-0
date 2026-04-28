@@ -1,54 +1,42 @@
 From: "Tomoaki Kawada" <kawada@kmckk.co.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] glib: remove Python `packaging` dependency
-Date: Tue, 28 Apr 2026 06:56:31 +0000
-Message-ID: <514333.patch.fccd0e1afe8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] glib: disable sysprof on Windows
+Date: Tue, 28 Apr 2026 06:56:32 +0000
+Message-ID: <514333.patch.5a3c78f3014c@nixpkgs.nixlore.dev>
 In-Reply-To: <514333@nixpkgs.nixlore.dev>
 References: <514333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514333/commits/fccd0e1afe8c006788f8de1c3c5b1d7db9f705b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514333/commits/5a3c78f3014cfed39a81097bf42f3adf87051dbf
 X-GitHub-Login: kawadakk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is no longer required since glib v2.28.1.
-
-<https://gitlab.gnome.org/GNOME/glib/-/commit/41d34f497661df6f04f6cee9c752ab487629b9dd>
+libsysprof-capture does not build on Windows hosts in nixpkgs.
 ---
- pkgs/by-name/gl/glib/package.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/by-name/gl/glib/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
-index d504331900ce..bda47189cd2f 100644
+index bda47189cd2f..0bb1b8f3adbe 100644
 --- a/pkgs/by-name/gl/glib/package.nix
 +++ b/pkgs/by-name/gl/glib/package.nix
-@@ -9,7 +9,6 @@
-   pkg-config,
-   perl,
-   python3,
--  python3Packages,
-   libiconv,
-   zlib,
-   libffi,
-@@ -193,8 +192,6 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     perl
-     python3
--    python3Packages.packaging # mostly used to make meson happy
--    python3Packages.wrapPython # for patchPythonScript
-     gettext
-     libxslt
+@@ -160,7 +160,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     finalAttrs.setupHook
    ]
-@@ -295,11 +292,6 @@ stdenv.mkDerivation (finalAttrs: {
-     done
-   '';
+-  ++ lib.optionals (!stdenv.hostPlatform.isFreeBSD) [
++  ++ lib.optionals (!stdenv.hostPlatform.isFreeBSD && !stdenv.hostPlatform.isWindows) [
+     libsysprof-capture
+   ]
+   ++ [
+@@ -237,6 +237,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
+     "-Dxattr=false"
+     "-Dsysprof=disabled" # sysprof-capture does not build on FreeBSD
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isWindows [
++    "-Dsysprof=disabled" # sysprof-capture does not build on Windows
+   ];
  
--  preFixup = lib.optionalString (!stdenv.hostPlatform.isStatic) ''
--    buildPythonPath ${python3Packages.packaging}
--    patchPythonScript "$dev/share/glib-2.0/codegen/utils.py"
--  '';
--
-   # Move man pages to the same output as their binaries (needs to be
-   # done after preFixupHooks which moves man pages too - in
-   # _multioutDocs)
+   env = {
