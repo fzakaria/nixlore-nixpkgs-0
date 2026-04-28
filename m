@@ -1,15 +1,30 @@
-From: "JustinKnueppel" <JustinKnueppel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsi686Linux.openldap: test checks won't let it compile on x86_64
-Date: Tue, 28 Apr 2026 14:36:57 +0000
-Message-ID: <514113.c4336280713@nixpkgs.nixlore.dev>
-In-Reply-To: <514113@nixpkgs.nixlore.dev>
-References: <514113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gst_all_1.gst-*: 1.26.11 -> 1.28.4
+Date: Tue, 28 Apr 2026 15:06:06 +0000
+Message-ID: <514056.rc3155156357@nixpkgs.nixlore.dev>
+In-Reply-To: <514056.patch.8e7dcb86111d@nixpkgs.nixlore.dev>
+References: <514056@nixpkgs.nixlore.dev> <514056.patch.8e7dcb86111d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514113#issuecomment-4336280713
-X-GitHub-Login: JustinKnueppel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514056#discussion_r3155156357
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it make sense to add `test017-syncreplication-refresh` to the list of flaky tests [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/op/openldap/package.nix#L121)? I'm getting the same build error but I can't rebuild my system with a generic `doCheck = false` overrideAttrs as I run out of memory due to the large number of packages that depend on openldap
+> diff --git a/pkgs/by-name/or/orc/package.nix b/pkgs/by-name/or/orc/package.nix
+> @@ -4,10 +4,8 @@
+> [...]
+>    meson,
+>    ninja,
+> -  file,
+> -  docbook-xsl-nons,
+> -  gtk-doc ? null,
+> -  buildDevDoc ? gtk-doc != null,
+> +  hotdoc ? null,
+> +  buildDevDoc ? hotdoc != null,
+
+```suggestion
+  hotdoc,
+  buildDevDoc ? true,
+```
