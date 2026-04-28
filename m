@@ -1,15 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka-bin: 34.1.0 -> 34.2.1
-Date: Tue, 28 Apr 2026 15:28:42 +0000
-Message-ID: <495847.closed.1777390122@nixpkgs.nixlore.dev>
-In-Reply-To: <495847@nixpkgs.nixlore.dev>
-References: <495847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zfs: less footguns
+Date: Tue, 28 Apr 2026 20:53:38 +0000
+Message-ID: <495581.r4192318649@nixpkgs.nixlore.dev>
+In-Reply-To: <495581@nixpkgs.nixlore.dev>
+References: <495581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495847
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495581#pullrequestreview-4192318649
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>
