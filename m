@@ -1,41 +1,41 @@
 From: "Daniel Goertzen" <daniel.goertzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] aws-lc-fips-validated: init at 2.0.0
-Date: Tue, 28 Apr 2026 15:40:52 +0000
-Message-ID: <514445.patch.00eb0017816c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] aws-lc-fips-recommended: init at 3.3.0
+Date: Tue, 28 Apr 2026 15:40:53 +0000
+Message-ID: <514445.patch.a7f277d3dc77@nixpkgs.nixlore.dev>
 In-Reply-To: <514445@nixpkgs.nixlore.dev>
 References: <514445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514445/commits/00eb0017816c1448b7e06bfa7a364ccff966ff74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514445/commits/a7f277d3dc77f4788ae17eebc4905a848243327e
 X-GitHub-Login: goertzenator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NIST FIPS 140-3 validated build (cert #4759 dynamic, #4816 static).
-Build follows AWS-LC's NIST security policy: clangStdenv (the FIPS
-delocator expects clang), -DFIPS=1, vendored Go modules.
+Tracks the latest AWS-LC-FIPS release. Not yet NIST-validated but
+addresses CVEs in the validated track. Same NIST security policy
+build procedure as the validated variant.
 
-updateScript reads aws/aws-lc#3184's proposed FIPS_VERSIONS.json so
-auto-bumps stay within the AWS-LC-maintainer-curated validated set.
+updateScript filters git tags to AWS-LC-FIPS-* releases, ignoring
+mainline aws-lc tags (vX.Y.Z).
 
 Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
 ---
- .../aw/aws-lc-fips-validated/package.nix      | 125 ++++++++++++++++++
- 1 file changed, 125 insertions(+)
- create mode 100644 pkgs/by-name/aw/aws-lc-fips-validated/package.nix
+ .../aw/aws-lc-fips-recommended/package.nix    | 100 ++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 pkgs/by-name/aw/aws-lc-fips-recommended/package.nix
 
-diff --git a/pkgs/by-name/aw/aws-lc-fips-validated/package.nix b/pkgs/by-name/aw/aws-lc-fips-validated/package.nix
+diff --git a/pkgs/by-name/aw/aws-lc-fips-recommended/package.nix b/pkgs/by-name/aw/aws-lc-fips-recommended/package.nix
 new file mode 100644
-index 000000000000..479dd5538255
+index 000000000000..6563fcec5593
 --- /dev/null
-+++ b/pkgs/by-name/aw/aws-lc-fips-validated/package.nix
-@@ -0,0 +1,125 @@
-+# AWS-LC FIPS validated build
++++ b/pkgs/by-name/aw/aws-lc-fips-recommended/package.nix
+@@ -0,0 +1,100 @@
++# AWS-LC FIPS recommended build
 +#
-+# This packages tracks the latest AWS-LC-FIPS release that has a FIPS 140-3
-+# validation certificate. It is typically not the latest release and may have
-+# known bugs and CVEs.
++# This packages tracks the latest AWS-LC-FIPS release.  It is "recommended" in
++# the sense that it addresses known CVEs and bugs, but it may not have formal NIST
++# FIPS 140-3 validation.
 +#
 +# See AWS-LC FIPS module status at
 +# https://github.com/aws/aws-lc/blob/main/crypto/fipsmodule/FIPS.md
@@ -50,15 +50,12 @@ index 000000000000..479dd5538255
 +, gnumake
 +, go
 +, perl
-+, writeShellScript
-+, curl
-+, jq
-+, common-updater-scripts
++, nix-update-script
 +, useSharedLibraries ? !clangStdenv.hostPlatform.isStatic
 +}:
 +
 +let
-+  version = "2.0.0";
++  version = "3.3.0";
 +  tag = "AWS-LC-FIPS-${version}";
 +in
 +clangStdenv.mkDerivation {
@@ -68,7 +65,7 @@ index 000000000000..479dd5538255
 +  # Use fetchurl with zip so that hash correlates to hash from security policy documents.
 +  src = fetchurl {
 +    url = "https://github.com/aws/aws-lc/archive/refs/tags/${tag}.zip";
-+    hash = "sha256-YkHsLxOl+AIk7pzYWS7WapfUJkgQZv6qTvxvJOYLvJY=";
++    hash = "sha256-b5N1aHdQYa7O2Mm/8pXz10Xm+iI102cJ1PXrSFLLr7A=";
 +  };
 +
 +  sourceRoot = "aws-lc-${tag}";
@@ -86,13 +83,8 @@ index 000000000000..479dd5538255
 +  # Per NIST security policy:
 +  # Dynamic: cmake -DFIPS=1 -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=1 ..
 +  # Static:  cmake -DFIPS=1 ..
-+  #
-+  # CMAKE_POLICY_VERSION_MINIMUM works around AWS-LC-FIPS 2.0.0's
-+  # cmake_minimum_required(VERSION <3.5); CMake 4.x refuses such declarations
-+  # without this override.
 +  cmakeFlags = [
 +    "-DFIPS=1"
-+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 +  ] ++ lib.optionals useSharedLibraries [
 +    "-DCMAKE_BUILD_TYPE=Release"
 +    "-DBUILD_SHARED_LIBS=1"
@@ -108,47 +100,30 @@ index 000000000000..479dd5538255
 +  hardeningDisable = [ "fortify" ];
 +
 +  env = {
++    # No GOFLAGS - let Go use its default behavior (the vendor dir in 3.3.0 is incomplete)
 +    GOPROXY = "off";
-+    GOFLAGS = "-mod=vendor";
 +    GOCACHE = "/tmp/go-cache";
-+    # cast-function-type-mismatch: pre-existing, clang warning newer than upstream.
-+    # unterminated-string-initialization: clang 21+ flag, triggers on intentionally
-+    # non-null-terminated byte arrays (e.g. AES keys) in the FIPS self-check code.
-+    NIX_CFLAGS_COMPILE = toString [
-+      "-Wno-error=cast-function-type-mismatch"
-+      "-Wno-error=unterminated-string-initialization"
-+    ];
++    NIX_CFLAGS_COMPILE = "-Wno-error=cast-function-type-mismatch";
 +  };
 +
 +  passthru = {
 +    inherit useSharedLibraries;
-+    validated = true;
-+    # Picks the highest version listed under "validated" in
-+    # crypto/fipsmodule/FIPS_VERSIONS.json upstream. Presence in that list
-+    # is AWS-LC's signal that the release carries NIST validation, so
-+    # auto-bumps stay within the validated set by definition.
-+    #
-+    # For testing against an unmerged FIPS_VERSIONS.json, override the
-+    # source URL via FIPS_VERSIONS_URL, e.g.
-+    #   FIPS_VERSIONS_URL=file:///home/you/aws-lc/crypto/fipsmodule/FIPS_VERSIONS.json \
-+    #     nix-shell maintainers/scripts/update.nix --argstr package aws-lc-fips-validated
-+    updateScript = writeShellScript "update-aws-lc-fips-validated" ''
-+      set -euo pipefail
-+      url=''${FIPS_VERSIONS_URL:-https://raw.githubusercontent.com/aws/aws-lc/main/crypto/fipsmodule/FIPS_VERSIONS.json}
-+      json=$(${lib.getExe curl} -fsSL "$url")
-+      latest_tag=$(echo "$json" | ${lib.getExe jq} -r '.validated | keys[]' | sort -V | tail -1)
-+      if [ -z "$latest_tag" ]; then
-+        echo "no validated versions found in $url" >&2
-+        exit 1
-+      fi
-+      latest_version=''${latest_tag#AWS-LC-FIPS-}
-+      ${lib.getExe' common-updater-scripts "update-source-version"} \
-+        aws-lc-fips-validated "$latest_version"
-+    '';
++    validated = false;
++    # Filters git tags to FIPS releases only, ignoring mainline aws-lc tags (vX.Y.Z).
++    # `--url` is explicit because `src` uses fetchurl; without it nix-update
++    # may fail to locate the upstream repo for tag enumeration.
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--url"
++        "https://github.com/aws/aws-lc"
++        "--version-regex"
++        "AWS-LC-FIPS-(.*)"
++      ];
++    };
 +  };
 +
 +  meta = {
-+    description = "AWS-LC cryptographic library (FIPS validated)";
++    description = "AWS-LC cryptographic library (FIPS recommended)";
 +    homepage = "https://github.com/aws/aws-lc";
 +    license = [ lib.licenses.asl20 lib.licenses.isc ];
 +    maintainers = [ lib.maintainers.goertzenator ];
