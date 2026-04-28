@@ -1,15 +1,19 @@
-From: "lveneris" <lveneris@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] helium: init at 0.20.3
-Date: Mon, 27 Apr 2026 19:36:06 +0000
-Message-ID: <498572.c4329901579@nixpkgs.nixlore.dev>
-In-Reply-To: <498572@nixpkgs.nixlore.dev>
-References: <498572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_110{,-bin}: 1.10.10 -> 1.10.11
+Date: Tue, 28 Apr 2026 07:58:29 +0000
+Message-ID: <498871.r4186825692@nixpkgs.nixlore.dev>
+In-Reply-To: <498871@nixpkgs.nixlore.dev>
+References: <498871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#issuecomment-4329901579
-X-GitHub-Login: lveneris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498871#pullrequestreview-4186825692
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, @gian-reto. I am hoping if I can pull in the `helium-linux` patches, they will fix a lot of the branding related issues, but we'll see.
+Approved.
+
+Okay, sounds fine to me.
+
+Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>
