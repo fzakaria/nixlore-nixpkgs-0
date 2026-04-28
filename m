@@ -1,97 +1,74 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodi: properly capture kodi.packages to allow for kodi.packages overrides
-Date: Tue, 28 Apr 2026 09:01:36 +0000
-Message-ID: <514362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi: use passthru packages in withPackages
+Date: Tue, 28 Apr 2026 09:01:37 +0000
+Message-ID: <514362.patch.7d0201dfa6c2@nixpkgs.nixlore.dev>
+In-Reply-To: <514362@nixpkgs.nixlore.dev>
+References: <514362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514362/commits/7d0201dfa6c251d8e10adeb36ed750c5ec82cf6d
 X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The kodi buildEnv wrapper doesn't properly capture kodi's package set. This makes it difficult to add new packages or override existing ones.
+Previously kodi.withPackages constructed its own kodiPackages set
+instead of using the one exposed through kodi.passthru.packages,
+preventing the use of overridden kodi packages in kodi.withPackages.
 
-Before, trying to mark mediacccde as broken doesn't work and the output hash remains the same:
-```
-% nix-build -E "(import ./. { }).kodi.withPackages (ps: [ ps.mediacccde ])"
-/nix/store/6kbqxvqwizlg42kq8dy6psj5p2g24wlb-kodi-21.3-env
-% nix-build -E "(import ./. { overlays = [ (_: super: { kodi = super.kodi.overrideAttrs (oldAttrs: { passthru = oldAttrs.passthru // { packages = oldAttrs.passthru.packages // { mediacccde = oldAttrs.passthru.packages.mediacccde.overrideAttrs (oldAttrs': { meta = oldAttrs'.meta // { broken = true; }; }); }; }; }); }) ]; }).kodi.withPackages (ps: [ ps.mediacccde ])"
-/nix/store/6kbqxvqwizlg42kq8dy6psj5p2g24wlb-kodi-21.3-env
-%
-```
-After, without overlay, the output hash remains the same, but when overriding mediacccde as broken, the error appears as expected:
-```
-% nix-build -E "(import ./. { }).kodi.withPackages (ps: [ ps.mediacccde ])"
-/nix/store/6kbqxvqwizlg42kq8dy6psj5p2g24wlb-kodi-21.3-env
-% nix-build -E "(import ./. { overlays = [ (_: super: { kodi = super.kodi.overrideAttrs (oldAttrs: { passthru = oldAttrs.passthru // { packages = oldAttrs.passthru.packages // { mediacccde = oldAttrs.passthru.packages.mediacccde.overrideAttrs (oldAttrs': { meta = oldAttrs'.meta // { broken = true; }; }); }; }; }); }) ]; }).kodi.withPackages (ps: [ ps.mediacccde ])"
-error:
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
-
-       … while evaluating derivation 'kodi-21.3-env'
-         whose name attribute is located at /home/edi/src/nix/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:533:11
-
-       … while evaluating attribute 'chosenOutputs' of derivation 'kodi-21.3-env'
-         at /home/edi/src/nix/nixpkgs/pkgs/build-support/buildenv/default.nix:115:9:
-          114|
-          115|         chosenOutputs = map (drv: {
-             |         ^
-          116|           paths =
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: Refusing to evaluate package 'kodi-media.ccc.de-0.3.0+matrix.1' in /home/edi/src/nix/nixpkgs/pkgs/applications/video/kodi/addons/mediacccde/default.nix:34 because it has problems:
-       - broken: This package is broken.
-
-       See also https://nixos.org/manual/nixpkgs/unstable#sec-problems
-       To allow evaluation regardless, use:
-       - Nixpkgs import: import nixpkgs { config = <below code>; }
-       - NixOS: nixpkgs.config = <below code>;
-       - nix-* commands: Put below code in ~/.config/nixpkgs/config.nix
-
-         {
-           problems.handlers = {
-             "media.ccc.de".broken = "warn"; # or "ignore"
-           };
-         }
-%
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This change package overrides such that they are observed by both addon
+selection and wrapper path construction.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514362
-base-commit: f73fc4df3dc4009ea6ed60f9a71fa901befaa968
+ pkgs/applications/video/kodi/default.nix | 5 ++---
+ pkgs/applications/video/kodi/wrapper.nix | 5 +----
+ 2 files changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
+index 2c74fde9572e..3e2d07e0f941 100644
+--- a/pkgs/applications/video/kodi/default.nix
++++ b/pkgs/applications/video/kodi/default.nix
+@@ -6,16 +6,15 @@ unwrapped.overrideAttrs (oldAttrs: {
+   passthru =
+     let
+       finalKodi = oldAttrs.passthru.kodi;
+-      kodiPackages = callPackage ../../../top-level/kodi-packages.nix { kodi = finalKodi; };
+     in
+     oldAttrs.passthru
+     // {
+-      packages = kodiPackages;
++      packages = callPackage ../../../top-level/kodi-packages.nix { kodi = finalKodi; };
+       withPackages =
+         func:
+         callPackage ./wrapper.nix {
+           kodi = finalKodi;
+-          addons = kodiPackages.requiredKodiAddons (func kodiPackages);
++          addons = finalKodi.packages.requiredKodiAddons (func finalKodi.packages);
+         };
+     };
+ })
+diff --git a/pkgs/applications/video/kodi/wrapper.nix b/pkgs/applications/video/kodi/wrapper.nix
+index 84bfeb469d5c..0bbe5fba8cd1 100644
+--- a/pkgs/applications/video/kodi/wrapper.nix
++++ b/pkgs/applications/video/kodi/wrapper.nix
+@@ -4,12 +4,9 @@
+   buildEnv,
+   kodi,
+   addons,
+-  callPackage,
+ }:
+ 
+ let
+-  kodiPackages = callPackage ../../../top-level/kodi-packages.nix { inherit kodi; };
+-
+   # linux distros are supposed to provide pillow and pycryptodome
+   requiredPythonPath =
+     with kodi.pythonPackages;
+@@ -26,7 +23,7 @@ let
+       addonsWithPythonPath = lib.filter (addon: addon ? pythonPath) addons;
+     in
+     lib.concatMapStringsSep ":" (
+-      addon: "${addon}${kodiPackages.addonDir}/${addon.namespace}/${addon.pythonPath}"
++      addon: "${addon}${kodi.packages.addonDir}/${addon.namespace}/${addon.pythonPath}"
+     ) addonsWithPythonPath;
+ in
+ 
