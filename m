@@ -1,15 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Envoy Query Parameter header_mutation.cc params.add injection
-Date: Tue, 28 Apr 2026 08:42:04 +0000
-Message-ID: <513934.closed.1777365724@nixpkgs.nixlore.dev>
-In-Reply-To: <513934@nixpkgs.nixlore.dev>
-References: <513934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mullvad-vpn: {2025.14 -> 2026.1, add jackr, airone01 as maintainers, modernize}
+Date: Tue, 28 Apr 2026 08:44:36 +0000
+Message-ID: <513943.c4333693587@nixpkgs.nixlore.dev>
+In-Reply-To: <513943@nixpkgs.nixlore.dev>
+References: <513943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513934
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513943#issuecomment-4333693587
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513943`
+Commit: `6a719f58c9b360e530380a82b6daa98df48f8525`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mullvad-vpn
