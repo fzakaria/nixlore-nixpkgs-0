@@ -1,48 +1,33 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] stdenv/check-meta: various performance cleanups
-Date: Tue, 28 Apr 2026 18:10:51 +0000
-Message-ID: <514492@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] lib.meta.availableOn: move negation outside loop
+Date: Tue, 28 Apr 2026 18:10:52 +0000
+Message-ID: <514492.patch.32271580219a@nixpkgs.nixlore.dev>
+In-Reply-To: <514492@nixpkgs.nixlore.dev>
+References: <514492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514492/commits/32271580219a89a34906a12f6171df17053726dd
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My journey through key files continues! The profiler sent me to `assertValidity` and `checkValidity` by extension as performance-critical. Most of this boils down to performing checks in a different order - `config.checkMeta` is false by default, yet we were only checking whether it was false _after_ the record typecheck.  We can also avoid a lot of checks if a derivation doesn't set `meta` at all.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Also exit early without meta.badPlatforms. This is a very hot function
+thanks to its usage in stdenv check-meta.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514492
-base-commit: 89cf1fe7626cbc7f838bf6af68ef8cf60b00274c
+ lib/meta.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/meta.nix b/lib/meta.nix
+index 3341caf0e0fb..ba0870c1a94d 100644
+--- a/lib/meta.nix
++++ b/lib/meta.nix
+@@ -368,7 +368,7 @@ rec {
+   availableOn =
+     platform: pkg:
+     ((!pkg ? meta.platforms) || any (platformMatch platform) pkg.meta.platforms)
+-    && all (elem: !platformMatch platform elem) (pkg.meta.badPlatforms or [ ]);
++    && ((!pkg ? meta.badPlatforms) || !(any (platformMatch platform) pkg.meta.badPlatforms));
+ 
+   /**
+     Mapping of SPDX ID to the attributes in lib.licenses.
