@@ -1,36 +1,48 @@
-From: "Tyler Cook" <10459406+cilki@users.noreply.github.com>
+From: "nemeott" <nemeott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wip: bump attest hash
-Date: Tue, 28 Apr 2026 03:00:54 +0000
-Message-ID: <514299.patch.591a1ddaebb1@nixpkgs.nixlore.dev>
-In-Reply-To: <514299@nixpkgs.nixlore.dev>
-References: <514299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yaziPlugins.office: init at 0-unstable-2026-04-22
+Date: Tue, 28 Apr 2026 03:07:08 +0000
+Message-ID: <514300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514299/commits/591a1ddaebb19480bc2054899567d8d135752ab6
-X-GitHub-Login: cilki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514300
+X-GitHub-Login: nemeott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/attest/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Added `yaziPlugins.office`. Plugin to preview office documents using LibreOffice. [https://github.com/macydnah/office.yazi](https://github.com/macydnah/office.yazi).
 
-diff --git a/pkgs/by-name/at/attest/package.nix b/pkgs/by-name/at/attest/package.nix
-index 3e7bf0cfa088..bc74c69c2b31 100644
---- a/pkgs/by-name/at/attest/package.nix
-+++ b/pkgs/by-name/at/attest/package.nix
-@@ -13,10 +13,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
--    owner = "fossable";
-+    owner = "cilki";
-     repo = "attest";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-fc/kzBKuaTIZQd/RD3xWyZfpzP9eMER0FnBgouJVVZM=";
-+    tag = "3c12213f59cd13ff54fc415ba153c815e8bc1c17";
-+    hash = "sha256-c1ibpul1+gGjajqKfbN9ykBhfLCd2BPVcypzQLmSWoM=";
-   };
- 
-   cargoHash = "sha256-RN8L5HlYshgmfEqkHAfLAnHZVqWlQ4YDyQXfICg/Dtg=";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514300
+base-commit: b04c33e305b2400e6ad3d7c1aacd21bf21bc5856
