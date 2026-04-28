@@ -1,31 +1,36 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fh: fix changelog URL
-Date: Tue, 28 Apr 2026 04:17:15 +0000
-Message-ID: <514308.patch.b86d7d6e9b81@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fh: cleanup
+Date: Tue, 28 Apr 2026 04:17:16 +0000
+Message-ID: <514308.patch.eb1621da4625@nixpkgs.nixlore.dev>
 In-Reply-To: <514308@nixpkgs.nixlore.dev>
 References: <514308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514308/commits/b86d7d6e9b81bc966f6bf0268bf7219fa68443f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514308/commits/eb1621da462595305dbd7e2bfc847db9389b662c
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fh/fh/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/fh/fh/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/fh/fh/package.nix b/pkgs/by-name/fh/fh/package.nix
-index 8483bcf437fb..e95a31fd5e9a 100644
+index e95a31fd5e9a..87cd65c52d07 100644
 --- a/pkgs/by-name/fh/fh/package.nix
 +++ b/pkgs/by-name/fh/fh/package.nix
-@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   meta = {
-     description = "Official FlakeHub CLI";
-     homepage = "https://github.com/DeterminateSystems/fh";
--    changelog = "https://github.com/DeterminateSystems/fh/releases/tag/${finalAttrs.version}";
-+    changelog = "https://github.com/DeterminateSystems/fh/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ iamanaws ];
-     mainProgram = "fh";
+@@ -37,10 +37,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   };
+ 
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd fh \
+-      --bash <($out/bin/fh completion bash) \
+-      --fish <($out/bin/fh completion fish) \
+-      --zsh <($out/bin/fh completion zsh)
++    for shell in bash fish zsh; do
++      installShellCompletion --cmd fh --"$shell" <("$out/bin/fh" completion "$shell")
++    done
+   '';
+ 
+   __darwinAllowLocalNetworking = true;
