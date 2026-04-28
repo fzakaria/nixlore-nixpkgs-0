@@ -1,29 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] art: 1.26.3 -> 1.26.4
-Date: Tue, 28 Apr 2026 17:04:05 +0000
-Message-ID: <514177.c4337480781@nixpkgs.nixlore.dev>
-In-Reply-To: <514177@nixpkgs.nixlore.dev>
-References: <514177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.urllib3-future: 2.19.904 -> 2.19.913
+Date: Tue, 28 Apr 2026 17:07:53 +0000
+Message-ID: <514239.c4337523327@nixpkgs.nixlore.dev>
+In-Reply-To: <514239@nixpkgs.nixlore.dev>
+References: <514239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514177#issuecomment-4337480781
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514239#issuecomment-4337523327
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paperdigits wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: paperdigits is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: paperdigits is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 514239`
+Commit: `42c1c97f91062bc0d7e23144cff11c455d38c712`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 23 packages built:
+
+- calendar-cli
+- calendar-cli.dist
+- errands
+- gtg
+- open-web-calendar
+- open-web-calendar.dist
+- python313Packages.caldav
+- python313Packages.caldav.dist
+- python313Packages.niquests
+- python313Packages.niquests.dist
+- python313Packages.qh3
+- python313Packages.qh3.dist
+- python313Packages.urllib3-future
+- python313Packages.urllib3-future.dist
+- python314Packages.caldav
+- python314Packages.caldav.dist
+- python314Packages.niquests
+- python314Packages.niquests.dist
+- python314Packages.qh3
+- python314Packages.qh3.dist
+- python314Packages.urllib3-future
+- python314Packages.urllib3-future.dist
+- tests.home-assistant-components.caldav
