@@ -1,17 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove dritter
-Date: Tue, 28 Apr 2026 21:19:53 +0000
-Message-ID: <512182.r4192514546@nixpkgs.nixlore.dev>
-In-Reply-To: <512182@nixpkgs.nixlore.dev>
-References: <512182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jai: 0.2.026 -> 0.2.029
+Date: Tue, 28 Apr 2026 21:21:45 +0000
+Message-ID: <512122.c4339150143@nixpkgs.nixlore.dev>
+In-Reply-To: <512122@nixpkgs.nixlore.dev>
+References: <512122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512182#pullrequestreview-4192514546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512122#issuecomment-4339150143
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+trusing @samestep, as i dont have access to jai (sadly :<)
