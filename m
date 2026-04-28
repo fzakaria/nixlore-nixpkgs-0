@@ -1,13 +1,13 @@
-From: "efficacy38" <efficacy38@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] nixos/kopia: init module
-Date: Tue, 28 Apr 2026 15:25:12 +0000
-Message-ID: <494870.rc3155288727@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2026 17:14:05 +0000
+Message-ID: <494870.rc3155970785@nixpkgs.nixlore.dev>
 In-Reply-To: <494870.rc3114032282@nixpkgs.nixlore.dev>
 References: <494870@nixpkgs.nixlore.dev> <494870.rc3114032282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#discussion_r3155288727
-X-GitHub-Login: efficacy38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#discussion_r3155970785
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,20 +24,62 @@ Content-Transfer-Encoding: 8bit
 > +            ${lib.concatMapStringsSep "\n" (path: ''
 > +              ${kopiaExe} policy set ${lib.escapeShellArg path} ${policyArgs}
 
-Sounds good.
+IMO it'd be best to only have one way of how policies get set behind the scenes.
+I personally think `policy import` is nicer to use for this due to the reasons above
 
-So, if we want to implement this feature, we can set up our schema as follows.
+What we could do though, is something akin to what modules like caddy do, where you have an option to manually declare stuff, as well as higher level ones that get appended to the manual stuff.
 
+Also side-note, you can convert your current policies to nix code for reference like this:
+fish
+```fish
+nix-instantiate --eval --strict --expr \
+    "builtins.fromJSON (builtins.readFile $(kopia policy export | psub))" \
+    | alejandra -q
 ```
+bash
+```bash
+temp=$(mktemp)
+kopia policy export > $temp
+nix-instantiate --eval --strict --expr \
+    "builtins.fromJSON (builtins.readFile $temp)" \
+    | alejandra -q
+```
+
+So roughly:
+
+```nix
 services.kopia.some-cool-repo = {
     repository.s3 = { ...};
     passwordFile = {...};
-    paths = [...];
-    globalPolicy = {};          // means root policy for this repo or path(if we make null become unset, this must have a policy for this kopia repo)
-    policies = {
-        "some-subdir" = { retention = {...};};
+    
+    # "raw" passthrough to `policy import`
+    policies.entries = {
+        # (global) is the official syntax
+        "(global)" = { ... };
+        
+         # kopia allows these three patterns
+        "*@host" = { ... }; # for all on that host
+        "user@*" = { ... }; # for all with that user
+        "user@host" = { ... }; # for all paths with that host/user
+        
+        "user@host:some-dir" = { ... }; # regular snapshot policy
+    };
+    policies.declarative = false; # flag to set/unset --delete-other-policies for fully declarative management of policies. false by default to not break anything unexpectedly
+    
+    # high level interface
+    # this supersedes `paths = [ ... ];` as well
+    snapshots.my-snapshot = {
+        path = "/some-dir"; # have as parameter, several hosts may snapshot the same path but should be kept separate here
+        user = "foobar"; # defaults to root?
+        host = "my-host"; # defaults to config.networking.hostName
+        policy = { ... }; # sugar for policies.entries."foobar@host:some-dir", appends via `lib.recursiveUpdate`
+        
+        # keep in mind that a user may be configuring multiple machines with one config,
+        # so patterns like `timer.enable = config.networking.hostName == "that-one-machine";` would be expected
+        timer.enable = true; # whether to use a systemd service/timer
+        timer.options = { ... }; # options for the timer
     };
 };
 ```
 
-This structure is good for our current Nix implementation, and the next problem is how we structure the next path(import). Currently, I don't have a good mindset to handle the raw policy option definition. Should I split the 2 options into one for a structured policy and one for a JSON text policy at your aspect?
+What do you think?
