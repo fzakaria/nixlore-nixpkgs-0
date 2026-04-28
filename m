@@ -1,15 +1,28 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.googletrans: Remove changelog URL from googletrans metadata
-Date: Tue, 28 Apr 2026 20:38:34 +0000
-Message-ID: <514345.merged.1777408714@nixpkgs.nixlore.dev>
-In-Reply-To: <514345@nixpkgs.nixlore.dev>
-References: <514345@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.smtml:_0.25.0_=E2=86=92_0.26.0?=
+Date: Tue, 28 Apr 2026 20:39:02 +0000
+Message-ID: <514528.c4338881268@nixpkgs.nixlore.dev>
+In-Reply-To: <514528@nixpkgs.nixlore.dev>
+References: <514528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514345
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514528#issuecomment-4338881268
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72b4729a7a636eec4c938edeac447544d8fe6e68.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514528`
+Commit: `e57916398b98406d9e908e94a6ce39933ed74e0c`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- ocamlPackages.smtml (ocamlPackages_latest.smtml)
+- ocamlPackages.symex (ocamlPackages_latest.symex)
