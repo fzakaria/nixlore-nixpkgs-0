@@ -1,58 +1,67 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Fijxu" <Fijxu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python313Packages.celery
-Date: Tue, 28 Apr 2026 13:32:39 +0000
-Message-ID: <514421@nixpkgs.nixlore.dev>
+Subject: nixos/varnish: missing RLIMIT_MEMLOCK for Varnish VSM
+Date: Tue, 28 Apr 2026 13:33:31 +0000
+Message-ID: <514422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514421
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514422
+X-GitHub-Login: Fijxu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Unstable (26.05)
+- Stable (25.11)
+
+### Describe the bug
+
+Varnish cache outputs `Warning: mlock() of VSM failed` in the logs (journalctl)  since it requieres a bigger `RLIMIT_MEMLOCK` limit, NixOS default seems to be 8192 (from `ulimit -l` command), the recommended way to fix it is to use and set `LimitMEMLOCK = "infinity"` into it systemd service.
+
+https://vinyl-cache.org/docs/trunk/reference/vsm.html#warning-mlock-of-vsm-failed
 
 ### Steps to reproduce
 
-nix-build -A python313Packages.celery
+1. Enable varnish cache
+2. See warning in the logs
 
-### Can Hydra reproduce this build failure?
+### Expected behaviour
 
-Yes, Hydra can reproduce this build failure.
+There should be no warning
 
-### Link to Hydra build job
+### Screenshots
 
-https://hydra.nixos.org/build/327755410
+https://github.com/user-attachments/assets/2247d01f-f3af-43f2-ae16-2857b1d9be65
 
 ### Relevant log output
-
 ```console
-sqlite3.OperationalError: attempt to write a readonly database
-```
 
+```
 ### Additional context
 
 _No response_
 
 ### System metadata
 
-Not relevant in this case
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.18.21, NixOS, 25.11 (Xantusia), 25.11.20260410.54170c5`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.4`
+ - nixpkgs: `not found`
 
 ### Notify maintainers
 
-@fabaff
- 
+@ctheune @dpausp @frlan @leona-ya @osnyx
+
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-
 ### I assert that this issue is relevant for Nixpkgs
 
 - [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
 ### Is this issue important to you?
@@ -63,4 +72,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/514421
+GitHub: https://github.com/NixOS/nixpkgs/issues/514422
