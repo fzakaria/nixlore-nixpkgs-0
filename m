@@ -1,15 +1,25 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harmonia: 3.0.0 -> 3.1.0
-Date: Tue, 28 Apr 2026 07:26:35 +0000
-Message-ID: <514140.merged.1777361195@nixpkgs.nixlore.dev>
-In-Reply-To: <514140@nixpkgs.nixlore.dev>
-References: <514140@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: fix incorrect changelogs
+Date: Tue, 28 Apr 2026 07:28:55 +0000
+Message-ID: <514132.c4333200885@nixpkgs.nixlore.dev>
+In-Reply-To: <514132@nixpkgs.nixlore.dev>
+References: <514132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514140
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514132#issuecomment-4333200885
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48b5b88cd227ffb4c4e65d396402f5138437c0eb.
+@Sigmanificient , list correct type for changelog ?
+
+```
+git grep "changelog = \["
+pkgs/by-name/cr/cryptopp/package.nix:    changelog = [
+pkgs/by-name/fp/fplll/package.nix:    changelog = [
+pkgs/by-name/ki/kitty/package.nix:    changelog = [
+pkgs/by-name/li/libosmium/package.nix:    changelog = [
+pkgs/by-name/p1/p11-kit/package.nix:    changelog = [
+pkgs/by-name/pr/protozero/package.nix:    changelog = [
+```
