@@ -1,46 +1,88 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "Burfeind, Jan-Niklas" <jan-niklas.burfeind@sennheiser.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] pdudaemon: init at 1.1.1
-Date: Tue, 28 Apr 2026 09:00:21 +0000
-Message-ID: <514361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pdudaemon: init at 1.1.1
+Date: Tue, 28 Apr 2026 09:00:22 +0000
+Message-ID: <514361.patch.4a7536ac653c@nixpkgs.nixlore.dev>
+In-Reply-To: <514361@nixpkgs.nixlore.dev>
+References: <514361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514361/commits/4a7536ac653c900cd6b89148af07601f9ee6accf
 X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit e6aab575a608d139087b3971be1f6c4bc12c038a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514361
-base-commit: c0fbaa80c5f0671ed342fbaea291e61ef572f826
+ pkgs/by-name/pd/pdudaemon/package.nix | 62 +++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/pd/pdudaemon/package.nix
+
+diff --git a/pkgs/by-name/pd/pdudaemon/package.nix b/pkgs/by-name/pd/pdudaemon/package.nix
+new file mode 100644
+index 000000000000..cae702356595
+--- /dev/null
++++ b/pkgs/by-name/pd/pdudaemon/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++  nixosTests,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "pdudaemon";
++  version = "1.1.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pdudaemon";
++    repo = "pdudaemon";
++    tag = version;
++    hash = "sha256-YjM1RmsdRfNyxCzK+PmSH8n7ZJ3qeIskTPxu2+EaupQ=";
++  };
++
++  build-system = with python3Packages; [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = with python3Packages; [
++    aiohttp
++    requests
++    pexpect
++    systemd-python
++    paramiko
++    pyserial
++    hidapi
++    pysnmp
++    pyasn1
++    pyusb
++    pymodbus
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    pytest-asyncio
++    pytest-mock
++    pytestCheckHook
++  ];
++
++  __structuredAttrs = true;
++
++  passthru.tests = {
++    inherit (nixosTests) pdudaemon;
++  };
++
++  meta = {
++    changelog = "https://github.com/pdudaemon/pdudaemon/releases/tag/${src.tag}";
++    description = "Python Daemon for controlling/sequentially executing commands to PDUs (Power Distribution Units)";
++    homepage = "https://github.com/pdudaemon/pdudaemon";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [
++      aiyion
++      emantor
++    ];
++    mainProgram = "pdudaemon";
++  };
++}
