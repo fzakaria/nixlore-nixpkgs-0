@@ -1,133 +1,54 @@
-From: =?utf-8?q?Th=C3=A9o_Bori?= <theobori@disroot.org>
+From: "TheRealGLH" <TheRealGLH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phylophlan: cleanup the nix declaration
-Date: Tue, 28 Apr 2026 19:55:35 +0000
-Message-ID: <514529.patch.3ec130156ecc@nixpkgs.nixlore.dev>
-In-Reply-To: <514529@nixpkgs.nixlore.dev>
-References: <514529@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yet-another-monochrome-icon-set: init at 1.3.7
+Date: Tue, 28 Apr 2026 19:55:40 +0000
+Message-ID: <514530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514529/commits/3ec130156ecc251cc64a77bf050b184fbc38bedd
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514530
+X-GitHub-Login: TheRealGLH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phylophlan/package.nix | 97 +++++++++++++-------------
- 1 file changed, 50 insertions(+), 47 deletions(-)
+A basic icon theme package intended for KDE Plasma:
 
-diff --git a/pkgs/by-name/ph/phylophlan/package.nix b/pkgs/by-name/ph/phylophlan/package.nix
-index 78b307e46972..729c93d9fcbf 100644
---- a/pkgs/by-name/ph/phylophlan/package.nix
-+++ b/pkgs/by-name/ph/phylophlan/package.nix
-@@ -8,60 +8,63 @@
-   diamond,
-   python3Packages,
- }:
--let
--  finalAttrs = {
--    pname = "phylophlan";
--    version = "3.2.1";
--    pyproject = true;
- 
--    src = fetchFromGitHub {
--      owner = "biobakery";
--      repo = "phylophlan";
--      tag = finalAttrs.version;
--      hash = "sha256-rPTEdu0W3LD27tDIWCOQ3K+RJuj97I9aEeYFdM77jOs=";
--    };
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "phylophlan";
-+  version = "3.2.1";
-+  pyproject = true;
- 
--    build-system = with python3Packages; [ setuptools ];
-+  src = fetchFromGitHub {
-+    owner = "biobakery";
-+    repo = "phylophlan";
-+    tag = finalAttrs.version;
-+    hash = "sha256-rPTEdu0W3LD27tDIWCOQ3K+RJuj97I9aEeYFdM77jOs=";
-+  };
-+
-+  build-system = with python3Packages; [ setuptools ];
- 
--    # It has no tests
--    doCheck = false;
-+  # It has no tests
-+  doCheck = false;
- 
--    dependencies = with python3Packages; [
--      biopython
--      dendropy
--      matplotlib
--      numpy
--      pandas
--      seaborn
--      distutils
--      requests
--      scipy
--      tqdm
--    ];
-+  dependencies = with python3Packages; [
-+    biopython
-+    dendropy
-+    matplotlib
-+    numpy
-+    pandas
-+    seaborn
-+    distutils
-+    requests
-+    scipy
-+    tqdm
-+  ];
- 
-+  preFixup = ''
-     # Minimum needed external tools
-     # See https://github.com/biobakery/phylophlan/wiki#dependencies
--    propagatedBuildInputs = [
--      raxml
--      mafft
--      trimal
--      blast
--      diamond
--    ];
-+    makeWrapperArgs+=(--prefix PATH : ${
-+      lib.makeBinPath [
-+        raxml
-+        mafft
-+        trimal
-+        blast
-+        diamond
-+      ]
-+    }
-+    )
-+  '';
- 
--    postInstall = ''
--      # Not revelant in this context
--      rm -f $out/bin/phylophlan_write_default_configs.sh
--    '';
-+  postInstall = ''
-+    # Not revelant in this context
-+    rm -f $out/bin/phylophlan_write_default_configs.sh
-+  '';
- 
--    meta = {
--      homepage = "https://github.com/biobakery/phylophlan";
--      description = "Precise phylogenetic analysis of microbial isolates and genomes from metagenomes";
--      changelog = "https://github.com/biobakery/phylophlan/releases";
--      license = lib.licenses.mit;
--      maintainers = with lib.maintainers; [ theobori ];
--      mainProgram = "phylophlan";
--    };
-+  meta = {
-+    homepage = "https://github.com/biobakery/phylophlan";
-+    description = "Precise phylogenetic analysis of microbial isolates and genomes from metagenomes";
-+    changelog = "https://github.com/biobakery/phylophlan/releases";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ theobori ];
-+    mainProgram = "phylophlan";
-   };
--in
--python3Packages.buildPythonApplication finalAttrs
-+})
+https://store.kde.org/p/2303161
+
+I want to add that this is my first attempt at packaging something for Nix, though I've used this package directly in my personal setup already and it seems to work fine there.
+
+If there's anything that would need to be changed or improved, I'd be happy to do so.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514530
+base-commit: ee972c2b0026ed3ab442d1bd9fbb6189e5b6f3ad
