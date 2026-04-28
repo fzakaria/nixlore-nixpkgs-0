@@ -1,15 +1,15 @@
 From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libhighscore: 0-unstable-2026-01-30 -> 0-unstable-2026-04-01
-Date: Tue, 28 Apr 2026 15:38:16 +0000
-Message-ID: <508989.c4336797590@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2026 15:38:25 +0000
+Message-ID: <508989.c4336798659@nixpkgs.nixlore.dev>
 In-Reply-To: <508989@nixpkgs.nixlore.dev>
 References: <508989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508989#issuecomment-4336797590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508989#issuecomment-4336798659
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested
+@NixOS/nixpkgs-merge-bot merge
