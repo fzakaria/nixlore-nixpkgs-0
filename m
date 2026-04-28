@@ -1,71 +1,29 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: 9.10 -> 9.11
-Date: Tue, 28 Apr 2026 11:12:35 +0000
-Message-ID: <512586.c4334692202@nixpkgs.nixlore.dev>
-In-Reply-To: <512586@nixpkgs.nixlore.dev>
-References: <512586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] firefly-iii-data-importer: 2.2.2 -> 2.2.3
+Date: Tue, 28 Apr 2026 11:15:30 +0000
+Message-ID: <512661.c4334710040@nixpkgs.nixlore.dev>
+In-Reply-To: <512661@nixpkgs.nixlore.dev>
+References: <512661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512586#issuecomment-4334692202
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512661#issuecomment-4334710040
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@savyajha wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: savyajha is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: savyajha is a maintainer of all touched packages on the release-25.11 branch.
 
-Command: `nixpkgs-review pr 512586 --checkout commit --package coreutils --package coreutils-prefixed.passthru.binlore --package coreutils-full.passthru.binlore --package coreutils-prefixed --package coreutils-full --package coreutils.passthru.binlore`
-Commit: `afa2ed4af838f8eed9c60c1b30f527333f4a1bad`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- coreutils
-- coreutils-full
-- coreutils-full.debug (coreutils-full.debug.debug, coreutils-full.debug.info)
-- coreutils-full.info (coreutils-full.info.debug, coreutils-full.info.info)
-- coreutils-full.passthru.binlore.out
-- coreutils-prefixed
-- coreutils-prefixed.debug (coreutils-prefixed.debug.debug, coreutils-prefixed.debug.info)
-- coreutils-prefixed.info (coreutils-prefixed.info.debug, coreutils-prefixed.info.info)
-- coreutils-prefixed.passthru.binlore.out
-- coreutils.debug (coreutils.debug.debug, coreutils.debug.info)
-- coreutils.info (coreutils.info.debug, coreutils.info.info)
-- coreutils.passthru.binlore.out
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- coreutils
-- coreutils-full
-- coreutils-full.debug (coreutils-full.debug.debug, coreutils-full.debug.info)
-- coreutils-full.info (coreutils-full.info.debug, coreutils-full.info.info)
-- coreutils-full.passthru.binlore.out
-- coreutils-prefixed
-- coreutils-prefixed.debug (coreutils-prefixed.debug.debug, coreutils-prefixed.debug.info)
-- coreutils-prefixed.info (coreutils-prefixed.info.debug, coreutils-prefixed.info.info)
-- coreutils-prefixed.passthru.binlore.out
-- coreutils.debug (coreutils.debug.debug, coreutils.debug.info)
-- coreutils.info (coreutils.info.debug, coreutils.info.info)
-- coreutils.passthru.binlore.out
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- coreutils
-- coreutils-full
-- coreutils-full.info (coreutils-full.info.info)
-- coreutils-full.passthru.binlore.out
-- coreutils-prefixed
-- coreutils-prefixed.info (coreutils-prefixed.info.info)
-- coreutils-prefixed.passthru.binlore.out
-- coreutils.info (coreutils.info.info)
-- coreutils.passthru.binlore.out
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
