@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gguf: 8799 -> 8951
-Date: Tue, 28 Apr 2026 00:19:51 +0000
-Message-ID: <514194.c4331419096@nixpkgs.nixlore.dev>
-In-Reply-To: <514194@nixpkgs.nixlore.dev>
-References: <514194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.groq: 1.1.2 -> 1.2.0
+Date: Tue, 28 Apr 2026 00:20:00 +0000
+Message-ID: <514203.c4331419706@nixpkgs.nixlore.dev>
+In-Reply-To: <514203@nixpkgs.nixlore.dev>
+References: <514203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514194#issuecomment-4331419096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514203#issuecomment-4331419706
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,50 +16,50 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 514194`
-Commit: `21b664f3e5291d94a9b311f9f64775192eb07e2c`
+Command: `nixpkgs-review pr 514203`
+Commit: `da674fcca14ec05d370ba85e98e1dc2ce2c24049`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 6 packages failed to build:
+  :x: 24 packages failed to build:
 
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- vllm (python313Packages.vllm)
-- vllm.dist (python313Packages.vllm.dist)
+- lacus
+- lacus.dist
+- markitdown-mcp
+- markitdown-mcp.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.markitdown
+- python313Packages.markitdown.dist
+- python313Packages.pypasser
+- python313Packages.pypasser.dist
+- python313Packages.speechrecognition
+- python313Packages.speechrecognition.dist
+- python313Packages.tami4edgeapi
+- python313Packages.tami4edgeapi.dist
+- python314Packages.lacuscore
+- python314Packages.lacuscore.dist
+- python314Packages.markitdown
+- python314Packages.markitdown.dist
+- python314Packages.pypasser
+- python314Packages.pypasser.dist
+- python314Packages.speechrecognition
+- python314Packages.speechrecognition.dist
+- python314Packages.tami4edgeapi
+- python314Packages.tami4edgeapi.dist
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 12 packages built:
 
-- python313Packages.gguf
-- python313Packages.gguf.dist
-- python314Packages.gguf
-- python314Packages.gguf.dist
-
----
-
-Error logs: `x86_64-linux`
-
-vllm
-<pre>    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/nix/store/2d3zqjxf1vgry5mci1sv5iicnhnrf882-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/dist.py&quot;, line 1107, in run_command
-    super().run_command(command)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/nix/store/2d3zqjxf1vgry5mci1sv5iicnhnrf882-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
-    cmd_obj.run()
-    ~~~~~~~~~~~^^
-  File &quot;&lt;string&gt;&quot;, line 370, in run
-  File &quot;/nix/store/2d3zqjxf1vgry5mci1sv5iicnhnrf882-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/command/build_ext.py&quot;, line 97, in run
-    _build_ext.run(self)
-    ~~~~~~~~~~~~~~^^^^^^
-  File &quot;/nix/store/2d3zqjxf1vgry5mci1sv5iicnhnrf882-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/command/build_ext.py&quot;, line 368, in run
-    self.build_extensions()
-    ~~~~~~~~~~~~~~~~~~~~~^^
-  File &quot;&lt;string&gt;&quot;, line 339, in build_extensions
-  File &quot;/nix/store/0r6k8xa2kgqyp3r4v2w7yrb80ma2iawm-python3-3.13.12/lib/python3.13/subprocess.py&quot;, line 419, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command &#x27;[&#x27;cmake&#x27;, &#x27;--build&#x27;, &#x27;.&#x27;, &#x27;-j=8&#x27;, &#x27;--target=_C&#x27;]&#x27; returned non-zero exit status 1.
-
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+- python313Packages.groq
+- python313Packages.groq.dist
+- python313Packages.langchain-groq
+- python313Packages.langchain-groq.dist
+- python313Packages.llm-groq
+- python313Packages.llm-groq.dist
+- python314Packages.groq
+- python314Packages.groq.dist
+- python314Packages.langchain-groq
+- python314Packages.langchain-groq.dist
+- python314Packages.llm-groq
+- python314Packages.llm-groq.dist
