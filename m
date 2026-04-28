@@ -1,15 +1,15 @@
-From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Libarchive: libarchive: arbitrary code execution via integer overflow in iso9660 image processing
-Date: Mon, 27 Apr 2026 14:39:49 +0000
-Message-ID: <505329.c4327874378@nixpkgs.nixlore.dev>
-In-Reply-To: <505329@nixpkgs.nixlore.dev>
-References: <505329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rancher: fix multi node test
+Date: Tue, 28 Apr 2026 08:56:08 +0000
+Message-ID: <505225.merged.1777366568@nixpkgs.nixlore.dev>
+In-Reply-To: <505225@nixpkgs.nixlore.dev>
+References: <505225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505329#issuecomment-4327874378
-X-GitHub-Login: samueldr-at-cyberus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505225
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue could be closed, referenced PR is merged. Though [not yet in the release channels](https://nixpk.gs/pr-tracker.html?pr=509946).
+Merged into master as 106498f973a6db52bb6ffdb139a97dd9980455cd.
