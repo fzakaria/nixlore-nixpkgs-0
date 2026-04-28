@@ -1,40 +1,69 @@
-From: "twoneis" <git@chpu.eu>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osmium: fix missing dependencies libnotify for notifications libpulseaudio for device names
-Date: Tue, 28 Apr 2026 16:59:36 +0000
-Message-ID: <514471.patch.c32cfc9d2f13@nixpkgs.nixlore.dev>
-In-Reply-To: <514471@nixpkgs.nixlore.dev>
-References: <514471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nawk: 20251225 -> 20260426; add nix-update-script
+Date: Tue, 28 Apr 2026 16:59:43 +0000
+Message-ID: <514469.c4337431953@nixpkgs.nixlore.dev>
+In-Reply-To: <514469@nixpkgs.nixlore.dev>
+References: <514469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514471/commits/c32cfc9d2f13cb702aa750e078448e5463e5fc58
-X-GitHub-Login: twoneis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514469#issuecomment-4337431953
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osmium/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/os/osmium/package.nix b/pkgs/by-name/os/osmium/package.nix
-index 717ce1d49f33..7eb3de6fd611 100644
---- a/pkgs/by-name/os/osmium/package.nix
-+++ b/pkgs/by-name/os/osmium/package.nix
-@@ -22,6 +22,8 @@
-   nss,
-   nspr,
-   gtk3,
-+  libnotify,
-+  libpulseaudio,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -55,6 +57,8 @@ stdenv.mkDerivation rec {
-     nss
-     nspr
-     gtk3
-+    libnotify
-+    libpulseaudio
-   ];
- 
-   installPhase = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 514469`
+Commit: [`c2a6fda55675b4b7bccc9523add5d273376657e6`](https://github.com/NixOS/nixpkgs/commit/c2a6fda55675b4b7bccc9523add5d273376657e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2a6fda55675b4b7bccc9523add5d273376657e6..pull/514469/head))
+Merge: [`3f4ebda8b2521ed5e60364f429761257cf82e49c`](https://github.com/NixOS/nixpkgs/commit/3f4ebda8b2521ed5e60364f429761257cf82e49c)
+
+Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/25066148267
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- noweb
+- noweb.tex
+
+  :white_check_mark: 2 packages built:
+
+- nawk
+- nawk.man
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- noweb
+- noweb.tex
+
+  :white_check_mark: 2 packages built:
+
+- nawk
+- nawk.man
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- nawk
+- nawk.man
+- noweb
+- noweb.tex
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- nawk
+- nawk.man
+- noweb
+- noweb.tex
