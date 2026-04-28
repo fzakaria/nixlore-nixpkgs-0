@@ -1,70 +1,59 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.executorch: fix cuda build
-Date: Tue, 28 Apr 2026 13:22:07 +0000
-Message-ID: <514420.patch.0e6724e0535d@nixpkgs.nixlore.dev>
-In-Reply-To: <514420@nixpkgs.nixlore.dev>
-References: <514420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] badrobot,ryubing: fix changelog, shisho: drop
+Date: Tue, 28 Apr 2026 13:29:00 +0000
+Message-ID: <514414.c4335669590@nixpkgs.nixlore.dev>
+In-Reply-To: <514414@nixpkgs.nixlore.dev>
+References: <514414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514420/commits/0e6724e0535d2330c3a30261c7076bf6eabd0d54
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514414#issuecomment-4335669590
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/executorch/default.nix     | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/executorch/default.nix b/pkgs/development/python-modules/executorch/default.nix
-index c8e393dc4166..02604cfe8f10 100644
---- a/pkgs/development/python-modules/executorch/default.nix
-+++ b/pkgs/development/python-modules/executorch/default.nix
-@@ -7,6 +7,8 @@
- 
-   # nativeBuildInputs
-   gitMinimal,
-+  # cuda-only:
-+  autoPatchelfHook,
- 
-   # build-system
-   certifi,
-@@ -46,8 +48,11 @@
-   transformers,
-   writableTmpDirAsHomeHook,
-   yaspin,
-+
-+  cudaSupport ? torch.cudaSupport,
-+  cudaPackages,
- }:
--buildPythonPackage (finalAttrs: {
-+buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   pname = "executorch";
-   version = "1.2.0";
-   pyproject = true;
-@@ -107,6 +112,9 @@ buildPythonPackage (finalAttrs: {
-     #  Some binaries contain forbidden references to /build/. Check the error above!
-     CMAKE_ARGS = lib.concatStringsSep " " [
-       (lib.cmakeBool "CMAKE_SKIP_BUILD_RPATH" true)
-+
-+      # For some cmake-tier reason, cmakeBool does not work here
-+      (lib.cmakeFeature "EXECUTORCH_BUILD_CUDA" (if cudaSupport then "ON" else "OFF"))
-     ];
-   };
- 
-@@ -122,6 +130,15 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     gitMinimal
-+  ]
-+  ++ lib.optionals cudaSupport [
-+    autoPatchelfHook
-+    cudaPackages.cuda_nvcc
-+  ];
-+
-+  buildInputs = lib.optionals cudaSupport [
-+    cudaPackages.cuda_cudart
-+    cudaPackages.cuda_nvrtc
-   ];
- 
-   pythonRemoveDeps = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 514414`
+Commit: [`d00e5c41bfa77e877b70a0954f26ad22080ef673`](https://github.com/NixOS/nixpkgs/commit/d00e5c41bfa77e877b70a0954f26ad22080ef673) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d00e5c41bfa77e877b70a0954f26ad22080ef673..pull/514414/head))
+Merge: [`2caac107d1a45591fd91089e5e2bb511cc9018eb`](https://github.com/NixOS/nixpkgs/commit/2caac107d1a45591fd91089e5e2bb511cc9018eb)
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/25055393550
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
