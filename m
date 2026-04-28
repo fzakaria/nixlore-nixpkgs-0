@@ -1,15 +1,19 @@
-From: "norude" <norude@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.create_ap: require needed devices in service
-Date: Tue, 28 Apr 2026 09:22:54 +0000
-Message-ID: <504491.closed.1777368174@nixpkgs.nixlore.dev>
-In-Reply-To: <504491@nixpkgs.nixlore.dev>
-References: <504491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: genericize shell init for bat-extras packages
+Date: Tue, 28 Apr 2026 14:12:05 +0000
+Message-ID: <504544.r4189553317@nixpkgs.nixlore.dev>
+In-Reply-To: <504544@nixpkgs.nixlore.dev>
+References: <504544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504491
-X-GitHub-Login: norude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504544#pullrequestreview-4189553317
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+I can confirm bat still works.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
