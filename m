@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextflow: fix NXF_OPTS wrapper to expand $USER at runtime
-Date: Tue, 28 Apr 2026 14:16:46 +0000
-Message-ID: <496139.merged.1777385806@nixpkgs.nixlore.dev>
-In-Reply-To: <496139@nixpkgs.nixlore.dev>
-References: <496139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faiss: 1.13.2 -> 1.14.0
+Date: Tue, 28 Apr 2026 15:29:48 +0000
+Message-ID: <496152.c4336731497@nixpkgs.nixlore.dev>
+In-Reply-To: <496152@nixpkgs.nixlore.dev>
+References: <496152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496139
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496152#issuecomment-4336731497
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be9a5f22255f362d9e0c15605b9fc7bae76d10c4.
+Done in #497001.
