@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] phpunit: 12.4.3 -> 12.5.8
-Date: Tue, 28 Apr 2026 09:42:35 +0000
-Message-ID: <511940.merged.1777369355@nixpkgs.nixlore.dev>
-In-Reply-To: <511940@nixpkgs.nixlore.dev>
-References: <511940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nono: 0.35.0 -> 0.43.1
+Date: Tue, 28 Apr 2026 11:44:48 +0000
+Message-ID: <511814.c4334903723@nixpkgs.nixlore.dev>
+In-Reply-To: <511814@nixpkgs.nixlore.dev>
+References: <511814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511940
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511814#issuecomment-4334903723
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 1156d7b7e52fe046ec67811c5eee2064bdf919d6.
+@06kellyjac the 0.43 just got released! Can you update it? :)
