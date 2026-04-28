@@ -1,26 +1,26 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roswell: 24.10.115 -> 26.02.116
-Date: Tue, 28 Apr 2026 19:44:36 +0000
-Message-ID: <512574.rc3156752535@nixpkgs.nixlore.dev>
-In-Reply-To: <512574.rc3156685267@nixpkgs.nixlore.dev>
-References: <512574@nixpkgs.nixlore.dev> <512574.rc3156685267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envoy: fix deps fetch by pinning go and providing hashes
+Date: Tue, 28 Apr 2026 20:03:57 +0000
+Message-ID: <512623.c4338654585@nixpkgs.nixlore.dev>
+In-Reply-To: <512623@nixpkgs.nixlore.dev>
+References: <512623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512574#discussion_r3156752535
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512623#issuecomment-4338654585
+X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/roswell/package.nix b/pkgs/by-name/ro/roswell/package.nix
-> @@ -25,6 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
->      # it can be consistently overwritten. Using the command line
->      # argument in the wrapper did not work.
->      ./0001-get-image-from-environment.patch
-> +    (fetchpatch {
-> +      name = "fix-declaration-definition-in-cmd-run";
-> +      url = "https://github.com/roswell/roswell/commit/bae37247f1aa2e87298f1f6fa872086cf3d58763.patch";
-> +      hash = "sha256-+aLFgOLeStI3ZAhJ2jFxkCkcIMFxBZAe7DcYeXFHjKc=";
-> +    })
+> @djacu thanks for taking interest in the issue!
+> 
+> I quite like the idea of this fix!
+> 
+> A few things I'd suggest improving:
+> - Revert the unrelated 4→8 space re-indentation across `postPatch`. Right now the diff is artificially bloated and harder to review than it should be.
+> - Mention in the PR description that you need help with the `aarch64-linux` hash.
+> - Move the injection from inline `substituteInPlace` to a tracked `.patch` file for readability.
+> 
+> I hope to have a bit more time for a thorough review later this week.
 
-Bumping fixes it. I don't know why I didn't notice that first.
+Will do! I'll try to get to it tonight
