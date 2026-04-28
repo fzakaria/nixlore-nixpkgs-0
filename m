@@ -1,29 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ueransim: backport `gcc-15` fix
-Date: Tue, 28 Apr 2026 15:28:22 +0000
-Message-ID: <514438.c4336720935@nixpkgs.nixlore.dev>
-In-Reply-To: <514438@nixpkgs.nixlore.dev>
-References: <514438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: Fix changelog URL
+Date: Tue, 28 Apr 2026 15:30:44 +0000
+Message-ID: <514335.rc3155323317@nixpkgs.nixlore.dev>
+In-Reply-To: <514335.rc3155187839@nixpkgs.nixlore.dev>
+References: <514335@nixpkgs.nixlore.dev> <514335.rc3155187839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514438#issuecomment-4336720935
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514335#discussion_r3155323317
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@theobori wants to merge this PR.
+> diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+> @@ -130,9 +130,7 @@ buildNpmPackage (finalAttrs: {
+>    meta = {
+>      description = "P2P note-taking tool";
+>      homepage = "https://anytype.io/";
+> -    changelog = "https://community.anytype.io/t/anytype-desktop-${
+> -      builtins.replaceStrings [ "." ] [ "-" ] (lib.versions.majorMinor finalAttrs.version)
+> -    }-0-released";
+> +    changelog = "https://github.com/anyproto/anytype-ts/releases/tag/v${finalAttrs.version}";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: theobori is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: theobori is a maintainer of all touched packages on the release-25.11 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Done.
