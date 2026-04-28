@@ -1,24 +1,47 @@
-From: "ejiektpobehuk" <ejiektpobehuk@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy: fix deps fetch by pinning go and providing hashes
-Date: Tue, 28 Apr 2026 19:18:27 +0000
-Message-ID: <512623.c4338354724@nixpkgs.nixlore.dev>
-In-Reply-To: <512623@nixpkgs.nixlore.dev>
-References: <512623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl-impersonate: 1.5.2 -> 1.5.5
+Date: Tue, 28 Apr 2026 19:26:48 +0000
+Message-ID: <512647.c4338408815@nixpkgs.nixlore.dev>
+In-Reply-To: <512647@nixpkgs.nixlore.dev>
+References: <512647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512623#issuecomment-4338354724
-X-GitHub-Login: ejiektpobehuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512647#issuecomment-4338408815
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@djacu thanks for taking interest in the issue!
+## `nixpkgs-review` result
 
-I quite like the idea of this fix!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-A few things I'd suggest improving:
-- Revert the unrelated 4→8 space re-indentation across `postPatch`. Right now the diff is artificially bloated and harder to review than it should be.
-- Mention in the PR description that you need help with the `aarch64-linux` hash.
-- Move the injection from inline `substituteInPlace` to a tracked `.patch` file for readability.
+Command: `nixpkgs-review pr 512647 -p curl-impersonate`
+Commit: [`ba988917f6bc4587217f1d6b8781847fb9b38815`](https://github.com/NixOS/nixpkgs/commit/ba988917f6bc4587217f1d6b8781847fb9b38815) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba988917f6bc4587217f1d6b8781847fb9b38815..pull/512647/head))
+Merge: [`076281c6f1a1b7286f134df4eb7b996daeea89f7`](https://github.com/NixOS/nixpkgs/commit/076281c6f1a1b7286f134df4eb7b996daeea89f7)
 
-I hope to have a bit more time for a thorough review later this week.
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25072747160
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- curl-impersonate
+- curl-impersonate.dev (curl-impersonate.dev.dev)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- curl-impersonate
+- curl-impersonate.dev (curl-impersonate.dev.dev)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- curl-impersonate
+- curl-impersonate.dev (curl-impersonate.dev.dev)
