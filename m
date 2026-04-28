@@ -1,21 +1,15 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teapot: fix build
-Date: Tue, 28 Apr 2026 14:42:50 +0000
-Message-ID: <513461.r4189828751@nixpkgs.nixlore.dev>
-In-Reply-To: <513461@nixpkgs.nixlore.dev>
-References: <513461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gdal: 3.12.3 -> 3.12.4
+Date: Tue, 28 Apr 2026 16:40:33 +0000
+Message-ID: <513255.closed.1777394433@nixpkgs.nixlore.dev>
+In-Reply-To: <513255@nixpkgs.nixlore.dev>
+References: <513255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513461#pullrequestreview-4189828751
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513255
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-```
-NIX_CFLAGS_COMPILE = "-I${libtirpc.dev}/include/tirpc";
-NIX_LDFLAGS = "-ltirpc"
-```
-wouldn't  this be better here? calling `toString` on  a array seems kinda unnecessary here.
+Closed without merging.
