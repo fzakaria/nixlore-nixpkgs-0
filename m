@@ -1,16 +1,15 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apfel-ai: init at 1.0.1
-Date: Tue, 28 Apr 2026 22:13:31 +0000
-Message-ID: <510089.c4339463374@nixpkgs.nixlore.dev>
-In-Reply-To: <510089@nixpkgs.nixlore.dev>
-References: <510089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fastmcp: 3.2.3 -> 3.2.4
+Date: Tue, 28 Apr 2026 22:30:21 +0000
+Message-ID: <510339.c4339543724@nixpkgs.nixlore.dev>
+In-Reply-To: <510339@nixpkgs.nixlore.dev>
+References: <510339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510089#issuecomment-4339463374
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510339#issuecomment-4339543724
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! I packaged the project in #508084 
-I didn't notice there was a PR already available on nixpkgs, sorry about that! You can include yourself in the maintainers list there if you want!
+This breaks the build of `mcp-nixos`
