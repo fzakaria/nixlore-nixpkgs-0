@@ -1,25 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide changelogs fixes
-Date: Tue, 28 Apr 2026 16:18:36 +0000
-Message-ID: <514355.rc3155646581@nixpkgs.nixlore.dev>
-In-Reply-To: <514355.rc3155083488@nixpkgs.nixlore.dev>
-References: <514355@nixpkgs.nixlore.dev> <514355.rc3155083488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surfer: 0.6.0 -> 0.7.0
+Date: Tue, 28 Apr 2026 16:19:11 +0000
+Message-ID: <514270.r4190608240@nixpkgs.nixlore.dev>
+In-Reply-To: <514270@nixpkgs.nixlore.dev>
+References: <514270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514355#discussion_r3155646581
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514270#pullrequestreview-4190608240
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/castget/package.nix b/pkgs/by-name/ca/castget/package.nix
-> @@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
->        primarily intended for automatic, unattended downloading of podcasts.
->      '';
->      homepage = "https://castget.johndal.com/";
-> -    changelog = "https://github.com/mlj/castget/blob/${finalAttrs.version}/CHANGES.md";
-> +    changelog = "https://github.com/mlj/castget/blob/master/CHANGES.md";
+Approved.
 
-> maybe?
+LGTM
 
-Good idea :), thanks.
+Reviewed-by: hakan-demirli <hakan-demirli@users.noreply.github.com>
