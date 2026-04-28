@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] goose-cli: 1.28.0 -> 1.47.0; goose-desktop: init at 1.47.0
-Date: Tue, 28 Apr 2026 23:14:02 +0000
-Message-ID: <511735.rc3157762443@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2026 23:14:21 +0000
+Message-ID: <511735.rc3157763341@nixpkgs.nixlore.dev>
 In-Reply-To: <511735@nixpkgs.nixlore.dev>
 References: <511735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735#discussion_r3157762443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735#discussion_r3157763341
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/go/goose-cli/update/update.sh b/pkgs/by-name/go/goose-cli/update/update.sh
 > @@ -0,0 +1,322 @@
 > [...]
-> +PY
-> +}
+> +  local output
+> +  local raw_hash
 > +
-> +get_v8_version() {
-> +  curl -fsSL \
-> +    -H 'User-Agent: nixpkgs goose-cli updater' \
-> +    "https://raw.githubusercontent.com/$owner/$repo/v$1/Cargo.lock" \
-> +  | python3 -c "
+> +  expr="$(cat <<EOF
+> +let
+> +  pkgs = import ${nixpkgs_root} {};
+> +in
+> +pkgs."goose-cli".cargoDeps.overrideAttrs (_: { hash = "${fake_hash}"; })
 
-see above
+I would recommend to use nix-update to make updating those hashes easier.
