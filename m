@@ -1,129 +1,48 @@
-From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
+From: "Compile-Time" <Compile-Time@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] compilers/gcc: check condition before running overrideAttrs
-Date: Tue, 28 Apr 2026 18:16:29 +0000
-Message-ID: <514494.patch.8c25d39aa136@nixpkgs.nixlore.dev>
-In-Reply-To: <514494@nixpkgs.nixlore.dev>
-References: <514494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tuxbox: fix meta.changelog link
+Date: Tue, 28 Apr 2026 18:18:01 +0000
+Message-ID: <514495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514494/commits/8c25d39aa1366ca6977e229ae591e5839c4d74e9
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514495
+X-GitHub-Login: Compile-Time
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/gcc/common/checksum.nix         | 12 ++---
- .../compilers/gcc/common/libgcc.nix           | 50 +++++++++----------
- 2 files changed, 30 insertions(+), 32 deletions(-)
+This PR fixes the changelog link in the meta section as noticed by #514132.
 
-diff --git a/pkgs/development/compilers/gcc/common/checksum.nix b/pkgs/development/compilers/gcc/common/checksum.nix
-index a283d281c9ed..bc04b246c0c9 100644
---- a/pkgs/development/compilers/gcc/common/checksum.nix
-+++ b/pkgs/development/compilers/gcc/common/checksum.nix
-@@ -19,10 +19,11 @@ let
- in
- (
-   pkg:
--  pkg.overrideAttrs (
--    previousAttrs:
--    lib.optionalAttrs enableChecksum {
--      outputs = previousAttrs.outputs ++ lib.optionals enableChecksum [ "checksum" ];
-+  if !enableChecksum then
-+    pkg
-+  else
-+    pkg.overrideAttrs (previousAttrs: {
-+      outputs = previousAttrs.outputs ++ [ "checksum" ];
-       # This is a separate phase because gcc assembles its phase scripts
-       # in bash instead of nix (we should fix that).
-       preFixupPhases = (previousAttrs.preFixupPhases or [ ]) ++ [ "postInstallSaveChecksumPhase" ];
-@@ -49,6 +50,5 @@ in
-         make -C gcc cc1-checksum.o cc1plus-checksum.o
-         install -Dt $checksum/checksums/ gcc/cc*-checksum.o
-       '';
--    }
--  )
-+    })
- )
-diff --git a/pkgs/development/compilers/gcc/common/libgcc.nix b/pkgs/development/compilers/gcc/common/libgcc.nix
-index c9f6a7793344..51f41ea33fa4 100644
---- a/pkgs/development/compilers/gcc/common/libgcc.nix
-+++ b/pkgs/development/compilers/gcc/common/libgcc.nix
-@@ -22,22 +22,20 @@ lib.pipe drv
- 
-       (
-         pkg:
--        pkg.overrideAttrs (
--          previousAttrs:
--          lib.optionalAttrs
--            (
--              (!lib.systems.equals targetPlatform hostPlatform)
--              && (enableShared || targetPlatform.isMinGW)
--              && withoutTargetLibc
--            )
--            {
--              makeFlags = [
--                "all-gcc"
--                "all-target-libgcc"
--              ];
--              installTargets = "install-gcc install-target-libgcc";
--            }
--        )
-+        if
-+          (!lib.systems.equals targetPlatform hostPlatform)
-+          && (enableShared || targetPlatform.isMinGW)
-+          && withoutTargetLibc
-+        then
-+          pkg.overrideAttrs (previousAttrs: {
-+            makeFlags = [
-+              "all-gcc"
-+              "all-target-libgcc"
-+            ];
-+            installTargets = "install-gcc install-target-libgcc";
-+          })
-+        else
-+          pkg
-       )
- 
-     ]
-@@ -70,21 +68,20 @@ lib.pipe drv
- 
-         (
-           pkg:
--          pkg.overrideAttrs (
--            previousAttrs:
--            lib.optionalAttrs useLibgccFromTargetLibc {
-+          if useLibgccFromTargetLibc then
-+            pkg.overrideAttrs (previousAttrs: {
-               passthru = (previousAttrs.passthru or { }) // {
-                 inherit (libcCross) libgcc;
-               };
--            }
--          )
-+            })
-+          else
-+            pkg
-         )
- 
-         (
-           pkg:
--          pkg.overrideAttrs (
--            previousAttrs:
--            lib.optionalAttrs ((!langC) || langJit || enableLibGccOutput) {
-+          if ((!langC) || langJit || enableLibGccOutput) then
-+            pkg.overrideAttrs (previousAttrs: {
-               outputs = previousAttrs.outputs ++ lib.optionals enableLibGccOutput [ "libgcc" ];
-               # This is a separate phase because gcc assembles its phase scripts
-               # in bash instead of nix (we should fix that).
-@@ -172,8 +169,9 @@ lib.pipe drv
-                     patchelf --set-rpath "" $libgcc/lib/libgcc_s.so.${libgcc_s-version-major}
-                   ''
-                 );
--            }
--          )
-+            })
-+          else
-+            pkg
-         )
-       ]
-     )
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514495
+base-commit: 9b481b0ed62325ec0921e059a676e3ef9096d3c7
