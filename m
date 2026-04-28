@@ -1,39 +1,56 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "thomasjm" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kata-runtime: 3.21.0 -> 3.29.0
-Date: Tue, 28 Apr 2026 08:01:25 +0000
-Message-ID: <514346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kata-runtime: 3.21.0 -> 3.29.0
+Date: Tue, 28 Apr 2026 08:01:26 +0000
+Message-ID: <514346.patch.18c37ddbd4a0@nixpkgs.nixlore.dev>
+In-Reply-To: <514346@nixpkgs.nixlore.dev>
+References: <514346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514346/commits/18c37ddbd4a096c1521d650bf539a7afe4f4b457
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should close #420414 by picking up the upstream fix https://github.com/kata-containers/kata-containers/pull/12754, which landed in 3.29.0. See https://github.com/kata-containers/kata-containers/releases/tag/3.29.0.
-
-CC @dinvlad @HeroBrine1st
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514346
-base-commit: d5a81777eaf58f0503cc8e52c65631c5f834588c
+ pkgs/by-name/ka/kata-runtime/kata-images.nix | 4 ++--
+ pkgs/by-name/ka/kata-runtime/package.nix     | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ka/kata-runtime/kata-images.nix b/pkgs/by-name/ka/kata-runtime/kata-images.nix
+index d4eb2f22817b..8ed01e19354b 100644
+--- a/pkgs/by-name/ka/kata-runtime/kata-images.nix
++++ b/pkgs/by-name/ka/kata-runtime/kata-images.nix
+@@ -17,8 +17,8 @@ let
+ 
+   imageHash =
+     {
+-      "x86_64-linux" = "sha256-roS2pGO00ORN+xxNU3/uqJG9RzhVqf8gCkt8EJJbY/g=";
+-      "aarch64-linux" = "sha256-AuK5a2Qtd176B91+vSsEFwuWICpe8wcGTbXoE7B8b20=";
++      "x86_64-linux" = "sha256-sHPFf5DKsLjCiCG6PSjCEFcEtzESOxsVD162Ui/nCRc=";
++      "aarch64-linux" = "sha256-43P2MIMfE6+kB4/Ehe0NHmZhcd0/5Tnzj9vml5NxNWk=";
+     }
+     ."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
+index b04e9d100868..d80fa2e383a3 100644
+--- a/pkgs/by-name/ka/kata-runtime/package.nix
++++ b/pkgs/by-name/ka/kata-runtime/package.nix
+@@ -11,7 +11,7 @@
+ }:
+ 
+ let
+-  version = "3.21.0";
++  version = "3.29.0";
+ 
+   kata-images = callPackage ./kata-images.nix { inherit version; };
+ 
+@@ -34,7 +34,7 @@ buildGoModule rec {
+     owner = "kata-containers";
+     repo = "kata-containers";
+     rev = version;
+-    hash = "sha256-gOPabvimKzP7U1/BRzjKPDKE0MHnhKI4j0WZPM6ZTSA=";
++    hash = "sha256-AjGqKJVrcfHLY0NosBWFOgKC3eiU9hsFXQsU+LM8XME=";
+   };
+ 
+   sourceRoot = "${src.name}/src/runtime";
