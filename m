@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clever-tools: 4.8.0 -> 4.9.0
-Date: Tue, 28 Apr 2026 15:35:55 +0000
-Message-ID: <514410.merged.1777390555@nixpkgs.nixlore.dev>
-In-Reply-To: <514410@nixpkgs.nixlore.dev>
-References: <514410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ueransim: 3.2.6 -> 3.2.8
+Date: Tue, 28 Apr 2026 15:36:01 +0000
+Message-ID: <514442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514442
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a154bc518d0e3058ef2f6cce81e88c2efbe7be95.
+Bot-based backport to `release-25.11`, triggered by a label in #511834.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514442
+base-commit: ed8b5698e1b9738cafca970263068fb433697c10
