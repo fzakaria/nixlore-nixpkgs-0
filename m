@@ -1,15 +1,15 @@
-From: "7591yj" <7591yj@users.noreply.github.com>
+From: "erialsan" <erialsan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nautilus:_49.4_=E2=86=92_50.0?=
-Date: Tue, 28 Apr 2026 04:15:15 +0000
-Message-ID: <501267.closed.1777349715@nixpkgs.nixlore.dev>
-In-Reply-To: <501267@nixpkgs.nixlore.dev>
-References: <501267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] gnome: 49.4 -> 50.0
+Date: Tue, 28 Apr 2026 14:23:11 +0000
+Message-ID: <501286.c4336112340@nixpkgs.nixlore.dev>
+In-Reply-To: <501286@nixpkgs.nixlore.dev>
+References: <501286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501267
-X-GitHub-Login: 7591yj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286#issuecomment-4336112340
+X-GitHub-Login: erialsan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It's almost time. Just a little bit more.
