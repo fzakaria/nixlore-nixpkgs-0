@@ -1,16 +1,15 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] pdudaemon: init at 1.1.1
-Date: Tue, 28 Apr 2026 12:05:04 +0000
-Message-ID: <514361.c4335037462@nixpkgs.nixlore.dev>
-In-Reply-To: <514361@nixpkgs.nixlore.dev>
-References: <514361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: 2.33.2 -> 2.34.0
+Date: Tue, 28 Apr 2026 12:06:09 +0000
+Message-ID: <514260.merged.1777377969@nixpkgs.nixlore.dev>
+In-Reply-To: <514260@nixpkgs.nixlore.dev>
+References: <514260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514361#issuecomment-4335037462
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514260
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@viraptor or @thunze, would you mind reviewing this backport?
-You already went through the code before in the original PR (#499230).
+Merged into master as a8fd02c160fe68da2759fa355f9f09257c300a70.
