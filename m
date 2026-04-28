@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.32 -> 0.0.33
-Date: Tue, 28 Apr 2026 12:47:13 +0000
-Message-ID: <514386.merged.1777380433@nixpkgs.nixlore.dev>
-In-Reply-To: <514386@nixpkgs.nixlore.dev>
-References: <514386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "lib/strings.concatLines: call concatStringsSep directly"
+Date: Tue, 28 Apr 2026 12:48:14 +0000
+Message-ID: <514350.c4335367476@nixpkgs.nixlore.dev>
+In-Reply-To: <514350@nixpkgs.nixlore.dev>
+References: <514350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514386
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514350#issuecomment-4335367476
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 76fdba025c65d23c857b39e550564c06e727bf9a.
+I think we could've avoided a revert by just checking if the input list is `[]`. It would probably still be more performant than the original version, since it leaves us bounded by the speed of concatStringsSep alone, and we don't have to run a function call on every input.
