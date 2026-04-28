@@ -1,19 +1,24 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "ejiektpobehuk" <ejiektpobehuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ibm-plex: use installFonts hook
-Date: Tue, 28 Apr 2026 18:56:48 +0000
-Message-ID: <512780.c4338210377@nixpkgs.nixlore.dev>
-In-Reply-To: <512780@nixpkgs.nixlore.dev>
-References: <512780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envoy: fix deps fetch by pinning go and providing hashes
+Date: Tue, 28 Apr 2026 19:18:27 +0000
+Message-ID: <512623.c4338354724@nixpkgs.nixlore.dev>
+In-Reply-To: <512623@nixpkgs.nixlore.dev>
+References: <512623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512780#issuecomment-4338210377
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512623#issuecomment-4338354724
+X-GitHub-Login: ejiektpobehuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This PR seems to have removed IBM Plex Sans JP fonts from the package
+@djacu thanks for taking interest in the issue!
 
-🤔 Perhaps not all hinted, unhinted & split files have colliding names? cc @ners 
+I quite like the idea of this fix!
 
-> explicitly removes hinted, unhinted, and split files, as they have colliding names. installFonts helpfully errors out when colliding names are detected.
+A few things I'd suggest improving:
+- Revert the unrelated 4→8 space re-indentation across `postPatch`. Right now the diff is artificially bloated and harder to review than it should be.
+- Mention in the PR description that you need help with the `aarch64-linux` hash.
+- Move the injection from inline `substituteInPlace` to a tracked `.patch` file for readability.
+
+I hope to have a bit more time for a thorough review later this week.
