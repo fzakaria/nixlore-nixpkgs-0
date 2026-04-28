@@ -1,15 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] collabora-desktop: init at 25.04.9.2-2
-Date: Tue, 28 Apr 2026 07:33:15 +0000
-Message-ID: <485564.c4333225270@nixpkgs.nixlore.dev>
-In-Reply-To: <485564@nixpkgs.nixlore.dev>
-References: <485564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jetbrains.jdk: 21.0.9-1163.86 -> 25.0.2-b329.72
+Date: Tue, 28 Apr 2026 08:01:28 +0000
+Message-ID: <485812.r4186847375@nixpkgs.nixlore.dev>
+In-Reply-To: <485812@nixpkgs.nixlore.dev>
+References: <485812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485564#issuecomment-4333225270
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485812#pullrequestreview-4186847375
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@imincik the `paperwork` build was flaky. I tried for a while to investigate why it was failing but ran nixpkgs-review overnight on makemake and it suceeded with no changes.
+Approved.
+
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
