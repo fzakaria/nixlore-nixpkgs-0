@@ -1,31 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kurogeek" <kurogeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tcia-utils: 3.2.1 -> 3.3.4
-Date: Tue, 28 Apr 2026 10:34:44 +0000
-Message-ID: <514381.patch.9e1c3747b596@nixpkgs.nixlore.dev>
-In-Reply-To: <514381@nixpkgs.nixlore.dev>
-References: <514381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django-ical: fix changelog URL
+Date: Tue, 28 Apr 2026 10:35:20 +0000
+Message-ID: <514382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514381/commits/9e1c3747b596c96fe1052f844cc51eb04712df86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514382
+X-GitHub-Login: kurogeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tcia-utils/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/tcia-utils/default.nix b/pkgs/development/python-modules/tcia-utils/default.nix
-index 71ee5c7821de..4bb74fad1e97 100644
---- a/pkgs/development/python-modules/tcia-utils/default.nix
-+++ b/pkgs/development/python-modules/tcia-utils/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tcia-utils";
--  version = "3.2.1";
-+  version = "3.3.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+#514132
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514382
+base-commit: f212acc1b79756168660a74ba278ceda59d5e1ac
