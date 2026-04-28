@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intelLlvmStdenv: init alias to intel-llvm.stdenv
-Date: Tue, 28 Apr 2026 14:19:15 +0000
-Message-ID: <514091.merged.1777385955@nixpkgs.nixlore.dev>
-In-Reply-To: <514091@nixpkgs.nixlore.dev>
-References: <514091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/sources: remove absolute path literals
+Date: Tue, 28 Apr 2026 14:21:54 +0000
+Message-ID: <514226.r4189631955@nixpkgs.nixlore.dev>
+In-Reply-To: <514226@nixpkgs.nixlore.dev>
+References: <514226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514091
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514226#pullrequestreview-4189631955
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b30982233a268c47ac5a0eeeca02f623b45030e8.
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
