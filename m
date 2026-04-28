@@ -1,17 +1,24 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newlisp: change upstream to Debian
-Date: Tue, 28 Apr 2026 06:34:02 +0000
-Message-ID: <514276.c4332912633@nixpkgs.nixlore.dev>
-In-Reply-To: <514276@nixpkgs.nixlore.dev>
-References: <514276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] brave: 1.89.137 -> 1.89.143
+Date: Tue, 28 Apr 2026 06:35:24 +0000
+Message-ID: <514328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514276#issuecomment-4332912633
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514328
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we perhaps just delete the commented code?
+Bot-based backport to `release-25.11`, triggered by a label in #513267.
 
-OK. People can dig out the contexts with Git, after all.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514328
+base-commit: f6c5a4707879244789968f6c5d016aa0aa997355
