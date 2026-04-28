@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "CouldBeMathijs" <CouldBeMathijs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tree-sitter-zeek: 0.2.11 -> 0.2.12
-Date: Mon, 27 Apr 2026 21:34:08 +0000
-Message-ID: <506036.merged.1777325648@nixpkgs.nixlore.dev>
-In-Reply-To: <506036@nixpkgs.nixlore.dev>
-References: <506036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kwin-script-geometry-change: init at 1.5.0
+Date: Tue, 28 Apr 2026 07:46:17 +0000
+Message-ID: <505637.c4333299119@nixpkgs.nixlore.dev>
+In-Reply-To: <505637@nixpkgs.nixlore.dev>
+References: <505637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506036
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505637#issuecomment-4333299119
+X-GitHub-Login: CouldBeMathijs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88135acf19afa30a61af43e96ffe05acf912d33a.
+How likely is this to get merged before the cut-off for 26.05?
