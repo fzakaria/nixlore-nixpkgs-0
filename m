@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tennysontbardwell" <tennysontbardwell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imapgoose: 0.5.0 -> 0.5.2
-Date: Tue, 28 Apr 2026 16:20:26 +0000
-Message-ID: <510453.c4337134903@nixpkgs.nixlore.dev>
-In-Reply-To: <510453@nixpkgs.nixlore.dev>
-References: <510453@nixpkgs.nixlore.dev>
+Subject: Re: mpv/ffmpeg: `mpv` fails in checkInstall due to signature issue, fixed by `ffmpeg` overlay
+Date: Tue, 28 Apr 2026 21:40:19 +0000
+Message-ID: <510121.c4339287358@nixpkgs.nixlore.dev>
+In-Reply-To: <510121@nixpkgs.nixlore.dev>
+References: <510121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510453#issuecomment-4337134903
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510121#issuecomment-4339287358
+X-GitHub-Login: tennysontbardwell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobberb wants to merge this PR.
+pinging `ffmpeg` maintainers (since the original bug report was ambiguous):
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: bobberb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: bobberb is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+@Atemu @jopejoe1 @emilazy This bug appears to be in `ffmpeg` on MacOS.
