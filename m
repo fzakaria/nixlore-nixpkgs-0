@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] goose-cli: 1.28.0 -> 1.47.0; goose-desktop: init at 1.47.0
-Date: Tue, 28 Apr 2026 23:19:05 +0000
-Message-ID: <511735.rc3157778258@nixpkgs.nixlore.dev>
-In-Reply-To: <511735@nixpkgs.nixlore.dev>
-References: <511735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylance-cli: 0.7.4 -> 0.8.0
+Date: Tue, 28 Apr 2026 23:25:35 +0000
+Message-ID: <511878.merged.1777418735@nixpkgs.nixlore.dev>
+In-Reply-To: <511878@nixpkgs.nixlore.dev>
+References: <511878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735#discussion_r3157778258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511878
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
-
-This electron commit should be done separately or only fixed in goose.
+Merged into master as 8e2ace78f6bfb2c8335ad127a4c2192567756dc0.
