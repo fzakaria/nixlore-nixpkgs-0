@@ -1,131 +1,29 @@
-From: "claymorwan" <claymorwan@fembois.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wl_shimeji: init at 0-unstable-2026-04-28
-Date: Tue, 28 Apr 2026 14:30:35 +0000
-Message-ID: <514432.patch.b24fbb896454@nixpkgs.nixlore.dev>
-In-Reply-To: <514432@nixpkgs.nixlore.dev>
-References: <514432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fairywren: 0-unstable-2026-04-17 -> 0-unstable-2026-04-27
+Date: Tue, 28 Apr 2026 14:31:48 +0000
+Message-ID: <514388.c4336224050@nixpkgs.nixlore.dev>
+In-Reply-To: <514388@nixpkgs.nixlore.dev>
+References: <514388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514432/commits/b24fbb89645453bcf079b19b02b4a282d0af1137
-X-GitHub-Login: claymorwan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514388#issuecomment-4336224050
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../wl/wl_shimeji-unwrapped/package.nix       | 57 +++++++++++++++++++
- pkgs/by-name/wl/wl_shimeji/package.nix        | 41 +++++++++++++
- 2 files changed, 98 insertions(+)
- create mode 100644 pkgs/by-name/wl/wl_shimeji-unwrapped/package.nix
- create mode 100644 pkgs/by-name/wl/wl_shimeji/package.nix
+@iamanaws wants to merge this PR.
 
-diff --git a/pkgs/by-name/wl/wl_shimeji-unwrapped/package.nix b/pkgs/by-name/wl/wl_shimeji-unwrapped/package.nix
-new file mode 100644
-index 000000000000..d97e9e21c125
---- /dev/null
-+++ b/pkgs/by-name/wl/wl_shimeji-unwrapped/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  wayland,
-+  wayland-protocols,
-+  wayland-scanner,
-+  libarchive,
-+  uthash,
-+  python3,
-+  python3Packages,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "wl_shimeji-unwrapped";
-+  version = "0-unstable-2026-04-28";
-+
-+  src = fetchFromGitHub {
-+    owner = "CluelessCatBurger";
-+    repo = "wl_shimeji";
-+    rev = "8ae15cf7e56325b08708e1b8d851baef679962d1";
-+    hash = "sha256-UBZXeuZJKGqbEK8Xwjs/Sk6JRktjBu4u6w5NGLjhuCs=";
-+    leaveDotGit = true;
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    wayland
-+    wayland-protocols
-+    wayland-scanner
-+    libarchive
-+    uthash
-+    python3
-+  ];
-+
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+  ];
-+
-+  preBuild = ''
-+    substituteInPlace ./Makefile \
-+    --replace-fail "\$(shell which python3)" "${lib.getExe' python3 "python3"}"
-+  '';
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-+  meta = {
-+    description = "Shimeji reimplementation for Wayland in C.";
-+    homepage = "https://github.com/CluelessCatBurger/wl_shimeji";
-+    mainProgram = "shimejictl";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ claymorwan ];
-+  };
-+})
-diff --git a/pkgs/by-name/wl/wl_shimeji/package.nix b/pkgs/by-name/wl/wl_shimeji/package.nix
-new file mode 100644
-index 000000000000..22aa4274bb9d
---- /dev/null
-+++ b/pkgs/by-name/wl/wl_shimeji/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  symlinkJoin,
-+  wl_shimeji-unwrapped,
-+  python3,
-+  python3Packages,
-+}:
-+
-+let
-+  unwrapped = wl_shimeji-unwrapped;
-+in
-+symlinkJoin {
-+  pname = "wl_shimeji";
-+  inherit (unwrapped) version;
-+
-+  paths = [
-+    unwrapped
-+  ];
-+
-+  nativeBuildInputs = [
-+    python3Packages.wrapPython
-+  ];
-+
-+  pythonInputs = with python3Packages; [
-+    pillow
-+  ];
-+
-+  postBuild = ''
-+    buildPythonPath "$pythonInputs"
-+
-+    wrapProgram $out/bin/shimejictl \
-+      --prefix PATH : $program_PATH \
-+      --set PYTHONHOME ${python3} \
-+      --set PYTHONPATH $program_PYTHONPATH
-+  '';
-+
-+  meta = unwrapped.meta // {
-+    hydraPlatforms = [ ];
-+    priority = (unwrapped.meta.priority or lib.meta.defaultPriority) - 1;
-+  };
-+}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
