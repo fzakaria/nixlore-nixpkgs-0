@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.command-not-found: init
-Date: Tue, 28 Apr 2026 22:51:48 +0000
-Message-ID: <512785.rc3157679893@nixpkgs.nixlore.dev>
-In-Reply-To: <512785@nixpkgs.nixlore.dev>
-References: <512785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komga: 1.24.3 -> 1.24.4
+Date: Tue, 28 Apr 2026 22:59:34 +0000
+Message-ID: <512979.c4339690900@nixpkgs.nixlore.dev>
+In-Reply-To: <512979@nixpkgs.nixlore.dev>
+References: <512979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512785#discussion_r3157679893
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512979#issuecomment-4339690900
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
-> @@ -56,37 +56,53 @@ in
-> [...]
-> +          - Minimal profile uses mkDefault (priority 1000).
-> +
-> +          We want this option to take precedence over command-not-found's option default (<1500),
-> +          and minimal profile to take precedence over this (>1000).
-> +        */
-> +        enable = lib.mkOverride 1100 (builtins.pathExists cfg.dbPath);
->          dbPath = pkgs.path + "/programs.sqlite";
-> +        package = commandNotFound;
+## `nixpkgs-review` result
 
-```suggestion
-```
-Just move it to the default of the option.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512979 --package komga.passthru.tests`
+Commit: `bcf962d30af7df675731cf691f37df57dc7049d1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- komga.passthru.tests.komga
