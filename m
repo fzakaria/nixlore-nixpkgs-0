@@ -1,32 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fasmg: l4gs -> l5p0
-Date: Tue, 28 Apr 2026 05:02:39 +0000
-Message-ID: <514313.c4332477183@nixpkgs.nixlore.dev>
-In-Reply-To: <514313@nixpkgs.nixlore.dev>
-References: <514313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lucky-commit: fix Darwin aarch64 cargo deps patch path
+Date: Tue, 28 Apr 2026 05:04:23 +0000
+Message-ID: <514314.c4332483075@nixpkgs.nixlore.dev>
+In-Reply-To: <514314@nixpkgs.nixlore.dev>
+References: <514314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514313#issuecomment-4332477183
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514314#issuecomment-4332483075
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iamanaws wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Command: `nixpkgs-review pr 514314`
+Commit: [`ab5718dacfcf85fb1911a6f7a1396486c7db5ccb`](https://github.com/NixOS/nixpkgs/commit/ab5718dacfcf85fb1911a6f7a1396486c7db5ccb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab5718dacfcf85fb1911a6f7a1396486c7db5ccb..pull/514314/head))
+Merge: [`75f3045c3fd742c8e48dc8271f79355a2137cd18`](https://github.com/NixOS/nixpkgs/commit/75f3045c3fd742c8e48dc8271f79355a2137cd18)
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/25034766798
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lucky-commit
