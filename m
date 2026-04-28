@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.sysdiglabs_sysdig: 3.7.1 -> 3.7.2
-Date: Tue, 28 Apr 2026 23:09:39 +0000
-Message-ID: <514580.merged.1777417779@nixpkgs.nixlore.dev>
-In-Reply-To: <514580@nixpkgs.nixlore.dev>
-References: <514580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pygls: fix changelog url + use finalAttrs
+Date: Tue, 28 Apr 2026 23:09:53 +0000
+Message-ID: <514571.r4193095610@nixpkgs.nixlore.dev>
+In-Reply-To: <514571@nixpkgs.nixlore.dev>
+References: <514571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514580
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514571#pullrequestreview-4193095610
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 190791c10b706e685cd9b9521e3f6a90f8b4b13d.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
