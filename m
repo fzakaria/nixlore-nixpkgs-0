@@ -1,15 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp-bin: update changelog url
-Date: Tue, 28 Apr 2026 15:07:51 +0000
-Message-ID: <514342.merged.1777388871@nixpkgs.nixlore.dev>
-In-Reply-To: <514342@nixpkgs.nixlore.dev>
-References: <514342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed: Update meta.changelog url
+Date: Tue, 28 Apr 2026 15:07:58 +0000
+Message-ID: <514399.rc3155168447@nixpkgs.nixlore.dev>
+In-Reply-To: <514399.patch.7a1746dc57e2@nixpkgs.nixlore.dev>
+References: <514399@nixpkgs.nixlore.dev> <514399.patch.7a1746dc57e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514399#discussion_r3155168447
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af21d0dc38cc0d47530b03654658f0cd36452223.
+> diff --git a/pkgs/by-name/ze/zed/package.nix b/pkgs/by-name/ze/zed/package.nix
+> @@ -43,7 +43,7 @@ buildGoModule (finalAttrs: {
+>    meta = {
+>      description = "Novel data lake based on super-structured data";
+>      homepage = "https://zed.brimdata.io";
+> -    changelog = "https://github.com/brimdata/zed/blob/v${finalAttrs.version}/CHANGELOG.md";
+> +    changelog = "https://github.com/${finalAttrs.src.owner}/${finalAttrs.src.repo}/blob/v${finalAttrs.version}/CHANGELOG.md";
+
+```suggestion
+    changelog = "https://github.com/brimdata/zed-archive/blob/v${finalAttrs.version}/CHANGELOG.md";
+```
+that link is clickable in review
