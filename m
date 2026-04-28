@@ -1,37 +1,55 @@
-From: "Stig" <stig@stig.io>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.CryptX: 0.087 -> 0.088
-Date: Tue, 28 Apr 2026 06:33:06 +0000
-Message-ID: <514327.patch.4ea21e0e45a1@nixpkgs.nixlore.dev>
-In-Reply-To: <514327@nixpkgs.nixlore.dev>
-References: <514327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.119 -> 2.1.121
+Date: Tue, 28 Apr 2026 06:33:46 +0000
+Message-ID: <514322.c4332911476@nixpkgs.nixlore.dev>
+In-Reply-To: <514322@nixpkgs.nixlore.dev>
+References: <514322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514327/commits/4ea21e0e45a158914c8ee648fbbfc6c35960a903
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514322#issuecomment-4332911476
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fa75c32ae8752915779558339f9da3b68fe5d6c8)
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index babadb96b749..37664521ae75 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -7962,10 +7962,10 @@ with self;
- 
-   CryptX = buildPerlPackage {
-     pname = "CryptX";
--    version = "0.087";
-+    version = "0.088";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.087.tar.gz";
--      hash = "sha256-gHDsKVFg1I83bY/xssvwvxUtqfIDOTk4LwDxP3SM030=";
-+      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.088.tar.gz";
-+      hash = "sha256-kUn4t0JjRWbpgbmUn7fZs/Qa7zbvBOziG1HPNRU8SUA=";
-     };
-     meta = {
-       description = "Cryptographic toolkit";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 514322`
+Commit: [`3fe53e0508b016c237ea35871399b27cbce3c0ce`](https://github.com/NixOS/nixpkgs/commit/3fe53e0508b016c237ea35871399b27cbce3c0ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fe53e0508b016c237ea35871399b27cbce3c0ce..pull/514322/head))
+Merge: [`e9d3527d6cf57a5af8abb93c6b5fa131e793d183`](https://github.com/NixOS/nixpkgs/commit/e9d3527d6cf57a5af8abb93c6b5fa131e793d183)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/25037542749
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
