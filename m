@@ -1,48 +1,44 @@
-From: "connordennyomalley" <connordennyomalley@users.noreply.github.com>
+From: "connordennyomalley" <connordennyomalley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Ginac with gcc
-Date: Tue, 28 Apr 2026 11:37:45 +0000
-Message-ID: <514390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ginac: build using gcc
+Date: Tue, 28 Apr 2026 11:37:46 +0000
+Message-ID: <514390.patch.d33e2870fd37@nixpkgs.nixlore.dev>
+In-Reply-To: <514390@nixpkgs.nixlore.dev>
+References: <514390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514390/commits/d33e2870fd37a5719a334e7e21bec9d6c2511f1f
 X-GitHub-Login: connordennyomalley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Darwin the stdenv uses clang, which builds binaries that crash with example inputs, `SIGSEGV (Address boundary error)`. Ginac documentation says "We used GCC for development so if you have a different compiler you are on your own." Switching to always using gcc aligns the derivation with the build instructions.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+On Darwin the stdenv uses clang, which builds binaries that crash with
+example inputs, "SIGSEGV (Address boundary error)". Ginac documentation
+says "We used GCC for development so if you have a different compiler
+you are on your own." Switching to always using gcc aligns the
+derivation with the build instructions.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514390
-base-commit: 5162f2babbcb4d74f1d031439f91fd5365fc81a5
+ pkgs/by-name/gi/ginac/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gi/ginac/package.nix b/pkgs/by-name/gi/ginac/package.nix
+index 87406bb062c0..046ff433ed28 100644
+--- a/pkgs/by-name/gi/ginac/package.nix
++++ b/pkgs/by-name/gi/ginac/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  gccStdenv,
+   fetchurl,
+   cln,
+   pkg-config,
+@@ -9,7 +10,7 @@
+   python3,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++gccStdenv.mkDerivation (finalAttrs: {
+   pname = "ginac";
+   version = "1.8.10";
+ 
