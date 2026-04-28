@@ -1,45 +1,51 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] stdenv/check-meta: check condition before typechecking
-Date: Tue, 28 Apr 2026 18:10:54 +0000
-Message-ID: <514492.patch.7c145d032046@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] stdenv/check-meta: check config before checking meta outputs
+Date: Tue, 28 Apr 2026 18:10:55 +0000
+Message-ID: <514492.patch.1d12e66bc2bd@nixpkgs.nixlore.dev>
 In-Reply-To: <514492@nixpkgs.nixlore.dev>
 References: <514492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514492/commits/7c145d032046cb1e2ebfa3e179e854391f49cc86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514492/commits/1d12e66bc2bd4f7074051c4138e08aea89052ef2
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/check-meta.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/stdenv/generic/check-meta.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index 5ec1e77e1f90..d2c6c74b293e 100644
+index d2c6c74b293e..d219cf47e28b 100644
 --- a/pkgs/stdenv/generic/check-meta.nix
 +++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -388,10 +388,11 @@ let
-       identifiers = attrs;
-     };
- 
--  metaInvalid = if config.checkMeta then meta: !metaType.verify meta else meta: false;
-+  checkMeta = config.checkMeta;
-+  metaInvalid = meta: !metaType.verify meta;
+@@ -392,14 +392,11 @@ let
+   metaInvalid = meta: !metaType.verify meta;
  
    checkOutputsToInstall =
--    if config.checkMeta then
-+    if checkMeta then
-       attrs:
-       let
-         actualOutputs = attrs.outputs or [ "out" ];
-@@ -412,7 +413,7 @@ let
-     attrs:
-     # Check meta attribute types first, to make sure it is always called even when there are other issues
-     # Note that this is not a full type check and functions below still need to by careful about their inputs!
--    if metaInvalid (attrs.meta or { }) then
-+    if checkMeta && metaInvalid (attrs.meta or { }) then
+-    if checkMeta then
+-      attrs:
+-      let
+-        actualOutputs = attrs.outputs or [ "out" ];
+-      in
+-      any (output: !elem output actualOutputs) (attrs.meta.outputsToInstall or [ ])
+-    else
+-      attrs: false;
++    attrs:
++    let
++      actualOutputs = attrs.outputs or [ "out" ];
++    in
++    any (output: !elem output actualOutputs) (attrs.meta.outputsToInstall or [ ]);
+ 
+   # Check if a derivation is valid, that is whether it passes checks for
+   # e.g brokenness or license.
+@@ -423,7 +420,7 @@ let
+       }
+ 
+     # --- Put checks that cannot be ignored here ---
+-    else if checkOutputsToInstall attrs then
++    else if checkMeta && checkOutputsToInstall attrs then
        {
-         reason = "unknown-meta";
-         msg = "has an invalid meta attrset:${
+         reason = "broken-outputs";
+         msg = "has invalid meta.outputsToInstall";
