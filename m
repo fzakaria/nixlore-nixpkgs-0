@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mne: 1.12.0 -> 1.12.1
+Subject: Re: [PATCH 0/1] postfix-tlspol: 1.9.1 -> 1.10.0
 Date: Tue, 28 Apr 2026 20:20:55 +0000
-Message-ID: <514513.merged.1777407655@nixpkgs.nixlore.dev>
-In-Reply-To: <514513@nixpkgs.nixlore.dev>
-References: <514513@nixpkgs.nixlore.dev>
+Message-ID: <514523.merged.1777407655@nixpkgs.nixlore.dev>
+In-Reply-To: <514523@nixpkgs.nixlore.dev>
+References: <514523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514513
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514523
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5645b52d75492401bd90ec8374b4cf3cd8c76c33.
+Merged into master as 587b8486b53d29fd3b1694e81f17629da3b16f58.
