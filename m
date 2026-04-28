@@ -1,44 +1,29 @@
-From: "Andreas Fuchs" <asf@boinkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vmalert: Fail if encountering missing rule paths
-Date: Tue, 28 Apr 2026 15:25:20 +0000
-Message-ID: <514441.patch.29bdb29ab29b@nixpkgs.nixlore.dev>
-In-Reply-To: <514441@nixpkgs.nixlore.dev>
-References: <514441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clever-tools: 4.8.0 -> 4.9.0
+Date: Tue, 28 Apr 2026 15:28:21 +0000
+Message-ID: <514410.c4336720813@nixpkgs.nixlore.dev>
+In-Reply-To: <514410@nixpkgs.nixlore.dev>
+References: <514410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514441/commits/29bdb29ab29bc50c90b91de29e982401e8a16328
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514410#issuecomment-4336720813
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, when using toString for interpolating paths, the build process wouldn't attempt to copy the given path into the store; that would then result in hard-to-debug errors when running the vmalert service (it launches, but treats the missing as a non-issue, so you run with no alerting).
+@florian-sanders-cc wants to merge this PR.
 
-Instead, use string interpolation to resolve the file from the given path. This properly fails the build if a missing file is referenced.
----
- nixos/modules/services/monitoring/vmalert.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: florian-sanders-cc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: florian-sanders-cc is a maintainer of all touched packages on the master branch.
 
-diff --git a/nixos/modules/services/monitoring/vmalert.nix b/nixos/modules/services/monitoring/vmalert.nix
-index 0baaa039e395..6dc6a6dc6043 100644
---- a/nixos/modules/services/monitoring/vmalert.nix
-+++ b/nixos/modules/services/monitoring/vmalert.nix
-@@ -25,14 +25,16 @@ let
-     in
-     attrsOf (either valueType (listOf valueType));
- 
-+  mkCliVal = value: if isPath value then "${value}" else toString value;
-+
-   mkLine =
-     key: value:
-     if value == true then
-       "-${key}"
-     else if isList value then
--      concatMapStringsSep " " (v: "-${key}=${escapeShellArg (toString v)}") value
-+      concatMapStringsSep " " (v: "-${key}=${escapeShellArg (mkCliVal v)}") value
-     else
--      "-${key}=${escapeShellArg (toString value)}";
-+      "-${key}=${escapeShellArg (mkCliVal value)}";
- 
-   vmalertName = name: "vmalert" + lib.optionalString (name != "") ("-" + name);
-   enabledInstances = lib.filterAttrs (name: conf: conf.enable) config.services.vmalert.instances;
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
