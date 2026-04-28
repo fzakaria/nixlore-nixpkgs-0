@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python3Packages.mypy-boto3-ivs: 1.42.94 -> 1.42.97
-Date: Tue, 28 Apr 2026 08:56:25 +0000
-Message-ID: <514359.patch.961fde936241@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python3Packages.mypy-boto3-kms: 1.42.50 -> 1.42.97
+Date: Tue, 28 Apr 2026 08:56:26 +0000
+Message-ID: <514359.patch.06b6a420cc8b@nixpkgs.nixlore.dev>
 In-Reply-To: <514359@nixpkgs.nixlore.dev>
 References: <514359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514359/commits/961fde936241a145382db386fcf6ba7d63c00057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514359/commits/06b6a420cc8b79318d03c13e90399b92292eaafb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 877a7585a137..4b19e63a86a6 100644
+index 4b19e63a86a6..a60778b8bef3 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -694,8 +694,8 @@ in
-       "sha256-Q6ypzi2rIhj5oECPe/Xz6GoKU8Uu04PdpdGvMgxjpnc=";
+@@ -758,8 +758,8 @@ in
+       "sha256-x9ntwcOhUm5Hsd/L+O5N77xJ/NWxgQhNVdtaaShM7p8=";
  
-   mypy-boto3-ivs =
--    buildMypyBoto3Package "ivs" "1.42.94"
--      "sha256-deZSEEfLk/ml9447Y4G5PPSj3OJHt/XHRfeD1CdBWBE=";
-+    buildMypyBoto3Package "ivs" "1.42.97"
-+      "sha256-UBVezeWNDLG2drCDZjKR5sgQBmKtZ8wZv1dLvI6OCx0=";
+   mypy-boto3-kms =
+-    buildMypyBoto3Package "kms" "1.42.50"
+-      "sha256-bCVvuhK3mpTeNDYDYaACVWgQMhKR9mIi9BbbCI0ynCA=";
++    buildMypyBoto3Package "kms" "1.42.97"
++      "sha256-VyPK4Jin6POXMX/A0zzOd2Fd9CQyzDqR1qpFprMvxsA=";
  
-   mypy-boto3-ivs-realtime =
-     buildMypyBoto3Package "ivs-realtime" "1.42.86"
+   mypy-boto3-lakeformation =
+     buildMypyBoto3Package "lakeformation" "1.42.79"
