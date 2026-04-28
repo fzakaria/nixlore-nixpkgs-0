@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastmail-desktop: 1.0.7 -> 1.0.8
-Date: Tue, 28 Apr 2026 15:14:32 +0000
-Message-ID: <486284.closed.1777389272@nixpkgs.nixlore.dev>
-In-Reply-To: <486284@nixpkgs.nixlore.dev>
-References: <486284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 5.0.1 -> 4.5.6
+Date: Tue, 28 Apr 2026 20:55:54 +0000
+Message-ID: <486513.c4338994359@nixpkgs.nixlore.dev>
+In-Reply-To: <486513@nixpkgs.nixlore.dev>
+References: <486513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486284
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486513#issuecomment-4338994359
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Downgrade issue should be fixed in https://github.com/Mic92/nix-update/pull/559
