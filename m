@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] doc/python: document fixed-point arguments (#271387)
-Date: Tue, 28 Apr 2026 18:05:27 +0000
-Message-ID: <477149.rc3156244837@nixpkgs.nixlore.dev>
-In-Reply-To: <477149.patch.f8f04a972e3c@nixpkgs.nixlore.dev>
-References: <477149@nixpkgs.nixlore.dev> <477149.patch.f8f04a972e3c@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2026 19:04:06 +0000
+Message-ID: <477149.rc3156538156@nixpkgs.nixlore.dev>
+In-Reply-To: <477149.rc3156244837@nixpkgs.nixlore.dev>
+References: <477149@nixpkgs.nixlore.dev> <477149.rc3156244837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477149#discussion_r3156244837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477149#discussion_r3156538156
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,18 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      pandas = super.pandas.overridePythonAttrs (
 > +        newArgs: oldArgs: {
 
-I appreciate cleaning up this other example isn't the core focus of the PR, but "new" is slightly ambiguous; it kinda implies that this is a local fixpoint of just applying this extension function. However, it is actually the "final" fixpoint of all extension functions, including any that are applied later (e.g., by end-users). That is why "final" is the canonical name.
+It's also worth considering replacing `overridePythonAttrs` with `overrideAttrs` in this example, as I believe it is best practice to use `overrideAttrs` when overriding, so long as you are aware of the checkPhase->installCheckPhase quirks.
 
-I'd be fine with either:
-
-```suggestion
-        final: prev: {
-```
-```suggestion
-        finalArgs: prevArgs: {
-```
-```suggestion
-        finalAttrs: prevAttrs: {
-```
-
-I think `finalAttrs` is the most idiomatic these days, but I appreciate wanting to avoid confusion with `overrideAttrs`'s `finalAttrs`.
+Maybe that should be postponed for a separate _"doc: avoid recommending `overridePythonAttrs`"_ PR, though.
