@@ -1,69 +1,39 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] stdenv/check-meta: check that allowlist/blocklist nonempty first
-Date: Tue, 28 Apr 2026 18:10:56 +0000
-Message-ID: <514492.patch.1be6d007b897@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] stdenv/check-meta: check that sources allowed first
+Date: Tue, 28 Apr 2026 18:10:57 +0000
+Message-ID: <514492.patch.3a7b504487cf@nixpkgs.nixlore.dev>
 In-Reply-To: <514492@nixpkgs.nixlore.dev>
 References: <514492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514492/commits/1be6d007b897797a7d2081dc00ad168434eb5a1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514492/commits/3a7b504487cf8f30900f1f62a98a1ac760bc7cae
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/check-meta.nix | 28 ++++++++++++----------------
- 1 file changed, 12 insertions(+), 16 deletions(-)
+ pkgs/stdenv/generic/check-meta.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index d219cf47e28b..08fe10117cbf 100644
+index 08fe10117cbf..31bda9690f69 100644
 --- a/pkgs/stdenv/generic/check-meta.nix
 +++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -81,20 +81,16 @@ let
+@@ -181,7 +181,6 @@ let
+     attrs:
+     attrs ? meta.sourceProvenance
+     && any (t: !t.isSource) attrs.meta.sourceProvenance
+-    && !allowNonSource
+     && !allowNonSourcePredicate attrs;
  
-   hasListedLicense =
-     assert areLicenseListsValid;
--    list:
--    if list == [ ] then
--      attrs: false
--    else
--      attrs:
--      attrs ? meta.license
--      && (
--        if isList attrs.meta.license then
--          any (l: elem l list) attrs.meta.license
--        else if attrs.meta.license ? "licenseType" then
--          lib.licenses.containsLicenses list attrs.meta.license
--        else
--          elem attrs.meta.license list
--      );
-+    list: attrs:
-+    attrs ? meta.license
-+    && (
-+      if isList attrs.meta.license then
-+        any (l: elem l list) attrs.meta.license
-+      else if attrs.meta.license ? "licenseType" then
-+        lib.licenses.containsLicenses list attrs.meta.license
-+      else
-+        elem attrs.meta.license list
-+    );
- 
-   hasAllowlistedLicense = hasListedLicense allowlist;
- 
-@@ -428,13 +424,13 @@ let
-       }
- 
-     # --- Put checks that can be ignored here ---
--    else if hasDeniedUnfreeLicense attrs && !(hasAllowlistedLicense attrs) then
-+    else if hasDeniedUnfreeLicense attrs && !(allowlist != [ ] && hasAllowlistedLicense attrs) then
-       {
-         reason = "unfree";
-         msg = "has an unfree license (‘${showLicense attrs.meta.license}’)";
-         remediation = remediate_allowlist "Unfree" (remediate_predicate "allowUnfreePredicate" attrs);
-       }
--    else if hasBlocklistedLicense attrs then
-+    else if blocklist != [ ] && hasBlocklistedLicense attrs then
-       {
-         reason = "blocklisted";
+   showLicenseOrSourceType =
+@@ -436,7 +435,7 @@ let
          msg = "has a blocklisted license (‘${showLicense attrs.meta.license}’)";
+         remediation = "";
+       }
+-    else if hasDeniedNonSourceProvenance attrs then
++    else if !allowNonSource && hasDeniedNonSourceProvenance attrs then
+       {
+         reason = "non-source";
+         msg = "contains elements not built from source (‘${showSourceType attrs.meta.sourceProvenance}’)";
