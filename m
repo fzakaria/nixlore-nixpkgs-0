@@ -1,15 +1,23 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] route159: use installFonts
-Date: Tue, 28 Apr 2026 16:59:40 +0000
-Message-ID: <513216.merged.1777395580@nixpkgs.nixlore.dev>
-In-Reply-To: <513216@nixpkgs.nixlore.dev>
-References: <513216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedpl: init at 2022.11.1
+Date: Tue, 28 Apr 2026 17:41:33 +0000
+Message-ID: <513438.rc3156114635@nixpkgs.nixlore.dev>
+In-Reply-To: <513438.patch.3a51643c664b@nixpkgs.nixlore.dev>
+References: <513438@nixpkgs.nixlore.dev> <513438.patch.3a51643c664b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513216
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513438#discussion_r3156114635
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9cd2584676f574d59455a9c853b854cb1b4123d.
+> diff --git a/pkgs/by-name/on/onedpl/package.nix b/pkgs/by-name/on/onedpl/package.nix
+> @@ -0,0 +1,52 @@
+> +{
+> +  lib,
+> +  intel-llvm,
+
+```suggestion
+  intelLlvmStdenv,
+```
