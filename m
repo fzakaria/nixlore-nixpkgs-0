@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ueransim: backport `gcc-15` fix
-Date: Tue, 28 Apr 2026 15:01:42 +0000
-Message-ID: <485897.c4336500613@nixpkgs.nixlore.dev>
-In-Reply-To: <485897@nixpkgs.nixlore.dev>
-References: <485897@nixpkgs.nixlore.dev>
+Subject: Re: fetchFromGitLab fails for repositories within groups on GNOME GitLab
+Date: Tue, 28 Apr 2026 17:47:03 +0000
+Message-ID: <485701.c4337791191@nixpkgs.nixlore.dev>
+In-Reply-To: <485701@nixpkgs.nixlore.dev>
+References: <485701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485897#issuecomment-4336500613
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485701#issuecomment-4337791191
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #514438
+it seems to have been fixed, i can no longer reproduce this either locally or [in github actions](https://github.com/nix-community/nurl/pull/465)
