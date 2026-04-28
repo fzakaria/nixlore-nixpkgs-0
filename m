@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warmup-s3-archives: 1.1.0 -> 1.1.4
-Date: Tue, 28 Apr 2026 17:52:55 +0000
-Message-ID: <514473.merged.1777398775@nixpkgs.nixlore.dev>
-In-Reply-To: <514473@nixpkgs.nixlore.dev>
-References: <514473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-tibber-exporter: 3.10.0 -> 3.10.2
+Date: Tue, 28 Apr 2026 17:54:13 +0000
+Message-ID: <514454.r4191237921@nixpkgs.nixlore.dev>
+In-Reply-To: <514454@nixpkgs.nixlore.dev>
+References: <514454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514473
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514454#pullrequestreview-4191237921
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 969f4678d0d067f2c81343134d0c402a6d55b401.
+Approved.
+
+Reviewed-by: paepckehh <paepckehh@users.noreply.github.com>
