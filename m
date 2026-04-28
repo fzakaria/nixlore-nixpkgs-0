@@ -1,12 +1,12 @@
 From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: Set mmap ASLR entropy dynamically
-Date: Tue, 28 Apr 2026 08:01:56 +0000
-Message-ID: <513771.rc3152450591@nixpkgs.nixlore.dev>
-In-Reply-To: <513771.rc3149649805@nixpkgs.nixlore.dev>
-References: <513771@nixpkgs.nixlore.dev> <513771.rc3149649805@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2026 08:02:03 +0000
+Message-ID: <513771.rc3152451123@nixpkgs.nixlore.dev>
+In-Reply-To: <513771.rc3149643646@nixpkgs.nixlore.dev>
+References: <513771@nixpkgs.nixlore.dev> <513771.rc3149643646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513771#discussion_r3152450591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513771#discussion_r3152451123
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
 > @@ -66,11 +66,30 @@ in
 > [...]
+> +      {
 > +        "sysctl.d/60-nixos.conf".text = lib.concatStrings (
 > +          lib.mapAttrsToList (
 > +            n: v: lib.optionalString (v != null) "${n}=${if v == false then "0" else toString v}\n"
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +        );
 > +      }
 > +      (lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 {
-> +        "sysctl.d/70-nixos-aslr-entropy.conf".source =
 
 Done
