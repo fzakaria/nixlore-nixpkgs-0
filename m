@@ -1,49 +1,106 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "n0099" <git@n0099.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vscode-utils.buildVscode{,Marketplace}Extension: add drv arg `defaultConfig` for setting the default value of a extension config to a package's `meta.mainProgram` or arbitary value
-Date: Wed, 29 Apr 2026 15:00:19 +0000
-Message-ID: <514753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vscode-utils.buildVscode{,Marketplace}Extension: add drv arg `defaultConfig` for setting the default value of a extension config to a package's `meta.mainProgram` or arbitary value
+Date: Wed, 29 Apr 2026 15:00:20 +0000
+Message-ID: <514753.patch.492dc2e7083c@nixpkgs.nixlore.dev>
+In-Reply-To: <514753@nixpkgs.nixlore.dev>
+References: <514753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514753/commits/492dc2e7083c8562ec0cbe8861561d8c86799dfa
 X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- vscode-utils.buildVscode{,Marketplace}Extension: add drv arg `executableConfig` to change the default value of extension config to package's `meta.mainProgram`
-- vscode-extensions.*: replace using `jq | sponge` to change the default value of extension config with package binary to drv arg `executableConfig` of `vscode-utils.buildVscodeMarketplaceExtension`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514753
-base-commit: 469dbb90c30584d8953a11d8469c1000b2b0083e
+ .../vscode/extensions/vscode-utils.nix        | 34 ++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
+index 67cc36a9e06b..82509c062747 100644
+--- a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
++++ b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
+@@ -8,8 +8,8 @@
+   buildPackages,
+   unzip,
+   makeSetupHook,
+-  writeScript,
+   jq,
++  moreutils,
+   vscode-extension-update-script,
+ }:
+ let
+@@ -24,6 +24,7 @@ let
+     constructDrv = stdenv.mkDerivation;
+     excludeDrvArgNames = [
+       "vscodeExtUniqueId"
++      "defaultConfig"
+     ];
+     extendDrvArgs =
+       finalAttrs:
+@@ -34,6 +35,7 @@ let
+         vscodeExtPublisher,
+         vscodeExtName,
+         vscodeExtUniqueId,
++        defaultConfig ? { },
+         configurePhase ? ''
+           runHook preConfigure
+           runHook postConfigure
+@@ -87,6 +89,33 @@ let
+ 
+             runHook postInstall
+           '';
++
++        postInstall =
++          let
++            jqExprs = lib.concatMapAttrsStringSep "| " (
++              defaultConfigKey: value:
++              let
++                value' = if lib.isAttrs value && value ? value then value.value else value;
++              in
++              # https://code.visualstudio.com/api/references/contribution-points
++              ''
++                .contributes."configuration.properties"."${defaultConfigKey}"${value.extraJqExpr or ""}.default = "${
++                  if lib.isDerivation value' then lib.getExe value' else value'
++                }"
++              ''
++            ) defaultConfig;
++            original = args.postInstall or "";
++          in
++          if defaultConfig == { } then
++            original
++          else
++            original
++            + ''
++              cd "$out/$installPrefix"
++              ${lib.getExe jq} -e '
++                ${jqExprs}' package.json |
++              ${lib.getExe' moreutils "sponge"} package.json
++            '';
+       };
+   };
+ 
+@@ -98,6 +127,7 @@ let
+     excludeDrvArgNames = [
+       "mktplcRef"
+       "vsix"
++      "defaultConfig"
+     ];
+     extendDrvArgs =
+       finalAttrs:
+@@ -106,6 +136,7 @@ let
+         src ? null,
+         vsix ? null,
+         mktplcRef,
++        defaultConfig ? { },
+         ...
+       }:
+       assert "" == name;
+@@ -117,6 +148,7 @@ let
+         vscodeExtPublisher = mktplcRef.publisher;
+         vscodeExtName = mktplcRef.name;
+         vscodeExtUniqueId = "${mktplcRef.publisher}.${mktplcRef.name}";
++        inherit defaultConfig;
+       };
+   };
+ 
