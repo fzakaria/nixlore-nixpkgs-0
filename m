@@ -1,27 +1,15 @@
-From: "Feyorsh" <Feyorsh@users.noreply.github.com>
+From: "dudeofawesome" <dudeofawesome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.angr: 9.2.193 -> 9.2.197
-Date: Wed, 29 Apr 2026 15:03:15 +0000
-Message-ID: <487341.rc3162014802@nixpkgs.nixlore.dev>
-In-Reply-To: <487341.rc2972002833@nixpkgs.nixlore.dev>
-References: <487341@nixpkgs.nixlore.dev> <487341.rc2972002833@nixpkgs.nixlore.dev>
+Subject: Re: podman-desktop: no podman-mac-helper
+Date: Wed, 29 Apr 2026 23:15:14 +0000
+Message-ID: <487166.c4348186610@nixpkgs.nixlore.dev>
+In-Reply-To: <487166@nixpkgs.nixlore.dev>
+References: <487166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487341#discussion_r3162014802
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487166#issuecomment-4348186610
+X-GitHub-Login: dudeofawesome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-> @@ -79,33 +101,70 @@ buildPythonPackage rec {
-> [...]
->      "cle"
->      "pyvex"
->      "archinfo"
-> +    "pypcode"
-> +  ];
-> +
-> +  doCheck = false;
-> +  passthru.tests.pytest = angr.overridePythonAttrs (prev: {
-
-`finalAttrs.finalPackage` does not seem to play nicely with `overridePythonAttrs`; happy to switch to `finalAttrs` if you have a suggestion for how to fix this
+I've got a [custom package for podman-mac-helper](https://github.com/dudeofawesome/nix-config/blob/main/packages/podman-mac-helper/package.nix). With that installed and [added to the containers.conf](https://github.com/dudeofawesome/nix-config/blob/main/modules/configurable/home-manager/podman-desktop.nix#L64-L66), it seems to be functioning well.
