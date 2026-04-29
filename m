@@ -1,25 +1,21 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Wed, 29 Apr 2026 11:15:03 +0000
-Message-ID: <514587.rc3160512961@nixpkgs.nixlore.dev>
-In-Reply-To: <514587.rc3159275916@nixpkgs.nixlore.dev>
-References: <514587@nixpkgs.nixlore.dev> <514587.rc3159275916@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 11:17:12 +0000
+Message-ID: <514587.c4343186398@nixpkgs.nixlore.dev>
+In-Reply-To: <514587@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3160512961
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#issuecomment-4343186398
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
->  
->  Please don't blow up situations where progress is happening but is merely not going fast enough for your tastes.
->  Honking in a traffic jam will not make you go any faster.
-> +
-> +# Automation/AI policy
-> +
-> +Every contribution to Nixpkgs and related development venues, including code, documentation, and communication on GitHub and Matrix, must have a **responsible person in the loop** who is accountable for that contribution and reviews it before submission, and must **transparently disclose** any non‐trivial use of automation to produce it, including but not limited to LLM‐based AI tools.
+> includes code comments into the notion of code, then there too one can have LLM-generated code due to accessibility tools.
 
-Do we consider Discourse a nixpkgs development venue? (honest question; I see it more as a support venue most of the time)
+welp, there's a difference:
+- if they voice-dictated their writing, preferably to a specialized LLM (if LLM), it's not generation (as long as the misinterpretations aren't too common/severe), the person knows and controls what they write/say
+- if they said "write me a package recipe" and got the recipe that way, it's generated 
+
+the former should go into its own category, like "LLM-assisted (accessibility)", the latter — into "LLM-generated"
