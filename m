@@ -1,63 +1,62 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "roehrijn" <roehrijn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bittorrent-wallet: init at 4.0.1
-Date: Wed, 29 Apr 2026 06:55:26 +0000
-Message-ID: <514657.c4341528430@nixpkgs.nixlore.dev>
-In-Reply-To: <514657@nixpkgs.nixlore.dev>
-References: <514657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vcluster: 0.31.0 -> 0.33.2
+Date: Wed, 29 Apr 2026 06:58:50 +0000
+Message-ID: <514666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514657#issuecomment-4341528430
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514666
+X-GitHub-Login: roehrijn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bumps `vcluster` from 0.31.0 to 0.33.2 (latest stable upstream release).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelogs:
+- https://github.com/loft-sh/vcluster/releases/tag/v0.32.0
+- https://github.com/loft-sh/vcluster/releases/tag/v0.32.1
+- https://github.com/loft-sh/vcluster/releases/tag/v0.32.2
+- https://github.com/loft-sh/vcluster/releases/tag/v0.33.0
+- https://github.com/loft-sh/vcluster/releases/tag/v0.33.1
+- https://github.com/loft-sh/vcluster/releases/tag/v0.33.2
 
-Command: `nixpkgs-review pr 514657`
-Commit: [`64e64d45dc4ae557478fafa78ff22f52a129951c`](https://github.com/NixOS/nixpkgs/commit/64e64d45dc4ae557478fafa78ff22f52a129951c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64e64d45dc4ae557478fafa78ff22f52a129951c..pull/514657/head))
-Merge: [`e5b743e2eed835d9f804fd2738ab3aec50722637`](https://github.com/NixOS/nixpkgs/commit/e5b743e2eed835d9f804fd2738ab3aec50722637)
+No CLI/UX breakage relevant to the packaged subcommand (`cmd/vclusterctl`) across these releases.
 
-Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/25094022738
+Also adds `roehrijn` as a co-maintainer (in a separate `maintainers: add roehrijn` commit, signed by the listed GPG key, per `maintainers/README.md`). I'm an upstream maintainer of `loft-sh/vcluster` and will keep the package current.
+
+`nixpkgs-review wip` was not run locally — `nix-env -qaP`-based eval consumes >24 GB on this machine (well-known issue). Since `vcluster` is a leaf binary, the rebuild surface should be small; ofborg / GitHub Actions eval will cover it. Happy to run `nixpkgs-review pr <num>` after this PR is opened (which reuses the CI eval result) if a reviewer requests it.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.bittensor-wallet
-- python313Packages.bittensor-wallet.dist
-- python314Packages.bittensor-wallet
-- python314Packages.bittensor-wallet.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.bittensor-wallet
-- python313Packages.bittensor-wallet.dist
-- python314Packages.bittensor-wallet
-- python314Packages.bittensor-wallet.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.bittensor-wallet
-- python313Packages.bittensor-wallet.dist
-- python314Packages.bittensor-wallet
-- python314Packages.bittensor-wallet.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.bittensor-wallet
-- python313Packages.bittensor-wallet.dist
-- python314Packages.bittensor-wallet
-- python314Packages.bittensor-wallet.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/514666
+base-commit: 8c70e6705164762d3a595a36ba901f290ea162f2
