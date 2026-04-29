@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kibot: init at 1.8.5
-Date: Tue, 28 Apr 2026 22:49:37 +0000
-Message-ID: <505852.c4339641487@nixpkgs.nixlore.dev>
-In-Reply-To: <505852@nixpkgs.nixlore.dev>
-References: <505852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kwin-script-geometry-change: init at 1.5.0
+Date: Wed, 29 Apr 2026 09:42:18 +0000
+Message-ID: <505637.c4342519459@nixpkgs.nixlore.dev>
+In-Reply-To: <505637@nixpkgs.nixlore.dev>
+References: <505637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505852#issuecomment-4339641487
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505637#issuecomment-4342519459
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> How likely is this to get merged before the cut-off for 26.05?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6818
+You could ask in the https://discourse.nixos.org/t/prs-already-reviewed/2617 thread, but no guarantees...
