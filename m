@@ -1,17 +1,15 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "krishnans2006" <krishnans2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.pure: 4.15.0 -> 4.18.0
-Date: Tue, 28 Apr 2026 23:26:03 +0000
-Message-ID: <490223.r4193160485@nixpkgs.nixlore.dev>
-In-Reply-To: <490223@nixpkgs.nixlore.dev>
-References: <490223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chipwhisperer: 5.7.0 -> 6.0.0
+Date: Wed, 29 Apr 2026 01:03:22 +0000
+Message-ID: <490216.c4340162945@nixpkgs.nixlore.dev>
+In-Reply-To: <490216@nixpkgs.nixlore.dev>
+References: <490216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490223#pullrequestreview-4193160485
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490216#issuecomment-4340162945
+X-GitHub-Login: krishnans2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
+See #514599.
