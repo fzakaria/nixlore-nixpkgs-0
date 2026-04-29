@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.social-auth-app-django: 5.8.0 -> 5.9.0
-Date: Wed, 29 Apr 2026 23:57:11 +0000
-Message-ID: <514903.patch.e2d9bcb4e51c@nixpkgs.nixlore.dev>
-In-Reply-To: <514903@nixpkgs.nixlore.dev>
-References: <514903@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] various: update project website
+Date: Wed, 29 Apr 2026 23:57:38 +0000
+Message-ID: <514904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514903/commits/e2d9bcb4e51cf7ec5a681a4a85cc7845d411fd6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514904
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/social-auth-app-django/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- https://github.com/NixOS/nixpkgs/issues/514132
+- extracted from #514568 (originally `treewide: update changelog`)
 
-diff --git a/pkgs/development/python-modules/social-auth-app-django/default.nix b/pkgs/development/python-modules/social-auth-app-django/default.nix
-index 9a0a1c5b85a5..b825aa5fcd14 100644
---- a/pkgs/development/python-modules/social-auth-app-django/default.nix
-+++ b/pkgs/development/python-modules/social-auth-app-django/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "social-auth-app-django";
--  version = "5.8.0";
-+  version = "5.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-social-auth";
-     repo = "social-app-django";
-     tag = version;
--    hash = "sha256-NAUCA+FMMgY4xMYspiRO5Kt/S2jbSKDRnBxwmATYxKo=";
-+    hash = "sha256-kyiN7HblqN66Slrub2IphCXBBy6UKxd7PbVHkjuHzkI=";
-   };
- 
-   build-system = [ setuptools ];
+Trying to use `openssh.com` return a permanent redirect to `openssh.org`.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514904
+base-commit: 2d0720da19a2a0d330059aeb82183c8f71e9050b
