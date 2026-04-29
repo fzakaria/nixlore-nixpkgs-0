@@ -1,47 +1,27 @@
-From: "xiaodong.jia" <xiaodong.jia@bytedance.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/prometheus-exporters: use finalAttrs pattern
-Date: Wed, 29 Apr 2026 02:58:39 +0000
-Message-ID: <514624.patch.6951377e1d8c@nixpkgs.nixlore.dev>
-In-Reply-To: <514624@nixpkgs.nixlore.dev>
-References: <514624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
+Date: Wed, 29 Apr 2026 03:01:52 +0000
+Message-ID: <514587.rc3158359287@nixpkgs.nixlore.dev>
+In-Reply-To: <514587.rc3158099804@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev> <514587.rc3158099804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514624/commits/6951377e1d8c8e51f255199ad8d124d739851925
-X-GitHub-Login: podocarp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3158359287
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
+> [...]
+> +It is not permitted to submit automated contributions without any manual review or intervention, outside of standard community automation.
+> +Automation without any manual review must not be used as the sole arbiter of whether to merge a change.
+> +
+> +## Transparency
+> +
+> +All covered use of automated tooling for a contribution must be disclosed as part of that contribution.
+> +
+> +In the case of LLM‐based AI tooling used for commits, this **must** be in the form of a Git commit trailer in the format `Assisted-by: AGENT_NAME:MODEL_VERSION`.
 
-diff --git a/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix b/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix
-index 844872009ef0..8eee84e785da 100644
---- a/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix
-@@ -4,15 +4,15 @@
-   fetchFromGitHub,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
-   pname = "prometheus-speedtest-exporter";
--  version = "v1.0.0";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "podocarp";
-     repo = "speedtest_exporter";
--    rev = version;
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-n9eunZRssS13mTOeFeZ/PpfSj430DKf3ZRS10hY4Ps8=";
-   };
- 
-@@ -25,4 +25,4 @@ buildGoModule rec {
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ podocarp ];
-   };
--}
-+})
+Also I think it would be nice to clarify behavior if several harnesses/models were used. One `Assisted-by` trailer for each model/harness pair?
