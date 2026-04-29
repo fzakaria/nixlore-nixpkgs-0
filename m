@@ -1,27 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-newt: 1.12.0 -> 1.12.2
-Date: Wed, 29 Apr 2026 09:26:45 +0000
-Message-ID: <514524.c4342404831@nixpkgs.nixlore.dev>
-In-Reply-To: <514524@nixpkgs.nixlore.dev>
-References: <514524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apidog: 2.8.24 -> 2.8.26
+Date: Wed, 29 Apr 2026 09:28:57 +0000
+Message-ID: <514416.merged.1777454937@nixpkgs.nixlore.dev>
+In-Reply-To: <514416@nixpkgs.nixlore.dev>
+References: <514416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514524#issuecomment-4342404831
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514416
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 514524`
-Commit: `99dee77bb66fcc316b68a1e6a14286866a05ebd8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fosrl-newt
+Merged into master as 318351609b93af1a2160f9a726574b1f88648a6c.
