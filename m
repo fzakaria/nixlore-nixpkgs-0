@@ -1,25 +1,236 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] switch-to-configuration-ng: stop removed drop-in template instances
-Date: Wed, 29 Apr 2026 08:36:26 +0000
-Message-ID: <512360.c4342090621@nixpkgs.nixlore.dev>
-In-Reply-To: <512360@nixpkgs.nixlore.dev>
-References: <512360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfs3g: 2022.10.3 -> 2026.2.25
+Date: Wed, 29 Apr 2026 09:09:10 +0000
+Message-ID: <512192.c4342293474@nixpkgs.nixlore.dev>
+In-Reply-To: <512192@nixpkgs.nixlore.dev>
+References: <512192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512360#issuecomment-4342090621
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512192#issuecomment-4342293474
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > > I figured switchTest had a bit too much going on, and a separate test made testing iterations much quicker.
-> > > 
-> > > 
-> > > Totally agree, it's a pain to iterate on. It does however block the unstable channel, which is nice to have. I think we should refactor that test at some point to be less intensive to evaluate, and include the test here
-> > 
-> > 
-> > Ideally we would be able to address individual subtests when working on a feature, and still have an attr that combines them all that we can use as a channel blocker or when testing a PR. I think some tests already work like that.
-> 
-> That sounds cool, do you know which ones do that? I'm interested to check it out
+## `nixpkgs-review` result
 
-We get this for free if we break up the test into multiple independent VM tests instead of one massive test with many specialisations. Look for instance at `nixosTests.systemd-boot`. That attr is an attrset of tests, and you can either run them all, because nix automatically recurses into the attrset, or run only specific subtests.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512192`
+Commit: `78469b9e7c85f64081fd605400ca673158155999`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 7 packages marked as broken and skipped:
+
+- chatty
+- libgdata
+- libgdata.dev
+- libgdata.installedTests
+- ventoy-full
+- ventoy-full-gtk
+- ventoy-full-qt
+
+  :white_check_mark: 200 packages built:
+
+- CuboCore.coreaction
+- CuboCore.corearchiver
+- CuboCore.corefm
+- CuboCore.coregarage
+- CuboCore.corehunt
+- CuboCore.coreimage
+- CuboCore.coreinfo
+- CuboCore.corekeyboard
+- CuboCore.corepad
+- CuboCore.corepaint
+- CuboCore.corepdf
+- CuboCore.corepins
+- CuboCore.corerenamer
+- CuboCore.coreshot
+- CuboCore.corestats
+- CuboCore.coreterminal
+- CuboCore.coretime
+- CuboCore.coretoppings
+- CuboCore.coreuniverse
+- CuboCore.libcsys
+- adapta-gtk-theme
+- almanah
+- astal.mpris
+- autopsy
+- ayatana-indicator-datetime
+- blivet-gui
+- blivet-gui.dist
+- bootiso
+- bubblemail
+- bubblemail.dist
+- budgie-control-center
+- budgie-control-center.debug
+- calamares
+- calamares-nixos
+- calamares-nixos.debug
+- calamares.debug
+- calls
+- calls.devdoc
+- cantata
+- cheese
+- cheese.devdoc
+- cheese.man
+- cinnamon
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- clementine
+- distrobuilder
+- endeavour
+- enlightenment.enlightenment
+- eos-installer
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev
+- evolution-ews
+- evolution.man
+- evolutionWithPlugins
+- exaile
+- folks
+- folks.dev
+- folks.devdoc
+- formatter
+- geary
+- gitg
+- gnome-applets
+- gnome-browser-connector
+- gnome-calendar
+- gnome-contacts
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-disk-utility
+- gnome-flashback
+- gnome-multi-writer
+- gnome-music
+- gnome-notes
+- gnome-online-accounts
+- gnome-online-accounts-gtk
+- gnome-online-accounts.debug
+- gnome-online-accounts.dev
+- gnome-online-accounts.devdoc
+- gnome-online-accounts.man
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-panel.dev
+- gnome-panel.man
+- gnome-photos
+- gnome-photos.installedTests
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.gvfs
+- gnome.gvfs.debug
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- gparted-full
+- grilo-plugins
+- gvfs
+- gvfs.debug
+- hardinfo2
+- hyprpanel
+- kdePackages.kpmcore
+- kdePackages.kpmcore.debug
+- kdePackages.kpmcore.dev
+- kdePackages.kpmcore.devtools
+- kdePackages.partitionmanager
+- kdePackages.partitionmanager.debug
+- kdePackages.partitionmanager.dev
+- kdePackages.partitionmanager.devtools
+- libmsgraph
+- libmsgraph.dev
+- libmsgraph.devdoc
+- lomiri.lomiri-music-app
+- lomiri.mediascanner2
+- lomiri.mediascanner2.dev
+- marble-shell-theme
+- mate-control-center
+- mate-panel-with-applets
+- mate-settings-daemon-wrapped
+- mate-settings-daemon-wrapped.man
+- mate-utils
+- mate-utils.man
+- matrix-gtk-theme
+- mediawriter
+- mojave-gtk-theme
+- nemo
+- nemo-fileroller
+- nemo-preview
+- nemo-python
+- nemo-seahorse
+- nemo-with-extensions
+- nemo.dev
+- nemo.man
+- ns-usbloader
+- ntfs3g (ntfsprogs)
+- ntfs3g.dev (ntfsprogs.dev)
+- ntfs3g.doc (ntfsprogs.doc)
+- ntfs3g.man (ntfsprogs.man)
+- os-prober
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-mail
+- pantheon.elementary-monitor
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- partclone
+- phosh
+- phosh-mobile-settings
+- planify
+- plasticity
+- pmount
+- python313Packages.blivet
+- python313Packages.blivet.dist
+- python314Packages.blivet
+- python314Packages.blivet.dist
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- rapidraw
+- swaynotificationcenter
+- swaysettings
+- testdisk
+- testdisk-qt
+- testdisk-qt.doc
+- testdisk-qt.man
+- testdisk.doc
+- testdisk.man
+- themechanger
+- tokyonight-gtk-theme
+- totem
+- tparted
+- udiskie
+- udiskie.dist
+- udisks
+- udisks.dev
+- udisks.devdoc
+- udisks.man
+- unblob
+- unblob.dist
+- usbimager
+- usermount
+- valent
+- veracrypt
+- vifm-full
+- vimix-gtk-themes
+- wimlib
+- wipefreespace
+- woeusb
