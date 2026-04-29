@@ -1,15 +1,27 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnghttp2: 1.68.1 -> 1.69.0
-Date: Wed, 29 Apr 2026 13:03:28 +0000
-Message-ID: <514027.merged.1777467808@nixpkgs.nixlore.dev>
-In-Reply-To: <514027@nixpkgs.nixlore.dev>
-References: <514027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stdenv.mkDerivation: follow-up performance improvements
+Date: Wed, 29 Apr 2026 13:06:07 +0000
+Message-ID: <513858.rc3161193404@nixpkgs.nixlore.dev>
+In-Reply-To: <513858.rc3160156235@nixpkgs.nixlore.dev>
+References: <513858@nixpkgs.nixlore.dev> <513858.rc3160156235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514027
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513858#discussion_r3161193404
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c78fe3ac0f95ef4d2386b46025c84206792011bb.
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -466,24 +466,44 @@ let
+> [...]
+> -        hostTargetOutputs = map (drv: getDev drv.__spliced.hostTarget or drv) (
+> -          checkDependencyList "buildInputs" buildInputs'
+> -        );
+> -        targetTargetOutputs = map (drv: getDev drv.__spliced.targetTarget or drv) (
+> -          checkDependencyList "depsTargetTarget" depsTargetTarget
+> -        );
+> +        buildBuildOutputs =
+> +          if depsBuildBuild == [ ] then
+
+Alright, good from my side then.
