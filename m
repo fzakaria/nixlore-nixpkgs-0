@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "programmerlexi" <programmerlexi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mumps: 5.8.2 -> 5.9.0
-Date: Wed, 29 Apr 2026 15:48:55 +0000
-Message-ID: <514761.patch.d098bc81ff9f@nixpkgs.nixlore.dev>
-In-Reply-To: <514761@nixpkgs.nixlore.dev>
-References: <514761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/limine: fix secure boot key generation when using impermanence
+Date: Wed, 29 Apr 2026 15:51:47 +0000
+Message-ID: <514762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514761/commits/d098bc81ff9f803ebb542cb2320421670e9ea4a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514762
+X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/mumps/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This patch makes the install script check for the existence of the keys directory instead of the sbctl directory, to allow key generation when using impermanence.
 
-diff --git a/pkgs/by-name/mu/mumps/package.nix b/pkgs/by-name/mu/mumps/package.nix
-index 556649396352..be335118508c 100644
---- a/pkgs/by-name/mu/mumps/package.nix
-+++ b/pkgs/by-name/mu/mumps/package.nix
-@@ -49,7 +49,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mumps";
--  version = "5.8.2";
-+  version = "5.9.0";
-   # makeFlags contain space and one should use makeFlagsArray+
-   # Setting this magic var is an optional solution
-   __structuredAttrs = true;
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchzip {
-     url = "https://mumps-solver.org/MUMPS_${finalAttrs.version}.tar.gz";
--    hash = "sha256-AzCzNUd+NFP7Jat4cw1YpA9160cvW1zXLoLxstsbtHA=";
-+    hash = "sha256-6dytNY5IbuPcOOnCPdE08hNPS09eNrJeoNdJXhLnB5I=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+Fixes #514756
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514762
+base-commit: a9ade7fa99e4d4f722da4b16e73771180ee8fa1a
