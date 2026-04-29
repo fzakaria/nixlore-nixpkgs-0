@@ -1,15 +1,17 @@
-From: "rseichter" <rseichter@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Option "services.automx2.domain" should support a list of strings
-Date: Wed, 29 Apr 2026 00:30:04 +0000
-Message-ID: <514419.c4340054032@nixpkgs.nixlore.dev>
-In-Reply-To: <514419@nixpkgs.nixlore.dev>
-References: <514419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishu-cli: 1.21.0 -> 1.22.0
+Date: Wed, 29 Apr 2026 01:13:11 +0000
+Message-ID: <514507.r4193518531@nixpkgs.nixlore.dev>
+In-Reply-To: <514507@nixpkgs.nixlore.dev>
+References: <514507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514419#issuecomment-4340054032
-X-GitHub-Login: rseichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514507#pullrequestreview-4193518531
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I'm mentioning you in this issue because you committed the service definition, and I don't know if there is a designated maintainer? I hope this is not considered rude.
+Approved.
+
+Reviewed-by: chillcicada <chillcicada@users.noreply.github.com>
