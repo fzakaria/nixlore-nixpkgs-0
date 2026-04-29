@@ -1,8 +1,8 @@
 From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] forgejo: 15.0.0 -> 15.0.1
-Date: Wed, 29 Apr 2026 14:26:22 +0000
-Message-ID: <514734.closed.1777472782@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 14:26:28 +0000
+Message-ID: <514734.reopened.1777472788@nixpkgs.nixlore.dev>
 In-Reply-To: <514734@nixpkgs.nixlore.dev>
 References: <514734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
