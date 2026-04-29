@@ -1,27 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _7zz: 26.00 -> 26.01
-Date: Wed, 29 Apr 2026 09:25:00 +0000
-Message-ID: <514393.r4195616027@nixpkgs.nixlore.dev>
-In-Reply-To: <514393@nixpkgs.nixlore.dev>
-References: <514393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-newt: 1.12.0 -> 1.12.2
+Date: Wed, 29 Apr 2026 09:26:45 +0000
+Message-ID: <514524.c4342404831@nixpkgs.nixlore.dev>
+In-Reply-To: <514524@nixpkgs.nixlore.dev>
+References: <514524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514393#pullrequestreview-4195616027
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514524#issuecomment-4342404831
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-For jprofiler it might need `-snld` for dangerous symbolic links
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/pull/511832/changes#diff-8a9d89d2338b77df29192c552223b54c3d9898f5b8c4acc0559fb3dffa386c0fR51-R53
-
-Since it's unfree and doesn't build in hydra and doesn't need `_7zz` for the linux build I can't remember if it was already broken but I'd imagine it was tbh.
+Command: `nixpkgs-review pr 514524`
+Commit: `99dee77bb66fcc316b68a1e6a14286866a05ebd8`
 
 ---
+### `x86_64-linux`
 
-LGTM
+  :white_check_mark: 1 package built:
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+- fosrl-newt
