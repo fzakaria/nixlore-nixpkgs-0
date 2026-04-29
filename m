@@ -1,15 +1,48 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: fix cross compilation
-Date: Wed, 29 Apr 2026 19:39:19 +0000
-Message-ID: <514760.merged.1777491559@nixpkgs.nixlore.dev>
-In-Reply-To: <514760@nixpkgs.nixlore.dev>
-References: <514760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
+Date: Wed, 29 Apr 2026 19:39:23 +0000
+Message-ID: <514826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514760
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826
+X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c47498145913554985b205beafeed8514dc49996.
+Switch `yb` from the Python 0.1.0 implementation to the Rust rewrite at v0.4.2.
+Homepage: https://github.com/douzebis/yb
+
+Changes:
+- Switch from `buildPythonApplication` to `rustPlatform.buildRustPackage`
+- Cargo workspace lives in `rust/` subdirectory (`cargoRoot = "rust"`)
+- System dependency is now `pcsclite` only on Linux (replaces opensc, openssl, yubico-piv-tool, yubikey-manager); on macOS, `pcsc-sys` links against `PCSC.framework` via the SDK sysroot automatically
+- Shell completions installed for bash, zsh, and fish via `installShellFiles`
+- Man pages generated and installed via `yb-gen-man` helper binary
+- `passthru.tests.integration`: NixOS VM test using `vsmartcard-vpcd` + `piv-authenticator`, exercising the full PIV stack without physical hardware
+- `nix-update-script` added for automated version updates
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+  - Tested on aarch64-darwin (Apple M1): binary runs, shell completions work
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514826
+base-commit: 93fb83c111c35a6f88e9edfb0d9c3a494f3e1400
