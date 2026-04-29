@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chroma: 2.23.1 -> 2.24.0
-Date: Wed, 29 Apr 2026 16:07:05 +0000
-Message-ID: <514771.patch.c70f03c17ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <514771@nixpkgs.nixlore.dev>
-References: <514771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ecl: import some patches from bugfix-rc branch
+Date: Wed, 29 Apr 2026 16:09:00 +0000
+Message-ID: <514772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514771/commits/c70f03c17ad40dbff429558a422a20c9f0148d76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514772
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chroma/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[Upstream is preparing a bugfix release](https://gitlab.com/embeddable-common-lisp/ecl/-/work_items/828#note_3287368359) containing a few important fixes for Sage (namely for issues [828](https://gitlab.com/embeddable-common-lisp/ecl/-/work_items/828) and [838](https://gitlab.com/embeddable-common-lisp/ecl/-/work_items/838)), but it's not clear how long that'll take. I think we should just import the two relevant patches in the meantime. Sage already overrides ecl, so in principle we could keep this localized, but I don't see why.
 
-diff --git a/pkgs/by-name/ch/chroma/package.nix b/pkgs/by-name/ch/chroma/package.nix
-index 04b828b673ef..dd31926f9880 100644
---- a/pkgs/by-name/ch/chroma/package.nix
-+++ b/pkgs/by-name/ch/chroma/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "chroma";
--  version = "2.23.1";
-+  version = "2.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "alecthomas";
-     repo = "chroma";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Znmcds0ru9VyH/0qE7KnW7l0QeRDoh9PnUPHTYPAA6w=";
-+    hash = "sha256-KfojHrRJjGT03WeBobvBO9pHsJP6I7fSxzcSlmCsaxE=";
-   };
- 
--  vendorHash = "sha256-3mmO5hjjIqVqKiSOrFFQH8OaQTviJVHrznMYsgHP82A=";
-+  vendorHash = "sha256-Vq5k4Jz4r5iZs7Yy175Ubj92eSr4v1xCtbLYhfo3OAg=";
- 
-   modRoot = "./cmd/chroma";
- 
+Fixes #514531.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514772
+base-commit: a11a847631490734c2f27c0e86d0a9b49578fe4a
