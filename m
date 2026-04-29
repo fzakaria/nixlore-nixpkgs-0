@@ -1,63 +1,47 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyscale: init at 0.3.2
-Date: Wed, 29 Apr 2026 05:21:14 +0000
-Message-ID: <514647.c4341040661@nixpkgs.nixlore.dev>
-In-Reply-To: <514647@nixpkgs.nixlore.dev>
-References: <514647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qalculate-gtk: fix darwin build
+Date: Wed, 29 Apr 2026 05:23:35 +0000
+Message-ID: <514649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514647#issuecomment-4341040661
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514649
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 514647`
-Commit: [`9f4d50e2d335e699c755e03688b2ecd173dfd849`](https://github.com/NixOS/nixpkgs/commit/9f4d50e2d335e699c755e03688b2ecd173dfd849) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f4d50e2d335e699c755e03688b2ecd173dfd849..pull/514647/head))
-Merge: [`fc912bb2db44c0c7e017a1a3e6ec9e78eb6f87a9`](https://github.com/NixOS/nixpkgs/commit/fc912bb2db44c0c7e017a1a3e6ec9e78eb6f87a9)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/25092112194
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.cyscale
-- python313Packages.cyscale.dist
-- python314Packages.cyscale
-- python314Packages.cyscale.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.cyscale
-- python313Packages.cyscale.dist
-- python314Packages.cyscale
-- python314Packages.cyscale.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.cyscale
-- python313Packages.cyscale.dist
-- python314Packages.cyscale
-- python314Packages.cyscale.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.cyscale
-- python313Packages.cyscale.dist
-- python314Packages.cyscale
-- python314Packages.cyscale.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/514649
+base-commit: 3e4efae07654afe5bc57b011111cd9eb7fd2a156
