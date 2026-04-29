@@ -1,19 +1,24 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-udeps: 0.1.60 -> 0.1.61
-Date: Wed, 29 Apr 2026 05:46:02 +0000
-Message-ID: <514602.r4194457704@nixpkgs.nixlore.dev>
-In-Reply-To: <514602@nixpkgs.nixlore.dev>
-References: <514602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] modrinth-app-unwrapped: 0.13.3 -> 0.13.6
+Date: Wed, 29 Apr 2026 05:46:16 +0000
+Message-ID: <514650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514602#pullrequestreview-4194457704
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514650
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #514510.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514650
+base-commit: 755f5aa91337890c432639c60b6064bb7fe67769
