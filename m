@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fresh-editor: 0.2.25 -> 0.3.2
-Date: Wed, 29 Apr 2026 19:50:18 +0000
-Message-ID: <514833.patch.b2df1175ca78@nixpkgs.nixlore.dev>
-In-Reply-To: <514833@nixpkgs.nixlore.dev>
-References: <514833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
+Date: Wed, 29 Apr 2026 19:52:08 +0000
+Message-ID: <514826.c4347028359@nixpkgs.nixlore.dev>
+In-Reply-To: <514826@nixpkgs.nixlore.dev>
+References: <514826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514833/commits/b2df1175ca78b87883e502d6415f4e5a4bd174aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#issuecomment-4347028359
+X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/fresh-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
-index 6f114056da82..e2b79c9631e3 100644
---- a/pkgs/by-name/fr/fresh-editor/package.nix
-+++ b/pkgs/by-name/fr/fresh-editor/package.nix
-@@ -12,16 +12,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fresh";
--  version = "0.2.25";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "sinelaw";
-     repo = "fresh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-47m2aIc2QphYLB8yMgd/ZkIfDNymW4kE0Gtgmb0K7gk=";
-+    hash = "sha256-1i87gZgAicFKEIfI3aqek8pHT+iDI7Y4awyBGzLcggo=";
-   };
- 
--  cargoHash = "sha256-lirATYtgg6RxJSR3fLb7Welkra1zabffGLqtg5bR4NM=";
-+  cargoHash = "sha256-l88eXpCoMQV63iZ1tLwjeM+TVH/Juibr5MHX3sL6jLA=";
- 
-   nativeBuildInputs = [
-     gzip
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514826 --package yb`
+Commit: `3611c75d4a296ec3a185d1aa1c9b3fec199c38f8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yb
