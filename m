@@ -1,29 +1,21 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rewaita: 1.1.1 -> 1.1.7
-Date: Wed, 29 Apr 2026 22:14:54 +0000
-Message-ID: <511718.r4201112641@nixpkgs.nixlore.dev>
-In-Reply-To: <511718@nixpkgs.nixlore.dev>
-References: <511718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] goose-cli: 1.28.0 -> 1.47.0; goose-desktop: init at 1.47.0
+Date: Wed, 29 Apr 2026 22:24:29 +0000
+Message-ID: <511735.c4347967053@nixpkgs.nixlore.dev>
+In-Reply-To: <511735@nixpkgs.nixlore.dev>
+References: <511735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511718#pullrequestreview-4201112641
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735#issuecomment-4347967053
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Pushed `9084272f7381` with the review cleanup and split the shared `electron_41` change out to #514877.
 
-seems like pyciede2000 needs to be added to python deps:
-```
-Traceback (most recent call last):
-  File "/nix/store/n91wqb52z22v1yzm883n0pghnnlqdlc2-rewaita-1.1.2/bin/.rewaita-wrapped", line 47, in <module>
-    from rewaita import main
-  File "/nix/store/n91wqb52z22v1yzm883n0pghnnlqdlc2-rewaita-1.1.2/share/rewaita/rewaita/main.py", line 27, in <module>
-    from .utils import Preferences
-  File "/nix/store/n91wqb52z22v1yzm883n0pghnnlqdlc2-rewaita-1.1.2/share/rewaita/rewaita/utils.py", line 22, in <module>
-    from .image_modifier import hex_to_rgb, find_closest_color
-  File "/nix/store/n91wqb52z22v1yzm883n0pghnnlqdlc2-rewaita-1.1.2/share/rewaita/rewaita/image_modifier.py", line 22, in <module>
-    from pyciede2000 import ciede2000
-ModuleNotFoundError: No module named 'pyciede2000'
-```
+Local validation completed for this head:
+- `nix build -f . goose-cli`
+- `./result/bin/goose --version` -> `1.33.1`
+- `nix build -L --keep-going -f . goose-desktop`
+- `nix build --no-link --impure --expr '(import ./. {}).goose-desktop.tests.smoke'`\n- `./pkgs/by-name/go/goose-cli/update.sh` no-ops cleanly at `1.33.1`\n\nNew nixpkgs-review-gha run: https://github.com/caniko/nixpkgs-review-gha/actions/runs/25137006755
