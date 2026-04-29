@@ -1,48 +1,53 @@
 From: "xmnlz" <lemmeq9@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add xmnlz
-Date: Wed, 29 Apr 2026 00:16:09 +0000
-Message-ID: <514596.patch.fd66ed2aa991@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] anytype: fix desktop entry
+Date: Wed, 29 Apr 2026 00:16:10 +0000
+Message-ID: <514596.patch.25b3f18c18a5@nixpkgs.nixlore.dev>
 In-Reply-To: <514596@nixpkgs.nixlore.dev>
 References: <514596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514596/commits/fd66ed2aa99156eeb713ad94cc93d7e89befe0bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514596/commits/25b3f18c18a5784245e99660e6052e92d209fcc2
 X-GitHub-Login: xmnlz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix     | 6 ++++++
- pkgs/by-name/an/anytype/package.nix | 1 +
- 2 files changed, 7 insertions(+)
+ .../an/anytype/0003-remove-desktop-entry.patch    | 15 +++++++++++++++
+ pkgs/by-name/an/anytype/package.nix               |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/by-name/an/anytype/0003-remove-desktop-entry.patch
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8adce8dda6ee..a2673a33411b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -29792,6 +29792,12 @@
-     githubId = 5629059;
-     name = "Xavier Lambein";
-   };
-+  xmnlz = {
-+    name = "xmnlz";
-+    github = "xmnlz";
-+    githubId = 63904972;
-+    email = "lemmeq9+nixos@gmail.com";
-+  };
-   xnaveira = {
-     email = "xnaveira@gmail.com";
-     github = "xnaveira";
+diff --git a/pkgs/by-name/an/anytype/0003-remove-desktop-entry.patch b/pkgs/by-name/an/anytype/0003-remove-desktop-entry.patch
+new file mode 100644
+index 000000000000..e772bdff71c6
+--- /dev/null
++++ b/pkgs/by-name/an/anytype/0003-remove-desktop-entry.patch
+@@ -0,0 +1,15 @@
++diff --git a/electron/js/util.js b/electron/js/util.js
++index da18f41ad0..bb07ec9f21 100644
++--- a/electron/js/util.js
+++++ b/electron/js/util.js
++@@ -314,7 +314,9 @@ class Util {
++ 		if (!is.linux) {
++ 			return;
++ 		};
++-
+++		// NixOS: desktop entries are managed by the package, avoid 
+++		// writing user-local anytype.desktop which goes stale on updates
+++		return;
++ 		const { execFile } = require('child_process');
++ 		const home = process.env.HOME || '';
++ 		const dataHome = process.env.XDG_DATA_HOME || path.join(home, '.local', 'share');
 diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-index 08f946bbeedd..f38501ae555d 100644
+index f38501ae555d..5179ed28a139 100644
 --- a/pkgs/by-name/an/anytype/package.nix
 +++ b/pkgs/by-name/an/anytype/package.nix
-@@ -139,6 +139,7 @@ buildNpmPackage (finalAttrs: {
-       autrimpo
-       adda
-       kira-bruneau
-+      xmnlz
-     ];
-     platforms = [
-       "x86_64-linux"
+@@ -57,6 +57,7 @@ buildNpmPackage (finalAttrs: {
+   patches = [
+     ./0001-feat-update-Disable-auto-checking-for-updates-and-updating-manually.patch
+     ./0002-remove-grpc-devtools.patch
++    ./0003-remove-desktop-entry.patch
+   ];
+ 
+   buildPhase = ''
