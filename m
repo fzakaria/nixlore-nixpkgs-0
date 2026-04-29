@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] various: Fix dead changelog urls
-Date: Wed, 29 Apr 2026 22:34:48 +0000
-Message-ID: <514344.merged.1777502088@nixpkgs.nixlore.dev>
-In-Reply-To: <514344@nixpkgs.nixlore.dev>
-References: <514344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roc: fix changelog URL
+Date: Wed, 29 Apr 2026 22:39:38 +0000
+Message-ID: <514369.merged.1777502378@nixpkgs.nixlore.dev>
+In-Reply-To: <514369@nixpkgs.nixlore.dev>
+References: <514369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514369
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c6bb6dc5381bc19ddd42b5c061a46292beb9bfb.
+Merged into master as 7d8e1c161b2085e82adbfc739e579a400c7bbbe6.
