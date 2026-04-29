@@ -1,31 +1,181 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] python313Packages.qiskit-optimization: update changelog
-Date: Wed, 29 Apr 2026 23:57:50 +0000
-Message-ID: <514904.patch.287fd6e338e3@nixpkgs.nixlore.dev>
-In-Reply-To: <514904@nixpkgs.nixlore.dev>
-References: <514904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Plack: 1.0050 -> 1.0053
+Date: Wed, 29 Apr 2026 23:58:16 +0000
+Message-ID: <514896.c4348381234@nixpkgs.nixlore.dev>
+In-Reply-To: <514896@nixpkgs.nixlore.dev>
+References: <514896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514904/commits/287fd6e338e379b3d84752ca9609a48d61e71c02
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514896#issuecomment-4348381234
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qiskit-optimization/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/qiskit-optimization/default.nix b/pkgs/development/python-modules/qiskit-optimization/default.nix
-index d51312439c8d..db2f8198d5fa 100644
---- a/pkgs/development/python-modules/qiskit-optimization/default.nix
-+++ b/pkgs/development/python-modules/qiskit-optimization/default.nix
-@@ -63,7 +63,7 @@ buildPythonPackage rec {
-     description = "Software for developing quantum computing programs";
-     homepage = "https://qiskit.org";
-     downloadPage = "https://github.com/QISKit/qiskit-optimization/releases";
--    changelog = "https://qiskit.org/documentation/release_notes.html";
-+    changelog = "https://quantum.cloud.ibm.com/docs/en/api/qiskit/release-notes";
-     license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514896`
+Commit: `969ed2bc64e3f9be1fac6955f52593be95e5a6c4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 155 packages built:
+
+- hydra
+- hydra.doc
+- nix-serve
+- perlPackages.CacheKyotoTycoon (perl5Packages.CacheKyotoTycoon)
+- perlPackages.CacheKyotoTycoon.devdoc (perl5Packages.CacheKyotoTycoon.devdoc)
+- perlPackages.CatalystActionREST (perl5Packages.CatalystActionREST)
+- perlPackages.CatalystActionREST.devdoc (perl5Packages.CatalystActionREST.devdoc)
+- perlPackages.CatalystActionRenderView (perl5Packages.CatalystActionRenderView)
+- perlPackages.CatalystActionRenderView.devdoc (perl5Packages.CatalystActionRenderView.devdoc)
+- perlPackages.CatalystAuthenticationCredentialHTTP (perl5Packages.CatalystAuthenticationCredentialHTTP)
+- perlPackages.CatalystAuthenticationCredentialHTTP.devdoc (perl5Packages.CatalystAuthenticationCredentialHTTP.devdoc)
+- perlPackages.CatalystAuthenticationStoreDBIxClass (perl5Packages.CatalystAuthenticationStoreDBIxClass)
+- perlPackages.CatalystAuthenticationStoreDBIxClass.devdoc (perl5Packages.CatalystAuthenticationStoreDBIxClass.devdoc)
+- perlPackages.CatalystAuthenticationStoreHtpasswd (perl5Packages.CatalystAuthenticationStoreHtpasswd)
+- perlPackages.CatalystAuthenticationStoreHtpasswd.devdoc (perl5Packages.CatalystAuthenticationStoreHtpasswd.devdoc)
+- perlPackages.CatalystAuthenticationStoreLDAP (perl5Packages.CatalystAuthenticationStoreLDAP)
+- perlPackages.CatalystAuthenticationStoreLDAP.devdoc (perl5Packages.CatalystAuthenticationStoreLDAP.devdoc)
+- perlPackages.CatalystComponentInstancePerContext (perl5Packages.CatalystComponentInstancePerContext)
+- perlPackages.CatalystComponentInstancePerContext.devdoc (perl5Packages.CatalystComponentInstancePerContext.devdoc)
+- perlPackages.CatalystControllerHTMLFormFu (perl5Packages.CatalystControllerHTMLFormFu)
+- perlPackages.CatalystControllerHTMLFormFu.devdoc (perl5Packages.CatalystControllerHTMLFormFu.devdoc)
+- perlPackages.CatalystControllerPOD (perl5Packages.CatalystControllerPOD)
+- perlPackages.CatalystControllerPOD.devdoc (perl5Packages.CatalystControllerPOD.devdoc)
+- perlPackages.CatalystDevel (perl5Packages.CatalystDevel)
+- perlPackages.CatalystDevel.devdoc (perl5Packages.CatalystDevel.devdoc)
+- perlPackages.CatalystDispatchTypeRegex (perl5Packages.CatalystDispatchTypeRegex)
+- perlPackages.CatalystDispatchTypeRegex.devdoc (perl5Packages.CatalystDispatchTypeRegex.devdoc)
+- perlPackages.CatalystModelDBICSchema (perl5Packages.CatalystModelDBICSchema)
+- perlPackages.CatalystModelDBICSchema.devdoc (perl5Packages.CatalystModelDBICSchema.devdoc)
+- perlPackages.CatalystPluginAccessLog (perl5Packages.CatalystPluginAccessLog)
+- perlPackages.CatalystPluginAccessLog.devdoc (perl5Packages.CatalystPluginAccessLog.devdoc)
+- perlPackages.CatalystPluginAuthentication (perl5Packages.CatalystPluginAuthentication)
+- perlPackages.CatalystPluginAuthentication.devdoc (perl5Packages.CatalystPluginAuthentication.devdoc)
+- perlPackages.CatalystPluginAuthorizationACL (perl5Packages.CatalystPluginAuthorizationACL)
+- perlPackages.CatalystPluginAuthorizationACL.devdoc (perl5Packages.CatalystPluginAuthorizationACL.devdoc)
+- perlPackages.CatalystPluginAuthorizationRoles (perl5Packages.CatalystPluginAuthorizationRoles)
+- perlPackages.CatalystPluginAuthorizationRoles.devdoc (perl5Packages.CatalystPluginAuthorizationRoles.devdoc)
+- perlPackages.CatalystPluginCache (perl5Packages.CatalystPluginCache)
+- perlPackages.CatalystPluginCache.devdoc (perl5Packages.CatalystPluginCache.devdoc)
+- perlPackages.CatalystPluginCacheHTTP (perl5Packages.CatalystPluginCacheHTTP)
+- perlPackages.CatalystPluginCacheHTTP.devdoc (perl5Packages.CatalystPluginCacheHTTP.devdoc)
+- perlPackages.CatalystPluginCaptcha (perl5Packages.CatalystPluginCaptcha)
+- perlPackages.CatalystPluginCaptcha.devdoc (perl5Packages.CatalystPluginCaptcha.devdoc)
+- perlPackages.CatalystPluginConfigLoader (perl5Packages.CatalystPluginConfigLoader)
+- perlPackages.CatalystPluginConfigLoader.devdoc (perl5Packages.CatalystPluginConfigLoader.devdoc)
+- perlPackages.CatalystPluginFormValidator (perl5Packages.CatalystPluginFormValidator)
+- perlPackages.CatalystPluginFormValidator.devdoc (perl5Packages.CatalystPluginFormValidator.devdoc)
+- perlPackages.CatalystPluginFormValidatorSimple (perl5Packages.CatalystPluginFormValidatorSimple)
+- perlPackages.CatalystPluginFormValidatorSimple.devdoc (perl5Packages.CatalystPluginFormValidatorSimple.devdoc)
+- perlPackages.CatalystPluginPrometheusTiny (perl5Packages.CatalystPluginPrometheusTiny)
+- perlPackages.CatalystPluginPrometheusTiny.devdoc (perl5Packages.CatalystPluginPrometheusTiny.devdoc)
+- perlPackages.CatalystPluginSession (perl5Packages.CatalystPluginSession)
+- perlPackages.CatalystPluginSession.devdoc (perl5Packages.CatalystPluginSession.devdoc)
+- perlPackages.CatalystPluginSessionDynamicExpiry (perl5Packages.CatalystPluginSessionDynamicExpiry)
+- perlPackages.CatalystPluginSessionDynamicExpiry.devdoc (perl5Packages.CatalystPluginSessionDynamicExpiry.devdoc)
+- perlPackages.CatalystPluginSessionStateCookie (perl5Packages.CatalystPluginSessionStateCookie)
+- perlPackages.CatalystPluginSessionStateCookie.devdoc (perl5Packages.CatalystPluginSessionStateCookie.devdoc)
+- perlPackages.CatalystPluginSessionStoreFastMmap (perl5Packages.CatalystPluginSessionStoreFastMmap)
+- perlPackages.CatalystPluginSessionStoreFastMmap.devdoc (perl5Packages.CatalystPluginSessionStoreFastMmap.devdoc)
+- perlPackages.CatalystPluginSessionStoreFile (perl5Packages.CatalystPluginSessionStoreFile)
+- perlPackages.CatalystPluginSessionStoreFile.devdoc (perl5Packages.CatalystPluginSessionStoreFile.devdoc)
+- perlPackages.CatalystPluginSmartURI (perl5Packages.CatalystPluginSmartURI)
+- perlPackages.CatalystPluginSmartURI.devdoc (perl5Packages.CatalystPluginSmartURI.devdoc)
+- perlPackages.CatalystPluginStackTrace (perl5Packages.CatalystPluginStackTrace)
+- perlPackages.CatalystPluginStackTrace.devdoc (perl5Packages.CatalystPluginStackTrace.devdoc)
+- perlPackages.CatalystPluginStaticSimple (perl5Packages.CatalystPluginStaticSimple)
+- perlPackages.CatalystPluginStaticSimple.devdoc (perl5Packages.CatalystPluginStaticSimple.devdoc)
+- perlPackages.CatalystPluginStatusMessage (perl5Packages.CatalystPluginStatusMessage)
+- perlPackages.CatalystPluginStatusMessage.devdoc (perl5Packages.CatalystPluginStatusMessage.devdoc)
+- perlPackages.CatalystRuntime (perl5Packages.CatalystRuntime)
+- perlPackages.CatalystRuntime.devdoc (perl5Packages.CatalystRuntime.devdoc)
+- perlPackages.CatalystTraitForRequestProxyBase (perl5Packages.CatalystTraitForRequestProxyBase)
+- perlPackages.CatalystTraitForRequestProxyBase.devdoc (perl5Packages.CatalystTraitForRequestProxyBase.devdoc)
+- perlPackages.CatalystViewCSV (perl5Packages.CatalystViewCSV)
+- perlPackages.CatalystViewCSV.devdoc (perl5Packages.CatalystViewCSV.devdoc)
+- perlPackages.CatalystViewDownload (perl5Packages.CatalystViewDownload)
+- perlPackages.CatalystViewDownload.devdoc (perl5Packages.CatalystViewDownload.devdoc)
+- perlPackages.CatalystViewJSON (perl5Packages.CatalystViewJSON)
+- perlPackages.CatalystViewJSON.devdoc (perl5Packages.CatalystViewJSON.devdoc)
+- perlPackages.CatalystViewTT (perl5Packages.CatalystViewTT)
+- perlPackages.CatalystViewTT.devdoc (perl5Packages.CatalystViewTT.devdoc)
+- perlPackages.CatalystXComponentTraits (perl5Packages.CatalystXComponentTraits)
+- perlPackages.CatalystXComponentTraits.devdoc (perl5Packages.CatalystXComponentTraits.devdoc)
+- perlPackages.CatalystXRoleApplicator (perl5Packages.CatalystXRoleApplicator)
+- perlPackages.CatalystXRoleApplicator.devdoc (perl5Packages.CatalystXRoleApplicator.devdoc)
+- perlPackages.CatalystXScriptServerStarman (perl5Packages.CatalystXScriptServerStarman)
+- perlPackages.CatalystXScriptServerStarman.devdoc (perl5Packages.CatalystXScriptServerStarman.devdoc)
+- perlPackages.Catmandu (perl5Packages.Catmandu)
+- perlPackages.Catmandu.devdoc (perl5Packages.Catmandu.devdoc)
+- perlPackages.Corona (perl5Packages.Corona)
+- perlPackages.Corona.devdoc (perl5Packages.Corona.devdoc)
+- perlPackages.Furl (perl5Packages.Furl)
+- perlPackages.Furl.devdoc (perl5Packages.Furl.devdoc)
+- perlPackages.HTMLMasonPSGIHandler (perl5Packages.HTMLMasonPSGIHandler)
+- perlPackages.HTMLMasonPSGIHandler.devdoc (perl5Packages.HTMLMasonPSGIHandler.devdoc)
+- perlPackages.LWPUserAgentDNSHosts (perl5Packages.LWPUserAgentDNSHosts)
+- perlPackages.LWPUserAgentDNSHosts.devdoc (perl5Packages.LWPUserAgentDNSHosts.devdoc)
+- perlPackages.NetAmazonS3 (perl5Packages.NetAmazonS3)
+- perlPackages.NetAmazonS3.devdoc (perl5Packages.NetAmazonS3.devdoc)
+- perlPackages.Plack (perl5Packages.Plack)
+- perlPackages.Plack.devdoc (perl5Packages.Plack.devdoc)
+- perlPackages.PlackAppProxy (perl5Packages.PlackAppProxy)
+- perlPackages.PlackAppProxy.devdoc (perl5Packages.PlackAppProxy.devdoc)
+- perlPackages.PlackMiddlewareAuthDigest (perl5Packages.PlackMiddlewareAuthDigest)
+- perlPackages.PlackMiddlewareAuthDigest.devdoc (perl5Packages.PlackMiddlewareAuthDigest.devdoc)
+- perlPackages.PlackMiddlewareConsoleLogger (perl5Packages.PlackMiddlewareConsoleLogger)
+- perlPackages.PlackMiddlewareConsoleLogger.devdoc (perl5Packages.PlackMiddlewareConsoleLogger.devdoc)
+- perlPackages.PlackMiddlewareDebug (perl5Packages.PlackMiddlewareDebug)
+- perlPackages.PlackMiddlewareDebug.devdoc (perl5Packages.PlackMiddlewareDebug.devdoc)
+- perlPackages.PlackMiddlewareDeflater (perl5Packages.PlackMiddlewareDeflater)
+- perlPackages.PlackMiddlewareDeflater.devdoc (perl5Packages.PlackMiddlewareDeflater.devdoc)
+- perlPackages.PlackMiddlewareFixMissingBodyInRedirect (perl5Packages.PlackMiddlewareFixMissingBodyInRedirect)
+- perlPackages.PlackMiddlewareFixMissingBodyInRedirect.devdoc (perl5Packages.PlackMiddlewareFixMissingBodyInRedirect.devdoc)
+- perlPackages.PlackMiddlewareHeader (perl5Packages.PlackMiddlewareHeader)
+- perlPackages.PlackMiddlewareHeader.devdoc (perl5Packages.PlackMiddlewareHeader.devdoc)
+- perlPackages.PlackMiddlewareMethodOverride (perl5Packages.PlackMiddlewareMethodOverride)
+- perlPackages.PlackMiddlewareMethodOverride.devdoc (perl5Packages.PlackMiddlewareMethodOverride.devdoc)
+- perlPackages.PlackMiddlewareRemoveRedundantBody (perl5Packages.PlackMiddlewareRemoveRedundantBody)
+- perlPackages.PlackMiddlewareRemoveRedundantBody.devdoc (perl5Packages.PlackMiddlewareRemoveRedundantBody.devdoc)
+- perlPackages.PlackMiddlewareReverseProxy (perl5Packages.PlackMiddlewareReverseProxy)
+- perlPackages.PlackMiddlewareReverseProxy.devdoc (perl5Packages.PlackMiddlewareReverseProxy.devdoc)
+- perlPackages.PlackMiddlewareSession (perl5Packages.PlackMiddlewareSession)
+- perlPackages.PlackMiddlewareSession.devdoc (perl5Packages.PlackMiddlewareSession.devdoc)
+- perlPackages.PlackTestExternalServer (perl5Packages.PlackTestExternalServer)
+- perlPackages.PlackTestExternalServer.devdoc (perl5Packages.PlackTestExternalServer.devdoc)
+- perlPackages.PrometheusTiny (perl5Packages.PrometheusTiny)
+- perlPackages.PrometheusTiny.devdoc (perl5Packages.PrometheusTiny.devdoc)
+- perlPackages.PrometheusTinyShared (perl5Packages.PrometheusTinyShared)
+- perlPackages.PrometheusTinyShared.devdoc (perl5Packages.PrometheusTinyShared.devdoc)
+- perlPackages.SeleniumRemoteDriver (perl5Packages.SeleniumRemoteDriver)
+- perlPackages.SeleniumRemoteDriver.devdoc (perl5Packages.SeleniumRemoteDriver.devdoc)
+- perlPackages.Starlet (perl5Packages.Starlet)
+- perlPackages.Starlet.devdoc (perl5Packages.Starlet.devdoc)
+- perlPackages.Starman (perl5Packages.Starman)
+- perlPackages.Starman.devdoc (perl5Packages.Starman.devdoc)
+- perlPackages.TaskCatalystTutorial (perl5Packages.TaskCatalystTutorial)
+- perlPackages.TaskCatalystTutorial.devdoc (perl5Packages.TaskCatalystTutorial.devdoc)
+- perlPackages.TaskPlack (perl5Packages.TaskPlack)
+- perlPackages.TaskPlack.devdoc (perl5Packages.TaskPlack.devdoc)
+- perlPackages.TestFakeHTTPD (perl5Packages.TestFakeHTTPD)
+- perlPackages.TestFakeHTTPD.devdoc (perl5Packages.TestFakeHTTPD.devdoc)
+- perlPackages.TestLWPUserAgent (perl5Packages.TestLWPUserAgent)
+- perlPackages.TestLWPUserAgent.devdoc (perl5Packages.TestLWPUserAgent.devdoc)
+- perlPackages.TestWWWMechanizeCatalyst (perl5Packages.TestWWWMechanizeCatalyst)
+- perlPackages.TestWWWMechanizeCatalyst.devdoc (perl5Packages.TestWWWMechanizeCatalyst.devdoc)
+- perlPackages.TestWWWMechanizePSGI (perl5Packages.TestWWWMechanizePSGI)
+- perlPackages.TestWWWMechanizePSGI.devdoc (perl5Packages.TestWWWMechanizePSGI.devdoc)
+- perlPackages.Twiggy (perl5Packages.Twiggy)
+- perlPackages.Twiggy.devdoc (perl5Packages.Twiggy.devdoc)
+- perlPackages.WebMachine (perl5Packages.WebMachine)
+- perlPackages.WebMachine.devdoc (perl5Packages.WebMachine.devdoc)
+- public-inbox
+- public-inbox.devdoc
+- public-inbox.sa_config
+- rt
