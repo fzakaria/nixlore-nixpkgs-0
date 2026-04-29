@@ -1,27 +1,17 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] various: oddball performance improvements for key functions
-Date: Wed, 29 Apr 2026 13:01:13 +0000
-Message-ID: <514494.rc3161163345@nixpkgs.nixlore.dev>
-In-Reply-To: <514494.rc3160334751@nixpkgs.nixlore.dev>
-References: <514494@nixpkgs.nixlore.dev> <514494.rc3160334751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] stdenv/check-meta: various performance cleanups
+Date: Wed, 29 Apr 2026 13:12:43 +0000
+Message-ID: <514492.r4197236341@nixpkgs.nixlore.dev>
+In-Reply-To: <514492@nixpkgs.nixlore.dev>
+References: <514492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514494#discussion_r3161163345
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514492#pullrequestreview-4197236341
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -1169,12 +1169,7 @@ in
-> [...]
->    */
-> -  mirrorFunctionArgs =
-> -    f:
-> -    let
-> -      fArgs = functionArgs f;
-> -    in
-> -    g: setFunctionArgs g fArgs;
-> +  mirrorFunctionArgs = f: g: setFunctionArgs g (functionArgs f);
+Approved.
 
-Good catch - I should've realized this. Dropped the commit.
+Reviewed-by: adisbladis <adisbladis@users.noreply.github.com>
