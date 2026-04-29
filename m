@@ -1,39 +1,17 @@
-From: "Renato Garcia" <fgarcia.renato@gmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.icecream: 2.1.10 -> 2.2.0
-Date: Wed, 29 Apr 2026 20:16:51 +0000
-Message-ID: <514841.patch.1292b66a2e2d@nixpkgs.nixlore.dev>
-In-Reply-To: <514841@nixpkgs.nixlore.dev>
-References: <514841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
+Date: Wed, 29 Apr 2026 20:17:25 +0000
+Message-ID: <514826.c4347224386@nixpkgs.nixlore.dev>
+In-Reply-To: <514826@nixpkgs.nixlore.dev>
+References: <514826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514841/commits/1292b66a2e2d0cb704b7883ef7653071b45d7ee9
-X-GitHub-Login: renatoGarcia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#issuecomment-4347224386
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/icecream/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/python-modules/icecream/default.nix b/pkgs/development/python-modules/icecream/default.nix
-index e232eedd65c3..6ef3825e89b4 100644
---- a/pkgs/development/python-modules/icecream/default.nix
-+++ b/pkgs/development/python-modules/icecream/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "icecream";
--  version = "2.1.10";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gruns";
-     repo = "icecream";
-     tag = "v${version}";
--    hash = "sha256-5PFl+DIsWGbh2VR+xW/L9fYBF0VCo1B10b+mzsq85As=";
-+    hash = "sha256-8y109lTvZS50sBNzsgxxyIDf5w3gAou7RK1NxiGIziQ=";
-   };
- 
-   build-system = [ setuptools ];
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6827
