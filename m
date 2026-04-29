@@ -1,15 +1,66 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "isker" <isker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.hydro: `0-unstable-2024-11-02` -> `0-unstable-2025-12-31`
-Date: Sun, 26 Apr 2026 16:05:36 +0000
-Message-ID: <488999.merged.1777219536@nixpkgs.nixlore.dev>
-In-Reply-To: <488999@nixpkgs.nixlore.dev>
-References: <488999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] d2: fix inability to output images
+Date: Wed, 29 Apr 2026 21:54:08 +0000
+Message-ID: <488723.c4347819398@nixpkgs.nixlore.dev>
+In-Reply-To: <488723@nixpkgs.nixlore.dev>
+References: <488723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488999
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488723#issuecomment-4347819398
+X-GitHub-Login: isker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af8d4b02f57f429a4a98855607ab20b5d1c86b18.
+I think this broke d2 on darwin?
+
+```
+       error: Refusing to evaluate package 'libdrm-2.4.131' in /nix/store/l61vfkyy0qrnz9bmgx84fa7z3bjzhyp4-source/pkgs/by-name/li/libdrm/package.nix:69 because it is not available on the requested hostPlatform:
+         hostPlatform.system = "aarch64-darwin"
+         package.meta.platforms = [
+           "i686-cygwin"
+           "x86_64-cygwin"
+           "i686-freebsd"
+           "x86_64-freebsd"
+           "aarch64-freebsd"
+           "x86_64-solaris"
+           "aarch64-linux"
+           "arc-linux"
+           "armv5tel-linux"
+           "armv6l-linux"
+           "armv7a-linux"
+           "armv7l-linux"
+           "i686-linux"
+           "loongarch64-linux"
+           "m68k-linux"
+           "sh4-linux"
+           "microblaze-linux"
+           "microblazeel-linux"
+           "mips-linux"
+           "mips64-linux"
+           "mips64el-linux"
+           "mipsel-linux"
+           "powerpc-linux"
+           "powerpc64-linux"
+           "powerpc64le-linux"
+           "riscv32-linux"
+           "riscv64-linux"
+           "s390-linux"
+           "s390x-linux"
+           "x86_64-linux"
+           "aarch64-netbsd"
+           "armv6l-netbsd"
+           "armv7a-netbsd"
+           "armv7l-netbsd"
+           "i686-netbsd"
+           "m68k-netbsd"
+           "mipsel-netbsd"
+           "powerpc-netbsd"
+           "riscv32-netbsd"
+           "riscv64-netbsd"
+           "x86_64-netbsd"
+           "i686-openbsd"
+           "x86_64-openbsd"
+           "x86_64-redox"
+         ]
+```
