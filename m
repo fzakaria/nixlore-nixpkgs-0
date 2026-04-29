@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.119 -> 2.1.121
-Date: Wed, 29 Apr 2026 05:46:59 +0000
-Message-ID: <514322.merged.1777441619@nixpkgs.nixlore.dev>
-In-Reply-To: <514322@nixpkgs.nixlore.dev>
-References: <514322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfenv: 3.0.0 -> 3.2.1
+Date: Wed, 29 Apr 2026 05:51:03 +0000
+Message-ID: <514486.merged.1777441863@nixpkgs.nixlore.dev>
+In-Reply-To: <514486@nixpkgs.nixlore.dev>
+References: <514486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514322
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514486
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35cee997ed48e55c244de8139c50b6b0dba21514.
+Merged into master as d22d650afb73e85c728d937e021bbc6408cef4f3.
