@@ -1,27 +1,17 @@
-From: "iciclejj" <iciclejj@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scran: init at 0.8.1
-Date: Wed, 29 Apr 2026 08:31:39 +0000
-Message-ID: <511155.c4342062091@nixpkgs.nixlore.dev>
-In-Reply-To: <511155@nixpkgs.nixlore.dev>
-References: <511155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencloud: 7.3.0 -> 7.4.0
+Date: Wed, 29 Apr 2026 09:13:56 +0000
+Message-ID: <511471.c4342322015@nixpkgs.nixlore.dev>
+In-Reply-To: <511471@nixpkgs.nixlore.dev>
+References: <511471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511155#issuecomment-4342062091
-X-GitHub-Login: iciclejj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511471#issuecomment-4342322015
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@K900 @NickCao Any idea what's going wrong there?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 511155`
-Commit: `aeaa3bf89b9fbbe3cd637dc868f7d647db75f47f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scran
+The log also doesn't reveal much AFAICS: https://nixpkgs-update-logs.nix-community.org/opencloud/2026-04-19.log
