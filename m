@@ -1,17 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] modrinth-app-unwrapped: 0.13.3 -> 0.13.6
-Date: Wed, 29 Apr 2026 13:53:22 +0000
-Message-ID: <514650.r4197586441@nixpkgs.nixlore.dev>
-In-Reply-To: <514650@nixpkgs.nixlore.dev>
-References: <514650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11.persistenced: clean up and fix cross-compilation
+Date: Wed, 29 Apr 2026 13:53:36 +0000
+Message-ID: <514725.merged.1777470816@nixpkgs.nixlore.dev>
+In-Reply-To: <514725@nixpkgs.nixlore.dev>
+References: <514725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514650#pullrequestreview-4197586441
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514725
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Merged into master as b10d044c5a53e0fd62cfbf626dc29fd8240efeee.
