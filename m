@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pbgopy: 0.3.0 -> 0.4.0
+Subject: Re: [PATCH 0/1] oauth2c: 1.19.0 -> 1.20.0
 Date: Wed, 29 Apr 2026 21:16:22 +0000
-Message-ID: <514748.merged.1777497382@nixpkgs.nixlore.dev>
-In-Reply-To: <514748@nixpkgs.nixlore.dev>
-References: <514748@nixpkgs.nixlore.dev>
+Message-ID: <514750.merged.1777497382@nixpkgs.nixlore.dev>
+In-Reply-To: <514750@nixpkgs.nixlore.dev>
+References: <514750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514750
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e24ced8c9812e10e1e6ea985d87b8c5b1001219f.
+Merged into master as 26c1e05fa4127f9d7ec61e006cb32c32647b1ac5.
