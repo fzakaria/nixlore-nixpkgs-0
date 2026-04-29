@@ -1,15 +1,17 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] outline: 1.6.1 -> 1.7.0
-Date: Wed, 29 Apr 2026 08:41:13 +0000
-Message-ID: <514384.merged.1777452073@nixpkgs.nixlore.dev>
-In-Reply-To: <514384@nixpkgs.nixlore.dev>
-References: <514384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proftpd: 1.3.9 -> 1.3.9a
+Date: Wed, 29 Apr 2026 09:01:04 +0000
+Message-ID: <514289.r4195462973@nixpkgs.nixlore.dev>
+In-Reply-To: <514289@nixpkgs.nixlore.dev>
+References: <514289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514384
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514289#pullrequestreview-4195462973
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 8cf8abd7d0205ca2366fa8de194adc5c09afdeec.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
