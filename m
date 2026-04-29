@@ -1,22 +1,24 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: remove unused let bindings and @args
-Date: Wed, 29 Apr 2026 21:51:14 +0000
-Message-ID: <514611.rc3164384073@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 21:53:23 +0000
+Message-ID: <514611.rc3164394184@nixpkgs.nixlore.dev>
 In-Reply-To: <514611.patch.aaf956a540a9@nixpkgs.nixlore.dev>
 References: <514611@nixpkgs.nixlore.dev> <514611.patch.aaf956a540a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514611#discussion_r3164384073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514611#discussion_r3164394184
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zf/zfp/package.nix b/pkgs/by-name/zf/zfp/package.nix
-> @@ -19,7 +19,6 @@
->  }@inputs:
+> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+> @@ -107,7 +107,6 @@ let
 >  
->  let
-> -  stdenv = throw "Use effectiveStdenv instead";
+>    # It's necessary to consistently use backendStdenv when building with CUDA
+>    # support, otherwise we get libstdc++ errors downstream
 
-Should this be an assert?
+Delete or replace with assert.
+
+```suggestion
+```
