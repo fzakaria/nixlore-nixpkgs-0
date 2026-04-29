@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.requests-hardened: 1.2.0 -> 1.2.2
-Date: Wed, 29 Apr 2026 07:27:20 +0000
-Message-ID: <514670.patch.66fb330b5464@nixpkgs.nixlore.dev>
-In-Reply-To: <514670@nixpkgs.nixlore.dev>
-References: <514670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
+Date: Wed, 29 Apr 2026 07:29:02 +0000
+Message-ID: <514587.c4341695676@nixpkgs.nixlore.dev>
+In-Reply-To: <514587@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514670/commits/66fb330b5464719e7d9bbebd2e9a6cbd0c83b418
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#issuecomment-4341695676
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e715a6bfe2ad4c35e0e2e1b1045a1f5b5a66204c)
----
- pkgs/development/python-modules/requests-hardened/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> accessibility tools don't generate code, which is what this policy should regulate, they only interpret existing media, such as reading the given text or type from the person's voice
 
-diff --git a/pkgs/development/python-modules/requests-hardened/default.nix b/pkgs/development/python-modules/requests-hardened/default.nix
-index d1078070bfc3..45d6448958e7 100644
---- a/pkgs/development/python-modules/requests-hardened/default.nix
-+++ b/pkgs/development/python-modules/requests-hardened/default.nix
-@@ -14,14 +14,14 @@
- }:
- buildPythonPackage rec {
-   pname = "requests-hardened";
--  version = "1.2.0";
-+  version = "1.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "saleor";
-     repo = "requests-hardened";
-     tag = "v${version}";
--    hash = "sha256-J4xQY2W5upJQ3hrA2hjkw8voLpxNPpekNwmyMKKAVAo=";
-+    hash = "sha256-tvSS3z1fhQdcxvsj5vK//mr5xYeIrLl+6/gtnWsiETk=";
-   };
- 
-   build-system = [ poetry-core ];
+Many speech-to-text tools nowadays definitely use language models to reduce error rates, and some are architecturally close to what is most centrally called LLMs, and possibly some of them use or will soon use unambiguously instruct-LLMs to allow specifying what kind of text one is dictating.
+
+If one includes machine translation into the accessibility umbrella, and includes code comments into the notion of code, then there too one can have LLM-generated code due to accessibility tools.
