@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "inomish" <inomish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencloud: 7.3.0 -> 7.4.0
-Date: Wed, 29 Apr 2026 09:29:35 +0000
-Message-ID: <511471.c4342423563@nixpkgs.nixlore.dev>
-In-Reply-To: <511471@nixpkgs.nixlore.dev>
-References: <511471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lufus: init at 1.0.0b1.1
+Date: Wed, 29 Apr 2026 12:41:25 +0000
+Message-ID: <511467.c4343738767@nixpkgs.nixlore.dev>
+In-Reply-To: <511467@nixpkgs.nixlore.dev>
+References: <511467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511471#issuecomment-4342423563
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511467#issuecomment-4343738767
+X-GitHub-Login: inomish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing is going wrong, r-ryantm operates on tag date, and 4.0.5 was tagged last on the repo.
+Derivation now uses finalAttrs
