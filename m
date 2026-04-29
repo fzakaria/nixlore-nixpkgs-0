@@ -1,56 +1,42 @@
-From: "myul" <52401682+mtul0729@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] siyuan: 3.6.4 -> 3.6.5
-Date: Wed, 29 Apr 2026 01:12:49 +0000
-Message-ID: <514603.patch.9c36f447ffc7@nixpkgs.nixlore.dev>
-In-Reply-To: <514603@nixpkgs.nixlore.dev>
-References: <514603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
+Date: Wed, 29 Apr 2026 01:13:25 +0000
+Message-ID: <514587.rc3158099804@nixpkgs.nixlore.dev>
+In-Reply-To: <514587.patch.e0962eb971d9@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev> <514587.patch.e0962eb971d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514603/commits/9c36f447ffc7cf7a68d30f4ba9654b1956225959
-X-GitHub-Login: mtul0729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3158099804
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f2436b79720b33b2d02e6e297303ae7f4322fd0c)
----
- pkgs/by-name/si/siyuan/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
+> [...]
+> +It is not permitted to submit automated contributions without any manual review or intervention, outside of standard community automation.
+> +Automation without any manual review must not be used as the sole arbiter of whether to merge a change.
+> +
+> +## Transparency
+> +
+> +All covered use of automated tooling for a contribution must be disclosed as part of that contribution.
+> +
+> +In the case of LLM‐based AI tooling used for commits, this **must** be in the form of a Git commit trailer in the format `Assisted-by: AGENT_NAME:MODEL_VERSION`.
 
-diff --git a/pkgs/by-name/si/siyuan/package.nix b/pkgs/by-name/si/siyuan/package.nix
-index a0e29f6f055b..6e796d271555 100644
---- a/pkgs/by-name/si/siyuan/package.nix
-+++ b/pkgs/by-name/si/siyuan/package.nix
-@@ -35,20 +35,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "siyuan";
--  version = "3.6.4";
-+  version = "3.6.5";
- 
-   src = fetchFromGitHub {
-     owner = "siyuan-note";
-     repo = "siyuan";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dfM8mlZrfq8tqxwVL+TLGT26wLOzVJmw561eicFx2VY=";
-+    hash = "sha256-3Rz8g03JHQ+52lOd92413ArE4LixioCFNSG7ytduxsA=";
-   };
- 
-   kernel = buildGoModule {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-kernel";
-     inherit (finalAttrs) src;
-     sourceRoot = "${finalAttrs.src.name}/kernel";
--    vendorHash = "sha256-TixhAJwIHQwCrA2kdpAN2vK6UeSzLMGfX85j2KtlPfQ=";
-+    vendorHash = "sha256-WXlzUtiaphaSngWd6aXQuOHiBb3a3bCNgIHypMP4YXo=";
- 
-     patches = [
-       (replaceVars ./set-pandoc-path.patch {
-@@ -99,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_9;
-     fetcherVersion = 3;
--    hash = "sha256-jvTDT0Uze+E3hQ9wU3RqKQ7RI9+OLQlewGd+kSHuZ34=";
-+    hash = "sha256-GAbP9H+c+JXymH0/vpeYOJrkkFJGVyKcpJYFeyRLSKc=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/app";
+I feel like "agent name" is a little too vague. "Agent name" could be a harness that was used (opencode, Codex etc.), it could be some sort of nickname or codename the author uses for their *agent* (a combination of harness, language model or model family, system prompt and perhaps a memory system in case of autonomous persistent agents).
+
+Additionally, `Assisted-by` could (and, in my belief, *should*, though for purposes of this policy I'd put in an RFC2119 "MAY") be used for other tools, not just language model-based coding assistance agents.
+
+I seem to recognize that the format was copied from the Linux kernel coding assistant guidelines. I think we should just copy that section in full (with explicit acknowledgment and backlink):
+
+> ```
+> Assisted-by: AGENT_NAME:MODEL_VERSION [TOOL1] [TOOL2]
+> ```
+>
+> Where:
+> - `AGENT_NAME` is the name of the AI tool or framework
+> - `MODEL_VERSION` is the specific model version used
+> - `[TOOL1] [TOOL2]` are optional specialized analysis tools used (e.g., coccinelle, sparse, smatch, clang-tidy)
+>
+> Basic development tools (git, gcc, make, editors) should not be listed.
