@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.26.3 -> 2.26.4
-Date: Wed, 29 Apr 2026 03:17:39 +0000
-Message-ID: <514621.merged.1777432659@nixpkgs.nixlore.dev>
-In-Reply-To: <514621@nixpkgs.nixlore.dev>
-References: <514621@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.optuna
+Date: Wed, 29 Apr 2026 03:19:13 +0000
+Message-ID: <514622.c4340586954@nixpkgs.nixlore.dev>
+In-Reply-To: <514622@nixpkgs.nixlore.dev>
+References: <514622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514621
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514622#issuecomment-4340586954
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1189129316edcbe0ddc3f3c02ca9a92413df5cda.
+I have bisected this to 7714e60c31c4b04d29e2ad3eaf52362a52d8ce04 from https://github.com/NixOS/nixpkgs/pull/513748 (and reverting that commit resolves). cc @GaetanLepage
