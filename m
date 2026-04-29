@@ -1,17 +1,15 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbittorrent: clarify profileDir option documentation
-Date: Wed, 29 Apr 2026 21:18:28 +0000
-Message-ID: <514837.r4200775769@nixpkgs.nixlore.dev>
-In-Reply-To: <514837@nixpkgs.nixlore.dev>
-References: <514837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: remove reference to nodejs-source
+Date: Wed, 29 Apr 2026 21:19:07 +0000
+Message-ID: <514804.c4347583732@nixpkgs.nixlore.dev>
+In-Reply-To: <514804@nixpkgs.nixlore.dev>
+References: <514804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514837#pullrequestreview-4200775769
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514804#issuecomment-4347583732
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and just follow the actions bot and merge checks issues.
-
-Thank you
+i found even more, closing since this is a general issue
