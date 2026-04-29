@@ -1,47 +1,43 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] python3Packages.viser: 1.0.20 -> 1.0.27 + clean
-Date: Wed, 29 Apr 2026 22:59:52 +0000
-Message-ID: <514883@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] python3Packages.viser: update github org name
+Date: Wed, 29 Apr 2026 22:59:53 +0000
+Message-ID: <514883.patch.a924ba8266d6@nixpkgs.nixlore.dev>
+In-Reply-To: <514883@nixpkgs.nixlore.dev>
+References: <514883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514883/commits/a924ba8266d6241500cdb51f0b96db41d7d0012a
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I checked the hash is unchanged, but that trigger a rebuild
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+thanks https://github.com/NixOS/nixpkgs/issues/514132
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514883
-base-commit: 969be92b4c32bff7a96c94f1a5d7a557f7db5b1e
+ pkgs/development/python-modules/viser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/viser/default.nix b/pkgs/development/python-modules/viser/default.nix
+index 169aa0c75566..13316cf2e98f 100644
+--- a/pkgs/development/python-modules/viser/default.nix
++++ b/pkgs/development/python-modules/viser/default.nix
+@@ -55,7 +55,7 @@ buildPythonPackage rec {
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+-    owner = "nerfstudio-project";
++    owner = "viser-project";
+     repo = "viser";
+     tag = "v${version}";
+     hash = "sha256-usnvEvuBNPrqRXV7jh0qw1ppmZgAe1CUhAwd/M5CvC0=";
+@@ -145,7 +145,7 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = {
+-    changelog = "https://github.com/nerfstudio-project/viser/releases/tag/${src.tag}";
++    changelog = "https://github.com/viser-project/viser/releases/tag/${src.tag}";
+     description = "Web-based 3D visualization + Python";
+     homepage = "https://github.com/nerfstudio-project/viser";
+     license = lib.licenses.asl20;
