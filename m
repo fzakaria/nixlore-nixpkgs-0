@@ -1,54 +1,171 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.fastapi-cli: 0.0.20 -> 0.0.24
-Date: Wed, 29 Apr 2026 04:45:41 +0000
-Message-ID: <514641.patch.a9dfd13580b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.fastapi: 0.135.3 -> 0.136.1
+Date: Wed, 29 Apr 2026 04:45:42 +0000
+Message-ID: <514641.patch.89374c78b1fa@nixpkgs.nixlore.dev>
 In-Reply-To: <514641@nixpkgs.nixlore.dev>
 References: <514641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514641/commits/a9dfd13580b14e575e56e7b38d5229e636669d78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514641/commits/89374c78b1fa3fbae554247c544814d965775eeb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fastapi/fastapi-cli/compare/0.0.20...0.0.24
+Diff: https://github.com/tiangolo/fastapi/compare/0.135.3...0.136.1
 
-Changelog: https://github.com/fastapi/fastapi-cli/releases/tag/0.0.24
+Changelog: https://github.com/fastapi/fastapi/releases/tag/0.136.1
 ---
- pkgs/development/python-modules/fastapi-cli/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../python-modules/fastapi/default.nix        | 46 ++++++++-----------
+ 1 file changed, 20 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastapi-cli/default.nix b/pkgs/development/python-modules/fastapi-cli/default.nix
-index b13bcff26a20..9a314d21ca1b 100644
---- a/pkgs/development/python-modules/fastapi-cli/default.nix
-+++ b/pkgs/development/python-modules/fastapi-cli/default.nix
-@@ -15,14 +15,14 @@
- let
-   self = buildPythonPackage rec {
-     pname = "fastapi-cli";
--    version = "0.0.20";
-+    version = "0.0.24";
-     pyproject = true;
+diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
+index 9d5aea8559e5..dae8fa0f387b 100644
+--- a/pkgs/development/python-modules/fastapi/default.nix
++++ b/pkgs/development/python-modules/fastapi/default.nix
+@@ -11,6 +11,7 @@
+   starlette,
+   pydantic,
+   typing-extensions,
++  typing-inspection,
  
-     src = fetchFromGitHub {
-       owner = "fastapi";
-       repo = "fastapi-cli";
-       tag = version;
--      hash = "sha256-RTxu6WmKmGMVsQ2izd8j8P+gGbXV91gVjb95JC52e8Q=";
-+      hash = "sha256-LEo8to1mspauTMCQ5Zf6znG0ALqF5XtauPar5bqN6/Q=";
-     };
+   # tests
+   anyio,
+@@ -18,15 +19,11 @@
+   dirty-equals,
+   flask,
+   inline-snapshot,
+-  passlib,
+   pwdlib,
+   pyjwt,
+-  pytest-asyncio,
+   pytest-xdist,
+   pytest-timeout,
+   pytestCheckHook,
+-  sqlalchemy,
+-  trio,
  
-     build-system = [ pdm-backend ];
-@@ -37,6 +37,11 @@ let
-     optional-dependencies = {
-       standard = [
-         uvicorn
-+        # FIXME package fastapi-cloud-cli
-+      ]
-+      ++ uvicorn.optional-dependencies.standard;
-+      standard-no-fastapi-cloud-cli = [
-+        uvicorn
-       ]
-       ++ uvicorn.optional-dependencies.standard;
-     };
+   # optional-dependencies
+   fastapi-cli,
+@@ -35,8 +32,6 @@
+   itsdangerous,
+   python-multipart,
+   pyyaml,
+-  ujson,
+-  orjson,
+   email-validator,
+   uvicorn,
+   pydantic-settings,
+@@ -45,28 +40,24 @@
+ 
+ buildPythonPackage rec {
+   pname = "fastapi";
+-  version = "0.135.3";
++  version = "0.136.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tiangolo";
+     repo = "fastapi";
+     tag = version;
+-    hash = "sha256-sE5d+MgmP9L+MUosRBsR+KSJkcC9i2EOOtKHq0sXjRM=";
++    hash = "sha256-0NMMCwmV9teA0QfwdKoXKLN9Oj7EZ53Z7EluQ+8/FbE=";
+   };
+ 
+   build-system = [ pdm-backend ];
+ 
+-  pythonRelaxDeps = [
+-    "anyio"
+-    "starlette"
+-  ];
+-
+   dependencies = [
+     annotated-doc
+     starlette
+     pydantic
+     typing-extensions
++    typing-inspection
+   ];
+ 
+   optional-dependencies = {
+@@ -77,12 +68,8 @@ buildPythonPackage rec {
+       python-multipart
+       itsdangerous
+       pyyaml
+-      ujson
+-      orjson
+       email-validator
+       uvicorn
+-    ]
+-    ++ lib.optionals (lib.versionAtLeast pydantic.version "2") [
+       pydantic-settings
+       pydantic-extra-types
+     ]
+@@ -90,34 +77,45 @@ buildPythonPackage rec {
+     ++ uvicorn.optional-dependencies.standard;
+     standard = [
+       fastapi-cli
++      # FIXME package fastar
+       httpx
+       jinja2
+       python-multipart
+       email-validator
+       uvicorn
++      pydantic-settings
++      pydantic-extra-types
+     ]
+     ++ fastapi-cli.optional-dependencies.standard
+     ++ uvicorn.optional-dependencies.standard;
++    standard-no-fastapi-cloud-cli = [
++      fastapi-cli
++      httpx
++      jinja2
++      python-multipart
++      email-validator
++      uvicorn
++      pydantic-settings
++      pydantic-extra-types
++    ]
++    ++ fastapi-cli.optional-dependencies.standard-no-fastapi-cloud-cli
++    ++ uvicorn.optional-dependencies.standard;
+   };
+ 
+   nativeCheckInputs = [
++    a2wsgi
+     anyio
+     a2wsgi
+     dirty-equals
+     flask
+     inline-snapshot
+-    passlib
+     pwdlib
+     pyjwt
+     pytestCheckHook
+-    pytest-asyncio
+     pytest-xdist
+     pytest-timeout
+-    trio
+-    sqlalchemy
+   ]
+   ++ anyio.optional-dependencies.trio
+-  ++ passlib.optional-dependencies.bcrypt
+   ++ optional-dependencies.all;
+ 
+   pytestFlags = [
+@@ -130,16 +128,12 @@ buildPythonPackage rec {
+   disabledTests = [
+     # Coverage test
+     "test_fastapi_cli"
+-    # Likely pydantic compat issue
+-    "test_exception_handler_body_access"
+   ];
+ 
+   disabledTestPaths = [
+     # Don't test docs and examples
+     "docs_src"
+     "tests/test_tutorial/test_sql_databases"
+-    "tests/test_tutorial/test_static_files"
+-    "tests/test_tutorial/test_custom_docs_ui"
+     # Infinite recursion with strawberry-graphql
+     "tests/test_tutorial/test_graphql/test_tutorial001.py"
+   ];
