@@ -1,60 +1,55 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 147.0.7727.116 -> 147.0.7727.137
-Date: Wed, 29 Apr 2026 02:06:10 +0000
-Message-ID: <514594.r4193634344@nixpkgs.nixlore.dev>
-In-Reply-To: <514594@nixpkgs.nixlore.dev>
-References: <514594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: remove unused let bindings and @args
+Date: Wed, 29 Apr 2026 02:07:05 +0000
+Message-ID: <514611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514594#pullrequestreview-4193634344
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514611
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Created by running treefmt with the following patch (which I won't apply to ci/default.nix quite yet, as there are still a few that I'm not making part of this PR).
 
-~~~shellSession
-$ nix-build -A stable nixos/tests/chromium.nix
-/nix/store/r4mhwm6rybrp9g6qm78jzqxwc5j3iv0x-vm-test-run-chromium-stable
-~~~
+This also removes the `@args` from some unused `{...}@args`.
 
-## `nixpkgs-review` result
+Patch
+```diff
+diff --git a/ci/default.nix b/ci/default.nix
+index 2be2a17c6f2c..0b403c7f953a 100644
+--- a/ci/default.nix
++++ b/ci/default.nix
+@@ -65,6 +65,13 @@ let
+           "pkgs/*"
+         ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
++        programs.deadnix = {
++          enable = true;
++          no-lambda-arg = true;
++          no-lambda-pattern-names = true;
++          no-underscore = true;
++        };
++
+         programs.keep-sorted.enable = true;
 
-Command: `nixpkgs-review pr 514594 --skip-package sitespeed-io`
-Commit: `b6184609474fae79b32e99341117194a1a4645ad`
+         # This uses nixfmt underneath, the default formatter for Nix code.
+```## Things done
+
+- [ ] Should be 0 rebuilds of normal packages (may need to rebuild manual?)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 25 packages built:
-
-- authentik
-- aws-azure-login
-- chromedriver
-- chromium
-- chromium.sandbox
-- decktape
-- fast-cli (nodePackages.fast-cli)
-- flaresolverr
-- google-lighthouse
-- gotenberg
-- gotenberg.hyphen
-- grafana-kiosk
-- html2pdf
-- mermaid-cli
-- mermaid-filter
-- nodePackages_latest.fast-cli
-- percollate
-- puppeteer-cli
-- selendroid
-- selenium-server-standalone
-- sharedown
-- single-file-cli
-- undetected-chromedriver
-- vhs
-- wayback
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/514611
+base-commit: 0009d960acfb7692d013e965a658d33223057b65
