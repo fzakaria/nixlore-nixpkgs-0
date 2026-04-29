@@ -1,38 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.timescaledb-apache: 2.26.3 -> 2.26.4
-Date: Wed, 29 Apr 2026 02:41:49 +0000
-Message-ID: <514621.patch.67ab3249abec@nixpkgs.nixlore.dev>
-In-Reply-To: <514621@nixpkgs.nixlore.dev>
-References: <514621@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.optuna
+Date: Wed, 29 Apr 2026 02:43:57 +0000
+Message-ID: <514622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514621/commits/67ab3249abec550afd510cbe5cd717e4d3a7b4ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514622
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 1dcbf858aa89..9e931d62aca2 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -13,13 +13,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
--  version = "2.26.3";
-+  version = "2.26.4";
- 
-   src = fetchFromGitHub {
-     owner = "timescale";
-     repo = "timescaledb";
-     tag = finalAttrs.version;
--    hash = "sha256-2ZBra4GumVvbr2GQIM2BQ87X6TeX4LdSIUqpj203L/0=";
-+    hash = "sha256-fCaB0LSffjmen1zDjsR/4V3FgH05gkLDHYmLqVpyTLQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+- Unstable (26.05)
+
+### Steps to reproduce
+
+`nix-build -A python3Packages.optuna`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/327599383
+
+### Relevant log output
+
+Mostly failures in tests that are something like:
+```console
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+        status = StatusCode.UNKNOWN
+        details = "Exception calling application: unknown command 'eval', with args beginning with: "
+        debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:2, grpc_message:"Exception calling application: unknown command \'eval\', with args beginning with: "}"
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+Hydra
+
+### Notify maintainers
+
+@natsukium
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/514622
