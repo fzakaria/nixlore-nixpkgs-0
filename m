@@ -1,58 +1,58 @@
-From: "LeateWonceslace" <LeateWonceslace@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam missing Library: Persists through NixOS re-installation.
-Date: Wed, 29 Apr 2026 23:32:46 +0000
-Message-ID: <514891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: add enableHostPie option; use it for stdenv bootstrap-tools
+Date: Wed, 29 Apr 2026 23:35:30 +0000
+Message-ID: <514892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514891
-X-GitHub-Login: LeateWonceslace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514892
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies, I do not know the proper etiquette for bug reports on Github. I have never needed to reach out like this before.
-I have found what appears to be an impossible problem. Yesterday, I was on Unstable and updated my system by deleting my flake.lock and running rebuild. I attempted to launch Steam at which point my system hung. I was unable to perform any inputs and could not change my frame buffer. I forced a power off and tried again. Steam threw an error. I then tried to roll back several times, including from the boot menu and by re-building using a backup of my flake.lock. The same problem persisted. I then backed up my home directory and re-installed NixOS, using the Stable branch, overwriting all data on my installation drive. I restored my home directory, omitting my Steam folder. I restored part of my build from my flake and modules, keeping configuration.nix untouched. Afterwards, I performed a rebuild while still on the Stable channel to install steam. I tested it and the problem has somehow persisted.
-Currently, my User specifications, Essential Gui applications, Terminal Programs, and Games Modules are included in the build. Nix appears to take a long time in building my system. I have also just moved back over to the unstable branch, since going to Stable did not fix my problem.
-Previously I was on Cinnamon, but am currently on Plasma. A Notification from plasma supplied me the following information:
+GCC's host binaries are linked as fixed-address `EXEC` ELFs with their lowest LOAD segment at `0x10000`. On systems where `vm.mmap_min_addr` is set higher than that (including the [RISE RISC-V Runners](https://riseproject.dev/2026/03/24/announcing-the-rise-risc-v-runners-free-native-risc-v-ci-on-github/)) the kernel refuses the fixed mmap and the bootstrap `cc` segfaults on the very first `expand-response-params` compile.
 
-`/nix/store/5y5cwf866a2557qrpz2aff998kwc0ysp-glibc-2.42-61/lib/ld-linux.so.2 (part of Steam) has encountered a fatal error and was closed. `
+GCC 14 added `--enable-host-pie`, which links the host `gcc` binaries as PIE so they can load anywhere. This wires that flag through as `enableHostPie` (default `false`) and turns it on when building `bootGCC` for stdenv bootstrap-tools, gated on gcc >= 14 since older versions don't know the flag.
 
-There was also a button to show more details, which revealed this:
+Default off everywhere else, so existing arch tarballs aren't affected unless someone explicitly regenerates them.
 
-```
-           PID: 11821 (ld-linux.so.2)
-           UID: 1000 (admin_0)
-           GID: 100 (users)
-        Signal: 7 (BUS)
-     Timestamp: Wed 2026-04-29 19:03:10 EDT (3min 22s ago)
-  Command Line: /nix/store/32svam9sl1kzylcd2p7yyqf6paamn1nh-glibc-multi-2.42-61/lib/32/ld-linux.so.2 --verify /home/admin_0/.local/share/Steam/ubuntu12_32/steamui.so
-    Executable: /nix/store/5y5cwf866a2557qrpz2aff998kwc0ysp-glibc-2.42-61/lib/ld-linux.so.2
- Control Group: /user.slice/user-1000.slice/user@1000.service/app.slice/app-steam@45a194d0e19948cbb020dd8f8579d261.service
-          Unit: user@1000.service
-     User Unit: app-steam@45a194d0e19948cbb020dd8f8579d261.service
-         Slice: user-1000.slice
-     Owner UID: 1000 (admin_0)
-       Boot ID: 9e9978d9cf4142508a897a4a5df24869
-    Machine ID: 967156d1900e40b98519731207a89d22
-      Hostname: nixos
-       Storage: /var/lib/systemd/coredump/core.ld-linux\x2eso\x2e2.1000.9e9978d9cf4142508a897a4a5df24869.11821.1777503790000000.zst (present)
-  Size on Disk: 19.6K
-       Message: Process 11821 (ld-linux.so.2) of user 1000 dumped core.
-                
-                Stack trace of thread 11821:
-                #0  0x00000000f3b74997 memset (/nix/store/5y5cwf866a2557qrpz2aff998kwc0ysp-glibc-2.42-61/lib/ld-linux.so.2 + 0x25997)
-                #1  0x00000000f3b5798d _dl_map_object_from_fd (/nix/store/5y5cwf866a2557qrpz2aff998kwc0ysp-glibc-2.42-61/lib/ld-linux.so.2 + 0x898d)
-                #2  0x00000000f3b593a8 _dl_map_new_object (/nix/store/5y5cwf866a2557qrpz2aff998kwc0ysp-glibc-2.42-61/lib/ld-linux.so.2 + 0xa3a8)
-                #3  0x00000000f3b6c8d6 map_doit (/nix/store/5y5cwf866a2557qrpz2aff998kwc0ysp-glibc-2.42-61/lib/ld-linux.so.2 + 0x1d8d6)
-                #4  0x00000000f3b515c5 _dl_catch_exception (/nix/store/5y5cwf866a2557qrpz2aff998kwc0ysp-glibc-2.42-61/lib/ld-linux.so.2 + 0x25c5)
-                #5  0x00000000f3b516f5 _dl_catch_error (/nix/store/5y5cwf866a2557qrpz2aff998kwc0ysp-glibc-2.42-61/lib/ld-linux.so.2 + 0x26f5)
-                #6  0x00000000f3b715f2 dl_main (/nix/store/5y5cwf866a2557qrpz2aff998kwc0ysp-glibc-2.42-61/lib/ld-linux.so.2 + 0x225f2)
-                #7  0x00000000f3b6c0c1 _dl_sysdep_start (/nix/store/5y5cwf866a2557qrpz2aff998kwc0ysp-glibc-2.42-61/lib/ld-linux.so.2 + 0x1d0c1)
-                #8  0x00000000f3b6d9a1 _dl_start (/nix/store/5y5cwf866a2557qrpz2aff998kwc0ysp-glibc-2.42-61/lib/ld-linux.so.2 + 0x1e9a1)
-                #9  0x00000000f3b6c7ab _start (/nix/store/5y5cwf866a2557qrpz2aff998kwc0ysp-glibc-2.42-61/lib/ld-linux.so.2 + 0x1d7ab)
-                ELF object binary architecture: Intel 80386
-```
-The same dialogue also directed me here. I am currently following advice I found on Reddit to repeatedly re-install and verify the files and am about to check if there is something related to Steam hidden in my Home folder that made it through the re-installation. However, I have begun to suspect that the problem is beyond me.
+The riscv64-linux bootstrap-files pin needs a separate follow-up PR once Hydra rebuilds `stdenvBootstrapTools.riscv64-linux.dist` with this change. Same dance as #498702.
+
+Original diagnosis by @RossComputerGuy on a DC ROMA II laptop: https://tristanxr.com/post/dc-roma-ii-nix/.
+
+cc @NixOS/risc-v @NixOS/stdenv
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/514891
+GitHub: https://github.com/NixOS/nixpkgs/pull/514892
+base-commit: 116e6d9a7c97a4c51f7adf2b2995c63c682fb141
