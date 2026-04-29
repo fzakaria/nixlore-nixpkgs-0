@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioshelly: 13.23.1 -> 13.24.0
-Date: Wed, 29 Apr 2026 20:00:14 +0000
-Message-ID: <513580.merged.1777492814@nixpkgs.nixlore.dev>
-In-Reply-To: <513580@nixpkgs.nixlore.dev>
-References: <513580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lilex: use installFonts
+Date: Wed, 29 Apr 2026 20:03:06 +0000
+Message-ID: <513590.r4200323784@nixpkgs.nixlore.dev>
+In-Reply-To: <513590@nixpkgs.nixlore.dev>
+References: <513590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513580
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513590#pullrequestreview-4200323784
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fee57762d0f9ee448c94eee7cfd55ae5c1ef670.
+Approved.
+
+Reviewed-by: redyf <redyf@users.noreply.github.com>
