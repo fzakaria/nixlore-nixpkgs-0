@@ -1,19 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qalculate-gtk
-Date: Wed, 29 Apr 2026 15:41:28 +0000
-Message-ID: <514605.c4345260774@nixpkgs.nixlore.dev>
-In-Reply-To: <514605@nixpkgs.nixlore.dev>
-References: <514605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 1.60.0 -> 1.62.0
+Date: Wed, 29 Apr 2026 15:42:58 +0000
+Message-ID: <514698.c4345270804@nixpkgs.nixlore.dev>
+In-Reply-To: <514698@nixpkgs.nixlore.dev>
+References: <514698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514605#issuecomment-4345260774
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514698#issuecomment-4345270804
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay. Thanks for clarifying. It just came across as disingenious to claim I wasn't responding. 
-
-Happy the fix landed!
-
-Thanks for marking me as co-author.
+@NixOS/nixpkgs-merge-bot merge
