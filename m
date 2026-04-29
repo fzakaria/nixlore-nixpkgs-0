@@ -1,67 +1,54 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] stdenv.mkDerivation: remove assertMsg usage
-Date: Wed, 29 Apr 2026 17:28:16 +0000
-Message-ID: <514797.patch.95a031c36339@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] stdenv.mkDerivation: move errors variable out of happy path
+Date: Wed, 29 Apr 2026 17:28:17 +0000
+Message-ID: <514797.patch.2113c381ea0a@nixpkgs.nixlore.dev>
 In-Reply-To: <514797@nixpkgs.nixlore.dev>
 References: <514797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514797/commits/95a031c36339a349f90c9d949f5c37178af6b351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514797/commits/2113c381ea0a2b9b404a7a99aa8f39f4b9f854d8
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Saves function calls on the happy path.
 ---
- pkgs/stdenv/generic/make-derivation.nix | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ pkgs/stdenv/generic/make-derivation.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index a5470d9b6c2b..263bc63ddb8c 100644
+index 263bc63ddb8c..ca9dc2a29a7a 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -14,7 +14,6 @@ let
-   # Lib attributes are inherited to the lexical scope for performance reasons.
-   inherit (lib)
-     all
--    assertMsg
-     attrNames
-     concatLists
-     concatMap
-@@ -602,9 +601,8 @@ let
-                 attrs.name + hostSuffix
-               else
-                 # we cannot coerce null to a string below
--                assert assertMsg (
--                  attrs ? version && attrs.version != null
--                ) "The `version` attribute cannot be null.";
-+                assert
-+                  (attrs ? version && attrs.version != null) || throw "The `version` attribute cannot be null.";
-                 "${attrs.pname}${staticMarker}${hostSuffix}-${attrs.version}"
-             );
- 
-@@ -919,14 +917,17 @@ let
-               }"
-           ) overlappingNames;
+@@ -910,19 +910,24 @@ let
+       checkedEnv =
+         let
+           overlappingNames = attrNames (builtins.intersectAttrs env' derivationArg);
+-          errors = lib.concatMapStringsSep "\n" (
+-            name:
+-            "  - ${name}: in `env`: ${lib.generators.toPretty { } env'.${name}}; in derivation arguments: ${
+-                lib.generators.toPretty { } derivationArg.${name}
+-              }"
+-          ) overlappingNames;
          in
--        assert assertMsg (isAttrs env && !isDerivation env)
--          "`env` must be an attribute set of environment variables. Set `env.env` or pick a more specific name.";
--        assert assertMsg (overlappingNames == [ ])
--          "The `env` attribute set cannot contain any attributes passed to derivation. The following attributes are overlapping:\n${errors}";
-+        assert
-+          (isAttrs env && !isDerivation env)
-+          || throw "`env` must be an attribute set of environment variables. Set `env.env` or pick a more specific name.";
-+        assert
-+          (overlappingNames == [ ])
-+          || throw "The `env` attribute set cannot contain any attributes passed to derivation. The following attributes are overlapping:\n${errors}";
+         assert
+           (isAttrs env && !isDerivation env)
+           || throw "`env` must be an attribute set of environment variables. Set `env.env` or pick a more specific name.";
+         assert
+           (overlappingNames == [ ])
+-          || throw "The `env` attribute set cannot contain any attributes passed to derivation. The following attributes are overlapping:\n${errors}";
++          || throw (
++            let
++              errors = lib.concatMapStringsSep "\n" (
++                name:
++                "  - ${name}: in `env`: ${lib.generators.toPretty { } env'.${name}}; in derivation arguments: ${
++                    lib.generators.toPretty { } derivationArg.${name}
++                  }"
++              ) overlappingNames;
++
++            in
++            "The `env` attribute set cannot contain any attributes passed to derivation. The following attributes are overlapping:\n${errors}"
++          );
          mapAttrs (
            n: v:
--          assert assertMsg (isString v || isBool v || isInt v || isDerivation v)
--            "The `env` attribute set can only contain derivation, string, boolean or integer attributes. The `${n}` attribute is of type ${builtins.typeOf v}.";
-+          assert
-+            (isString v || isBool v || isInt v || isDerivation v)
-+            || throw "The `env` attribute set can only contain derivation, string, boolean or integer attributes. The `${n}` attribute is of type ${builtins.typeOf v}.";
-           v
-         ) env';
- 
+           assert
