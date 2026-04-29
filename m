@@ -1,15 +1,22 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Wed, 29 Apr 2026 21:03:05 +0000
-Message-ID: <514587.r4200701302@nixpkgs.nixlore.dev>
-In-Reply-To: <514587@nixpkgs.nixlore.dev>
-References: <514587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.12.7 -> 1.13.0
+Date: Wed, 29 Apr 2026 21:08:32 +0000
+Message-ID: <514741.rc3164178418@nixpkgs.nixlore.dev>
+In-Reply-To: <514741.patch.5c3001942476@nixpkgs.nixlore.dev>
+References: <514741@nixpkgs.nixlore.dev> <514741.patch.5c3001942476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#pullrequestreview-4200701302
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514741#discussion_r3164178418
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ta/talosctl/package.nix b/pkgs/by-name/ta/talosctl/package.nix
+> @@ -6,19 +6,18 @@
+>    installShellFiles,
+>    versionCheckHook,
+>  }:
+> -
+
+Please don't change unrelated whitespaces? Otherwise LGTM.
