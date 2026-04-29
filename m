@@ -1,17 +1,15 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wt: 4.12.0 -> 4.13.2
-Date: Mon, 20 Apr 2026 09:04:55 +0000
-Message-ID: <452578.r4138644914@nixpkgs.nixlore.dev>
-In-Reply-To: <452578@nixpkgs.nixlore.dev>
-References: <452578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openj9: init at 25+0.55.0
+Date: Wed, 29 Apr 2026 12:42:35 +0000
+Message-ID: <452632.closed.1777466555@nixpkgs.nixlore.dev>
+In-Reply-To: <452632@nixpkgs.nixlore.dev>
+References: <452632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452578#pullrequestreview-4138644914
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452632
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: juliendehos <juliendehos@users.noreply.github.com>
+Closed without merging.
