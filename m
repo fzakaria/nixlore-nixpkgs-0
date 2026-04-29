@@ -1,58 +1,88 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: add enableHostPie option; use it for stdenv bootstrap-tools
-Date: Wed, 29 Apr 2026 23:35:30 +0000
-Message-ID: <514892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: add enableHostPie option; use it for stdenv bootstrap-tools
+Date: Wed, 29 Apr 2026 23:35:31 +0000
+Message-ID: <514892.patch.3fa9e6e9cc23@nixpkgs.nixlore.dev>
+In-Reply-To: <514892@nixpkgs.nixlore.dev>
+References: <514892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514892/commits/3fa9e6e9cc23086723b0d7b8761ebdcfd01ff6e8
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC's host binaries are linked as fixed-address `EXEC` ELFs with their lowest LOAD segment at `0x10000`. On systems where `vm.mmap_min_addr` is set higher than that (including the [RISE RISC-V Runners](https://riseproject.dev/2026/03/24/announcing-the-rise-risc-v-runners-free-native-risc-v-ci-on-github/)) the kernel refuses the fixed mmap and the bootstrap `cc` segfaults on the very first `expand-response-params` compile.
+GCC's host binaries (notably the gcc driver) are linked as fixed-address
+EXEC by default, with the lowest LOAD segment at 0x10000. On systems
+where vm.mmap_min_addr is higher than that — including the RISE RISC-V
+Runners (https://riseproject.dev/2026/03/24/announcing-the-rise-risc-v-runners-free-native-risc-v-ci-on-github/),
+which run as Kubernetes pods on Scaleway EM-RV1 boards — the kernel
+refuses the fixed mmap and the bootstrap cc segfaults on the very first
+\`expand-response-params\` compile. The whole stdenv bootstrap then dies
+with cascading 'C compiler cannot create executables' errors.
 
-GCC 14 added `--enable-host-pie`, which links the host `gcc` binaries as PIE so they can load anywhere. This wires that flag through as `enableHostPie` (default `false`) and turns it on when building `bootGCC` for stdenv bootstrap-tools, gated on gcc >= 14 since older versions don't know the flag.
+GCC 14 introduced --enable-host-pie, which links the host gcc binaries
+as PIE so the kernel can load them anywhere. Wire that flag through and
+turn it on when building bootGCC for stdenv bootstrap-tools.
 
-Default off everywhere else, so existing arch tarballs aren't affected unless someone explicitly regenerates them.
-
-The riscv64-linux bootstrap-files pin needs a separate follow-up PR once Hydra rebuilds `stdenvBootstrapTools.riscv64-linux.dist` with this change. Same dance as #498702.
-
-Original diagnosis by @RossComputerGuy on a DC ROMA II laptop: https://tristanxr.com/post/dc-roma-ii-nix/.
-
-cc @NixOS/risc-v @NixOS/stdenv
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Original diagnosis on a DC ROMA II laptop: https://tristanxr.com/post/dc-roma-ii-nix/
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514892
-base-commit: 116e6d9a7c97a4c51f7adf2b2995c63c682fb141
+ pkgs/development/compilers/gcc/common/configure-flags.nix | 4 ++++
+ pkgs/development/compilers/gcc/default.nix                | 2 ++
+ pkgs/stdenv/linux/make-bootstrap-tools.nix                | 1 +
+ 3 files changed, 7 insertions(+)
+
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index e2c735c0751f..043d0cc9c9cf 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -21,6 +21,7 @@
+   disableGdbPlugin ? !enablePlugin,
+   enableShared,
+   enableDefaultPie,
++  enableHostPie ? false,
+   targetPrefix,
+ 
+   langC,
+@@ -286,6 +287,9 @@ let
+     ++ lib.optionals enableDefaultPie [
+       "--enable-default-pie"
+     ]
++    ++ lib.optionals enableHostPie [
++      "--enable-host-pie"
++    ]
+     ++ lib.optionals langJit [
+       "--enable-host-shared"
+     ]
+diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
+index f7a19a73673b..8fb6125709ef 100644
+--- a/pkgs/development/compilers/gcc/default.nix
++++ b/pkgs/development/compilers/gcc/default.nix
+@@ -20,6 +20,7 @@
+   staticCompiler ? false,
+   enableShared ? stdenv.targetPlatform.hasSharedLibraries,
+   enableDefaultPie ? stdenv.targetPlatform.hasSharedLibraries,
++  enableHostPie ? false,
+   enableLTO ? stdenv.hostPlatform.hasSharedLibraries,
+   texinfo ? null,
+   perl ? null, # optional, for texi2pod (then pod2man)
+@@ -141,6 +142,7 @@ let
+       disableBootstrap
+       disableGdbPlugin
+       enableDefaultPie
++      enableHostPie
+       enableLTO
+       enableMultilib
+       enablePlugin
+diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+index 6a1507df734d..7f5e63983e2f 100644
+--- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+@@ -50,6 +50,7 @@ rec {
+   bootGCC = pkgs.gcc.cc.override {
+     enableLTO = false;
+     isl = null;
++    enableHostPie = pkgs.lib.versionAtLeast pkgs.gcc.cc.version "14";
+   };
+ 
+   bootBinutils = pkgs.binutils.bintools.override {
