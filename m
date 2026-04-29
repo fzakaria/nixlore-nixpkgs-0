@@ -1,36 +1,46 @@
 From: "Jan Roehrich" <jan.roehrich@vcluster.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add roehrijn
-Date: Wed, 29 Apr 2026 06:58:51 +0000
-Message-ID: <514666.patch.1eb691b7e771@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vcluster: 0.31.0 -> 0.33.2
+Date: Wed, 29 Apr 2026 06:58:52 +0000
+Message-ID: <514666.patch.319ce849244e@nixpkgs.nixlore.dev>
 In-Reply-To: <514666@nixpkgs.nixlore.dev>
 References: <514666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514666/commits/1eb691b7e7710fa33f00cdf4bf95b976c4fec16f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514666/commits/319ce849244eb95617cf8c10735398c6f28095d7
 X-GitHub-Login: roehrijn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/vc/vcluster/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f57aa9fe72fa..63cbe6fd1bd6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -23497,6 +23497,13 @@
-     githubId = 53882428;
-     name = "Erik Rodriguez";
+diff --git a/pkgs/by-name/vc/vcluster/package.nix b/pkgs/by-name/vc/vcluster/package.nix
+index 41e39fe23ec1..f222fb9843db 100644
+--- a/pkgs/by-name/vc/vcluster/package.nix
++++ b/pkgs/by-name/vc/vcluster/package.nix
+@@ -10,13 +10,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "vcluster";
+-  version = "0.31.0";
++  version = "0.33.2";
+ 
+   src = fetchFromGitHub {
+     owner = "loft-sh";
+     repo = "vcluster";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yGvKZ70+x+PQiTCB8MxUplymlQLm9iT+ryBHFF1a/Os=";
++    hash = "sha256-17nJa4xM4+D1v85x2rHFtGU0C+Gi8nph7Q8JRHYXBP4=";
    };
-+  roehrijn = {
-+    email = "jan.roehrich@loft.sh";
-+    github = "roehrijn";
-+    githubId = 2474078;
-+    name = "Jan Roehrich";
-+    keys = [ { fingerprint = "21C1 F506 455E 95B4 EB39  D566 BAE1 2FF6 0C8A 97F2"; } ];
-+  };
-   rogarb = {
-     email = "rogarb@rgarbage.fr";
-     github = "rogarb";
+ 
+   vendorHash = null;
+@@ -57,6 +57,7 @@ buildGoModule (finalAttrs: {
+     mainProgram = "vcluster";
+     maintainers = with lib.maintainers; [
+       qjoly
++      roehrijn
+     ];
+   };
+ })
