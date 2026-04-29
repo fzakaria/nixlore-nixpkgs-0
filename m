@@ -1,12 +1,12 @@
 From: "mescande" <mescande@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.patch-ng: 1.18.1 -> 1.19.0
-Date: Tue, 28 Apr 2026 15:35:52 +0000
-Message-ID: <450014.rc3155357507@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 07:55:59 +0000
+Message-ID: <450014.rc3159396100@nixpkgs.nixlore.dev>
 In-Reply-To: <450014.patch.88fbb8598a10@nixpkgs.nixlore.dev>
 References: <450014@nixpkgs.nixlore.dev> <450014.patch.88fbb8598a10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450014#discussion_r3155357507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450014#discussion_r3159396100
 X-GitHub-Login: mescande
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/patch-ng/default.nix b/pkgs/development/python-modules/patch-ng/default.nix
 > @@ -5,13 +5,13 @@
->  }:
->  
->  buildPythonPackage rec {
-> -  version = "1.18.1"; # note: `conan` package may require a hardcoded one
+> [...]
 > +  version = "1.19.0"; # note: `conan` package may require a hardcoded one
-
-1.19.1 is out, maybe skip a version here ?
+>    format = "setuptools";
+>    pname = "patch-ng";
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "sha256-Uv1G7kb2yGZ2kmgsH9cTTtxlotLQhOvsHSlaYIf8ApE=";
+> +    sha256 = "sha256-J0hHkvSsHBX+Lz5M7PdLuYM9M7dccVtx0Zn34efR94Y=";
 
 ```suggestion
-  version = "1.19.1"; # note: `conan` package may require a hardcoded one
+    sha256 = "sha256-X/OujL/zEZ5KkijFY6vgfUs/L1pslIfAl6TcAaTjA6U=";
 ```
