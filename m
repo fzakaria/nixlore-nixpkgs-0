@@ -1,50 +1,36 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] vimPlugins: add licenses to various packages
-Date: Wed, 29 Apr 2026 02:03:12 +0000
-Message-ID: <514610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] vimPlugins.argtextobj-vim: add license
+Date: Wed, 29 Apr 2026 02:03:13 +0000
+Message-ID: <514610.patch.4fccc96f710c@nixpkgs.nixlore.dev>
+In-Reply-To: <514610@nixpkgs.nixlore.dev>
+References: <514610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514610/commits/4fccc96f710ca093e2deb6329c2c85188aeef156
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recently vimPlugins changed to default to unfree if the license can not be automatically determined (this is great!), so set the licenses for a bunch of plugins I use where I could find the license in the source.
-
-See individual commits for sources.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Ref: https://github.com/vim-scripts/argtextobj.vim/blob/f3fbe427f7b4ec436416a5816d714dc917dc530b/plugin/argtextobj.vim#L7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514610
-base-commit: 0009d960acfb7692d013e965a658d33223057b65
+ pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 8037a06b70e3..d921d4934d16 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -209,6 +209,12 @@ assertNoAdditions {
+     dependencies = [ self.middleclass ];
+   };
+ 
++  argtextobj-vim = super.argtextobj-vim.overrideAttrs (old: {
++    meta = old.meta // {
++      license = lib.licenses.mit;
++    };
++  });
++
+   arrow-nvim = super.arrow-nvim.overrideAttrs (old: {
+     meta = old.meta // {
+       license = lib.licenses.gpl3Plus;
