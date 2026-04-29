@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] remmina: fix missing sidebar icons on macOS
-Date: Wed, 29 Apr 2026 17:47:08 +0000
-Message-ID: <514651.closed.1777484828@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 17:47:10 +0000
+Message-ID: <514651.reopened.1777484830@nixpkgs.nixlore.dev>
 In-Reply-To: <514651@nixpkgs.nixlore.dev>
 References: <514651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
