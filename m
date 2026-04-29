@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotatui: 0.38.0 -> 0.38.1
-Date: Wed, 29 Apr 2026 20:05:02 +0000
-Message-ID: <514614.merged.1777493102@nixpkgs.nixlore.dev>
-In-Reply-To: <514614@nixpkgs.nixlore.dev>
-References: <514614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.danielsanmedium.dscodegpt: 3.17.20 -> 3.17.36
+Date: Wed, 29 Apr 2026 20:11:47 +0000
+Message-ID: <514560.r4200383218@nixpkgs.nixlore.dev>
+In-Reply-To: <514560@nixpkgs.nixlore.dev>
+References: <514560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514614
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514560#pullrequestreview-4200383218
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9ca0a5c03a51096dcfa0e8d972cc51ba78df5b8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
