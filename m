@@ -1,27 +1,25 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retoc: init at 0.1.5
-Date: Wed, 29 Apr 2026 21:37:47 +0000
-Message-ID: <513969.rc3164328278@nixpkgs.nixlore.dev>
-In-Reply-To: <513969.rc3157894033@nixpkgs.nixlore.dev>
-References: <513969@nixpkgs.nixlore.dev> <513969.rc3157894033@nixpkgs.nixlore.dev>
+Subject: Re: openbao: declarative plugin does not work well with NixOS
+Date: Wed, 29 Apr 2026 21:40:03 +0000
+Message-ID: <513847.c4347704195@nixpkgs.nixlore.dev>
+In-Reply-To: <513847@nixpkgs.nixlore.dev>
+References: <513847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513969#discussion_r3164328278
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513847#issuecomment-4347704195
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/retoc/package.nix b/pkgs/by-name/re/retoc/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    tag = "v${version}";
-> +    hash = "sha256-rpDBDViype47oIPfTwlsjRlF9rLDIu3NSGGV46YP8jQ=";
-> +  };
-> +
-> +  cargoHash = "sha256-jevIk0XXQbGMA8M94tti8UuXlpcjagpcPCB7PXKewLE=";
-> +
-> +  oodleLib = fetchurl {
-> +    url = "https://github.com/WorkingRobot/OodleUE/raw/refs/heads/main/Engine/Source/Programs/Shared/EpicGames.Oodle/Sdk/2.9.10/linux/lib/liboo2corelinux64.so.9";
+Currently on mobile, but this looks a lot like `mount -o noexec` because of systemd id-mapped directories (inside the namespace of `openbao.service`) implied by `DynamicUser=true`.
 
-Pinned now in 6e014416b461 to the current `WorkingRobot/OodleUE` commit instead of tracking `refs/heads/main`.
+In which case we may want to consider a PR for this after-all.
+
+For now, and assuming I am not mistaken, you should be able to work around this issue by setting
+
+```nix
+systemd.services.openbao.serviceConfig.ExecPaths = [ "/var/lib/openbao" ];
+```
+
+in your config.
