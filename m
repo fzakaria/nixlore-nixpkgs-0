@@ -1,15 +1,15 @@
-From: "erialsan" <erialsan@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] gnome: 49.4 -> 50.0
-Date: Tue, 28 Apr 2026 14:23:11 +0000
-Message-ID: <501286.c4336112340@nixpkgs.nixlore.dev>
-In-Reply-To: <501286@nixpkgs.nixlore.dev>
-References: <501286@nixpkgs.nixlore.dev>
+Subject: Re: switch-to-configuration-ng: dry-activate no longer outputs service changes
+Date: Wed, 29 Apr 2026 04:27:28 +0000
+Message-ID: <501386.c4340790207@nixpkgs.nixlore.dev>
+In-Reply-To: <501386@nixpkgs.nixlore.dev>
+References: <501386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501286#issuecomment-4336112340
-X-GitHub-Login: erialsan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501386#issuecomment-4340790207
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's almost time. Just a little bit more.
+I haven’t seen this occur in a bit, so assume it got fixed.
