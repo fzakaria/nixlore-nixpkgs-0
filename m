@@ -1,27 +1,22 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "affhp" <affhp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jaspr_cli: init at 0.23.0
-Date: Tue, 28 Apr 2026 18:20:07 +0000
-Message-ID: <491081.rc3156321732@nixpkgs.nixlore.dev>
-In-Reply-To: <491081.rc2893250425@nixpkgs.nixlore.dev>
-References: <491081@nixpkgs.nixlore.dev> <491081.rc2893250425@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser aarch64 linux
+Date: Wed, 29 Apr 2026 17:58:25 +0000
+Message-ID: <491286.c4346226507@nixpkgs.nixlore.dev>
+In-Reply-To: <491286@nixpkgs.nixlore.dev>
+References: <491286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491081#discussion_r3156321732
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491286#issuecomment-4346226507
+X-GitHub-Login: affhp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ja/jaspr_cli/package.nix b/pkgs/by-name/ja/jaspr_cli/package.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +  versionCheckHook,
-> +  callPackage,
-> +  yq-go,
-> +  testers,
-> +  jaspr_cli,
-> +}:
-> +buildDartApplication rec {
-> +  pname = "jaspr_cli";
-
-I'm pretty sure we do replace `_` with `-` in many cases despite the upstream package having a different name. Dart packages do not allow for `-` in package names so everyone has to use `_`.
+@mio-19 The code is not working anymore for 
+"https://nightlies.tbb.torproject.org/nightly-builds/tor-browser-builds/tbb-nightly.2026.04.23/nightly-linux-aarch64/tor-browser-linux-aarch64-tbb-nightly.2026.04.23.tar.xz" 
+and
+ "https://dist.torproject.org/torbrowser/16.0a5/tor-browser-linux-aarch64-16.0a5.tar.xz" 
+with error:
+```
+substitute(): ERROR: file 'TorBrowser/Data/Tor/torrc-defaults' does not exist
+```
