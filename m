@@ -1,48 +1,44 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] stdenv.mkDerivation: more performance cleanups
-Date: Wed, 29 Apr 2026 17:28:12 +0000
-Message-ID: <514797@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] stdenv.mkDerivation: move concretizeFlagImplications to global scope
+Date: Wed, 29 Apr 2026 17:28:13 +0000
+Message-ID: <514797.patch.faf7bd1d3868@nixpkgs.nixlore.dev>
+In-Reply-To: <514797@nixpkgs.nixlore.dev>
+References: <514797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514797/commits/faf7bd1d3868acefe7b9e82a14b5dfa906596d07
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've already received some review on my mkDerivation PRs that are currently up, so I'm putting this up separately as to not invalidate those reviews. This should just be a minor savings for envs.bytes and thunks.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514797
-base-commit: fcc23ceebf39d05a80f29d668de73e01c6c911ca
+ pkgs/stdenv/generic/make-derivation.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index e6df0134b234..7a17cb27737e 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -165,6 +165,10 @@ let
+     "zerocallusedregs"
+   ];
+ 
++  concretizeFlagImplications =
++    flag: impliesFlags: list:
++    if elem flag list then (list ++ impliesFlags) else list;
++
+   removedOrReplacedAttrNames = [
+     "checkInputs"
+     "installCheckInputs"
+@@ -409,10 +413,6 @@ let
+           actualValue;
+       outputs' = if separateDebugInfo' then outputs ++ [ "debug" ] else outputs;
+ 
+-      concretizeFlagImplications =
+-        flag: impliesFlags: list:
+-        if elem flag list then (list ++ impliesFlags) else list;
+-
+       hardeningDisable' = unique (
+         pipe hardeningDisable [
+           # disabling fortify implies fortify3 should also be disabled
