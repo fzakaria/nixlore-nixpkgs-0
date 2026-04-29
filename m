@@ -1,30 +1,52 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "mivalov" <mivalov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop: 3.5.0 -> 3.5.1
-Date: Wed, 29 Apr 2026 21:21:37 +0000
-Message-ID: <514852.c4347597372@nixpkgs.nixlore.dev>
-In-Reply-To: <514852@nixpkgs.nixlore.dev>
-References: <514852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-chrome: 147.0.7727.116 -> 147.0.7727.137
+Date: Wed, 29 Apr 2026 21:21:46 +0000
+Message-ID: <514864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514852#issuecomment-4347597372
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514864
+X-GitHub-Login: mivalov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Updated `google-chrome` to the latest stable versions:
+- Linux: 147.0.7727.116 -> 147.0.7727.137
+- Darwin: 147.0.7727.117 -> 147.0.7727.138
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The [release notes](https://chromereleases.googleblog.com/2026/04/stable-channel-update-for-desktop_28.html) mention 30 security fixes.
 
-Command: `nixpkgs-review pr 514852`
-Commit: `60487e5fd981f947be640dbd6d2b6a8b1aaf0abb`
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- htop
-- htop-vim
-- htop-vim.man
-- htop.man
+GitHub: https://github.com/NixOS/nixpkgs/pull/514864
+base-commit: 26c1e05fa4127f9d7ec61e006cb32c32647b1ac5
