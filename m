@@ -1,63 +1,29 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/firefly-iii-data-importer: don't run as nginx group
-Date: Wed, 29 Apr 2026 11:47:07 +0000
-Message-ID: <514719.patch.238c297cadf5@nixpkgs.nixlore.dev>
-In-Reply-To: <514719@nixpkgs.nixlore.dev>
-References: <514719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polarity: latest-unstable-2026-03-27 -> latest-unstable-2026-04-28
+Date: Wed, 29 Apr 2026 11:47:20 +0000
+Message-ID: <514598.c4343380744@nixpkgs.nixlore.dev>
+In-Reply-To: <514598@nixpkgs.nixlore.dev>
+References: <514598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514719/commits/238c297cadf52b7969e276da1b48d43bfc06c878
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514598#issuecomment-4343380744
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally, don't hard-code nginx user/group in module.
----
- .../web-apps/firefly-iii-data-importer.nix     | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+@MangoIV wants to merge this PR.
 
-diff --git a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
-index e62d0d1de40e..5aca08767930 100644
---- a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
-+++ b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
-@@ -84,11 +84,12 @@ in
- 
-     group = lib.mkOption {
-       type = lib.types.str;
--      default = if cfg.enableNginx then "nginx" else defaultGroup;
--      defaultText = "If `services.firefly-iii-data-importer.enableNginx` is true then `nginx` else ${defaultGroup}";
-+      default = defaultGroup;
-       description = ''
--        Group under which firefly-iii-data-importer runs. It is best to set this to the group
--        of whatever webserver is being used as the frontend.
-+        Group under which firefly-iii-data-importer runs.
-+        While this also changes which group has access to the phpfpm socket,
-+        changing {option}`services.firefly-iii-data-importer.poolConfig."listen.group"`
-+        is preferred.
-       '';
-     };
- 
-@@ -149,6 +150,9 @@ in
-       default = { };
-       defaultText = lib.literalExpression ''
-         {
-+          "listen.mode" = "0660";
-+          "listen.owner" = if config.services.firefly-iii-data-importer.enableNginx then config.services.nginx.user else config.services.firefly-iii-data-importer.user;
-+          "listen.group" = if config.services.firefly-iii-data-importer.enableNginx then config.services.nginx.group else config.services.firefly-iii-data-importer.group;
-           "pm" = "dynamic";
-           "pm.max_children" = 32;
-           "pm.start_servers" = 2;
-@@ -201,9 +205,9 @@ in
-         log_errors = on
-       '';
-       settings = {
--        "listen.mode" = "0660";
--        "listen.owner" = user;
--        "listen.group" = group;
-+        "listen.mode" = lib.mkDefault "0660";
-+        "listen.owner" = lib.mkDefault (if cfg.enableNginx then config.services.nginx.user else user);
-+        "listen.group" = lib.mkDefault (if cfg.enableNginx then config.services.nginx.group else group);
-         "pm" = lib.mkDefault "dynamic";
-         "pm.max_children" = lib.mkDefault 32;
-         "pm.start_servers" = lib.mkDefault 2;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: MangoIV is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MangoIV is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
