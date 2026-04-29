@@ -1,42 +1,48 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saleae-logic-2: 2.4.40 -> 2.4.44
-Date: Wed, 29 Apr 2026 13:45:47 +0000
-Message-ID: <514737.c4344313280@nixpkgs.nixlore.dev>
-In-Reply-To: <514737@nixpkgs.nixlore.dev>
-References: <514737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-solarized8: migrate to codeberg
+Date: Wed, 29 Apr 2026 13:50:49 +0000
+Message-ID: <514735.c4344357124@nixpkgs.nixlore.dev>
+In-Reply-To: <514735@nixpkgs.nixlore.dev>
+References: <514735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514737#issuecomment-4344313280
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514735#issuecomment-4344357124
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 514737`
-Commit: [`6b5a9cc4f38988911f9c37e557fcb47c10df9bb9`](https://github.com/NixOS/nixpkgs/commit/6b5a9cc4f38988911f9c37e557fcb47c10df9bb9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b5a9cc4f38988911f9c37e557fcb47c10df9bb9..pull/514737/head))
-Merge: [`8ec723d02f057743fe3f7f380e0135297384da5d`](https://github.com/NixOS/nixpkgs/commit/8ec723d02f057743fe3f7f380e0135297384da5d)
-
-Logs: https://github.com/brianmcgillion/nixpkgs-review-gha/actions/runs/25112281168
+Command: `nixpkgs-review pr 514735 --package vimPlugins.vim-solarized8`
+Commit: `2b3db51819de5888c973eb1f3d2e2ef572e1068e`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- saleae-logic-2
+- vimPlugins.vim-solarized8
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-solarized8
 
 ---
 ### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-solarized8
 
 ---
 ### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-solarized8
