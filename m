@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdgpu_top: 0.11.3 -> 0.11.4
-Date: Wed, 29 Apr 2026 07:36:19 +0000
-Message-ID: <514570.c4341733757@nixpkgs.nixlore.dev>
-In-Reply-To: <514570@nixpkgs.nixlore.dev>
-References: <514570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-mcp-server: 0.5.1 -> 0.5.2
+Date: Wed, 29 Apr 2026 07:36:21 +0000
+Message-ID: <514600.c4341733879@nixpkgs.nixlore.dev>
+In-Reply-To: <514600@nixpkgs.nixlore.dev>
+References: <514600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514570#issuecomment-4341733757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514600#issuecomment-4341733879
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gliczy wants to merge this PR.
+@pilz0 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Gliczy is a maintainer of all touched packages on the master branch.
+- :white_check_mark: pilz0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pilz0 is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
