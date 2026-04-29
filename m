@@ -1,37 +1,36 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24: fix majorVersion check
-Date: Wed, 29 Apr 2026 08:25:07 +0000
-Message-ID: <514675.patch.12d875192573@nixpkgs.nixlore.dev>
-In-Reply-To: <514675@nixpkgs.nixlore.dev>
-References: <514675@nixpkgs.nixlore.dev>
+Subject: Starman versions before 0.4018 for Perl allows HTTP Request Smuggling via Improper Header Precedence
+Date: Wed, 29 Apr 2026 08:30:18 +0000
+Message-ID: <514676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514675/commits/12d875192573552d143f484ac72254f694ecacac
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514676
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/nodejs.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2026-40560](https://nvd.nist.gov/vuln/detail/CVE-2026-40560)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1283)
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 070a37f8f0ad..c03c87c92042 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -129,11 +129,11 @@ let
- 
-   useSharedAdaAndSimd = lib.versionAtLeast version "22.2";
-   useSharedGtestAndHistogram = lib.versionAtLeast version (
--    if majorVersion == 24 then "24.14.0" else "25.4"
-+    if majorVersion == "24" then "24.14.0" else "25.4"
-   );
--  useSharedNBytes = lib.versionAtLeast version (if majorVersion == 24 then "24.14.0" else "25.5");
-+  useSharedNBytes = lib.versionAtLeast version (if majorVersion == "24" then "24.14.0" else "25.5");
-   useSharedLief = lib.versionAtLeast version "25.6";
--  useSharedMerve = lib.versionAtLeast version (if majorVersion == 24 then "24.14.0" else "25.6.1");
-+  useSharedMerve = lib.versionAtLeast version (if majorVersion == "24" then "24.14.0" else "25.6.1");
-   useSharedSQLite = lib.versionAtLeast version "22.5";
-   useSharedZstd = lib.versionAtLeast version "22.15";
- 
+## Description
+
+Starman versions before 0.4018 for Perl allows HTTP Request Smuggling via Improper Header Precedence.
+
+Starman incorrectly prioritizes "Content-Length" over "Transfer-Encoding: chunked" when both headers are present in an HTTP request. Per RFC 7230 3.3.3, Transfer-Encoding must take precedence.
+
+An attacker could exploit this to smuggle malicious HTTP requests via a front-end reverse proxy.
+
+## References
+
+- https://github.com/miyagawa/Starman/commit/ced205f0805027e9d9c0731f8c40b104220604ed.patch (`patch`)
+- https://metacpan.org/release/MIYAGAWA/Starman-0.4018/changes (`release-notes`)
+
+Affected packages
+- `perlPackages.Starman` (0.4017@nixos-25.11, 0.4017@nixos-unstable)
+- `perl5Packages.Starman` (0.4017@nixos-unstable)
+- `perl538Packages.Starman` (0.4017@nixos-25.11)
+- `perl540Packages.Starman` (0.4017@nixos-25.11)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/514676
