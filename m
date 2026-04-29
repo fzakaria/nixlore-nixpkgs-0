@@ -1,17 +1,48 @@
-From: "mattfield" <mattfield@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fluxcd-operator: 0.40.0 -> 0.48.0
-Date: Wed, 29 Apr 2026 11:02:56 +0000
-Message-ID: <514703.c4343093595@nixpkgs.nixlore.dev>
-In-Reply-To: <514703@nixpkgs.nixlore.dev>
-References: <514703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {ettercap,global}: fix changelogs
+Date: Wed, 29 Apr 2026 11:03:54 +0000
+Message-ID: <514711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514703#issuecomment-4343093595
-X-GitHub-Login: mattfield
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514711
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stealthybox I'm not 100% sure here but I think there needs to be either two PRs or two commits here: one adding yourself as a maintainer, and the other bumping the package. Otherwise, both changes are lumped together and aren't easily auditable or revertable. 
+## Things done
 
-One of the nixpkgs core maintainers might have to weigh in here otherwise.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+See https://github.com/NixOS/nixpkgs/issues/514132.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514711
+base-commit: 1534cf21cd88337ce9cbaeece3711ec39646dd48
