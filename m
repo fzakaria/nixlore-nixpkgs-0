@@ -1,21 +1,17 @@
-From: "Gigahawk" <Gigahawk@users.noreply.github.com>
+From: "thislooksfun" <thislooksfun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux-rpi: warn to drop in the future
-Date: Wed, 29 Apr 2026 17:48:35 +0000
-Message-ID: <477665.c4346161566@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 20:55:14 +0000
+Message-ID: <477665.c4347451984@nixpkgs.nixlore.dev>
 In-Reply-To: <477665@nixpkgs.nixlore.dev>
 References: <477665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477665#issuecomment-4346161566
-X-GitHub-Login: Gigahawk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477665#issuecomment-4347451984
+X-GitHub-Login: thislooksfun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This change [removed the rpi kernel build from Hydra](https://hydra.nixos.org/eval/1824175#tabs-removed), which means that now installing / updating NixOS on a Raspberry Pi takes _hours_ since it needs to compile the kernel from scratch, which is not a task pis are good at. Can this change please be reverted until and unless a properly cached replacement exists? Otherwise updating NixOS on an rpi will turn from a 10-minute task to an overnight "hope that pi isn't needed for anything critical, and you better point a fan at it so it doesn't melt" job, which effectively makes NixOS on rpi unusable.
+Oh wow I didn't realize it was that bad. I killed the update and pinned my nixpkgs to 94c83432d4b180137280b020653582a5dab1b708 (the commit before this change) after only a few minutes once I realized what it was trying to do.
 
-Hours is an understatement 💀💀💀
-
-https://github.com/user-attachments/assets/4c7fe0cc-2381-4c46-be47-d6997f7826c5
-
-This change also breaks my GH actions workflow because the build now takes longer than the 6hr limit
+Side note, but what tool are you using to get that output? That looks quite nice.
