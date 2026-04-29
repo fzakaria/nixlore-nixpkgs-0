@@ -1,15 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_goofcord_1.7.1_=E2=86=92_1.11.4?=
-Date: Mon, 27 Apr 2026 15:34:54 +0000
-Message-ID: <476661.closed.1777304094@nixpkgs.nixlore.dev>
-In-Reply-To: <476661@nixpkgs.nixlore.dev>
-References: <476661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-25.11] buildPython*: support fixed-point arguments
+Date: Wed, 29 Apr 2026 21:24:18 +0000
+Message-ID: <476950.c4347612100@nixpkgs.nixlore.dev>
+In-Reply-To: <476950@nixpkgs.nixlore.dev>
+References: <476950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476661
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476950#issuecomment-4347612100
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Actually #477098 is giving me pause.
+
+@mdaniels5757 This is being addressed by PR #481423 by porting the fixed-point arguments support to `python2Packages.buildPythonPackage`.
