@@ -1,22 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qalculate-gtk
-Date: Wed, 29 Apr 2026 07:38:17 +0000
-Message-ID: <514605.c4341744134@nixpkgs.nixlore.dev>
-In-Reply-To: <514605@nixpkgs.nixlore.dev>
-References: <514605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdgpu_top: 0.11.3 -> 0.11.4
+Date: Wed, 29 Apr 2026 07:41:51 +0000
+Message-ID: <514570.merged.1777448511@nixpkgs.nixlore.dev>
+In-Reply-To: <514570@nixpkgs.nixlore.dev>
+References: <514570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514605#issuecomment-4341744134
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> not even implementation details.
-
-Using `fetchpatch` v.s vendoring a patch is an implementation detail that's worth holding back a PR, sorry.
-
-I'm sorry it came out as if I stole your contribution, it just was easier for me to get this done myself then waiting for you or checking out locally your PR and fixing it. Note that I added your email to mark the changes as `Co-Authored-By` you, see:
-
-- https://github.com/NixOS/nixpkgs/pull/514649/commits
-- https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors
+Merged into master as 6e43c544fe4d26450c4605a09e173f7e88ee726e.
