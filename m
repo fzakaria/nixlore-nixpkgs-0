@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ytsub: init at 0.9.0
-Date: Wed, 29 Apr 2026 07:55:01 +0000
-Message-ID: <501188.c4341832651@nixpkgs.nixlore.dev>
-In-Reply-To: <501188@nixpkgs.nixlore.dev>
-References: <501188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.taskw-ng: fix build
+Date: Wed, 29 Apr 2026 23:21:57 +0000
+Message-ID: <501431.merged.1777504917@nixpkgs.nixlore.dev>
+In-Reply-To: <501431@nixpkgs.nixlore.dev>
+References: <501431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501188#issuecomment-4341832651
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501431
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6822
+Merged into master as 7e2e910c36c25abb4048569671576935a8c76b07.
