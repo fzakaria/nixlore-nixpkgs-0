@@ -1,23 +1,29 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: set __structuredAttrs and strictDeps
-Date: Wed, 29 Apr 2026 18:41:59 +0000
-Message-ID: <511170.c4346545707@nixpkgs.nixlore.dev>
-In-Reply-To: <511170@nixpkgs.nixlore.dev>
-References: <511170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liteparse: 1.4.6 -> 1.5.2
+Date: Wed, 29 Apr 2026 18:45:23 +0000
+Message-ID: <511501.c4346575532@nixpkgs.nixlore.dev>
+In-Reply-To: <511501@nixpkgs.nixlore.dev>
+References: <511501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511170#issuecomment-4346545707
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511501#issuecomment-4346575532
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ofborg build sbclPackages.iolib stumpwm
+@daspk04 wants to merge this PR.
 
-it would be cool to have a comment atop / at the bottom of certain files just for ofborg which ofborg could scan and interpret, e.g. 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: daspk04 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: daspk04 is a maintainer of all touched packages on the master branch.
 
-```
-// @ofborg build stumpwm sbclPackages.iolib
-```
-
-The bot could then do a scan of every changed file , look for that comment, and interpret it as if it were posted as an explicit github comment. Am I missing something obvious or would that be nice? It would make the nixpkgs source code "ofborg aware", but only in comments.. seems ok ? What do you think, @7c6f434c ?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
