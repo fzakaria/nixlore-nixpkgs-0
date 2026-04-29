@@ -1,51 +1,29 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.ros2-fish: init at 0-unstable-2025-04-16
-Date: Wed, 29 Apr 2026 04:29:34 +0000
-Message-ID: <514540.c4340797405@nixpkgs.nixlore.dev>
-In-Reply-To: <514540@nixpkgs.nixlore.dev>
-References: <514540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zuban: 0.7.0 -> 0.7.1
+Date: Wed, 29 Apr 2026 04:39:08 +0000
+Message-ID: <514404.c4340833780@nixpkgs.nixlore.dev>
+In-Reply-To: <514404@nixpkgs.nixlore.dev>
+References: <514404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514540#issuecomment-4340797405
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514404#issuecomment-4340833780
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@bew wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: bew is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bew is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 514540`
-Commit: [`21d3a961ecf2285efe37f66a273b7d36ae36741c`](https://github.com/NixOS/nixpkgs/commit/21d3a961ecf2285efe37f66a273b7d36ae36741c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/21d3a961ecf2285efe37f66a273b7d36ae36741c..pull/514540/head))
-Merge: [`99efd06cbc68c58f39d46c33449c0e8b2aa8eaf1`](https://github.com/NixOS/nixpkgs/commit/99efd06cbc68c58f39d46c33449c0e8b2aa8eaf1)
-
-Logs: https://github.com/tetov/nixpkgs-review-gha/actions/runs/25090827282
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fishPlugins.ros2-fish
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fishPlugins.ros2-fish
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- fishPlugins.ros2-fish
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- fishPlugins.ros2-fish
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
