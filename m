@@ -1,60 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rerun: 0.31.3 -> 0.31.4
-Date: Wed, 29 Apr 2026 21:46:53 +0000
-Message-ID: <514749.c4347768662@nixpkgs.nixlore.dev>
-In-Reply-To: <514749@nixpkgs.nixlore.dev>
-References: <514749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove unused let bindings and @args
+Date: Wed, 29 Apr 2026 21:47:30 +0000
+Message-ID: <514611.rc3164367739@nixpkgs.nixlore.dev>
+In-Reply-To: <514611.patch.aaf956a540a9@nixpkgs.nixlore.dev>
+References: <514611@nixpkgs.nixlore.dev> <514611.patch.aaf956a540a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514749#issuecomment-4347768662
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514611#discussion_r3164367739
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/fetchtorrent/tests.nix b/pkgs/build-support/fetchtorrent/tests.nix
+> @@ -20,16 +20,6 @@ let
+>    #
+>    # For more information, see the discussion at
+>    # https://github.com/NixOS/nixpkgs/pull/432091/files/bd13421b2b70f3f125061018c800439ef2d43e8d#r2264073113
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 514749`
-Commit: `7532a870f2ede7eb817c94e6f2221d600ff1ac9d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- python314Packages.rerun-sdk
-- python314Packages.rerun-sdk.dist
-- rerun
-- rerun.dev
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- python314Packages.rerun-sdk
-- python314Packages.rerun-sdk.dist
-- rerun
-- rerun.dev
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- python314Packages.rerun-sdk
-- python314Packages.rerun-sdk.dist
-- rerun
-- rerun.dev
+?
