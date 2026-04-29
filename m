@@ -1,45 +1,17 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Arthur-Ficial" <Arthur-Ficial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fladder: add darwin support
-Date: Wed, 29 Apr 2026 06:47:28 +0000
-Message-ID: <510266.c4341489779@nixpkgs.nixlore.dev>
-In-Reply-To: <510266@nixpkgs.nixlore.dev>
-References: <510266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apfel-ai: init at 1.0.1
+Date: Wed, 29 Apr 2026 13:10:31 +0000
+Message-ID: <510089.c4343950963@nixpkgs.nixlore.dev>
+In-Reply-To: <510089@nixpkgs.nixlore.dev>
+References: <510089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510266#issuecomment-4341489779
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510089#issuecomment-4343950963
+X-GitHub-Login: Arthur-Ficial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Closing as superseded by #508084 (apfel-llm: init at 1.0.5) which landed first under the `apfel-llm` attribute. Apologies for the duplicate noise - I should have searched for an in-flight PR before opening this one. Thanks @arunoruto for shepherding the package into nixpkgs.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 510266`
-Commit: [`876e51ec60933bf4bba015e9b82277a4e31b55a3`](https://github.com/NixOS/nixpkgs/commit/876e51ec60933bf4bba015e9b82277a4e31b55a3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/876e51ec60933bf4bba015e9b82277a4e31b55a3..pull/510266/head))
-Merge: [`8f2d2f260d17905ffb5e017adac09b2d8d654734`](https://github.com/NixOS/nixpkgs/commit/8f2d2f260d17905ffb5e017adac09b2d8d654734)
-
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/25094696252
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- fladder
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- fladder
+Cheers, Arthur
