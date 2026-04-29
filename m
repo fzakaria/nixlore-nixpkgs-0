@@ -1,55 +1,52 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.anthropic.claude-code: 2.1.121 -> 2.1.123
-Date: Wed, 29 Apr 2026 06:09:32 +0000
-Message-ID: <514655.patch.d8130cde6bb3@nixpkgs.nixlore.dev>
-In-Reply-To: <514655@nixpkgs.nixlore.dev>
-References: <514655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] btcli: init at 9.21.0
+Date: Wed, 29 Apr 2026 06:14:18 +0000
+Message-ID: <514656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514655/commits/d8130cde6bb384dca08082c1e2c03f9d348c5d40
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514656
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
----
- .../extensions/anthropic.claude-code/default.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+CLI interface for Bittensor
 
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index 7cfd9a85a96e..67c5174c9ea2 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -10,26 +10,26 @@ vscode-utils.buildVscodeMarketplaceExtension {
-       sources = {
-         "x86_64-linux" = {
-           arch = "linux-x64";
--          hash = "sha256-J9QdRxN0NdCRfSUBUE7Ox2BG0vdnaWGq27jcR779qRw=";
-+          hash = "sha256-cDR/E5ATkKHUhvfQ+721M1DbNNxbSzWdnah7kEpyIxc=";
-         };
-         "aarch64-linux" = {
-           arch = "linux-arm64";
--          hash = "sha256-53SJDBILWKVqz8EyXO/DF8+j+EK7iVJ47cjhlZhrIWw=";
-+          hash = "sha256-8vJHvwYdCdQb0kHNbM6KNp27BJh8RGrBmw++Zz7nLf4=";
-         };
-         "x86_64-darwin" = {
-           arch = "darwin-x64";
--          hash = "sha256-/82zwt92T5JYGxhnvSmqTA/7ahut6P3SAU5POxUFowM=";
-+          hash = "sha256-y93nqrqeLrOSPu+/NsKVg1yYPGT1x5XENO3VE/+uQU4=";
-         };
-         "aarch64-darwin" = {
-           arch = "darwin-arm64";
--          hash = "sha256-2ppC1sDDtDKAWpAW3RHGHeszhoKAVYnRoKw94ZOCaAs=";
-+          hash = "sha256-CYewM/KAk/WrEBiDK/aCkNc4/sGMIDnrHAoHIYU/h+o=";
-         };
-       };
-     in
-     {
-       name = "claude-code";
-       publisher = "anthropic";
--      version = "2.1.121";
-+      version = "2.1.123";
-     }
-     // sources.${stdenvNoCC.hostPlatform.system}
-       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+https://github.com/latent-to/btcli
+
+Depends on #514648, ~~#514654~~, ~~#514657~~
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514656
+base-commit: 68d9bb691bbc8a86e26b74833342d36892831527
