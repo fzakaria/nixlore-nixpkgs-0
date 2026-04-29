@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nvbandwidth: init at 0.9
-Date: Wed, 29 Apr 2026 22:50:23 +0000
-Message-ID: <514881.c4348091182@nixpkgs.nixlore.dev>
-In-Reply-To: <514881@nixpkgs.nixlore.dev>
-References: <514881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibis-framework: fix changelog
+Date: Wed, 29 Apr 2026 22:55:50 +0000
+Message-ID: <514807.merged.1777503350@nixpkgs.nixlore.dev>
+In-Reply-To: <514807@nixpkgs.nixlore.dev>
+References: <514807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514881#issuecomment-4348091182
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514807
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ConnorBaker should this be under `cudaPackages`?
+Merged into master as 605c990d6b7886cb2530ab4ffa1bd61cb1502e92.
