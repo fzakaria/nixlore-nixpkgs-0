@@ -1,35 +1,26 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "truh" <truh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuget-to-json: don't add packages with only contentHash
-Date: Wed, 29 Apr 2026 12:07:35 +0000
-Message-ID: <514721.patch.1b2d45b6ac68@nixpkgs.nixlore.dev>
-In-Reply-To: <514721@nixpkgs.nixlore.dev>
-References: <514721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
+Date: Wed, 29 Apr 2026 12:11:56 +0000
+Message-ID: <514587.rc3160856229@nixpkgs.nixlore.dev>
+In-Reply-To: <514587.rc3159275916@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev> <514587.rc3159275916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514721/commits/1b2d45b6ac68d8943c9b371b4e04a5acd6b2813f
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3160856229
+X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: bfc94a6c9e64bffc75e3d936413209c42b3b7923
----
- pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
+>  
+>  Please don't blow up situations where progress is happening but is merely not going fast enough for your tastes.
+>  Honking in a traffic jam will not make you go any faster.
+> +
+> +# Automation/AI policy
+> +
+> +Every contribution to Nixpkgs and related development venues, including code, documentation, and communication on GitHub and Matrix, must have a **responsible person in the loop** who is accountable for that contribution and reviews it before submission, and must **transparently disclose** any non‐trivial use of automation to produce it, including but not limited to LLM‐based AI tools.
 
-diff --git a/pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh b/pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh
-index c4c5a8d9456b..111899dac47f 100755
---- a/pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh
-+++ b/pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh
-@@ -61,9 +61,9 @@ done
-                 continue
-             fi
- 
--            # packages in the nix store should have an empty metadata file
-+            # packages in the nix store should have a metadata file without 'version' (see createNupkgMetadata)
-             # packages installed with 'dotnet tool' may be missing 'source'
--            used_source="$(jq -r 'if has("source") then .source elif has("contentHash") then "__unknown" else "" end' "$version"/.nupkg.metadata)"
-+            used_source="$(jq -r 'if has("source") then .source elif has("version") then "__unknown" else "" end' "$version"/.nupkg.metadata)"
-             found=false
- 
-             if [[ -z "$used_source" || -d "$used_source" ]]; then
+> Category: Development
+> Development discussion for Nix, NixOS, Nixpkgs, NixOps, RFCs, etc.
