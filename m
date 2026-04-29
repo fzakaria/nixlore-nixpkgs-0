@@ -1,48 +1,70 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/incus: gate bucket support since it requires insecure minio
-Date: Wed, 29 Apr 2026 18:20:21 +0000
-Message-ID: <514811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/incus: gate bucket support since it requires insecure minio
+Date: Wed, 29 Apr 2026 18:20:22 +0000
+Message-ID: <514811.patch.442655157820@nixpkgs.nixlore.dev>
+In-Reply-To: <514811@nixpkgs.nixlore.dev>
+References: <514811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514811/commits/442655157820f3985ff5c041b159fc5272e485ed
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 If upstream replaces minio for v7, we can drop this, but minio is now insecure forcing us to act.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514811
-base-commit: 92fab1ae974fc2a76c57c1a11dd4783f2d3f3191
+ nixos/modules/virtualisation/incus.nix | 13 +++++++++++--
+ nixos/tests/incus/incus-tests.nix      |  1 +
+ 2 files changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+index cd49fc870e0f..a0842be7e93d 100644
+--- a/nixos/modules/virtualisation/incus.nix
++++ b/nixos/modules/virtualisation/incus.nix
+@@ -54,8 +54,6 @@ let
+       lvm2
+       lz4
+       lxcfs
+-      minio
+-      minio-client
+       nftables
+       qemu-utils
+       qemu_kvm
+@@ -99,6 +97,10 @@ let
+     ]
+     ++ lib.optionals nvidiaEnabled [
+       libnvidia-container
++    ]
++    ++ lib.optionals cfg.bucketSupport [
++      minio
++      minio-client
+     ];
+ 
+   # https://github.com/lxc/incus/blob/cff35a29ee3d7a2af1f937cbb6cf23776941854b/internal/server/instance/drivers/driver_qemu.go#L123
+@@ -211,6 +213,13 @@ in
+         description = "The incus client package to use. This package is added to PATH.";
+       };
+ 
++      bucketSupport = lib.mkOption {
++        type = lib.types.bool;
++        description = "Enable bucket support using minio, which is an insecure and unmaintained S3 provider.";
++        default = if lib.versionAtLeast config.system.stateVersion "26.11" then false else null;
++        defaultText = lib.literalExpression ''if lib.versionAtLeast config.system.stateVersion "26.11" then false else null;'';
++      };
++
+       softDaemonRestart = lib.mkOption {
+         type = lib.types.bool;
+         default = true;
+diff --git a/nixos/tests/incus/incus-tests.nix b/nixos/tests/incus/incus-tests.nix
+index b28eb12b2ef1..34cfdc63e219 100644
+--- a/nixos/tests/incus/incus-tests.nix
++++ b/nixos/tests/incus/incus-tests.nix
+@@ -51,6 +51,7 @@ in
+       incus = {
+         enable = true;
+         package = cfg.package;
++        bucketSupport = false;
+ 
+         preseed = {
+           networks = [
