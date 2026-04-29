@@ -1,15 +1,20 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "bluemonk" <bluemonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] docker: 29.4.0 -> 29.4.1
-Date: Wed, 29 Apr 2026 19:47:37 +0000
-Message-ID: <514223.merged.1777492057@nixpkgs.nixlore.dev>
-In-Reply-To: <514223@nixpkgs.nixlore.dev>
-References: <514223@nixpkgs.nixlore.dev>
+Subject: Re: nixos/qbittorrent: ProtectHome=yes prevents the config file from be installed in the home directory
+Date: Wed, 29 Apr 2026 20:09:14 +0000
+Message-ID: <514206.c4347170899@nixpkgs.nixlore.dev>
+In-Reply-To: <514206@nixpkgs.nixlore.dev>
+References: <514206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514223
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514206#issuecomment-4347170899
+X-GitHub-Login: bluemonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as dff32336677922ec9092e68eee6815b065ab0da7.
+
+> I'd also vote for extending the option description. Would you be willing to create a PR for this [@bluemonk](https://github.com/bluemonk)?
+
+PR #514837 created.
+
+Thank you guys for your fast action.
