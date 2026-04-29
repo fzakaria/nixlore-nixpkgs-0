@@ -1,22 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove unused let bindings and @args
-Date: Wed, 29 Apr 2026 21:55:28 +0000
-Message-ID: <514611.rc3164402397@nixpkgs.nixlore.dev>
-In-Reply-To: <514611.patch.aaf956a540a9@nixpkgs.nixlore.dev>
-References: <514611@nixpkgs.nixlore.dev> <514611.patch.aaf956a540a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
+Date: Wed, 29 Apr 2026 21:55:36 +0000
+Message-ID: <514587.rc3164402897@nixpkgs.nixlore.dev>
+In-Reply-To: <514587.patch.e0962eb971d9@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev> <514587.patch.e0962eb971d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514611#discussion_r3164402397
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3164402897
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-> @@ -115,8 +115,6 @@ let
->      ;
->    inherit (cudaPackages) cudnn flags nccl;
->  
-> -  triton = throw "python3Packages.torch: use _tritonEffective instead of triton to avoid divergence";
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
+> [...]
+> +Every contribution to Nixpkgs and related development venues, including code, documentation, and communication on GitHub and Matrix, must have a **responsible person in the loop** who is accountable for that contribution and reviews it before submission, and must **transparently disclose** any non‐trivial use of automation to produce it, including but not limited to LLM‐based AI tools.
+> +
+> +The following sections give more detail.
+> +
+> +## Scope
+> +
+> +Any use of automated tools to generate non‐trivial amounts of output as part of a contribution, in whole or in part, verbatim or edited, is covered by this policy, except as listed in the Exemptions section.
+> +Both LLM‐based AI tools and hand‐written automation are covered.
 
-This one is also a fun one.
+Does this include deterministic template-generating tools such as [nix-init](https://github.com/nix-community/nix-init)?
