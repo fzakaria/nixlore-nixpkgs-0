@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mesen-s: 0-unstable-2024-10-21 -> 0-unstable-2026-04-20
-Date: Wed, 29 Apr 2026 18:31:45 +0000
-Message-ID: <514809.merged.1777487505@nixpkgs.nixlore.dev>
-In-Reply-To: <514809@nixpkgs.nixlore.dev>
-References: <514809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zha-quirks: 1.1.1 -> 1.2.0
+Date: Wed, 29 Apr 2026 18:38:32 +0000
+Message-ID: <514763.c4346515082@nixpkgs.nixlore.dev>
+In-Reply-To: <514763@nixpkgs.nixlore.dev>
+References: <514763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514809
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514763#issuecomment-4346515082
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aca37aa707d8b56fcee4b9e45d983372842099d8.
+Personally it sometimes faster to type "update package_name to latest version via nix-update @nixpkgs_dir, verify that it runs" than doing this manually
