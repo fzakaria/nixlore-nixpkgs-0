@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spacectl: 1.21.0 -> 1.21.1
-Date: Wed, 29 Apr 2026 10:45:22 +0000
-Message-ID: <514709.patch.0c1b85d12e3c@nixpkgs.nixlore.dev>
-In-Reply-To: <514709@nixpkgs.nixlore.dev>
-References: <514709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
+Date: Wed, 29 Apr 2026 10:46:21 +0000
+Message-ID: <514587.c4342980010@nixpkgs.nixlore.dev>
+In-Reply-To: <514587@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514709/commits/0c1b85d12e3c01561c178de88c23df3405453991
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#issuecomment-4342980010
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spacectl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hey all,
 
-diff --git a/pkgs/by-name/sp/spacectl/package.nix b/pkgs/by-name/sp/spacectl/package.nix
-index 445e0b7446c5..a12a42888ddc 100644
---- a/pkgs/by-name/sp/spacectl/package.nix
-+++ b/pkgs/by-name/sp/spacectl/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "spacectl";
--  version = "1.21.0";
-+  version = "1.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "spacelift-io";
-     repo = "spacectl";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-GW8jeET8MBvyFbGZWblU2mj9kWSK9cfhdYj+UXxbt5s=";
-+    hash = "sha256-YXPiB/RZsilteKzoOAsQ2aJ1qIlKIicToSVpS8pUWd4=";
-   };
- 
-   vendorHash = "sha256-wc6pRnCdIL7Se98eDfyU5OMOghJ2VrR1POM7lHo3Af8=";
+I fear that this policy is still too permissive. I see the effort put into guardrails to guide LLM users to use their tools responsibly, but am scared that this will still encourage a flood of low effort contributions. 
+
+As you say, we `are fundamentally bottlenecked on manual review`. I am not enthusiastic about reviewing code that could be AI generated. I do not want to spend my time explaining why something fails, and how it can be fixed, to someone who will just pass it along to their chatbot. I do not think that allowing LLM generated content, even clearly labled, will help the burden of manual reviewers. 
+
+I believe automated, deterministic, auditable tools fundamentally differ from LLMs. While I agree that holding them to _at least_ the same standards is a good starting point, I believe they should be held to a much stricter one - if allowed at all. 
+
+That said, I appreciate that a stance is being taken. Thank you for your transparency and request for feedback.
