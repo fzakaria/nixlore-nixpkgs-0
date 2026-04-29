@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfs3g: 2022.10.3 -> 2026.2.25
-Date: Wed, 29 Apr 2026 09:09:23 +0000
-Message-ID: <512192.merged.1777453763@nixpkgs.nixlore.dev>
-In-Reply-To: <512192@nixpkgs.nixlore.dev>
-References: <512192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] virtualbox: 7.2.6 -> 7.2.8
+Date: Wed, 29 Apr 2026 13:24:12 +0000
+Message-ID: <512148.c4344073064@nixpkgs.nixlore.dev>
+In-Reply-To: <512148@nixpkgs.nixlore.dev>
+References: <512148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512192
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512148#issuecomment-4344073064
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5eb17960e4879d1c03efac0d090d9c07e189b8f.
+> Thanks for your work on this, @limwa ! I am not a committer, but I asked #review-requests:nixos.org to help review/ship it.
+
+Thank you!
+
+I still haven't tested this PR with NixOS guests in VirtualBox so, if anyone could help with this, it would be much appreciated!
+
+Also, the NixOS tests appear to be broken, so I also need to look into this. Any help here would also be much appreciated!
