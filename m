@@ -1,17 +1,15 @@
-From: "hpoussin" <hpoussin@users.noreply.github.com>
+From: "cl0vrfi3ld" <cl0vrfi3ld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: MinGW cross-compiler with useLLVM = true
-Date: Wed, 29 Apr 2026 12:45:17 +0000
-Message-ID: <506348.c4343769937@nixpkgs.nixlore.dev>
-In-Reply-To: <506348@nixpkgs.nixlore.dev>
-References: <506348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: point meson's ukify pefile probe at the runtime python
+Date: Wed, 29 Apr 2026 15:17:23 +0000
+Message-ID: <506081.c4345074878@nixpkgs.nixlore.dev>
+In-Reply-To: <506081@nixpkgs.nixlore.dev>
+References: <506081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506348#issuecomment-4343769937
-X-GitHub-Login: hpoussin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506081#issuecomment-4345074878
+X-GitHub-Login: cl0vrfi3ld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My use case is to have a clang cross-compiler (from host to Windows). Maybe I should use another nix-shell invocation ?
-
-@Ericson2314, can you please share the location of the "boostrapping wrapped clang in this `useLLVM` case", already used in FreeBSD bootstrap ?
+It seems like this PR would solve the systemd build failure mentioned in #513346 which is currently blocking my ability to upgrade NixOS (package overrides aside). Is there anything else that we're waiting on or is otherwise blocking this merge?
