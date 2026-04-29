@@ -1,17 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Don't merge yet] [Backport 25.11] python2Packages.buildPytonPackage: restructure with lib.extendMkDerivation
-Date: Wed, 29 Apr 2026 21:56:37 +0000
-Message-ID: <514861.c4347833465@nixpkgs.nixlore.dev>
-In-Reply-To: <514861@nixpkgs.nixlore.dev>
-References: <514861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibis-framework: fix changelog
+Date: Wed, 29 Apr 2026 21:56:49 +0000
+Message-ID: <514807.r4201007455@nixpkgs.nixlore.dev>
+In-Reply-To: <514807@nixpkgs.nixlore.dev>
+References: <514807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514861#issuecomment-4347833465
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514807#pullrequestreview-4201007455
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it worth pushing these cherry-picks into https://github.com/NixOS/nixpkgs/pull/476950, so that we can merge a single atomic backport?
+Approved.
 
-(Of course, cherry-picking with `-x`)
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
