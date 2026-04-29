@@ -1,49 +1,52 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/i18n: fix eval for non-glibc systems (e.g. musl)
-Date: Wed, 29 Apr 2026 19:38:25 +0000
-Message-ID: <514825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] switch-to-configuration: don't fail if `LOCALE_ARCHIVE` isn't present
+Date: Wed, 29 Apr 2026 19:38:26 +0000
+Message-ID: <514825.patch.d3b4456e490f@nixpkgs.nixlore.dev>
+In-Reply-To: <514825@nixpkgs.nixlore.dev>
+References: <514825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514825/commits/d3b4456e490fb09a1207850c8f30e31b2eb1ed3f
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgs.glibcLocales` is null for musl systems, so
-`options.i18n.glibcLocales` needs to also be nullable. otherwise, the `.override` and subsequence path interpolations fail for non-gnu systems.
+the code removed here amounted to
 
-## Things done
+```
+env::set_var("LOCALE_ARCHIVE", env::var("LOCALE_ARCHIVE"));
+```
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+it has no effect, other than to cause a failure if `LOCALE_ARCHIVE`
+wasn't in the ambient environment. yet the explicit `is_empty()`
+check -- despite being a no-op -- suggests that it didn't intend
+for this to be an error.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514825
-base-commit: cab16caba3397c8ef3a5c347bdc91b501a9623c2
+ pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
+index f084f27b9ae2..6984a4be9633 100644
+--- a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
++++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
+@@ -1566,7 +1566,6 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
+     let distro_id = required_env("DISTRO_ID")?;
+     let pre_switch_check = required_env("PRE_SWITCH_CHECK")?;
+     let install_bootloader = required_env("INSTALL_BOOTLOADER")?;
+-    let locale_archive = required_env("LOCALE_ARCHIVE")?;
+     let new_systemd = PathBuf::from(required_env("SYSTEMD")?);
+     let log_level = if std::env::var("STC_DEBUG").is_ok() {
+         LevelFilter::Debug
+@@ -1581,11 +1580,6 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
+     // environment variable from now on
+     std::env::set_var("NIXOS_ACTION", Into::<&'static str>::into(action));
+ 
+-    // Expose the locale archive as an environment variable for systemctl and the activation script
+-    if !locale_archive.is_empty() {
+-        std::env::set_var("LOCALE_ARCHIVE", locale_archive);
+-    }
+-
+     let os_release = parse_os_release().context("Failed to parse os-release")?;
+ 
+     let distro_id_re = Regex::new(format!("^\"?{distro_id}\"?$").as_str())
