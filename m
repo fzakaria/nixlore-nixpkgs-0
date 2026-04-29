@@ -1,36 +1,32 @@
-From: "Matt Moriarity" <matt@mattmoriarity.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fish: fix documentation eval error
-Date: Wed, 29 Apr 2026 23:47:12 +0000
-Message-ID: <514899.patch.108d65727eac@nixpkgs.nixlore.dev>
-In-Reply-To: <514899@nixpkgs.nixlore.dev>
-References: <514899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: add enableHostPie option; use it for stdenv bootstrap-tools
+Date: Wed, 29 Apr 2026 23:49:07 +0000
+Message-ID: <514892.c4348312327@nixpkgs.nixlore.dev>
+In-Reply-To: <514892@nixpkgs.nixlore.dev>
+References: <514892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514899/commits/108d65727eac6df74d2bab06122e253846dc44aa
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514892#issuecomment-4348312327
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`config.system.build.manual` being present requires both
-`config.documentation.enable` and `config.documentation.nixos.enable` to
-be true, so this check needs to match that.
----
- nixos/modules/programs/fish.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-index 979001725413..86c29477ebcc 100644
---- a/nixos/modules/programs/fish.nix
-+++ b/nixos/modules/programs/fish.nix
-@@ -302,7 +302,9 @@ in
-                   fi
-                 '';
-             packages =
--              if config.documentation.nixos.enable && config.documentation.man.enable then
-+              if
-+                config.documentation.enable && config.documentation.nixos.enable && config.documentation.man.enable
-+              then
-                 builtins.filter (pkg: pkg != config.system.build.manual.nixos-configuration-reference-manpage) (
-                   cfge.systemPackages ++ cfg.extraCompletionPackages
-                 )
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 514892`
+Commit: [`3fa9e6e9cc23086723b0d7b8761ebdcfd01ff6e8`](https://github.com/NixOS/nixpkgs/commit/3fa9e6e9cc23086723b0d7b8761ebdcfd01ff6e8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fa9e6e9cc23086723b0d7b8761ebdcfd01ff6e8..pull/514892/head))
+Merge: [`323d7b3db72111af267e09e4612771e61d9455a4`](https://github.com/NixOS/nixpkgs/commit/323d7b3db72111af267e09e4612771e61d9455a4)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/25139759551
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
