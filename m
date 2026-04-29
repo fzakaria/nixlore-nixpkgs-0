@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyngrok: 8.0.0 -> 8.1.2
-Date: Wed, 29 Apr 2026 23:55:03 +0000
-Message-ID: <514902.patch.a4bdf572b19d@nixpkgs.nixlore.dev>
-In-Reply-To: <514902@nixpkgs.nixlore.dev>
-References: <514902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fish: fix documentation eval error
+Date: Wed, 29 Apr 2026 23:56:23 +0000
+Message-ID: <514899.c4348363395@nixpkgs.nixlore.dev>
+In-Reply-To: <514899@nixpkgs.nixlore.dev>
+References: <514899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514902/commits/a4bdf572b19dded5f85c1525b8a8d901e848ee41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514899#issuecomment-4348363395
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyngrok/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yeah, I was surprised about that too, but this is why: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/build.nix#L8-L20
 
-diff --git a/pkgs/development/python-modules/pyngrok/default.nix b/pkgs/development/python-modules/pyngrok/default.nix
-index 7c813d019225..f8c426a9bd17 100644
---- a/pkgs/development/python-modules/pyngrok/default.nix
-+++ b/pkgs/development/python-modules/pyngrok/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyngrok";
--  version = "8.0.0";
-+  version = "8.1.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-bnqvkLQwhq0lUIoRIkI2CAA/cS2ZiDGd33vlBDECgQE=";
-+    hash = "sha256-O1OD7H3EZGrA0EZDXrWMbNHLyaytcObe4BKwXcJbBwo=";
-   };
- 
-   build-system = [ setuptools ];
+It's a freeformType, so the attributes within only exist if something sets them.
