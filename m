@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.requests-hardened: 1.2.0 -> 1.2.2
-Date: Wed, 29 Apr 2026 07:27:19 +0000
-Message-ID: <514670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.requests-hardened: 1.2.0 -> 1.2.2
+Date: Wed, 29 Apr 2026 07:27:20 +0000
+Message-ID: <514670.patch.66fb330b5464@nixpkgs.nixlore.dev>
+In-Reply-To: <514670@nixpkgs.nixlore.dev>
+References: <514670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514670/commits/66fb330b5464719e7d9bbebd2e9a6cbd0c83b418
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #514468.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e715a6bfe2ad4c35e0e2e1b1045a1f5b5a66204c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514670
-base-commit: 755f5aa91337890c432639c60b6064bb7fe67769
+ pkgs/development/python-modules/requests-hardened/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/requests-hardened/default.nix b/pkgs/development/python-modules/requests-hardened/default.nix
+index d1078070bfc3..45d6448958e7 100644
+--- a/pkgs/development/python-modules/requests-hardened/default.nix
++++ b/pkgs/development/python-modules/requests-hardened/default.nix
+@@ -14,14 +14,14 @@
+ }:
+ buildPythonPackage rec {
+   pname = "requests-hardened";
+-  version = "1.2.0";
++  version = "1.2.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "saleor";
+     repo = "requests-hardened";
+     tag = "v${version}";
+-    hash = "sha256-J4xQY2W5upJQ3hrA2hjkw8voLpxNPpekNwmyMKKAVAo=";
++    hash = "sha256-tvSS3z1fhQdcxvsj5vK//mr5xYeIrLl+6/gtnWsiETk=";
+   };
+ 
+   build-system = [ poetry-core ];
