@@ -1,12 +1,12 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pnpm_11: init at 11.1.0
-Date: Wed, 29 Apr 2026 16:14:48 +0000
-Message-ID: <505103.rc3162502523@nixpkgs.nixlore.dev>
-In-Reply-To: <505103.patch.83ace87bc75e@nixpkgs.nixlore.dev>
-References: <505103@nixpkgs.nixlore.dev> <505103.patch.83ace87bc75e@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 16:40:42 +0000
+Message-ID: <505103.rc3162665523@nixpkgs.nixlore.dev>
+In-Reply-To: <505103.rc3162502523@nixpkgs.nixlore.dev>
+References: <505103@nixpkgs.nixlore.dev> <505103.rc3162502523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505103#discussion_r3162502523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505103#discussion_r3162665523
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +    export npm_config_manage_package_manager_versions=false
 > +    export pnpm_config_manage_package_manager_versions=false
 
-Seems like there is an interesting quirk with this approach.
-When a package script calls pnpm like this:
+pnpm 11 behaves correctly! :tada:
 
-```json
-
-  ...
-  "scripts": {
-    "build:prod": "...",
-    "build": "pnpm build:prod"
-  },
-  ...
-```
-
-and we run `pnpm build` in buildPhase with pnpm 10, for some reason it ignores this env var :/
-
-Not sure if pnpm 11 also behaves this way.
-
-I guess there is no way around detecting the pnpm version in use and changing this behavior depending on it.
-
-I wish there was a way that avoids rebuilds but oh well :/
+I tested this by replacing pnpm_10 with pnpm_11 in ldap-manager
