@@ -1,25 +1,30 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] git: fix flaky t7703 on ZFS by ignoring ls -l 'total' line
-Date: Wed, 29 Apr 2026 19:36:35 +0000
-Message-ID: <514713.rc3163677541@nixpkgs.nixlore.dev>
-In-Reply-To: <514713.rc3160509495@nixpkgs.nixlore.dev>
-References: <514713@nixpkgs.nixlore.dev> <514713.rc3160509495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
+Date: Wed, 29 Apr 2026 19:46:48 +0000
+Message-ID: <514587.rc3163731636@nixpkgs.nixlore.dev>
+In-Reply-To: <514587.patch.e0962eb971d9@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev> <514587.patch.e0962eb971d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514713#discussion_r3163677541
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3163731636
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
-> @@ -123,6 +123,10 @@ stdenv.mkDerivation (finalAttrs: {
->      ./git-sh-i18n.patch
->      # Do not search for sendmail in /usr, only in $PATH
->      ./git-send-email-honor-PATH.patch
-> +    # The 'total N' header from ls -l is unstable on ZFS and similar
-> +    # filesystems, causing spurious failures.
-> +    # https://github.com/NixOS/nixpkgs/issues/498789
-> +    ./t7703-ignore-ls-total.patch
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
+>  
+>  Please don't blow up situations where progress is happening but is merely not going fast enough for your tastes.
+>  Honking in a traffic jam will not make you go any faster.
+> +
+> +# Automation/AI policy
 
-If this is going to the Git mailing list, I'd prefer to fetch the patch from the mailing list archives, as we do with the t1517 patch.
+Overall feeling positive about the proposal, will start with some stylistic remarks
+
+```suggestion
+# Automation and "AI" policy
+```
+
+1. Forward-slashes like these generally look like lazy writing
+2. "AI" is a marketing term, I suggest we keep it quoted, and later elaborate, once, that what we mean is something along the lines of "data-driven programs"
