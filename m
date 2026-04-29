@@ -1,26 +1,27 @@
 From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixosTests.command-not-found: init
-Date: Wed, 29 Apr 2026 06:50:26 +0000
-Message-ID: <512785.rc3159089660@nixpkgs.nixlore.dev>
-In-Reply-To: <512785.rc3157674310@nixpkgs.nixlore.dev>
-References: <512785@nixpkgs.nixlore.dev> <512785.rc3157674310@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 06:51:00 +0000
+Message-ID: <512785.rc3159091816@nixpkgs.nixlore.dev>
+In-Reply-To: <512785.rc3157679893@nixpkgs.nixlore.dev>
+References: <512785@nixpkgs.nixlore.dev> <512785.rc3157679893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512785#discussion_r3159089660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512785#discussion_r3159091816
 X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/command-not-found/default.nix b/nixos/tests/command-not-found/default.nix
-> @@ -0,0 +1,42 @@
-> +{
-> +  name = "command-not-found";
+> diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
+> @@ -56,37 +56,53 @@ in
+> [...]
+> +          - Minimal profile uses mkDefault (priority 1000).
 > +
-> +  nodes.machine =
-> +    { lib, ... }:
-> +    {
-> +      programs.command-not-found = {
-> +        dbPath = lib.mkForce ./fake-programs.db; # an empty file (that exists) to enable module
+> +          We want this option to take precedence over command-not-found's option default (<1500),
+> +          and minimal profile to take precedence over this (>1000).
+> +        */
+> +        enable = lib.mkOverride 1100 (builtins.pathExists cfg.dbPath);
+>          dbPath = pkgs.path + "/programs.sqlite";
+> +        package = commandNotFound;
 
-Thanks, I didn't know this.
+I found an easier way to test which doesn't require exposing the package.
