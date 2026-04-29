@@ -1,22 +1,19 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dorion: WebRTC is not enabled
-Date: Wed, 29 Apr 2026 15:12:57 +0000
-Message-ID: <514751.c4345035253@nixpkgs.nixlore.dev>
-In-Reply-To: <514751@nixpkgs.nixlore.dev>
-References: <514751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 15.0.0 -> 15.0.1
+Date: Wed, 29 Apr 2026 15:15:55 +0000
+Message-ID: <514734.r4198296017@nixpkgs.nixlore.dev>
+In-Reply-To: <514734@nixpkgs.nixlore.dev>
+References: <514734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514751#issuecomment-4345035253
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514734#pullrequestreview-4198296017
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/7d7864728b71d461b881fe54c554eb38b99c29a6/pkgs/by-name/do/dorion/package.nix#L31-L33
+Built with tests on x86_64-linux.
 
-which maps to
- https://github.com/NixOS/nixpkgs/blob/7d7864728b71d461b881fe54c554eb38b99c29a6/pkgs/development/libraries/webkitgtk/default.nix#L198-L204
-
-it might just be broken anyway?
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
