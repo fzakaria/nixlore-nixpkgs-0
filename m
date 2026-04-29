@@ -1,22 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "BulbaWarrior" <BulbaWarrior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remmina: fix missing sidebar icons on macOS
-Date: Wed, 29 Apr 2026 17:46:21 +0000
-Message-ID: <514651.r4199398570@nixpkgs.nixlore.dev>
-In-Reply-To: <514651@nixpkgs.nixlore.dev>
-References: <514651@nixpkgs.nixlore.dev>
+Subject: Re: nixos/blueman: blueman-applet systemd unit fails with bad-setting
+Date: Wed, 29 Apr 2026 17:46:52 +0000
+Message-ID: <514705.c4346147752@nixpkgs.nixlore.dev>
+In-Reply-To: <514705@nixpkgs.nixlore.dev>
+References: <514705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514651#pullrequestreview-4199398570
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514705#issuecomment-4346147752
+X-GitHub-Login: BulbaWarrior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but 574 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto 4999ab7400b8f56c0459a4b1e7acb9c353149828 67497bf4bb68be9f16a8bb4cc39add7a1e9f34da
-  git push --force-with-lease
-  ```
+okay, so the conflict is due to this line https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/desktops/blueman.nix#L32
+
+And I guess the solution is to ether implement all the services provided by the package in the module and remove the 
+```
+systemd.packages = [pkgs.blueman];
+```
+or to remove the option for blueman-applet
