@@ -1,45 +1,43 @@
 From: "Adrian Grucza" <adrian.grucza@iress.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jfrog-cli: add curl to nativeCheckInputs
-Date: Wed, 29 Apr 2026 06:34:02 +0000
-Message-ID: <514661.patch.11df6df94e49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jfrog-cli: 2.78.10 -> 2.102.0
+Date: Wed, 29 Apr 2026 06:34:03 +0000
+Message-ID: <514661.patch.887a63e72d5b@nixpkgs.nixlore.dev>
 In-Reply-To: <514661@nixpkgs.nixlore.dev>
 References: <514661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514661/commits/11df6df94e49b425ce1028678877cef6c0b5c6b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514661/commits/887a63e72d5b0dd4619b3fcb86e461e517eb983f
 X-GitHub-Login: apgrucza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the following test:
---- FAIL: TestVisibilitySendUsage_RtCurl_E2E (0.01s)
-    metrics_visibility_test.go:119: jf exec failed: exec: "curl": executable file not found in $PATH
 ---
- pkgs/by-name/jf/jfrog-cli/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/jf/jfrog-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/jf/jfrog-cli/package.nix b/pkgs/by-name/jf/jfrog-cli/package.nix
-index 6170f8031c66..b47cbfb3a24e 100644
+index b47cbfb3a24e..71b87946f470 100644
 --- a/pkgs/by-name/jf/jfrog-cli/package.nix
 +++ b/pkgs/by-name/jf/jfrog-cli/package.nix
-@@ -3,6 +3,7 @@
-   buildGoModule,
-   fetchFromGitHub,
-   nodejs,
-+  curl,
-   nix-update-script,
- }:
+@@ -9,17 +9,17 @@
  
-@@ -30,7 +31,10 @@ buildGoModule (finalAttrs: {
-   # Some of the tests require a writable $HOME
-   preCheck = "export HOME=$TMPDIR";
+ buildGoModule (finalAttrs: {
+   pname = "jfrog-cli";
+-  version = "2.78.10";
++  version = "2.102.0";
  
--  nativeCheckInputs = [ nodejs ];
-+  nativeCheckInputs = [
-+    nodejs
-+    curl
-+  ];
+   src = fetchFromGitHub {
+     owner = "jfrog";
+     repo = "jfrog-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-o3H+onnvGFGxUtFRYFHmrEQ5EqQCGP8n/NdqdEHNj84=";
++    hash = "sha256-FcmwlK9HplSqlDdCEJP4OBvvyFYcBrik0Vt6yu6ik8k=";
+   };
  
-   passthru.updateScript = nix-update-script { };
+   proxyVendor = true;
+-  vendorHash = "sha256-jzjYFnctUwQUVC59JIsrHTIWCqYiZTurNFLn9zuM+18=";
++  vendorHash = "sha256-JJVp4jlz26Je2dx8XnPPwd5hNbZDMOx2dO9y9v3IMeY=";
+ 
+   checkFlags = "-skip=^TestReleaseBundle";
  
