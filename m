@@ -1,20 +1,24 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fluxcd: 2.8.5 -> 2.8.6
-Date: Wed, 29 Apr 2026 11:29:09 +0000
-Message-ID: <514702.c4343265548@nixpkgs.nixlore.dev>
-In-Reply-To: <514702@nixpkgs.nixlore.dev>
-References: <514702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport 25.11] knot-resolver_6: 6.2.0 -> 6.3.0
+Date: Wed, 29 Apr 2026 11:29:11 +0000
+Message-ID: <514715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514702#issuecomment-4343265548
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514715
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi stealthybox,
-First, you are welcome!
-Please, split the commit adding yourself as a nixpkgs maintainer.
-And certify this commit to exist before referencing it in the flux package. (Such that CI doesn't error.)
-The nixpkgs standard is to add the release url (https://github.com/fluxcd/flux2/releases/tag/v2.8.6) to the **body** of git commit message.
-Thanks for your PR.
+Bot-based backport to `release-25.11`, triggered by a label in #514093.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514715
+base-commit: 112e0b405ae7c1a926a9ea285943560fde957f5e
