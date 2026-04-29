@@ -1,33 +1,19 @@
-From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electron_41: allow Yarn 4.14 lockfile migration
-Date: Wed, 29 Apr 2026 22:23:23 +0000
-Message-ID: <514877.patch.92fe7e113bb1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron_41: allow Yarn 4.14 lockfile migration
+Date: Wed, 29 Apr 2026 22:24:30 +0000
+Message-ID: <514877.c4347967186@nixpkgs.nixlore.dev>
 In-Reply-To: <514877@nixpkgs.nixlore.dev>
 References: <514877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514877/commits/92fe7e113bb1f95f2e16f1548180ec00e031235b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514877#issuecomment-4347967186
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Can H. Tartanoglu <gpg@rotas.mozmail.com>
----
- pkgs/development/tools/electron/common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Split from #511735 so the shared `electron_41` change can be reviewed independently.
 
-diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
-index ec3f4fe34b46..a98aca9d130d 100644
---- a/pkgs/development/tools/electron/common.nix
-+++ b/pkgs/development/tools/electron/common.nix
-@@ -186,6 +186,9 @@ in
-   + ''
-     (
-       cd electron
-+      if YARN_IGNORE_PATH=1 yarn config get approvedGitRepositories >/dev/null 2>&1; then
-+        printf '\napprovedGitRepositories: [ "**" ]\n' >> .yarnrc.yml
-+      fi
-       YARN_ENABLE_SCRIPTS=0 yarnBerryConfigHook
-     )
-     (
+Local validation: `nix build -L --keep-going -f . electron_41` completed `yarnBerryConfigHook` and entered native Electron compilation; I stopped it after the Yarn/config migration phase was proven past the previous failure point.
+
+nixpkgs-review-gha run: https://github.com/caniko/nixpkgs-review-gha/actions/runs/25137008815
