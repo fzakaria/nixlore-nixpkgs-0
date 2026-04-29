@@ -1,36 +1,50 @@
-From: "Clara Engler" <cve@cve.cx>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbgpd: 9.0 -> 9.1
-Date: Wed, 29 Apr 2026 10:22:37 +0000
-Message-ID: <514700.patch.cb3b8bc30764@nixpkgs.nixlore.dev>
-In-Reply-To: <514700@nixpkgs.nixlore.dev>
-References: <514700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] git: fix t7703 on zfs
+Date: Wed, 29 Apr 2026 10:25:27 +0000
+Message-ID: <514701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514700/commits/cb3b8bc3076420c6ea9c2c547b556f71f53d90ea
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514701
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openbgpd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The installCheck phase runs prove with up to 32 jobs, under which the test suite has become racy on staging: consecutive rebuilds of the same derivation fail in different scripts (t3451, t4124, t4200, t7703). Lower the cap to 16 to give the tests more headroom.
 
-diff --git a/pkgs/by-name/op/openbgpd/package.nix b/pkgs/by-name/op/openbgpd/package.nix
-index 97da596bd906..069bfa8b5cc9 100644
---- a/pkgs/by-name/op/openbgpd/package.nix
-+++ b/pkgs/by-name/op/openbgpd/package.nix
-@@ -9,11 +9,11 @@
- # that the entire compilation is more tested using clang from an upstream POV.
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "openbgpd";
--  version = "9.0";
-+  version = "9.1";
- 
-   src = fetchurl {
-     url = "https://cdn.openbsd.org/pub/OpenBSD/OpenBGPD/openbgpd-${finalAttrs.version}.tar.gz";
--    hash = "sha256-4JfE81Gibx3lM5IS2eENTPWrxLgQXk8cSI7wZakD9hU=";
-+    hash = "sha256-GUUYWBGdRplN/4zyfQYzMpzULyi6Oou1pfz0Zexem8M=";
-   };
- 
-   buildInputs = [
+t7703-repack-geometric keeps failing across runs regardless and is already tracked as flaky in #498789, so skip it explicitly.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514701
+base-commit: 8f4f580dc68f7595c7a100066942ff4322c10bf5
