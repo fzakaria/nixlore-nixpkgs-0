@@ -1,50 +1,39 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal-desktop: fix cross compilation
-Date: Wed, 29 Apr 2026 15:48:21 +0000
-Message-ID: <514760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: fix cross compilation
+Date: Wed, 29 Apr 2026 15:48:22 +0000
+Message-ID: <514760.patch.627c89812ccf@nixpkgs.nixlore.dev>
+In-Reply-To: <514760@nixpkgs.nixlore.dev>
+References: <514760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514760/commits/627c89812ccf7eb5885ed6e29df865b8c190c9de
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`lib.getExe node-gyp` yields a `node-gyp` compiled for the host machine, which we can't necessarily invoke at build time. placing it in `nativeBuildInputs` instead ensures we get a version suitable for invoking at build time.
-
-`lib.getExe node-gyp` was introduced [here](https://github.com/NixOS/nixpkgs/pull/513155/changes#diff-ed85a31df9084641e7a63df41c599100dc6b97dd7148ee967794e7ad8121bd83R244)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514760
-base-commit: a9ade7fa99e4d4f722da4b16e73771180ee8fa1a
+ pkgs/by-name/si/signal-desktop/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+index a64497b83c6f..9d19091a03c8 100644
+--- a/pkgs/by-name/si/signal-desktop/package.nix
++++ b/pkgs/by-name/si/signal-desktop/package.nix
+@@ -106,6 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   strictDeps = true;
+   nativeBuildInputs = [
++    node-gyp
+     nodejs
+     pnpmConfigHook
+     pnpm
+@@ -241,7 +242,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # Build it explicitly against Electron headers ahead of packaging.
+     export npm_config_nodedir=${electron.headers}
+     pushd node_modules/fs-xattr
+-    ${lib.getExe node-gyp} rebuild
++    node-gyp rebuild
+     popd
+     test -f node_modules/fs-xattr/build/Release/xattr.node
+   '';
