@@ -1,42 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "LuckShiba" <LuckShiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.openapi-core: 0.23.0 -> 0.23.1
-Date: Wed, 29 Apr 2026 03:55:41 +0000
-Message-ID: <514634.patch.bc46c21915bc@nixpkgs.nixlore.dev>
-In-Reply-To: <514634@nixpkgs.nixlore.dev>
-References: <514634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dms-shell: 1.4.5 -> 1.4.6
+Date: Wed, 29 Apr 2026 03:56:44 +0000
+Message-ID: <514632.c4340696262@nixpkgs.nixlore.dev>
+In-Reply-To: <514632@nixpkgs.nixlore.dev>
+References: <514632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514634/commits/bc46c21915bc26494a14f305b935c73cbc46955a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514632#issuecomment-4340696262
+X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/p1c2u/openapi-core/compare/0.23.0...0.23.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/python-openapi/openapi-core/releases/tag/0.23.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514632`
+Commit: `b50b89b477f366a4c4bc0e5a9684b54dd478af6d`
+
 ---
- pkgs/development/python-modules/openapi-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/openapi-core/default.nix b/pkgs/development/python-modules/openapi-core/default.nix
-index 2e930298c2ab..3fafd9f25fd4 100644
---- a/pkgs/development/python-modules/openapi-core/default.nix
-+++ b/pkgs/development/python-modules/openapi-core/default.nix
-@@ -30,14 +30,14 @@
- 
- buildPythonPackage rec {
-   pname = "openapi-core";
--  version = "0.23.0";
-+  version = "0.23.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "p1c2u";
-     repo = "openapi-core";
-     tag = version;
--    hash = "sha256-3Q0Cr9GfDNL+uA5oV20V2OMewTU9yRI0/WmXLW+nuzo=";
-+    hash = "sha256-wGaRx+IEqsvs7ygCDgh1H4di662SQhjmpB9LMP/YGKM=";
-   };
- 
-   build-system = [ poetry-core ];
+  :white_check_mark: 1 package built:
+
+- dms-shell
