@@ -1,26 +1,29 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Wed, 29 Apr 2026 12:11:56 +0000
-Message-ID: <514587.rc3160856229@nixpkgs.nixlore.dev>
-In-Reply-To: <514587.rc3159275916@nixpkgs.nixlore.dev>
-References: <514587@nixpkgs.nixlore.dev> <514587.rc3159275916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timr-tui: 1.8.0 -> 1.8.1
+Date: Wed, 29 Apr 2026 12:15:07 +0000
+Message-ID: <514710.c4343552837@nixpkgs.nixlore.dev>
+In-Reply-To: <514710@nixpkgs.nixlore.dev>
+References: <514710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3160856229
-X-GitHub-Login: truh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514710#issuecomment-4343552837
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
->  
->  Please don't blow up situations where progress is happening but is merely not going fast enough for your tastes.
->  Honking in a traffic jam will not make you go any faster.
-> +
-> +# Automation/AI policy
-> +
-> +Every contribution to Nixpkgs and related development venues, including code, documentation, and communication on GitHub and Matrix, must have a **responsible person in the loop** who is accountable for that contribution and reviews it before submission, and must **transparently disclose** any non‐trivial use of automation to produce it, including but not limited to LLM‐based AI tools.
+@Flokkq wants to merge this PR.
 
-> Category: Development
-> Development discussion for Nix, NixOS, Nixpkgs, NixOps, RFCs, etc.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: Flokkq is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Flokkq is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
