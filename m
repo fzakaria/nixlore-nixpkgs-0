@@ -1,36 +1,60 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] vimPlugins.vis: add license
-Date: Wed, 29 Apr 2026 02:03:21 +0000
-Message-ID: <514610.patch.0d325fa38b46@nixpkgs.nixlore.dev>
-In-Reply-To: <514610@nixpkgs.nixlore.dev>
-References: <514610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 147.0.7727.116 -> 147.0.7727.137
+Date: Wed, 29 Apr 2026 02:06:10 +0000
+Message-ID: <514594.r4193634344@nixpkgs.nixlore.dev>
+In-Reply-To: <514594@nixpkgs.nixlore.dev>
+References: <514594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514610/commits/0d325fa38b46a85eed4f838f140c5fcbd44b9680
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514594#pullrequestreview-4193634344
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ref: https://github.com/vim-scripts/vis/blob/6a87efbfbd97238716b602c2b53564aa6329b5de/doc/vis.txt#L6
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Approved.
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 5ddb8f294791..6a9830ab6808 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -5551,6 +5551,12 @@ assertNoAdditions {
-     nvimSkipModules = "virt-column.config.types";
-   };
- 
-+  vis = super.vis.overrideAttrs (old: {
-+    meta = old.meta // {
-+      license = lib.licenses.vim;
-+    };
-+  });
-+
-   vs-tasks-nvim = super.vs-tasks-nvim.overrideAttrs {
-     checkInputs = [
-       # Optional telescope integration
+~~~shellSession
+$ nix-build -A stable nixos/tests/chromium.nix
+/nix/store/r4mhwm6rybrp9g6qm78jzqxwc5j3iv0x-vm-test-run-chromium-stable
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514594 --skip-package sitespeed-io`
+Commit: `b6184609474fae79b32e99341117194a1a4645ad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 25 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli (nodePackages.fast-cli)
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- gotenberg.hyphen
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- nodePackages_latest.fast-cli
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- undetected-chromedriver
+- vhs
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
