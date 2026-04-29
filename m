@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lact: 0.8.4 -> 0.9.0
-Date: Wed, 29 Apr 2026 14:24:19 +0000
-Message-ID: <514606.merged.1777472659@nixpkgs.nixlore.dev>
-In-Reply-To: <514606@nixpkgs.nixlore.dev>
-References: <514606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 15.0.0 -> 15.0.1
+Date: Wed, 29 Apr 2026 14:25:40 +0000
+Message-ID: <514734.c4344638811@nixpkgs.nixlore.dev>
+In-Reply-To: <514734@nixpkgs.nixlore.dev>
+References: <514734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514606
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514734#issuecomment-4344638811
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f21ecf6d80d56dd43f4c7c9191fb805aa8ac98f.
+Feel free to skip the test and link to #509878 in a comment next to it for now
