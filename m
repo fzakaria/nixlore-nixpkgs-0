@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hekazu" <hekazu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] raphael-xiv: init at 0.28.6
-Date: Wed, 29 Apr 2026 00:33:28 +0000
-Message-ID: <498518.rc3158002360@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 09:43:09 +0000
+Message-ID: <498518.rc3159986525@nixpkgs.nixlore.dev>
 In-Reply-To: <498518.rc2997884724@nixpkgs.nixlore.dev>
 References: <498518@nixpkgs.nixlore.dev> <498518.rc2997884724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498518#discussion_r3158002360
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498518#discussion_r3159986525
+X-GitHub-Login: hekazu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    patchelf --set-rpath "${lib.makeLibraryPath finalAttrs.runtimeDependencies}" \
 > +      "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}"
 
-```suggestion
-    patchelf --set-rpath "${lib.makeLibraryPath (lib.lists.remove libGL finalAttrs.buildInputs)}" \
-      "$out/bin/raphael-xiv"
-```
+Right, that does make sense. Since we *are* packaging both `raphael-xiv` and `raphael-cli` here, in the highly unlikely case that the CLI would start to be the favoured way of using the program we still wouldn't want to patch that but do the GUI way instead. Thanks for taking the time to explain the reasoning!
+
+As for moving the handling of the additional dependency removal into the one clause where it is used isn't a bad idea. I've added a clarifying comment and otherwise changed things as suggested.
