@@ -1,27 +1,19 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "secretmango" <secretmango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ha-mcp: 6.7.1 -> 7.3.0
-Date: Wed, 29 Apr 2026 17:09:46 +0000
-Message-ID: <511658.rc3162827673@nixpkgs.nixlore.dev>
-In-Reply-To: <511658.rc3159230516@nixpkgs.nixlore.dev>
-References: <511658@nixpkgs.nixlore.dev> <511658.rc3159230516@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: deno
+Date: Wed, 29 Apr 2026 17:22:50 +0000
+Message-ID: <511900.c4345981610@nixpkgs.nixlore.dev>
+In-Reply-To: <511900@nixpkgs.nixlore.dev>
+References: <511900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511658#discussion_r3162827673
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511900#issuecomment-4345981610
+X-GitHub-Login: secretmango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/ha-mcp/package.nix b/pkgs/by-name/ha/ha-mcp/package.nix
-> @@ -7,27 +7,28 @@
-> [...]
-> +    hash = "sha256-boWqv8lSN/UiqSRhVBgbucX+RC6q14Oa4WzkJPeZzVw=";
->    };
->  
->    build-system = with python3Packages; [
->      setuptools
->    ];
->  
-> +  pythonRelaxDeps = true;
+for me deno is also not found on x86_64
 
-Not all of them, but quite a few of them. This ended up being easier.
+it looks like hydra is failing to build that version too
+
+https://hydra.nixos.org/build/327773664
