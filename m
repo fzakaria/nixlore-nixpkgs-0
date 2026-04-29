@@ -1,50 +1,57 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] stdenv.mkDerivation: move reference checking attrs to global scope
-Date: Wed, 29 Apr 2026 17:28:20 +0000
-Message-ID: <514797.patch.8de09cd1f883@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] stdenv.mkDerivation: store default builder args in global scope
+Date: Wed, 29 Apr 2026 17:28:21 +0000
+Message-ID: <514797.patch.9f278a55db99@nixpkgs.nixlore.dev>
 In-Reply-To: <514797@nixpkgs.nixlore.dev>
 References: <514797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514797/commits/8de09cd1f8839e9af47ad9ce8e23028087c45438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514797/commits/9f278a55db99e9e575ec31f0fc555ed8c8b2cd4e
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/make-derivation.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/stdenv/generic/make-derivation.nix | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 6724fb18f487..c7415b226a46 100644
+index c7415b226a46..a3062c6024e2 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -187,6 +187,13 @@ let
-     "allowedImpureDLLs"
+@@ -213,6 +213,12 @@ let
+     "outputChecks"
    ];
  
-+  referenceCheckingAttrsToRemove = [
-+    "allowedReferences"
-+    "allowedRequisites"
-+    "disallowedReferences"
-+    "disallowedRequisites"
++  defaultBuilderArgs = [
++    "-e"
++    ./source-stdenv.sh
++    ./default-builder.sh
 +  ];
 +
-   attrsToRemoveLast = [
-     # Fixed-output derivations may not reference other paths, which means that
-     # for a fixed-output derivation, the corresponding inputDerivation should
-@@ -828,12 +835,7 @@ let
-                     # that's "normal". Notably it symlinks to the source.
-                     # So disable reference checking for the debug output
-                     if separateDebugInfo' && name == "debug" then
--                      removeAttrs raw [
--                        "allowedReferences"
--                        "allowedRequisites"
--                        "disallowedReferences"
--                        "disallowedRequisites"
--                      ]
-+                      removeAttrs raw referenceCheckingAttrsToRemove
-                     else
-                       raw;
-                 }) outputs
+   inherit (stdenv)
+     hostPlatform
+     buildPlatform
+@@ -635,11 +641,16 @@ let
+ 
+           builder = attrs.realBuilder or stdenvShell;
+           args =
+-            attrs.args or [
+-              "-e"
+-              ./source-stdenv.sh
+-              (attrs.builder or ./default-builder.sh)
+-            ];
++            attrs.args or (
++              if attrs ? builder then
++                [
++                  "-e"
++                  ./source-stdenv.sh
++                  attrs.builder
++                ]
++              else
++                defaultBuilderArgs
++            );
+           inherit stdenv;
+ 
+           # The `system` attribute of a derivation has special meaning to Nix.
