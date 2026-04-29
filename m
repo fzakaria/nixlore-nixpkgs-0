@@ -1,15 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "cramt" <cramt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedpl: init at 2022.11.1
-Date: Wed, 29 Apr 2026 05:15:17 +0000
-Message-ID: <513438.merged.1777439717@nixpkgs.nixlore.dev>
-In-Reply-To: <513438@nixpkgs.nixlore.dev>
-References: <513438@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lutris-free
+Date: Wed, 29 Apr 2026 07:38:16 +0000
+Message-ID: <513245.c4341744068@nixpkgs.nixlore.dev>
+In-Reply-To: <513245@nixpkgs.nixlore.dev>
+References: <513245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513438
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513245#issuecomment-4341744068
+X-GitHub-Login: cramt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbc4f1a7b3d232ad5947ad328283b9df2120a671.
+Confirming the openldap test workaround from @cmspam fixes the lutris build for me. Applied as a flake overlay:
+
+```nix
+(final: prev: {
+  openldap = prev.openldap.overrideAttrs (_: {
+    doCheck = false;
+  });
+})
+```
