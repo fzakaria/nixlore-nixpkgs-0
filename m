@@ -1,34 +1,19 @@
-From: "arawup" <arawup@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] material-maker: 1.3 -> 1.6
-Date: Tue, 28 Apr 2026 18:53:12 +0000
-Message-ID: <488370.c4338189619@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 03:00:12 +0000
+Message-ID: <488370.c4340521742@nixpkgs.nixlore.dev>
 In-Reply-To: <488370@nixpkgs.nixlore.dev>
 References: <488370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488370#issuecomment-4338189619
-X-GitHub-Login: arawup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488370#issuecomment-4340521742
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got material maker 1.6 working on my computer. I hope this helps, but for context. I'm not familiar with making nixos packages or derivation and this is my first time doing this, so double check it if used.
+Thanks @Kreevoz and @arawup, I've included an update for 1.5 -> 1.6
 
-Here are the changes:
-- I changed godot_4_5 to godot_4_6
-- material maker version to 1.6 
-- and added a the` ln -s "${godot_4_6.export-templates-bin}" $HOME/.local` in build phase to get rid of the missing .pck file once you start using 4.6.
-  - I got that line from arrow another godot package link(https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ar/arrow/package.nix)
- 
-```nix
-buildPhase = ''
-    runHook preBuild
+Linking export templates was something that already was necessary with godot3 (material-maker 1.3), and I originally removed in this PR, seems to have become required once again.
 
-    export HOME=$TMPDIR
-    ln -s "${godot_4_6.export-templates-bin}" $HOME/.local
-    mkdir -vp build
-    godot4 -v --headless --export-release 'Linux/X11' build/material-maker
-
-    runHook postBuild
-  '';
-```
+Let me know if I should squash both updates into a single commit.
