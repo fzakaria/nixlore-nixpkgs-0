@@ -1,71 +1,89 @@
 From: "kilyanni" <github@nkilian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.async-substrate-interface: init at 2.0.2
-Date: Wed, 29 Apr 2026 06:14:19 +0000
-Message-ID: <514656.patch.6b5fec3cea4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.bittensor-cli: init at 9.21.0
+Date: Wed, 29 Apr 2026 06:14:20 +0000
+Message-ID: <514656.patch.79155ee7197d@nixpkgs.nixlore.dev>
 In-Reply-To: <514656@nixpkgs.nixlore.dev>
 References: <514656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514656/commits/6b5fec3cea4a6292a7d0b4efe117753cad13776c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514656/commits/79155ee7197d29cf01aa86843e1840ba715a06b4
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../async-substrate-interface/default.nix     | 67 +++++++++++++++++++
+ .../python-modules/bittensor-cli/default.nix  | 81 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/async-substrate-interface/default.nix
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bittensor-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/async-substrate-interface/default.nix b/pkgs/development/python-modules/async-substrate-interface/default.nix
+diff --git a/pkgs/development/python-modules/bittensor-cli/default.nix b/pkgs/development/python-modules/bittensor-cli/default.nix
 new file mode 100644
-index 000000000000..1d195e88ddbd
+index 000000000000..827f48c3c134
 --- /dev/null
-+++ b/pkgs/development/python-modules/async-substrate-interface/default.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/development/python-modules/bittensor-cli/default.nix
+@@ -0,0 +1,81 @@
 +{
 +  lib,
-+  stdenv,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  aiosqlite,
++  flit-core,
++  aiohttp,
++  async-substrate-interface,
++  backoff,
++  bittensor-drand,
++  bittensor-wallet,
 +  cyscale,
-+  websockets,
-+  xxhash,
++  gitpython,
++  jinja2,
++  netaddr,
++  numpy,
++  packaging,
++  plotille,
++  plotly,
++  pycryptodome,
++  pyyaml,
++  rich,
++  typer,
 +  pytestCheckHook,
 +  pytest-asyncio,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "async-substrate-interface";
-+  version = "2.0.2";
++  pname = "bittensor-cli";
++  version = "9.21.0";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "latent-to";
-+    repo = "async-substrate-interface";
++    repo = "btcli";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Fd56RgDmi8D4eAx/N6BRB9dEhfYJe8vTsboodPVTXX8=";
++    hash = "sha256-S4omNwksE2tvGjdXBBOdFRvy1KcHrWt87o2kWIC8Sz0=";
 +  };
 +
-+  # On darwin the sandbox isolation is not as strict as on linux,
-+  # and we can get permission erros when trying to create/delete arbitrary dirs in /tmp
-+  postPatch = lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace tests/unit_tests/test_types.py \
-+      --replace-fail '/tmp/async-substrate-interface-test-cache' "$(mktemp -d)/cache"
-+  '';
-+
-+  build-system = [ setuptools ];
++  build-system = [ flit-core ];
 +
 +  dependencies = [
-+    aiosqlite
++    aiohttp
++    async-substrate-interface
++    backoff
++    bittensor-drand
++    bittensor-wallet
 +    cyscale
-+    websockets
-+    xxhash
++    gitpython
++    jinja2
++    netaddr
++    numpy
++    packaging
++    plotille
++    plotly
++    pycryptodome
++    pyyaml
++    rich
++    typer
 +  ];
 +
 +  nativeCheckInputs = [
@@ -73,34 +91,30 @@ index 000000000000..1d195e88ddbd
 +    pytest-asyncio
 +  ];
 +
-+  # these tests open a live websocket/subtensor endpoint, unavailable in the build sandbox
-+  disabledTestPaths = [
-+    "tests/integration_tests"
-+    "tests/e2e_tests"
-+    "tests/unit_tests/sync/test_block.py"
-+  ];
++  # e2e tests require a running subtensor node
++  disabledTestPaths = [ "tests/e2e_tests" ];
 +
-+  pythonImportsCheck = [ "async_substrate_interface" ];
++  pythonImportsCheck = [ "bittensor_cli" ];
 +
 +  meta = {
-+    description = "Modernised py-substrate-interface and associated utils";
-+    longDescription = "This project provides an asynchronous interface for interacting with Substrate-based blockchains. It is based on the py-substrate-interface project.";
-+    homepage = "https://github.com/latent-to/async-substrate-interface";
-+    changelog = "https://github.com/latent-to/async-substrate-interface/releases/tag/${finalAttrs.src.tag}";
++    description = "Bittensor command line tool";
++    homepage = "https://github.com/latent-to/btcli";
++    changelog = "https://github.com/latent-to/btcli/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ kilyanni ];
++    mainProgram = "btcli";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1a18f0a5c195..0da27536f197 100644
+index 0da27536f197..61976381f1ab 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1134,6 +1134,8 @@ self: super: with self; {
+@@ -2120,6 +2120,8 @@ self: super: with self; {
  
-   async-stagger = callPackage ../development/python-modules/async-stagger { };
+   bitstruct = callPackage ../development/python-modules/bitstruct { };
  
-+  async-substrate-interface = callPackage ../development/python-modules/async-substrate-interface { };
++  bittensor-cli = callPackage ../development/python-modules/bittensor-cli { };
 +
-   async-tiff = callPackage ../development/python-modules/async-tiff { };
+   bittensor-drand = callPackage ../development/python-modules/bittensor-drand { };
  
-   async-timeout = callPackage ../development/python-modules/async-timeout { };
+   bittensor-wallet = callPackage ../development/python-modules/bittensor-wallet { };
