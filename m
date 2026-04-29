@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] forgejo: 15.0.0 -> 15.0.1; forgejo-lts 11.0.12 -> 11.0.13
-Date: Wed, 29 Apr 2026 17:04:12 +0000
-Message-ID: <514782.merged.1777482252@nixpkgs.nixlore.dev>
-In-Reply-To: <514782@nixpkgs.nixlore.dev>
-References: <514782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boulder: 0.20260413.0 -> 0.20260428.0
+Date: Wed, 29 Apr 2026 17:05:46 +0000
+Message-ID: <514785.r4199125493@nixpkgs.nixlore.dev>
+In-Reply-To: <514785@nixpkgs.nixlore.dev>
+References: <514785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514782
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514785#pullrequestreview-4199125493
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 77f8aa72a70a4890bcdebcb1ba8e1dbaec4d79f1.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
