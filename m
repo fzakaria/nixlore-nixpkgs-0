@@ -1,48 +1,68 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pygame-ce: remove dead patch
-Date: Wed, 29 Apr 2026 12:33:21 +0000
-Message-ID: <514724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pygame-ce: remove dead patch
+Date: Wed, 29 Apr 2026 12:33:22 +0000
+Message-ID: <514724.patch.7948f9d8ce61@nixpkgs.nixlore.dev>
+In-Reply-To: <514724@nixpkgs.nixlore.dev>
+References: <514724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514724/commits/7948f9d8ce611a76f212616ab920f4fdea3e2948
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Address https://github.com/NixOS/nixpkgs/pull/514437#pullrequestreview-4196819918.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514724
-base-commit: 4999ab7400b8f56c0459a4b1e7acb9c353149828
+ .../pygame-ce/skip-failing-tests.patch        | 43 -------------------
+ 1 file changed, 43 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pygame-ce/skip-failing-tests.patch
+
+diff --git a/pkgs/development/python-modules/pygame-ce/skip-failing-tests.patch b/pkgs/development/python-modules/pygame-ce/skip-failing-tests.patch
+deleted file mode 100644
+index d85b591ab13a..000000000000
+--- a/pkgs/development/python-modules/pygame-ce/skip-failing-tests.patch
++++ /dev/null
+@@ -1,43 +0,0 @@
+-diff --git a/test/draw_test.py b/test/draw_test.py
+-index ed99f0ce9..0484ef53d 100644
+---- a/test/draw_test.py
+-+++ b/test/draw_test.py
+-@@ -7496,6 +7496,10 @@ class DrawModuleTest(unittest.TestCase):
+-             with self.assertRaises(TypeError):
+-                 draw.polygon(surf, col, points, 0)
+- 
+-+    @unittest.skipIf(
+-+        True,
+-+        "https://github.com/pygame-community/pygame-ce/pull/3680#issuecomment-3796052119",
+-+    )
+-     def test_aafunctions_depth_segfault(self):
+-         """Ensure future commits don't break the segfault fixed by pull request
+-         https://github.com/pygame-community/pygame-ce/pull/3008
+-diff --git a/test/surface_test.py b/test/surface_test.py
+-index c2c91f4f5..35b9e1aaf 100644
+---- a/test/surface_test.py
+-+++ b/test/surface_test.py
+-@@ -286,6 +286,7 @@ class SurfaceTypeTest(unittest.TestCase):
+-         for pt in test_utils.rect_outer_bounds(fill_rect):
+-             self.assertNotEqual(s1.get_at(pt), color)
+- 
+-+    @unittest.skipIf(True, "https://github.com/libsdl-org/sdl2-compat/issues/575")
+-     def test_fill_rle(self):
+-         """Test RLEACCEL flag with fill()"""
+-         color = (250, 25, 25, 255)
+-diff --git a/test/window_test.py b/test/window_test.py
+-index b8dd1f005..5b7939908 100644
+---- a/test/window_test.py
+-+++ b/test/window_test.py
+-@@ -113,10 +113,7 @@ class WindowTypeTest(unittest.TestCase):
+-         self.win.always_on_top = False
+-         self.assertFalse(self.win.always_on_top)
+- 
+--    @unittest.skipIf(
+--        SDL < (2, 0, 18),
+--        "requires SDL 2.0.18+",
+--    )
+-+    @unittest.skipIf(True, "https://github.com/pygame-community/pygame-ce/pull/3680")
+-     def test_mouse_rect(self):
+-         self.win.mouse_rect = None
+-         self.assertIsNone(self.win.mouse_rect)
