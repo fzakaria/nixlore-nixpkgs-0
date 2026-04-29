@@ -1,19 +1,17 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lact: 0.8.4 -> 0.9.0
-Date: Wed, 29 Apr 2026 13:28:07 +0000
-Message-ID: <514606.r4197363659@nixpkgs.nixlore.dev>
-In-Reply-To: <514606@nixpkgs.nixlore.dev>
-References: <514606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
+Date: Wed, 29 Apr 2026 13:28:21 +0000
+Message-ID: <514587.c4344119777@nixpkgs.nixlore.dev>
+In-Reply-To: <514587@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514606#pullrequestreview-4197363659
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#issuecomment-4344119777
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I think it would be good to also add a [`AGENTS.md`](https://agents.md) inside of the Nixpkgs repository after this pr that lists the do and don't so if someone comes up in claude-code and it should specify this policy automatically.
 
-tested and running fine locally.
-
-Reviewed-by: fxzzi <fxzzi@users.noreply.github.com>
+The whole idea of this change is to enforce keeping humans in the loop. Adding dedicated hands off LLM hooks seems like a step in the wrong direction. We want humans to follow the rules explicitly.
