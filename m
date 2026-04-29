@@ -1,27 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Wed, 29 Apr 2026 07:31:17 +0000
-Message-ID: <514587.rc3159275916@nixpkgs.nixlore.dev>
-In-Reply-To: <514587.patch.e0962eb971d9@nixpkgs.nixlore.dev>
-References: <514587@nixpkgs.nixlore.dev> <514587.patch.e0962eb971d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdgpu_top: 0.11.3 -> 0.11.4
+Date: Wed, 29 Apr 2026 07:32:15 +0000
+Message-ID: <514570.c4341712803@nixpkgs.nixlore.dev>
+In-Reply-To: <514570@nixpkgs.nixlore.dev>
+References: <514570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3159275916
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514570#issuecomment-4341712803
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
->  
->  Please don't blow up situations where progress is happening but is merely not going fast enough for your tastes.
->  Honking in a traffic jam will not make you go any faster.
-> +
-> +# Automation/AI policy
-> +
-> +Every contribution to Nixpkgs and related development venues, including code, documentation, and communication on GitHub and Matrix, must have a **responsible person in the loop** who is accountable for that contribution and reviews it before submission, and must **transparently disclose** any non‐trivial use of automation to produce it, including but not limited to LLM‐based AI tools.
-
-```suggestion
-Every contribution to Nixpkgs and related development venues, including code, documentation, and communication on GitHub, Discourse, and Matrix, must have a **responsible person in the loop** who is accountable for that contribution and reviews it before submission, and must **transparently disclose** any non‐trivial use of automation to produce it, including but not limited to LLM‐based AI tools.
-```
+@NixOS/nixpkgs-merge-bot merge
