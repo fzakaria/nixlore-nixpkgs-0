@@ -1,17 +1,17 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration-ng: dry-activate no longer outputs service changes
-Date: Wed, 29 Apr 2026 04:38:51 +0000
-Message-ID: <501386.c4340832777@nixpkgs.nixlore.dev>
-In-Reply-To: <501386@nixpkgs.nixlore.dev>
-References: <501386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ytsub: init at 0.9.0
+Date: Wed, 29 Apr 2026 07:55:01 +0000
+Message-ID: <501188.c4341832651@nixpkgs.nixlore.dev>
+In-Reply-To: <501188@nixpkgs.nixlore.dev>
+References: <501188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501386#issuecomment-4340832777
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501188#issuecomment-4341832651
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I haven’t seen this occur in a bit, so assume it got fixed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-No changes AFAIK
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6822
