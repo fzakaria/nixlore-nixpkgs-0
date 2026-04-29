@@ -1,57 +1,29 @@
-From: "Gregory Warner" <gregory.warner@viasat.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dlinfo: fix build on Darwin
-Date: Wed, 29 Apr 2026 21:05:41 +0000
-Message-ID: <514858.patch.18163b7c3377@nixpkgs.nixlore.dev>
-In-Reply-To: <514858@nixpkgs.nixlore.dev>
-References: <514858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sail: 0.6.0 -> 0.6.1
+Date: Wed, 29 Apr 2026 21:06:00 +0000
+Message-ID: <514801.c4347512266@nixpkgs.nixlore.dev>
+In-Reply-To: <514801@nixpkgs.nixlore.dev>
+References: <514801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514858/commits/18163b7c3377fedb0aad889aebfa884b1ee292d7
-X-GitHub-Login: gdw2vs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514801#issuecomment-4347512266
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The glibc test (dlinfo_glibc_test.py) asserts that resolved library paths
-exist as files on disk.  On macOS since Big Sur, system libraries live in
-a shared dyld cache and /usr/lib/lib*.dylib are no longer real files,
-causing the assertion to fail.
+@davidlghellin wants to merge this PR.
 
-Skip the glibc-specific test file on Darwin — the macOS mock test
-(dlinfo_macosx_mock_test.py) already validates the Darwin codepath
-correctly and handles the shared-cache case.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: davidlghellin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: davidlghellin is a maintainer of all touched packages on the master branch.
 
-This unblocks the phonemizer → sentence-transformers build chain on
-aarch64-darwin, which was previously unbuildable because dlinfo was
-marked broken.
----
- pkgs/development/python-modules/dlinfo/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/dlinfo/default.nix b/pkgs/development/python-modules/dlinfo/default.nix
-index 1937f601ff22..29a9e8f9b15d 100644
---- a/pkgs/development/python-modules/dlinfo/default.nix
-+++ b/pkgs/development/python-modules/dlinfo/default.nix
-@@ -23,6 +23,15 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  # The glibc test asserts that resolved library paths exist as files on
-+  # disk.  On macOS since Big Sur, system libraries live in a shared dyld
-+  # cache and /usr/lib/lib*.dylib are no longer real files, causing the
-+  # assertion to fail.  The macOS-specific mock test still runs and covers
-+  # the Darwin codepath.
-+  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-+    "tests/dlinfo_glibc_test.py"
-+  ];
-+
-   pythonImportsCheck = [ "dlinfo" ];
- 
-   meta = {
-@@ -31,6 +40,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/fphammerle/python-dlinfo";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
