@@ -1,15 +1,64 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.yamlx: 0.1.0 -> 0.3.0
-Date: Wed, 29 Apr 2026 06:06:38 +0000
-Message-ID: <512016.merged.1777442798@nixpkgs.nixlore.dev>
-In-Reply-To: <512016@nixpkgs.nixlore.dev>
-References: <512016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ha-mcp: 6.7.1 -> 7.3.0
+Date: Wed, 29 Apr 2026 07:21:34 +0000
+Message-ID: <511658.c4341657417@nixpkgs.nixlore.dev>
+In-Reply-To: <511658@nixpkgs.nixlore.dev>
+References: <511658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512016
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511658#issuecomment-4341657417
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f0ab84c6dd690c0de203ef91d52ab2d5a9a88e1.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511658`
+Commit: `d2c233044de70f0932784687bcabba6349d35f3f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- ha-mcp
+- ha-mcp.dist
+- home-assistant-custom-components.ha_mcp_tools
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- ha-mcp
+- ha-mcp.dist
+- home-assistant-custom-components.ha_mcp_tools
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- ha-mcp
+- ha-mcp.dist
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
