@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apidog: 2.8.24 -> 2.8.26
-Date: Wed, 29 Apr 2026 09:23:04 +0000
-Message-ID: <514416.c4342380314@nixpkgs.nixlore.dev>
-In-Reply-To: <514416@nixpkgs.nixlore.dev>
-References: <514416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _7zz: 26.00 -> 26.01
+Date: Wed, 29 Apr 2026 09:25:00 +0000
+Message-ID: <514393.r4195616027@nixpkgs.nixlore.dev>
+In-Reply-To: <514393@nixpkgs.nixlore.dev>
+References: <514393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514416#issuecomment-4342380314
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514393#pullrequestreview-4195616027
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DomagojAlaber wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: DomagojAlaber is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: DomagojAlaber is a maintainer of all touched packages on the master branch.
+For jprofiler it might need `-snld` for dangerous symbolic links
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+https://github.com/NixOS/nixpkgs/pull/511832/changes#diff-8a9d89d2338b77df29192c552223b54c3d9898f5b8c4acc0559fb3dffa386c0fR51-R53
+
+Since it's unfree and doesn't build in hydra and doesn't need `_7zz` for the linux build I can't remember if it was already broken but I'd imagine it was tbh.
+
+---
+
+LGTM
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
