@@ -1,15 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] textcompare: 0.1.10 -> 0.1.11
-Date: Wed, 29 Apr 2026 02:47:22 +0000
-Message-ID: <514620.c4340485199@nixpkgs.nixlore.dev>
-In-Reply-To: <514620@nixpkgs.nixlore.dev>
-References: <514620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11.persistenced: fix eval
+Date: Wed, 29 Apr 2026 02:53:08 +0000
+Message-ID: <514609.r4193770513@nixpkgs.nixlore.dev>
+In-Reply-To: <514609@nixpkgs.nixlore.dev>
+References: <514609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514620#issuecomment-4340485199
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514609#pullrequestreview-4193770513
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: ccicnce113424 <ccicnce113424@users.noreply.github.com>
