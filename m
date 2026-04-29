@@ -1,19 +1,29 @@
 From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Wed, 29 Apr 2026 20:43:25 +0000
-Message-ID: <514587.c4347379553@nixpkgs.nixlore.dev>
-In-Reply-To: <514587@nixpkgs.nixlore.dev>
-References: <514587@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 20:47:08 +0000
+Message-ID: <514587.rc3164067539@nixpkgs.nixlore.dev>
+In-Reply-To: <514587.rc3161680570@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev> <514587.rc3161680570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#issuecomment-4347379553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3164067539
 X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I think it would be good to also add a [`AGENTS.md`](https://agents.md) inside of the Nixpkgs repository after this pr that lists the do and don't so if someone comes up in claude-code and it should specify this policy automatically.
-> 
-> The whole idea of this change is to enforce keeping humans in the loop. Adding dedicated hands off LLM hooks seems like a step in the wrong direction. We want humans to follow the rules explicitly.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
+> [...]
+> +## Accountability
+> +
+> +Everyone who submits a contribution to Nixpkgs is responsible for it, regardless of the use of automated tooling.
+> +Before submission, they are expected to establish a reasonable level of understanding of the contribution and belief in its correctness.
+> +Contributors are expected to be able to answer questions about their contribution and respond to feedback appropriately.
+> +A contributor submitting a contribution intended for inclusion in Nixpkgs is also responsible for ensuring that it is [appropriately licensed](https://github.com/NixOS/nixpkgs/blob/master/COPYING) and credited, and not encumbered by any incompatible copyright.
+> +
+> +When output from automated tooling is used in contributions, a contributor must establish confidence in that output.
 
-Some projects have an AGENTS.md telling the agent to tell the operator to read the contribution policy, see https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md — we could do the same. In our case, it could be that LLM power users would be expected to replace this *after* reading the contribution policy with something that would make the harness comply with the contribution guidelines, and anyone who ignores the warning and proceeds would consciously violate the policy, and therefore their "contributions" should be taken with a grain of salt (if not rejected outright for being "extractive" in the sense LLVM guidebook uses this word).
+"leave the codebase better than you found it" is a good guideline, but would be indeed subjective to be a hard rule.
+
+May be worth a mention *somewhere* in the contribution guidelines though. Explicitly, because even though it's common-sense for many long-time maintainers, I feel like newcomers may benefit from a reminder. And I feel the positive sentiment as in "try to strive for this ideal" would offset the "don't do this, don't do that" of hard-and-fast rules aimed at low-effort contributions mentally, encouraging good contributions instead of just discouraging bad ones.
