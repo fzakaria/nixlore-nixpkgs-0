@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.openapi-core: 0.23.0 -> 0.23.1
-Date: Wed, 29 Apr 2026 03:55:40 +0000
-Message-ID: <514634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.openapi-core: 0.23.0 -> 0.23.1
+Date: Wed, 29 Apr 2026 03:55:41 +0000
+Message-ID: <514634.patch.bc46c21915bc@nixpkgs.nixlore.dev>
+In-Reply-To: <514634@nixpkgs.nixlore.dev>
+References: <514634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514634/commits/bc46c21915bc26494a14f305b935c73cbc46955a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/p1c2u/openapi-core/compare/0.23.0...0.23.1
 
 Changelog: https://github.com/python-openapi/openapi-core/releases/tag/0.23.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514634
-base-commit: 855fa6b6e407c7dffd9be3f60c4a7897c8cbf500
+ pkgs/development/python-modules/openapi-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openapi-core/default.nix b/pkgs/development/python-modules/openapi-core/default.nix
+index 2e930298c2ab..3fafd9f25fd4 100644
+--- a/pkgs/development/python-modules/openapi-core/default.nix
++++ b/pkgs/development/python-modules/openapi-core/default.nix
+@@ -30,14 +30,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "openapi-core";
+-  version = "0.23.0";
++  version = "0.23.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "p1c2u";
+     repo = "openapi-core";
+     tag = version;
+-    hash = "sha256-3Q0Cr9GfDNL+uA5oV20V2OMewTU9yRI0/WmXLW+nuzo=";
++    hash = "sha256-wGaRx+IEqsvs7ygCDgh1H4di662SQhjmpB9LMP/YGKM=";
+   };
+ 
+   build-system = [ poetry-core ];
