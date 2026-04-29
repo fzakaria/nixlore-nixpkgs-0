@@ -1,165 +1,61 @@
-From: "Benoit de Chezelles" <benoit.dechezelles@gmail.com>
+From: "podocarp" <podocarp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kotlin-lsp: init at 262.4739.0
-Date: Wed, 29 Apr 2026 02:57:02 +0000
-Message-ID: <514623.patch.896a27a93bf8@nixpkgs.nixlore.dev>
-In-Reply-To: <514623@nixpkgs.nixlore.dev>
-References: <514623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Add podocarp/speedtest_exporter package and module
+Date: Wed, 29 Apr 2026 02:58:34 +0000
+Message-ID: <514624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514623/commits/896a27a93bf8530372e5a71d1120d879073867e2
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514624
+X-GitHub-Login: podocarp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kotlin-lsp/package.nix | 140 +++++++++++++++++++++++++
- 1 file changed, 140 insertions(+)
- create mode 100644 pkgs/by-name/ko/kotlin-lsp/package.nix
+Adds the [danopstech/speedtest_exporter](https://github.com/danopstech/speedtest_exporter) package as well as exporter module. I've temporarily pointed it to my fork while waiting for it to be merged, the only change being the addition of a `listenAddress` flag to match the package style with the other exporters.
 
-diff --git a/pkgs/by-name/ko/kotlin-lsp/package.nix b/pkgs/by-name/ko/kotlin-lsp/package.nix
-new file mode 100644
-index 000000000000..378cd46a3b84
---- /dev/null
-+++ b/pkgs/by-name/ko/kotlin-lsp/package.nix
-@@ -0,0 +1,140 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoPatchelfHook,
-+  darwin,
-+  fixDarwinDylibNames,
-+  unar,
-+  versionCheckHook,
-+  zlib,
-+}:
-+
-+let
-+  system = stdenv.hostPlatform.system;
-+
-+  archiveFile =
-+    version:
-+    {
-+      "x86_64-linux" = "kotlin-server-${version}.tar.gz";
-+      "aarch64-linux" = "kotlin-server-${version}-aarch64.tar.gz";
-+      "x86_64-darwin" = "kotlin-server-${version}.sit";
-+      "aarch64-darwin" = "kotlin-server-${version}-aarch64.sit";
-+    }
-+    .${system} or (throw "kotlin-lsp does not support ${system}");
-+  archiveHash =
-+    {
-+      "x86_64-linux" = "sha256-RpcREMm4ozYM4/31Q3Rn9MRH2tN61z2/gdZK9neeQQU=";
-+      "aarch64-linux" = "sha256-YlhwrgkcbQ3uJVFNVFxwim6lDXy7UVSq8aqRI8z/M4s=";
-+      "x86_64-darwin" = "sha256-bwbv56EPlLnIoCjE7+tsfhdp9HoB7ft0RQrPMKtWZeQ=";
-+      "aarch64-darwin" = "sha256-G3RXQ84irZJoGhvDsQRoA+lCpuHzbgT7ha6aQDNKLx4=";
-+    }
-+    .${system} or (throw "kotlin-lsp does not support ${system}");
-+in
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "kotlin-lsp";
-+  version = "262.4739.0";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchurl {
-+    url = "https://download-cdn.jetbrains.com/kotlin-lsp/${finalAttrs.version}/${archiveFile finalAttrs.version}";
-+    hash = archiveHash;
-+  };
-+
-+  # Add support for .sit archive using unar
-+  preUnpack = lib.optionalString stdenv.isDarwin ''
-+    _tryUnar() {
-+      if ! [[ "$curSrc" =~ \.sit$ ]]; then return 1; fi
-+      ${lib.getExe unar} "$curSrc"
-+    }
-+    unpackCmdHooks+=(_tryUnar)
-+  '';
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  # Stripping breaks the binary on Darwin (code signing issues)
-+  dontStrip = stdenv.isDarwin;
-+
-+  # (on Linux only) X11/Wayland/sound/font libs are GUI-only backends in the bundled JBR;
-+  # the LSP server itself runs headless so these are safe to ignore.
-+  autoPatchelfIgnoreMissingDeps = [
-+    "libasound.so.2"
-+    "libc.musl-x86_64.so.1"
-+    "libfreetype.so.6"
-+    "libwayland-client.so.0"
-+    "libwayland-cursor.so.0"
-+    "libX11.so.6"
-+    "libXext.so.6"
-+    "libXi.so.6"
-+    "libXrender.so.1"
-+    "libXtst.so.6"
-+    "libxkbcommon.so.0"
-+  ];
-+  nativeBuildInputs = (
-+    lib.optionals stdenv.isLinux [ autoPatchelfHook ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      fixDarwinDylibNames
-+      unar
-+      darwin.autoSignDarwinBinariesHook
-+    ]
-+  );
-+
-+  buildInputs = [
-+    # for native JNI libs (rocksdbjni, filewatcher),
-+    stdenv.cc.cc.lib # libgcc_s.so.1, libstdc++.so.6
-+    # for the bundled JBR (libjli, libzip, libinstrument, etc.)
-+    zlib
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # Install the vendored JBR (JetBrains Runtime) tree under $out/share/kotlin-lsp.
-+    # The `product-info.json` must sit in a parent directory of `intellij-server` binary.
-+    mkdir -p $out/share/kotlin-lsp
-+    cp -r bin jbr lib modules plugins product-info.json build.txt $out/share/kotlin-lsp/
-+
-+    mkdir -p $out/bin
-+    ln -s ../share/kotlin-lsp/bin/intellij-server $out/bin/kotlin-lsp
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Official Kotlin LSP, by JetBrains";
-+    longDescription = ''
-+      Pre-alpha official Kotlin support for editors using the Language Server Protocol.
-+      The server is based on IntelliJ IDEA and the IntelliJ IDEA Kotlin Plugin.
-+      Supports JVM Kotlin Gradle projects out of the box, with Maven and other build
-+      systems also supported.
-+    '';
-+    homepage = "https://github.com/Kotlin/kotlin-lsp";
-+    changelog = "https://github.com/Kotlin/kotlin-lsp/releases/tag/kotlin-lsp%2Fv${finalAttrs.version}";
-+    maintainers = with lib.maintainers; [
-+      bew
-+      eveeifyeve
-+    ];
-+    license = with lib.licenses; [
-+      asl20
-+      # NOTE: @2026-04 the LSP source code is not public
-+      unfreeRedistributable
-+    ];
-+    platforms = lib.platforms.darwin ++ [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-+    sourceProvenance = [
-+      lib.sourceTypes.binaryNativeCode
-+      lib.sourceTypes.binaryBytecode
-+    ];
-+    mainProgram = "kotlin-lsp";
-+  };
-+})
+For testing I just set the module on a live machine and it works
+```
+curl localhost:9798/metrics
+# HELP speedtest_download_speed_Bps Last download speedtest result
+# TYPE speedtest_download_speed_Bps gauge
+speedtest_download_speed_Bps{redacted}
+# HELP speedtest_latency_seconds Measured latency on last speed test
+# TYPE speedtest_latency_seconds gauge
+speedtest_latency_seconds{redacted}
+... ...
+```
+Note to self: Internally this exporter uses https://github.com/showwin/speedtest-go which does not exist in nixpkgs yet, might be useful to package it.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514624
+base-commit: 0009d960acfb7692d013e965a658d33223057b65
