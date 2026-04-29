@@ -1,19 +1,17 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] various: migrate fetchPnpmDeps from fetcherVersion = 2 to fetcherVersion = 3 (part 2)
-Date: Wed, 29 Apr 2026 14:12:43 +0000
-Message-ID: <514073.r4197740695@nixpkgs.nixlore.dev>
-In-Reply-To: <514073@nixpkgs.nixlore.dev>
-References: <514073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-25.11] libraw: 0.21.4 -> 0.22.1
+Date: Wed, 29 Apr 2026 14:13:20 +0000
+Message-ID: <514063.c4344538880@nixpkgs.nixlore.dev>
+In-Reply-To: <514063@nixpkgs.nixlore.dev>
+References: <514063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514073#pullrequestreview-4197740695
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514063#issuecomment-4344538880
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Gitify LGTM!
-
-Reviewed-by: pineapplehunter <pineapplehunter@users.noreply.github.com>
+I'm not 100% sure about the 0.22.0 part, as [there apparently are](https://github.com/LibRaw/LibRaw/blob/0.22.0/Changelog.txt) some API/ABI changes, e.g.
+>   * All file offsets are 64-bit now;
+>    Note: data callback signature has changed
