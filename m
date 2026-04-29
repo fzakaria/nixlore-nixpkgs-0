@@ -1,15 +1,19 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hysteria: 2.8.1 -> 2.8.2
-Date: Wed, 29 Apr 2026 15:10:43 +0000
-Message-ID: <514674.c4345015920@nixpkgs.nixlore.dev>
-In-Reply-To: <514674@nixpkgs.nixlore.dev>
-References: <514674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.233.10 -> 1.0.0
+Date: Wed, 29 Apr 2026 15:12:38 +0000
+Message-ID: <514752.r4198264926@nixpkgs.nixlore.dev>
+In-Reply-To: <514752@nixpkgs.nixlore.dev>
+References: <514752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514674#issuecomment-4345015920
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514752#pullrequestreview-4198264926
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Builds and runs.
+
+Reviewed-by: liff <liff@users.noreply.github.com>
