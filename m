@@ -1,53 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ha-mcp: 6.7.1 -> 7.3.0
-Date: Wed, 29 Apr 2026 05:28:45 +0000
-Message-ID: <511658.c4341095733@nixpkgs.nixlore.dev>
-In-Reply-To: <511658@nixpkgs.nixlore.dev>
-References: <511658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.yamlx: 0.1.0 -> 0.3.0
+Date: Wed, 29 Apr 2026 06:06:38 +0000
+Message-ID: <512016.merged.1777442798@nixpkgs.nixlore.dev>
+In-Reply-To: <512016@nixpkgs.nixlore.dev>
+References: <512016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511658#issuecomment-4341095733
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512016
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 511658`
-Commit: [`d2c233044de70f0932784687bcabba6349d35f3f`](https://github.com/NixOS/nixpkgs/commit/d2c233044de70f0932784687bcabba6349d35f3f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2c233044de70f0932784687bcabba6349d35f3f..pull/511658/head))
-Merge: [`3ceeae05df0fcac2c3ab863f0c89a9d50c758478`](https://github.com/NixOS/nixpkgs/commit/3ceeae05df0fcac2c3ab863f0c89a9d50c758478)
-
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/25092302322
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- ha-mcp
-- ha-mcp.dist
-- home-assistant-custom-components.ha_mcp_tools
-- mcp-nixos
-- mcp-nixos.dist
-- oterm
-- oterm.dist
-- python313Packages.fastmcp
-- python313Packages.fastmcp.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- ha-mcp
-- ha-mcp.dist
-- home-assistant-custom-components.ha_mcp_tools
-- mcp-nixos
-- mcp-nixos.dist
-- oterm
-- oterm.dist
-- python313Packages.fastmcp
-- python313Packages.fastmcp.dist
+Merged into master as 6f0ab84c6dd690c0de203ef91d52ab2d5a9a88e1.
