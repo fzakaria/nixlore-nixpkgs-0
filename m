@@ -1,108 +1,80 @@
 From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] topcom: init at 1.1.2
-Date: Wed, 29 Apr 2026 22:19:21 +0000
-Message-ID: <514876.patch.aa65d6f3cb27@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] memtailor: init at 1.3
+Date: Wed, 29 Apr 2026 22:19:22 +0000
+Message-ID: <514876.patch.a513b83ffc07@nixpkgs.nixlore.dev>
 In-Reply-To: <514876@nixpkgs.nixlore.dev>
 References: <514876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876/commits/aa65d6f3cb27593fbc426023fd44cd6a1a1267b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876/commits/a513b83ffc07a6cfef861cc71932c9646d12b36f
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/to/topcom/package.nix | 83 ++++++++++++++++++++++++++++++
- 1 file changed, 83 insertions(+)
- create mode 100644 pkgs/by-name/to/topcom/package.nix
+ pkgs/by-name/me/memtailor/package.nix | 55 +++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/me/memtailor/package.nix
 
-diff --git a/pkgs/by-name/to/topcom/package.nix b/pkgs/by-name/to/topcom/package.nix
+diff --git a/pkgs/by-name/me/memtailor/package.nix b/pkgs/by-name/me/memtailor/package.nix
 new file mode 100644
-index 000000000000..38772035df8e
+index 000000000000..11fba610ce69
 --- /dev/null
-+++ b/pkgs/by-name/to/topcom/package.nix
-@@ -0,0 +1,83 @@
++++ b/pkgs/by-name/me/memtailor/package.nix
+@@ -0,0 +1,55 @@
 +{
-+  fetchpatch,
-+  fetchzip,
 +  lib,
++  fetchFromGitHub,
 +  stdenv,
 +
 +  autoreconfHook,
-+  cddlib,
-+  gmpxx,
-+
-+  programPrefix ? "topcom-",
++  gtest,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "topcom";
-+  version = "1.1.2";
++  pname = "memtailor";
++  version = "1.3";
 +
-+  versionUrl = builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version;
-+
-+  src = fetchzip {
-+    url = "https://www.wm.uni-bayreuth.de/de/team/rambau_joerg/TOPCOM-Downloads/TOPCOM-${finalAttrs.versionUrl}.tgz";
-+    hash = "sha256-r6dA2rQzxMu0Xxq5yl9rBZ5MJTRnmWVLav/F/QpkZ1A=";
++  src = fetchFromGitHub {
++    owner = "Macaulay2";
++    repo = "memtailor";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-x6z/BzU78od21l72ZAnX37UHHdyMHfJ6cjwJwNYOIcY=";
 +  };
-+
-+  buildInputs = [
-+    cddlib
-+    gmpxx
-+  ];
 +
 +  nativeBuildInputs = [
 +    autoreconfHook
++  ];
++
++  checkInputs = [
++    gtest
 +  ];
 +
 +  __structuredAttrs = true;
 +
 +  strictDeps = true;
 +
-+  patches = [
-+    (fetchpatch {
-+      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/topcom/-/raw/67c9a20c8e1597898f3950b486b4287641823363/system-libs.patch";
-+      hash = "sha256-F+1ZtluGL3i+LKWp0poQnx2ZlV5TSp6WSK5yl2FmOP4";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace lib-src/Makefile.am lib-src-reg/Makefile.am src/Makefile.am src-reg/Makefile.am \
-+      --replace-fail '$(includedir)/cddlib' '${lib.getDev cddlib}/include/cddlib'
-+  '';
-+
 +  configureFlags = [
-+    "--program-prefix=${programPrefix}"
++    (lib.withFeature finalAttrs.doCheck "gtest")
 +  ];
 +
 +  enableParallelBuilding = true;
 +
 +  doCheck = true;
 +
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    for prog in $(find "$out/bin" -type f); do
-+      echo "Checking $prog"
-+      grep -q '^usage: ' <(echo "" | "$prog" 2>&1) && continue
-+      "$prog" --help &>/dev/null && continue
-+      echo "$prog doesn't seem to be working" >&2
-+      exit 1
-+    done
-+    runHook postInstallCheck
-+  '';
-+
-+  doInstallCheck = true;
-+
 +  meta = {
-+    description = "Package for computing Triangulations Of Point Configurations and Oriented Matroid";
++    description = "C++ library of special purpose memory allocators";
 +    longDescription = ''
-+      TOPCOM is a package for computing Triangulations Of Point Configurations
-+      and Oriented Matroids. It was very much inspired by the maple program
-+      PUNTOS, which was written by Jesus de Loera. TOPCOM is entirely written
-+      in C++, so there is a significant speed up compared to PUNTOS.
++      Memtailor is a C++ library of special purpose memory allocators. It
++      currently offers an arena allocator and a memory pool.
++
++      The main motivation to use a memtailor allocator is better and more
++      predictable performance than you get with new/delete. Sometimes a
++      memtailor allocator can also be more convenient due to the ability to
++      free many allocations at one time.
 +    '';
-+    homepage = "https://www.wm.uni-bayreuth.de/de/team/rambau_joerg/TOPCOM/index.html";
-+    license = lib.licenses.gpl3Plus;
++    homepage = "https://github.com/Macaulay2/memtailor";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ coolcuber ];
 +  };
 +})
