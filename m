@@ -1,17 +1,19 @@
-From: "ryanbooker" <ryanbooker@users.noreply.github.com>
+From: "ginkogruen" <ginkogruen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: direnv: fails to build
-Date: Tue, 28 Apr 2026 23:13:43 +0000
-Message-ID: <502464.c4339761503@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 00:03:09 +0000
+Message-ID: <502464.c4339963054@nixpkgs.nixlore.dev>
 In-Reply-To: <502464@nixpkgs.nixlore.dev>
 References: <502464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502464#issuecomment-4339761503
-X-GitHub-Login: ryanbooker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502464#issuecomment-4339963054
+X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still seeing this (or something related) on `nixos-unstable` on `aarch64-darwin`.
+@ryanbooker This PR is probably related to the issue you are encountering and should fix it to my understanding.
 
-I left it sitting at `(checkPhase): zsh ./test/direnv-test` overnight. Never progressed. Right now it's sitting on `(checkPhase): direnv: export +HELLO`
+https://github.com/NixOS/nixpkgs/pull/513971
+
+It hasn't [arrived in nixpkgs-unstable](https://nixpk.gs/pr-tracker.html?pr=513971) yet.
