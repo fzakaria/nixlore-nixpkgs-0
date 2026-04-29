@@ -1,27 +1,17 @@
 From: "Flokkq" <Flokkq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] timr-tui: 1.8.0 -> 1.8.1
-Date: Wed, 29 Apr 2026 11:55:08 +0000
-Message-ID: <514710.c4343426732@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 11:55:26 +0000
+Message-ID: <514710.r4196678495@nixpkgs.nixlore.dev>
 In-Reply-To: <514710@nixpkgs.nixlore.dev>
 References: <514710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514710#issuecomment-4343426732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514710#pullrequestreview-4196678495
 X-GitHub-Login: Flokkq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 514710`
-Commit: `0297fd45f4baf6b60be329c6db376766556cf760`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- timr-tui
+Reviewed-by: Flokkq <Flokkq@users.noreply.github.com>
