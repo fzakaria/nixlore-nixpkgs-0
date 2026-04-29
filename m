@@ -1,31 +1,39 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mklittlefs: fix changelog
-Date: Wed, 29 Apr 2026 14:15:22 +0000
-Message-ID: <514743.patch.d2777d691557@nixpkgs.nixlore.dev>
-In-Reply-To: <514743@nixpkgs.nixlore.dev>
-References: <514743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
+Date: Wed, 29 Apr 2026 14:16:00 +0000
+Message-ID: <514587.rc3161680570@nixpkgs.nixlore.dev>
+In-Reply-To: <514587.patch.e0962eb971d9@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev> <514587.patch.e0962eb971d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514743/commits/d2777d6915571a7d0ba20f0b531f86535dc47119
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3161680570
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mk/mklittlefs/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
+> [...]
+> +## Accountability
+> +
+> +Everyone who submits a contribution to Nixpkgs is responsible for it, regardless of the use of automated tooling.
+> +Before submission, they are expected to establish a reasonable level of understanding of the contribution and belief in its correctness.
+> +Contributors are expected to be able to answer questions about their contribution and respond to feedback appropriately.
+> +A contributor submitting a contribution intended for inclusion in Nixpkgs is also responsible for ensuring that it is [appropriately licensed](https://github.com/NixOS/nixpkgs/blob/master/COPYING) and credited, and not encumbered by any incompatible copyright.
+> +
+> +When output from automated tooling is used in contributions, a contributor must establish confidence in that output.
 
-diff --git a/pkgs/by-name/mk/mklittlefs/package.nix b/pkgs/by-name/mk/mklittlefs/package.nix
-index a1f40f0981b5..721d4d997de9 100644
---- a/pkgs/by-name/mk/mklittlefs/package.nix
-+++ b/pkgs/by-name/mk/mklittlefs/package.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Tool to build and unpack littlefs images";
-     homepage = "https://github.com/earlephilhower/mklittlefs";
--    changelog = "https://github.com/earlephilhower/mklittlefs/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/earlephilhower/mklittlefs/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ liberodark ];
-     mainProgram = "mklittlefs";
+One thing I would like to request, though I'm not sure where it'd go here, is a sort of rule that:
+
+> Contributions from tools should at the very least reduce toil for future maintainers.
+
+The idea there being that if you contribute via LLM or similar for packages or services, we expect to see:
+
+* Addition of tests (if they were missing)
+* Addition of update scripts
+* Addition of (as much as possible) well-documented and well-typed program and service options (instead of, say, the not-uncommon practice of "here's a config string we'll turn into a file, good luck").
+
+([nix-facts](https://github.com/crertel/nix-facts) is a tool you can use to try and see how many packages are missing tests or update scripts, though it's in "beta")
+
+Basically, if we use LLMs, we should be using them not only for our own convenience but to achieve code quality and ease-of-maintenance that is currently not there.
