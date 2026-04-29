@@ -1,19 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser: 15.0.10 -> 15.0.11
-Date: Wed, 29 Apr 2026 05:19:02 +0000
-Message-ID: <514403.r4194326338@nixpkgs.nixlore.dev>
-In-Reply-To: <514403@nixpkgs.nixlore.dev>
-References: <514403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.modelscope: 1.35.4 -> 1.36.2
+Date: Wed, 29 Apr 2026 05:19:52 +0000
+Message-ID: <514482.merged.1777439992@nixpkgs.nixlore.dev>
+In-Reply-To: <514482@nixpkgs.nixlore.dev>
+References: <514482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514403#pullrequestreview-4194326338
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514482
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested the browser, changelog looks good.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Merged into master as 3e4efae07654afe5bc57b011111cd9eb7fd2a156.
