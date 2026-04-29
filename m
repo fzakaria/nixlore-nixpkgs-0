@@ -1,21 +1,36 @@
-From: "stealthybox" <stealthybox@users.noreply.github.com>
+From: "leigh capili" <leigh@null.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fluxcd-operator: 0.40.0 -> 0.48.0
-Date: Wed, 29 Apr 2026 10:32:26 +0000
-Message-ID: <514703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add stealthybox
+Date: Wed, 29 Apr 2026 10:32:27 +0000
+Message-ID: <514703.patch.9910eaa565c9@nixpkgs.nixlore.dev>
+In-Reply-To: <514703@nixpkgs.nixlore.dev>
+References: <514703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514703/commits/9910eaa565c9999f528b72a279d41bee9c4f0bdc
 X-GitHub-Login: stealthybox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream release: https://github.com/controlplaneio-fluxcd/flux-operator/releases/tag/v0.48.0
-
-Built and tested on aarch64-linux. Supersedes stale #490417 (stuck at 0.41.1).
-
-I'd like to add myself as a maintainer. I'm a [Flux CD core maintainer](https://github.com/fluxcd/community/blob/main/CORE-MAINTAINERS) and want to help keep fluxcd, fluxcd-operator, and fluxcd-operator-mcp up to date.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514703
-base-commit: b3e60d13db532b32f8c31dff300229044dd03d73
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 70f027e819dd..06a5837b6e06 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26050,6 +26050,13 @@
+     githubId = 26052996;
+     name = "Erik Parawell";
+   };
++  stealthybox = {
++    email = "leigh@null.net";
++    github = "stealthybox";
++    githubId = 2754700;
++    name = "Leigh Capili";
++    keys = [ { fingerprint = "05E7 89C9 142C DD05 8261  4EF8 5943 2144 444F B382"; } ];
++  };
+   steamwalker = {
+     email = "steamwalker@xs4all.nl";
+     github = "steamwalker";
