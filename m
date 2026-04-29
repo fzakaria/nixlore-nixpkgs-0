@@ -1,42 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lefthook: 2.1.5 -> 2.1.10
-Date: Wed, 29 Apr 2026 20:33:31 +0000
-Message-ID: <514847.patch.e77fc0ac7d25@nixpkgs.nixlore.dev>
-In-Reply-To: <514847@nixpkgs.nixlore.dev>
-References: <514847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] samtools: 1.22.1 -> 1.23.1; htslib: 1.22 -> 1.23.1; bcftools: 1.22 -> 1.23.1
+Date: Wed, 29 Apr 2026 20:35:04 +0000
+Message-ID: <514848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514847/commits/e77fc0ac7d25739c75fdeabf1ea33d9c39179c14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514848
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lefthook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+samtools: 1.22.1 -> 1.23.1
 
-diff --git a/pkgs/by-name/le/lefthook/package.nix b/pkgs/by-name/le/lefthook/package.nix
-index 99363cb56b44..10db700c22ce 100644
---- a/pkgs/by-name/le/lefthook/package.nix
-+++ b/pkgs/by-name/le/lefthook/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "lefthook";
--  version = "2.1.5";
-+  version = "2.1.10";
- 
-   src = fetchFromGitHub {
-     owner = "evilmartians";
-     repo = "lefthook";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-HLC6X9JjiiR3Ecg5MQ33vELs6ooLLjQ9x++4xB1qyHU=";
-+    hash = "sha256-GR97Z9wnM6z6gNIcf35leBGkhdj1d6OHQ9oFnaz3f1s=";
-   };
- 
--  vendorHash = "sha256-75jrXoBXoPCE/Ue7OlGAA4nUDXHM5ccIaK4rsKgfG84=";
-+  vendorHash = "sha256-G+v6ZqnkcFdPDzXlN89oqD7mOnHfq1tvIkFxdoVnBNo=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Diff: https://github.com/samtools/samtools/compare/1.22.1...1.23.1
+Changelogs:
+> https://github.com/samtools/samtools/releases/tag/1.23.1
+> https://github.com/samtools/samtools/releases/tag/1.23
+> https://github.com/samtools/samtools/releases/tag/1.22.2
+
+bcftools: 1.22 -> 1.23.1
+
+Diff: https://github.com/samtools/bcftools/compare/1.22...1.23.1
+Changelogs:
+> https://github.com/samtools/bcftools/releases/tag/1.23.1
+> https://github.com/samtools/bcftools/releases/tag/1.23
+> https://github.com/samtools/bcftools/releases/tag/1.22.1
+
+htslib: 1.22 -> 1.23.1
+
+Diff: https://github.com/samtools/htslib/compare/1.22...1.23.1
+Changelogs:
+> https://github.com/samtools/htslib/releases/tag/1.23.1
+> https://github.com/samtools/htslib/releases/tag/1.23
+> https://github.com/samtools/htslib/releases/tag/1.22.2
+> https://github.com/samtools/htslib/releases/tag/1.22.1
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514848
+base-commit: b5fd8887e528c19f484cd92991d0b0b418537e91
