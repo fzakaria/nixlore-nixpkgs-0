@@ -1,17 +1,17 @@
-From: "tobiasbaehr" <tobiasbaehr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-toolbox: 3.1.0.62320 -> 3.4.0.77112
-Date: Tue, 28 Apr 2026 21:08:48 +0000
-Message-ID: <501817.c4339073186@nixpkgs.nixlore.dev>
-In-Reply-To: <501817@nixpkgs.nixlore.dev>
-References: <501817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-wide: make sudo wrappers compatible with nspawn containers
+Date: Wed, 29 Apr 2026 08:28:34 +0000
+Message-ID: <501951.c4342043282@nixpkgs.nixlore.dev>
+In-Reply-To: <501951@nixpkgs.nixlore.dev>
+References: <501951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501817#issuecomment-4339073186
-X-GitHub-Login: tobiasbaehr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501951#issuecomment-4342043282
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A update-bot does it already https://github.com/NixOS/nixpkgs/pull/467613. But I have the feeling the application does not have a maintainer. 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-fyi: You can close the other PR.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6823
