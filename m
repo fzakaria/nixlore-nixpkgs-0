@@ -1,49 +1,39 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] remmina: fix missing sidebar icons on macOS
-Date: Wed, 29 Apr 2026 05:50:12 +0000
-Message-ID: <514651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] remmina: add librsvg for SVG icons
+Date: Wed, 29 Apr 2026 05:50:13 +0000
+Message-ID: <514651.patch.42af9e3f8022@nixpkgs.nixlore.dev>
+In-Reply-To: <514651@nixpkgs.nixlore.dev>
+References: <514651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514651/commits/42af9e3f8022877edb18257fee6809a6dd264535
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix missing Remmina sidebar icons on macOS by making the SVG pixbuf loader available and loadable.
-This adds librsvg and fixes Darwin gdk-pixbuf/librsvg loader handling for .dylib modules and `@rpath`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Pi (gpt-6.1-sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514651
-base-commit: ecd8360cef4ce1ed9f804bf189cb1d0fa4b5add0
+ pkgs/by-name/re/remmina/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/re/remmina/package.nix b/pkgs/by-name/re/remmina/package.nix
+index 7cfef8b42912..6e8134cf725d 100644
+--- a/pkgs/by-name/re/remmina/package.nix
++++ b/pkgs/by-name/re/remmina/package.nix
+@@ -24,6 +24,7 @@
+   libappindicator,
+   libvncserver,
+   libpthread-stubs,
++  librsvg,
+   libxdmcp,
+   libxkbcommon,
+   libsecret,
+@@ -81,6 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pcre2
+     libvncserver
+     libpthread-stubs
++    librsvg
+     libxdmcp
+     libxkbcommon
+     libsoup_3
