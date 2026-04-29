@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] python3Packages.{langchain,langgraph}*: update
-Date: Wed, 29 Apr 2026 17:14:17 +0000
-Message-ID: <514264.c4345925096@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 17:36:51 +0000
+Message-ID: <514264.c4346069582@nixpkgs.nixlore.dev>
 In-Reply-To: <514264@nixpkgs.nixlore.dev>
 References: <514264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514264#issuecomment-4345925096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514264#issuecomment-4346069582
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,16 +20,20 @@ Command: `nixpkgs-review pr 514264`
 Commit: `bb8f55a27892d8d89c14705932ba1406f8c6c84c`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 156 packages built:
+  :white_check_mark: 164 packages built:
 
 - langgraph-cli (python313Packages.langgraph-cli)
 - langgraph-cli.dist (python313Packages.langgraph-cli.dist)
 - mlflow-server
 - mlflow-server.dist
+- open-webui
+- open-webui.dist
 - python313Packages.databricks-sdk
 - python313Packages.databricks-sdk.dist
+- python313Packages.executorch
+- python313Packages.executorch.dist
 - python313Packages.great-tables
 - python313Packages.great-tables.dist
 - python313Packages.langchain
@@ -57,6 +61,8 @@ Commit: `bb8f55a27892d8d89c14705932ba1406f8c6c84c`
 - python313Packages.langchain-google-genai.dist
 - python313Packages.langchain-groq
 - python313Packages.langchain-groq.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
 - python313Packages.langchain-mistralai
 - python313Packages.langchain-mistralai.dist
 - python313Packages.langchain-mongodb
@@ -133,6 +139,8 @@ Commit: `bb8f55a27892d8d89c14705932ba1406f8c6c84c`
 - python314Packages.langchain-google-genai.dist
 - python314Packages.langchain-groq
 - python314Packages.langchain-groq.dist
+- python314Packages.langchain-huggingface
+- python314Packages.langchain-huggingface.dist
 - python314Packages.langchain-mistralai
 - python314Packages.langchain-mistralai.dist
 - python314Packages.langchain-mongodb
