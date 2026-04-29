@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flask-wtf: 1.2.2 -> 1.3.0
-Date: Wed, 29 Apr 2026 06:39:06 +0000
-Message-ID: <514663.patch.154e34536c7f@nixpkgs.nixlore.dev>
-In-Reply-To: <514663@nixpkgs.nixlore.dev>
-References: <514663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-udeps: 0.1.60 -> 0.1.61
+Date: Wed, 29 Apr 2026 06:39:48 +0000
+Message-ID: <514602.c4341455572@nixpkgs.nixlore.dev>
+In-Reply-To: <514602@nixpkgs.nixlore.dev>
+References: <514602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514663/commits/154e34536c7f94d58ac1dae359c4d5dc784a64bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514602#issuecomment-4341455572
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flask-wtf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/flask-wtf/default.nix b/pkgs/development/python-modules/flask-wtf/default.nix
-index 87c0398455d8..b3875c6cbb67 100644
---- a/pkgs/development/python-modules/flask-wtf/default.nix
-+++ b/pkgs/development/python-modules/flask-wtf/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "flask-wtf";
--  version = "1.2.2";
-+  version = "1.3.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "flask_wtf";
-     inherit version;
--    hash = "sha256-edLuHkNs9XC8y32RZTP6GHV6LxjCkKzP+rG5oLaEZms=";
-+    hash = "sha256-YdXavFDD34hcKX3L2AgQRDpdYyEGyKacq4znQPDN18w=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
