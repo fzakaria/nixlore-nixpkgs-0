@@ -1,54 +1,31 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocmPackages.clr: add gfx950 and gfx1103 to gpuTargets
-Date: Wed, 29 Apr 2026 13:14:36 +0000
-Message-ID: <514731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocmPackages.clr: add gfx950 (MI350x, MI355X) to gpuTargets
+Date: Wed, 29 Apr 2026 13:14:37 +0000
+Message-ID: <514731.patch.b5858dd6e09f@nixpkgs.nixlore.dev>
+In-Reply-To: <514731@nixpkgs.nixlore.dev>
+References: <514731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514731/commits/b5858dd6e09f506dda6ab301887ce68c4f8f4d04
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bringing up two missing ISAs. gfx950 for Instinct MI350X & MI355x, gfx1103 for RDNA3 iGPUs.
-
-> Would it be possible to add 1103 to gpuTargets? rocmblas doesn't work on my system despite upstream support: https://github.com/ROCm/rocm-libraries/pull/1320
-
- _Originally posted by @expenses in [#197885](https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-4314738927)_
-
-Important to verify no closure size blowup here, will be draft for a while as builds take forever.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514731
-base-commit: a306ab7713aa08f1af9eff2044ca371d0790f1e1
+ pkgs/development/rocm-modules/clr/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/rocm-modules/clr/default.nix b/pkgs/development/rocm-modules/clr/default.nix
+index fb4436c802f8..ef955c4dd083 100644
+--- a/pkgs/development/rocm-modules/clr/default.nix
++++ b/pkgs/development/rocm-modules/clr/default.nix
+@@ -242,7 +242,7 @@ stdenv.mkDerivation (finalAttrs: {
+       # "9-4-generic" - since only 942 is valid for 6.4 target it directly
+       # 940/1 - never released publicly, maybe HPE cray specific MI3xx?
+       "942" # MI300A/X, MI325X
+-      # "950" #  MI350X TODO: Expected in ROCm 7.x
++      "950" # MI350X, MI355X
+       # "10-1-generic" # fine for all RDNA1 cards
+       "1010"
+       # "10-3-generic"
