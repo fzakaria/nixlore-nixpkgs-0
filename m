@@ -1,48 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pydantic-{ai-slim,graph}: 1.87.0 -> 1.88.0
-Date: Wed, 29 Apr 2026 07:51:53 +0000
-Message-ID: <514672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pydantic-graph: 1.87.0 -> 1.88.0
+Date: Wed, 29 Apr 2026 07:51:54 +0000
+Message-ID: <514672.patch.ce09ef4aedc7@nixpkgs.nixlore.dev>
+In-Reply-To: <514672@nixpkgs.nixlore.dev>
+References: <514672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514672/commits/ce09ef4aedc702bd23a2746fe7af6ee649859e91
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/pydantic/pydantic-ai/compare/v1.87.0...v1.88.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514672
-base-commit: 08637f1007961f837338534caba611b593dcab93
+ pkgs/development/python-modules/pydantic-graph/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydantic-graph/default.nix b/pkgs/development/python-modules/pydantic-graph/default.nix
+index 10e216cb3bf0..82ccbaf2a39c 100644
+--- a/pkgs/development/python-modules/pydantic-graph/default.nix
++++ b/pkgs/development/python-modules/pydantic-graph/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pydantic-graph";
+-  version = "1.87.0";
++  version = "1.88.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pydantic";
+     repo = "pydantic-ai";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Q5h+7XZ3SU1B9/kY2qBYraYrWFX3vcDFwQLld2oeQaA=";
++    hash = "sha256-2DyPJNbGFkbgYd2qLqhlTkmsgpLcTkkq3+7JKMocnBk=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/pydantic_graph";
