@@ -1,31 +1,60 @@
-From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spirv-cross: Fix changelog url
-Date: Wed, 29 Apr 2026 19:41:07 +0000
-Message-ID: <514827.patch.19588114d381@nixpkgs.nixlore.dev>
-In-Reply-To: <514827@nixpkgs.nixlore.dev>
-References: <514827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.mirakuru: increase darwin test timeout
+Date: Wed, 29 Apr 2026 19:44:08 +0000
+Message-ID: <514828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514827/commits/19588114d3819bf7426aecbc8336f4578868effb
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514828
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spirv-cross/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Fixes the Darwin build of `python313Packages.mirakuru`.
 
-diff --git a/pkgs/by-name/sp/spirv-cross/package.nix b/pkgs/by-name/sp/spirv-cross/package.nix
-index c97272ca8d3a..81ba6c313fa8 100644
---- a/pkgs/by-name/sp/spirv-cross/package.nix
-+++ b/pkgs/by-name/sp/spirv-cross/package.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Tool designed for parsing and converting SPIR-V to other shader languages";
-     homepage = "https://github.com/KhronosGroup/SPIRV-Cross";
--    changelog = "https://github.com/KhronosGroup/SPIRV-Cross/releases/tag/${finalAttrs.version}";
-+    changelog = "https://github.com/KhronosGroup/SPIRV-Cross/releases/tag/vulkan-sdk-${finalAttrs.version}";
-     platforms = lib.platforms.all;
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ Flakebi ];
+Timed out on Hydra, passes locally.
+
+This PR keeps the test enabled and increases only that Darwin test timeout from 15 seconds to 60 seconds in `postPatch`.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+Built with:
+```console
+nix build -L .#python313Packages.mirakuru
+```
+Result:
+```text
+61 passed, 3 deselected in 90.31s
+```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514828
+base-commit: e8c8401aed321baf5c888cd162d58958edbd5b61
