@@ -1,17 +1,25 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python3Packages.prefect: 3.5.0 -> 3.7.0
-Date: Wed, 29 Apr 2026 15:47:45 +0000
-Message-ID: <514306.c4345304622@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 16:01:00 +0000
+Message-ID: <514306.rc3162403274@nixpkgs.nixlore.dev>
 In-Reply-To: <514306@nixpkgs.nixlore.dev>
 References: <514306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514306#issuecomment-4345304622
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514306#discussion_r3162403274
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The checkPhase doesn't quite work.  There are some test failures and the build fails without any error at around 30%.
+> diff --git a/pkgs/development/python-modules/fakeredis/lupa.patch b/pkgs/development/python-modules/fakeredis/lupa.patch
+> @@ -0,0 +1,11 @@
+> +--- a/fakeredis/commands_mixins/scripting_mixin.py
+> ++++ b/fakeredis/commands_mixins/scripting_mixin.py
+> +@@ -22,7 +22,7 @@
+> + from .._typing import VersionType, ServerType
+> + 
+> + __LUA_RUNTIMES_MAP = {
+> +-    "5.1": "lupa.lua51",
 
-Without the last commit everything seems fine.
+Why is this needed and why is it only being done for 5.1?
