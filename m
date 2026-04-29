@@ -1,71 +1,74 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] lychee.tests.fail-emptyDirectory: fix
-Date: Wed, 29 Apr 2026 08:45:14 +0000
-Message-ID: <514684.patch.e6b8b50ab472@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lychee.tests.network: use with subtest
+Date: Wed, 29 Apr 2026 08:45:15 +0000
+Message-ID: <514684.patch.d8e48b9c9d1b@nixpkgs.nixlore.dev>
 In-Reply-To: <514684@nixpkgs.nixlore.dev>
 References: <514684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514684/commits/e6b8b50ab47213ab5ccb77d8c40a9085c080587a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514684/commits/d8e48b9c9d1bce8f075a372cc4fd7788fd05d842
 X-GitHub-Login: thomas-zahner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The textual output format changed in the last update, so let's
-switch this to JSON, so that it's less likely to be affected by
-similar kinds of changes going forward.
 ---
- .../ly/lychee/tests/fail-emptyDirectory.nix   | 31 ++++++++++++++-----
- 1 file changed, 24 insertions(+), 7 deletions(-)
+ pkgs/by-name/ly/lychee/tests/network.nix | 42 +++++++++++-------------
+ 1 file changed, 20 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/by-name/ly/lychee/tests/fail-emptyDirectory.nix b/pkgs/by-name/ly/lychee/tests/fail-emptyDirectory.nix
-index e59fc9852fa9..d375679d8bca 100644
---- a/pkgs/by-name/ly/lychee/tests/fail-emptyDirectory.nix
-+++ b/pkgs/by-name/ly/lychee/tests/fail-emptyDirectory.nix
-@@ -2,6 +2,7 @@
-   runCommand,
-   testers,
-   emptyDirectory,
-+  jq,
- }:
- let
-   sitePkg = runCommand "site" { } ''
-@@ -19,14 +20,30 @@ let
-       # cannot check URI: InvalidUrlRemap("The remapping pattern must produce a valid URL, but it is not: /nix/store/4d0ix...empty-directory/foo
-       "https://example.com" = emptyDirectory;
-     };
-+    extraArgs = [
-+      "--format"
-+      "json"
-+      "--output"
-+      "${placeholder "out"}"
-+    ];
-   };
+diff --git a/pkgs/by-name/ly/lychee/tests/network.nix b/pkgs/by-name/ly/lychee/tests/network.nix
+index 80345dc840e1..9ed8e4b8e260 100644
+--- a/pkgs/by-name/ly/lychee/tests/network.nix
++++ b/pkgs/by-name/ly/lychee/tests/network.nix
+@@ -55,31 +55,29 @@ in
+         curl --fail -v http://example
+     """)
  
-   failure = testers.testBuildFailure check;
- in
--runCommand "link-check-fail" { inherit failure; } ''
--  # The details of the message might change, but we have to make sure the
--  # correct error is reported, so that we know it's not something else that
--  # went wrong.
--  grep 'empty-directory/foo.*Cannot find file' $failure/testBuildFailure.log >/dev/null
--  touch $out
--''
-+runCommand "link-check-fail"
-+  {
-+    nativeBuildInputs = [ jq ];
-+    inherit failure;
-+  }
-+  ''
-+    # The details of the message might change, but we have to make sure the
-+    # correct error is reported, so that we know it's not something else that
-+    # went wrong.
-+    jq -e '.error_map | to_entries[] | .value[] | select(.url | test("empty-directory/foo")) | .status.text | test("File not found")' $failure/result > /dev/null || {
-+      echo Lychee output:
-+      jq . $failure/result
-+      echo 'Did not find expected error in JSON output. Adjust test if behavior is acceptable. It should find the broken link to non-existent `foo`.'
-+      exit 1
-+    }
-+    touch $out
-+  ''
+-    # FAILURE CASE
++    # TEST CASES
+ 
+-    client.succeed("""
+-        exec 1>&2
+-        r=0
+-        ${lib.getExe check.online} || {
+-          r=$?
+-        }
+-        if [[ $r -ne 2 ]]; then
+-            echo "lycheeLinkCheck unexpected exit code $r"
+-            exit 1
+-        fi
+-    """)
+-
+-    # SUCCESS CASE
+-
+-    example.succeed("""
+-        echo '<h1>foo</h1>' > /var/www/example/foo.html
+-    """)
++    with subtest("online check detects broken links"):
++        client.succeed("""
++            exec 1>&2
++            r=0
++            ${lib.getExe check.online} || {
++              r=$?
++            }
++            if [[ $r -ne 2 ]]; then
++                echo "lycheeLinkCheck unexpected exit code $r"
++                exit 1
++            fi
++        """)
+ 
+-    client.succeed("""
+-        ${lib.getExe check.online}
+-    """)
++    with subtest("online check succeeds when links are fixed"):
++        example.succeed("""
++            echo '<h1>foo</h1>' > /var/www/example/foo.html
++        """)
+ 
+-    # EXTRA ARGS CASE: verify extraArgs are passed through to online wrapper
++        client.succeed("""
++            ${lib.getExe check.online}
++        """)
+ 
+     with subtest("extraArgs are passed to the online wrapper"):
+         client.succeed("""
