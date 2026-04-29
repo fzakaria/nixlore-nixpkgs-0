@@ -1,23 +1,25 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] various: Fix dead changelog urls
-Date: Wed, 29 Apr 2026 05:38:09 +0000
-Message-ID: <514344.rc3158827352@nixpkgs.nixlore.dev>
-In-Reply-To: <514344.rc3156872100@nixpkgs.nixlore.dev>
-References: <514344@nixpkgs.nixlore.dev> <514344.rc3156872100@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 05:39:49 +0000
+Message-ID: <514344.rc3158832434@nixpkgs.nixlore.dev>
+In-Reply-To: <514344.rc3156889415@nixpkgs.nixlore.dev>
+References: <514344@nixpkgs.nixlore.dev> <514344.rc3156889415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514344#discussion_r3158827352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514344#discussion_r3158832434
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-info/package.nix b/pkgs/by-name/ca/cargo-info/package.nix
-> @@ -31,7 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      description = "Cargo subcommand to show crates info from crates.io";
->      mainProgram = "cargo-info";
->      homepage = "https://gitlab.com/imp/cargo-info";
-> -    changelog = "https://gitlab.com/imp/cargo-info/-/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-> +    changelog = "https://gitlab.com/imp/cargo-info/-/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+> diff --git a/pkgs/by-name/gi/git-gone/package.nix b/pkgs/by-name/gi/git-gone/package.nix
+> @@ -19,8 +19,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>  
+>    meta = {
+>      description = "Cleanup stale Git branches of merge requests";
+> -    homepage = "https://github.com/swsnr/git-gone";
+> -    changelog = "https://github.com/swsnr/git-gone/raw/v${finalAttrs.version}/CHANGELOG.md";
+> +    homepage = "https://codeberg.org/swsnr/git-gone";
+> +    changelog = "https://codeberg.org/swsnr/git-gone/raw/v${finalAttrs.version}/CHANGELOG.md";
 
-Most likely not, given that they have not touched the project in two years.
+You're right, upstream deleted the changelog in https://codeberg.org/swsnr/git-gone/commit/ad25bf8ab863f8a0ce7b07c1796d2cc9db1a1ecd
