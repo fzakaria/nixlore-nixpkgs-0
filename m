@@ -1,17 +1,15 @@
-From: "whitequark" <whitequark@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Wed, 29 Apr 2026 02:09:05 +0000
-Message-ID: <514587.c4340355833@nixpkgs.nixlore.dev>
-In-Reply-To: <514587@nixpkgs.nixlore.dev>
-References: <514587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 147.0.7727.116 -> 147.0.7727.137
+Date: Wed, 29 Apr 2026 02:11:27 +0000
+Message-ID: <514594.merged.1777428687@nixpkgs.nixlore.dev>
+In-Reply-To: <514594@nixpkgs.nixlore.dev>
+References: <514594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#issuecomment-4340355833
-X-GitHub-Login: whitequark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514594
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is one of the more well thought-out policies. While it would not be one that I would choose personally (and I have opted for a different approach in the past), I believe this is the key part that reasonably justifies picking this particular approach:
-
-> We would like this policy to be seen as establishing consistent standards based on pre‐existing norms around automation and ruling out the most problematic cases, not as an endorsement by the project, nor necessarily as the final word on the matter.
+Merged into release-25.11 as 755f5aa91337890c432639c60b6064bb7fe67769.
