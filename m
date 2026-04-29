@@ -1,21 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 147.0.7727.116 -> 147.0.7727.137
-Date: Wed, 29 Apr 2026 21:37:00 +0000
-Message-ID: <514864.r4200901223@nixpkgs.nixlore.dev>
-In-Reply-To: <514864@nixpkgs.nixlore.dev>
-References: <514864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hledger-check-fancyassertions: fix meta.changelog url
+Date: Wed, 29 Apr 2026 21:38:26 +0000
+Message-ID: <514840.r4200909068@nixpkgs.nixlore.dev>
+In-Reply-To: <514840@nixpkgs.nixlore.dev>
+References: <514840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514864#pullrequestreview-4200901223
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514840#pullrequestreview-4200909068
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on x86_64-linux.
-
-Thanks for beating me to this!
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Do you think we could use tag specific urls like `https://github.com/simonmichael/hledger/blob/1.51.2/hledger/CHANGES.md` ?
