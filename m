@@ -1,50 +1,56 @@
-From: "mtul0729" <mtul0729@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] siyuan: 3.6.2 -> 3.6.5 (#512241)
-Date: Wed, 29 Apr 2026 01:12:46 +0000
-Message-ID: <514603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] siyuan: 3.6.2 -> 3.6.3
+Date: Wed, 29 Apr 2026 01:12:47 +0000
+Message-ID: <514603.patch.fae6d5cd23ca@nixpkgs.nixlore.dev>
+In-Reply-To: <514603@nixpkgs.nixlore.dev>
+References: <514603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514603/commits/fae6d5cd23cae0ee2e4aac7c9f245b8900b6c5a9
 X-GitHub-Login: mtul0729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #512241 to `release-25.11` after the automatic cherry-pick failed in nixpkgs-ci.
-
-This updates `siyuan` from `3.6.2` to `3.6.5` on the release branch and carries over the required source, Go vendor, and pnpm dependency hash updates from `f2436b79720b33b2d02e6e297303ae7f4322fd0c`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 590742114197aae5e39d3440d093f0cda62af402)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514603
-base-commit: 2b738ec1df23802b98e325b41e6107d030b88bf6
+ pkgs/by-name/si/siyuan/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/si/siyuan/package.nix b/pkgs/by-name/si/siyuan/package.nix
+index 8897a75e0dbf..c86e68752e2f 100644
+--- a/pkgs/by-name/si/siyuan/package.nix
++++ b/pkgs/by-name/si/siyuan/package.nix
+@@ -35,20 +35,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "siyuan";
+-  version = "3.6.2";
++  version = "3.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "siyuan-note";
+     repo = "siyuan";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2OBTX4Lh3dx7NbuWsvyB4FzXk6ywDcp6LswhlRlBjCI=";
++    hash = "sha256-zVBsnVqm38mEROtRChiNh9bJ/e8BP09CSxVS1wHVYZQ=";
+   };
+ 
+   kernel = buildGoModule {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-kernel";
+     inherit (finalAttrs) src;
+     sourceRoot = "${finalAttrs.src.name}/kernel";
+-    vendorHash = "sha256-EfGCeVsD4yYUBEkSCbRdmMitZfJmQffcbScKaAOX+0o=";
++    vendorHash = "sha256-nbHBBRSoFOm8/NJ+8ZsOJbHcTZ+Le0RCAbF1AKaPIbs=";
+ 
+     patches = [
+       (replaceVars ./set-pandoc-path.patch {
+@@ -99,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     pnpm = pnpm_9;
+     fetcherVersion = 3;
+-    hash = "sha256-HKAK0XwudDuMk/1l6FH1h/FS0xUhzE0s37tpXDdtMU4=";
++    hash = "sha256-TrdP871uy1Ie4MQiqC1/RaseU42FosOO7m4k+UVXGHc=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/app";
