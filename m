@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spirv-cross: Fix changelog url
+Subject: Re: [PATCH 0/1] google-chrome: 147.0.7727.116 -> 147.0.7727.137
 Date: Wed, 29 Apr 2026 21:50:29 +0000
-Message-ID: <514827.merged.1777499429@nixpkgs.nixlore.dev>
-In-Reply-To: <514827@nixpkgs.nixlore.dev>
-References: <514827@nixpkgs.nixlore.dev>
+Message-ID: <514864.merged.1777499429@nixpkgs.nixlore.dev>
+In-Reply-To: <514864@nixpkgs.nixlore.dev>
+References: <514864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514827
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514864
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4c0f0107e341b452d142265ed343e14bf32513f.
+Merged into master as f6b35b6cbb23a41c072d0925f3bfb3211da7db23.
