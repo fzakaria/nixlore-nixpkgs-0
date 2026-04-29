@@ -1,62 +1,34 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] talhelper: 3.1.5 -> 3.1.9
-Date: Wed, 29 Apr 2026 17:15:09 +0000
-Message-ID: <514794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] talhelper: add nevivurn to maintainers
+Date: Wed, 29 Apr 2026 17:15:10 +0000
+Message-ID: <514794.patch.5c57b8f0e0b4@nixpkgs.nixlore.dev>
+In-Reply-To: <514794@nixpkgs.nixlore.dev>
+References: <514794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514794/commits/5c57b8f0e0b412e541c1237feacb4ad06008094f
 X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Supercedes #501600
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `07d2902618a8bedb51caf2aca5d82cfd4bb98882`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/ta/talhelper/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-  :white_check_mark: 1 package built:
-
-- talhelper
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/514794
-base-commit: a306ab7713aa08f1af9eff2044ca371d0790f1e1
+diff --git a/pkgs/by-name/ta/talhelper/package.nix b/pkgs/by-name/ta/talhelper/package.nix
+index c4f4b1674ab3..a0ad0fe9ec6d 100644
+--- a/pkgs/by-name/ta/talhelper/package.nix
++++ b/pkgs/by-name/ta/talhelper/package.nix
+@@ -54,7 +54,10 @@ buildGoModule (finalAttrs: {
+     '';
+     homepage = "https://github.com/budimanjojo/talhelper";
+     mainProgram = "talhelper";
+-    maintainers = with lib.maintainers; [ madeddie ];
++    maintainers = with lib.maintainers; [
++      madeddie
++      nevivurn
++    ];
+     license = lib.licenses.bsd3;
+   };
+ })
