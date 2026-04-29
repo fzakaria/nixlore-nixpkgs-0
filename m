@@ -1,28 +1,23 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dawarich: 1.6.1 -> 1.7.5
-Date: Wed, 29 Apr 2026 21:47:58 +0000
-Message-ID: <514714.r4200962674@nixpkgs.nixlore.dev>
-In-Reply-To: <514714@nixpkgs.nixlore.dev>
-References: <514714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove unused let bindings and @args
+Date: Wed, 29 Apr 2026 21:48:37 +0000
+Message-ID: <514611.rc3164372286@nixpkgs.nixlore.dev>
+In-Reply-To: <514611.patch.aaf956a540a9@nixpkgs.nixlore.dev>
+References: <514611@nixpkgs.nixlore.dev> <514611.patch.aaf956a540a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514714#pullrequestreview-4200962674
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514611#discussion_r3164372286
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
+> @@ -49,7 +49,7 @@ lib.extendMkDerivation {
+>  
+>        # the rest are given to fetchurl as is
+>        ...
+> -    }@args:
+> +    }:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 514714 --additional-package dawarich.tests`
-Commit: `740f004a5ec2ae14dc393143e6c5bbccc6d7eb50`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- dawarich
-- dawarich.tests.dawarich
+Clearly not?
