@@ -1,25 +1,29 @@
-From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Wed, 29 Apr 2026 17:01:38 +0000
-Message-ID: <514587.rc3162783168@nixpkgs.nixlore.dev>
-In-Reply-To: <514587.patch.e0962eb971d9@nixpkgs.nixlore.dev>
-References: <514587@nixpkgs.nixlore.dev> <514587.patch.e0962eb971d9@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 17:05:32 +0000
+Message-ID: <514587.rc3162805239@nixpkgs.nixlore.dev>
+In-Reply-To: <514587.rc3161680570@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev> <514587.rc3161680570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3162783168
-X-GitHub-Login: lisanna-dettwyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3162805239
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
 > @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
->  
->  Please don't blow up situations where progress is happening but is merely not going fast enough for your tastes.
->  Honking in a traffic jam will not make you go any faster.
+> [...]
+> +## Accountability
 > +
-> +# Automation/AI policy
+> +Everyone who submits a contribution to Nixpkgs is responsible for it, regardless of the use of automated tooling.
+> +Before submission, they are expected to establish a reasonable level of understanding of the contribution and belief in its correctness.
+> +Contributors are expected to be able to answer questions about their contribution and respond to feedback appropriately.
+> +A contributor submitting a contribution intended for inclusion in Nixpkgs is also responsible for ensuring that it is [appropriately licensed](https://github.com/NixOS/nixpkgs/blob/master/COPYING) and credited, and not encumbered by any incompatible copyright.
 > +
-> +Every contribution to Nixpkgs and related development venues, including code, documentation, and communication on GitHub and Matrix, must have a **responsible person in the loop** who is accountable for that contribution and reviews it before submission, and must **transparently disclose** any non‐trivial use of automation to produce it, including but not limited to LLM‐based AI tools.
+> +When output from automated tooling is used in contributions, a contributor must establish confidence in that output.
 
-I would strongly consider an exception to disallow LLM generated pull request comments that are in response to reviewer feedback. It seems rude, and is a great way to get a reviewer to never look at your PR again. This should not apply to the translation or speech to text accessibility use cases.
+I think a hard-and-fast rule of "if you're adding a package/service using an LLM, we better see tests and update scripts" is a pretty objective measure--either the tests and update scripts are there, or they aren't.
+
+But, I'm not sure that belongs in *this* doc, as such.
