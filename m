@@ -1,15 +1,17 @@
 From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lean4: Pin cadical version to 2.1.3 to fix bv_decide
-Date: Wed, 29 Apr 2026 20:59:42 +0000
-Message-ID: <514456.c4347476976@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2026 20:59:54 +0000
+Message-ID: <514456.r4200679470@nixpkgs.nixlore.dev>
 In-Reply-To: <514456@nixpkgs.nixlore.dev>
 References: <514456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514456#issuecomment-4347476976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514456#pullrequestreview-4200679470
 X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good to me, then.
+Approved.
+
+Reviewed-by: jthulhu <jthulhu@users.noreply.github.com>
