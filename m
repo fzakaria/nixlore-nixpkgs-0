@@ -1,25 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.prefect: 3.5.0 -> 3.7.0
-Date: Wed, 29 Apr 2026 16:01:00 +0000
-Message-ID: <514306.rc3162403274@nixpkgs.nixlore.dev>
-In-Reply-To: <514306@nixpkgs.nixlore.dev>
-References: <514306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xnlinkfinder: 6.0 -> 8.2
+Date: Wed, 29 Apr 2026 16:06:24 +0000
+Message-ID: <514548.merged.1777478784@nixpkgs.nixlore.dev>
+In-Reply-To: <514548@nixpkgs.nixlore.dev>
+References: <514548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514306#discussion_r3162403274
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514548
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fakeredis/lupa.patch b/pkgs/development/python-modules/fakeredis/lupa.patch
-> @@ -0,0 +1,11 @@
-> +--- a/fakeredis/commands_mixins/scripting_mixin.py
-> ++++ b/fakeredis/commands_mixins/scripting_mixin.py
-> +@@ -22,7 +22,7 @@
-> + from .._typing import VersionType, ServerType
-> + 
-> + __LUA_RUNTIMES_MAP = {
-> +-    "5.1": "lupa.lua51",
-
-Why is this needed and why is it only being done for 5.1?
+Merged into master as a11a847631490734c2f27c0e86d0a9b49578fe4a.
