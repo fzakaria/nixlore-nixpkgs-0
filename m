@@ -1,53 +1,74 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dawarich: 1.6.1 -> 1.7.5
-Date: Wed, 29 Apr 2026 11:26:59 +0000
-Message-ID: <514714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dawarich: remove openssl hotfix
+Date: Wed, 29 Apr 2026 11:27:00 +0000
+Message-ID: <514714.patch.8697fed9308a@nixpkgs.nixlore.dev>
+In-Reply-To: <514714@nixpkgs.nixlore.dev>
+References: <514714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514714/commits/8697fed9308a396e9799d5b7aaa0420717a45c30
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Freika/dawarich/releases/tag/1.7.0
-https://github.com/Freika/dawarich/releases/tag/1.7.1
-https://github.com/Freika/dawarich/releases/tag/1.7.2
-https://github.com/Freika/dawarich/releases/tag/1.7.3 (security fixes)
-https://github.com/Freika/dawarich/releases/tag/1.7.4
-https://github.com/Freika/dawarich/releases/tag/1.7.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Ruby 3.4.8 updates the openssl gem, so the hotfix is no longer needed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514714
-base-commit: 6cdcd98c9bc655fb1b21f817eda17ce556c9c095
+ .../da/dawarich/0002-openssl-hotfix.diff      | 32 -------------------
+ pkgs/by-name/da/dawarich/package.nix          |  4 ---
+ 2 files changed, 36 deletions(-)
+ delete mode 100644 pkgs/by-name/da/dawarich/0002-openssl-hotfix.diff
+
+diff --git a/pkgs/by-name/da/dawarich/0002-openssl-hotfix.diff b/pkgs/by-name/da/dawarich/0002-openssl-hotfix.diff
+deleted file mode 100644
+index a17bea34279e..000000000000
+--- a/pkgs/by-name/da/dawarich/0002-openssl-hotfix.diff
++++ /dev/null
+@@ -1,32 +0,0 @@
+-diff --git a/Gemfile b/Gemfile
+-index 36cf0d9c..fc914849 100644
+---- a/Gemfile
+-+++ b/Gemfile
+-@@ -28,6 +28,7 @@ gem 'omniauth-github', '~> 2.0.0'
+- gem 'omniauth-google-oauth2'
+- gem 'omniauth_openid_connect'
+- gem 'omniauth-rails_csrf_protection'
+-+gem 'openssl'
+- gem 'parallel'
+- gem 'pg'
+- gem 'prometheus_exporter'
+-diff --git a/Gemfile.lock b/Gemfile.lock
+-index a32eb801..b2fc45bc 100644
+---- a/Gemfile.lock
+-+++ b/Gemfile.lock
+-@@ -348,6 +348,7 @@ GEM
+-       tzinfo
+-       validate_url
+-       webfinger (~> 2.0)
+-+    openssl (3.3.1)
+-     optimist (3.2.1)
+-     orm_adapter (0.5.0)
+-     ostruct (0.6.1)
+-@@ -665,6 +666,7 @@ DEPENDENCIES
+-   omniauth-google-oauth2
+-   omniauth-rails_csrf_protection
+-   omniauth_openid_connect
+-+  openssl
+-   parallel
+-   pg
+-   prometheus_exporter
+diff --git a/pkgs/by-name/da/dawarich/package.nix b/pkgs/by-name/da/dawarich/package.nix
+index 14e673531ebb..0bca95cd599c 100644
+--- a/pkgs/by-name/da/dawarich/package.nix
++++ b/pkgs/by-name/da/dawarich/package.nix
+@@ -35,10 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
+     patches = [
+       # bundix and bundlerEnv fail with system-specific gems
+       ./0001-build-ffi-gem.diff
+-      # openssl 3.6.0 breaks ruby openssl gem
+-      # See https://github.com/NixOS/nixpkgs/issues/456753
+-      # and https://github.com/ruby/openssl/issues/949#issuecomment-3370358680
+-      ./0002-openssl-hotfix.diff
+     ];
+     postPatch = ''
+       substituteInPlace ./Gemfile \
