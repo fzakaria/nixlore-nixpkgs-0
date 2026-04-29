@@ -1,27 +1,24 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
-Date: Wed, 29 Apr 2026 21:25:19 +0000
-Message-ID: <514826.rc3164264051@nixpkgs.nixlore.dev>
-In-Reply-To: <514826.rc3163962140@nixpkgs.nixlore.dev>
-References: <514826@nixpkgs.nixlore.dev> <514826.rc3163962140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] tor-browser: 15.0.10 -> 15.0.11
+Date: Wed, 29 Apr 2026 21:26:06 +0000
+Message-ID: <514865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#discussion_r3164264051
-X-GitHub-Login: douzebis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514865
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yb/yb/package.nix b/pkgs/by-name/yb/yb/package.nix
-> @@ -1,97 +1,209 @@
-> [...]
-> +                            ! -name '*.d' ! -name '*.rmeta' \
-> +                            -printf '%T@ %p\n' | sort -rn | head -1 | cut -d' ' -f2-)
-> +                    if [ -z "$bin" ]; then
-> +                      echo "ERROR: $name binary not found under target/" >&2
-> +                      exit 1
-> +                    fi
-> +                    cp "$bin" $out/bin/$name
-> +                  done
+Bot-based backport to `release-25.11`, triggered by a label in #514403.
 
-Done.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514865
+base-commit: dff32336677922ec9092e68eee6815b065ab0da7
