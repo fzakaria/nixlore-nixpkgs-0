@@ -1,15 +1,17 @@
-From: "catuhana" <catuhana@users.noreply.github.com>
+From: "mattfield" <mattfield@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] various: update changelogs (trivial cases)
-Date: Wed, 29 Apr 2026 10:52:29 +0000
-Message-ID: <514568.c4343022918@nixpkgs.nixlore.dev>
-In-Reply-To: <514568@nixpkgs.nixlore.dev>
-References: <514568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluxcd-operator: 0.40.0 -> 0.48.0
+Date: Wed, 29 Apr 2026 11:02:56 +0000
+Message-ID: <514703.c4343093595@nixpkgs.nixlore.dev>
+In-Reply-To: <514703@nixpkgs.nixlore.dev>
+References: <514703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514568#issuecomment-4343022918
-X-GitHub-Login: catuhana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514703#issuecomment-4343093595
+X-GitHub-Login: mattfield
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages have their GitHub changelog URLs with updated owner names, but their `homepage` and `fetchFromWhatever` still use the previous ones. Shouldn't those be fixed in this PR too?
+@stealthybox I'm not 100% sure here but I think there needs to be either two PRs or two commits here: one adding yourself as a maintainer, and the other bumping the package. Otherwise, both changes are lumped together and aren't easily auditable or revertable. 
+
+One of the nixpkgs core maintainers might have to weigh in here otherwise.
