@@ -1,27 +1,40 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ha-mcp: 6.7.1 -> 7.3.0
-Date: Wed, 29 Apr 2026 07:22:22 +0000
-Message-ID: <511658.rc3159230516@nixpkgs.nixlore.dev>
-In-Reply-To: <511658.patch.4782412c3125@nixpkgs.nixlore.dev>
-References: <511658@nixpkgs.nixlore.dev> <511658.patch.4782412c3125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crewai: fix build issue
+Date: Wed, 29 Apr 2026 07:52:13 +0000
+Message-ID: <511862.c4341818026@nixpkgs.nixlore.dev>
+In-Reply-To: <511862@nixpkgs.nixlore.dev>
+References: <511862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511658#discussion_r3159230516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511862#issuecomment-4341818026
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/ha-mcp/package.nix b/pkgs/by-name/ha/ha-mcp/package.nix
-> @@ -7,27 +7,28 @@
-> [...]
-> +    hash = "sha256-boWqv8lSN/UiqSRhVBgbucX+RC6q14Oa4WzkJPeZzVw=";
->    };
->  
->    build-system = with python3Packages; [
->      setuptools
->    ];
->  
-> +  pythonRelaxDeps = true;
+## `nixpkgs-review` result
 
-Do we really need to relax all of them?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511862`
+Commit: `6fabbf80bdaf64834dc07fb18de1ffb6679a78f9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- python314Packages.crewai
+- python314Packages.crewai.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- python314Packages.crewai
+- python314Packages.crewai.dist
