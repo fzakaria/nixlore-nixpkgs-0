@@ -1,51 +1,57 @@
-From: "corngood-bot" <corngood-bot@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuget-to-json: don't add packages with only contentHash
-Date: Wed, 29 Apr 2026 12:45:37 +0000
-Message-ID: <514721.c4343772794@nixpkgs.nixlore.dev>
-In-Reply-To: <514721@nixpkgs.nixlore.dev>
-References: <514721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxPackages.nvidia_x11.persistenced: clean up and fix cross-compilation
+Date: Wed, 29 Apr 2026 12:50:56 +0000
+Message-ID: <514725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514721#issuecomment-4343772794
-X-GitHub-Login: corngood-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514725
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- explicit flags are only required for `<450.51` where persistenced switched to pkg-config
+- Use `addDriverRunpath` and link to the runtime driver, not a specific driver. (Removes dependency)
+- Skip stripping during make (stdenv fixUp will handle it)
+- Fix cross-compilation by specifying bintools for the host.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Verified the following derivations:
+- `linuxPackages.nvidiaPackages.production.persistenced`
+- `pkgsCross.aarch64-multiplatform.linuxPackages.nvidiaPackages.production.persistenced`
+- `linuxPackages.nvidiaPackages.legacy_340.persistenced`
+- `pkgsi686Linux.linuxPackages.nvidiaPackages.legacy_340.persistenced`
 
-Command: `nixpkgs-review pr 514721`
-Commit: [`1b2d45b6ac68d8943c9b371b4e04a5acd6b2813f`](https://github.com/NixOS/nixpkgs/commit/1b2d45b6ac68d8943c9b371b4e04a5acd6b2813f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b2d45b6ac68d8943c9b371b4e04a5acd6b2813f..pull/514721/head))
-Merge: [`fa2b9c0e50ffb60acf5ad10657581ea543e7856a`](https://github.com/NixOS/nixpkgs/commit/fa2b9c0e50ffb60acf5ad10657581ea543e7856a)
+## Things done
 
-Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/25109360144
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nuget-to-json
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nuget-to-json
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- nuget-to-json
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- nuget-to-json
+GitHub: https://github.com/NixOS/nixpkgs/pull/514725
+base-commit: 4999ab7400b8f56c0459a4b1e7acb9c353149828
