@@ -1,53 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiontfy: 0.8.4 -> 0.8.5
-Date: Wed, 29 Apr 2026 19:58:36 +0000
-Message-ID: <514834.patch.1082e4088de2@nixpkgs.nixlore.dev>
-In-Reply-To: <514834@nixpkgs.nixlore.dev>
-References: <514834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantus: 0.6.5 -> 0.6.6
+Date: Wed, 29 Apr 2026 19:59:44 +0000
+Message-ID: <514830.c4347099270@nixpkgs.nixlore.dev>
+In-Reply-To: <514830@nixpkgs.nixlore.dev>
+References: <514830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514834/commits/1082e4088de2233b2e774f128357f4e0e3c47990
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514830#issuecomment-4347099270
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tr4nt0r/aiontfy/compare/v0.8.4...v0.8.5
+@CodedNil wants to merge this PR.
 
-Changelog: https://github.com/tr4nt0r/aiontfy/releases/tag/v0.8.5
----
- pkgs/development/python-modules/aiontfy/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: CodedNil is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: CodedNil is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/development/python-modules/aiontfy/default.nix b/pkgs/development/python-modules/aiontfy/default.nix
-index 1de685beed70..72102d5dddfc 100644
---- a/pkgs/development/python-modules/aiontfy/default.nix
-+++ b/pkgs/development/python-modules/aiontfy/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiontfy";
--  version = "0.8.4";
-+  version = "0.8.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tr4nt0r";
-     repo = "aiontfy";
-     tag = "v${version}";
--    hash = "sha256-mj2wYsmA+CI0y4WykP7CLPUFfSCISCdinajkIHDdAZs=";
-+    hash = "sha256-LDt8JapUQcojMWyW931zt3U4QMwQew4wOly2AyYvbkI=";
-   };
- 
-   build-system = [
-@@ -29,10 +29,6 @@ buildPythonPackage rec {
-     hatchling
-   ];
- 
--  pythonRelaxDeps = [
--    "orjson"
--  ];
--
-   dependencies = [
-     aiohttp
-     mashumaro
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
