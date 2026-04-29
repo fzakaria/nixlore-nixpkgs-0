@@ -1,111 +1,90 @@
 From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] cohomcalg: init at 0.32
-Date: Wed, 29 Apr 2026 22:19:23 +0000
-Message-ID: <514876.patch.9154ee9bcc56@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] frobby: init at 0.9.9
+Date: Wed, 29 Apr 2026 22:19:24 +0000
+Message-ID: <514876.patch.1dba638e858f@nixpkgs.nixlore.dev>
 In-Reply-To: <514876@nixpkgs.nixlore.dev>
 References: <514876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876/commits/9154ee9bcc5610e83ddd89e5c6e0dcf23f3edd29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876/commits/1dba638e858f0330887e5b88c46f76ccfb0f1b5d
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cohomcalg/fix-compilers.patch | 25 +++++++++
- pkgs/by-name/co/cohomcalg/package.nix         | 53 +++++++++++++++++++
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/co/cohomcalg/fix-compilers.patch
- create mode 100644 pkgs/by-name/co/cohomcalg/package.nix
+ pkgs/by-name/fr/frobby/package.nix | 65 ++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/fr/frobby/package.nix
 
-diff --git a/pkgs/by-name/co/cohomcalg/fix-compilers.patch b/pkgs/by-name/co/cohomcalg/fix-compilers.patch
+diff --git a/pkgs/by-name/fr/frobby/package.nix b/pkgs/by-name/fr/frobby/package.nix
 new file mode 100644
-index 000000000000..f4359ca17074
+index 000000000000..83a5ab0e2d41
 --- /dev/null
-+++ b/pkgs/by-name/co/cohomcalg/fix-compilers.patch
-@@ -0,0 +1,25 @@
-+diff --git a/Makefile b/Makefile
-+--- a/Makefile
-++++ b/Makefile
-+@@ -5,9 +5,10 @@
-+ #########################################################################
-+ 
-+ # compilers & flags
-+-CC        := g++
-++CC        ?= gcc
-++CXX       ?= g++
-+ CFLAGS    := -O3
-+-LD        := g++
-++LD        := $(CXX)
-+ # Note: (1) If you want to enforce 32-bit or 64-bit compilation, 
-+ #           add "-m32" or "-m64" to both CFLAGS and LDFLAGS.
-+ #       (2) If you want to enforce a static linking of all libraries 
-+@@ -35,7 +36,7 @@ vpath %.cpp $(COHOMCALG_SRC_DIR)
-+ # macros for .c/.cpp dirs
-+ define make-goal-cpp
-+ $1/%.o: %.cpp
-+-	$(CC) $(INCLUDES) $(DEFS) $(CPPFLAGS) $(CXXFLAGS) -c $$< -o $$@
-++	$(CXX) $(INCLUDES) $(DEFS) $(CPPFLAGS) $(CXXFLAGS) -c $$< -o $$@
-+ endef
-+ 
-+ define make-goal-c
-diff --git a/pkgs/by-name/co/cohomcalg/package.nix b/pkgs/by-name/co/cohomcalg/package.nix
-new file mode 100644
-index 000000000000..de7f1bf24843
---- /dev/null
-+++ b/pkgs/by-name/co/cohomcalg/package.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/by-name/fr/frobby/package.nix
+@@ -0,0 +1,65 @@
 +{
-+  fetchFromGitHub,
-+  fetchpatch,
 +  lib,
 +  stdenv,
++  fetchFromGitHub,
 +
-+  versionCheckHook,
++  gmp,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "cohomcalg";
-+  version = "0.32";
++  pname = "frobby";
++  version = "0.9.9";
 +
 +  src = fetchFromGitHub {
-+    owner = "BenjaminJurke";
-+    repo = "cohomCalg";
++    owner = "Macaulay2";
++    repo = "frobby";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-9kKKfb8STiCjaHiWgYEQsERNTnOXlwN8axIBJHg43zk=";
++    hash = "sha256-LndLfORnypLqFgNMPEJ8jc2Fa2xWWgYS9rZ7gGFbwwo=";
 +  };
++
++  buildInputs = [
++    gmp
++  ];
 +
 +  __structuredAttrs = true;
 +
 +  strictDeps = true;
 +
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/BenjaminJurke/cohomCalg/commit/7aa864b5655c91eb2afc79c419bbf2bf8a4f791b.diff";
-+      hash = "sha256-JteQ3m2ELmMHaWCN9Sm954KKDn0ax8TywtbQ3dBWk80=";
-+    })
-+    ./fix-compilers.patch
-+  ];
-+
 +  enableParallelBuilding = true;
 +
-+  installPhase = ''
-+    runHook preInstall
-+    install -D bin/cohomcalg $out/bin/cohomcalg
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
++  makeFlags = [
++    "MODE=shared"
++    "PREFIX=${placeholder "out"}"
 +  ];
 +
-+  doInstallCheck = true;
++  buildFlags = [
++    "all"
++    "library"
++  ];
++
++  preCheck = ''
++    patchShebangs --build ./test
++  '';
++
++  checkTarget = "test";
++
++  doCheck = true;
 +
 +  meta = {
-+    mainProgram = "cohomcalg";
-+    description = "Software package for computation of sheaf cohomologies for line bundles on toric varieties";
-+    homepage = "https://github.com/BenjaminJurke/cohomCalg";
-+    license = lib.licenses.gpl3Only;
++    mainProgram = "frobby";
++    description = "Software system and project for computations with monomial ideals";
++    longDescription = ''
++      Current functionality includes Euler characteristic, Hilbert series,
++      maximal standard monomials, combinatorial optimization on monomial
++      ideals, primary decomposition, irreducible decomposition, Alexander dual,
++      associated primes, minimization and intersection of monomial ideals as
++      well as the computation of Frobenius problems (using 4ti2) with very
++      large numbers. Frobby is also able to translate between formats that can
++      be used with several different computer systems, such as Macaulay2,
++      Monos, 4ti2, CoCoA4 and Singular. Thus Frobby can be used with any of
++      those systems.
++    '';
++    homepage = "https://github.com/Macaulay2/frobby";
++    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [ coolcuber ];
 +  };
 +})
