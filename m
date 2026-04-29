@@ -1,48 +1,32 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hledger-check-fancyassertions: fix meta.changelog url
-Date: Wed, 29 Apr 2026 20:14:35 +0000
-Message-ID: <514840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hledger-check-fancyassertions: fix meta.changelog url
+Date: Wed, 29 Apr 2026 20:14:36 +0000
+Message-ID: <514840.patch.9b266fa405fc@nixpkgs.nixlore.dev>
+In-Reply-To: <514840@nixpkgs.nixlore.dev>
+References: <514840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514840/commits/9b266fa405fcd3225680d9f0c43a116d2cf3bbbf
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See also NixOS#514132.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514840
-base-commit: 53c9d43ae0ee31137975d16ab0dbd192caf354ea
+ pkgs/by-name/hl/hledger-check-fancyassertions/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/hl/hledger-check-fancyassertions/package.nix b/pkgs/by-name/hl/hledger-check-fancyassertions/package.nix
+index 15854a71717b..8859c68f0fd2 100644
+--- a/pkgs/by-name/hl/hledger-check-fancyassertions/package.nix
++++ b/pkgs/by-name/hl/hledger-check-fancyassertions/package.nix
+@@ -46,7 +46,7 @@ stdenvNoCC.mkDerivation rec {
+   meta = {
+     description = "Complex account balance assertions for hledger journals";
+     homepage = "https://hledger.org/";
+-    changelog = "https://github.com/simonmichael/hledger/blob/master/CHANGES.md";
++    changelog = "https://github.com/simonmichael/hledger/blob/${version}/hledger/CHANGES.md";
+     license = lib.licenses.gpl3;
+     maintainers = [ lib.maintainers.DamienCassou ];
+     platforms = lib.platforms.all; # GHC can cross-compile
