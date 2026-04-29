@@ -1,27 +1,45 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Wed, 29 Apr 2026 03:01:52 +0000
-Message-ID: <514587.rc3158359287@nixpkgs.nixlore.dev>
-In-Reply-To: <514587.rc3158099804@nixpkgs.nixlore.dev>
-References: <514587@nixpkgs.nixlore.dev> <514587.rc3158099804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lact: 0.8.4 -> 0.9.0
+Date: Wed, 29 Apr 2026 03:04:57 +0000
+Message-ID: <514606.c4340539419@nixpkgs.nixlore.dev>
+In-Reply-To: <514606@nixpkgs.nixlore.dev>
+References: <514606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3158359287
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514606#issuecomment-4340539419
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
-> [...]
-> +It is not permitted to submit automated contributions without any manual review or intervention, outside of standard community automation.
-> +Automation without any manual review must not be used as the sole arbiter of whether to merge a change.
-> +
-> +## Transparency
-> +
-> +All covered use of automated tooling for a contribution must be disclosed as part of that contribution.
-> +
-> +In the case of LLM‐based AI tooling used for commits, this **must** be in the form of a Git commit trailer in the format `Assisted-by: AGENT_NAME:MODEL_VERSION`.
+## `nixpkgs-review` result
 
-Also I think it would be nice to clarify behavior if several harnesses/models were used. One `Assisted-by` trailer for each model/harness pair?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 514606`
+Commit: [`ffcf64c60ef87f80ed3ed4e9e386d102257db2f2`](https://github.com/NixOS/nixpkgs/commit/ffcf64c60ef87f80ed3ed4e9e386d102257db2f2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffcf64c60ef87f80ed3ed4e9e386d102257db2f2..pull/514606/head))
+Merge: [`f55d44d86a3ec450171811aebec0f3db0d7a0425`](https://github.com/NixOS/nixpkgs/commit/f55d44d86a3ec450171811aebec0f3db0d7a0425)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25088533163
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lact
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lact
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
