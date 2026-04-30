@@ -1,42 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.fakeredis: 2.33.0 -> 2.35.1
-Date: Thu, 30 Apr 2026 20:32:42 +0000
-Message-ID: <515168.patch.36accfc10ed5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.fakeredis: migrate to finalAttrs
+Date: Thu, 30 Apr 2026 20:32:43 +0000
+Message-ID: <515168.patch.d85b164cc58f@nixpkgs.nixlore.dev>
 In-Reply-To: <515168@nixpkgs.nixlore.dev>
 References: <515168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515168/commits/36accfc10ed55bfd4855bc4d55a83be136bf7f3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515168/commits/d85b164cc58fcefb080001204961fd9eb5e07468
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dsoftwareinc/fakeredis-py/compare/v2.33.0...v2.35.1
-
-Changelog: https://github.com/cunla/fakeredis-py/releases/tag/v2.35.1
 ---
- pkgs/development/python-modules/fakeredis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/fakeredis/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
-index f2cb17ddb590..cf36963f64df 100644
+index cf36963f64df..aa0da41e92ad 100644
 --- a/pkgs/development/python-modules/fakeredis/default.nix
 +++ b/pkgs/development/python-modules/fakeredis/default.nix
-@@ -18,14 +18,14 @@
+@@ -16,7 +16,7 @@
+   valkey,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "fakeredis";
--  version = "2.33.0";
-+  version = "2.35.1";
+   version = "2.35.1";
    pyproject = true;
- 
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "dsoftwareinc";
      repo = "fakeredis-py";
-     tag = "v${version}";
--    hash = "sha256-uvbvrziVdoa/ip8MbZG8GcpN1FoINxUV+SDVRmg78Qs=";
-+    hash = "sha256-euhWKXFERpRoXX7G81ffAygt5e1mt7uy9Y9zAGacu38=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-euhWKXFERpRoXX7G81ffAygt5e1mt7uy9Y9zAGacu38=";
    };
  
-   build-system = [ hatchling ];
+@@ -84,8 +84,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Fake implementation of Redis API";
+     homepage = "https://github.com/dsoftwareinc/fakeredis-py";
+-    changelog = "https://github.com/cunla/fakeredis-py/releases/tag/${src.tag}";
+-    license = with lib.licenses; [ bsd3 ];
++    changelog = "https://github.com/cunla/fakeredis-py/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
