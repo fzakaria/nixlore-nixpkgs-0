@@ -1,17 +1,17 @@
-From: "loco-choco" <loco-choco@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] owmods-gui: 0.15.4 -> 0.15.6
-Date: Thu, 30 Apr 2026 07:11:31 +0000
-Message-ID: <514516.r4203132571@nixpkgs.nixlore.dev>
-In-Reply-To: <514516@nixpkgs.nixlore.dev>
-References: <514516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wastebin: 3.5.0 -> 3.6.1
+Date: Thu, 30 Apr 2026 08:43:39 +0000
+Message-ID: <514387.r4203699207@nixpkgs.nixlore.dev>
+In-Reply-To: <514387@nixpkgs.nixlore.dev>
+References: <514387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514516#pullrequestreview-4203132571
-X-GitHub-Login: loco-choco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514387#pullrequestreview-4203699207
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: loco-choco <loco-choco@users.noreply.github.com>
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
