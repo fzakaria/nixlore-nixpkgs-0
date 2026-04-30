@@ -1,15 +1,15 @@
-From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file: 5.45 -> 5.47
-Date: Thu, 30 Apr 2026 19:35:06 +0000
-Message-ID: <514964.reopened.1777577706@nixpkgs.nixlore.dev>
-In-Reply-To: <514964@nixpkgs.nixlore.dev>
-References: <514964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] censor: 0.7.0 -> 0.7.1
+Date: Thu, 30 Apr 2026 19:37:51 +0000
+Message-ID: <514880.merged.1777577871@nixpkgs.nixlore.dev>
+In-Reply-To: <514880@nixpkgs.nixlore.dev>
+References: <514880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514964
-X-GitHub-Login: MysteryBlokHed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514880
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 7949b958a4f347fe096ced7c537689d49fc082a9.
