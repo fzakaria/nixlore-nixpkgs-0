@@ -1,27 +1,27 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] thunderbird-cli: init at 1.0.2
-Date: Thu, 30 Apr 2026 15:10:49 +0000
-Message-ID: <515092.patch.a7e0c352f0e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] thunderbird-cli-bridge: init at 1.0.2
+Date: Thu, 30 Apr 2026 15:10:50 +0000
+Message-ID: <515092.patch.e2f71a4e5c4d@nixpkgs.nixlore.dev>
 In-Reply-To: <515092@nixpkgs.nixlore.dev>
 References: <515092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515092/commits/a7e0c352f0e6ccbb61338113bcd96fdc49e0ba24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515092/commits/e2f71a4e5c4dbafbf4ebc88d47282c3789ddfb14
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/th/thunderbird-cli/package.nix | 48 +++++++++++++++++++++
+ .../th/thunderbird-cli-bridge/package.nix     | 48 +++++++++++++++++++
  1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/th/thunderbird-cli/package.nix
+ create mode 100644 pkgs/by-name/th/thunderbird-cli-bridge/package.nix
 
-diff --git a/pkgs/by-name/th/thunderbird-cli/package.nix b/pkgs/by-name/th/thunderbird-cli/package.nix
+diff --git a/pkgs/by-name/th/thunderbird-cli-bridge/package.nix b/pkgs/by-name/th/thunderbird-cli-bridge/package.nix
 new file mode 100644
-index 000000000000..65e0b4b5e451
+index 000000000000..ff5daca16388
 --- /dev/null
-+++ b/pkgs/by-name/th/thunderbird-cli/package.nix
++++ b/pkgs/by-name/th/thunderbird-cli-bridge/package.nix
 @@ -0,0 +1,48 @@
 +{
 +  lib,
@@ -31,7 +31,7 @@ index 000000000000..65e0b4b5e451
 +}:
 +
 +buildNpmPackage (finalAttrs: {
-+  pname = "thunderbird-cli";
++  pname = "thunderbird-cli-bridge";
 +  version = "1.0.2";
 +
 +  __structuredAttrs = true;
@@ -46,7 +46,7 @@ index 000000000000..65e0b4b5e451
 +  forceEmptyCache = true;
 +  dontNpmBuild = true;
 +
-+  npmWorkspace = "cli";
++  npmWorkspace = "bridge";
 +  npmDepsHash = "sha256-ixzfebmKITD1lnPNQq765S1f+i7xBTTWWdZoJOqY7qg=";
 +
 +  # TODO: revisit this when https://github.com/NixOS/nixpkgs/pull/333759 has landed
@@ -62,12 +62,12 @@ index 000000000000..65e0b4b5e451
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Low-level CLI to manage Mozilla Thunderbird email from the shell";
++    description = "HTTP/WebSocket bridge daemon between thunderbird-cli (or any HTTP client) and the Thunderbird-cli WebExtension. Stateless proxy, localhost-only.";
 +    homepage = "https://github.com/vitalio-sh/thunderbird-cli";
 +    changelog = "https://github.com/vitalio-sh/thunderbird-cli/blob/${finalAttrs.src.rev}/CHANGELOG.md";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "tb";
++    mainProgram = "tb-bridge";
 +    platforms = lib.platforms.all;
 +  };
 +})
