@@ -1,48 +1,21 @@
-From: "s1341" <github@shmarya.net>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk4: 4.20.3 -> 4.22.4
-Date: Thu, 30 Apr 2026 05:02:50 +0000
-Message-ID: <514948.patch.d6b8e38845ee@nixpkgs.nixlore.dev>
-In-Reply-To: <514948@nixpkgs.nixlore.dev>
-References: <514948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: add enableHostPie option; use it for stdenv bootstrap-tools
+Date: Thu, 30 Apr 2026 05:04:28 +0000
+Message-ID: <514892.c4349836054@nixpkgs.nixlore.dev>
+In-Reply-To: <514892@nixpkgs.nixlore.dev>
+References: <514892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514948/commits/d6b8e38845ee57748d4c4880534403c2a3f1f397
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514892#issuecomment-4349836054
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gtk4/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+That's a much better mental model. Thanks for tracing it through binutils + patchelf. The `0xf000` in Tristan's post never quite made sense to me given the binary itself loads at `0x10000`. patchelf  explains it.
 
-diff --git a/pkgs/by-name/gt/gtk4/package.nix b/pkgs/by-name/gt/gtk4/package.nix
-index 1c4f88ccb9f5..04cd98ff3ae7 100644
---- a/pkgs/by-name/gt/gtk4/package.nix
-+++ b/pkgs/by-name/gt/gtk4/package.nix
-@@ -77,7 +77,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gtk4";
--  version = "4.20.3";
-+  version = "4.22.4";
- 
-   outputs = [
-     "out"
-@@ -93,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor finalAttrs.version}/gtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-KHPykDCIpmxxFz6i7YX/riZqZrlyw6SEK7svbxh+wVM=";
-+    hash = "sha256-Ub2fYMfSOmZaVWxzZMIfsuTiglZrPn4JJFXo+RAzCJM=";
-   };
- 
-   # TODO: make it unconditional on rebuild, drop on version >= 4.20.4
-@@ -117,6 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-     sassc
-     gi-docgen
-+    shared-mime-info
-     libxml2 # for xmllint
-   ]
-   ++ lib.optionals (compileSchemas && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+So as a stopgap this is flimsier than I thought.
+
+Of your two suggestions, bumping TEXT_START_ADDR to 0x100000 seems like the better fix. Want me to take a swing at that? And would it go upstream to binutils, or as a nixpkgs-local patch on the riscv64 binutils derivation?
+
+Also +1 on flipping --enable-host-pie on by default for gcc ≥ 14. Happy to widen this PR or keep it scoped and do the default-flip separately, whichever you prefer.
