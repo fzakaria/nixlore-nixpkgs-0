@@ -1,46 +1,158 @@
-From: "brett" <brett@users.noreply.github.com>
+From: "Brett Eisenberg" <brett@librum.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nmtrust: 0.1.0 -> 0.1.1
-Date: Thu, 30 Apr 2026 13:57:11 +0000
-Message-ID: <515077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nmtrust: 0.1.0 -> 0.1.1
+Date: Thu, 30 Apr 2026 13:57:12 +0000
+Message-ID: <515077.patch.fdc5c568488d@nixpkgs.nixlore.dev>
+In-Reply-To: <515077@nixpkgs.nixlore.dev>
+References: <515077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515077/commits/fdc5c568488d37a0d1437fbd21a0b4f684fbe56e
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch release fixing two silent bugs and improving the privilege model.
-
-**Bug fixes:**
-- Fix gawk D-Bus value parsing so connection names containing spaces
-  (e.g. "My Home Network") are not silently truncated to the first word,
-  which broke exclusion pattern matching for such names
-- Fix `userUnits` module generation to union `WantedBy=` lists when the
-  same unit is declared under multiple users; previously the last user's
-  declaration silently overwrote the others
-
-**Improvements:**
-- `nmtrust state` and `nmtrust status` no longer require root; both are
-  read-only (D-Bus queries + `systemctl is-active`) and can now be run
-  by any user
-- `nmtrust-apply` and `nmtrust-eval` services now set
-  `Restart=on-failure` + `RestartSec=5` so transient D-Bus failures at
-  boot or during NM restarts are retried automatically
-- Deduplicate `mkSystemUnitOverrides`/`mkUserUnitOverrides` into a
-  single `mkUnitOverrides` function (identical logic, no behaviour change)
-
-Changelog: https://github.com/brett/nmtrust-nix/compare/v0.1.0...v0.1.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] NixOS tests (`nixosTests.nmtrust` passes)
-  - [x] Package tests at `passthru.tests` (added in this PR)
-- [x] Tested basic functionality of all binary files (`./result/bin/nmtrust`)
-
+- Fix gawk D-Bus value parsing to preserve multi-word connection names
+- Fix userUnits merge to union wantedBy lists across users (was last-writer-wins)
+- Drop require_root from state/status subcommands (read-only, unprivileged)
+- Add Restart=on-failure + RestartSec=5 to nmtrust-apply and nmtrust-eval
+- Merge duplicate mkSystemUnitOverrides/mkUserUnitOverrides into mkUnitOverrides
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515077
-base-commit: 4145b9f7c1fb8babd5a7514a0cb288c7c784f05c
+ nixos/modules/services/networking/nmtrust.nix | 38 ++++++++++---------
+ pkgs/by-name/nm/nmtrust/package.nix           |  9 +++--
+ 2 files changed, 26 insertions(+), 21 deletions(-)
+
+diff --git a/nixos/modules/services/networking/nmtrust.nix b/nixos/modules/services/networking/nmtrust.nix
+index 710ba0b5f58f..30c917b4e3d6 100644
+--- a/nixos/modules/services/networking/nmtrust.nix
++++ b/nixos/modules/services/networking/nmtrust.nix
+@@ -30,28 +30,13 @@ let
+   # Generate Conflicts= for a target (all other trust targets)
+   conflictsFor = target: map (t: "${t}.target") (builtins.filter (t: t != target) trustTargets);
+ 
+-  # Generate systemd unit overrides for a system unit.
+   # Uses StopWhenUnneeded instead of PartOf to avoid same-transaction
+   # issues: when transitioning between targets that both want a unit
+   # (e.g. offline -> trusted for allowOffline units), PartOf on the
+   # old target would stop the unit before WantedBy on the new target
+   # can restart it. StopWhenUnneeded only stops the unit when NO
+   # active target wants it.
+-  mkSystemUnitOverrides =
+-    unitName: unitCfg:
+-    let
+-      targets = [
+-        "nmtrust-trusted.target"
+-      ]
+-      ++ lib.optional unitCfg.allowOffline "nmtrust-offline.target";
+-    in
+-    {
+-      unitConfig.StopWhenUnneeded = true;
+-      wantedBy = targets;
+-    };
+-
+-  # Generate user unit overrides
+-  mkUserUnitOverrides =
++  mkUnitOverrides =
+     unitName: unitCfg:
+     let
+       targets = [
+@@ -316,7 +301,7 @@ in
+     systemd.services =
+       lib.mapAttrs' (name: value: {
+         name = lib.removeSuffix ".service" (lib.removeSuffix ".timer" (lib.removeSuffix ".socket" name));
+-        value = mkSystemUnitOverrides name value;
++        value = mkUnitOverrides name value;
+       }) cfg.systemUnits
+       // {
+         nmtrust-apply = {
+@@ -325,6 +310,8 @@ in
+           serviceConfig = {
+             Type = "oneshot";
+             ExecStart = "${trustHelper}/bin/nmtrust apply";
++            Restart = "on-failure";
++            RestartSec = "5";
+             ProtectSystem = "strict";
+             ReadWritePaths = [ "/run/nmtrust" ];
+             ProtectHome = true;
+@@ -347,6 +334,8 @@ in
+             Type = "oneshot";
+             RemainAfterExit = true;
+             ExecStart = "${trustHelper}/bin/nmtrust apply";
++            Restart = "on-failure";
++            RestartSec = "5";
+             ProtectSystem = "strict";
+             ReadWritePaths = [ "/run/nmtrust" ];
+             ProtectHome = true;
+@@ -358,6 +347,10 @@ in
+ 
+     # --- User unit overrides ---
+ 
++    # When the same unit appears under multiple users, union their wantedBy
++    # lists. systemd.user.services is system-wide, so per-user allowOffline
++    # differences are resolved by taking the most permissive value (any
++    # true wins).
+     systemd.user.services = lib.foldl' (
+       acc: username:
+       lib.foldl' (
+@@ -366,10 +359,19 @@ in
+           strippedName = lib.removeSuffix ".service" (
+             lib.removeSuffix ".timer" (lib.removeSuffix ".socket" unitName)
+           );
++          incoming = mkUnitOverrides unitName cfg.userUnits.${username}.${unitName};
++          existing = acc'.${strippedName} or null;
+         in
+         acc'
+         // {
+-          ${strippedName} = mkUserUnitOverrides unitName cfg.userUnits.${username}.${unitName};
++          ${strippedName} =
++            if existing == null then
++              incoming
++            else
++              existing
++              // {
++                wantedBy = lib.unique (existing.wantedBy ++ incoming.wantedBy);
++              };
+         }
+       ) acc (builtins.attrNames cfg.userUnits.${username})
+     ) { } userNames;
+diff --git a/pkgs/by-name/nm/nmtrust/package.nix b/pkgs/by-name/nm/nmtrust/package.nix
+index eec88cc613e2..a36a40c8c6f0 100644
+--- a/pkgs/by-name/nm/nmtrust/package.nix
++++ b/pkgs/by-name/nm/nmtrust/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   makeWrapper,
++  nixosTests,
+   shellcheck,
+   bash,
+   systemd,
+@@ -13,7 +14,7 @@
+ 
+ stdenv.mkDerivation {
+   pname = "nmtrust";
+-  version = "0.1.0";
++  version = "0.1.1";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -21,8 +22,8 @@ stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "brett";
+     repo = "nmtrust-nix";
+-    rev = "v0.1.0";
+-    hash = "sha256-7Cs00mCzByTKe7w5pnkkgqtZyUSaPa2r/5Uv133eZy0=";
++    rev = "v0.1.1";
++    hash = "sha256-niCbYxeunNxfkM/HEUiMAvwiholR0nmEPqssOOl9Qvo=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -51,6 +52,8 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
++  passthru.tests = { inherit (nixosTests) nmtrust; };
++
+   meta = {
+     description = "Declarative network trust management for NixOS";
+     longDescription = ''
