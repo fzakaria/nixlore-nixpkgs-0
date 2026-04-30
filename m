@@ -1,48 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python314Packages.axis: 68 -> 69
-Date: Thu, 30 Apr 2026 20:32:54 +0000
-Message-ID: <515169.patch.276179138050@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.axis: migrate to finalAttrs
+Date: Thu, 30 Apr 2026 20:32:55 +0000
+Message-ID: <515169.patch.cc333bb020ca@nixpkgs.nixlore.dev>
 In-Reply-To: <515169@nixpkgs.nixlore.dev>
 References: <515169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515169/commits/2761791380508595d4eafd25bc1db2f0f96b0cb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515169/commits/cc333bb020ca0e007496f761587e5c3ed5166dd6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Kane610/axis/releases/tag/v69
 ---
- pkgs/development/python-modules/axis/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/axis/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/axis/default.nix b/pkgs/development/python-modules/axis/default.nix
-index 59a9594bebfe..5c95815d9ce3 100644
+index 5c95815d9ce3..1099087afc3b 100644
 --- a/pkgs/development/python-modules/axis/default.nix
 +++ b/pkgs/development/python-modules/axis/default.nix
-@@ -15,7 +15,7 @@
+@@ -13,7 +13,7 @@
+   xmltodict,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "axis";
--  version = "68";
-+  version = "69";
+   version = "69";
    pyproject = true;
- 
-   disabled = pythonOlder "3.14";
-@@ -24,13 +24,13 @@ buildPythonPackage rec {
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "Kane610";
      repo = "axis";
-     tag = "v${version}";
--    hash = "sha256-2a7zGgWc0QxxjCCg5yCfcepzLhEfvASv/Y8mDgl4y8M=";
-+    hash = "sha256-igeDyGKG235ooe/QrHjbya9WTCzwC8GfMoCwtpaBlR8=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-igeDyGKG235ooe/QrHjbya9WTCzwC8GfMoCwtpaBlR8=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "setuptools==82.0.1" "setuptools" \
--      --replace-fail "wheel==0.46.3" "wheel"
-+      --replace-fail "wheel==0.47.0" "wheel"
-   '';
- 
-   build-system = [ setuptools ];
+@@ -53,9 +53,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python library for communicating with devices from Axis Communications";
+     homepage = "https://github.com/Kane610/axis";
+-    changelog = "https://github.com/Kane610/axis/releases/tag/v${version}";
++    changelog = "https://github.com/Kane610/axis/releases/tag/v${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "axis";
+   };
+-}
++})
