@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winbox4: remove Scrumplex from maintainers
-Date: Thu, 30 Apr 2026 21:14:45 +0000
-Message-ID: <515183.merged.1777583685@nixpkgs.nixlore.dev>
-In-Reply-To: <515183@nixpkgs.nixlore.dev>
-References: <515183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llmfit: 0.9.8 -> 0.9.17
+Date: Thu, 30 Apr 2026 21:19:14 +0000
+Message-ID: <515171.merged.1777583954@nixpkgs.nixlore.dev>
+In-Reply-To: <515171@nixpkgs.nixlore.dev>
+References: <515171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515183
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515171
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d391698a650da061bd57bab0a82a6bd6fd51e942.
+Merged into master as b00e2cde73de21655b560c707fa15e7c4eff6fcd.
