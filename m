@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexma233" <alexma233@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nzbhydra2: 8.7.1 -> 8.8.0
-Date: Thu, 30 Apr 2026 13:30:23 +0000
-Message-ID: <515067.patch.3b78352683ed@nixpkgs.nixlore.dev>
-In-Reply-To: <515067@nixpkgs.nixlore.dev>
-References: <515067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] composia: init at 0.4.0
+Date: Thu, 30 Apr 2026 13:34:43 +0000
+Message-ID: <515061.c4352901968@nixpkgs.nixlore.dev>
+In-Reply-To: <515061@nixpkgs.nixlore.dev>
+References: <515061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515067/commits/3b78352683ed52c4cae3655c67f8f9e0fd0eb5ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515061#issuecomment-4352901968
+X-GitHub-Login: alexma233
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nz/nzbhydra2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nz/nzbhydra2/package.nix b/pkgs/by-name/nz/nzbhydra2/package.nix
-index 067205c5a1e9..0826cf12af56 100644
---- a/pkgs/by-name/nz/nzbhydra2/package.nix
-+++ b/pkgs/by-name/nz/nzbhydra2/package.nix
-@@ -35,16 +35,16 @@ let
- in
- maven.buildMavenPackage rec {
-   pname = "nzbhydra2";
--  version = "8.7.1";
-+  version = "8.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "theotherp";
-     repo = "nzbhydra2";
-     tag = "v${version}";
--    hash = "sha256-RYX5YS0fKepP9UAArtlwdjAo7HFYQWqBgNDl5K59SXo=";
-+    hash = "sha256-BndOpHEcesrfequErt193F3Bapm8E4jwZ9gPxuvWDi0=";
-   };
- 
--  mvnHash = "sha256-dodZT40zNqfaPd8VxfNYY10VrFNlL4xESDdTrgcFaaY=";
-+  mvnHash = "sha256-mZ/mOF9k5URheNNxmrKkCiklP26zeTGKhDGxqRiDBuk=";
- 
-   mvnFetchExtraArgs.preBuild = ''
-     mvn -nsu "${timestampParameter}" --projects org.nzbhydra:github-release-plugin "-Dmaven.repo.local=$out/.m2" clean install
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515061`
+Commit: `4c45c1377fbee5570f3e4c23801e237da66272a0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- composia
