@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jxscout: 0.9.4 -> 0.9.5
-Date: Thu, 30 Apr 2026 03:29:47 +0000
-Message-ID: <514938.patch.394f04051949@nixpkgs.nixlore.dev>
-In-Reply-To: <514938@nixpkgs.nixlore.dev>
-References: <514938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autokey: fix package metadata and enable tests
+Date: Thu, 30 Apr 2026 03:35:28 +0000
+Message-ID: <514936.c4349512840@nixpkgs.nixlore.dev>
+In-Reply-To: <514936@nixpkgs.nixlore.dev>
+References: <514936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514938/commits/394f04051949684a44cb8547cb420ef3c6e3dad9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514936#issuecomment-4349512840
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jx/jxscout/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/jx/jxscout/package.nix b/pkgs/by-name/jx/jxscout/package.nix
-index dddfe226d890..9143fb1609bd 100644
---- a/pkgs/by-name/jx/jxscout/package.nix
-+++ b/pkgs/by-name/jx/jxscout/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "jxscout";
--  version = "0.9.4";
-+  version = "0.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "francisconeves97";
-     repo = "jxscout";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DvvhcnjBHRHUEW5mWHLa7ufC+7yzYwKKOV79Syk5zME=";
-+    hash = "sha256-jAtij9VJFYISXibmes+oO/Hh1MoEThkqfzmBe+z1RqQ=";
-   };
- 
-   subPackages = [ "cmd/jxscout" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 514936`
+Commit: [`4ce6142ae8479cc19e972da89e3276e6a1a797d1`](https://github.com/NixOS/nixpkgs/commit/4ce6142ae8479cc19e972da89e3276e6a1a797d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4ce6142ae8479cc19e972da89e3276e6a1a797d1..pull/514936/head))
+Merge: [`a116c9cefa1188469778681f4b6267805bc48416`](https://github.com/NixOS/nixpkgs/commit/a116c9cefa1188469778681f4b6267805bc48416)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/25145844881
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- autokey
+- autokey.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- autokey
+- autokey.dist
