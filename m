@@ -1,12 +1,12 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pnpm_11: init at 11.1.0
-Date: Thu, 30 Apr 2026 22:41:32 +0000
-Message-ID: <505103.c4356647242@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2026 23:09:31 +0000
+Message-ID: <505103.c4356779856@nixpkgs.nixlore.dev>
 In-Reply-To: <505103@nixpkgs.nixlore.dev>
 References: <505103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505103#issuecomment-4356647242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505103#issuecomment-4356779856
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,10 +17,9 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 505103`
-Commit: `41be6e1b36db0144e5ddee94245e9c50dd4473a8`
+Commit: `2e265a8613a78fb13cb5601d19397766469ce06b`
 
----
-### `x86_64-linux`
+---                                                               ### `x86_64-linux`
 
   :x: 7 packages failed to build:
 
@@ -32,7 +31,7 @@ Commit: `41be6e1b36db0144e5ddee94245e9c50dd4473a8`
 - sharkey
 - zashboard
 
-  :white_check_mark: 399 packages built:
+  :white_check_mark: 391 packages built:
 
 - adl
 - agent-browser
@@ -269,12 +268,8 @@ Commit: `41be6e1b36db0144e5ddee94245e9c50dd4473a8`
 - python313Packages.gradio.dist
 - python313Packages.mpv
 - python313Packages.mpv.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
 - python313Packages.tubeup
 - python313Packages.tubeup.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
 - python313Packages.yark
 - python313Packages.yark.dist
 - yt-dlp (python313Packages.yt-dlp)
@@ -295,12 +290,8 @@ Commit: `41be6e1b36db0144e5ddee94245e9c50dd4473a8`
 - python314Packages.gradio.dist
 - python314Packages.mpv
 - python314Packages.mpv.dist
-- python314Packages.smolagents
-- python314Packages.smolagents.dist
 - python314Packages.tubeup
 - python314Packages.tubeup.dist
-- python314Packages.txtai
-- python314Packages.txtai.dist
 - python314Packages.yark
 - python314Packages.yark.dist
 - python314Packages.yt-dlp
@@ -461,10 +452,10 @@ npm error Log files were not written due to an error writing to the directory: /
 npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal</pre>
 
 papra
-<pre>node_modules/workerd/lib/main.js: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
-node_modules/workerd/bin/workerd: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
-node_modules/wrangler/node_modules/esbuild/bin/esbuild: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
+<pre>node_modules/workerd/bin/workerd: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
+node_modules/workerd/lib/main.js: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
 node_modules/wrangler/bin/wrangler.js: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
+node_modules/wrangler/node_modules/esbuild/bin/esbuild: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
 node_modules/xcode/node_modules/uuid/dist/bin/uuid: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
 node_modules/yaml/bin.mjs: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
 node_modules/yaml-language-server/bin/yaml-language-server: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
@@ -483,16 +474,16 @@ sh: /nix/store/ksdm3gkzrpq4xfwkmzi9xsddn64vpjkz-pnpm-10.33.2/libexec/pnpm/dist/n
  ELIFECYCLE  Command failed with exit code 126.</pre>
 
 sftool-gui
-<pre>node_modules/.pnpm/pinia@2.3.1_typescript@5.6.3_vue@3.5.13_typescript@5.6.3_/node_modules/pinia/node_modules/.bin/vue-demi-switch: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/i27rhb3nr65rkrwz36bchkwmav6ggsmn-bash-5.3p9/bin/sh&quot;
+<pre>node_modules/.pnpm/vue@3.5.13_typescript@5.6.3/node_modules/vue/node_modules/.bin/tsc: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/i27rhb3nr65rkrwz36bchkwmav6ggsmn-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/sucrase@3.35.0/node_modules/sucrase/bin/sucrase: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
+node_modules/.pnpm/sucrase@3.35.0/node_modules/sucrase/bin/sucrase-node: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
+node_modules/.pnpm/sucrase@3.35.0/node_modules/sucrase/node_modules/.bin/glob: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/i27rhb3nr65rkrwz36bchkwmav6ggsmn-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/cssesc@3.0.0/node_modules/cssesc/bin/cssesc: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
+node_modules/.pnpm/@vue+language-core@2.2.10_typescript@5.6.3/node_modules/@vue/language-core/node_modules/.bin/tsc: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/i27rhb3nr65rkrwz36bchkwmav6ggsmn-bash-5.3p9/bin/sh&quot;
+node_modules/.pnpm/@vue+language-core@2.2.10_typescript@5.6.3/node_modules/@vue/language-core/node_modules/.bin/tsserver: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/i27rhb3nr65rkrwz36bchkwmav6ggsmn-bash-5.3p9/bin/sh&quot;
 node_modules/.pnpm/glob@10.4.5/node_modules/glob/dist/esm/bin.mjs: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
-node_modules/.pnpm/update-browserslist-db@1.1.3_browserslist@4.24.5/node_modules/update-browserslist-db/node_modules/.bin/browserslist: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/i27rhb3nr65rkrwz36bchkwmav6ggsmn-bash-5.3p9/bin/sh&quot;
-node_modules/.pnpm/update-browserslist-db@1.1.3_browserslist@4.24.5/node_modules/update-browserslist-db/cli.js: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
-node_modules/.pnpm/jiti@2.4.2/node_modules/jiti/lib/jiti-cli.mjs: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
-node_modules/.pnpm/@tauri-apps+cli@2.5.0/node_modules/@tauri-apps/cli/tauri.js: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
-node_modules/.pnpm/browserslist@4.24.5/node_modules/browserslist/node_modules/.bin/update-browserslist-db: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/i27rhb3nr65rkrwz36bchkwmav6ggsmn-bash-5.3p9/bin/sh&quot;
-node_modules/.pnpm/browserslist@4.24.5/node_modules/browserslist/cli.js: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
-node_modules/.pnpm/postcss-selector-parser@6.1.2/node_modules/postcss-selector-parser/node_modules/.bin/cssesc: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/i27rhb3nr65rkrwz36bchkwmav6ggsmn-bash-5.3p9/bin/sh&quot;
-node_modules/.pnpm/rollup@4.40.1/node_modules/rollup/dist/bin/rollup: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
+node_modules/.pnpm/he@1.2.0/node_modules/he/bin/he: interpreter directive changed from &quot;#!/usr/bin/env node&quot; to &quot;/nix/store/785jidgnryzj566s25s3rb262d4g5znb-nodejs-24.14.1/bin/node&quot;
+node_modules/.pnpm/@vue+compiler-sfc@3.5.13/node_modules/@vue/compiler-sfc/node_modules/.bin/parser: interpreter directive changed from &quot;#!/bin/sh&quot; to &quot;/nix/store/i27rhb3nr65rkrwz36bchkwmav6ggsmn-bash-5.3p9/bin/sh&quot;
 Finished pnpmConfigHook
 Running phase: buildPhase
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
@@ -511,7 +502,7 @@ sharkey
 /build/source
 /build/source/node_modules/.pnpm/node_modules/re2 /build/source
 .: Running install script...
-.: Running install script, done in 17.8s
+.: Running install script, done in 11.1s
 /build/source
 /build/source/node_modules/.pnpm/node_modules/sharp /build/source
 
@@ -527,7 +518,7 @@ sharp: See https://sharp.pixelplumbing.com/install#building-from-source
  ELIFECYCLE  Command failed with exit code 127.</pre>
 
 zashboard
-<pre>Found &#x27;pnpm&#x27; with version &#x27;11.0.0&#x27;
+<pre>Found &#x27;pnpm&#x27; with version &#x27;11.0.3&#x27;
 Using fetcherVersion: 3
 Configuring pnpm store
 Installing dependencies
