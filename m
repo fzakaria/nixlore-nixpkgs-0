@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: opt out of telemetry collection by default
-Date: Thu, 30 Apr 2026 14:25:52 +0000
-Message-ID: <515047.merged.1777559152@nixpkgs.nixlore.dev>
-In-Reply-To: <515047@nixpkgs.nixlore.dev>
-References: <515047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicale: 3.7.1 -> 3.7.2
+Date: Thu, 30 Apr 2026 14:27:26 +0000
+Message-ID: <514860.merged.1777559246@nixpkgs.nixlore.dev>
+In-Reply-To: <514860@nixpkgs.nixlore.dev>
+References: <514860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515047
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514860
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b226c9b11fbd4598a8c588dbf90bb37e5b09c00.
+Merged into master as 2141322c12c212f942646409a02c29e729657fe7.
