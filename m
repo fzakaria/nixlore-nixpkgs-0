@@ -1,15 +1,16 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python2Packages.buildPytonPackage: restructure with lib.extendMkDerivation
-Date: Wed, 29 Apr 2026 21:57:08 +0000
-Message-ID: <481423.merged.1777499828@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2026 01:26:23 +0000
+Message-ID: <481423.c4348889585@nixpkgs.nixlore.dev>
 In-Reply-To: <481423@nixpkgs.nixlore.dev>
 References: <481423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481423
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481423#issuecomment-4348889585
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e712497e5d015bd138657c4b9308ff9d65c8939d.
+Why don't we drop `python2Packages.buildPythonPackage` instead?
+It's time to either inline everything into resholve or get rid of it entirely.
