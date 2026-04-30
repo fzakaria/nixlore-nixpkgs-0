@@ -1,23 +1,55 @@
-From: "cotrone" <cotrone@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clevis: build and wrap clevis-luks-askpass and add boot.initrd.clevisLuksAskpass module
-Date: Wed, 29 Apr 2026 04:10:48 +0000
-Message-ID: <491919.rc3158528876@nixpkgs.nixlore.dev>
-In-Reply-To: <491919.rc3114792979@nixpkgs.nixlore.dev>
-References: <491919@nixpkgs.nixlore.dev> <491919.rc3114792979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litecli: 1.12.3 -> 1.17.1
+Date: Thu, 30 Apr 2026 04:04:15 +0000
+Message-ID: <491860.c4349608015@nixpkgs.nixlore.dev>
+In-Reply-To: <491860@nixpkgs.nixlore.dev>
+References: <491860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491919#discussion_r3158528876
-X-GitHub-Login: cotrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491860#issuecomment-4349608015
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clevis/package.nix b/pkgs/by-name/cl/clevis/package.nix
-> @@ -74,11 +77,26 @@ stdenv.mkDerivation (finalAttrs: {
->    # The xargs command is a little bit convoluted because a simpler version would
->    # be vulnerable to code injection. This hint is a courtesy of Stack Exchange:
->    # https://unix.stackexchange.com/a/267438
-> +  #
-> +  # Meson's find_program only searches paths relative to the build prefix
+## `nixpkgs-review` result
 
-This is removed now. I didn't see clevis release v22 that changes how systemd is discovered and it now works without this patch. I rebased the commit on the commit that has clevis v22.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 491860`
+Commit: [`67b59df601bcbc2439d0ac68f0146b367121ab7d`](https://github.com/NixOS/nixpkgs/commit/67b59df601bcbc2439d0ac68f0146b367121ab7d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67b59df601bcbc2439d0ac68f0146b367121ab7d..pull/491860/head))
+Merge: [`6539e5f63e34556dcf0477349c561ec7aca390a6`](https://github.com/NixOS/nixpkgs/commit/6539e5f63e34556dcf0477349c561ec7aca390a6)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/25146594582
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- litecli
+- litecli.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- litecli
+- litecli.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- litecli
+- litecli.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- litecli
+- litecli.dist
