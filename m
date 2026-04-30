@@ -1,67 +1,50 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undercut-f1: 3.4.32 -> 4.0.73
-Date: Thu, 30 Apr 2026 21:50:10 +0000
-Message-ID: <515192.c4356395366@nixpkgs.nixlore.dev>
-In-Reply-To: <515192@nixpkgs.nixlore.dev>
-References: <515192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wsl-vpnkit: drop resholve.mkDerivation, use makeWrapper
+Date: Thu, 30 Apr 2026 21:51:33 +0000
+Message-ID: <515199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515192#issuecomment-4356395366
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515199
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+wrapProgram with PATH covers the runtime input list. The fix.aliases
+directive has no runtime equivalent (aliases would only have mattered
+if resholve were rewriting bare command names) and fix.ping is
+redundant with iputils on PATH. execer directives are informational
+only and dropped.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 515192`
-Commit: [`ede6728ec56c3a1b81b8f1d6a4f7ddbe5fab09f4`](https://github.com/NixOS/nixpkgs/commit/ede6728ec56c3a1b81b8f1d6a4f7ddbe5fab09f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ede6728ec56c3a1b81b8f1d6a4f7ddbe5fab09f4..pull/515192/head))
-Merge: [`785a52c8649de57b4ea94d1f058bd92106edf637`](https://github.com/NixOS/nixpkgs/commit/785a52c8649de57b4ea94d1f058bd92106edf637)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25190903661
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-515192-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/wvr0zykz6i5lv71srx4w1gv1vnzjkn44-undercut-f1-4.0.73
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-515192-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/6p7akiyfskrnnkdnqga8ykdccg27x4l0-undercut-f1-4.0.73
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- undercut-f1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- undercut-f1
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/515199
+base-commit: 4650f3c7b32976d45e64af46f5dbaafe63352d29
