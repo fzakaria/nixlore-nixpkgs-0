@@ -1,13 +1,13 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Thu, 30 Apr 2026 14:56:39 +0000
-Message-ID: <514587.rc3168837968@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2026 14:59:51 +0000
+Message-ID: <514587.rc3168857895@nixpkgs.nixlore.dev>
 In-Reply-To: <514587.rc3168301332@nixpkgs.nixlore.dev>
 References: <514587@nixpkgs.nixlore.dev> <514587.rc3168301332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3168837968
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3168857895
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +When automation is used to verify output, the verification tooling itself must be disclosed and reviewed in line with this policy.
 > +
 
-> I am willing to explicitly claim, from experience, that having written a package that skips some parts of upstream stuff doesn't help me answer questions «how to add feature X that I don't care about for my use case» any.
-
-fair enough. i initially wanted to steer in a different direction, like "say your package doesn't build, but you don't know how to debug the breakage"
+I don’t think there should be a distinction between core and leaf packages. It invites argument over how much or whether a package is core or leaf, and we should want contributors to take responsibility regardless. Ideally, someone who contributes a new package should also be willing to maintain it.
