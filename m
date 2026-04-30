@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virter: 0.30.0 -> 1.0.0
-Date: Thu, 30 Apr 2026 12:38:27 +0000
-Message-ID: <515051.patch.d673520c20d1@nixpkgs.nixlore.dev>
-In-Reply-To: <515051@nixpkgs.nixlore.dev>
-References: <515051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
+Date: Thu, 30 Apr 2026 12:38:33 +0000
+Message-ID: <514826.rc3167953702@nixpkgs.nixlore.dev>
+In-Reply-To: <514826.patch.c4b0fa64b33a@nixpkgs.nixlore.dev>
+References: <514826@nixpkgs.nixlore.dev> <514826.patch.c4b0fa64b33a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515051/commits/d673520c20d1be1968641f2cc5a4a4ec79901a48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#discussion_r3167953702
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/virter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/yb/yb/package.nix b/pkgs/by-name/yb/yb/package.nix
+> @@ -1,97 +1,218 @@
+> [...]
+> +        cp ${finalAttrs.src}/rust/yb-core/tests/fixtures/default.yaml  $out/default.yaml
+> +      '';
+> +    in
+> +    {
+> +      # Tier-2 NixOS VM integration test: runs yb-piv-harness against a virtual
+> +      # smart card (vsmartcard-vpcd + piv-authenticator) inside a NixOS VM,
+> +      # exercising the full PIV stack without physical hardware.
+> +      tests.integration = testers.nixosTest {
 
-diff --git a/pkgs/by-name/vi/virter/package.nix b/pkgs/by-name/vi/virter/package.nix
-index 9fd2bc60b5ed..a6abd7a701f4 100644
---- a/pkgs/by-name/vi/virter/package.nix
-+++ b/pkgs/by-name/vi/virter/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "virter";
--  version = "0.30.0";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "LINBIT";
-     repo = "virter";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ql+53p0XL93TbiA40EiOLYixKKOKrZ98+YYvRGw5jYM=";
-+    hash = "sha256-EL6yBIeZx2WN6Svo8j1tL4VID5eQJcj8OtDrlHhUTbw=";
-   };
- 
-   vendorHash = "sha256-fOs+PKSIyCYzjvHOjqL5r3C4IXNsnOAJy2y3crqchHg=";
+Those go under nixos/tests
