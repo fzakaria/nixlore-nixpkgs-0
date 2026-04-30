@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exim: 4.99.1 -> 4.99.2
-Date: Thu, 30 Apr 2026 00:53:58 +0000
-Message-ID: <514915.patch.b3a331ef7bbd@nixpkgs.nixlore.dev>
-In-Reply-To: <514915@nixpkgs.nixlore.dev>
-References: <514915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-hass-agent: 14.10.3 -> 14.11.0
+Date: Thu, 30 Apr 2026 01:08:45 +0000
+Message-ID: <514900.c4348769269@nixpkgs.nixlore.dev>
+In-Reply-To: <514900@nixpkgs.nixlore.dev>
+References: <514900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514915/commits/b3a331ef7bbda09aeb61ea2d6c0652fce2e1134e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514900#issuecomment-4348769269
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/exim/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ethancedwards8 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ex/exim/package.nix b/pkgs/by-name/ex/exim/package.nix
-index d1db857f3525..b1c4c975e018 100644
---- a/pkgs/by-name/ex/exim/package.nix
-+++ b/pkgs/by-name/ex/exim/package.nix
-@@ -39,11 +39,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "exim";
--  version = "4.99.1";
-+  version = "4.99.2";
- 
-   src = fetchurl {
-     url = "https://ftp.exim.org/pub/exim/exim4/exim-${finalAttrs.version}.tar.xz";
--    hash = "sha256-6ulnvUml+HmTO4xuyIwwR1ocZkYjITXzfwW1XbxONEc=";
-+    hash = "sha256-JTZPGZiCcNhGllaJ3SnGYs9d4VJjmHXQ1TUqaf11Okc=";
-   };
- 
-   enableParallelBuilding = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ethancedwards8 is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
