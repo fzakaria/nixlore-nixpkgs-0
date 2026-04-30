@@ -1,17 +1,44 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] routedns: 0.1.155 -> 0.1.159
-Date: Thu, 30 Apr 2026 19:44:39 +0000
-Message-ID: <515056.r4208070468@nixpkgs.nixlore.dev>
-In-Reply-To: <515056@nixpkgs.nixlore.dev>
-References: <515056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-agent-acp: 0.21.0 -> 0.32.0
+Date: Thu, 30 Apr 2026 19:44:44 +0000
+Message-ID: <515145.c4355653206@nixpkgs.nixlore.dev>
+In-Reply-To: <515145@nixpkgs.nixlore.dev>
+References: <515145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515056#pullrequestreview-4208070468
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515145#issuecomment-4355653206
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515145`
+Commit: [`511560d7358886d60dfd07a36781564ce96806f4`](https://github.com/NixOS/nixpkgs/commit/511560d7358886d60dfd07a36781564ce96806f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/511560d7358886d60dfd07a36781564ce96806f4..pull/515145/head))
+Merge: [`e44e2c3afdd30de0475d58d7e0a417714b7242b3`](https://github.com/NixOS/nixpkgs/commit/e44e2c3afdd30de0475d58d7e0a417714b7242b3)
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/25185625790
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
