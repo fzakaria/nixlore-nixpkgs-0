@@ -1,10 +1,12 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wsl-vpnkit: drop resholve.mkDerivation, use makeWrapper
-Date: Thu, 30 Apr 2026 21:51:33 +0000
-Message-ID: <515199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wsl-vpnkit: drop resholve.mkDerivation, use makeWrapper
+Date: Thu, 30 Apr 2026 21:51:34 +0000
+Message-ID: <515199.patch.487672e8a6fa@nixpkgs.nixlore.dev>
+In-Reply-To: <515199@nixpkgs.nixlore.dev>
+References: <515199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515199/commits/487672e8a6fa35cefa537d2ade2bc3ffacbe773b
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,35 +18,101 @@ if resholve were rewriting bare command names) and fix.ping is
 redundant with iputils on PATH. execer directives are informational
 only and dropped.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Refs https://github.com/NixOS/nixpkgs/issues/515180
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515199
-base-commit: 4650f3c7b32976d45e64af46f5dbaafe63352d29
+ pkgs/by-name/ws/wsl-vpnkit/package.nix | 60 +++++++++++---------------
+ 1 file changed, 26 insertions(+), 34 deletions(-)
+
+diff --git a/pkgs/by-name/ws/wsl-vpnkit/package.nix b/pkgs/by-name/ws/wsl-vpnkit/package.nix
+index 5d3619ef82a0..56daca3b8a13 100644
+--- a/pkgs/by-name/ws/wsl-vpnkit/package.nix
++++ b/pkgs/by-name/ws/wsl-vpnkit/package.nix
+@@ -1,7 +1,8 @@
+ {
+   lib,
+-  resholve,
+   fetchFromGitHub,
++  makeWrapper,
++  stdenvNoCC,
+ 
+   # Runtime dependencies
+   coreutils,
+@@ -23,7 +24,7 @@ let
+     '';
+   });
+ in
+-resholve.mkDerivation {
++stdenvNoCC.mkDerivation {
+   pname = "wsl-vpnkit";
+   inherit version;
+ 
+@@ -34,46 +35,37 @@ resholve.mkDerivation {
+     hash = "sha256-Igbr3L2W32s4uBepllSz07bkbI3qwAKMZkBrXLqGrGA=";
+   };
+ 
++  nativeBuildInputs = [ makeWrapper ];
++
+   postPatch = ''
+     substituteInPlace wsl-vpnkit \
+-      --replace "/app/wsl-vm" "${gvproxy}/bin/gvforwarder" \
+-      --replace "/app/wsl-gvproxy.exe" "${gvproxyWin}/bin/gvproxy-windows.exe"
++      --replace-fail "/app/wsl-vm" "${gvproxy}/bin/gvforwarder" \
++      --replace-fail "/app/wsl-gvproxy.exe" "${gvproxyWin}/bin/gvproxy-windows.exe"
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp wsl-vpnkit $out/bin
+-  '';
+-
+-  solutions.wsl-vpnkit = {
+-    scripts = [ "bin/wsl-vpnkit" ];
+-    interpreter = "none";
+-    inputs = [
+-      coreutils
+-      dnsutils
+-      gawk
+-      gnugrep
+-      iproute2
+-      iptables
+-      iputils
+-      wget
+-    ];
++    runHook preInstall
+ 
+-    keep = {
+-      "$VMEXEC_PATH" = true;
+-      "$GVPROXY_PATH" = true;
+-    };
++    install -Dm 0755 wsl-vpnkit $out/bin/wsl-vpnkit
+ 
+-    execer = [
+-      "cannot:${iproute2}/bin/ip"
+-      "cannot:${wget}/bin/wget"
+-    ];
++    runHook postInstall
++  '';
+ 
+-    fix = {
+-      aliases = true;
+-      ping = "${iputils}/bin/ping";
+-    };
+-  };
++  postFixup = ''
++    wrapProgram $out/bin/wsl-vpnkit \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          coreutils
++          dnsutils
++          gawk
++          gnugrep
++          iproute2
++          iptables
++          iputils
++          wget
++        ]
++      }
++  '';
+ 
+   meta = {
+     description = "Provides network connectivity to Windows Subsystem for Linux (WSL) when blocked by VPN";
