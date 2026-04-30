@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vitess: 23.0.3 -> 24.0.2
-Date: Thu, 30 Apr 2026 12:39:25 +0000
-Message-ID: <515052.patch.54177bce37e2@nixpkgs.nixlore.dev>
-In-Reply-To: <515052@nixpkgs.nixlore.dev>
-References: <515052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
+Date: Thu, 30 Apr 2026 12:39:34 +0000
+Message-ID: <514826.rc3167959223@nixpkgs.nixlore.dev>
+In-Reply-To: <514826.patch.c4b0fa64b33a@nixpkgs.nixlore.dev>
+References: <514826@nixpkgs.nixlore.dev> <514826.patch.c4b0fa64b33a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515052/commits/54177bce37e29d021330fc0ec0e7b6a69b00fdfa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#discussion_r3167959223
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vitess/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/yb/yb/package.nix b/pkgs/by-name/yb/yb/package.nix
+> @@ -1,97 +1,218 @@
+> [...]
+> +
+> +                # Skip the normal build — we only want the test binaries.
+> +                buildPhase = ''
+> +                  cd rust
+> +                  cargo test --no-run \
+> +                    -p yb-piv-harness --features integration-tests \
+> +                    --offline --release
+> +                '';
 
-diff --git a/pkgs/by-name/vi/vitess/package.nix b/pkgs/by-name/vi/vitess/package.nix
-index 4532cc40fa3c..07eb0b3abd70 100644
---- a/pkgs/by-name/vi/vitess/package.nix
-+++ b/pkgs/by-name/vi/vitess/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "vitess";
--  version = "23.0.3";
-+  version = "24.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "vitessio";
-     repo = "vitess";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-cLpVpdYpMzJX5Y4RBuUp2SbedBHiqG+SRu8Oh+dowFY=";
-+    hash = "sha256-DAhAchR7N/uCDly6+3pu7Jj2cQ5j9a5i5kh3UZ63MoI=";
-   };
- 
--  vendorHash = "sha256-YhWa5eUeMCqmA+8Mi3lxQTSQ29xMpWWAb2BQPN1/+N8=";
-+  vendorHash = "sha256-S6hzgSIYJdTKFMFpNqYyWzcMGT4aSaWE6SfmOWB7NOM=";
- 
-   buildInputs = [ sqlite ];
- 
+Would be cooler to use the default buildPhase
