@@ -1,24 +1,51 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oversteer: fix changelog url
-Date: Thu, 30 Apr 2026 08:28:26 +0000
-Message-ID: <515000.rc3166605409@nixpkgs.nixlore.dev>
-In-Reply-To: <515000.rc3166602171@nixpkgs.nixlore.dev>
-References: <515000@nixpkgs.nixlore.dev> <515000.rc3166602171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2026-04-20 -> 0-unstable-2026-04-27
+Date: Thu, 30 Apr 2026 08:29:11 +0000
+Message-ID: <514991.c4350874848@nixpkgs.nixlore.dev>
+In-Reply-To: <514991@nixpkgs.nixlore.dev>
+References: <514991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515000#discussion_r3166605409
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514991#issuecomment-4350874848
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ov/oversteer/package.nix b/pkgs/by-name/ov/oversteer/package.nix
-> @@ -44,7 +44,7 @@ stdenv.mkDerivation {
->    src = fetchFromGitHub {
->      owner = "berarma";
->      repo = "oversteer";
-> -    rev = "v${version}";
-> +    rev = version;
->      sha256 = "sha256-X58U7lFH53nCaXnE7uXgV7aea6qntNfH5TIt68xSefY=";
+## `nixpkgs-review` result for [#514991](https://github.com/NixOS/nixpkgs/pull/514991)
 
-Side track, this would make this package follow more of modern best practices.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 514991`
+Commit: [`30838bf80b4ea1e26185b3b77598e7016d7b99bb`](https://github.com/NixOS/nixpkgs/commit/30838bf80b4ea1e26185b3b77598e7016d7b99bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30838bf80b4ea1e26185b3b77598e7016d7b99bb..pull/514991/head))
+Merge: [`5939cc17166357e03bbe954b11721ec089d29862`](https://github.com/NixOS/nixpkgs/commit/5939cc17166357e03bbe954b11721ec089d29862)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/25155134218
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dokieli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dokieli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dokieli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dokieli
