@@ -1,97 +1,66 @@
-From: "nicknb" <nicknb@posteo.com>
+From: "emmabastas" <emmabastas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] html2text: 2.3.0 -> 2.4.0
-Date: Thu, 30 Apr 2026 15:27:55 +0000
-Message-ID: <515096.patch.6613c7191d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <515096@nixpkgs.nixlore.dev>
-References: <515096@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_rmnvgr/metadata-cleaner_=E2=86=92_metadataclean?= =?utf-8?q?er/metadatacleaner?=
+Date: Thu, 30 Apr 2026 15:30:57 +0000
+Message-ID: <515097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515096/commits/6613c7191d0d3b8125ca13fe7736c6a8ac8b3ede
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515097
+X-GitHub-Login: emmabastas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also remove patch which has been applied upstream:
-https://gitlab.com/grobian/html2text/-/commit/1c536b3c74a6dfbb7a951946f554898db8a03e04
----
- pkgs/by-name/ht/html2text/gettext-0.25.patch | 29 --------------------
- pkgs/by-name/ht/html2text/package.nix        | 11 ++------
- 2 files changed, 2 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/by-name/ht/html2text/gettext-0.25.patch
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ht/html2text/gettext-0.25.patch b/pkgs/by-name/ht/html2text/gettext-0.25.patch
-deleted file mode 100644
-index ebc2aa9a0188..000000000000
---- a/pkgs/by-name/ht/html2text/gettext-0.25.patch
-+++ /dev/null
-@@ -1,29 +0,0 @@
--diff --git a/Makefile.am b/Makefile.am
--index af28077..e746147 100644
----- a/Makefile.am
--+++ b/Makefile.am
--@@ -13,6 +13,8 @@
-- AUTOMAKE_OPTIONS = foreign
-- ACLOCAL_AMFLAGS = -I m4
-- 
--+SUBDIRS =
--+
-- AM_YFLAGS = -d -Wno-yacc
-- 
-- bin_PROGRAMS = html2text
--diff --git a/configure.ac b/configure.ac
--index 999c6fe..30c2536 100644
----- a/configure.ac
--+++ b/configure.ac
--@@ -15,8 +15,11 @@
-- 
-- AC_PREREQ([2.71])
-- AC_INIT([html2text], [2.3.0], [BUG-REPORT-ADDRESS])
--+AC_CONFIG_MACRO_DIRS([m4])
-- AM_INIT_AUTOMAKE
-- AM_MAINTAINER_MODE([disable])
--+AM_GNU_GETTEXT_VERSION([0.20])
--+AM_GNU_GETTEXT([external])
-- AM_ICONV
-- #AC_CONFIG_SRCDIR([html.h])
-- #AC_CONFIG_HEADERS([config.h])
-diff --git a/pkgs/by-name/ht/html2text/package.nix b/pkgs/by-name/ht/html2text/package.nix
-index 1f996d3d620a..eeba214de0e5 100644
---- a/pkgs/by-name/ht/html2text/package.nix
-+++ b/pkgs/by-name/ht/html2text/package.nix
-@@ -5,33 +5,26 @@
-   autoconf-archive,
-   autoreconfHook,
-   bison,
--  gettext,
-   libiconv,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "html2text";
--  version = "2.3.0";
-+  version = "2.4.0";
- 
-   src = fetchFromGitLab {
-     owner = "grobian";
-     repo = "html2text";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-e/KWyc7lOdWhtFC7ZAD7sYgCsO3JzGkLUThVI7edqIQ=";
-+    hash = "sha256-C229ogU2YStXWizb51whQXc6oSkVnclnOeJYlIMvHWM=";
-   };
- 
-   nativeBuildInputs = [
-     autoconf-archive
-     autoreconfHook
-     bison
--    gettext
-   ];
- 
--  # These changes have all been made in HEAD, across several commits
--  # amongst other changes.
--  # See https://gitlab.com/grobian/html2text/-/merge_requests/57
--  patches = [ ./gettext-0.25.patch ];
--
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
- 
-   meta = {
+- Unstable (26.05)
+
+### Package name
+
+metadata-cleaner
+
+### Upstream version
+
+4.0.0
+
+### Nixpkgs version
+
+2.5.6
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+The original metadata-cleaner is no longer maintained: https://gitlab.com/rmnvgr/metadata-cleaner
+There is a fork that is being actively maintained https://gitlab.com/metadatacleaner/metadatacleaner
+
+I suggest we move over to `metadatacleaner/metadatacleaner` for the nix pakage.
+Arch Linux uses `metadatacleaner/metadatacleaner` https://archlinux.org/packages/extra/any/metadata-cleaner/
+
+FYI I am not affiliated with any `metadatacleaner`, all I'm interested in is having an up-to-date package
+
+### Notify maintainers
+
+@dotlambda 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/515097
