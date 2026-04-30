@@ -1,74 +1,48 @@
-From: "Mr-Stoneman" <mrstoneman@sten.rocks>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zapp: init at 1.0.1
-Date: Thu, 30 Apr 2026 19:33:56 +0000
-Message-ID: <515143.patch.11a88ed4561e@nixpkgs.nixlore.dev>
-In-Reply-To: <515143@nixpkgs.nixlore.dev>
-References: <515143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pretalx: 2026.1.1 -> 2026.1.2
+Date: Thu, 30 Apr 2026 19:52:20 +0000
+Message-ID: <515148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515143/commits/11a88ed4561e3f078c468dd54a8d082000fd0c46
-X-GitHub-Login: Mr-Stoneman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515148
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zapp/package.nix | 49 ++++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/za/zapp/package.nix
+https://docs.pretalx.org/changelog/v2026.1.2/
 
-diff --git a/pkgs/by-name/za/zapp/package.nix b/pkgs/by-name/za/zapp/package.nix
-new file mode 100644
-index 000000000000..434e70381090
---- /dev/null
-+++ b/pkgs/by-name/za/zapp/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  udev,
-+  stdenv,
-+  pkg-config,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "zapp";
-+  version = "1.0.1";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "zsa";
-+    repo = "zapp";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-KhWL+SsN1z9qpxwHpaqRo3qAk7xAOHVkRAOa02Q2Myc=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    udev
-+  ];
-+
-+  cargoHash = "sha256-gDyNwHrMdNQdKdr9RGfwFAU8IaUlGrlJxV0WClQ25JM=";
-+  passthru.updateScript = nix-update-script { };
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Flash ZSA keyboards from your terminal";
-+    homepage = "https://github.com/zsa/zapp";
-+    license = with lib.licenses; [
-+      mit
-+      commons-clause
-+    ];
-+    maintainers = with lib.maintainers; [ Mr-Stoneman ];
-+    mainProgram = "zapp";
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515148
+base-commit: 57dc1443b89742efc7d77a425fe62281ccda2c04
