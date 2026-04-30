@@ -1,61 +1,131 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] lib.overrideDerivation: rewrite to not be utterly ridiculous
-Date: Thu, 30 Apr 2026 17:40:15 +0000
-Message-ID: <515116.patch.6a07020e3c17@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] lib.callPackageWith: move error message variables out of happy path
+Date: Thu, 30 Apr 2026 17:40:16 +0000
+Message-ID: <515116.patch.caab17b274c0@nixpkgs.nixlore.dev>
 In-Reply-To: <515116@nixpkgs.nixlore.dev>
 References: <515116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515116/commits/6a07020e3c1734ff6f069a8f4ff33e6a2a0aefae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515116/commits/caab17b274c0bf5b1763315132af91a80b106582
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why are we running a `flip` on arguments we can control? Why are we
-using `or` on one line only to use a full if/else on the next line? Why
-are we merging with {}, and why have we been doing it for three years?
-THese are the questions I ask myself.
 ---
- lib/customisation.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ lib/customisation.nix | 90 +++++++++++++++++++++----------------------
+ 1 file changed, 43 insertions(+), 47 deletions(-)
 
 diff --git a/lib/customisation.nix b/lib/customisation.nix
-index b2fa2cdebf33..4fbbfec41dff 100644
+index 4fbbfec41dff..2cce885dde6f 100644
 --- a/lib/customisation.nix
 +++ b/lib/customisation.nix
-@@ -20,7 +20,6 @@ let
-     take
-     length
-     filterAttrs
--    flip
-     head
-     pipe
-     isDerivation
-@@ -98,19 +97,18 @@ rec {
+@@ -264,6 +264,40 @@ rec {
+     ```
    */
-   overrideDerivation =
-     drv: f:
--    let
--      newDrv = derivation (drv.drvAttrs // (f drv));
--    in
--    flip (extendDerivation (seq drv.drvPath true)) newDrv (
-+    (extendDerivation (seq drv.drvPath true)) (
-       {
-         meta = drv.meta or { };
--        passthru = if drv ? passthru then drv.passthru else { };
-+        passthru = drv.passthru or { };
-       }
-       // (drv.passthru or { })
--      // optionalAttrs (drv ? __spliced) {
--        __spliced = { } // (mapAttrs (_: sDrv: overrideDerivation sDrv f) drv.__spliced);
-+      // {
-+        ${if drv ? __spliced then "__spliced" else null} = mapAttrs (
-+          _: sDrv: overrideDerivation sDrv f
-+        ) drv.__spliced;
-       }
--    );
-+    ) (derivation (drv.drvAttrs // (f drv)));
+   callPackageWith =
++    let
++      makeErrorMessage =
++        autoArgs: fn: args: fargs: arg:
++        let
++          # Get a list of suggested argument names for a given missing one
++          getSuggestions =
++            arg:
++            pipe (autoArgs // args) [
++              attrNames
++              # Only use ones that are at most 2 edits away. While mork would work,
++              # levenshteinAtMost is only fast for 2 or less.
++              (filter (levenshteinAtMost 2 arg))
++              # Put strings with shorter distance first
++              (sortOn (levenshtein arg))
++              # Only take the first couple results
++              (take 3)
++              # Quote all entries
++              (map (x: "\"" + x + "\""))
++            ];
++
++          prettySuggestions =
++            suggestions:
++            if suggestions == [ ] then
++              ""
++            else if length suggestions == 1 then
++              ", did you mean ${elemAt suggestions 0}?"
++            else
++              ", did you mean ${concatStringsSep ", " (lib.init suggestions)} or ${lib.last suggestions}?";
++
++          loc = unsafeGetAttrPos arg fargs;
++          loc' = if loc != null then loc.file + ":" + toString loc.line else "<unknown location>";
++        in
++        "lib.customisation.callPackageWith: Function called without required argument \"${arg}\" at ${loc'}${prettySuggestions (getSuggestions arg)}";
++    in
+     autoArgs: fn: args:
+     let
+       f = if isFunction fn then fn else import fn;
+@@ -277,58 +311,20 @@ rec {
+       # wouldn't be passed to it
+       missingArgs =
+         # Filter out arguments that have a default value
+-        (
+-          filterAttrs (name: value: !value)
+-            # Filter out arguments that would be passed
+-            (removeAttrs fargs (attrNames allArgs))
+-        );
+-
+-      # Get a list of suggested argument names for a given missing one
+-      getSuggestions =
+-        arg:
+-        pipe (autoArgs // args) [
+-          attrNames
+-          # Only use ones that are at most 2 edits away. While mork would work,
+-          # levenshteinAtMost is only fast for 2 or less.
+-          (filter (levenshteinAtMost 2 arg))
+-          # Put strings with shorter distance first
+-          (sortOn (levenshtein arg))
+-          # Only take the first couple results
+-          (take 3)
+-          # Quote all entries
+-          (map (x: "\"" + x + "\""))
+-        ];
+-
+-      prettySuggestions =
+-        suggestions:
+-        if suggestions == [ ] then
+-          ""
+-        else if length suggestions == 1 then
+-          ", did you mean ${elemAt suggestions 0}?"
+-        else
+-          ", did you mean ${concatStringsSep ", " (lib.init suggestions)} or ${lib.last suggestions}?";
+-
+-      errorForArg =
+-        arg:
+-        let
+-          loc = unsafeGetAttrPos arg fargs;
+-          loc' = if loc != null then loc.file + ":" + toString loc.line else "<unknown location>";
+-        in
+-        "Function called without required argument \"${arg}\" at "
+-        + "${loc'}${prettySuggestions (getSuggestions arg)}";
+-
+-      # Only show the error for the first missing argument
+-      error = errorForArg (head (attrNames missingArgs));
++        filterAttrs (name: value: !value)
++          # Filter out arguments that would be passed
++          (removeAttrs fargs (attrNames allArgs));
+ 
+     in
+     if missingArgs == { } then
+       makeOverridable f allArgs
+-    # This needs to be an abort so it can't be caught with `builtins.tryEval`,
+-    # which is used by nix-env and ofborg to filter out packages that don't evaluate.
+-    # This way we're forced to fix such errors in Nixpkgs,
+-    # which is especially relevant with allowAliases = false
+     else
+-      abort "lib.customisation.callPackageWith: ${error}";
++      # Only show the error for the first missing argument
++      # This needs to be an abort so it can't be caught with `builtins.tryEval`,
++      # which is used by nix-env and ofborg to filter out packages that don't evaluate.
++      # This way we're forced to fix such errors in Nixpkgs,
++      # which is especially relevant with allowAliases = false
++      abort (makeErrorMessage autoArgs fn args fargs (head (attrNames missingArgs)));
  
    /**
-     `makeOverridable` takes a function from attribute set to attribute set and
+     Like `callPackage`, but for a function that returns an attribute
