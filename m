@@ -1,29 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
-Date: Thu, 30 Apr 2026 07:24:56 +0000
-Message-ID: <514826.rc3166281406@nixpkgs.nixlore.dev>
-In-Reply-To: <514826.patch.c4b0fa64b33a@nixpkgs.nixlore.dev>
-References: <514826@nixpkgs.nixlore.dev> <514826.patch.c4b0fa64b33a@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2026 07:25:10 +0000
+Message-ID: <514826.r4203219370@nixpkgs.nixlore.dev>
+In-Reply-To: <514826@nixpkgs.nixlore.dev>
+References: <514826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#discussion_r3166281406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#pullrequestreview-4203219370
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yb/yb/package.nix b/pkgs/by-name/yb/yb/package.nix
-> @@ -1,97 +1,210 @@
-> [...]
-> +    hash = "sha256-EKWrh5vUte9OCNlTyDAdz0A6oJrWR7M3rf5EUMQ+cAM=";
->    };
->  
-> -  build-system = with python3Packages; [
-> -    setuptools
-> -    wheel
-> -  ];
-> +  # The Cargo workspace lives in rust/, not the repo root.
-
-```suggestion
-```
-No need for this comment.
+Few minor comments while I'm testing the build.
