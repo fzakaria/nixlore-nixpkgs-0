@@ -1,29 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.otter-grader: init at 6.1.6; python3Packages.fica: init at 0.4.1
-Date: Wed, 29 Apr 2026 21:23:02 +0000
-Message-ID: <512278.rc3164251705@nixpkgs.nixlore.dev>
-In-Reply-To: <512278.patch.dde7586eb40c@nixpkgs.nixlore.dev>
-References: <512278@nixpkgs.nixlore.dev> <512278.patch.dde7586eb40c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mysql-shell_8: 8.4.8 -> 8.4.9, mysql-shell-innovation: 9.6.0 -> 9.7.0, mysql-shell_9: init at 9.7.0
+Date: Thu, 30 Apr 2026 01:03:42 +0000
+Message-ID: <512246.c4348736323@nixpkgs.nixlore.dev>
+In-Reply-To: <512246@nixpkgs.nixlore.dev>
+References: <512246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512278#discussion_r3164251705
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512246#issuecomment-4348736323
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fica/default.nix b/pkgs/development/python-modules/fica/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    sphinx
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "fica"
-> +  ];
-> +
-> +  meta = {
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You may also want to define an update script for both these packages, e.g. `passthru.updateScript = nix-update-script { }`.
-
-See https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6829
