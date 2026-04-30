@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kernel updates for 2026-04-30
-Date: Thu, 30 Apr 2026 11:25:23 +0000
-Message-ID: <515023.merged.1777548323@nixpkgs.nixlore.dev>
-In-Reply-To: <515023@nixpkgs.nixlore.dev>
-References: <515023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anders: remove myself from maintainers
+Date: Thu, 30 Apr 2026 11:26:24 +0000
+Message-ID: <515032.c4352051121@nixpkgs.nixlore.dev>
+In-Reply-To: <515032@nixpkgs.nixlore.dev>
+References: <515032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515023
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515032#issuecomment-4352051121
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as c3b46a8b916c8fa4274118d5437ba04b2422c724.
+Thanks for maintaing packages ^^
