@@ -1,27 +1,24 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freerouting: 2.1.0 -> 2.2.1
-Date: Thu, 30 Apr 2026 06:14:25 +0000
-Message-ID: <514956.rc3165970934@nixpkgs.nixlore.dev>
-In-Reply-To: <514956.patch.a082ced3f150@nixpkgs.nixlore.dev>
-References: <514956@nixpkgs.nixlore.dev> <514956.patch.a082ced3f150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] thunderbird-latest-bin-unwrapped: 149.0.2 -> 150.0
+Date: Thu, 30 Apr 2026 06:14:50 +0000
+Message-ID: <514958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514956#discussion_r3165970934
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514958
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freerouting/package.nix b/pkgs/by-name/fr/freerouting/package.nix
-> @@ -4,27 +4,48 @@
-> [...]
->    copyDesktopItems,
-> -  jre,
-> +  jre25_minimal,
->  }:
-> +
-> +let
-> +  jre = jre25_minimal.override {
-> +    modules =[
+Bot-based backport to `release-25.11`, triggered by a label in #514645.
 
-`modules =[` is inconsistent with the surrounding Nix formatting (and other `jre*_minimal.override` usages in-tree). Please format this as `modules = [` for readability and to match nixfmt/nixpkgs conventions.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514958
+base-commit: 3efe65befca2efbca955b9d714de5670fadbd22c
