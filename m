@@ -1,149 +1,61 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] lib.makeOverridable: avoid some function calls
-Date: Thu, 30 Apr 2026 17:40:14 +0000
-Message-ID: <515116.patch.a72cd26ceb15@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] lib.overrideDerivation: rewrite to not be utterly ridiculous
+Date: Thu, 30 Apr 2026 17:40:15 +0000
+Message-ID: <515116.patch.6a07020e3c17@nixpkgs.nixlore.dev>
 In-Reply-To: <515116@nixpkgs.nixlore.dev>
 References: <515116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515116/commits/a72cd26ceb15e1f9091a72f3edef41dcf28e3589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515116/commits/6a07020e3c1734ff6f069a8f4ff33e6a2a0aefae
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Why are we running a `flip` on arguments we can control? Why are we
+using `or` on one line only to use a full if/else on the next line? Why
+are we merging with {}, and why have we been doing it for three years?
+THese are the questions I ask myself.
 ---
- lib/customisation.nix | 114 ++++++++++++++++++++----------------------
- 1 file changed, 55 insertions(+), 59 deletions(-)
+ lib/customisation.nix | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
 diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 95f1d5ebf69e..b2fa2cdebf33 100644
+index b2fa2cdebf33..4fbbfec41dff 100644
 --- a/lib/customisation.nix
 +++ b/lib/customisation.nix
-@@ -155,71 +155,67 @@ rec {
-     let
-       # Creates a functor with the same arguments as f
-       mirrorArgs = mirrorFunctionArgs f;
--      # Recover overrider and additional attributes for f
--      # When f is a callable attribute set,
--      # it may contain its own `f.override` and additional attributes.
--      # This helper function recovers those attributes and decorate the overrider.
--      decorate =
--        f':
--        if isAttrs f then
--          (
--            fDecorated:
--            # Preserve additional attributes for f
--            f
--            // fDecorated
--            # Decorate f.override if presented
--            // {
--              ${if f ? override then "override" else null} = fdrv: makeOverridable (f.override fdrv);
--            }
--          )
--            (mirrorArgs f')
--        else
--          mirrorArgs f';
+@@ -20,7 +20,6 @@ let
+     take
+     length
+     filterAttrs
+-    flip
+     head
+     pipe
+     isDerivation
+@@ -98,19 +97,18 @@ rec {
+   */
+   overrideDerivation =
+     drv: f:
+-    let
+-      newDrv = derivation (drv.drvAttrs // (f drv));
 -    in
--    decorate (
--      origArgs:
--      let
--        result = f origArgs;
- 
--        # Re-call the function but with different arguments
--        overrideArgs = mirrorArgs (
--          /**
--            Change the arguments with which a certain function is called.
--
--            In some cases, you may find a list of possible attributes to pass in this function's `__functionArgs` attribute, but it will not be complete for an original function like `args@{foo, ...}: ...`, which accepts arbitrary attributes.
-+      f' =
-+        origArgs:
-+        let
-+          result = f origArgs;
- 
--            This function was provided by `lib.makeOverridable`.
--          */
--          newArgs: makeOverridable f (origArgs // (if isFunction newArgs then newArgs origArgs else newArgs))
--        );
--      in
--      if isAttrs result then
--        result
--        // {
--          override = overrideArgs;
--          overrideDerivation = fdrv: makeOverridable (mirrorArgs (args: overrideDerivation (f args) fdrv)) origArgs;
--          ${if result ? overrideAttrs then "overrideAttrs" else null} =
-+          # Re-call the function but with different arguments
-+          overrideArgs = mirrorArgs (
-             /**
--              Override the attributes that were passed to `mkDerivation` in order to generate this derivation.
-+                    Change the arguments with which a certain function is called.
- 
--              This function is provided by `lib.makeOverridable`, and indirectly by `callPackage` among others, in order to make the combination of `override` and `overrideAttrs` work.
--              Specifically, it re-adds the `override` attribute to the result of `overrideAttrs`.
-+              In some cases, you may find a list of possible attributes to pass in this function's `__functionArgs` attribute, but it will not be complete for an original function like `args@{foo, ...}: ...`, which accepts arbitrary attributes.
- 
--              The real implementation of `overrideAttrs` is provided by `stdenv.mkDerivation`.
-+              This function was provided by `lib.makeOverridable`.
-             */
--            # NOTE: part of the above documentation had to be duplicated in `mkDerivation`'s `overrideAttrs`.
--            #       design/tech debt issue: https://github.com/NixOS/nixpkgs/issues/273815
--            fdrv: makeOverridable (mirrorArgs (args: (f args).overrideAttrs fdrv)) origArgs;
--        }
--      else if isFunction result then
--        # Transform the result into a functor while propagating its arguments
--        setFunctionArgs result (functionArgs result)
--        // {
--          override = overrideArgs;
--        }
--      else
--        result
--    );
-+            newArgs: makeOverridable f (origArgs // (if isFunction newArgs then newArgs origArgs else newArgs))
-+          );
-+        in
-+        if isAttrs result then
-+          result
-+          // {
-+            override = overrideArgs;
-+            overrideDerivation =
-+              fdrv: makeOverridable (mirrorArgs (args: overrideDerivation (f args) fdrv)) origArgs;
-+            ${if result ? overrideAttrs then "overrideAttrs" else null} =
-+              /**
-+                Override the attributes that were passed to `mkDerivation` in order to generate this derivation.
-+
-+                This function is provided by `lib.makeOverridable`, and indirectly by `callPackage` among others, in order to make the combination of `override` and `overrideAttrs` work.
-+                Specifically, it re-adds the `override` attribute to the result of `overrideAttrs`.
-+
-+                The real implementation of `overrideAttrs` is provided by `stdenv.mkDerivation`.
-+              */
-+              # NOTE: part of the above documentation had to be duplicated in `mkDerivation`'s `overrideAttrs`.
-+              #       design/tech debt issue: https://github.com/NixOS/nixpkgs/issues/273815
-+              fdrv: makeOverridable (mirrorArgs (args: (f args).overrideAttrs fdrv)) origArgs;
-+          }
-+        else if isFunction result then
-+          # Transform the result into a functor while propagating its arguments
-+          setFunctionArgs result (functionArgs result)
-+          // {
-+            override = overrideArgs;
-+          }
-+        else
-+          result;
-+    in
-+    # Recover overrider and additional attributes for f
-+    # When f is a callable attribute set,
-+    # it may contain its own `f.override` and additional attributes.
-+    # This recovers those attributes and decorates the overrider.
-+    if isAttrs f then
-+      # Preserve additional attributes for f
-+      f
-+      // (mirrorArgs f')
-+      # Decorate f.override if presented
+-    flip (extendDerivation (seq drv.drvPath true)) newDrv (
++    (extendDerivation (seq drv.drvPath true)) (
+       {
+         meta = drv.meta or { };
+-        passthru = if drv ? passthru then drv.passthru else { };
++        passthru = drv.passthru or { };
+       }
+       // (drv.passthru or { })
+-      // optionalAttrs (drv ? __spliced) {
+-        __spliced = { } // (mapAttrs (_: sDrv: overrideDerivation sDrv f) drv.__spliced);
 +      // {
-+        ${if f ? override then "override" else null} = fdrv: makeOverridable (f.override fdrv);
-+      }
-+
-+    else
-+      mirrorArgs f';
++        ${if drv ? __spliced then "__spliced" else null} = mapAttrs (
++          _: sDrv: overrideDerivation sDrv f
++        ) drv.__spliced;
+       }
+-    );
++    ) (derivation (drv.drvAttrs // (f drv)));
  
    /**
-     Call the package function in the file `fn` with the required
+     `makeOverridable` takes a function from attribute set to attribute set and
