@@ -1,41 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.0.2.20260425 -> 1.0.2.20260429
-Date: Thu, 30 Apr 2026 07:37:49 +0000
-Message-ID: <514968.c4350555621@nixpkgs.nixlore.dev>
-In-Reply-To: <514968@nixpkgs.nixlore.dev>
-References: <514968@nixpkgs.nixlore.dev>
+Subject: Text::CSV_XS versions before 1.62 for Perl have a use-after-free when registered callbacks extend the Perl argument stack, which may enable type confusion or memory corruption
+Date: Thu, 30 Apr 2026 07:38:07 +0000
+Message-ID: <514986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514968#issuecomment-4350555621
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514986
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- [CVE-2026-7111](https://nvd.nist.gov/vuln/detail/CVE-2026-7111)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1290)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Description
 
-Command: `nixpkgs-review pr 514968`
-Commit: `d1c9f3d6f50bccbc997a2818aa1291e3fb62d71c`
+Text::CSV_XS versions before 1.62 for Perl have a use-after-free when registered callbacks extend the Perl argument stack, which may enable type confusion or memory corruption.
+
+The Parse, print, getline, and getline_all methods invoke registered callbacks (for example after_parse, before_print, or on_error) and cache the Perl argument stack pointer across the call. If a callback extends the argument stack enough to trigger a reallocation, the return value is written through the stale pointer into the freed buffer, and the caller reads the original $self argument as the return value instead.
+
+Calling code that expects parsed data from getline_all receives the Text::CSV_XS object in its place, leading to logic errors or crashes. Text::CSV_XS objects used without any registered callbacks are not affected.
+
+## References
+
+- https://github.com/cpan-authors/Text-CSV_XS/commit/c17f31a5f2bf36674748eb4b6e25672f0571a224.patch (`patch`)
+- https://metacpan.org/release/HMBRAND/Text-CSV_XS-1.62/changes (`release-notes`)
+- http://www.openwall.com/lists/oss-security/2026/04/29/17
+
+**8.4 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+
+Affected packages
+- `perlPackages.TextCSV_XS` (1.52@nixos-25.11, 1.52@nixos-unstable)
+- `perl5Packages.TextCSV_XS` (1.52@nixos-unstable)
+- `perl538Packages.TextCSV_XS` (1.52@nixos-25.11)
+- `perl540Packages.TextCSV_XS` (1.52@nixos-25.11)
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python313Packages.checkdmarc
-- python313Packages.checkdmarc.dist
-- python313Packages.publicsuffixlist
-- python313Packages.publicsuffixlist.dist
-- python314Packages.checkdmarc
-- python314Packages.checkdmarc.dist
-- python314Packages.publicsuffixlist
-- python314Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/514986
