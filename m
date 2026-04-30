@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] mopidy: add ffmpeg support
-Date: Thu, 30 Apr 2026 20:42:24 +0000
-Message-ID: <515175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mopidy: add ffmpeg support
+Date: Thu, 30 Apr 2026 20:42:25 +0000
+Message-ID: <515175.patch.07ce5968b9d5@nixpkgs.nixlore.dev>
+In-Reply-To: <515175@nixpkgs.nixlore.dev>
+References: <515175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515175/commits/07ce5968b9d51937a70dfa3d7b8749f7a30be5a6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #468949.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fc4b030491e02cef5a07e55101545f26af4a3ef8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515175
-base-commit: 5a9c58fc6ac2ec48bf9cf4c07de27f912b1ed1cc
+ pkgs/applications/audio/mopidy/mopidy.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/audio/mopidy/mopidy.nix b/pkgs/applications/audio/mopidy/mopidy.nix
+index b0beb5a8a516..6331317eb24f 100644
+--- a/pkgs/applications/audio/mopidy/mopidy.nix
++++ b/pkgs/applications/audio/mopidy/mopidy.nix
+@@ -34,6 +34,7 @@ pythonPackages.buildPythonApplication rec {
+       gst-plugins-good
+       gst-plugins-ugly
+       gst-plugins-rs
++      gst-libav
+     ]
+     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ pipewire ];
+ 
