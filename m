@@ -1,65 +1,74 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] lib.extendDerivation: avoid optionalAttrs merge
-Date: Thu, 30 Apr 2026 17:40:10 +0000
-Message-ID: <515116.patch.8ccea3bf6cc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] lib.makeOverridable: inline several variables
+Date: Thu, 30 Apr 2026 17:40:11 +0000
+Message-ID: <515116.patch.1e022acbf586@nixpkgs.nixlore.dev>
 In-Reply-To: <515116@nixpkgs.nixlore.dev>
 References: <515116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515116/commits/8ccea3bf6cc28d7754f2dd7d4028b96ee0c5212c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515116/commits/1e022acbf5861841e47e8fbac78fb483dc488e94
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/customisation.nix | 36 ++++++++++++++++--------------------
- 1 file changed, 16 insertions(+), 20 deletions(-)
+ lib/customisation.nix | 30 +++++++++++++++---------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
 diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 1a2815098420..d6a1eb8d9bab 100644
+index d6a1eb8d9bab..fdaf80c9b6b8 100644
 --- a/lib/customisation.nix
 +++ b/lib/customisation.nix
-@@ -414,26 +414,22 @@ rec {
- 
-       outputsList = map (outputName: {
-         name = outputName;
--        value =
--          commonAttrs
--          // {
--            inherit (drv.${outputName}) type outputName;
--            outputSpecified = true;
--            drvPath =
--              assert condition;
--              drv.${outputName}.drvPath;
--            outPath =
--              assert condition;
--              drv.${outputName}.outPath;
+@@ -159,28 +159,28 @@ rec {
+       # When f is a callable attribute set,
+       # it may contain its own `f.override` and additional attributes.
+       # This helper function recovers those attributes and decorate the overrider.
+-      recoverMetadata =
++      decorate =
++        f':
+         if isAttrs f then
+-          fDecorated:
+-          # Preserve additional attributes for f
+-          f
+-          // fDecorated
+-          # Decorate f.override if presented
+-          // lib.optionalAttrs (f ? override) {
+-            override = fdrv: makeOverridable (f.override fdrv);
 -          }
--          //
--            # TODO: give the derivation control over the outputs.
--            #       `overrideAttrs` may not be the only attribute that needs
--            #       updating when switching outputs.
--            optionalAttrs (passthru ? overrideAttrs) {
--              # TODO: also add overrideAttrs when overrideAttrs is not custom, e.g. when not splicing.
--              overrideAttrs = f: (passthru.overrideAttrs f).${outputName};
--            };
-+        value = commonAttrs // {
-+          inherit (drv.${outputName}) type outputName;
-+          outputSpecified = true;
-+          drvPath =
-+            assert condition;
-+            drv.${outputName}.drvPath;
-+          outPath =
-+            assert condition;
-+            drv.${outputName}.outPath;
-+          # TODO: give the derivation control over the outputs.
-+          #       `overrideAttrs` may not be the only attribute that needs
-+          #       updating when switching outputs.
-+          # TODO: also add overrideAttrs when overrideAttrs is not custom, e.g. when not splicing.
-+          ${if passthru ? overrideAttrs then "overrideAttrs" else null} =
-+            f: (passthru.overrideAttrs f).${outputName};
-+        };
-       }) (drv.outputs or [ "out" ]);
++          (
++            fDecorated:
++            # Preserve additional attributes for f
++            f
++            // fDecorated
++            # Decorate f.override if presented
++            // lib.optionalAttrs (f ? override) {
++              override = fdrv: makeOverridable (f.override fdrv);
++            }
++          )
++            (mirrorArgs f')
+         else
+-          id;
+-      decorate = f': recoverMetadata (mirrorArgs f');
++          mirrorArgs f';
      in
-     commonAttrs
+     decorate (
+       origArgs:
+       let
+         result = f origArgs;
+ 
+-        # Changes the original arguments with (potentially a function that returns) a set of new attributes
+-        overrideWith = newArgs: origArgs // (if isFunction newArgs then newArgs origArgs else newArgs);
+-
+         # Re-call the function but with different arguments
+         overrideArgs = mirrorArgs (
+           /**
+@@ -190,7 +190,7 @@ rec {
+ 
+             This function was provided by `lib.makeOverridable`.
+           */
+-          newArgs: makeOverridable f (overrideWith newArgs)
++          newArgs: makeOverridable f (origArgs // (if isFunction newArgs then newArgs origArgs else newArgs))
+         );
+         # Change the result of the function call by applying g to it
+         overrideResult = g: makeOverridable (mirrorArgs (args: g (f args))) origArgs;
