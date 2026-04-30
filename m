@@ -1,48 +1,32 @@
-From: "khaser" <khaser@users.noreply.github.com>
+From: "khaser" <a-horohorin@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polygon-cli: fix changelog
-Date: Thu, 30 Apr 2026 18:10:39 +0000
-Message-ID: <515120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polygon-cli: delete broken changelog
+Date: Thu, 30 Apr 2026 18:10:40 +0000
+Message-ID: <515120.patch.68c93c7862dd@nixpkgs.nixlore.dev>
+In-Reply-To: <515120@nixpkgs.nixlore.dev>
+References: <515120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515120/commits/68c93c7862ddf127cc1e516b103eda0966440079
 X-GitHub-Login: khaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken changelog link deleted. See #514132
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog for this package doesn't exist, and
+haven't exist before. So delete meta.changelog field
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515120
-base-commit: 7a226213138faace136d95c2eab1c9d1d9b0514b
+ pkgs/by-name/po/polygon-cli/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/po/polygon-cli/package.nix b/pkgs/by-name/po/polygon-cli/package.nix
+index 32ac6c642d99..101342e088cc 100644
+--- a/pkgs/by-name/po/polygon-cli/package.nix
++++ b/pkgs/by-name/po/polygon-cli/package.nix
+@@ -31,7 +31,6 @@ python3.pkgs.buildPythonPackage rec {
+     description = "Command-line tool for polygon.codeforces.com";
+     mainProgram = "polygon-cli";
+     homepage = "https://github.com/kunyavskiy/polygon-cli";
+-    changelog = "https://github.com/kunyavskiy/polygon-cli/releases/tag/${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ khaser ];
+   };
