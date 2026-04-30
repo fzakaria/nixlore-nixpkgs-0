@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: unbreak darwin build
-Date: Thu, 30 Apr 2026 14:27:26 +0000
-Message-ID: <511412.merged.1777559246@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2026 14:31:31 +0000
+Message-ID: <511412.c4353326754@nixpkgs.nixlore.dev>
 In-Reply-To: <511412@nixpkgs.nixlore.dev>
 References: <511412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511412
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511412#issuecomment-4353326754
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d72b50caac22fbd7d0a8a92487e14125254c70fb.
+Successfully created backport PR for `release-25.11`:
+- #515083
