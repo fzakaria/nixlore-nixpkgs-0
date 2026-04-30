@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update on 2026-04-30
-Date: Thu, 30 Apr 2026 22:14:34 +0000
-Message-ID: <515154.merged.1777587274@nixpkgs.nixlore.dev>
-In-Reply-To: <515154@nixpkgs.nixlore.dev>
-References: <515154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libavif: add rav1e support for AVIF encoding
+Date: Thu, 30 Apr 2026 22:15:42 +0000
+Message-ID: <515208.r4208858278@nixpkgs.nixlore.dev>
+In-Reply-To: <515208@nixpkgs.nixlore.dev>
+References: <515208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515154
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515208#pullrequestreview-4208858278
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8fef1cf383920e547d6a48a1a6d25f6ea2d04d4.
+The PR's base branch is set to `master`, but this PR causes 20502 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
