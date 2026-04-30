@@ -1,42 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librespeed-cli: 1.0.12 -> 1.0.13
-Date: Thu, 30 Apr 2026 07:58:28 +0000
-Message-ID: <514990.patch.578ea70c6a05@nixpkgs.nixlore.dev>
-In-Reply-To: <514990@nixpkgs.nixlore.dev>
-References: <514990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] perlPackages.TextCSV_XS: 1.52 -> 1.62
+Date: Thu, 30 Apr 2026 08:00:56 +0000
+Message-ID: <514787.r4203440558@nixpkgs.nixlore.dev>
+In-Reply-To: <514787@nixpkgs.nixlore.dev>
+References: <514787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514990/commits/578ea70c6a05345d63a66b083663fba2af6b50f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514787#pullrequestreview-4203440558
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librespeed-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/librespeed-cli/package.nix b/pkgs/by-name/li/librespeed-cli/package.nix
-index 051704a891fa..583745e475ac 100644
---- a/pkgs/by-name/li/librespeed-cli/package.nix
-+++ b/pkgs/by-name/li/librespeed-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "librespeed-cli";
--  version = "1.0.12";
-+  version = "1.0.13";
- 
-   src = fetchFromGitHub {
-     owner = "librespeed";
-     repo = "speedtest-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-njaQ/Be5rDCqkZJkij0nRi8aIO5uZYo8t3BjIcdKoCM=";
-+    hash = "sha256-Q6JdkXl6EaM/Uh2u2xH4Afa+aFvssZh98J7uUtJv/H0=";
-   };
- 
--  vendorHash = "sha256-dmaq9+0FjqYh2ZLg8bu8cPJZ9QClcvwid1nmsftmrf0=";
-+  vendorHash = "sha256-LXSCOAX3EwDBJ37mkS/BZCllgEai8tC7WFy6pebNAyo=";
- 
-   # Tests have additional requirements
-   doCheck = false;
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514787`
+Commit: `7ff4c00a5f03da4020106b9e30a8e4d914219ccd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 41 packages built:
+
+- biber
+- biber-for-tectonic
+- biber-for-tectonic.devdoc
+- biber-ms
+- biber-ms.devdoc
+- biber.devdoc
+- blahtexml
+- blahtexml.doc
+- bluespec
+- bluespec.doc
+- hxtools
+- parallel-full
+- parallel-full.doc
+- parallel-full.man
+- perl538Packages.DBDCSV
+- perl538Packages.DBDCSV.devdoc
+- perl538Packages.SpreadsheetCSV
+- perl538Packages.SpreadsheetCSV.devdoc
+- perl538Packages.TextCSV_XS
+- perl538Packages.TextCSV_XS.devdoc
+- perlPackages.DBDCSV (perl540Packages.DBDCSV)
+- perlPackages.DBDCSV.devdoc (perl540Packages.DBDCSV.devdoc)
+- perlPackages.SpreadsheetCSV (perl540Packages.SpreadsheetCSV)
+- perlPackages.SpreadsheetCSV.devdoc (perl540Packages.SpreadsheetCSV.devdoc)
+- perlPackages.TextCSV_XS (perl540Packages.TextCSV_XS)
+- perlPackages.TextCSV_XS.devdoc (perl540Packages.TextCSV_XS.devdoc)
+- pgbadger
+- tectonic
+- tests.texlive.allLanguages.etex
+- tests.texlive.allLanguages.latex
+- tests.texlive.allLanguages.luatex
+- tests.texlive.binaries
+- tests.texlive.hyphen-base
+- tests.texlive.shebangs
+- texliveBookPub
+- texliveBookPub.info
+- texliveBookPub.man
+- texliveFull
+- texliveFull.info
+- texliveFull.man
+- yosys-bluespec
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
