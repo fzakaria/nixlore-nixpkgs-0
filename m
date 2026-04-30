@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hk: init at 1.48.0
-Date: Wed, 29 Apr 2026 16:44:31 +0000
-Message-ID: <503171.c4345711078@nixpkgs.nixlore.dev>
-In-Reply-To: <503171@nixpkgs.nixlore.dev>
-References: <503171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openmodelica: 1.18.0 -> 1.26.3
+Date: Thu, 30 Apr 2026 18:18:56 +0000
+Message-ID: <503463.c4355079456@nixpkgs.nixlore.dev>
+In-Reply-To: <503463@nixpkgs.nixlore.dev>
+References: <503463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503171#issuecomment-4345711078
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503463#issuecomment-4355079456
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6826
+openmodelica has been dropped from nixpkgs in #513769
