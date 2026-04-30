@@ -1,40 +1,42 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/53] asccli: update GitHub owner name
-Date: Thu, 30 Apr 2026 00:12:16 +0000
-Message-ID: <514908.patch.ee69d8fc43fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/53] audion: update GitHub owner name
+Date: Thu, 30 Apr 2026 00:12:17 +0000
+Message-ID: <514908.patch.6ae56e8936d1@nixpkgs.nixlore.dev>
 In-Reply-To: <514908@nixpkgs.nixlore.dev>
 References: <514908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514908/commits/ee69d8fc43fc645e4a2cae1a993920bbcfa93013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514908/commits/6ae56e8936d1bbea82f566fdc2464b1c90eb1d39
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/as/asccli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/au/audion/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/as/asccli/package.nix b/pkgs/by-name/as/asccli/package.nix
-index b0d25cb42703..650d1ffeba88 100644
---- a/pkgs/by-name/as/asccli/package.nix
-+++ b/pkgs/by-name/as/asccli/package.nix
-@@ -11,7 +11,7 @@ buildGoModule (finalAttrs: {
-   version = "1.2.5";
+diff --git a/pkgs/by-name/au/audion/package.nix b/pkgs/by-name/au/audion/package.nix
+index 67fc4fb1436b..c0220c4fb872 100644
+--- a/pkgs/by-name/au/audion/package.nix
++++ b/pkgs/by-name/au/audion/package.nix
+@@ -9,7 +9,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   version = "0.2.3";
  
    src = fetchFromGitHub {
--    owner = "rudrankriyam";
-+    owner = "rorkai";
-     repo = "App-Store-Connect-CLI";
-     tag = "${finalAttrs.version}";
-     hash = "sha256-9zGLR+lXxR0ku758wmNlglgUYLXa9p/fsZ4p7a7/+E4=";
-@@ -56,7 +56,7 @@ buildGoModule (finalAttrs: {
+-    owner = "audiusGmbH";
++    owner = "audius";
+     repo = "audion";
+     tag = finalAttrs.version;
+     hash = "sha256-r/ZJ9c2PEl8/AhMlsQaHkVQ9uv5R/qEW66rLSJRGxQk=";
+@@ -19,8 +19,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
    meta = {
-     description = "Scriptable CLI for the App Store Connect API";
-     homepage = "https://asccli.sh";
--    changelog = "https://github.com/rudrankriyam/App-Store-Connect-CLI/releases/tag/${finalAttrs.version}";
-+    changelog = "https://github.com/rorkai/App-Store-Connect-CLI/releases/tag/${finalAttrs.version}";
+     description = "Ping the host continuously and write results to a file";
+-    homepage = "https://github.com/audiusGmbH/audion";
+-    changelog = "https://github.com/audiusGmbH/audion/releases/tag/${finalAttrs.version}";
++    homepage = "https://github.com/audius/audion";
++    changelog = "https://github.com/audius/audion/releases/tag/${finalAttrs.version}";
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       DimitarNestorov
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "audion";
