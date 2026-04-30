@@ -1,27 +1,29 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gcc-unwrapped: enable static-pie by default for static builds
-Date: Thu, 30 Apr 2026 23:25:25 +0000
-Message-ID: <515233.rc3171354990@nixpkgs.nixlore.dev>
-In-Reply-To: <515233.patch.5e6376f69bec@nixpkgs.nixlore.dev>
-References: <515233@nixpkgs.nixlore.dev> <515233.patch.5e6376f69bec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dioxus-cli: 0.7.5 -> 0.7.6
+Date: Thu, 30 Apr 2026 23:28:50 +0000
+Message-ID: <515219.c4356854236@nixpkgs.nixlore.dev>
+In-Reply-To: <515219@nixpkgs.nixlore.dev>
+References: <515219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515233#discussion_r3171354990
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515219#issuecomment-4356854236
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -256,6 +256,25 @@ let
-> [...]
->            && !isStatic;
->  
-> +        # FIXME: placeholder name and probably should compose to create hasSharedLibraries
-> +        # instead of duplicating.
-> +        # Whether the platform supports relocatable / position-independent code natively
-> +        # even if shared libraries are disabled (so true in pkgsStatic on x86_64-linux)
-> +        # Bare metal targets — arm-none-eabi, various embedded … — lack such support
-> +        canReloc =
+@CathalMullan wants to merge this PR.
 
-Need input on naming and the conceptual split here.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: CathalMullan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: CathalMullan is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
