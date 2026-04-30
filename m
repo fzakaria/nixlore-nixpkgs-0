@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 8864 -> 8983
-Date: Thu, 30 Apr 2026 15:24:07 +0000
-Message-ID: <515024.c4353772152@nixpkgs.nixlore.dev>
-In-Reply-To: <515024@nixpkgs.nixlore.dev>
-References: <515024@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop: polkit actions missing
+Date: Thu, 30 Apr 2026 15:25:16 +0000
+Message-ID: <515034.c4353783559@nixpkgs.nixlore.dev>
+In-Reply-To: <515034@nixpkgs.nixlore.dev>
+References: <515034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515024#issuecomment-4353772152
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515034#issuecomment-4353783559
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yuannan wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: yuannan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: yuannan is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Thanks!  Tested, works.  Clicking the "Set up" button now asks for my password and then leads to the "Choose a folder" screen.
