@@ -1,46 +1,46 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] kanidm_1_9: 1.9.2 -> 1.9.3, kanidm_1_8: mark insecure
-Date: Thu, 30 Apr 2026 13:38:00 +0000
-Message-ID: <515069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kanidm_1_8: mark unsupported
+Date: Thu, 30 Apr 2026 13:38:01 +0000
+Message-ID: <515069.patch.aaae007a556c@nixpkgs.nixlore.dev>
+In-Reply-To: <515069@nixpkgs.nixlore.dev>
+References: <515069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515069/commits/aaae007a556c0fa49a735865103f49673b6e8cc1
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit a28c101b834daa7bd8eb8ff2315054431320faad)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515069
-base-commit: 7fea5ede44b70af67136a82b41e39878cfb3a51b
+ pkgs/servers/kanidm/1_8.nix | 2 +-
+ pkgs/top-level/release.nix  | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/kanidm/1_8.nix b/pkgs/servers/kanidm/1_8.nix
+index d6ddaba4ba09..27af30550891 100644
+--- a/pkgs/servers/kanidm/1_8.nix
++++ b/pkgs/servers/kanidm/1_8.nix
+@@ -2,5 +2,5 @@ import ./generic.nix {
+   version = "1.8.6";
+   hash = "sha256-+NZs8HHHmWGmlNNymIlbV7E28RiaGLmvtZkCWZJQvMk=";
+   cargoHash = "sha256-NKCQRIxvWAT5saMO85noYZtm7h0OPFhWFqudvkQPYTE=";
+-  eolDate = "2026-03-16";
++  unsupported = true;
+ }
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 3293eed2fc7f..15abcc22b1f8 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -44,8 +44,8 @@
+       # so users choosing to allow don't have to rebuild them every time.
+       permittedInsecurePackages = [
+         "olm-3.2.16" # see PR #347899
+-        "kanidm_1_7-1.7.4"
+-        "kanidmWithSecretProvisioning_1_7-1.7.4"
++        "kanidm_1_8-1.8.6"
++        "kanidmWithSecretProvisioning_1_8-1.8.6"
+       ];
+     };
+ 
