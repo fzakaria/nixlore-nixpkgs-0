@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "quiode" <quiode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: unbreak darwin build
-Date: Thu, 30 Apr 2026 14:31:31 +0000
-Message-ID: <511412.c4353326754@nixpkgs.nixlore.dev>
-In-Reply-To: <511412@nixpkgs.nixlore.dev>
-References: <511412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustup-toolchain-install-master: 1.10.0 -> 1.12.0
+Date: Thu, 30 Apr 2026 15:03:47 +0000
+Message-ID: <511548.c4353601520@nixpkgs.nixlore.dev>
+In-Reply-To: <511548@nixpkgs.nixlore.dev>
+References: <511548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511412#issuecomment-4353326754
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511548#issuecomment-4353601520
+X-GitHub-Login: quiode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #515083
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511548`
+Commit: `a91813148989982e8e441a95e873cc17f28d8de8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rustup-toolchain-install-master
