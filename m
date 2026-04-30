@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmserve: init at 0.0.8
-Date: Thu, 30 Apr 2026 11:24:21 +0000
-Message-ID: <515018.c4352034299@nixpkgs.nixlore.dev>
-In-Reply-To: <515018@nixpkgs.nixlore.dev>
-References: <515018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kernel updates for 2026-04-30
+Date: Thu, 30 Apr 2026 11:25:23 +0000
+Message-ID: <515023.merged.1777548323@nixpkgs.nixlore.dev>
+In-Reply-To: <515023@nixpkgs.nixlore.dev>
+References: <515023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515018#issuecomment-4352034299
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515023
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking a look, @dwt. Adding `__darwinAllowLocalNetworking = true;` did indeed help, much appreciated 🙏
+Merged into staging-nixos as c3b46a8b916c8fa4274118d5437ba04b2422c724.
