@@ -1,54 +1,224 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kilo: init at 7.3.40; kilocode-cli: drop package
-Date: Thu, 30 Apr 2026 19:42:54 +0000
-Message-ID: <515146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kilo: init at 7.3.40
+Date: Thu, 30 Apr 2026 19:42:55 +0000
+Message-ID: <515146.patch.cbbbe5d41a75@nixpkgs.nixlore.dev>
+In-Reply-To: <515146@nixpkgs.nixlore.dev>
+References: <515146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515146/commits/cbbbe5d41a75c74de6717e596904a63a1029eaed
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wanted to test this out and had errors at runtime trying to get it setup..  noticed the version really out of date so updating.
-
-Upstream migrated to a Bun workspace build under packages/opencode. Replace the old kilocode-legacy pnpm/npm build with a source build that vendors Bun dependencies through a fixed-output node_modules derivation.
-
-Keep the kilocode command as a compatibility symlink to the new kilo binary, install generated schemas and completions, and patch upstream's release-time interpreter rewrite so Nix controls ELF fixups.
-
-Basically just mirrored the `opencode` module approach.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515146
-base-commit: 37ac6c5e39f2042ffef1a9b496d33cb15b4efd98
+ pkgs/by-name/ki/kilo/package.nix | 199 +++++++++++++++++++++++++++++++
+ 1 file changed, 199 insertions(+)
+ create mode 100644 pkgs/by-name/ki/kilo/package.nix
+
+diff --git a/pkgs/by-name/ki/kilo/package.nix b/pkgs/by-name/ki/kilo/package.nix
+new file mode 100644
+index 000000000000..fee4ee41eed6
+--- /dev/null
++++ b/pkgs/by-name/ki/kilo/package.nix
+@@ -0,0 +1,199 @@
++{
++  lib,
++  stdenvNoCC,
++  bun,
++  fetchFromGitHub,
++  installShellFiles,
++  makeBinaryWrapper,
++  models-dev,
++  nix-update-script,
++  ripgrep,
++  sysctl,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "kilo";
++  version = "7.3.40";
++
++  src = fetchFromGitHub {
++    owner = "Kilo-Org";
++    repo = "kilocode";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Jw2C8C7dFPwOGp8tg6ewcRXdVsJEDDFSe+xuF86Xwfc=";
++  };
++
++  node_modules = stdenvNoCC.mkDerivation {
++    pname = "${finalAttrs.pname}-node_modules";
++    inherit (finalAttrs) version src;
++
++    impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
++      "GIT_PROXY_COMMAND"
++      "SOCKS_SERVER"
++    ];
++
++    nativeBuildInputs = [
++      bun
++      writableTmpDirAsHomeHook
++    ];
++
++    dontConfigure = true;
++
++    buildPhase = ''
++      runHook preBuild
++
++      export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
++      bun install \
++        --cpu="*" \
++        --frozen-lockfile \
++        --ignore-scripts \
++        --no-progress \
++        --os="*"
++
++      bun --bun ./nix/scripts/canonicalize-node-modules.ts
++      bun --bun ./nix/scripts/normalize-bun-binaries.ts
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out
++      find . -type d -name node_modules -exec cp -R --parents {} $out \;
++
++      runHook postInstall
++    '';
++
++    dontFixup = true;
++
++    outputHash = "sha256-Defmk7fN49UQtBpmWIFGnUiPlBpJtLp+8QaFFQCAY8k=";
++    outputHashAlgo = "sha256";
++    outputHashMode = "recursive";
++  };
++
++  nativeBuildInputs = [
++    bun
++    installShellFiles
++    makeBinaryWrapper
++    models-dev
++    writableTmpDirAsHomeHook
++  ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  postPatch = ''
++    # NOTE: Relax Bun version check to be a warning instead of an error.
++    substituteInPlace packages/script/src/index.ts \
++      --replace-fail 'throw new Error(`This script requires bun@''${expectedBunVersionRange}' \
++                     'console.warn(`Warning: This script requires bun@''${expectedBunVersionRange}'
++    substituteInPlace packages/opencode/script/build.ts \
++      --replace-fail 'await $`patchelf --set-interpreter ''${interpreter} dist/''${name}/bin/kilo`' \
++                     'await $`true`'
++  '';
++
++  configurePhase = ''
++    runHook preConfigure
++
++    cp -R ${finalAttrs.node_modules}/. .
++    patchShebangs node_modules
++    patchShebangs packages/*/node_modules
++
++    runHook postConfigure
++  '';
++
++  env.KILO_CHANNEL = "latest";
++  env.KILO_VERSION = finalAttrs.version;
++  env.MODELS_DEV_API_JSON = "${models-dev}/dist/_api.json";
++
++  buildPhase = ''
++    runHook preBuild
++
++    cd ./packages/opencode
++    bun --bun ./script/build.ts --single --skip-install --skip-embed-web-ui
++    bun --bun ./script/schema.ts config.json tui.json
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 dist/@kilocode/cli-*/bin/kilo $out/bin/kilo
++
++    wrapProgram $out/bin/kilo \
++      --prefix PATH : ${
++        lib.makeBinPath (
++          [
++            ripgrep
++          ]
++          ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
++            sysctl
++          ]
++        )
++      }
++
++    install -Dm644 config.json $out/share/kilocode/config.json
++    install -Dm644 tui.json $out/share/kilocode/tui.json
++
++    runHook postInstall
++  '';
++
++  postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
++    installShellCompletion --cmd kilo \
++      --bash <($out/bin/kilo completion) \
++      --zsh <(SHELL=/bin/zsh $out/bin/kilo completion)
++  '';
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++    writableTmpDirAsHomeHook
++  ];
++  doInstallCheck = true;
++  versionCheckKeepEnvironment = [
++    "HOME"
++    "KILO_CHANNEL"
++    "KILO_VERSION"
++    "MODELS_DEV_API_JSON"
++  ];
++  versionCheckProgram = "${placeholder "out"}/bin/kilo";
++  versionCheckProgramArg = "--version";
++
++  passthru = {
++    jsonschema = {
++      config = "${placeholder "out"}/share/kilocode/config.json";
++      tui = "${placeholder "out"}/share/kilocode/tui.json";
++    };
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "node_modules"
++      ];
++    };
++  };
++
++  meta = {
++    description = "Terminal User Interface for Kilo Code";
++    homepage = "https://github.com/Kilo-Org/kilocode";
++    changelog = "https://github.com/Kilo-Org/kilocode/releases/tag/v${finalAttrs.version}";
++    downloadPage = "https://www.npmjs.com/package/@kilocode/cli";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      xiaoxiangmoe
++    ];
++    sourceProvenance = with lib.sourceTypes; [ fromSource ];
++    mainProgram = "kilo";
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++      "aarch64-darwin"
++      "x86_64-darwin"
++    ];
++    badPlatforms = [
++      # Broken due to Bun requiring AVX when run via Rosetta 2 on Apple Silicon.
++      "x86_64-darwin"
++    ];
++  };
++})
