@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/release-haskell.nix: don't test microhs on musl, add hugs
-Date: Thu, 30 Apr 2026 10:15:23 +0000
-Message-ID: <509877.merged.1777544123@nixpkgs.nixlore.dev>
-In-Reply-To: <509877@nixpkgs.nixlore.dev>
-References: <509877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libexif: 0.6.25 -> 0.6.26
+Date: Thu, 30 Apr 2026 18:41:32 +0000
+Message-ID: <509951.c4355279664@nixpkgs.nixlore.dev>
+In-Reply-To: <509951@nixpkgs.nixlore.dev>
+References: <509951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509877
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509951#issuecomment-4355279664
+X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 85b08af5cad1e18f8df50fa3db09d1ee61deb556.
+Manual backport handled at: https://github.com/NixOS/nixpkgs/pull/515126
