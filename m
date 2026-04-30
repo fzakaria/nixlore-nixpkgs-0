@@ -1,52 +1,55 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] claude-agent-acp: 0.21.0 -> 0.32.0
-Date: Thu, 30 Apr 2026 19:37:48 +0000
-Message-ID: <515145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] claude-agent-acp: 0.21.0 -> 0.32.0
+Date: Thu, 30 Apr 2026 19:37:49 +0000
+Message-ID: <515145.patch.318577fa5892@nixpkgs.nixlore.dev>
+In-Reply-To: <515145@nixpkgs.nixlore.dev>
+References: <515145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515145/commits/318577fa5892d07f5f0ffab90ce102bcd772b97f
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package is really out of date so I have bumped it and added myself as a maintainer. New updates also introduced a new env var with which we can specify the claude code executable.
-
-Changelog: https://github.com/agentclientprotocol/claude-agent-acp/blob/main/CHANGELOG.md
-Supersedes: #505482
-Resolves: #510435
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515145
-base-commit: 69d8e88280db104808e0e51966e6fdad20f0b79f
+ pkgs/by-name/cl/claude-agent-acp/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cl/claude-agent-acp/package.nix b/pkgs/by-name/cl/claude-agent-acp/package.nix
+index d8633b21a70a..b65a3cfdde26 100644
+--- a/pkgs/by-name/cl/claude-agent-acp/package.nix
++++ b/pkgs/by-name/cl/claude-agent-acp/package.nix
+@@ -2,20 +2,29 @@
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
++  makeWrapper,
++  claude-code,
+ }:
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "claude-agent-acp";
+-  version = "0.21.0";
++  version = "0.32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zed-industries";
+     repo = "claude-agent-acp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6c6bHuso3diW5ZfHiM2xcxGDTNG0LIL0TZd0MFVpW/E=";
++    hash = "sha256-egYGwkN8iexw42EIhUgKb+QuAKfH4lKts0lftzfHAiY=";
+   };
+ 
+-  npmDepsHash = "sha256-UtiIcjgNCYMFrRpO5AlUbOyutJ3ipwIbcpMi2BqawEk=";
++  npmDepsHash = "sha256-sUB/S3EycM3FGibAaZMA1T7tCyDu2XfkSg86qcABmYk=";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    wrapProgram $out/bin/claude-agent-acp \
++      --prefix CLAUDE_CODE_EXECUTABLE ${lib.getExe claude-code}
++  '';
+ 
+   meta = {
+     description = "ACP-compatible coding agent powered by the Claude Agent SDK";
