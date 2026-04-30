@@ -1,27 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Thu, 30 Apr 2026 01:24:39 +0000
-Message-ID: <514587.rc3165148703@nixpkgs.nixlore.dev>
-In-Reply-To: <514587.rc3164402897@nixpkgs.nixlore.dev>
-References: <514587@nixpkgs.nixlore.dev> <514587.rc3164402897@nixpkgs.nixlore.dev>
+Subject: Re: nixos/blueman: blueman-applet systemd unit fails with bad-setting
+Date: Thu, 30 Apr 2026 01:56:33 +0000
+Message-ID: <514705.c4349131899@nixpkgs.nixlore.dev>
+In-Reply-To: <514705@nixpkgs.nixlore.dev>
+References: <514705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3165148703
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514705#issuecomment-4349131899
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
-> [...]
-> +Every contribution to Nixpkgs and related development venues, including code, documentation, and communication on GitHub and Matrix, must have a **responsible person in the loop** who is accountable for that contribution and reviews it before submission, and must **transparently disclose** any non‐trivial use of automation to produce it, including but not limited to LLM‐based AI tools.
-> +
-> +The following sections give more detail.
-> +
-> +## Scope
-> +
-> +Any use of automated tools to generate non‐trivial amounts of output as part of a contribution, in whole or in part, verbatim or edited, is covered by this policy, except as listed in the Exemptions section.
-> +Both LLM‐based AI tools and hand‐written automation are covered.
+https://github.com/blueman-project/blueman/blob/main/data/configs/blueman-applet.service.in looks like the default service ships without a target. This has been the case for years. 
 
-rafamadriz/friendly-snippets also hasn't been updated in 2 years: https://github.com/rafamadriz/friendly-snippets/blob/6cd7280adead7f586db6fccbd15d2cac7e2188b9/snippets/nix.json
+Nixos using overrides to do the service definition here is what allows the duplication of `Execstart`s causing the issue. Home-manager normally avoids this problem by defining it's own `.service` file. When nixos _also_ defines the service `systemd` loads the service file from home-manager in `~/.config/systemd/user` while applying the overrides from nixos is `/etc/systemd/user/`.
+
+The additional `.service` definitions included when using `systemd.pacakges` are necessary to allow the applet to fully function. (for example: with just an applet service definition the enable/disable toggle in the applet will not function) 
+
+To fix this issue:
+- a target definition is necessary
+- removing the extra `execstart` from the nixos service definition is necessary
+- `systemd.packages` needs to stay (both nixos and home-manager depend on the _other_ service definitions shipped for the applet to properly function) 
+
+To work around the issue:
+- `services.blueman.withApplet = false` will still install the service and allowing it to be manually enabled/disabled using `systemctl`. The home-manager option `services.blueman-applet.enable` will start the applet but requires `withApplet = false`.
