@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "k3s: fix build reproducibility"
-Date: Thu, 30 Apr 2026 17:21:43 +0000
-Message-ID: <515075.merged.1777569703@nixpkgs.nixlore.dev>
-In-Reply-To: <515075@nixpkgs.nixlore.dev>
-References: <515075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonschema-cli: 0.46.2 -> 0.46.3
+Date: Thu, 30 Apr 2026 17:24:25 +0000
+Message-ID: <515099.merged.1777569865@nixpkgs.nixlore.dev>
+In-Reply-To: <515099@nixpkgs.nixlore.dev>
+References: <515099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515075
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515099
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2699bbf550ee8ff86a193f856f1002587703ed0d.
+Merged into master as 9219070b54e07d0ca242cdfcf4f3c09098e2770d.
