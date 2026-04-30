@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Thu, 30 Apr 2026 00:02:23 +0000
-Message-ID: <514587.rc3164885411@nixpkgs.nixlore.dev>
-In-Reply-To: <514587.rc3163968284@nixpkgs.nixlore.dev>
-References: <514587@nixpkgs.nixlore.dev> <514587.rc3163968284@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2026 00:04:07 +0000
+Message-ID: <514587.rc3164890574@nixpkgs.nixlore.dev>
+In-Reply-To: <514587.rc3164402897@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev> <514587.rc3164402897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3164885411
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3164890574
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
 > @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
 > [...]
-> +Any adequate form of disclosure is permitted for other kinds of tooling and contribution.
-> +Pull request summaries must be disclosed separately to commits.
+> +Every contribution to Nixpkgs and related development venues, including code, documentation, and communication on GitHub and Matrix, must have a **responsible person in the loop** who is accountable for that contribution and reviews it before submission, and must **transparently disclose** any non‐trivial use of automation to produce it, including but not limited to LLM‐based AI tools.
 > +
-> +## Exemptions
+> +The following sections give more detail.
 > +
-> +The following situations are fully or partially exempt:
+> +## Scope
 > +
-> +* Use of standard deterministic editor/IDE/formatter/text transformation tooling to produce changes that the author manually reviews and understands is exempt, including inline “auto‐completion” (even if LLM‐based) of short, rote snippets of text that do not contribute anything beyond boilerplate the author would have written anyway.
+> +Any use of automated tools to generate non‐trivial amounts of output as part of a contribution, in whole or in part, verbatim or edited, is covered by this policy, except as listed in the Exemptions section.
+> +Both LLM‐based AI tools and hand‐written automation are covered.
 
-LLMs _are_ autocomplete - that's literally what they are designed to do. Making an exception for autocompletion is effectively exempting all LLM output.
+> TBH, disclosing use of nix-init is IMO beneficial to the reviewer.
+
+Agreed too. And that could be automated for the `--commit` flag, where adding a `Assisted-by: nix-init` would make sense
+
+> I think nix init is still configured to use some anachronisms like rev and sha256 (at least last time I used it)
+
+that is fixed now
