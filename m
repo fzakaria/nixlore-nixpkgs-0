@@ -1,26 +1,29 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: properly capture kodi.packages to allow for kodi.packages overrides
-Date: Thu, 30 Apr 2026 09:06:59 +0000
-Message-ID: <514362.r4203775950@nixpkgs.nixlore.dev>
-In-Reply-To: <514362@nixpkgs.nixlore.dev>
-References: <514362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wastebin: 3.5.0 -> 3.6.1
+Date: Thu, 30 Apr 2026 09:33:09 +0000
+Message-ID: <514387.c4351313438@nixpkgs.nixlore.dev>
+In-Reply-To: <514387@nixpkgs.nixlore.dev>
+References: <514387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514362#pullrequestreview-4203775950
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514387#issuecomment-4351313438
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current commit message is a bit verbose, please use something succinct and descriptive, e.g.,:
+@matthiasbeyer wants to merge this PR.
 
-```
-kodi: use passthru packages in withPackages
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
 
-The wrapper previously constructed its own kodiPackages set instead of using
-the package set exposed through kodi.passthru.packages.
-
-As a result, overriding kodi.packages did not affect kodi.withPackages. This 
-change package overrides such that they are observed by both addon 
-selection and wrapper path construction.
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
