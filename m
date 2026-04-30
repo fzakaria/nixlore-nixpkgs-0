@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.89.143 -> 1.89.145
-Date: Thu, 30 Apr 2026 08:25:42 +0000
-Message-ID: <514913.merged.1777537542@nixpkgs.nixlore.dev>
-In-Reply-To: <514913@nixpkgs.nixlore.dev>
-References: <514913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] brave: 1.89.143 -> 1.89.145
+Date: Thu, 30 Apr 2026 08:26:26 +0000
+Message-ID: <515002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514913
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515002
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03f919cca70c038cfd5f468ed16c0f52bf2bc016.
+Bot-based backport to `release-25.11`, triggered by a label in #514913.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515002
+base-commit: aa28dd4a85483ebb47ff2c201e86bc054167ca0a
