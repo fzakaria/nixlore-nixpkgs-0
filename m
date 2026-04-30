@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Set mmap ASLR entropy dynamically
-Date: Thu, 30 Apr 2026 23:19:47 +0000
-Message-ID: <513771.c4356819800@nixpkgs.nixlore.dev>
-In-Reply-To: <513771@nixpkgs.nixlore.dev>
-References: <513771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.soundcloud-v2: 1.6.2 -> 1.7.0
+Date: Thu, 30 Apr 2026 23:26:48 +0000
+Message-ID: <513666.merged.1777591608@nixpkgs.nixlore.dev>
+In-Reply-To: <513666@nixpkgs.nixlore.dev>
+References: <513666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513771#issuecomment-4356819800
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513666
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Um, this change is now breaking the build on LoongArch in [our downstream fork](https://github.com/loongson-community/nixpkgs/tree/loong-master) (`HAVE_ARCH_MMAP_RND_COMPAT_BITS` is not set). What would be the best way to fix this?
+Merged into master as b191e3fc372b6fb51aa8f83d8c386a15c1d16c62.
