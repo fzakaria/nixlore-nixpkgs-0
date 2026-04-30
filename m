@@ -1,39 +1,90 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Go08er" <Go08er@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edhm-ui: 3.0.63 -> 3.0.64
-Date: Thu, 30 Apr 2026 02:11:39 +0000
-Message-ID: <514925.patch.04a3e024b5ae@nixpkgs.nixlore.dev>
-In-Reply-To: <514925@nixpkgs.nixlore.dev>
-References: <514925@nixpkgs.nixlore.dev>
+Subject: wivrn: consider splitting NVENC support from full cudatoolkit/cudaSupport
+Date: Thu, 30 Apr 2026 02:11:48 +0000
+Message-ID: <514926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514925/commits/04a3e024b5ae61691c0d08fa5b11f2a722fe1cc2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514926
+X-GitHub-Login: Go08er
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 86149d185eeac7608638de9cb51fca9cd81f8fb4)
----
- pkgs/by-name/ed/edhm-ui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Package: wivrn
+Area: CUDA / NVIDIA / NVENC
+Type: packaging improvement
 
-diff --git a/pkgs/by-name/ed/edhm-ui/package.nix b/pkgs/by-name/ed/edhm-ui/package.nix
-index 090fb0406867..58105a8ee483 100644
---- a/pkgs/by-name/ed/edhm-ui/package.nix
-+++ b/pkgs/by-name/ed/edhm-ui/package.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "edhm-ui";
--  version = "3.0.63";
-+  version = "3.0.64";
- 
-   strictDeps = true;
- 
-   src = fetchzip {
-     url = "https://github.com/BlueMystical/EDHM_UI/releases/download/v${finalAttrs.version}/edhm-ui-v3-linux-x64.zip";
--    hash = "sha256-f+nVupCywLlZYLKB8O1tGJKOKq3zT8PQM5mjLcp2MOY=";
-+    hash = "sha256-kBCaQKGO8ySpquEWh91GyqHfHCem5q1gyVdYuWdaMB8=";
-   };
- 
-   nativeBuildInputs = [
+## Summary
+
+`wivrn` currently ties NVENC support to full `cudaSupport`, which also pulls in `cudaPackages.cudatoolkit`.
+
+Would it make sense to split NVENC support from the full CUDA toolkit dependency? This would let users enable WiVRn's NVENC encoder without forcing the whole CUDA toolkit closure.
+
+## Current behavior
+
+In `pkgs/by-name/wi/wivrn/package.nix`, `cudaSupport` currently controls:
+
+- `autoAddDriverRunpath`
+- `WIVRN_USE_NVENC`
+- `cudaPackages.cudatoolkit`
+- `CUDA_TOOLKIT_ROOT_DIR`
+
+That is understandable, but on unstable it can be painful: `pkgs.pkgsCuda.wivrn` evaluates for me, but due to cache misses a dry-run wants to build much of the CUDA 12.9 chain locally, including `cuda_nvcc`, `cuda_cudart`, `libcublas`, `libcusolver`, and `libnpp`.
+
+## Proof of concept
+
+I have been testing this local override:
+
+```nix
+let
+  wivrnNvencNoCuda =
+    (pkgs.wivrn.override { cudaSupport = false; }).overrideAttrs (old: {
+      nativeBuildInputs =
+        (old.nativeBuildInputs or [ ])
+        ++ [ pkgs.autoAddDriverRunpath ];
+
+      cmakeFlags = map (
+        flag:
+        if lib.hasPrefix "-DWIVRN_USE_NVENC:BOOL=" flag then
+          "-DWIVRN_USE_NVENC:BOOL=TRUE"
+        else
+          flag
+      ) old.cmakeFlags;
+    });
+in
+{
+  services.wivrn.package = wivrnNvencNoCuda;
+}
+```
+
+This is not meant as a final patch. The `cmakeFlags` rewrite is only a local proof of concept.
+
+The useful observation is that WiVRn's NVENC path appears to build without full `cudatoolkit`, while still relying on NVIDIA driver/NVENC/CUDA runtime libraries dynamically at runtime. It seems to get the needed build-time pieces from existing dependencies, then use `autoAddDriverRunpath` for runtime driver library discovery.
+
+## Possible direction
+
+Would maintainers be open to separating "enable NVENC" from "depend on the full CUDA toolkit", while preserving current defaults?
+
+One possible shape would be to keep `cudaSupport` as the high-level compatibility option, but add more specific package options:
+
+- `nvencSupport`: controls whether WiVRn builds the NVENC encoder
+- `cudaToolkitSupport`: controls whether the package depends on `cudaPackages.cudatoolkit`
+
+That would allow these cases:
+
+| Configuration | Result |
+| --- | --- |
+| `cudaSupport = false` | current non-CUDA behavior: no NVENC and no CUDA toolkit |
+| `cudaSupport = true` | current CUDA behavior: NVENC plus `cudaPackages.cudatoolkit` |
+| `nvencSupport = true; cudaToolkitSupport = false` | enable NVENC without pulling the full CUDA toolkit |
+
+## Caveat and next steps
+
+I may be misunderstanding whether WiVRn's NVENC path has a hard build-time dependency on the CUDA toolkit in all supported configurations. If the toolkit is intentionally required for correctness, this can be closed.
+
+I'm submitting this as a friendly feature request and proof of concept rather than a prelude to a PR. I am happy to test a cleaner package-level option if maintainers think this direction is reasonable and want to implement it.
+
+cc maintainers listed in `pkgs/by-name/wi/wivrn/package.nix`: @ImSapphire @PassiveLemon
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/514926
