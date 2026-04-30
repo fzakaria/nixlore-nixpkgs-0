@@ -1,33 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.drblury.protobuf-vsc: 1.6.0 -> 1.6.6
-Date: Thu, 30 Apr 2026 08:45:58 +0000
-Message-ID: <515007.patch.d8694b70cf07@nixpkgs.nixlore.dev>
-In-Reply-To: <515007@nixpkgs.nixlore.dev>
-References: <515007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
+Date: Thu, 30 Apr 2026 08:49:07 +0000
+Message-ID: <514826.c4351022071@nixpkgs.nixlore.dev>
+In-Reply-To: <514826@nixpkgs.nixlore.dev>
+References: <514826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515007/commits/d8694b70cf07d5887471f31118e26f89b3eb4e79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#issuecomment-4351022071
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 77c2a72d985e..81ee2d91a247 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1457,8 +1457,8 @@ let
-         mktplcRef = {
-           name = "protobuf-vsc";
-           publisher = "DrBlury";
--          version = "1.6.0";
--          hash = "sha256-HvTJSFRKO0K7Ud9381viPrXp3TInB1FT97qZArosAjY=";
-+          version = "1.6.6";
-+          hash = "sha256-uMyxdLptaLZBlLEugvYQgJTZCtysmnZix9faXsQfHGk=";
-         };
-         meta = {
-           description = "Comprehensive Protocol Buffers support with syntax highlighting, IntelliSense, diagnostics and formatting";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 514826`
+Commit: [`2da3cef5309307193da53a293c0901062ceded72`](https://github.com/NixOS/nixpkgs/commit/2da3cef5309307193da53a293c0901062ceded72) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2da3cef5309307193da53a293c0901062ceded72..pull/514826/head))
+Merge: [`2691e9a00077393e54a4ef64f35afb6d6a7976ed`](https://github.com/NixOS/nixpkgs/commit/2691e9a00077393e54a4ef64f35afb6d6a7976ed)
+
+Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/25156063984
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yb
