@@ -1,24 +1,17 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: opt out of telemetry collection by default
-Date: Thu, 30 Apr 2026 17:43:44 +0000
-Message-ID: <515047.rc3169792196@nixpkgs.nixlore.dev>
-In-Reply-To: <515047.rc3169686987@nixpkgs.nixlore.dev>
-References: <515047@nixpkgs.nixlore.dev> <515047.rc3169686987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tshark: 4.6.4 -> 4.6.5
+Date: Thu, 30 Apr 2026 17:56:35 +0000
+Message-ID: <514930.r4207380252@nixpkgs.nixlore.dev>
+In-Reply-To: <514930@nixpkgs.nixlore.dev>
+References: <514930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515047#discussion_r3169792196
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514930#pullrequestreview-4207380252
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
-> @@ -35,6 +39,10 @@ buildGoModule (finalAttrs: {
->      runHook preInstall
->      install -Dm755 bin/gh -t $out/bin
->    ''
-> +  + lib.optionalString (!enableTelemetry) ''
-> +    wrapProgram $out/bin/gh \
-> +      --set GH_TELEMETRY false
+Approved.
 
-I don't understand how using `--set-default` changes things with regards to rebuilding the package. Can you elaborate?
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
