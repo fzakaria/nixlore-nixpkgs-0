@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-hass-agent: 14.10.3 -> 14.11.0
-Date: Thu, 30 Apr 2026 01:08:49 +0000
-Message-ID: <514900.c4348769699@nixpkgs.nixlore.dev>
-In-Reply-To: <514900@nixpkgs.nixlore.dev>
-References: <514900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] various: fix `meta.changelog` in orphaned packages, batch 1
+Date: Thu, 30 Apr 2026 01:14:16 +0000
+Message-ID: <514815.c4348806339@nixpkgs.nixlore.dev>
+In-Reply-To: <514815@nixpkgs.nixlore.dev>
+References: <514815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514900#issuecomment-4348769699
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514815#issuecomment-4348806339
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ethancedwards8 is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+oh, thx for noticing
