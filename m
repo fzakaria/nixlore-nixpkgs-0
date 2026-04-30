@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] healthchecks: 4.1.1 -> 4.3
-Date: Thu, 30 Apr 2026 07:50:10 +0000
-Message-ID: <514988.patch.08a7fb809dd4@nixpkgs.nixlore.dev>
-In-Reply-To: <514988@nixpkgs.nixlore.dev>
-References: <514988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freerouting: 2.1.0 -> 2.2.1
+Date: Thu, 30 Apr 2026 07:52:08 +0000
+Message-ID: <514956.c4350639807@nixpkgs.nixlore.dev>
+In-Reply-To: <514956@nixpkgs.nixlore.dev>
+References: <514956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514988/commits/08a7fb809dd4c98877d88112d02fc11104797ba3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514956#issuecomment-4350639807
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/healthchecks/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/he/healthchecks/package.nix b/pkgs/by-name/he/healthchecks/package.nix
-index 796a8d9fc815..8cf1797fc2ff 100644
---- a/pkgs/by-name/he/healthchecks/package.nix
-+++ b/pkgs/by-name/he/healthchecks/package.nix
-@@ -15,14 +15,14 @@ let
- in
- py.pkgs.buildPythonApplication rec {
-   pname = "healthchecks";
--  version = "4.1.1";
-+  version = "4.3";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "healthchecks";
-     repo = "healthchecks";
-     tag = "v${version}";
--    sha256 = "sha256-5+D2EjBuqadtAK10y7GManeFRwSk46Ovip9vT9cJW9E=";
-+    sha256 = "sha256-8S7hIUFSr88jNEwGM4mSQAv+EdH/ynT9MvATabmtp5s=";
-   };
- 
-   propagatedBuildInputs = with py.pkgs; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514956`
+Commit: `a082ced3f15015908e1b117079c316e5df0508a1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freerouting
