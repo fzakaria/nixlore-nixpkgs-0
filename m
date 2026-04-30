@@ -1,86 +1,95 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.httpx-retries: init at 0.5.0
-Date: Thu, 30 Apr 2026 07:22:43 +0000
-Message-ID: <514984.patch.faf8b6119f99@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.iaqualink: 0.6.0 -> 0.7.0
+Date: Thu, 30 Apr 2026 07:22:44 +0000
+Message-ID: <514984.patch.575a009d5440@nixpkgs.nixlore.dev>
 In-Reply-To: <514984@nixpkgs.nixlore.dev>
 References: <514984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514984/commits/faf8b6119f99aad757f0fe66afd44ff4fe53ef8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514984/commits/575a009d5440c2a8a4fe5a8093d3e7191144f283
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Retry layer for HTTPX
-https://github.com/will-ockmore/httpx-retries
+Changelog: https://github.com/flz/iaqualink-py/releases/tag/v0.7.0
 ---
- .../python-modules/httpx-retries/default.nix  | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/httpx-retries/default.nix
+ .../python-modules/iaqualink/default.nix      | 35 +++++++++++++------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/httpx-retries/default.nix b/pkgs/development/python-modules/httpx-retries/default.nix
-new file mode 100644
-index 000000000000..f56331bae012
---- /dev/null
-+++ b/pkgs/development/python-modules/httpx-retries/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatch-fancy-pypi-readme,
-+  hatchling,
-+  httpx,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+}:
-+
+diff --git a/pkgs/development/python-modules/iaqualink/default.nix b/pkgs/development/python-modules/iaqualink/default.nix
+index 259bdfcb097e..4a387e15993f 100644
+--- a/pkgs/development/python-modules/iaqualink/default.nix
++++ b/pkgs/development/python-modules/iaqualink/default.nix
+@@ -4,25 +4,25 @@
+   fetchFromGitHub,
+   hatch-vcs,
+   hatchling,
++  httpx-retries,
+   httpx,
+   pytest-cov-stub,
+   pytestCheckHook,
+-  pythonOlder,
++  pyyaml,
+   respx,
++  typer,
+ }:
+ 
+-buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-+  pname = "httpx-retries";
-+  version = "0.5.0";
-+  pyproject = true;
+   pname = "iaqualink";
+-  version = "0.6.0";
++  version = "0.7.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.12";
+-
+   src = fetchFromGitHub {
+     owner = "flz";
+     repo = "iaqualink-py";
+-    tag = "v${version}";
+-    hash = "sha256-s/ZhcbTaCvn7ei1O4+P4fKPojitl+4gsatc9PZx+W2g=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Bn4dcfTRkY+qc/c39ip+vZvlbqll7qZOl7phMgw9EjY=";
+   };
+ 
+   build-system = [
+@@ -30,21 +30,34 @@ buildPythonPackage rec {
+     hatchling
+   ];
+ 
+-  dependencies = [ httpx ] ++ httpx.optional-dependencies.http2;
++  dependencies = [
++    httpx
++    httpx-retries
++  ]
++  ++ httpx.optional-dependencies.http2;
 +
-+  src = fetchFromGitHub {
-+    owner = "will-ockmore";
-+    repo = "httpx-retries";
-+    tag = finalAttrs.version;
-+    hash = "sha256-LElTcIWNsb2AVbk3dXcCnXeB8JhyM7Y64nTZGZWlVm8=";
++  optional-dependencies = {
++    cli = [
++      pyyaml
++      typer
++    ];
 +  };
-+
-+  build-system = [
-+    hatch-fancy-pypi-readme
-+    hatchling
-+  ];
-+
-+  dependencies = [ httpx ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "httpx_retries" ];
-+
-+  meta = {
-+    description = "Retry layer for HTTPX";
-+    homepage = "https://github.com/will-ockmore/httpx-retries";
-+    changelog = "https://github.com/will-ockmore/httpx-retries/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
+ 
+   nativeCheckInputs = [
+     pytest-cov-stub
+     pytestCheckHook
+     respx
+-  ];
++    typer
++  ]
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+ 
+   pythonImportsCheck = [ "iaqualink" ];
+ 
+   meta = {
+     description = "Python library for Jandy iAqualink";
+     homepage = "https://github.com/flz/iaqualink-py";
+-    changelog = "https://github.com/flz/iaqualink-py/releases/tag/${src.tag}";
++    changelog = "https://github.com/flz/iaqualink-py/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 770ef1bcca24..e53172f96fbd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7252,6 +7252,8 @@ self: super: with self; {
- 
-   httpx-oauth = callPackage ../development/python-modules/httpx-oauth { };
- 
-+  httpx-retries = callPackage ../development/python-modules/httpx-retries { };
-+
-   httpx-socks = callPackage ../development/python-modules/httpx-socks { };
- 
-   httpx-sse = callPackage ../development/python-modules/httpx-sse { };
