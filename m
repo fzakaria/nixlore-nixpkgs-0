@@ -1,48 +1,35 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] winbox4: remove Scrumplex from maintainers
-Date: Thu, 30 Apr 2026 20:59:38 +0000
-Message-ID: <515183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] winbox4: remove Scrumplex from maintainers
+Date: Thu, 30 Apr 2026 20:59:39 +0000
+Message-ID: <515183.patch.00aaa0149539@nixpkgs.nixlore.dev>
+In-Reply-To: <515183@nixpkgs.nixlore.dev>
+References: <515183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515183/commits/00aaa0149539660b66a65d57804efb4ffad03452
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was happy to get this working on NixOS, but as I don't actually own any MikroTik hardware myself, I don't think it's a good idea to maintain this.
+I was happy to get this working on NixOS, but as I don't actually own
+any MikroTik hardware myself, I don't think it's a good idea to maintain
+this.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515183
-base-commit: 7261d620083f23436fb1c789e70d0b5f4a1841e2
+ pkgs/by-name/wi/winbox4/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/wi/winbox4/package.nix b/pkgs/by-name/wi/winbox4/package.nix
+index e7d222c77e2b..4c96bf397811 100644
+--- a/pkgs/by-name/wi/winbox4/package.nix
++++ b/pkgs/by-name/wi/winbox4/package.nix
+@@ -15,7 +15,6 @@ let
+     license = lib.licenses.unfree;
+     mainProgram = "WinBox";
+     maintainers = with lib.maintainers; [
+-      Scrumplex
+       yrd
+       savalet
+     ];
