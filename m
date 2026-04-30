@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.redhat.vscode-xml: 0.29.0 -> 0.29.2
-Date: Thu, 30 Apr 2026 19:17:44 +0000
-Message-ID: <514957.r4207916513@nixpkgs.nixlore.dev>
-In-Reply-To: <514957@nixpkgs.nixlore.dev>
-References: <514957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metacubexd: 1.245.0 -> 1.245.1
+Date: Thu, 30 Apr 2026 19:18:31 +0000
+Message-ID: <514963.r4207920663@nixpkgs.nixlore.dev>
+In-Reply-To: <514963@nixpkgs.nixlore.dev>
+References: <514963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514957#pullrequestreview-4207916513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514963#pullrequestreview-4207920663
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
