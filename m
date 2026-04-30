@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ircd-hybrid: 8.2.46 -> 8.2.47
-Date: Thu, 30 Apr 2026 19:44:34 +0000
-Message-ID: <511641.c4355652314@nixpkgs.nixlore.dev>
-In-Reply-To: <511641@nixpkgs.nixlore.dev>
-References: <511641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todoman: 4.6.0 -> 4.7.0
+Date: Thu, 30 Apr 2026 21:47:24 +0000
+Message-ID: <511844.merged.1777585644@nixpkgs.nixlore.dev>
+In-Reply-To: <511844@nixpkgs.nixlore.dev>
+References: <511844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511641#issuecomment-4355652314
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511844
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you rebase over the current `master`? Thanks.
+Merged into master as 4527f1fa4208f4a394243bb754ca903a6a62fa83.
