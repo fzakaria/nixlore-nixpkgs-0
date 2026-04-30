@@ -1,17 +1,17 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: fetch distros at build time
-Date: Thu, 30 Apr 2026 18:29:25 +0000
-Message-ID: <507728.c4355182833@nixpkgs.nixlore.dev>
-In-Reply-To: <507728@nixpkgs.nixlore.dev>
-References: <507728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] casacpp, libsakura, python3Packages.{casaconfig,casatools,casatasks}: init; casacore: update build inputs
+Date: Thu, 30 Apr 2026 18:39:56 +0000
+Message-ID: <507670.c4355268870@nixpkgs.nixlore.dev>
+In-Reply-To: <507670@nixpkgs.nixlore.dev>
+References: <507670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507728#issuecomment-4355182833
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507670#issuecomment-4355268870
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heya coral, thank you for taking that into account and for letting us know! Hopefully the pinned version comes around as that would theoretically make this work well.
+> So, someone (me?) will have to monitor the PyPI releases and update manually.
 
-For anyone who comes across this PR with regards to the OpenSSL 1.1 issue, coral responded to this in #513122. TLDR, old module unused on Linux that should be removed soon, so we should be able to drop OpenSSL 1.1 when that happens
+Does a custom updateScript feel worth the effort here?
