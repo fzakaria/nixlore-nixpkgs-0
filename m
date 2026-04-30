@@ -1,46 +1,62 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "Jhony Elmer Angulo Fabian" <leohjaf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codex: 0.125.0 -> 0.128.0
-Date: Thu, 30 Apr 2026 20:01:47 +0000
-Message-ID: <515153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codex: 0.125.0 -> 0.128.0
+Date: Thu, 30 Apr 2026 20:01:48 +0000
+Message-ID: <515153.patch.d964bbeabd12@nixpkgs.nixlore.dev>
+In-Reply-To: <515153@nixpkgs.nixlore.dev>
+References: <515153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515153/commits/d964bbeabd121aac884bf1cb8e8596ce0c368e96
 X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Keep the upstream release profile on Darwin to avoid ld64 ARM64 branch
+range limits while linking codex-cli on aarch64-darwin.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515153
-base-commit: 7bd8adbbea4ae4a2e4c7cfc11b3768a041252b00
+ pkgs/by-name/co/codex/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+index 03387cde9e34..70cac402140c 100644
+--- a/pkgs/by-name/co/codex/package.nix
++++ b/pkgs/by-name/co/codex/package.nix
+@@ -25,21 +25,20 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "codex";
+-  version = "0.125.0";
++  version = "0.128.0";
+ 
+   src = fetchFromGitHub {
+     owner = "openai";
+     repo = "codex";
+     tag = "rust-v${finalAttrs.version}";
+-    hash = "sha256-q175gmBw+edb5+w8TM36yUeFsyIdB1/IwWzbxBbBmoA=";
++    hash = "sha256-v2W0eslPOPHxHX76+bnkE/f4y+MnQuopeOoAC5X16TA=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/codex-rs";
+ 
+-  cargoHash = "sha256-fDVlj7zAZnwP9YBaYaSQZXYYWrBm5IEyLT9zoorvzFg=";
++  cargoHash = "sha256-3NQ4UCfBpANhyoJJatd8m31cEugsd42Ye2BXuzlKC0c=";
+ 
+-  # Match upstream's release build (codex only) and drop the expensive
+-  # release profile tweaks that dominate cold build time in nixpkgs.
++  # Match upstream's release build for the codex binary only.
+   cargoBuildFlags = [
+     "--package"
+     "codex-cli"
+@@ -57,6 +56,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     substituteInPlace $cargoDepsCopy/*/webrtc-sys-*/build.rs \
+       --replace-fail "cargo:rustc-link-lib=static=webrtc" "cargo:rustc-link-lib=dylib=webrtc"
+ 
++  ''
++  # Keep upstream's release profile on Darwin. Without LTO/codegen-units=1,
++  # the aarch64-darwin binary grows enough for ld64 to hit ARM64 branch range
++  # limits while linking codex-cli.
++  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+     substituteInPlace Cargo.toml \
+       --replace-fail 'lto = "fat"' "" \
+       --replace-fail 'codegen-units = 1' ""
