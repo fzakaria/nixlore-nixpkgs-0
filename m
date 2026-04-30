@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/53] various: update github owner names
-Date: Thu, 30 Apr 2026 00:43:15 +0000
-Message-ID: <514908.c4348614556@nixpkgs.nixlore.dev>
-In-Reply-To: <514908@nixpkgs.nixlore.dev>
-References: <514908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anders: 1.1.1 -> 5.0.0
+Date: Thu, 30 Apr 2026 00:44:51 +0000
+Message-ID: <514910.c4348622663@nixpkgs.nixlore.dev>
+In-Reply-To: <514910@nixpkgs.nixlore.dev>
+References: <514910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514908#issuecomment-4348614556
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514910#issuecomment-4348622663
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there is only the start of the list :eyes:
+@NixOS/nixpkgs-merge-bot merge
