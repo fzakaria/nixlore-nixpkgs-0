@@ -1,48 +1,35 @@
-From: "Mr-Stoneman" <Mr-Stoneman@users.noreply.github.com>
+From: "Mr-Stoneman" <mrstoneman@sten.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add zapp
-Date: Thu, 30 Apr 2026 19:33:54 +0000
-Message-ID: <515143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Mr-Stoneman
+Date: Thu, 30 Apr 2026 19:33:55 +0000
+Message-ID: <515143.patch.6d04d8643c69@nixpkgs.nixlore.dev>
+In-Reply-To: <515143@nixpkgs.nixlore.dev>
+References: <515143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515143/commits/6d04d8643c699d5bd26fd3adfaca717b59dc58de
 X-GitHub-Login: Mr-Stoneman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added Zapp from ZSA that can be used for flashing new firmware to a keyboard via CLI
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515143
-base-commit: 4ba039de0909446943c07e2b42bd2f0f4507072e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bd3a40644c0e..21efcef72bc1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18438,6 +18438,12 @@
+     githubId = 2072185;
+     name = "Marc Scholten";
+   };
++  Mr-Stoneman = {
++    email = "mrstoneman@sten.rocks";
++    github = "Mr-Stoneman";
++    githubId = 72991726;
++    name = "Mr-Stoneman";
++  };
+   mrbenjadmin = {
+     email = "mrbenjadmin@gmail.com";
+     github = "mrbenjadmin";
