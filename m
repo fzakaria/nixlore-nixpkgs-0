@@ -1,42 +1,40 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/53] oxicloud: update GitHub owner name
-Date: Thu, 30 Apr 2026 00:12:54 +0000
-Message-ID: <514908.patch.f1bf897f1100@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/53] pgagroal: update GitHub owner name
+Date: Thu, 30 Apr 2026 00:12:55 +0000
+Message-ID: <514908.patch.ab5b92b7d641@nixpkgs.nixlore.dev>
 In-Reply-To: <514908@nixpkgs.nixlore.dev>
 References: <514908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514908/commits/f1bf897f11008328f11a48436ba9cba35b6b6dbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514908/commits/ab5b92b7d641a7feedb3ed9ee8d9b3b83d428a05
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ox/oxicloud/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pg/pgagroal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ox/oxicloud/package.nix b/pkgs/by-name/ox/oxicloud/package.nix
-index ef43c96a445a..fe82bef6610e 100644
---- a/pkgs/by-name/ox/oxicloud/package.nix
-+++ b/pkgs/by-name/ox/oxicloud/package.nix
-@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __structuredAttrs = true;
+diff --git a/pkgs/by-name/pg/pgagroal/package.nix b/pkgs/by-name/pg/pgagroal/package.nix
+index 18745cb45021..66d8529929a8 100644
+--- a/pkgs/by-name/pg/pgagroal/package.nix
++++ b/pkgs/by-name/pg/pgagroal/package.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "1.6.0";
  
    src = fetchFromGitHub {
--    owner = "DioCrafts";
-+    owner = "AtalayaLabs";
-     repo = "OxiCloud";
-     tag = "v${finalAttrs.version}";
-     hash = "sha256-+jtFA6SWHcTTEjc+am2oFqJ1cC2bmKb5oppchpAN0SE=";
-@@ -41,8 +41,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
+-    owner = "agroal";
++    owner = "pgagroal";
+     repo = "pgagroal";
+     rev = finalAttrs.version;
+     hash = "sha256-bgJvGJ35RdFopW88o+H1DLpG70anP197y6xrpRRrxUA=";
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
    meta = {
-     description = "Ultra-fast, secure & lightweight self-hosted cloud storage";
--    homepage = "https://github.com/DioCrafts/OxiCloud";
--    changelog = "https://github.com/DioCrafts/OxiCloud/releases/tag/v${finalAttrs.version}";
-+    homepage = "https://github.com/AtalayaLabs/OxiCloud";
-+    changelog = "https://github.com/AtalayaLabs/OxiCloud/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     mainProgram = "oxicloud";
-     maintainers = with lib.maintainers; [ flashonfire ];
+     description = "High-performance connection pool for PostgreSQL";
+     homepage = "https://agroal.github.io/pgagroal/";
+-    changelog = "https://github.com/agroal/pgagroal/releases/tag/${finalAttrs.version}";
++    changelog = "https://github.com/pgagroal/pgagroal/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.bsd3;
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
