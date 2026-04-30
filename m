@@ -1,15 +1,30 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: fix meta.changelog link
-Date: Thu, 30 Apr 2026 07:49:48 +0000
-Message-ID: <514190.merged.1777535388@nixpkgs.nixlore.dev>
-In-Reply-To: <514190@nixpkgs.nixlore.dev>
-References: <514190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghdump: init at 0.1.1
+Date: Thu, 30 Apr 2026 07:51:44 +0000
+Message-ID: <514104.rc3166413607@nixpkgs.nixlore.dev>
+In-Reply-To: <514104.patch.508cea6eddfd@nixpkgs.nixlore.dev>
+References: <514104@nixpkgs.nixlore.dev> <514104.patch.508cea6eddfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514190
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514104#discussion_r3166413607
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7fff3706b40fdb037000fcc1d2546f25a1abcda.
+> diff --git a/pkgs/by-name/gh/ghdump/package.nix b/pkgs/by-name/gh/ghdump/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    changelog = "https://github.com/drupol/ghdump/releases/tag/${finalAttrs.version}";
+
+```suggestion
+    changelog = "https://github.com/drupol/ghdump/releases/tag/${finalAttrs.src.tag}";
+```
+turbo nit
