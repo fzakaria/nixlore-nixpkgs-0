@@ -1,17 +1,27 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.manifestoo-core: 1.15.1 -> 1.15.2
-Date: Thu, 30 Apr 2026 07:09:29 +0000
-Message-ID: <514898.r4203119285@nixpkgs.nixlore.dev>
-In-Reply-To: <514898@nixpkgs.nixlore.dev>
-References: <514898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goshs: 2.0.5 -> 2.0.6
+Date: Thu, 30 Apr 2026 07:10:38 +0000
+Message-ID: <514971.c4350390944@nixpkgs.nixlore.dev>
+In-Reply-To: <514971@nixpkgs.nixlore.dev>
+References: <514971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514898#pullrequestreview-4203119285
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514971#issuecomment-4350390944
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: yajo <yajo@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514971`
+Commit: `162d26119c6c6c46f61472bfc4ffadd0bbac67bf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goshs
