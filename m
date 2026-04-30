@@ -1,15 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: install policy templates on linux
-Date: Thu, 30 Apr 2026 22:23:20 +0000
-Message-ID: <515107.c4356568167@nixpkgs.nixlore.dev>
-In-Reply-To: <515107@nixpkgs.nixlore.dev>
-References: <515107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] field-monitor: 49.1 -> 50.0
+Date: Thu, 30 Apr 2026 22:25:36 +0000
+Message-ID: <515084.c4356577776@nixpkgs.nixlore.dev>
+In-Reply-To: <515084@nixpkgs.nixlore.dev>
+References: <515084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515107#issuecomment-4356568167
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515084#issuecomment-4356577776
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nixos/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515084`
+Commit: `d926e9aa317e0ecb33e06a645efb1bcc858e9d17`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- field-monitor
