@@ -1,29 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] citrix-workspace: fix hdx webcam/mic, 25.08.10 -> 26.01.0
-Date: Thu, 30 Apr 2026 07:44:39 +0000
-Message-ID: <512848.c4350594566@nixpkgs.nixlore.dev>
-In-Reply-To: <512848@nixpkgs.nixlore.dev>
-References: <512848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] frama-c: 31.0 -> 32.1
+Date: Thu, 30 Apr 2026 08:59:20 +0000
+Message-ID: <512924.rc3166770500@nixpkgs.nixlore.dev>
+In-Reply-To: <512924.patch.13517922bd15@nixpkgs.nixlore.dev>
+References: <512924@nixpkgs.nixlore.dev> <512924.patch.13517922bd15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512848#issuecomment-4350594566
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512924#discussion_r3166770500
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/ocaml-modules/frama-c/default.nix b/pkgs/development/ocaml-modules/frama-c/default.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 512848`
-Commit: `d5402db15b96d222ffd8dc879fbeeeb1c933aaad`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 3 packages marked as broken and skipped:
-
-- citrix_workspace
-- citrix_workspace_25_08_10
-- citrix_workspace_26_01_0
+The `frama-c` OCaml library now also depends on `ppx_inline_test`.
