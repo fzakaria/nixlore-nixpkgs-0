@@ -1,46 +1,47 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] lib/customization: various performance improvements
-Date: Thu, 30 Apr 2026 17:40:08 +0000
-Message-ID: <515116@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] lib.extendDerivation: inline variables
+Date: Thu, 30 Apr 2026 17:40:09 +0000
+Message-ID: <515116.patch.6325e7ff1406@nixpkgs.nixlore.dev>
+In-Reply-To: <515116@nixpkgs.nixlore.dev>
+References: <515116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515116/commits/6325e7ff1406f7af435042429601dc29d74cbebe
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515116
-base-commit: d6ef71b2868bd85bbf92e733b03286a9f097dc7a
+ lib/customisation.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index ce00e364ba76..1a2815098420 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -409,12 +409,10 @@ rec {
+   extendDerivation =
+     condition: passthru: drv:
+     let
+-      outputs = drv.outputs or [ "out" ];
+-
+       commonAttrs =
+         drv // (listToAttrs outputsList) // { all = map (x: x.value) outputsList; } // passthru;
+ 
+-      outputToAttrListElement = outputName: {
++      outputsList = map (outputName: {
+         name = outputName;
+         value =
+           commonAttrs
+@@ -436,9 +434,7 @@ rec {
+               # TODO: also add overrideAttrs when overrideAttrs is not custom, e.g. when not splicing.
+               overrideAttrs = f: (passthru.overrideAttrs f).${outputName};
+             };
+-      };
+-
+-      outputsList = map outputToAttrListElement outputs;
++      }) (drv.outputs or [ "out" ]);
+     in
+     commonAttrs
+     // {
