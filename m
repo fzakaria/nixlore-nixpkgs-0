@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metacubexd: 1.245.0 -> 1.245.1
-Date: Thu, 30 Apr 2026 19:27:25 +0000
-Message-ID: <514963.merged.1777577245@nixpkgs.nixlore.dev>
-In-Reply-To: <514963@nixpkgs.nixlore.dev>
-References: <514963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dns-collector: 2.2.1 -> 2.2.2
+Date: Thu, 30 Apr 2026 19:27:59 +0000
+Message-ID: <514980.c4355557989@nixpkgs.nixlore.dev>
+In-Reply-To: <514980@nixpkgs.nixlore.dev>
+References: <514980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514963
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514980#issuecomment-4355557989
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 795600a192ff9652b7d5f020af83ead6463c0d23.
+@NixOS/nixpkgs-merge-bot merge
