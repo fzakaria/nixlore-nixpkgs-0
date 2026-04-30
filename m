@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.banks: 2.4.1 -> 2.4.2
-Date: Thu, 30 Apr 2026 07:36:37 +0000
-Message-ID: <514977.c4350548768@nixpkgs.nixlore.dev>
-In-Reply-To: <514977@nixpkgs.nixlore.dev>
-References: <514977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deebot-client: 18.1.0 -> 18.2.0
+Date: Thu, 30 Apr 2026 07:37:45 +0000
+Message-ID: <514982.c4350555310@nixpkgs.nixlore.dev>
+In-Reply-To: <514982@nixpkgs.nixlore.dev>
+References: <514982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514977#issuecomment-4350548768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514982#issuecomment-4350555310
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,74 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 514977`
-Commit: `fa192db365bb0083a8e973bf359e7a33274ba0d7`
+Command: `nixpkgs-review pr 514982`
+Commit: `77ca04b0b34daa28ffc719cd8b92fefd5568a451`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 63 packages built:
+  :white_check_mark: 5 packages built:
 
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- newelle
-- python313Packages.banks
-- python313Packages.banks.dist
-- python313Packages.llama-cloud
-- python313Packages.llama-cloud.dist
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-cli.dist
-- python313Packages.llama-index-core
-- python313Packages.llama-index-core.dist
-- python313Packages.llama-index-embeddings-google-genai
-- python313Packages.llama-index-embeddings-google-genai.dist
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-huggingface.dist
-- python313Packages.llama-index-embeddings-ollama
-- python313Packages.llama-index-embeddings-ollama.dist
-- python313Packages.llama-index-embeddings-openai
-- python313Packages.llama-index-embeddings-openai.dist
-- python313Packages.llama-index-graph-stores-neo4j
-- python313Packages.llama-index-graph-stores-neo4j.dist
-- python313Packages.llama-index-graph-stores-neptune
-- python313Packages.llama-index-graph-stores-neptune.dist
-- python313Packages.llama-index-legacy
-- python313Packages.llama-index-legacy.dist
-- python313Packages.llama-index-llms-ollama
-- python313Packages.llama-index-llms-ollama.dist
-- python313Packages.llama-index-llms-openai
-- python313Packages.llama-index-llms-openai-like
-- python313Packages.llama-index-llms-openai-like.dist
-- python313Packages.llama-index-llms-openai.dist
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-node-parser-docling.dist
-- python313Packages.llama-index-readers-database
-- python313Packages.llama-index-readers-database.dist
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-file.dist
-- python313Packages.llama-index-readers-json
-- python313Packages.llama-index-readers-json.dist
-- python313Packages.llama-index-readers-s3
-- python313Packages.llama-index-readers-s3.dist
-- python313Packages.llama-index-readers-twitter
-- python313Packages.llama-index-readers-twitter.dist
-- python313Packages.llama-index-readers-txtai
-- python313Packages.llama-index-readers-txtai.dist
-- python313Packages.llama-index-readers-weather
-- python313Packages.llama-index-readers-weather.dist
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-chroma.dist
-- python313Packages.llama-index-vector-stores-google
-- python313Packages.llama-index-vector-stores-google.dist
-- python313Packages.llama-index-vector-stores-milvus
-- python313Packages.llama-index-vector-stores-milvus.dist
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-postgres.dist
-- python313Packages.llama-index-vector-stores-qdrant
-- python313Packages.llama-index-vector-stores-qdrant.dist
-- python313Packages.llama-index.dist
-- python314Packages.banks
-- python314Packages.banks.dist
+- python313Packages.deebot-client
+- python313Packages.deebot-client.dist
+- python314Packages.deebot-client
+- python314Packages.deebot-client.dist
+- tests.home-assistant-components.ecovacs
