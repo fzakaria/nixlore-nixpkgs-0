@@ -1,55 +1,137 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] depot-tools: init at unstable-2026-04-29
-Date: Thu, 30 Apr 2026 10:34:29 +0000
-Message-ID: <515028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] depot-tools: init at unstable-2026-04-29
+Date: Thu, 30 Apr 2026 10:34:30 +0000
+Message-ID: <515028.patch.cf28cdcd9079@nixpkgs.nixlore.dev>
+In-Reply-To: <515028@nixpkgs.nixlore.dev>
+References: <515028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515028/commits/cf28cdcd9079f7f0e7e2576b7ef73c883dbca760
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds Chromium depot_tools as an immutable package from Chromium Gitiles. The package disables depot_tools self-update and LUCI vpython bootstrapping in wrappers so commands can run from the Nix store, while still leaving CIPD/LUCI helper scripts available for runtime use. A custom update script tracks refs/heads/main because nix-update cannot discover versions from Chromium Gitiles.
-
-**Validation status at the current head:** the earlier `nixpkgs-review-gha` run(s) [25165365595](https://github.com/caniko/nixpkgs-review-gha/actions/runs/25165365595) still conclude `success`, but each of those runs now exposes zero artifacts — the report artifact expired and was removed (`GitHub artifact ... has expired or been removed`, HTTP 410) — so its `Commit:` line can no longer be re-verified against the current head. Fresh dispatches at the current head through `caniko/nixpkgs-review-gha` have not produced a replacement report: remote evaluation (`--eval github`) fails on the same expired NixOS/nixpkgs CI artifact, and `--eval local` runs are cancelled by a runner shutdown signal a few minutes into `nix-eval-jobs`, before `nixpkgs-review` writes anything (`##[error]The runner has received a shutdown signal.`). The local run additionally aborts while listing packages with `error: attribute 'cudatoolkit' missing at pkgs/development/haskell-modules/configuration-nix.nix:225` whenever the reviewed worktree is older than nixpkgs' fix in `5f58270b3c`. `x86_64-darwin` is also no longer evaluable: nixpkgs 26.11 dropped that platform (`error: Nixpkgs 26.11 has dropped support for x86_64-darwin.`).  This paragraph will be replaced once a run yields a report whose `Commit:` equals the current head.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-- [ ] Follows the [automation/AI policy].
-
-> **Disclosure:** this description was rewritten with AI assistance (tool: OpenCode, model: MiMo) to restore the repository PR template. Checklist items are checked only where verified evidence supports them. The `automation/AI policy` item is deliberately left unchecked because this branch carries no `Assisted-by:` trailer, and adding one requires rewriting history.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515028
-base-commit: c3fc184b3f6d5c61554e28d75da2a6b865678413
+ pkgs/by-name/de/depot-tools/package.nix | 112 ++++++++++++++++++++++++
+ 1 file changed, 112 insertions(+)
+ create mode 100644 pkgs/by-name/de/depot-tools/package.nix
+
+diff --git a/pkgs/by-name/de/depot-tools/package.nix b/pkgs/by-name/de/depot-tools/package.nix
+new file mode 100644
+index 000000000000..03afa7f36e46
+--- /dev/null
++++ b/pkgs/by-name/de/depot-tools/package.nix
+@@ -0,0 +1,112 @@
++{
++  bash,
++  common-updater-scripts,
++  coreutils,
++  fetchgit,
++  git,
++  lib,
++  makeWrapper,
++  python3,
++  stdenvNoCC,
++  which,
++  writeShellApplication,
++}:
++
++let
++  python = python3.withPackages (
++    ps: with ps; [
++      httplib2
++      requests
++      setuptools
++    ]
++  );
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "depot-tools";
++  version = "unstable-2026-04-29";
++
++  src = fetchgit {
++    url = "https://chromium.googlesource.com/chromium/tools/depot_tools.git";
++    rev = "f2f7ec41f2c170d6f1899406f11a48411760a683";
++    hash = "sha256-/4Zz169PVxRGFubknL+5hbUX9uRnOGArjt0dA8u0I88=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postPatch = ''
++    substituteInPlace gerrit_util.py \
++      --replace-fail "import httplib2.socks" "httplib2.socks = None" \
++      --replace-fail "httplib2.socks.socksocket._socksocket__rewriteproxy = __fixed_rewrite_proxy" "pass" \
++      --replace-fail "httplib2.socks.PROXY_TYPE_HTTP_NO_TUNNEL" "3"
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    depot_tools="$out/share/depot_tools"
++    mkdir -p "$depot_tools" "$out/bin"
++    cp -R . "$depot_tools"
++    chmod -R u+w "$depot_tools"
++    patchShebangs "$depot_tools"
++
++    runtime_path="$depot_tools:${
++      lib.makeBinPath [
++        bash
++        coreutils
++        git
++        python
++        which
++      ]
++    }"
++
++    while IFS= read -r -d "" tool; do
++      name="$(basename "$tool")"
++      case "$name" in
++        *.bat|*.cmd|*.ps1)
++          continue
++          ;;
++      esac
++
++      if [ -f "$tool" ] && [ -x "$tool" ]; then
++        makeWrapper "$tool" "$out/bin/$name" \
++          --set DEPOT_TOOLS_DIR "$depot_tools" \
++          --set DEPOT_TOOLS_UPDATE 0 \
++          --set VPYTHON_BYPASS "manually managed python not supported by chrome operations" \
++          --prefix PATH : "$runtime_path"
++      fi
++    done < <(find "$depot_tools" -maxdepth 1 -type f -perm -0100 -print0)
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = lib.getExe (writeShellApplication {
++    name = "update-depot-tools";
++    runtimeInputs = [
++      common-updater-scripts
++      git
++    ];
++    text = ''
++      set -euo pipefail
++
++      url="https://chromium.googlesource.com/chromium/tools/depot_tools.git"
++      rev="$(git ls-remote "$url" refs/heads/main | cut -f1)"
++      tmp="$(mktemp -d)"
++      trap 'rm -rf "$tmp"' EXIT
++
++      git -C "$tmp" init -q
++      git -C "$tmp" fetch -q --depth=1 "$url" "$rev"
++      date="$(git -C "$tmp" show -s --format=%cs FETCH_HEAD)"
++
++      update-source-version depot-tools "unstable-$date" --rev="$rev"
++    '';
++  });
++
++  meta = {
++    description = "Tools for working with Chromium development";
++    homepage = "https://www.chromium.org/developers/how-tos/depottools/";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ caniko ];
++    mainProgram = "gclient";
++    platforms = lib.platforms.unix;
++  };
++})
