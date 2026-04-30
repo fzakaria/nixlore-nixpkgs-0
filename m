@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] citrix-workspace: fix hdx webcam/mic, 25.08.10 -> 26.01.0
-Date: Thu, 30 Apr 2026 14:00:36 +0000
-Message-ID: <512848.c4353090400@nixpkgs.nixlore.dev>
-In-Reply-To: <512848@nixpkgs.nixlore.dev>
-References: <512848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfcpu: 0.11.1 -> 0.12.0
+Date: Thu, 30 Apr 2026 14:52:45 +0000
+Message-ID: <512659.c4353506545@nixpkgs.nixlore.dev>
+In-Reply-To: <512659@nixpkgs.nixlore.dev>
+References: <512659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512848#issuecomment-4353090400
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512659#issuecomment-4353506545
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added an extra commit, got new vmware based vms at client and they failed to work with teams calls. Saw pulseaudio dlopen failures and now it works on that VM now that teams can "optimize"
+@MiniHarinn note https://github.com/gotenberg/gotenberg/releases/tag/v8.32.0 includes pdfcpu 0.12.0 support.
