@@ -1,19 +1,15 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/parallels-guest: fix prltoolsd on NixOS for Parallels 26+
-Date: Thu, 30 Apr 2026 12:34:38 +0000
-Message-ID: <513034.r4205123663@nixpkgs.nixlore.dev>
-In-Reply-To: <513034@nixpkgs.nixlore.dev>
-References: <513034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] citrix-workspace: fix hdx webcam/mic, 25.08.10 -> 26.01.0
+Date: Thu, 30 Apr 2026 14:00:36 +0000
+Message-ID: <512848.c4353090400@nixpkgs.nixlore.dev>
+In-Reply-To: <512848@nixpkgs.nixlore.dev>
+References: <512848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513034#pullrequestreview-4205123663
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512848#issuecomment-4353090400
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I am able to confirm the behavior of mounting at `/mnt/psf` with a Fedora parallels VM and the folder perm 0755 is aligned with the official behavior. Also tested on a freshly created NixOS VM that this change works. Approving and thanks for your awesome work.
-
-Reviewed-by: codgician <codgician@users.noreply.github.com>
+Added an extra commit, got new vmware based vms at client and they failed to work with teams calls. Saw pulseaudio dlopen failures and now it works on that VM now that teams can "optimize"
