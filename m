@@ -1,68 +1,60 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] autokey: cleanup
-Date: Thu, 30 Apr 2026 03:29:13 +0000
-Message-ID: <514936.patch.d8af99866745@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] autokey: enable tests
+Date: Thu, 30 Apr 2026 03:29:14 +0000
+Message-ID: <514936.patch.332d9470c800@nixpkgs.nixlore.dev>
 In-Reply-To: <514936@nixpkgs.nixlore.dev>
 References: <514936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514936/commits/d8af9986674564c260eb88e9b2345812ccc42f43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514936/commits/332d9470c80016d1a12f83372e1332d70d6adf65
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/autokey/package.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/by-name/au/autokey/package.nix | 24 ++++++++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/au/autokey/package.nix b/pkgs/by-name/au/autokey/package.nix
-index 1fd01249abf9..6f8fea107ee3 100644
+index 6f8fea107ee3..99e85f089f4b 100644
 --- a/pkgs/by-name/au/autokey/package.nix
 +++ b/pkgs/by-name/au/autokey/package.nix
-@@ -4,9 +4,12 @@
-   fetchFromGitHub,
-   wrapGAppsHook3,
-   gobject-introspection,
-+  imagemagick,
-   gtksourceview3,
-   libappindicator-gtk3,
-   libnotify,
-+  xautomation,
-+  xwd,
-   zenity,
-   wmctrl,
- }:
-@@ -19,7 +22,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "autokey";
-     repo = "autokey";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
+@@ -26,8 +26,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
      hash = "sha256-d1WJLqkdC7QgzuYdnxYhajD3DtCpgceWCAxGrk0KKew=";
    };
  
-@@ -51,7 +54,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+-  # Tests appear to be broken with import errors within the project structure
+-  doCheck = false;
++  postPatch = ''
++    # pyrcc5 embeds resource mtimes; preserve normalized source mtimes for reproducible wheels.
++    substituteInPlace setup.py \
++      --replace-fail "shutil.copy(str(icon), str(target_directory))" \
++        "shutil.copy2(str(icon), str(target_directory))"
++  '';
+ 
+   nativeBuildInputs = [
+     wrapGAppsHook3
+@@ -44,6 +48,22 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     setuptools
    ];
  
-   runtimeDeps = [
-+    imagemagick
-     zenity
-+    xautomation
-+    xwd
-     wmctrl
-   ];
- 
-@@ -67,9 +73,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   '';
- 
-   meta = {
--    homepage = "https://github.com/autokey/autokey";
-     description = "Desktop automation utility for Linux and X11";
--    license = with lib.licenses; [ gpl3 ];
-+    homepage = "https://github.com/autokey/autokey";
-+    changelog = "https://github.com/autokey/autokey/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [ gpl3Plus ];
-     maintainers = with lib.maintainers; [ iamanaws ];
-     platforms = lib.platforms.linux;
-   };
++  nativeCheckInputs = with python3Packages; [
++    pyqt5
++    pyhamcrest
++    pytestCheckHook
++    pytest-cov-stub
++  ];
++
++  disabledTestPaths = [
++    # Runs `git describe` during test collection.
++    "tests/test_common.py"
++  ];
++
++  preCheck = ''
++    export HOME=$TMPDIR
++  '';
++
+   dependencies = with python3Packages; [
+     dbus-python
+     pyinotify
