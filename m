@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.11] kernel updates for 2026-04-30
-Date: Thu, 30 Apr 2026 13:28:39 +0000
-Message-ID: <515037.merged.1777555719@nixpkgs.nixlore.dev>
-In-Reply-To: <515037@nixpkgs.nixlore.dev>
-References: <515037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kanidm_1_9: 1.9.2 -> 1.9.3, kanidm_1_8: mark insecure, kanidm_1_7: drop
+Date: Thu, 30 Apr 2026 13:31:43 +0000
+Message-ID: <514939.merged.1777555903@nixpkgs.nixlore.dev>
+In-Reply-To: <514939@nixpkgs.nixlore.dev>
+References: <514939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515037
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514939
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 7fea5ede44b70af67136a82b41e39878cfb3a51b.
+Merged into master as fbd88ae8ef60d5e486c8e4f3b6c786e437aa2be8.
