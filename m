@@ -1,27 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Thu, 30 Apr 2026 14:59:51 +0000
-Message-ID: <514587.rc3168857895@nixpkgs.nixlore.dev>
-In-Reply-To: <514587.rc3168301332@nixpkgs.nixlore.dev>
-References: <514587@nixpkgs.nixlore.dev> <514587.rc3168301332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roots: init at 0.4.1
+Date: Thu, 30 Apr 2026 15:08:03 +0000
+Message-ID: <514745.r4206270980@nixpkgs.nixlore.dev>
+In-Reply-To: <514745@nixpkgs.nixlore.dev>
+References: <514745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3168857895
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514745#pullrequestreview-4206270980
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
-> [...]
-> +Contributors are expected to be able to answer questions about their contribution and respond to feedback appropriately.
-> +A contributor submitting a contribution intended for inclusion in Nixpkgs is also responsible for ensuring that it is [appropriately licensed](https://github.com/NixOS/nixpkgs/blob/master/COPYING) and credited, and not encumbered by any incompatible copyright.
-> +
-> +When output from automated tooling is used in contributions, a contributor must establish confidence in that output.
-> +This can be achieved by establishing confidence in the correctness of the tooling’s logic, manual review of the included output, or using further automation to verify the output (e.g. programmatically checking whether a refactor avoids causing rebuilds).
-> +As the inner workings of LLM‐based AI tools cannot be sufficiently understood at present, only the latter two options are available when those are used.
-> +When automation is used to verify output, the verification tooling itself must be disclosed and reviewed in line with this policy.
-> +
+Changes requested.
 
-I don’t think there should be a distinction between core and leaf packages. It invites argument over how much or whether a package is core or leaf, and we should want contributors to take responsibility regardless. Ideally, someone who contributes a new package should also be willing to maintain it.
+Welcome to Nixpkgs. Thank you for adding this package.
+
+I understand this work may be partially or entirely generated through artificial intelligence software. Although Nixpkgs does not yet have a specific policy regarding artificially generated contributions, [one is currently being discussed](https://www.github.com/NixOS/nixpkgs/pull/514587), and it seems prudent to wait a couple of weeks for that discussion to be resolved before we can proceed here.
+
+Notably, the consensus there seems to be trending towards outright prohibiting or regulating the use of artificial intelligence, so that commits are clearly labelled with an `Assisted-by:` footer and the responsible human interacting with the artificial intelligence software fully understands the logic implemented by the generated code.
+
+In this case, I am somewhat sceptical that you are completely familiar with Nixpkgs' policies, as the usual PR template detailing the steps to build and test new packages has been replaced with an artificially generated copycat, and it contains some clear hallucinations such as "package categories". More importantly, however, the usual testing steps has been replaced with just a mention of the `checkPhase`, which is implied for Go packages and is not an explicit test done by package maintainers, as these usually entail a combination of manual testing and package/NixOS tests. Finally, your offer to change the name `roots` due to it being generic leads me to believe you have not familiarised yourself with the [package naming conventions](https://github.com/NixOS/nixpkgs/tree/master/pkgs#package-naming).
+
+So, for now, I believe it is best to wait until our conventions on artificial intelligence are finalised before merging this PR. This should hopefully only take a couple of weeks, so please do use the time to read over our contribution guidelines in order to reduce your reliance on artificial intelligence output, as submitting low-effort content may be considered a violation of the [Code of Conduct](https://github.com/NixOS/.github/blob/f4f268fd04262ccc3fbbe3561364b930acbd621d/CODE_OF_CONDUCT.md?plain=1#L26).
+
+I understand that this might not be the response you were expecting, but in a package repository of our magnitude, it is far more important to have a maintainer with a critical understanding of the software they are packaging and the underlying packaging infrastructure than simply adding yet another syntactically correct, but poorly maintained derivation.
