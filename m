@@ -1,17 +1,15 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vcluster: 0.31.0 -> 0.33.2
-Date: Thu, 30 Apr 2026 20:01:24 +0000
-Message-ID: <514666.r4208175718@nixpkgs.nixlore.dev>
-In-Reply-To: <514666@nixpkgs.nixlore.dev>
-References: <514666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound-full: 1.24.2 -> 1.25.0
+Date: Thu, 30 Apr 2026 20:17:19 +0000
+Message-ID: <514754.merged.1777580239@nixpkgs.nixlore.dev>
+In-Reply-To: <514754@nixpkgs.nixlore.dev>
+References: <514754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514666#pullrequestreview-4208175718
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514754
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+Merged into staging as 99e5c6cfd63bbc67900c4138073eba4061414901.
