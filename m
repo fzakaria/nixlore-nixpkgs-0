@@ -1,92 +1,49 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinycc: fix build on aarch64-darwin
-Date: Thu, 30 Apr 2026 17:28:51 +0000
-Message-ID: <515112.patch.c54fc2db88bc@nixpkgs.nixlore.dev>
-In-Reply-To: <515112@nixpkgs.nixlore.dev>
-References: <515112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxc: 6.0.6 -> 7.0.0
+Date: Thu, 30 Apr 2026 17:33:01 +0000
+Message-ID: <515113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515112/commits/c54fc2db88bc4509bd77fb7ba54715266f55bedf
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515113
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tinycc/package.nix | 30 ++++++++++++++++++++++++++----
- 1 file changed, 26 insertions(+), 4 deletions(-)
+Changelog: https://github.com/lxc/lxc/releases/tag/v7.0.0
+Announcement: https://discuss.linuxcontainers.org/t/lxc-7-0-lts-has-been-released/26612
 
-diff --git a/pkgs/by-name/ti/tinycc/package.nix b/pkgs/by-name/ti/tinycc/package.nix
-index cfb64f0b97c7..bd589a616af7 100644
---- a/pkgs/by-name/ti/tinycc/package.nix
-+++ b/pkgs/by-name/ti/tinycc/package.nix
-@@ -3,6 +3,7 @@
-   copyPkgconfigItems,
-   fetchFromRepoOrCz,
-   makePkgconfigItem,
-+  apple-sdk,
-   perl,
-   stdenv,
-   texinfo,
-@@ -63,19 +64,40 @@ stdenv.mkDerivation (finalAttrs: {
-     "--cc=$CC"
-     "--ar=$AR"
-     "--crtprefix=${lib.getLib stdenv.cc.libc}/lib"
--    "--sysincludepaths=${lib.getDev stdenv.cc.libc}/include:{B}/include"
-+    "--sysincludepaths=${
-+      lib.concatStringsSep ":" (
-+        [
-+          "{B}/include"
-+        ]
-+        ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+          "${apple-sdk.sdkroot}/usr/include"
-+        ]
-+        ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-+          "${lib.getDev stdenv.cc.libc}/include"
-+        ]
-+      )
-+    }"
-     # The first libpath will be the one in which tcc will look for libtcc1.a,
-     # which is need for its tests.
-     "--libpaths=$lib/lib/tcc:$lib/lib:${lib.getLib stdenv.cc.libc}/lib"
-     # build cross compilers
-     "--enable-cross"
-   ]
-+  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-+    # The bounds checker has an unresolved arm64 atomic helper on Darwin.
-+    "--config-bcheck=no"
-+  ]
-   ++ lib.optionals stdenv.hostPlatform.isMusl [
-     "--config-musl"
-   ];
- 
-   enableParallelBuilding = true;
- 
-+  preBuild = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) ''
-+    # TCC cannot cross-compile x86 long double constants from aarch64-darwin.
-+    makeFlagsArray+=("TCC_X=i386-win32 x86_64-win32 arm arm64 arm-wince c67 riscv64 arm64-osx")
-+  '';
-+
-   env.NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=implicit-int"
-     "-Wno-error=int-conversion"
-@@ -83,7 +105,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   # Test segfault for static build
-   doInstallCheck =
--    !stdenv.hostPlatform.isStatic && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+    !stdenv.hostPlatform.isStatic
-+    && stdenv.buildPlatform.canExecute stdenv.hostPlatform
-+    && !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64);
- 
-   postPatch = ''
-     patchShebangs texi2pod.pl
-@@ -143,8 +167,6 @@ stdenv.mkDerivation (finalAttrs: {
-       onemoresuza
-     ];
-     platforms = lib.platforms.unix;
--    # https://www.mail-archive.com/tinycc-devel@nongnu.org/msg10199.html
--    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64;
-   };
- })
- # TODO: self-compilation
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515113
+base-commit: 9219070b54e07d0ca242cdfcf4f3c09098e2770d
