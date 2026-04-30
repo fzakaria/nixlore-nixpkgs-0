@@ -1,10 +1,12 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "sorki" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "python3Packages.pytorch-lightning: 2.6.1 -> 2.6.2"
-Date: Thu, 30 Apr 2026 18:15:17 +0000
-Message-ID: <515121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "python3Packages.pytorch-lightning: 2.6.1 -> 2.6.2"
+Date: Thu, 30 Apr 2026 18:15:18 +0000
+Message-ID: <515121.patch.ff9c33a7e3a7@nixpkgs.nixlore.dev>
+In-Reply-To: <515121@nixpkgs.nixlore.dev>
+References: <515121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515121/commits/ff9c33a7e3a7123577089c348cedc40cf288e80c
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,40 +18,28 @@ This reverts commit 1651c44d9e711e7ec8c055c3495670c978424fa0.
 * https://semgrep.dev/blog/2026/malicious-dependency-in-pytorch-lightning-used-for-ai-training/
 
 Related to #504721
-
-CC @GaetanLepage
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515121
-base-commit: 675fe1f858daf0f4073b33044bd9a21c04f81fa4
+ pkgs/development/python-modules/pytorch-lightning/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytorch-lightning/default.nix b/pkgs/development/python-modules/pytorch-lightning/default.nix
+index 62bcb8a397ed..511278b7d6ea 100644
+--- a/pkgs/development/python-modules/pytorch-lightning/default.nix
++++ b/pkgs/development/python-modules/pytorch-lightning/default.nix
+@@ -24,14 +24,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pytorch-lightning";
+-  version = "2.6.2";
++  version = "2.6.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Lightning-AI";
+     repo = "pytorch-lightning";
+     tag = finalAttrs.version;
+-    hash = "sha256-AUTCeRC0BvFmu+nDQ9ROecfk4Ifphe3x7Kv3cXPsACQ=";
++    hash = "sha256-zOSV2X3yZy0uh1lJ2yNl/hHBvfIDcIrATHtiRwThsQA=";
+   };
+ 
+   env.PACKAGE_NAME = "pytorch";
