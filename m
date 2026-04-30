@@ -1,40 +1,42 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/53] pgagroal: update GitHub owner name
-Date: Thu, 30 Apr 2026 00:12:55 +0000
-Message-ID: <514908.patch.ab5b92b7d641@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/53] podman-bootc: update GitHub owner name
+Date: Thu, 30 Apr 2026 00:12:56 +0000
+Message-ID: <514908.patch.8da21eb03a12@nixpkgs.nixlore.dev>
 In-Reply-To: <514908@nixpkgs.nixlore.dev>
 References: <514908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514908/commits/ab5b92b7d641a7feedb3ed9ee8d9b3b83d428a05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514908/commits/8da21eb03a12473a97881ebce3df2b78cca574e8
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pg/pgagroal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/po/podman-bootc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pg/pgagroal/package.nix b/pkgs/by-name/pg/pgagroal/package.nix
-index 18745cb45021..66d8529929a8 100644
---- a/pkgs/by-name/pg/pgagroal/package.nix
-+++ b/pkgs/by-name/pg/pgagroal/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "1.6.0";
+diff --git a/pkgs/by-name/po/podman-bootc/package.nix b/pkgs/by-name/po/podman-bootc/package.nix
+index 7c61bca20a66..59c7fa4388c0 100644
+--- a/pkgs/by-name/po/podman-bootc/package.nix
++++ b/pkgs/by-name/po/podman-bootc/package.nix
+@@ -15,7 +15,7 @@ buildGoModule (finalAttrs: {
+   version = "0.1.2";
  
    src = fetchFromGitHub {
--    owner = "agroal";
-+    owner = "pgagroal";
-     repo = "pgagroal";
-     rev = finalAttrs.version;
-     hash = "sha256-bgJvGJ35RdFopW88o+H1DLpG70anP197y6xrpRRrxUA=";
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+-    owner = "containers";
++    owner = "bootc-dev";
+     repo = "podman-bootc";
+     tag = "v${finalAttrs.version}";
+     hash = "sha256-Hxg2QSedPAWYZpuesUEFol9bpTppjB0/MpCcB+txMDc=";
+@@ -62,8 +62,8 @@ buildGoModule (finalAttrs: {
+ 
    meta = {
-     description = "High-performance connection pool for PostgreSQL";
-     homepage = "https://agroal.github.io/pgagroal/";
--    changelog = "https://github.com/agroal/pgagroal/releases/tag/${finalAttrs.version}";
-+    changelog = "https://github.com/pgagroal/pgagroal/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.bsd3;
-     maintainers = [ ];
-     platforms = lib.platforms.unix;
+     description = "Streamlining podman+bootc interactions";
+-    homepage = "https://github.com/containers/podman-bootc";
+-    changelog = "https://github.com/containers/podman-bootc/releases/tag/${finalAttrs.src.tag}";
++    homepage = "https://github.com/bootc-dev/podman-bootc";
++    changelog = "https://github.com/bootc-dev/podman-bootc/releases/tag/${finalAttrs.src.tag}";
+     maintainers = with lib.maintainers; [ evan-goode ];
+     license = lib.licenses.asl20;
+     # x86_64-darwin does not seem to be supported at this time:
