@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kata-runtime: 3.21.0 -> 3.29.0
-Date: Thu, 30 Apr 2026 22:05:53 +0000
-Message-ID: <514346.merged.1777586753@nixpkgs.nixlore.dev>
-In-Reply-To: <514346@nixpkgs.nixlore.dev>
-References: <514346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osmium: fix missing dependencies
+Date: Thu, 30 Apr 2026 22:08:03 +0000
+Message-ID: <514471.c4356499621@nixpkgs.nixlore.dev>
+In-Reply-To: <514471@nixpkgs.nixlore.dev>
+References: <514471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514346
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514471#issuecomment-4356499621
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03dadab98f7f1233308558be802e0217763bfb36.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514471`
+Commit: `c32cfc9d2f13cb702aa750e078448e5463e5fc58`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- osmium
