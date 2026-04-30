@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moosefs: 4.58.4 -> 4.59.0
-Date: Thu, 30 Apr 2026 13:41:33 +0000
-Message-ID: <514920.merged.1777556493@nixpkgs.nixlore.dev>
-In-Reply-To: <514920@nixpkgs.nixlore.dev>
-References: <514920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-bin-unwrapped: 150.0-1 -> 150.0.1-1
+Date: Thu, 30 Apr 2026 13:43:16 +0000
+Message-ID: <514997.r4205618940@nixpkgs.nixlore.dev>
+In-Reply-To: <514997@nixpkgs.nixlore.dev>
+References: <514997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514920
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514997#pullrequestreview-4205618940
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09301f29e1a6ddaa0ae0872ca917f2f9b6c03885.
+Approved.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
