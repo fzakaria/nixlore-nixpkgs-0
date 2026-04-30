@@ -1,114 +1,117 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ocamlPackages.carton-git-lwt: rename from carton-git
-Date: Thu, 30 Apr 2026 09:08:20 +0000
-Message-ID: <515014.patch.4146c1f0e99b@nixpkgs.nixlore.dev>
-In-Reply-To: <515014@nixpkgs.nixlore.dev>
-References: <515014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.4.128 -> 6.4.130
+Date: Thu, 30 Apr 2026 09:08:48 +0000
+Message-ID: <514951.c4351155320@nixpkgs.nixlore.dev>
+In-Reply-To: <514951@nixpkgs.nixlore.dev>
+References: <514951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515014/commits/4146c1f0e99b024439b0473cf0241c309b9e71f1
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514951#issuecomment-4351155320
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/carton/git-lwt.nix          | 29 ++++++++++++++++
- pkgs/development/ocaml-modules/carton/git.nix | 33 -------------------
- pkgs/top-level/ocaml-packages.nix             |  6 ++--
- 3 files changed, 31 insertions(+), 37 deletions(-)
- create mode 100644 pkgs/development/ocaml-modules/carton/git-lwt.nix
- delete mode 100644 pkgs/development/ocaml-modules/carton/git.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/carton/git-lwt.nix b/pkgs/development/ocaml-modules/carton/git-lwt.nix
-new file mode 100644
-index 000000000000..d3696c9acbde
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/carton/git-lwt.nix
-@@ -0,0 +1,29 @@
-+{
-+  buildDunePackage,
-+  alcotest-lwt,
-+  cachet-lwt,
-+  carton,
-+  carton-lwt,
-+  digestif,
-+}:
-+
-+buildDunePackage {
-+  pname = "carton-git-lwt";
-+
-+  inherit (carton) version src;
-+
-+  propagatedBuildInputs = [
-+    cachet-lwt
-+    carton
-+    carton-lwt
-+    digestif
-+  ];
-+
-+  doCheck = true;
-+
-+  checkInputs = [
-+    alcotest-lwt
-+  ];
-+
-+  inherit (carton) meta;
-+}
-diff --git a/pkgs/development/ocaml-modules/carton/git.nix b/pkgs/development/ocaml-modules/carton/git.nix
-deleted file mode 100644
-index 331f66bb31f4..000000000000
---- a/pkgs/development/ocaml-modules/carton/git.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{
--  buildDunePackage,
--  carton,
--  carton-lwt,
--  bigstringaf,
--  lwt,
--  fpath,
--  result,
--  fmt,
--  decompress,
--  astring,
--}:
--
--buildDunePackage {
--  pname = "carton-git";
--
--  inherit (carton) version src postPatch;
--  duneVersion = "3";
--
--  propagatedBuildInputs = [
--    carton
--    carton-lwt
--    bigstringaf
--    lwt
--    fpath
--    result
--    fmt
--    decompress
--    astring
--  ];
--
--  inherit (carton) meta;
--}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 5063ac532ce8..4cadc03a0967 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -233,11 +233,9 @@ let
- 
-         carton = callPackage ../development/ocaml-modules/carton { };
- 
--        carton-git = callPackage ../development/ocaml-modules/carton/git.nix { };
-+        carton-git-lwt = callPackage ../development/ocaml-modules/carton/git-lwt.nix { };
- 
--        carton-lwt = callPackage ../development/ocaml-modules/carton/lwt.nix {
--          git-binary = pkgs.git;
--        };
-+        carton-lwt = callPackage ../development/ocaml-modules/carton/lwt.nix { };
- 
-         cbor = callPackage ../development/ocaml-modules/cbor { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 514951`
+Commit: [`aeb63ecb6b7d347f7e6b46a785d66fac4fa34208`](https://github.com/NixOS/nixpkgs/commit/aeb63ecb6b7d347f7e6b46a785d66fac4fa34208) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aeb63ecb6b7d347f7e6b46a785d66fac4fa34208..pull/514951/head))
+Merge: [`57458ebd49d2fec30e2019420d8b516437d96d0e`](https://github.com/NixOS/nixpkgs/commit/57458ebd49d2fec30e2019420d8b516437d96d0e)
+
+Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/25153681941
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-514951-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/a91iwqjzd61byxvhbhzn927m1vm7i2sa-armitage-unstable-2022-12-05 \
+  /nix/store/spaqc0j9yjc54hpjv38shdi64kbg6z27-metasploit-framework-6.4.130 \
+  /nix/store/cy28jd402fzqacisf23vv7yzjpqw75h2-msfpc-1.4.5 \
+  /nix/store/wqxb797sqzv9f4i1yqy7wa869mll8n8y-social-engineer-toolkit-8.0.3
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-514951-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/kg1419zwkp7zvx7r4876skbi1wab0pzd-armitage-unstable-2022-12-05 \
+  /nix/store/vxvzj864kwhlm4lgxjj6d0nf5b1yw9z9-metasploit-framework-6.4.130 \
+  /nix/store/qhs6g19sp0kky2w9kvj8m8yb0c2d8cnf-msfpc-1.4.5 \
+  /nix/store/35n30g9h7rq6m7bkz9bjiw9zykgpacvb-social-engineer-toolkit-8.0.3
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-514951-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/dz03qxl0r4f0w07biw85nbsx46pv0hq7-armitage-unstable-2022-12-05 \
+  /nix/store/gn39ysfjw4nq1m0lbjf6zfyfs2zs76gk-metasploit-framework-6.4.130 \
+  /nix/store/g9c59w3kaqsyqxzjz7v61kzv9nh538xb-msfpc-1.4.5 \
+  /nix/store/ibrgbm5sy6c69hrhiwhshh2bkhzll4qa-social-engineer-toolkit-8.0.3
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-514951-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/65bis5km5nizgm0lg7clnr35nxrlxp05-armitage-unstable-2022-12-05 \
+  /nix/store/6hrjmi10p3kb0hzzvsiqmsc3fww5gn7q-metasploit-framework-6.4.130 \
+  /nix/store/p9ca2arldj6sp89b2xjyxqq7vcmp7dfw-msfpc-1.4.5 \
+  /nix/store/80pgpmp77h7iv509f76j93ivyrdiv1ci-social-engineer-toolkit-8.0.3
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- armitage
+- metasploit
+- msfpc
+- social-engineer-toolkit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- armitage
+- metasploit
+- msfpc
+- social-engineer-toolkit
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 4 packages built:
+
+- armitage
+- metasploit
+- msfpc
+- social-engineer-toolkit
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 4 packages built:
+
+- armitage
+- metasploit
+- msfpc
+- social-engineer-toolkit
