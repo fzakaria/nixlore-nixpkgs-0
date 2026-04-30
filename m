@@ -1,54 +1,34 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lomiri.lomiri-mediaplayer-app: Fix links in meta
-Date: Thu, 30 Apr 2026 05:18:44 +0000
-Message-ID: <514950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lomiri.lomiri-mediaplayer-app: Fix links in meta
+Date: Thu, 30 Apr 2026 05:18:45 +0000
+Message-ID: <514950.patch.4984181da926@nixpkgs.nixlore.dev>
+In-Reply-To: <514950@nixpkgs.nixlore.dev>
+References: <514950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514950/commits/4984181da926d37a65942e1db4493e4551a30f57
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Despite being a lomiri app and not being *super* critical, it's under core instead of apps.
-
-For:
-
-- #514132
-
-`meta.homepage` had the same bad assumption, so fix for that is in here as well.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514950
-base-commit: 060eb14f9405d242ca81a88a3eb97eba9a6de05b
+ .../lomiri/applications/lomiri-mediaplayer-app/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-mediaplayer-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-mediaplayer-app/default.nix
+index 994a1702b95d..98a44515affe 100644
+--- a/pkgs/desktops/lomiri/applications/lomiri-mediaplayer-app/default.nix
++++ b/pkgs/desktops/lomiri/applications/lomiri-mediaplayer-app/default.nix
+@@ -116,8 +116,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Media Player application for Ubuntu Touch devices";
+-    homepage = "https://gitlab.com/ubports/development/apps/lomiri-mediaplayer-app";
+-    changelog = "https://gitlab.com/ubports/development/apps/lomiri-mediaplayer-app/-/blob/${
++    homepage = "https://gitlab.com/ubports/development/core/lomiri-mediaplayer-app";
++    changelog = "https://gitlab.com/ubports/development/core/lomiri-mediaplayer-app/-/blob/${
+       if (!isNull finalAttrs.src.tag) then finalAttrs.src.tag else finalAttrs.src.rev
+     }/ChangeLog";
+     license = with lib.licenses; [
