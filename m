@@ -1,37 +1,42 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/36] strace: 6.19 -> 7.0
-Date: Thu, 30 Apr 2026 11:37:28 +0000
-Message-ID: <515038.patch.018287dfea71@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/36] nixos/getty: pass --issue-file explicitly
+Date: Thu, 30 Apr 2026 11:37:29 +0000
+Message-ID: <515038.patch.1b68f40be103@nixpkgs.nixlore.dev>
 In-Reply-To: <515038@nixpkgs.nixlore.dev>
 References: <515038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515038/commits/018287dfea7130629fc00fd92f4b270903e198ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515038/commits/1b68f40be1038282036247c6c847ae731d81ab6b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/strace/strace/releases/tag/v7.0
----
- pkgs/by-name/st/strace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+util-linux 2.42 switched agetty's default issue-file lookup from a
+hardcoded "/etc/issue" to ${sysconfdir}, which is $out/etc in nixpkgs,
+so the greeting is no longer found.
 
-diff --git a/pkgs/by-name/st/strace/package.nix b/pkgs/by-name/st/strace/package.nix
-index 9820ae631ab2..86f8b0fa4c42 100644
---- a/pkgs/by-name/st/strace/package.nix
-+++ b/pkgs/by-name/st/strace/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "strace";
--  version = "6.19";
-+  version = "7.0";
- 
-   src = fetchurl {
-     url = "https://strace.io/files/${finalAttrs.version}/strace-${finalAttrs.version}.tar.xz";
--    hash = "sha256-4HbIUe7AlySG7IQhZP3FRUf50Xq9PRRJ3osSD10pkUM=";
-+    hash = "sha256-bJJBm+Py7FYLMXKKRlIhfFmGTIZCunsbN3GxsBOtB0s=";
-   };
- 
-   separateDebugInfo = true;
+Point agetty at the real paths explicitly. The list matches what 2.41
+searched. Placed before extraArgs so users can still override it.
+
+This is a non-mass-rebuild stopgap until util-linux is built with
+--sysconfdir=/etc on staging.
+
+Fixes #514060
+---
+ nixos/modules/services/ttys/getty.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
+index f33a4edd2d66..35759716e08b 100644
+--- a/nixos/modules/services/ttys/getty.nix
++++ b/nixos/modules/services/ttys/getty.nix
+@@ -13,6 +13,8 @@ let
+   baseArgs = [
+     "--login-program"
+     "${cfg.loginProgram}"
++    "--issue-file"
++    "/etc/issue:/etc/issue.d:/run/issue:/run/issue.d"
+   ]
+   ++ optionals (cfg.autologinUser != null && !cfg.autologinOnce) [
+     "--autologin"
