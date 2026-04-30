@@ -1,50 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscodium: 1.112.01907 -> 1.116.02821
-Date: Thu, 30 Apr 2026 13:37:20 +0000
-Message-ID: <515068.patch.fdf5d58d9667@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/vscodium: Do not test onboarding screen
+Date: Thu, 30 Apr 2026 13:37:21 +0000
+Message-ID: <515068.patch.705db1eee824@nixpkgs.nixlore.dev>
 In-Reply-To: <515068@nixpkgs.nixlore.dev>
 References: <515068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515068/commits/fdf5d58d966761c9e94dd09e0bc16f980cc86aeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515068/commits/705db1eee8246caa5163e8e17bc6513df8b105a3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscodium.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+This is rewritten and disabled in vscodium.
+https://github.com/microsoft/vscode/commits/1.116.0/src/vs/workbench/contrib/welcomeOnboarding/browser/welcomeOnboarding.contribution.ts
+https://github.com/VSCodium/vscodium/commit/f66ae9798a768b0c57e2b941fc964b7564b676eb
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index d268bd74152c..45a88e87ae6e 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -27,12 +27,12 @@ let
+Just test whether "Search" shows in title bar.
+---
+ nixos/tests/vscodium.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/tests/vscodium.nix b/nixos/tests/vscodium.nix
+index eee205e69607..747dd4f70b82 100644
+--- a/nixos/tests/vscodium.nix
++++ b/nixos/tests/vscodium.nix
+@@ -64,9 +64,9 @@ let
  
-   hash =
-     {
--      x86_64-linux = "sha256-CP4tIZhDoC56T6N0RUebNRw3CjxG82odHt4WY8rgmS8=";
--      x86_64-darwin = "sha256-4EWKIXc+CKQLot7eN6Bkd/xigByEGafLMKJ832EOSwA=";
--      aarch64-linux = "sha256-5EwENP1lpHzqiWWeXNQzQOp/zAAEanSbDhWcMeup2sY=";
--      aarch64-darwin = "sha256-9n7kVtknqfSfTc2MmFps5bxSqMnL6KNhZgTb+DVUkhY=";
--      armv7l-linux = "sha256-aXGqp7ljvqDJNb5BMiBIm2CluIr70oiNPmR7BULLsv8=";
--      loongarch64-linux = "sha256-XPEssw+7NVKljyrWcc+Q2HzRr31seDwbdNn3EtyHlSY=";
-+      x86_64-linux = "sha256-gscXPWqnQV9nd9XWbL5YkCdyxxnDDEY4WpFAgx5G7a0=";
-+      x86_64-darwin = "sha256-H6sKVtQi++U7NvSkKWipjDDJQsTu0Zg3tp9kijL85eU=";
-+      aarch64-linux = "sha256-09C5ER/nZBphWHZRRAf9o/hyB6qc2mqIuxOLNdlVSfU=";
-+      aarch64-darwin = "sha256-utDPI80JCPcXTFvK65UR5CBlyb+EsocpHM0KWeojaUI=";
-+      armv7l-linux = "sha256-voNvX40YWm7oYrgNAIhoRE/9zZlIq/MgaGVlumDUaz4=";
-+      loongarch64-linux = "sha256-T7QGiIilEL2lR01yUZ70ubQ2XGgnL7NQ4xkt0MeDD3s=";
-     }
-     .${system} or throwSystem;
+           codium_running.wait() # type: ignore[union-attr]
+           with codium_running: # type: ignore[union-attr]
+-              # Wait until vscodium is visible. "File" is in the menu bar.
+-              machine.wait_for_text('(Get|Started|with|Customize|theme)')
+-              machine.screenshot('start_screen')
++              # Wait until vscodium is visible.
++              machine.wait_for_text('Search')
++              machine.screenshot('screen')
  
-@@ -43,7 +43,7 @@ buildVscode rec {
+               test_string = 'testfile'
  
-   # Please backport all compatible updates to the stable release.
-   # This is important for the extension ecosystem.
--  version = "1.112.01907";
-+  version = "1.116.02821";
-   pname = "vscodium";
- 
-   executableName = "codium";
