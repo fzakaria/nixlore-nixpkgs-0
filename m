@@ -1,51 +1,21 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] codex-acp: 0.9.2 -> 0.12.0
-Date: Thu, 30 Apr 2026 09:39:57 +0000
-Message-ID: <510691.c4351360218@nixpkgs.nixlore.dev>
-In-Reply-To: <510691@nixpkgs.nixlore.dev>
-References: <510691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] haskellPackages: stackage LTS 24.36 -> LTS 24.38
+Date: Thu, 30 Apr 2026 09:59:40 +0000
+Message-ID: <510883.r4204194706@nixpkgs.nixlore.dev>
+In-Reply-To: <510883@nixpkgs.nixlore.dev>
+References: <510883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510691#issuecomment-4351360218
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510883#pullrequestreview-4204194706
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Looking at the release timeline again, staging branch-off will be on the 11th of May. This is less than two weeks out - I think we won't get another cycle in between now and then. Thus, I consider this PR the last one to reach 26.05.
 
-Command: `nixpkgs-review pr 510691`
-Commit: [`8927ac98ffb66640ecc393d1015c0164471558dd`](https://github.com/NixOS/nixpkgs/commit/8927ac98ffb66640ecc393d1015c0164471558dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8927ac98ffb66640ecc393d1015c0164471558dd..pull/510691/head))
-Merge: [`8a1a6cc8e1fc1b6283326f7d1e4d3aa74321fd19`](https://github.com/NixOS/nixpkgs/commit/8a1a6cc8e1fc1b6283326f7d1e4d3aa74321fd19)
+Currently this branch looks in good shape. We only have `haskellPackages.ihp-migrate` failing, but I guess we can handle that on `staging` directly. We have #505221 anyway.
 
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/25156100339
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- codex-acp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- codex-acp
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- codex-acp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- codex-acp
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
