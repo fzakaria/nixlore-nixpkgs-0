@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volanta: 1.17.2 -> 1.17.5
-Date: Thu, 30 Apr 2026 19:50:09 +0000
-Message-ID: <515130.merged.1777578609@nixpkgs.nixlore.dev>
-In-Reply-To: <515130@nixpkgs.nixlore.dev>
-References: <515130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-clickhouse-datasource: 4.15.0 -> 4.16.0
+Date: Thu, 30 Apr 2026 19:51:29 +0000
+Message-ID: <515091.merged.1777578689@nixpkgs.nixlore.dev>
+In-Reply-To: <515091@nixpkgs.nixlore.dev>
+References: <515091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515130
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515091
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0affe307b1b81f678bfc13aa09158b26b3fb65b2.
+Merged into master as 0defe8ce5fe9f991f92e31aad61a8c814f771b3c.
