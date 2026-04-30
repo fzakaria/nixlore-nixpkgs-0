@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.niaaml: 2.2.0 -> 2.2.1
-Date: Thu, 30 Apr 2026 19:24:44 +0000
-Message-ID: <514929.r4207952790@nixpkgs.nixlore.dev>
-In-Reply-To: <514929@nixpkgs.nixlore.dev>
-References: <514929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 3.24.1 -> 3.24.2
+Date: Thu, 30 Apr 2026 19:25:24 +0000
+Message-ID: <514854.r4207955952@nixpkgs.nixlore.dev>
+In-Reply-To: <514854@nixpkgs.nixlore.dev>
+References: <514854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514929#pullrequestreview-4207952790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514854#pullrequestreview-4207955952
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
