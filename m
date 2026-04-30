@@ -1,17 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: deno
-Date: Thu, 30 Apr 2026 13:06:08 +0000
-Message-ID: <511900.c4352691428@nixpkgs.nixlore.dev>
-In-Reply-To: <511900@nixpkgs.nixlore.dev>
-References: <511900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svix-server: 1.90.0 -> 1.92.2
+Date: Thu, 30 Apr 2026 13:14:50 +0000
+Message-ID: <511957.c4352753259@nixpkgs.nixlore.dev>
+In-Reply-To: <511957@nixpkgs.nixlore.dev>
+References: <511957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511900#issuecomment-4352691428
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511957#issuecomment-4352753259
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deno has full LTO enabled: https://github.com/denoland/deno/blob/730198323c2532c316f2d01b7566e70b8c859f17/Cargo.toml#L473
-
-The `checkPhase` is what's failing for me, might be worth changing that over to a `debug` build, see #491095.
+@NixOS/nixpkgs-merge-bot merge
