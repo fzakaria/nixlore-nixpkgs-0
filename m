@@ -1,43 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nxv: 0.1.4 -> 0.6.1
-Date: Thu, 30 Apr 2026 08:10:21 +0000
-Message-ID: <514996.patch.bf0f40982fc3@nixpkgs.nixlore.dev>
-In-Reply-To: <514996@nixpkgs.nixlore.dev>
-References: <514996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright: 1.58.2 -> 1.59.1
+Date: Thu, 30 Apr 2026 08:12:54 +0000
+Message-ID: <514945.c4350760236@nixpkgs.nixlore.dev>
+In-Reply-To: <514945@nixpkgs.nixlore.dev>
+References: <514945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514996/commits/bf0f40982fc3874f546192ed719a137c2d1a2c3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514945#issuecomment-4350760236
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nx/nxv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nx/nxv/package.nix b/pkgs/by-name/nx/nxv/package.nix
-index 13b420dc4059..d9e3ba6ef74f 100644
---- a/pkgs/by-name/nx/nxv/package.nix
-+++ b/pkgs/by-name/nx/nxv/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nxv";
--  version = "0.1.4";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "utensils";
-     repo = "nxv";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-714babrR7inR+zkFSk8eqho4GIvUn6ITj7S54i5UcBI=";
-+    hash = "sha256-2B3J+jrZZUF1CE/chdSXNO6IAuruXfRUd6pG8dyWjpQ=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-oc/R/Z0dXqt6JTNCVzejTO2LEuTmiYHdn5WNsxQ8IHQ=";
-+  cargoHash = "sha256-1WiG2jIVPf0ess3oLbpPvaYSRzvwEJDe9BKaEWWptGE=";
- 
-   # Tests use mockito which needs to bind to localhost
-   __darwinAllowLocalNetworking = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514945 --package playwright-mcp --package playwright --package python313Packages.playwright --package playwright-test`
+Commit: `7cc8a6b08a51d3fd23b9c4fd2493e7e888e88507`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- playwright
+- playwright-mcp
+- playwright-test
+- python313Packages.playwright
+- python313Packages.playwright.dist (python313Packages.playwright.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- playwright
+- playwright-mcp
+- playwright-test
+- python313Packages.playwright
+- python313Packages.playwright.dist (python313Packages.playwright.dist.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- playwright
+- playwright-mcp
+- playwright-test
+- python313Packages.playwright
+- python313Packages.playwright.dist (python313Packages.playwright.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- playwright
+- playwright-mcp
+- playwright-test
+- python313Packages.playwright
+- python313Packages.playwright.dist (python313Packages.playwright.dist.dist)
