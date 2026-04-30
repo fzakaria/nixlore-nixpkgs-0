@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-pve-exporter: 3.8.2 -> 3.8.3
-Date: Thu, 30 Apr 2026 19:51:29 +0000
-Message-ID: <515094.merged.1777578689@nixpkgs.nixlore.dev>
-In-Reply-To: <515094@nixpkgs.nixlore.dev>
-References: <515094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auth0-cli: 1.29.0 -> 1.30.0
+Date: Thu, 30 Apr 2026 19:52:26 +0000
+Message-ID: <515104.merged.1777578746@nixpkgs.nixlore.dev>
+In-Reply-To: <515104@nixpkgs.nixlore.dev>
+References: <515104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515104
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57dc1443b89742efc7d77a425fe62281ccda2c04.
+Merged into master as 2beaa68974465ac3dccb7cf0178e2208eebe1e2d.
