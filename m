@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gallery-dl: 1.31.10 -> 1.32.1
-Date: Thu, 30 Apr 2026 23:50:22 +0000
-Message-ID: <515235.patch.33802474b132@nixpkgs.nixlore.dev>
-In-Reply-To: <515235@nixpkgs.nixlore.dev>
-References: <515235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinact: 3.9.0 -> 3.9.2
+Date: Thu, 30 Apr 2026 23:56:57 +0000
+Message-ID: <515223.c4356953234@nixpkgs.nixlore.dev>
+In-Reply-To: <515223@nixpkgs.nixlore.dev>
+References: <515223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515235/commits/33802474b1321fe0104a9d6384d03ddecffbaa9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515223#issuecomment-4356953234
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gallery-dl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/by-name/ga/gallery-dl/package.nix b/pkgs/by-name/ga/gallery-dl/package.nix
-index e14efc3c0ab6..a7e3de1ed9e4 100644
---- a/pkgs/by-name/ga/gallery-dl/package.nix
-+++ b/pkgs/by-name/ga/gallery-dl/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "gallery-dl";
--  version = "1.31.10";
-+  version = "1.32.1";
-   pyproject = true;
- 
-   src = fetchFromCodeberg {
-     owner = "mikf";
-     repo = "gallery-dl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-npt9jbBBHgjURmayhNgkSTQZYLC1aysDR83dLOm2Z/s=";
-+    hash = "sha256-5GVwCVpoxpC32VHh1Ju50bhtvwTmZQnuqEIPFu99njQ=";
-   };
- 
-   build-system = [ python3Packages.setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
