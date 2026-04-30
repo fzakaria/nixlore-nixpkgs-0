@@ -2,27 +2,22 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] metasploit: 6.4.128 -> 6.4.130
 Date: Thu, 30 Apr 2026 05:23:04 +0000
-Message-ID: <514951.r4202609436@nixpkgs.nixlore.dev>
-In-Reply-To: <514951@nixpkgs.nixlore.dev>
-References: <514951@nixpkgs.nixlore.dev>
+Message-ID: <514951.rc3165797947@nixpkgs.nixlore.dev>
+In-Reply-To: <514951.patch.aeb63ecb6b7d@nixpkgs.nixlore.dev>
+References: <514951@nixpkgs.nixlore.dev> <514951.patch.aeb63ecb6b7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514951#pullrequestreview-4202609436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514951#discussion_r3165797947
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/pkgs/tools/security/metasploit/default.nix b/pkgs/tools/security/metasploit/default.nix
+> @@ -18,13 +18,13 @@ let
+>  in
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "metasploit-framework";
+> -  version = "6.4.128";
+> +  version = "6.4.130";
 
-> [!NOTE]
-> Copilot was unable to run its full agentic suite in this review.
-
-Updates the Nixpkgs `metasploit-framework` package to a newer upstream release by bumping the version and updating the fixed-output source hash accordingly.
-
-**Changes:**
-- Bump `metasploit-framework` from `6.4.128` to `6.4.130`.
-- Update `fetchFromGitHub` `sha256` to match the new tag contents.
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+The PR description requests linking to an upstream changelog (or describing notable changes) for package updates, but none is provided. Please add a brief summary and a link to the upstream release notes / compare view for 6.4.128 -> 6.4.130 so reviewers can assess potential breakage.
