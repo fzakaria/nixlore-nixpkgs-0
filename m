@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "AnyTimeTraveler" <AnyTimeTraveler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages.*: enable packages that build on aarch64-darwin
-Date: Thu, 30 Apr 2026 10:24:54 +0000
-Message-ID: <513246.r4204340496@nixpkgs.nixlore.dev>
-In-Reply-To: <513246@nixpkgs.nixlore.dev>
-References: <513246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aphorme: 0.1.19 -> 0.2.0
+Date: Thu, 30 Apr 2026 12:54:08 +0000
+Message-ID: <513333.c4352611053@nixpkgs.nixlore.dev>
+In-Reply-To: <513333@nixpkgs.nixlore.dev>
+References: <513333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513246#pullrequestreview-4204340496
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513333#issuecomment-4352611053
+X-GitHub-Login: AnyTimeTraveler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please make sure the two `haskellPackages.*` commits are atomic, i.e. regenerate hackage-packages on *each* of them, not in a separate single commit afterwards.
+Tested locally with the instructions above.
