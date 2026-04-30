@@ -1,44 +1,15 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-agent-acp: 0.21.0 -> 0.32.0
-Date: Thu, 30 Apr 2026 19:44:44 +0000
-Message-ID: <515145.c4355653206@nixpkgs.nixlore.dev>
-In-Reply-To: <515145@nixpkgs.nixlore.dev>
-References: <515145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdncheck: 1.2.32 -> 1.2.33
+Date: Thu, 30 Apr 2026 19:44:50 +0000
+Message-ID: <515135.merged.1777578290@nixpkgs.nixlore.dev>
+In-Reply-To: <515135@nixpkgs.nixlore.dev>
+References: <515135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515145#issuecomment-4355653206
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515135
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 515145`
-Commit: [`511560d7358886d60dfd07a36781564ce96806f4`](https://github.com/NixOS/nixpkgs/commit/511560d7358886d60dfd07a36781564ce96806f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/511560d7358886d60dfd07a36781564ce96806f4..pull/515145/head))
-Merge: [`e44e2c3afdd30de0475d58d7e0a417714b7242b3`](https://github.com/NixOS/nixpkgs/commit/e44e2c3afdd30de0475d58d7e0a417714b7242b3)
-
-Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/25185625790
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- claude-agent-acp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- claude-agent-acp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- claude-agent-acp
+Merged into master as 5f68e0094165ff797c5c0ecac7247952317aee58.
