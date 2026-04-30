@@ -1,24 +1,57 @@
-From: "ejiektpobehuk" <ejiektpobehuk@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy: fix deps fetch by pinning go and providing hashes
-Date: Thu, 30 Apr 2026 17:21:38 +0000
-Message-ID: <512623.c4354621870@nixpkgs.nixlore.dev>
-In-Reply-To: <512623@nixpkgs.nixlore.dev>
-References: <512623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vncdotool: 1.2.0 -> 1.3.0
+Date: Thu, 30 Apr 2026 17:30:27 +0000
+Message-ID: <512872.c4354675381@nixpkgs.nixlore.dev>
+In-Reply-To: <512872@nixpkgs.nixlore.dev>
+References: <512872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512623#issuecomment-4354621870
-X-GitHub-Login: ejiektpobehuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512872#issuecomment-4354675381
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@djacu thank you!
-This way it's much easier for me to review =]
+Try running `nix-build -A vncdo`, i.e., building the package. This currently fails due to a few Python tests failing:
 
-The only thing left is to figure out the aarch64-linux hash. I might be able to get it tomorrow.
+```
+[...]
+FAILED tests/functional/test_proxy.py::TestLogEvents::test_key_alpha - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_proxy.py::TestLogEvents::test_key_ctrl_a - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_proxy.py::TestLogEvents::test_mouse - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_screen.py::TestVNCCapture::testCaptureCapture - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_screen.py::TestVNCCapture::testCaptureExample - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_screen.py::TestVNCCapture::testCaptureLocalCursor - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_screen.py::TestVNCCapture::testCaptureNoCursor - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_screen.py::TestVNCCapture::testExpectExampleExactly - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_screen.py::TestVNCCapture::testExpectExampleSloppy - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_screen.py::TestVNCCapture::testExpectFailsExample - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_send_events.py::TestSendEvents::test_key_alpha - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_send_events.py::TestSendEvents::test_key_ctrl_a - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_send_events.py::TestSendEvents::test_mouse_click_button_two - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_send_events.py::TestSendEvents::test_mouse_drag - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_send_events.py::TestSendEvents::test_mouse_move - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_send_events.py::TestSendEvents::test_read_files - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+FAILED tests/functional/test_send_events.py::TestSendEvents::test_type - subprocess.CalledProcessError: Command '['make', '-f', '/build/source/libvn...
+ERROR tests/functional/test_screen.py::TestVNCCapture::testCaptureCapture - FileNotFoundError: [Errno 2] No such file or directory: '/build/tmpmk1kmb4z...
+ERROR tests/functional/test_screen.py::TestVNCCapture::testCaptureExample - FileNotFoundError: [Errno 2] No such file or directory: '/build/tmpuwl5of_z...
+ERROR tests/functional/test_screen.py::TestVNCCapture::testCaptureLocalCursor - FileNotFoundError: [Errno 2] No such file or directory: '/build/tmpvkhs7bto...
+ERROR tests/functional/test_screen.py::TestVNCCapture::testCaptureNoCursor - FileNotFoundError: [Errno 2] No such file or directory: '/build/tmpef6wc80v...
+[...]
+```
 
-Two nitpicks:
-- A short comment near `depsHash` reminding future Go bumpers that `_GO_SDKS` in `0005-…patch` must be regenerated when `GO_VERSION` changes upstream.
-- This patch adds `_GO_SDKS` for darwin while the package doesn't support darwin. Leaving as-is is probably fine since it matches upstream's call shape; flagging in case you have a strong preference.
+The pytest logs also provide the following clue:
 
-I hope you'll succeed in bringing the patch upstream!
+```
+make: curl: No such file or directory
+make: *** [/build/source/libvncserver.mk:33: .vncdo/LibVNCServer-0.9.14.tar.gz] Error 127
+```
+
+Taking a closer look at [`tests/functional/libvncserver.py`](https://github.com/sibson/vncdotool/blob/v1.3.0/tests/functional/libvncserver.py), upstream seems to try to download and build LibVNCServer examples as part of its "functional" test suite. This cannot succeed because the Nix sandbox, in which Nix builds are executed, disallows external network access to reduce sources of nondeterminism.
+
+One way to provide the functional tests with the necessary built LibVNCServer examples would be to get them from 
+one of the `libvncserver` outputs. Unfortunately, while this derivation supports overriding with `buildExamples = true`, upstream LibVNCServer doesn't seem to provide a way to install the examples. Therefore, there are no built examples in any of the `libvncserver` outputs. [Previous](https://github.com/LibVNC/libvncserver/pull/599) [PRs](https://github.com/LibVNC/libvncserver/pull/650) to add support for this were closed.
+
+Given that there doesn't seem to be an easy way to get ahold of the built LibVNCServer examples, I would suggest disabling the functional tests by setting `disabledTestPaths = [ "tests/functional" ];` as documented [here](https://nixos.org/manual/nixpkgs/unstable/#using-pytestcheckhook) and adding a comment explaining the situation.
+
+Alternatively, you could try to patch `tests/functional/libvncserver.py` to set a custom `LIBVNCSERVER_DIR` when invoking make from Python, but I'm not sure that's worth the hassle.
