@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "gen740" <gen740@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-firestore: switch to github
-Date: Thu, 30 Apr 2026 21:20:43 +0000
-Message-ID: <514551.merged.1777584043@nixpkgs.nixlore.dev>
-In-Reply-To: <514551@nixpkgs.nixlore.dev>
-References: <514551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: fix `import std` support with Clang + LLVM libc++
+Date: Thu, 30 Apr 2026 21:55:56 +0000
+Message-ID: <514323.c4356426526@nixpkgs.nixlore.dev>
+In-Reply-To: <514323@nixpkgs.nixlore.dev>
+References: <514323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514551
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514323#issuecomment-4356426526
+X-GitHub-Login: gen740
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 259fba6fef6a15cf29494f88c44f73c48d20855e.
+I force-pushed to refactor the clang-scan-deps wrapping.
+
+The original implementation manually called `substituteAll` and created a `-unwrapped` symlink, reusing the clangd-specific `clang-tools/wrapper` script. It has been replaced with a dedicated `clang-scan-deps-wrapper.sh` using the existing `wrap` function, consistent with how other tools (e.g. `go-wrapper.sh`, `gnat-wrapper.sh`) are handled.
