@@ -1,27 +1,18 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Thu, 30 Apr 2026 09:54:12 +0000
-Message-ID: <514587.rc3167083638@nixpkgs.nixlore.dev>
-In-Reply-To: <514587.rc3164150206@nixpkgs.nixlore.dev>
-References: <514587@nixpkgs.nixlore.dev> <514587.rc3164150206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] git: fix flaky t7703 on ZFS by ignoring ls -l 'total' line
+Date: Thu, 30 Apr 2026 09:55:38 +0000
+Message-ID: <514713.c4351464514@nixpkgs.nixlore.dev>
+In-Reply-To: <514713@nixpkgs.nixlore.dev>
+References: <514713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3167083638
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514713#issuecomment-4351464514
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
->  
->  Please don't blow up situations where progress is happening but is merely not going fast enough for your tastes.
->  Honking in a traffic jam will not make you go any faster.
-> +
-> +# Automation/AI policy
+I've done about a dozen rebuilds of `gitMinimal` on my server using zfs with and without this PR cherry-picked onto master, and it consistently solves the `t7703-repack-geometric.sh` test failures for me.
+I did get some other random test failures*, but never `t7703` again.
 
-> It would be very difficult, and take a much longer time, for a near total ban on LLMs to gain widespread community acceptance
-
-Which is why a moratorium is a reasonable start
-
-EDIT: Meaning, a moratorium until we've figured out how to define "safe ways of using \"AI\"" if any, such as a definition of some sort of "slow mode" operation: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3167076386
+[*] `t3920-crlf-messages.sh` twice, `t4124-apply-ws-rule.sh`, `t4200-rerere.sh` both once.
