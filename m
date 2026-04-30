@@ -1,30 +1,35 @@
-From: "Thierry Hammer" <thierry.hammer@googlemail.com>
+From: "Thierry Hammer" <freddymaerz@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] john: add therealhammer to maintainerlist
-Date: Thu, 30 Apr 2026 18:29:20 +0000
-Message-ID: <515122.patch.6130d0b14125@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Maintaines-list: Add therealhammer
+Date: Thu, 30 Apr 2026 18:29:21 +0000
+Message-ID: <515122.patch.cb48bb6f90d4@nixpkgs.nixlore.dev>
 In-Reply-To: <515122@nixpkgs.nixlore.dev>
 References: <515122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515122/commits/6130d0b14125cd3b939580702f7ba44e43bfb9b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515122/commits/cb48bb6f90d41c83783fc655dd7c3340ff687111
 X-GitHub-Login: therealhammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jo/john/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/jo/john/package.nix b/pkgs/by-name/jo/john/package.nix
-index 9b57e0540461..c3270044195f 100644
---- a/pkgs/by-name/jo/john/package.nix
-+++ b/pkgs/by-name/jo/john/package.nix
-@@ -142,6 +142,7 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/openwall/john/";
-     maintainers = with lib.maintainers; [
-       cherrykitten
-+      therealhammer
-     ];
-     platforms = lib.platforms.unix;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bd3a40644c0e..622cb3487eac 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27299,6 +27299,12 @@
+     githubId = 79593869;
+     name = "Gramdalf";
    };
++  therealhammer = {
++    email = "thierry.hammer@googlemail.com";
++    github = "therealhammer";
++    githubId = 32392096;
++    name = "Thierry Hammer";
++  };
+   therealr5 = {
+     email = "rouven@rfive.de";
+     github = "rouven0";
