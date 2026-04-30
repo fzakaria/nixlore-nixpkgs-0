@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webex: 45.10.1.33646 -> 46.4.0.34620
-Date: Thu, 30 Apr 2026 21:59:03 +0000
-Message-ID: <512292.merged.1777586343@nixpkgs.nixlore.dev>
-In-Reply-To: <512292@nixpkgs.nixlore.dev>
-References: <512292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dioxus-cli: 0.7.5 -> 0.7.6
+Date: Thu, 30 Apr 2026 22:34:54 +0000
+Message-ID: <512370.merged.1777588494@nixpkgs.nixlore.dev>
+In-Reply-To: <512370@nixpkgs.nixlore.dev>
+References: <512370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512370
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a88ee0148dffbb33bd8ebac54ac7995acc65c712.
+Merged into master as 3944e43aaced7d9d654ba7bac3d269c1b83c7cee.
