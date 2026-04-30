@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dokieli: 0-unstable-2026-04-20 -> 0-unstable-2026-04-27
-Date: Thu, 30 Apr 2026 08:03:13 +0000
-Message-ID: <514991.patch.30838bf80b4e@nixpkgs.nixlore.dev>
-In-Reply-To: <514991@nixpkgs.nixlore.dev>
-References: <514991@nixpkgs.nixlore.dev>
+Subject: Remote Code Execution in Ollama via Update Mechanism
+Date: Thu, 30 Apr 2026 08:04:00 +0000
+Message-ID: <514992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514991/commits/30838bf80b4ea1e26185b3b77598e7016d7b99bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514992
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dokieli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2026-42249](https://nvd.nist.gov/vuln/detail/CVE-2026-42249)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1292)
+- affected package maintainers: cc @abysssol, @dit7ya, @prusnak
 
-diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
-index bb4af11071fb..26b0b81c1260 100644
---- a/pkgs/by-name/do/dokieli/package.nix
-+++ b/pkgs/by-name/do/dokieli/package.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dokieli";
--  version = "0-unstable-2026-04-20";
-+  version = "0-unstable-2026-04-27";
- 
-   src = fetchFromGitHub {
-     owner = "dokieli";
-     repo = "dokieli";
--    rev = "01714c999c7b2390ae15f092ef5b7b4d6cc9c3e8";
--    hash = "sha256-PRU4X3lVRnPvvVPzabJ/J2ly4eyFwCxSsKuL0yuRy2I=";
-+    rev = "4d0ad172bb02245d93abb3290a51e9743a880876";
-+    hash = "sha256-Xkj2H5a5uTqGpOuLPo5BLM7vEGx5eaznX1w0CiNQFZA=";
-   };
- 
-   missingHashes = ./missing-hashes.json;
+## Description
+
+Ollama for Windows contains a Remote Code Execution vulnerability in its update mechanism due to improper handling of attacker‑controlled HTTP response headers. When downloading updates, the application constructs local file paths using values derived from HTTP headers without validation. These values are passed directly to filepath.Join, allowing path traversal sequences (../) to be resolved and enabling files to be written outside the intended update staging directory.
+An attacker who can influence update responses can exploit this flaw to write arbitrary executables to attacker‑chosen locations accessible to the current user, including the Windows Startup directory. This allows execution of arbitrary executables.
+
+Critically, when chained with CVE‑2026‑42248 (Missing Signature Verification for Updates), an attacker can deliver malicious payloads that are written to sensitive locations and executed automatically. Because Ollama for Windows performs silent automatic updates and executes staged binaries without user interaction, this results in automatic and persistent code execution without user awareness.
+
+Maintainers of this project were notified early about this vulnerability, but didn't respond with the details of vulnerability or vulnerable version range. Versions from 0.12.10 to 0.17.5 were tested and confirmed as vulnerable, other versions were not tested but might also be vulnerable.
+
+## References
+
+- https://cert.pl/en/posts/2026/04/CVE-2026-42248/ (`third-party-advisory`)
+
+Affected packages
+- `ollama` (0.12.11@nixos-25.11, 0.21.0@nixos-unstable)
+- `ollama-cpu` (0.12.11@nixos-25.11, 0.21.0@nixos-unstable)
+- `ollama-cuda` (0.12.11@nixos-25.11, 0.21.0@nixos-unstable)
+- `ollama-rocm` (0.12.11@nixos-25.11, 0.21.0@nixos-unstable)
+- `ollama-vulkan` (0.12.11@nixos-25.11, 0.21.0@nixos-unstable)
+- `pkgsRocm.ollama` (0.12.11@nixos-25.11, 0.21.0@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/514992
