@@ -1,23 +1,29 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-test-driver: Make a library
-Date: Thu, 30 Apr 2026 16:00:16 +0000
-Message-ID: <515095.c4354036757@nixpkgs.nixlore.dev>
-In-Reply-To: <515095@nixpkgs.nixlore.dev>
-References: <515095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro-cli: 2.0.1 -> 2.2.0
+Date: Thu, 30 Apr 2026 16:01:23 +0000
+Message-ID: <515074.c4354050265@nixpkgs.nixlore.dev>
+In-Reply-To: <515074@nixpkgs.nixlore.dev>
+References: <515074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515095#issuecomment-4354036757
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515074#issuecomment-4354050265
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @pkpbynum, can you show me more how you intend to use it?
+@jamesward wants to merge this PR.
 
-an overlay like this should suffice to my understanding:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jamesward is a maintainer of all touched packages on the master branch.
 
-```nix
-final: prev: {
-  nixos-test-driver = pkgs.callPackage ./my/completely/different/implementation { };
-}
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
