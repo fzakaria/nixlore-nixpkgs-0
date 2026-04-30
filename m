@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.otter-grader: init at 6.1.6; python3Packages.fica: init at 0.4.1
-Date: Thu, 30 Apr 2026 13:10:09 +0000
-Message-ID: <512278.rc3168138784@nixpkgs.nixlore.dev>
-In-Reply-To: <512278.rc3164251705@nixpkgs.nixlore.dev>
-References: <512278@nixpkgs.nixlore.dev> <512278.rc3164251705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] virtualbox: 7.2.6 -> 7.2.8
+Date: Thu, 30 Apr 2026 13:11:24 +0000
+Message-ID: <512148.r4205370199@nixpkgs.nixlore.dev>
+In-Reply-To: <512148@nixpkgs.nixlore.dev>
+References: <512148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512278#discussion_r3168138784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512148#pullrequestreview-4205370199
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fica/default.nix b/pkgs/development/python-modules/fica/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    sphinx
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "fica"
-> +  ];
-> +
-> +  meta = {
+Approved.
 
-python already has a default one
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
