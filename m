@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Glances Vulnerable to Cross-Origin Information Disclosure via Unauthenticated REST API (/api/4) due to Permissive CORS
-Date: Thu, 30 Apr 2026 08:32:45 +0000
-Message-ID: <512426.closed.1777537965@nixpkgs.nixlore.dev>
-In-Reply-To: <512426@nixpkgs.nixlore.dev>
-References: <512426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glances: 4.5.3.2 -> 4.5.4
+Date: Thu, 30 Apr 2026 08:33:33 +0000
+Message-ID: <512458.c4350915085@nixpkgs.nixlore.dev>
+In-Reply-To: <512458@nixpkgs.nixlore.dev>
+References: <512458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512426
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512458#issuecomment-4350915085
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-512458-to-release-25.11 origin/release-25.11
+cd .worktree/backport-512458-to-release-25.11
+git switch --create backport-512458-to-release-25.11
+git cherry-pick -x 422e4e905000021b0ca2a0555049e11fda344f18
+```
