@@ -1,13 +1,13 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Thu, 30 Apr 2026 00:04:07 +0000
-Message-ID: <514587.rc3164890574@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2026 00:09:28 +0000
+Message-ID: <514587.rc3164904427@nixpkgs.nixlore.dev>
 In-Reply-To: <514587.rc3164402897@nixpkgs.nixlore.dev>
 References: <514587@nixpkgs.nixlore.dev> <514587.rc3164402897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3164890574
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3164904427
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +Any use of automated tools to generate non‐trivial amounts of output as part of a contribution, in whole or in part, verbatim or edited, is covered by this policy, except as listed in the Exemptions section.
 > +Both LLM‐based AI tools and hand‐written automation are covered.
 
-> TBH, disclosing use of nix-init is IMO beneficial to the reviewer.
+> > I think nix init is still configured to use some anachronisms like rev and sha256 (at least last time I used it)
+> 
+> that is fixed now
 
-Agreed too. And that could be automated for the `--commit` flag, where adding a `Assisted-by: nix-init` would make sense
-
-> I think nix init is still configured to use some anachronisms like rev and sha256 (at least last time I used it)
-
-that is fixed now
+Sure, that individual case has been fixed, but that's not the point; the point is that `nix-init` will always lack in adherence to nixpkgs standards, and I could name a couple of other basic issues that have not been addressed for literal years.
