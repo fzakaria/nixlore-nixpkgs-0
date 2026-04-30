@@ -1,69 +1,59 @@
-From: "ambiso" <ambisotopy@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] addchain: init at 0.4.0
-Date: Thu, 30 Apr 2026 15:17:11 +0000
-Message-ID: <515093.patch.68b0f06c1a9c@nixpkgs.nixlore.dev>
-In-Reply-To: <515093@nixpkgs.nixlore.dev>
-References: <515093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thunderbird-cli{,-bridge,-mcp}: init at 1.0.2
+Date: Thu, 30 Apr 2026 15:17:59 +0000
+Message-ID: <515092.c4353727728@nixpkgs.nixlore.dev>
+In-Reply-To: <515092@nixpkgs.nixlore.dev>
+References: <515092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515093/commits/68b0f06c1a9c8c88caf38b365e7c0628d5df98fb
-X-GitHub-Login: ambiso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515092#issuecomment-4353727728
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/addchain/package.nix | 44 ++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/ad/addchain/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ad/addchain/package.nix b/pkgs/by-name/ad/addchain/package.nix
-new file mode 100644
-index 000000000000..03a03ebe70f2
---- /dev/null
-+++ b/pkgs/by-name/ad/addchain/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+buildGoModule rec {
-+  pname = "addchain";
-+  version = "0.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "mmcloughlin";
-+    repo = "addchain";
-+    tag = "v${version}";
-+    fetchSubmodules = false;
-+    hash = "sha256-msuZgNYqN1QldrbXJJ4BFXYhUsllAPt8W0KRrr8p6TM=";
-+  };
-+
-+  vendorHash = "sha256-qxlVGkbm95WFmH0+48XRXwrF7HRUWFxYHFzmFOaj4GA=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/mmcloughlin/addchain/meta.buildversion=${version}"
-+  ];
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  subPackages = [ "cmd/addchain" ];
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "addchain generates short addition chains for exponents of cryptographic interest with results rivaling the best hand-optimized chains";
-+    homepage = "https://github.com/mmcloughlin/addchain";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [
-+      ambiso
-+    ];
-+    mainProgram = "addchain";
-+  };
-+}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515092`
+Commit: [`8d0176d2c0efaec98ce6a2ed768c980da54793df`](https://github.com/NixOS/nixpkgs/commit/8d0176d2c0efaec98ce6a2ed768c980da54793df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8d0176d2c0efaec98ce6a2ed768c980da54793df..pull/515092/head))
+Merge: [`4f2bdff4538fbe72b86167b5465084d053beea4b`](https://github.com/NixOS/nixpkgs/commit/4f2bdff4538fbe72b86167b5465084d053beea4b)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/25173274906
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- thunderbird-cli
+- thunderbird-cli-bridge
+- thunderbird-cli-mcp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- thunderbird-cli
+- thunderbird-cli-bridge
+- thunderbird-cli-mcp
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- thunderbird-cli
+- thunderbird-cli-bridge
+- thunderbird-cli-mcp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- thunderbird-cli
+- thunderbird-cli-bridge
+- thunderbird-cli-mcp
