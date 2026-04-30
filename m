@@ -1,30 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.agentic-threat-hunting-framework: 0.11.2 -> 0.12.0
-Date: Thu, 30 Apr 2026 22:35:36 +0000
-Message-ID: <515156.c4356623074@nixpkgs.nixlore.dev>
-In-Reply-To: <515156@nixpkgs.nixlore.dev>
-References: <515156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] dioxus-cli: 0.7.5 -> 0.7.6
+Date: Thu, 30 Apr 2026 22:36:21 +0000
+Message-ID: <515219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515156#issuecomment-4356623074
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515219
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #512370.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 515156`
-Commit: `2ad4e9ff5bc92b4be0419179a458cf97dfba0026`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.agentic-threat-hunting-framework
-- python313Packages.agentic-threat-hunting-framework.dist
-- python314Packages.agentic-threat-hunting-framework
-- python314Packages.agentic-threat-hunting-framework.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/515219
+base-commit: 61aaef830bdfaaeb09ab4f6211ee3c045879b002
