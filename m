@@ -1,42 +1,46 @@
-From: "Victor Quintana" <435victorjavier@gmail.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/cloudflare-warp: add option to disable warp taskbar service
-Date: Thu, 30 Apr 2026 17:39:22 +0000
-Message-ID: <515115.patch.b0e32daef9e6@nixpkgs.nixlore.dev>
-In-Reply-To: <515115@nixpkgs.nixlore.dev>
-References: <515115@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] lib/customization: various performance improvements
+Date: Thu, 30 Apr 2026 17:40:08 +0000
+Message-ID: <515116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515115/commits/b0e32daef9e6c86c17c42f0365957144a3e7dd27
-X-GitHub-Login: 435vic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515116
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/cloudflare-warp.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Things done
 
-diff --git a/nixos/modules/services/networking/cloudflare-warp.nix b/nixos/modules/services/networking/cloudflare-warp.nix
-index 9cd946903adc..809911ba29aa 100644
---- a/nixos/modules/services/networking/cloudflare-warp.nix
-+++ b/nixos/modules/services/networking/cloudflare-warp.nix
-@@ -34,6 +34,10 @@ in
-     openFirewall = lib.mkEnableOption "opening UDP ports in the firewall" // {
-       default = true;
-     };
-+
-+    enableTaskbar = lib.mkEnableOption "the Warp taskbar user service" // {
-+      default = true;
-+    };
-   };
- 
-   config = lib.mkIf cfg.enable {
-@@ -93,6 +97,8 @@ in
-           Group = "root";
-         };
-     };
-+
-+    systemd.user.services.warp-taskbar.enable = cfg.enableTaskbar;
-   };
- 
-   meta.maintainers = with lib.maintainers; [ treyfortmuller ];
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515116
+base-commit: d6ef71b2868bd85bbf92e733b03286a9f097dc7a
