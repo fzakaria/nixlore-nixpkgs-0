@@ -1,13 +1,13 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gh: opt out of telemetry collection by default
-Date: Thu, 30 Apr 2026 18:28:11 +0000
-Message-ID: <515047.rc3170052102@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2026 18:31:58 +0000
+Message-ID: <515047.rc3170074102@nixpkgs.nixlore.dev>
 In-Reply-To: <515047.rc3169686987@nixpkgs.nixlore.dev>
 References: <515047@nixpkgs.nixlore.dev> <515047.rc3169686987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515047#discussion_r3170052102
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515047#discussion_r3170074102
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    wrapProgram $out/bin/gh \
 > +      --set GH_TELEMETRY false
 
-Okay, now I get it. Yes that would be preferable I guess. Do you want to create a follow-up PR?
+sure
