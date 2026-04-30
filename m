@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pkpbynum" <pkpbynum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel-kazel: 0.2.5 -> 0.2.6
-Date: Thu, 30 Apr 2026 16:12:36 +0000
-Message-ID: <515102.patch.1c22909ccb58@nixpkgs.nixlore.dev>
-In-Reply-To: <515102@nixpkgs.nixlore.dev>
-References: <515102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: Make a library
+Date: Thu, 30 Apr 2026 16:13:25 +0000
+Message-ID: <515095.c4354139452@nixpkgs.nixlore.dev>
+In-Reply-To: <515095@nixpkgs.nixlore.dev>
+References: <515095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515102/commits/1c22909ccb587584f5322326b332c3f3afee0ec2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515095#issuecomment-4354139452
+X-GitHub-Login: pkpbynum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bazel-kazel/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Hi @pkpbynum, can you show me more how you intend to use it?
+> 
+> an overlay like this should suffice to my understanding:
+> 
+> ```nix
+> final: prev: {
+>   nixos-test-driver = pkgs.callPackage ./my/completely/different/implementation { };
+> }
+> ```
 
-diff --git a/pkgs/by-name/ba/bazel-kazel/package.nix b/pkgs/by-name/ba/bazel-kazel/package.nix
-index 0efa09dcf4bd..81c469bb0993 100644
---- a/pkgs/by-name/ba/bazel-kazel/package.nix
-+++ b/pkgs/by-name/ba/bazel-kazel/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "bazel-kazel";
--  version = "0.2.5";
-+  version = "0.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "repo-infra";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-Y9VOlFrFmJQCQuwf3UztHGuJqmq/lSibTbI3oGjtNuE=";
-+    sha256 = "sha256-m3DoReEtgkRaAfj6fcPFBaUgng4E4wFLU2Lsaug46PU=";
-   };
- 
-   vendorHash = "sha256-1+7Mx1Zh1WolqTpWNe560PRzRYaWVUVLvNvUOysaW5I=";
+Yes, that's true. I think overriding the option/using `readOnly = false` is just more ergonomic than using an overlay. I'm happy to remove it from this PR if desired.
+
+The primary part of this PR is exposing the test driver as a library: I want to continue using some of the primitives (`Machine`, `VLan`, etc.), but essentially replace the logic in `main`. For example, we have `extraDriverArgs` today, but adding an argument causes the `main` impl to throw with an argparse error--so it's not _really_ extensible without being able to replace `main`. As an extra aside--it would be nice to have the library accessible to enable better DX/intellisense when working with test scripts as separate python files ([e.g.](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/pam/test_chfn.py)).
