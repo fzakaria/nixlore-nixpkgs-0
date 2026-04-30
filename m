@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reilandeubank" <reilandeubank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-redis-exporter: 1.82.0 -> 1.83.0
-Date: Thu, 30 Apr 2026 19:28:52 +0000
-Message-ID: <515140.patch.eb9a9e107257@nixpkgs.nixlore.dev>
-In-Reply-To: <515140@nixpkgs.nixlore.dev>
-References: <515140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] github-copilot-cli: 1.0.32 -> 1.0.39
+Date: Thu, 30 Apr 2026 19:31:10 +0000
+Message-ID: <515141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515140/commits/eb9a9e1072570bd39b9da514edcccd50ddcf04e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515141
+X-GitHub-Login: reilandeubank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-redis-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bump the version of `github-copilot-cli` from 1.0.32 to 1.0.39. [Changelog](https://github.com/github/copilot-cli/compare/v1.0.32...v1.0.39)
 
-diff --git a/pkgs/by-name/pr/prometheus-redis-exporter/package.nix b/pkgs/by-name/pr/prometheus-redis-exporter/package.nix
-index 2a54c9f1d272..c29d0cdc82c3 100644
---- a/pkgs/by-name/pr/prometheus-redis-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-redis-exporter/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "redis_exporter";
--  version = "1.82.0";
-+  version = "1.83.0";
- 
-   src = fetchFromGitHub {
-     owner = "oliver006";
-     repo = "redis_exporter";
-     rev = "v${version}";
--    sha256 = "sha256-zmJe3AQTYGDR2/reof0MRkN+JRx6jPKN98M4iGdAjUw=";
-+    sha256 = "sha256-3KT5GsUxHG2t7C7aATo8MpAP5az663dBH5vHesDuBpQ=";
-   };
- 
--  vendorHash = "sha256-ZiYyFEzG8Si5+sCYrqU0Ka1qogvbchsuDXQwsLo2c14=";
-+  vendorHash = "sha256-hISPhsMn2NFmbD7Dg6ervAg5/YfcjLcUneimf9AOxb4=";
- 
-   ldflags = [
-     "-X main.BuildVersion=${version}"
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515141
+base-commit: 82173681d9818d86595856a383eb2bdab6cc06f8
