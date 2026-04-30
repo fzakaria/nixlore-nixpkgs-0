@@ -1,28 +1,50 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kanidm_1_9: 1.9.2 -> 1.9.3, kanidm_1_8: mark insecure, kanidm_1_7: drop
-Date: Thu, 30 Apr 2026 06:55:16 +0000
-Message-ID: <514939.rc3166145551@nixpkgs.nixlore.dev>
-In-Reply-To: <514939.patch.a28c101b834d@nixpkgs.nixlore.dev>
-References: <514939@nixpkgs.nixlore.dev> <514939.patch.a28c101b834d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.httpcats: fix darwin build
+Date: Thu, 30 Apr 2026 06:55:57 +0000
+Message-ID: <514970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514939#discussion_r3166145551
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514970
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -45,7 +45,7 @@
->        # so users choosing to allow don't have to rebuild them every time.
->        permittedInsecurePackages = [
->          "olm-3.2.16" # see PR #347899
-> -        "kanidm_1_7-1.7.4"
-> +        "kanidm_1_8-1.8.6"
->          "kanidmWithSecretProvisioning_1_7-1.7.4"
+also switch fetchpatch2 and tbz from dune-release as there are template strings in src:
 
-```suggestion
-        "kanidmWithSecretProvisioning_1_8-1.8.6"
-```
+https://github.com/robur-coop/httpcats/blob/cb3e0f9456502a937a0f8fe6be6b640b659f905e/src/httpcats.ml#L109
 
-This needs to be changed there then too.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514970
+base-commit: adb3733bf04acd264c0e04ba7244533bb3888f6f
