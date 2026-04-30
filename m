@@ -1,15 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: warp-terminal LICENSE
-Date: Thu, 30 Apr 2026 20:19:26 +0000
-Message-ID: <515098.c4355874115@nixpkgs.nixlore.dev>
-In-Reply-To: <515098@nixpkgs.nixlore.dev>
-References: <515098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kilo: init at 7.3.40; kilocode-cli: drop package
+Date: Thu, 30 Apr 2026 20:25:06 +0000
+Message-ID: <515146.c4355907315@nixpkgs.nixlore.dev>
+In-Reply-To: <515146@nixpkgs.nixlore.dev>
+References: <515146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515098#issuecomment-4355874115
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515146#issuecomment-4355907315
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FlameFlag It would be good to upstream this script so that way I can use it for warp as well. Because it seems like there is actual use for the script.
+@xiaoxiangmoe Just realized that `legacy` one is updated recently too... Is this supposed to be a non TUI cli basically https://github.com/Kilo-Org/kilocode-legacy/releases/tag/cli-v0.26.1 ? The `kilocode` repo is basically an `opencode` fork and wondering if it should just be 2 separate packages.
