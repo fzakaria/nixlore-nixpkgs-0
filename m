@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.temporalio: 1.25.0 -> 1.26.0
-Date: Thu, 30 Apr 2026 22:06:55 +0000
-Message-ID: <515204.patch.986595ff2374@nixpkgs.nixlore.dev>
-In-Reply-To: <515204@nixpkgs.nixlore.dev>
-References: <515204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc-unwrapped: enable __structuredAttrs
+Date: Thu, 30 Apr 2026 22:08:15 +0000
+Message-ID: <515205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515204/commits/986595ff237498baf4fbaf0176246815ebefc4a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515205
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/temporalio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Allows spaces in configure flags. These are necessary for flags like:
+- enable-cxx-flags
+- with-specs
 
-diff --git a/pkgs/development/python-modules/temporalio/default.nix b/pkgs/development/python-modules/temporalio/default.nix
-index b9d72902aa26..41bcaecd63a8 100644
---- a/pkgs/development/python-modules/temporalio/default.nix
-+++ b/pkgs/development/python-modules/temporalio/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage rec {
-   pname = "temporalio";
--  version = "1.25.0";
-+  version = "1.26.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     repo = "sdk-python";
-     tag = version;
-     fetchSubmodules = true;
--    hash = "sha256-o6QesUL9he2q5o+HDUA6Orb3uM6jWiWkN7uYbkhXopY=";
-+    hash = "sha256-mCx7IP3/KUDTzmzgwBIpzi2UFf9gNFxlSrBpOyPm/xs=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515205
+base-commit: 99e5c6cfd63bbc67900c4138073eba4061414901
