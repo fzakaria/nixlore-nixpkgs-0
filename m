@@ -1,15 +1,15 @@
-From: "sandydoo" <sandydoo@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: use finalAttrs.src in passthru.doc
-Date: Wed, 29 Apr 2026 15:55:57 +0000
-Message-ID: <500741.c4345363258@nixpkgs.nixlore.dev>
-In-Reply-To: <500741@nixpkgs.nixlore.dev>
-References: <500741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add content-visibility: auto
+Date: Thu, 30 Apr 2026 10:41:27 +0000
+Message-ID: <500960.merged.1777545687@nixpkgs.nixlore.dev>
+In-Reply-To: <500960@nixpkgs.nixlore.dev>
+References: <500960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500741#issuecomment-4345363258
-X-GitHub-Login: sandydoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500960
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any reason not to merge?
+Merged into master as 71faabb522e0afc738655c72145fd495a11eaaf8.
