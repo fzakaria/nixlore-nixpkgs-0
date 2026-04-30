@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "leigh capili" <leigh@null.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] fluxcd-operator-mcp: add maintainer stealthybox
-Date: Thu, 30 Apr 2026 13:47:05 +0000
-Message-ID: <515072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluxcd-operator-mcp: add stealthybox as maintainer
+Date: Thu, 30 Apr 2026 13:47:06 +0000
+Message-ID: <515072.patch.b3cfc059c9b7@nixpkgs.nixlore.dev>
+In-Reply-To: <515072@nixpkgs.nixlore.dev>
+References: <515072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515072/commits/b3cfc059c9b70e2d318729700e72b6ced79e7490
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #514704.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 50ecb26ca1985ee32fda5cef334063a7eec1bf52)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515072
-base-commit: 7fea5ede44b70af67136a82b41e39878cfb3a51b
+ pkgs/by-name/fl/fluxcd-operator-mcp/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix b/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix
+index d6383e9ef221..f3447c9607f9 100644
+--- a/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix
++++ b/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix
+@@ -62,6 +62,7 @@ buildGoModule (finalAttrs: {
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [
+       mattfield
++      stealthybox
+     ];
+     mainProgram = "flux-operator-mcp";
+   };
