@@ -1,21 +1,15 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "twassman" <twassman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] goose-cli: 1.28.0 -> 1.47.0; goose-desktop: init at 1.47.0
-Date: Wed, 29 Apr 2026 22:24:29 +0000
-Message-ID: <511735.c4347967053@nixpkgs.nixlore.dev>
-In-Reply-To: <511735@nixpkgs.nixlore.dev>
-References: <511735@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: deno
+Date: Thu, 30 Apr 2026 00:19:53 +0000
+Message-ID: <511900.c4348520813@nixpkgs.nixlore.dev>
+In-Reply-To: <511900@nixpkgs.nixlore.dev>
+References: <511900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735#issuecomment-4347967053
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511900#issuecomment-4348520813
+X-GitHub-Login: twassman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed `9084272f7381` with the review cleanup and split the shared `electron_41` change out to #514877.
-
-Local validation completed for this head:
-- `nix build -f . goose-cli`
-- `./result/bin/goose --version` -> `1.33.1`
-- `nix build -L --keep-going -f . goose-desktop`
-- `nix build --no-link --impure --expr '(import ./. {}).goose-desktop.tests.smoke'`\n- `./pkgs/by-name/go/goose-cli/update.sh` no-ops cleanly at `1.33.1`\n\nNew nixpkgs-review-gha run: https://github.com/caniko/nixpkgs-review-gha/actions/runs/25137006755
+In case it is helpful for anyone: On my `x86_64-linux` machine (Intel Core Ultra 5 125H, 32 GB memory, `--cores 10`), with Nixpkgs `1c3fe55ad329`, I am building `4sj3ibfxnfzj3m4g1ljwiyg76h9dpd4b-rusty-v8-147.2.1` perfectly fine in 41m47s, but am facing memory issues building `qxg1wcwgg8s8hj4xizwp4bklnvx10wdn-deno-2.7.13`.
