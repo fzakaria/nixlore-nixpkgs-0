@@ -1,15 +1,17 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "stealthybox" <stealthybox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 149.0.2 -> 150.0
-Date: Thu, 30 Apr 2026 06:13:28 +0000
-Message-ID: <514645.merged.1777529608@nixpkgs.nixlore.dev>
-In-Reply-To: <514645@nixpkgs.nixlore.dev>
-References: <514645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluxcd: 2.8.5 -> 2.8.6
+Date: Thu, 30 Apr 2026 06:13:38 +0000
+Message-ID: <514702.c4350108834@nixpkgs.nixlore.dev>
+In-Reply-To: <514702@nixpkgs.nixlore.dev>
+References: <514702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514645
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514702#issuecomment-4350108834
+X-GitHub-Login: stealthybox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4bc1f1a0f2d98a5b4b5c3d075d14bb0a455d4fa.
+@Scrumplex thanks so much for the very kind compliment -- Cortney and I put a lot of effort into that preso, so it really means a lot to me to hear you enjoyed it!
+
+Thanks for the welcome -- I'll take a look at this backport issue
