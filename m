@@ -1,19 +1,15 @@
 From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] dioxus-cli: 0.7.5 -> 0.7.6
-Date: Thu, 30 Apr 2026 23:37:59 +0000
-Message-ID: <515219.r4209153261@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2026 23:38:01 +0000
+Message-ID: <515219.c4356889770@nixpkgs.nixlore.dev>
 In-Reply-To: <515219@nixpkgs.nixlore.dev>
 References: <515219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515219#pullrequestreview-4209153261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515219#issuecomment-4356889770
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
