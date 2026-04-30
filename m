@@ -1,51 +1,59 @@
-From: "therealhammer" <therealhammer@users.noreply.github.com>
+From: "Thierry Hammer" <freddymaerz@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] john: rolling-2404 -> rolling-2604
-Date: Thu, 30 Apr 2026 18:29:18 +0000
-Message-ID: <515122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] john: rolling-2404 -> rolling-2604
+Date: Thu, 30 Apr 2026 18:29:19 +0000
+Message-ID: <515122.patch.538ab9caf00a@nixpkgs.nixlore.dev>
+In-Reply-To: <515122@nixpkgs.nixlore.dev>
+References: <515122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515122/commits/538ab9caf00a19ebf5f1c6e252a94645ba0c7dd1
 X-GitHub-Login: therealhammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Changes 
-
-Bump version of john (the ripper) from 2404 to 2604. 
-Also changed the patch file because the opencl source changed. 
-
-
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515122
-base-commit: 8188ada09917ede7c1514e46c8ae5031b3bbf15b
+ pkgs/by-name/jo/john/opencl.patch | 4 ++--
+ pkgs/by-name/jo/john/package.nix  | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/jo/john/opencl.patch b/pkgs/by-name/jo/john/opencl.patch
+index 575bfa82638b..0e9d998b7c19 100644
+--- a/pkgs/by-name/jo/john/opencl.patch
++++ b/pkgs/by-name/jo/john/opencl.patch
+@@ -6,12 +6,12 @@ index 790705330..2acedbc56 100755
+  
+  	/* Names to try to load */
+  	const char * const opencl_names[] = {
++-		"libOpenCL.so.1",	/* Linux/others */
+ -		"libOpenCL.so",		/* Linux/others, hack via "development" sub-package's symlink */
+ -		"OpenCL",		/* _WIN */
+ -		"/System/Library/Frameworks/OpenCL.framework/OpenCL", /* __APPLE__ */
+ -		"opencl.dll",		/* __CYGWIN__ */
+--		"cygOpenCL-1.dll",	/* __CYGWIN__ */
+--		"libOpenCL.so.1"	/* Linux/others, no "development" sub-package installed */
++-		"cygOpenCL-1.dll"	/* __CYGWIN__ */
+ +		"@ocl_icd@/lib/libOpenCL.so"	/* NixOS */
+  	};
+  
+diff --git a/pkgs/by-name/jo/john/package.nix b/pkgs/by-name/jo/john/package.nix
+index 3e6702862af4..9b57e0540461 100644
+--- a/pkgs/by-name/jo/john/package.nix
++++ b/pkgs/by-name/jo/john/package.nix
+@@ -25,13 +25,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "john";
+-  version = "rolling-2404";
++  version = "rolling-2604";
+ 
+   src = fetchFromGitHub {
+     owner = "openwall";
+     repo = "john";
+-    rev = "f9fedd238b0b1d69181c1fef033b85c787e96e57";
+-    hash = "sha256-XMT5Sbp2XrAnfTHxXyJdw0kA/ZtfOiYrX/flCFLHJ6s=";
++    rev = "f514ece8ec4ae5e38ad75aaa322eac86d73dcd76";
++    hash = "sha256-Fzt9KnMFBTdPpQMSlXe/zG9LMylAZnC6uzU4yJ6HSUk=";
+   };
+ 
+   patches = lib.optionals withOpenCL [
