@@ -2,26 +2,26 @@ From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] codex-acp: 0.9.2 -> 0.12.0
 Date: Thu, 30 Apr 2026 08:45:54 +0000
-Message-ID: <510691.rc3166696409@nixpkgs.nixlore.dev>
-In-Reply-To: <510691.rc3157736689@nixpkgs.nixlore.dev>
-References: <510691@nixpkgs.nixlore.dev> <510691.rc3157736689@nixpkgs.nixlore.dev>
+Message-ID: <510691.rc3166696412@nixpkgs.nixlore.dev>
+In-Reply-To: <510691.rc3157741445@nixpkgs.nixlore.dev>
+References: <510691@nixpkgs.nixlore.dev> <510691.rc3157741445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510691#discussion_r3166696409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510691#discussion_r3166696412
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codex-acp/package.nix b/pkgs/by-name/co/codex-acp/package.nix
-> @@ -1,33 +1,66 @@
+> diff --git a/pkgs/by-name/co/codex-acp/librusty_v8.nix b/pkgs/by-name/co/codex-acp/librusty_v8.nix
+> @@ -0,0 +1,23 @@
 > [...]
-> +    cp ${codexSrc}/codex-rs/node-version.txt "$cargoDepsCopy/source-git-0/node-version.txt"
-> +  '';
-> +
-> +  env = {
-> +    RUSTY_V8_ARCHIVE = librusty_v8;
-> +  }
-> +  // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-> +    CODEX_BWRAP_SOURCE_DIR = "${codexSrc}/codex-rs/vendor/bubblewrap";
+> +  hash =
+> +    {
+> +      x86_64-linux = "sha256-5ktNmeSuKTouhGJEqJuAF4uhA4LBP7WRwfppaPUpEVM=";
+> +      aarch64-linux = "sha256-2/FlsHyBvbBUvARrQ9I+afz3vMGkwbW0d2mDpxBi7Ng=";
+> +      x86_64-darwin = "sha256-YwzSQPG77NsHFBfcGDh6uBz2fFScHFFaC0/Pnrpke7c=";
+> +      aarch64-darwin = "sha256-v+LJvjKlbChUbw+WWCXuaPv2BkBfMQzE4XtEilaM+Yo=";
+> +    }
+> +    .${stdenv.hostPlatform.system};
 
-Yes, changed the build-time source to Nixpkgs’ `bubblewrap.src` on Linux. Upstream still prefers a system `bwrap` at runtime when present; this only controls the compiled fallback source.
+Applied in `8927ac98ffb6`.
