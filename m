@@ -1,22 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libavif: add rav1e support for AVIF encoding
-Date: Thu, 30 Apr 2026 23:33:51 +0000
-Message-ID: <515208.r4209141631@nixpkgs.nixlore.dev>
-In-Reply-To: <515208@nixpkgs.nixlore.dev>
-References: <515208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dioxus-cli: 0.7.5 -> 0.7.6
+Date: Thu, 30 Apr 2026 23:34:20 +0000
+Message-ID: <515219.merged.1777592060@nixpkgs.nixlore.dev>
+In-Reply-To: <515219@nixpkgs.nixlore.dev>
+References: <515219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515208#pullrequestreview-4209141631
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515219
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but 679 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto d67f00f7ea162a626f9274978cc135cd3c067598 99e5c6cfd63bbc67900c4138073eba4061414901
-  git push --force-with-lease
-  ```
+Merged into release-25.11 as c7bccaadb81eed5ebc2a9da93bf04091c99a9b13.
