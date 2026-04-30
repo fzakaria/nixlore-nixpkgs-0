@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tomwrw" <tomwrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 149.0.2 -> 150.0
-Date: Thu, 30 Apr 2026 06:14:52 +0000
-Message-ID: <514645.c4350114524@nixpkgs.nixlore.dev>
-In-Reply-To: <514645@nixpkgs.nixlore.dev>
-References: <514645@nixpkgs.nixlore.dev>
+Subject: Re: limine: autoGenerateKeys won't work with hosts using impermanence
+Date: Thu, 30 Apr 2026 06:15:35 +0000
+Message-ID: <514756.c4350117814@nixpkgs.nixlore.dev>
+In-Reply-To: <514756@nixpkgs.nixlore.dev>
+References: <514756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514645#issuecomment-4350114524
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514756#issuecomment-4350117814
+X-GitHub-Login: tomwrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #514958
+Closing due to linked PR fix.
