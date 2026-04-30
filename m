@@ -1,48 +1,73 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] thunderbird-cli{,-bridge,-mcp}: init at 1.0.2
-Date: Thu, 30 Apr 2026 15:10:48 +0000
-Message-ID: <515092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] thunderbird-cli: init at 1.0.2
+Date: Thu, 30 Apr 2026 15:10:49 +0000
+Message-ID: <515092.patch.a7e0c352f0e6@nixpkgs.nixlore.dev>
+In-Reply-To: <515092@nixpkgs.nixlore.dev>
+References: <515092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515092/commits/a7e0c352f0e6ccbb61338113bcd96fdc49e0ba24
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vitalio-sh/thunderbird-cli/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515092
-base-commit: b63a3a39915fd6cccc970e38f3f8c05817e0c9cc
+ pkgs/by-name/th/thunderbird-cli/package.nix | 48 +++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/th/thunderbird-cli/package.nix
+
+diff --git a/pkgs/by-name/th/thunderbird-cli/package.nix b/pkgs/by-name/th/thunderbird-cli/package.nix
+new file mode 100644
+index 000000000000..65e0b4b5e451
+--- /dev/null
++++ b/pkgs/by-name/th/thunderbird-cli/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "thunderbird-cli";
++  version = "1.0.2";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "vitalio-sh";
++    repo = "thunderbird-cli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-jtIXOHjijFkwdh5FWrqdSfEwbEmWQud8Qr2jsTEwJts=";
++  };
++
++  forceEmptyCache = true;
++  dontNpmBuild = true;
++
++  npmWorkspace = "cli";
++  npmDepsHash = "sha256-ixzfebmKITD1lnPNQq765S1f+i7xBTTWWdZoJOqY7qg=";
++
++  # TODO: revisit this when https://github.com/NixOS/nixpkgs/pull/333759 has landed
++  postInstall = ''
++    rm -rf $out/lib/node_modules/thunderbird-cli/node_modules/thunderbird-cli-bridge
++    rm -rf $out/lib/node_modules/thunderbird-cli/node_modules/.bin/tb
++    rm -rf $out/lib/node_modules/thunderbird-cli/node_modules/.bin/tb-bridge
++    rm -rf $out/lib/node_modules/thunderbird-cli/node_modules/.bin/tb-mcp
++    rm -rf $out/lib/node_modules/thunderbird-cli/node_modules/thunderbird-cli
++    rm -rf $out/lib/node_modules/thunderbird-cli/node_modules/thunderbird-cli-mcp
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Low-level CLI to manage Mozilla Thunderbird email from the shell";
++    homepage = "https://github.com/vitalio-sh/thunderbird-cli";
++    changelog = "https://github.com/vitalio-sh/thunderbird-cli/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ drupol ];
++    mainProgram = "tb";
++    platforms = lib.platforms.all;
++  };
++})
