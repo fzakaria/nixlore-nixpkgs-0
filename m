@@ -1,48 +1,97 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "nicknb" <nicknb@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] html2text: 2.3.0 -> 2.4.0
-Date: Thu, 30 Apr 2026 15:27:54 +0000
-Message-ID: <515096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] html2text: 2.3.0 -> 2.4.0
+Date: Thu, 30 Apr 2026 15:27:55 +0000
+Message-ID: <515096.patch.6613c7191d0d@nixpkgs.nixlore.dev>
+In-Reply-To: <515096@nixpkgs.nixlore.dev>
+References: <515096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515096/commits/6613c7191d0d3b8125ca13fe7736c6a8ac8b3ede
 X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/grobian/html2text/-/tags/v2.4.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Also remove patch which has been applied upstream:
+https://gitlab.com/grobian/html2text/-/commit/1c536b3c74a6dfbb7a951946f554898db8a03e04
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515096
-base-commit: b63a3a39915fd6cccc970e38f3f8c05817e0c9cc
+ pkgs/by-name/ht/html2text/gettext-0.25.patch | 29 --------------------
+ pkgs/by-name/ht/html2text/package.nix        | 11 ++------
+ 2 files changed, 2 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/by-name/ht/html2text/gettext-0.25.patch
+
+diff --git a/pkgs/by-name/ht/html2text/gettext-0.25.patch b/pkgs/by-name/ht/html2text/gettext-0.25.patch
+deleted file mode 100644
+index ebc2aa9a0188..000000000000
+--- a/pkgs/by-name/ht/html2text/gettext-0.25.patch
++++ /dev/null
+@@ -1,29 +0,0 @@
+-diff --git a/Makefile.am b/Makefile.am
+-index af28077..e746147 100644
+---- a/Makefile.am
+-+++ b/Makefile.am
+-@@ -13,6 +13,8 @@
+- AUTOMAKE_OPTIONS = foreign
+- ACLOCAL_AMFLAGS = -I m4
+- 
+-+SUBDIRS =
+-+
+- AM_YFLAGS = -d -Wno-yacc
+- 
+- bin_PROGRAMS = html2text
+-diff --git a/configure.ac b/configure.ac
+-index 999c6fe..30c2536 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -15,8 +15,11 @@
+- 
+- AC_PREREQ([2.71])
+- AC_INIT([html2text], [2.3.0], [BUG-REPORT-ADDRESS])
+-+AC_CONFIG_MACRO_DIRS([m4])
+- AM_INIT_AUTOMAKE
+- AM_MAINTAINER_MODE([disable])
+-+AM_GNU_GETTEXT_VERSION([0.20])
+-+AM_GNU_GETTEXT([external])
+- AM_ICONV
+- #AC_CONFIG_SRCDIR([html.h])
+- #AC_CONFIG_HEADERS([config.h])
+diff --git a/pkgs/by-name/ht/html2text/package.nix b/pkgs/by-name/ht/html2text/package.nix
+index 1f996d3d620a..eeba214de0e5 100644
+--- a/pkgs/by-name/ht/html2text/package.nix
++++ b/pkgs/by-name/ht/html2text/package.nix
+@@ -5,33 +5,26 @@
+   autoconf-archive,
+   autoreconfHook,
+   bison,
+-  gettext,
+   libiconv,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "html2text";
+-  version = "2.3.0";
++  version = "2.4.0";
+ 
+   src = fetchFromGitLab {
+     owner = "grobian";
+     repo = "html2text";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-e/KWyc7lOdWhtFC7ZAD7sYgCsO3JzGkLUThVI7edqIQ=";
++    hash = "sha256-C229ogU2YStXWizb51whQXc6oSkVnclnOeJYlIMvHWM=";
+   };
+ 
+   nativeBuildInputs = [
+     autoconf-archive
+     autoreconfHook
+     bison
+-    gettext
+   ];
+ 
+-  # These changes have all been made in HEAD, across several commits
+-  # amongst other changes.
+-  # See https://gitlab.com/grobian/html2text/-/merge_requests/57
+-  patches = [ ./gettext-0.25.patch ];
+-
+   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
+ 
+   meta = {
