@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.aioshelly: 13.24.0 -> 13.24.2
-Date: Thu, 30 Apr 2026 07:05:26 +0000
-Message-ID: <514976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aioshelly: 13.24.0 -> 13.24.2
+Date: Thu, 30 Apr 2026 07:05:27 +0000
+Message-ID: <514976.patch.35175700728e@nixpkgs.nixlore.dev>
+In-Reply-To: <514976@nixpkgs.nixlore.dev>
+References: <514976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514976/commits/35175700728e24544ca4b3483038e2d9e154d576
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/home-assistant-libs/aioshelly/compare/13.24.0...13.24.2
 
 Changelog: https://github.com/home-assistant-libs/aioshelly/releases/tag/13.24.2
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514976
-base-commit: adb3733bf04acd264c0e04ba7244533bb3888f6f
+ pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
+index e98e68d5102f..9612467ddae3 100644
+--- a/pkgs/development/python-modules/aioshelly/default.nix
++++ b/pkgs/development/python-modules/aioshelly/default.nix
+@@ -17,14 +17,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioshelly";
+-  version = "13.24.0";
++  version = "13.24.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+     repo = "aioshelly";
+     tag = version;
+-    hash = "sha256-yb6oZlrB3MBafKoga9vRrcixXlZeknVRsMztX4hV3PA=";
++    hash = "sha256-jG3WpfzjmdsSkqEQg5Uz5swyKEwYHYwNjnbRKuih9wY=";
+   };
+ 
+   build-system = [ setuptools ];
