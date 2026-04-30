@@ -1,21 +1,17 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maven: add fixed point evaluation to buildMavenPackage
-Date: Thu, 30 Apr 2026 12:12:08 +0000
-Message-ID: <513696.c4352334217@nixpkgs.nixlore.dev>
-In-Reply-To: <513696@nixpkgs.nixlore.dev>
-References: <513696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] deezer-desktop: 7.1.150 -> 7.1.170
+Date: Thu, 30 Apr 2026 12:36:14 +0000
+Message-ID: <513670.r4205134325@nixpkgs.nixlore.dev>
+In-Reply-To: <513670@nixpkgs.nixlore.dev>
+References: <513670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513696#issuecomment-4352334217
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513670#pullrequestreview-4205134325
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jerith666 
+Approved.
 
-> Okay, so this helps eliminate uses of rec with buildMavenPackage, correct?
-
-Yes, when this is merged, `buildMavenPackage` supports being called with a function that provides access to `finalAttrs`.
-
-I'll update the description to better reflect this.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
