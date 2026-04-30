@@ -1,15 +1,27 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.netbox-attachments: 11.0.1 -> 11.1.0
-Date: Thu, 30 Apr 2026 22:34:07 +0000
-Message-ID: <515042.c4356617270@nixpkgs.nixlore.dev>
-In-Reply-To: <515042@nixpkgs.nixlore.dev>
-References: <515042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmox-backup-client: 4.1.4 -> 4.2.0
+Date: Thu, 30 Apr 2026 22:43:35 +0000
+Message-ID: <515053.c4356657543@nixpkgs.nixlore.dev>
+In-Reply-To: <515053@nixpkgs.nixlore.dev>
+References: <515053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515042#issuecomment-4356617270
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515053#issuecomment-4356657543
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can merge this, ~~it's broken now anyway.~~ unnoticed to me, netbox 4.5 has been packaged a few weeks ago
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515053`
+Commit: `4431e63f08e8d3e886ee4fe31536eb025ac38639`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proxmox-backup-client
