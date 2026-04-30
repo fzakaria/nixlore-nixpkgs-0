@@ -1,55 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] various: fix incorrect changelogs
-Date: Thu, 30 Apr 2026 01:49:22 +0000
-Message-ID: <514921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] firefox-beta-unwrapped: update changelog
+Date: Thu, 30 Apr 2026 01:49:23 +0000
+Message-ID: <514921.patch.d3250baefc93@nixpkgs.nixlore.dev>
+In-Reply-To: <514921@nixpkgs.nixlore.dev>
+References: <514921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514921/commits/d3250baefc933de4585db195bea5d695a5fc5b0e
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- part of: https://github.com/NixOS/nixpkgs/issues/514132
-
-Resolve all new URL for changelog that had a status 301 when fetched.
-
-Excluding:
-- #514568
-- #514908
-- repo name update
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/514921
-base-commit: 2d0720da19a2a0d330059aeb82183c8f71e9050b
+ .../networking/browsers/firefox/packages/firefox-beta.nix       | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
+index 6864ad465b89..dc115b9a6a95 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
+@@ -18,7 +18,7 @@ buildMozillaMach rec {
+   };
+ 
+   meta = {
+-    changelog = "https://www.mozilla.org/en-US/firefox/${lib.versions.majorMinor version}beta/releasenotes/";
++    changelog = "https://www.firefox.com/en-US/firefox/150.0beta/releasenotes/?redirect_source=mozilla-org";
+     description = "Web browser built from Firefox Beta Release source tree";
+     homepage = "http://www.mozilla.com/en-US/firefox/";
+     maintainers = with lib.maintainers; [ jopejoe1 ];
