@@ -1,22 +1,24 @@
-From: "lukts30" <lukts30@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] styluslabs-write{,-bin}: update, add update script, and refactor
-Date: Sun, 26 Apr 2026 14:17:38 +0000
-Message-ID: <437318.r4177021503@nixpkgs.nixlore.dev>
-In-Reply-To: <437318@nixpkgs.nixlore.dev>
-References: <437318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] aic8800: init at 1.0.7
+Date: Thu, 30 Apr 2026 08:09:29 +0000
+Message-ID: <437452.r4203485705@nixpkgs.nixlore.dev>
+In-Reply-To: <437452@nixpkgs.nixlore.dev>
+References: <437452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437318#pullrequestreview-4177021503
-X-GitHub-Login: lukts30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437452#pullrequestreview-4203485705
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-At this point, I think it's better we merge this PR than have it open for another year...
-
-And for the record this is me approving the update to `styluslabs-write-bin`. 
-As I did not actually get to run `styluslabs-write`, as that still segfaults for me too.
-
-Reviewed-by: lukts30 <lukts30@users.noreply.github.com>
+The PR's base branch is set to `master`, but 9586 commits from the `release-25.11` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-25.11` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.11 HEAD)
+  git rebase --onto 213fed0310e326e9994f36769fcb6e619bc8a0cc 10e7ad5bbcb421fe07e3a4ad53a634b0cd57ffac
+  git push --force-with-lease
+  ```
