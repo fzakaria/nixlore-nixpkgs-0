@@ -1,27 +1,15 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
-Date: Thu, 30 Apr 2026 07:44:03 +0000
-Message-ID: <514826.rc3166376012@nixpkgs.nixlore.dev>
-In-Reply-To: <514826.rc3166281406@nixpkgs.nixlore.dev>
-References: <514826@nixpkgs.nixlore.dev> <514826.rc3166281406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.banks: 2.4.1 -> 2.4.2
+Date: Thu, 30 Apr 2026 07:44:13 +0000
+Message-ID: <514977.merged.1777535053@nixpkgs.nixlore.dev>
+In-Reply-To: <514977@nixpkgs.nixlore.dev>
+References: <514977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#discussion_r3166376012
-X-GitHub-Login: douzebis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514977
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yb/yb/package.nix b/pkgs/by-name/yb/yb/package.nix
-> @@ -1,97 +1,210 @@
-> [...]
-> +    hash = "sha256-EKWrh5vUte9OCNlTyDAdz0A6oJrWR7M3rf5EUMQ+cAM=";
->    };
->  
-> -  build-system = with python3Packages; [
-> -    setuptools
-> -    wheel
-> -  ];
-> +  # The Cargo workspace lives in rust/, not the repo root.
-
-Done.
+Merged into master as 3495ba0e9e2f8b346996c133d3484758cb6cadc7.
