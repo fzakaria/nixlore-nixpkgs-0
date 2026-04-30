@@ -1,15 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] switch-to-configuration-ng: stop removed drop-in template instances
-Date: Thu, 30 Apr 2026 09:35:01 +0000
-Message-ID: <512360.c4351325764@nixpkgs.nixlore.dev>
-In-Reply-To: <512360@nixpkgs.nixlore.dev>
-References: <512360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.otter-grader: init at 6.1.6; python3Packages.fica: init at 0.4.1
+Date: Thu, 30 Apr 2026 13:10:09 +0000
+Message-ID: <512278.rc3168138784@nixpkgs.nixlore.dev>
+In-Reply-To: <512278.rc3164251705@nixpkgs.nixlore.dev>
+References: <512278@nixpkgs.nixlore.dev> <512278.rc3164251705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512360#issuecomment-4351325764
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512278#discussion_r3168138784
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed three more small fixup commits.
+> diff --git a/pkgs/development/python-modules/fica/default.nix b/pkgs/development/python-modules/fica/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    sphinx
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "fica"
+> +  ];
+> +
+> +  meta = {
+
+python already has a default one
