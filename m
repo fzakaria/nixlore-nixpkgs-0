@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aseprite: 1.3.17 -> 1.3.17.2
-Date: Thu, 30 Apr 2026 22:51:17 +0000
-Message-ID: <513812.merged.1777589477@nixpkgs.nixlore.dev>
-In-Reply-To: <513812@nixpkgs.nixlore.dev>
-References: <513812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Set mmap ASLR entropy dynamically
+Date: Thu, 30 Apr 2026 23:19:47 +0000
+Message-ID: <513771.c4356819800@nixpkgs.nixlore.dev>
+In-Reply-To: <513771@nixpkgs.nixlore.dev>
+References: <513771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513812
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513771#issuecomment-4356819800
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b666e37ee4118349e154733acba16bab18b97fc8.
+Um, this change is now breaking the build on LoongArch in [our downstream fork](https://github.com/loongson-community/nixpkgs/tree/loong-master) (`HAVE_ARCH_MMAP_RND_COMPAT_BITS` is not set). What would be the best way to fix this?
