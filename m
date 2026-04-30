@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.ioncube-loader: 14.4.1 -> 15.5.0
-Date: Thu, 30 Apr 2026 04:47:15 +0000
-Message-ID: <514411.merged.1777524435@nixpkgs.nixlore.dev>
-In-Reply-To: <514411@nixpkgs.nixlore.dev>
-References: <514411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32cubeide{,_1_19_0}: init at 2.1.1/1.19.0
+Date: Thu, 30 Apr 2026 06:10:16 +0000
+Message-ID: <514430.c4350092872@nixpkgs.nixlore.dev>
+In-Reply-To: <514430@nixpkgs.nixlore.dev>
+References: <514430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514411
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514430#issuecomment-4350092872
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 060eb14f9405d242ca81a88a3eb97eba9a6de05b.
+Update, much like `stm32cubemx`, `stm32cubeide` downloads a copy of chromium to `~/.stm32cubeide/.jx-browser-7.41.4/Chromium`, which it needs for authentication with MyST. The primary use of this is downloading firmware, which can be fixed by following https://community.st.com/t5/stm32cubeide-mcus/stmcube-ide-does-not-log-in-to-myst/td-p/712402, but this isn't clear. I've experimented with copying the stm32cubemx FHSEnv, but that doesn't seem to immediately work. Need to investigate more.
