@@ -1,40 +1,24 @@
-From: "FlameFlag" <git@ps1.sh>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: don't leak bundled nss via `LD_LIBRARY_PATH`
-Date: Thu, 30 Apr 2026 20:22:01 +0000
-Message-ID: <515164.patch.bc657814a10f@nixpkgs.nixlore.dev>
-In-Reply-To: <515164@nixpkgs.nixlore.dev>
-References: <515164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] unbound-full: 1.24.2 -> 1.25.0
+Date: Thu, 30 Apr 2026 20:23:24 +0000
+Message-ID: <515165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515164/commits/bc657814a10f12fad8fcafec8a2a1ef8f6d08d8d
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515165
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discord pins an older nss (currently 3.112.3) that is exported via
-`LD_LIBRARY_PATH` and leaks to xdg-open's children
+Bot-based backport to `staging-25.11`, triggered by a label in #514754.
 
-Discord's own ELF has libnss3.so in DT_NEEDED, so autoPatchelfHook
-resolves it via rpath; LD_LIBRARY_PATH is not needed.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Fixes #514859
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../networking/instant-messengers/discord/linux.nix           | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-index 8304d23ce9ce..22a815d4f3f7 100644
---- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-@@ -151,7 +151,9 @@ let
-       libxrender
-       libxtst
-       nspr
--      nss
-+      # nss is intentionally NOT in libPath: it would leak via LD_LIBRARY_PATH
-+      # to xdg-open and break Firefox children when versions diverge (#514859,
-+      # PR #186603)
-       libxcb
-       libxkbcommon
-       pango
+GitHub: https://github.com/NixOS/nixpkgs/pull/515165
+base-commit: 4d0d9109d928310622a1b37a49639b3fbce350ba
