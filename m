@@ -1,40 +1,46 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/vscodium: Do not test onboarding screen
-Date: Thu, 30 Apr 2026 13:37:21 +0000
-Message-ID: <515068.patch.705db1eee824@nixpkgs.nixlore.dev>
-In-Reply-To: <515068@nixpkgs.nixlore.dev>
-References: <515068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] kanidm_1_9: 1.9.2 -> 1.9.3, kanidm_1_8: mark insecure
+Date: Thu, 30 Apr 2026 13:38:00 +0000
+Message-ID: <515069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515068/commits/705db1eee8246caa5163e8e17bc6513df8b105a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515069
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is rewritten and disabled in vscodium.
-https://github.com/microsoft/vscode/commits/1.116.0/src/vs/workbench/contrib/welcomeOnboarding/browser/welcomeOnboarding.contribution.ts
-https://github.com/VSCodium/vscodium/commit/f66ae9798a768b0c57e2b941fc964b7564b676eb
+## Things done
 
-Just test whether "Search" shows in title bar.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/tests/vscodium.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/tests/vscodium.nix b/nixos/tests/vscodium.nix
-index eee205e69607..747dd4f70b82 100644
---- a/nixos/tests/vscodium.nix
-+++ b/nixos/tests/vscodium.nix
-@@ -64,9 +64,9 @@ let
- 
-           codium_running.wait() # type: ignore[union-attr]
-           with codium_running: # type: ignore[union-attr]
--              # Wait until vscodium is visible. "File" is in the menu bar.
--              machine.wait_for_text('(Get|Started|with|Customize|theme)')
--              machine.screenshot('start_screen')
-+              # Wait until vscodium is visible.
-+              machine.wait_for_text('Search')
-+              machine.screenshot('screen')
- 
-               test_string = 'testfile'
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/515069
+base-commit: 7fea5ede44b70af67136a82b41e39878cfb3a51b
