@@ -1,42 +1,31 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/53] adreaper: update GitHub owner name
-Date: Thu, 30 Apr 2026 00:12:12 +0000
-Message-ID: <514908.patch.89d1a74ba4be@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/53] aldente: update GitHub owner name
+Date: Thu, 30 Apr 2026 00:12:13 +0000
+Message-ID: <514908.patch.c3611c162a5e@nixpkgs.nixlore.dev>
 In-Reply-To: <514908@nixpkgs.nixlore.dev>
 References: <514908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514908/commits/89d1a74ba4be44aefd3302e64cc4c18dd503100c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514908/commits/c3611c162a5e2306e950311e3da142b4ee928757
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ad/adreaper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/al/aldente/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ad/adreaper/package.nix b/pkgs/by-name/ad/adreaper/package.nix
-index 796de3c530e4..806fd1a78eda 100644
---- a/pkgs/by-name/ad/adreaper/package.nix
-+++ b/pkgs/by-name/ad/adreaper/package.nix
-@@ -10,7 +10,7 @@ buildGoModule (finalAttrs: {
-   version = "1.1";
- 
-   src = fetchFromGitHub {
--    owner = "AidenPearce369";
-+    owner = "m0n1x90";
-     repo = "ADReaper";
-     rev = "ADReaperv${finalAttrs.version}";
-     sha256 = "sha256-+FCb5TV9MUcRyex2M4rn2RhcIsXQFbtm1T4r7MpcRQs=";
-@@ -24,8 +24,8 @@ buildGoModule (finalAttrs: {
- 
+diff --git a/pkgs/by-name/al/aldente/package.nix b/pkgs/by-name/al/aldente/package.nix
+index 548ce892bcca..6d41225a7fde 100644
+--- a/pkgs/by-name/al/aldente/package.nix
++++ b/pkgs/by-name/al/aldente/package.nix
+@@ -37,7 +37,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
    meta = {
-     description = "Enumeration tool for Windows Active Directories";
--    homepage = "https://github.com/AidenPearce369/ADReaper";
--    changelog = "https://github.com/AidenPearce369/ADReaper/releases/tag/ADReaperv${finalAttrs.version}";
-+    homepage = "https://github.com/m0n1x90/ADReaper";
-+    changelog = "https://github.com/m0n1x90/ADReaper/releases/tag/ADReaperv${finalAttrs.version}";
-     # Upstream doesn't have a license yet
-     # https://github.com/AidenPearce369/ADReaper/issues/2
-     license = with lib.licenses; [ unfree ];
+     description = "macOS tool to limit maximum charging percentage";
+     homepage = "https://apphousekitchen.com";
+-    changelog = "https://github.com/davidwernhart/aldente-charge-limiter/releases/tag/${finalAttrs.version}";
++    changelog = "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.unfree;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     maintainers = with lib.maintainers; [ stepbrobd ];
