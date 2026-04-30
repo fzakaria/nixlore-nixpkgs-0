@@ -1,15 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llhttp: 9.3.1 -> 9.4.1
-Date: Thu, 30 Apr 2026 12:55:05 +0000
-Message-ID: <514895.c4352617095@nixpkgs.nixlore.dev>
-In-Reply-To: <514895@nixpkgs.nixlore.dev>
-References: <514895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: disable deprecated `CRYPTO_USER_API`
+Date: Thu, 30 Apr 2026 12:56:03 +0000
+Message-ID: <515048.c4352623001@nixpkgs.nixlore.dev>
+In-Reply-To: <515048@nixpkgs.nixlore.dev>
+References: <515048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514895#issuecomment-4352617095
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515048#issuecomment-4352623001
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+systemd removed any usage of kernel crypto apis back in 2022
+
+https://github.com/systemd/systemd/commit/2c3794f4228162c9bfd9e10886590d9f5b1920d7
