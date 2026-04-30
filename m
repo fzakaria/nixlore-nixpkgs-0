@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vespa-cli: init at 8.679.50
-Date: Thu, 30 Apr 2026 04:57:00 +0000
-Message-ID: <514932.c4349807712@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2026 04:57:01 +0000
+Message-ID: <514932.c4349807775@nixpkgs.nixlore.dev>
 In-Reply-To: <514932@nixpkgs.nixlore.dev>
 References: <514932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514932#issuecomment-4349807712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514932#issuecomment-4349807775
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 514932`
 Commit: `b03cf20acf0d700132531dd9fca7450a75eafcdf`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
