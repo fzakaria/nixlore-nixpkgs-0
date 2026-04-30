@@ -1,37 +1,46 @@
-From: "Ushitora Anqou" <ushitora@anqou.net>
+From: "Blooym" <Blooym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] minikube: set libvirt to PATH to avoid PROVIDER_KVM2_NOT_FOUND error
-Date: Thu, 30 Apr 2026 12:54:12 +0000
-Message-ID: <515059.patch.c43f9cfcf941@nixpkgs.nixlore.dev>
-In-Reply-To: <515059@nixpkgs.nixlore.dev>
-References: <515059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] porxie: 0.1.0 -> 0.1.2
+Date: Thu, 30 Apr 2026 12:54:28 +0000
+Message-ID: <515060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515059/commits/c43f9cfcf9414cb21c33e54d6a571fe71b7f5231
-X-GitHub-Login: ushitora-anqou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515060
+X-GitHub-Login: Blooym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`minikube start --driver=kvm2` requires `virsh` command. Without it, the
-following error is incurred:
+## Things done
 
-  Exiting due to PROVIDER_KVM2_NOT_FOUND: The 'kvm2' provider was not
-  found: exec: "virsh": executable file not found in $PATH
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-This commit adds libvirt to PATH to avoid this error.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/mi/minikube/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/mi/minikube/package.nix b/pkgs/by-name/mi/minikube/package.nix
-index f1f2064bea3d..1594840e771a 100644
---- a/pkgs/by-name/mi/minikube/package.nix
-+++ b/pkgs/by-name/mi/minikube/package.nix
-@@ -72,6 +72,7 @@ buildGoModule (finalAttrs: {
-     installBin out/minikube
- 
-     wrapProgram $out/bin/minikube --set MINIKUBE_WANTUPDATENOTIFICATION false \
-+      --prefix PATH : ${lib.makeBinPath (lib.optionals stdenv.hostPlatform.isLinux [ libvirt ])} \
-       --prefix LD_LIBRARY_PATH : ${
-         lib.makeLibraryPath (lib.optionals stdenv.hostPlatform.isLinux [ libvirt ])
-       }
+GitHub: https://github.com/NixOS/nixpkgs/pull/515060
+base-commit: 7d12338ee76f60f7e5e750b408ede035008245ba
