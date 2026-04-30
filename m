@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webex: 45.10.1.33646 -> 46.4.0.34620
-Date: Thu, 30 Apr 2026 21:48:31 +0000
-Message-ID: <512292.c4356385181@nixpkgs.nixlore.dev>
-In-Reply-To: <512292@nixpkgs.nixlore.dev>
-References: <512292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qidi-studio: 2.05.01.53 > 2.05.02.50
+Date: Thu, 30 Apr 2026 21:51:41 +0000
+Message-ID: <512072.merged.1777585901@nixpkgs.nixlore.dev>
+In-Reply-To: <512072@nixpkgs.nixlore.dev>
+References: <512072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512292#issuecomment-4356385181
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512072
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 512292`
-Commit: `6eeadab2cab4d88769c4aa66133629d8e4044437`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- webex
+Merged into master as f5d5c4c259c3a0c9d2f9d82db64dabf406228b23.
