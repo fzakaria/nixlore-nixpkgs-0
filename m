@@ -1,15 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_python3Packages.zha-quirks_1.1.1_=E2=86=92_?= =?utf-8?q?1.2.0?=
-Date: Thu, 30 Apr 2026 01:55:44 +0000
-Message-ID: <514757.c4349125246@nixpkgs.nixlore.dev>
-In-Reply-To: <514757@nixpkgs.nixlore.dev>
-References: <514757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode: 1.14.25 -> 1.14.30
+Date: Thu, 30 Apr 2026 01:56:19 +0000
+Message-ID: <514923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514757#issuecomment-4349125246
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514923
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't open an issue if you're opening a PR fixing it anyway.
+https://github.com/anomalyco/opencode/releases/tag/v1.14.30
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests).
+  - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
+  - [ ] Tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR (launched async, results will post as comment). See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage).
+- [x] Tested basic functionality of all binary files (`./result/bin/opencode --version` verified).
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/514923
+base-commit: dcc681b057b6a63ff10c4b9d6a25c5cbbbd77059
