@@ -1,15 +1,52 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass-cli: 2.0.0 -> 2.0.2
-Date: Thu, 30 Apr 2026 13:22:30 +0000
-Message-ID: <515058.c4352812097@nixpkgs.nixlore.dev>
-In-Reply-To: <515058@nixpkgs.nixlore.dev>
-References: <515058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-vibe: 2.9.2 -> 2.9.3
+Date: Thu, 30 Apr 2026 13:26:50 +0000
+Message-ID: <515062.c4352845348@nixpkgs.nixlore.dev>
+In-Reply-To: <515062@nixpkgs.nixlore.dev>
+References: <515062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515058#issuecomment-4352812097
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515062#issuecomment-4352845348
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515062`
+Commit: `7f009522e2ab6316c947d78c41bb586c2dbffaa1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mistral-vibe
+- mistral-vibe.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mistral-vibe
+- mistral-vibe.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- mistral-vibe
+- mistral-vibe.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- mistral-vibe
+- mistral-vibe.dist
