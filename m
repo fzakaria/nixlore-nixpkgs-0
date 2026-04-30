@@ -1,94 +1,70 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "spiage" <spiage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] html2text: 2.3.0 -> 2.4.0
-Date: Thu, 30 Apr 2026 15:39:35 +0000
-Message-ID: <515096.c4353890690@nixpkgs.nixlore.dev>
-In-Reply-To: <515096@nixpkgs.nixlore.dev>
-References: <515096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: Make a library
+Date: Thu, 30 Apr 2026 15:40:50 +0000
+Message-ID: <515095.c4353900871@nixpkgs.nixlore.dev>
+In-Reply-To: <515095@nixpkgs.nixlore.dev>
+References: <515095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515096#issuecomment-4353890690
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515095#issuecomment-4353900871
+X-GitHub-Login: spiage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thank you!
+I have the same issue here:
+```
+uilding '/nix/store/bpv4z6z2wx7lfj24a9zl2hw3apnckd6x-unit-generate-shutdown-ramfs.service.drv'...
+note: keeping build directory "/nix/var/nix/builds/nix-2243876-2438523347/build"
+error: Cannot build '/nix/store/glbg1yc75vwps9x6k5nfk6jgq6l2lxjd-nix-util-tests-run.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/hmfb1zbyd5l6r6cvxpj05js98632r0np-nix-util-tests-run
+       Last 25 log lines:
+       > [       OK ] NarTest/InvalidNarTest.throwsErrorMessage/1 (0 ms)
+       > [ RUN      ] NarTest/InvalidNarTest.throwsErrorMessage/2
+       > [       OK ] NarTest/InvalidNarTest.throwsErrorMessage/2 (0 ms)
+       > [ RUN      ] NarTest/InvalidNarTest.throwsErrorMessage/3
+       > [       OK ] NarTest/InvalidNarTest.throwsErrorMessage/3 (0 ms)
+       > [ RUN      ] NarTest/InvalidNarTest.throwsErrorMessage/4
+       > [       OK ] NarTest/InvalidNarTest.throwsErrorMessage/4 (0 ms)
+       > [ RUN      ] NarTest/InvalidNarTest.throwsErrorMessage/5
+       > [       OK ] NarTest/InvalidNarTest.throwsErrorMessage/5 (0 ms)
+       > [ RUN      ] NarTest/InvalidNarTest.throwsErrorMessage/6
+       > [       OK ] NarTest/InvalidNarTest.throwsErrorMessage/6 (0 ms)
+       > [ RUN      ] NarTest/InvalidNarTest.throwsErrorMessage/7
+       > [       OK ] NarTest/InvalidNarTest.throwsErrorMessage/7 (0 ms)
+       > [----------] 8 tests from NarTest/InvalidNarTest (0 ms total)
+       >
+       > [----------] Global test environment tear-down
+       > [==========] 689 tests from 131 test suites ran. (1676 ms total)
+       > [  PASSED  ] 688 tests.
+       > [  FAILED  ] 1 test, listed below:
+       > [  FAILED  ] readLinkAt.works
+       >
+       >  1 FAILED TEST
+       >   YOU HAVE 1 DISABLED TEST
+       >
+       > 
+       For full logs, run:
+         nix log /nix/store/glbg1yc75vwps9x6k5nfk6jgq6l2lxjd-nix-util-tests-run.drv
+error: Cannot build '/nix/store/g9p1sxvs29g4b6r7yn94a2a4zk71i34q-nix-2.34.6.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/6w0lar2djdq4jjw0wvkblvx7lghmnx2r-nix-2.34.6-man
+         /nix/store/7fmkw9kcgn693bynakq4fk62ansrr05p-nix-2.34.6-dev
+         /nix/store/rffyhx6b5fxa80vh88jxbc56hyb02cax-nix-2.34.6
+         /nix/store/xdqxyqg2wc9yzv8p1qbicq8iq777sjrn-nix-2.34.6-doc
+```
+```
+[----------] 1 test from readLinkAt
+[ RUN      ] readLinkAt.works
+unknown file: Failure
+C++ exception with description "error: creating symlink from "/build/nix-5-4082002919/medium" -> 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx>
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[  FAILED  ] readLinkAt.works (0 ms)
+[----------] 1 test from readLinkAt (0 ms total)
 
-Command: `nixpkgs-review pr 515096`
-Commit: `6613c7191d0d3b8125ca13fe7736c6a8ac8b3ede`
 
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- bookworm
-
-  :x: 4 packages failed to build:
-
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- tests.writers.data.toml
-
-  :white_check_mark: 39 packages built:
-
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-- html2text
-- simple-binary-encoding
-- simple-binary-encoding.benchmarks
-- simple-binary-encoding.samples
-- simple-binary-encoding.tool
-- tests.dotnet.final-attrs.check-output
-- tests.dotnet.final-attrs.output-matches-const
-- tests.dotnet.final-attrs.override-has-no-effect
-- tests.dotnet.final-attrs.override-modifies-output
-- tests.dotnet.structured-attrs.check-output
-- tests.dotnet.use-dotnet-from-env.fallback
-- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
-- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
-- tests.replaceVars.replaceVars.succeeds
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.substitute.legacySingleArg
-- tests.substitute.legacySingleReplace
-- tests.substitute.legacyString
-- tests.substitute.legacyVar
-- tests.substitute.substitutions
-- tests.testers.testEqualContents.emptyFileAndDir
-- tests.testers.testEqualContents.equalDir
-- tests.testers.testEqualContents.equalExe
-- tests.testers.testEqualContents.fileDiff
-- tests.testers.testEqualContents.fileMissing
-- tests.testers.testEqualContents.nonExistentPath
-- tests.testers.testEqualContents.unequalExe
-- tests.testers.testEqualContents.unequalExeInDir
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- tests.writers.data.json
-- tests.writers.data.yaml
-
----
-
-Error logs: `x86_64-linux`
-
-tests.writers.data.toml
-<pre>Checking:
-data.toml matches
---- /nix/store/na3dif5gswax1ah0m80br4zb2mh0v3if-data.toml
-+++ /nix/store/3qxcvah7pbcq318q7hl083bw084hl1r7-data.toml-expected
-@@ -1 +1 @@
--hello = &#x27;world&#x27;
-+hello = &quot;world&quot;
-
-Contents must be equal, but were not!
-
-+: expected,   at /nix/store/3qxcvah7pbcq318q7hl083bw084hl1r7-data.toml-expected
--: unexpected, at /nix/store/na3dif5gswax1ah0m80br4zb2mh0v3if-data.toml</pre>
+```
