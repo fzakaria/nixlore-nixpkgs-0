@@ -1,62 +1,39 @@
-From: "Samuel Rounce" <me@samuelrounce.co.uk>
+From: "Thukumo" <Thukumo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oversteer: fix changelog url
-Date: Thu, 30 Apr 2026 08:23:07 +0000
-Message-ID: <515000.patch.cd5dd79f0b12@nixpkgs.nixlore.dev>
-In-Reply-To: <515000@nixpkgs.nixlore.dev>
-References: <515000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cloudflare-warp: fix routing with strict rp_filter
+Date: Thu, 30 Apr 2026 08:23:13 +0000
+Message-ID: <515001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515000/commits/cd5dd79f0b1207673adea87cced94ced12c5d97b
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515001
+X-GitHub-Login: Thukumo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changelog URL was invalid (detected via #514132).
-Cleaned up weird version passing introduced in #362937 which
-broke the changelog url.
----
- pkgs/by-name/ov/oversteer/package.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+Cloudflare WARP uses fwmark for policy-based routing, which causes packets to be dropped by the kernel when strict reverse path filtering (rp_filter = 1) is enabled (the default in NixOS).
 
-diff --git a/pkgs/by-name/ov/oversteer/package.nix b/pkgs/by-name/ov/oversteer/package.nix
-index 0b00fbb43108..f2ba9d480d4d 100644
---- a/pkgs/by-name/ov/oversteer/package.nix
-+++ b/pkgs/by-name/ov/oversteer/package.nix
-@@ -34,18 +34,17 @@ let
-     ]
-   );
- 
--  version = "0.8.3";
- in
--stdenv.mkDerivation {
--  inherit version;
-+stdenv.mkDerivation (finalAttrs: {
-+  version = "0.8.3";
- 
-   pname = "oversteer";
- 
-   src = fetchFromGitHub {
-     owner = "berarma";
-     repo = "oversteer";
--    rev = "v${version}";
--    sha256 = "sha256-X58U7lFH53nCaXnE7uXgV7aea6qntNfH5TIt68xSefY=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-X58U7lFH53nCaXnE7uXgV7aea6qntNfH5TIt68xSefY=";
-   };
- 
-   buildInputs = [
-@@ -101,11 +100,11 @@ stdenv.mkDerivation {
- 
-   meta = {
-     homepage = "https://github.com/berarma/oversteer";
--    changelog = "https://github.com/berarma/oversteer/releases/tag/${version}";
-+    changelog = "https://github.com/berarma/oversteer/releases/tag/${finalAttrs.src.tag}";
-     description = "Steering Wheel Manager for Linux";
-     mainProgram = "oversteer";
-     license = lib.licenses.gpl3Plus;
-     maintainers = [ lib.maintainers.srounce ];
-     platforms = lib.platforms.unix;
-   };
--}
-+})
+This commit sets `net.ipv4.conf.all.src_valid_mark = 1` when the module is enabled. This instructs the kernel to consider fwmark during rp_filter validation, resolving the routing issue without needing to globally weaken the firewall to `checkReversePath = "loose"`.
+
+Fixes #504119
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515001
+base-commit: 564683e0395e38bcf205954d0276ff2aefaf4551
