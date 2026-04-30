@@ -1,19 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustnet: init at 1.2.0
-Date: Sun, 26 Apr 2026 11:23:57 +0000
-Message-ID: <445289.r4176858153@nixpkgs.nixlore.dev>
-In-Reply-To: <445289@nixpkgs.nixlore.dev>
-References: <445289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wanderer: init at 0.21.0, nixos/wanderer: init
+Date: Thu, 30 Apr 2026 19:28:22 +0000
+Message-ID: <445238.c4355560352@nixpkgs.nixlore.dev>
+In-Reply-To: <445238@nixpkgs.nixlore.dev>
+References: <445238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445289#pullrequestreview-4176858153
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445238#issuecomment-4355560352
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you!
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Cool, would love to run Wanderer as a service! Are you still (willing to be) working on this?
