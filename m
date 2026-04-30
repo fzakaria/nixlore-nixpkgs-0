@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jbrowse: 3.6.5 -> 4.3.0
-Date: Tue, 21 Apr 2026 02:07:36 +0000
-Message-ID: <459633.c4285472617@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2026 06:37:33 +0000
+Message-ID: <459633.c4350214804@nixpkgs.nixlore.dev>
 In-Reply-To: <459633@nixpkgs.nixlore.dev>
 References: <459633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459633#issuecomment-4285472617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459633#issuecomment-4350214804
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for jbrowse is: https://jbrowse.org/jb2/
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/GMOD/jbrowse-components/releases/tag/v4.2.0)
+- [Release on GitHub](https://github.com/GMOD/jbrowse-components/releases/tag/v4.2.1)
 
-- [Compare changes on GitHub](https://github.com/GMOD/jbrowse-components/compare/v3.6.5...v4.2.0)
+- [Compare changes on GitHub](https://github.com/GMOD/jbrowse-components/compare/v3.6.5...v4.2.1)
 
 ###### Impact
 
@@ -35,7 +35,7 @@ meta.homepage for jbrowse is: https://jbrowse.org/jb2/
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 4.2.0 in filename of file in /nix/store/8siflyaw0ih5y8n68pp1i75ngss8x6d7-jbrowse-4.2.0
+- found 4.2.1 in filename of file in /nix/store/farm4ny2r3j1ac7sfdrvs5j6757jw6fh-jbrowse-4.2.1
 
 ---
 
@@ -54,7 +54,7 @@ jbrowse
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/8siflyaw0ih5y8n68pp1i75ngss8x6d7-jbrowse-4.2.0 \
+nix-store -r /nix/store/farm4ny2r3j1ac7sfdrvs5j6757jw6fh-jbrowse-4.2.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -66,16 +66,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A jbrowse https://github.com/r-ryantm/nixpkgs/archive/839fb9e7f9358ab87c6d0ac88bc60c2e9f3360f1.tar.gz
+nix-build -A jbrowse https://github.com/r-ryantm/nixpkgs/archive/c2f47c5363ca9d71953fd3d66322b4872156543a.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/839fb9e7f9358ab87c6d0ac88bc60c2e9f3360f1#jbrowse
+nix build github:r-ryantm/nixpkgs/c2f47c5363ca9d71953fd3d66322b4872156543a#jbrowse
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/8siflyaw0ih5y8n68pp1i75ngss8x6d7-jbrowse-4.2.0
-ls -la /nix/store/8siflyaw0ih5y8n68pp1i75ngss8x6d7-jbrowse-4.2.0/bin
+ls -la /nix/store/farm4ny2r3j1ac7sfdrvs5j6757jw6fh-jbrowse-4.2.1
+ls -la /nix/store/farm4ny2r3j1ac7sfdrvs5j6757jw6fh-jbrowse-4.2.1/bin
 ```
 ---
 
@@ -93,7 +93,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `839fb9e7f9358ab87c6d0ac88bc60c2e9f3360f1`
+Commit: `c2f47c5363ca9d71953fd3d66322b4872156543a`
 
 ---
 ### `x86_64-linux`
