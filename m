@@ -1,15 +1,17 @@
-From: "AkosSeres" <AkosSeres@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multica-cli: init at 0.2.21
-Date: Fri, 01 May 2026 17:05:24 +0000
-Message-ID: <515109.c4360547261@nixpkgs.nixlore.dev>
-In-Reply-To: <515109@nixpkgs.nixlore.dev>
-References: <515109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glauth: fix meta.changelog
+Date: Fri, 01 May 2026 18:08:11 +0000
+Message-ID: <515119.r4212602701@nixpkgs.nixlore.dev>
+In-Reply-To: <515119@nixpkgs.nixlore.dev>
+References: <515119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515109#issuecomment-4360547261
-X-GitHub-Login: AkosSeres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515119#pullrequestreview-4212602701
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adamcstephens I cleaned up the commits, thank you for the explanation.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
