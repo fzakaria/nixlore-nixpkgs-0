@@ -1,45 +1,51 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] golangci-lint: 2.11.4 -> 2.12.1
-Date: Fri, 01 May 2026 23:12:39 +0000
-Message-ID: <515656.patch.9f0c0964c673@nixpkgs.nixlore.dev>
-In-Reply-To: <515656@nixpkgs.nixlore.dev>
-References: <515656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] motrix-next: 3.8.3 -> 3.8.5
+Date: Fri, 01 May 2026 23:13:08 +0000
+Message-ID: <515595.c4362091361@nixpkgs.nixlore.dev>
+In-Reply-To: <515595@nixpkgs.nixlore.dev>
+References: <515595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515656/commits/9f0c0964c6730756829fa794725284ee0c5c085c
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515595#issuecomment-4362091361
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/golangci/golangci-lint/compare/v2.11.4...v2.12.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/golangci/golangci-lint/blob/v2.12.1/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515595`
+Commit: [`62f1b23c8e7daa1878c2a707ceea8a0256ba2070`](https://github.com/NixOS/nixpkgs/commit/62f1b23c8e7daa1878c2a707ceea8a0256ba2070) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62f1b23c8e7daa1878c2a707ceea8a0256ba2070..pull/515595/head))
+Merge: [`85160df92d064ea6938328b63260096e8c72da9a`](https://github.com/NixOS/nixpkgs/commit/85160df92d064ea6938328b63260096e8c72da9a)
+
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/25236554956
+
 ---
- pkgs/by-name/go/golangci-lint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/go/golangci-lint/package.nix b/pkgs/by-name/go/golangci-lint/package.nix
-index 33e2eee4fb1c..aa453d09e74e 100644
---- a/pkgs/by-name/go/golangci-lint/package.nix
-+++ b/pkgs/by-name/go/golangci-lint/package.nix
-@@ -14,16 +14,16 @@
- 
- buildGo126Module (finalAttrs: {
-   pname = "golangci-lint";
--  version = "2.11.4";
-+  version = "2.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "golangci";
-     repo = "golangci-lint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-B19aLvfNRY9TOYw/71f2vpNUuSIz8OI4dL0ijGezsas=";
-+    hash = "sha256-dMXjfMPdqOPJDC7t6+X4GgfmSf/9ThOuUdp4JgVSmmI=";
-   };
- 
--  vendorHash = "sha256-xuoj4+U4tB5gpABKq4Dbp2cxnljxdYoBbO8A7DqPM5E=";
-+  vendorHash = "sha256-qTvBE+c1frDZj3NOy0VKYVbsdxEunun67QrKTye5Rx8=";
- 
-   subPackages = [ "cmd/golangci-lint" ];
- 
+  :white_check_mark: 1 package built:
+
+- motrix-next
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- motrix-next
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- motrix-next
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- motrix-next
