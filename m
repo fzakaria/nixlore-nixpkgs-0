@@ -1,43 +1,46 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriatraces: 0.8.0 -> 0.8.2
-Date: Fri, 01 May 2026 11:40:41 +0000
-Message-ID: <515388.patch.e4586d18a74a@nixpkgs.nixlore.dev>
-In-Reply-To: <515388@nixpkgs.nixlore.dev>
-References: <515388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treefmt: use structuredAttrs instead of passAsFile in test
+Date: Fri, 01 May 2026 11:43:58 +0000
+Message-ID: <515389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515388/commits/e4586d18a74a96fc12f66cc8be3dc89ad9a7ec26
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515389
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #513411
+## Things done
 
-ChangeLogs:
-* https://github.com/VictoriaMetrics/VictoriaTraces/releases/tag/v0.8.1
-* https://github.com/VictoriaMetrics/VictoriaTraces/releases/tag/v0.8.2
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/vi/victoriatraces/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/vi/victoriatraces/package.nix b/pkgs/by-name/vi/victoriatraces/package.nix
-index 0f7fce9de6f6..39e71803483f 100644
---- a/pkgs/by-name/vi/victoriatraces/package.nix
-+++ b/pkgs/by-name/vi/victoriatraces/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGo126Module (finalAttrs: {
-   pname = "VictoriaTraces";
--  version = "0.8.0";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaTraces";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bm1hF4LqbSxxEOMtz4jdgJHMwrahGI4VZ9nj/VscFdc=";
-+    hash = "sha256-WUndQWyWzffrJ5T4/VDUzRJYvLIOVFFyGIGw366ANa4=";
-   };
- 
-   vendorHash = null;
+GitHub: https://github.com/NixOS/nixpkgs/pull/515389
+base-commit: c3db3eb3ddca9ca506abce37cf9d6c1633e15cb7
