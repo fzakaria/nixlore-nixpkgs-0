@@ -1,67 +1,82 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] aml: 0.3.0 -> 1.0.0
-Date: Fri, 01 May 2026 20:33:19 +0000
-Message-ID: <515606.patch.668c37f70926@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] neatvnc: 0.9.6 -> 1.0.0
+Date: Fri, 01 May 2026 20:33:20 +0000
+Message-ID: <515606.patch.5b9438fa89e5@nixpkgs.nixlore.dev>
 In-Reply-To: <515606@nixpkgs.nixlore.dev>
 References: <515606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515606/commits/668c37f70926e93e93a9262296b38ab87e662d95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515606/commits/5b9438fa89e52b663f5188932f8b9472317b6683
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/any1/aml/compare/v0.3.0...v1.0.0
----
- pkgs/by-name/am/aml/package.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+Diff: https://github.com/any1/neatvnc/compare/v0.9.6...v1.0.0
 
-diff --git a/pkgs/by-name/am/aml/package.nix b/pkgs/by-name/am/aml/package.nix
-index c55e9dc25011..b185ffb70378 100644
---- a/pkgs/by-name/am/aml/package.nix
-+++ b/pkgs/by-name/am/aml/package.nix
-@@ -3,33 +3,34 @@
-   stdenv,
-   fetchFromGitHub,
-   meson,
--  pkg-config,
-   ninja,
+Changelog: https://github.com/any1/neatvnc/releases/tag/v1.0.0
+---
+ pkgs/by-name/ne/neatvnc/package.nix | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ne/neatvnc/package.nix b/pkgs/by-name/ne/neatvnc/package.nix
+index 4acbb12b429a..4d0730f08e66 100644
+--- a/pkgs/by-name/ne/neatvnc/package.nix
++++ b/pkgs/by-name/ne/neatvnc/package.nix
+@@ -8,21 +8,25 @@
+   aml,
+   ffmpeg,
+   gnutls,
++  libdrm,
+   libjpeg_turbo,
+   libgbm,
++  nettle,
+   pixman,
+   zlib,
++  python3,
++  openssl,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "aml";
--  version = "0.3.0";
+   pname = "neatvnc";
+-  version = "0.9.6";
 +  version = "1.0.0";
  
    src = fetchFromGitHub {
      owner = "any1";
-     repo = "aml";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-BX+MRqvnwwLPhz22m0gfJ2EkW31KQEi/YTgOCMcQk2Q=";
-+    hash = "sha256-10gm6YphZrpLShj3NUj/AG24dSVLZAZbbnXr7GiF4DI=";
+     repo = "neatvnc";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-VStlTsfXbFxTnRGdK1y7MLtCzxbHzraw5GGph3sS/kI=";
++    hash = "sha256-yEWNiazRxc8G7ToqOcTtCXEuBCgXO64v31Xx1YeOPCM=";
    };
  
-   nativeBuildInputs = [
-     meson
--    pkg-config
-     ninja
+   strictDeps = true;
+@@ -37,17 +41,26 @@ stdenv.mkDerivation (finalAttrs: {
+     aml
+     ffmpeg
+     gnutls
++    libdrm
+     libjpeg_turbo
+     libgbm
++    nettle
+     pixman
+     zlib
    ];
  
-+  strictDeps = true;
++  nativeCheckInputs = [
++    python3
++    openssl
++  ];
++
+   mesonFlags = [
+-    (lib.mesonBool "tests" true)
++    (lib.mesonBool "tests" finalAttrs.finalPackage.doCheck)
+   ];
+ 
+-  doCheck = true;
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 +
 +  __structuredAttrs = true;
-+
+ 
    meta = {
--    description = "Another main loop";
--    inherit (finalAttrs.src.meta) homepage;
-+    description = "Andri's Main Loop";
-+    homepage = "https://github.com/any1/aml";
-     license = lib.licenses.isc;
--    platforms = lib.platforms.unix;
--    maintainers = [ ];
--    broken = stdenv.hostPlatform.isDarwin;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ nickcao ];
-   };
- })
+     description = "VNC server library";
