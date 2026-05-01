@@ -1,34 +1,35 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/nbd: unset user and group in config
-Date: Fri, 01 May 2026 00:06:06 +0000
-Message-ID: <515240.patch.91045aadd980@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/nbd: do not daemonize the main process
+Date: Fri, 01 May 2026 00:06:07 +0000
+Message-ID: <515240.patch.636a10cd9b93@nixpkgs.nixlore.dev>
 In-Reply-To: <515240@nixpkgs.nixlore.dev>
 References: <515240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515240/commits/91045aadd9808ef5bb3af9fc4d71e4abc206ab2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515240/commits/636a10cd9b9329dafc6e86bca8a96ccc478c9d45
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The service is already running under root, nbd-server doesn't have to
-set user and groups again. And setgroups is failing in the systemd
-sandbox.
+Since https://github.com/NetworkBlockDevice/nbd/commit/da5e07c057abbee8cc4d2beef03952c7a44fd9eb,
+nbd-server now double forks when daemonize, breaking systemd process tracking.
 ---
- nixos/modules/services/networking/nbd.nix | 2 --
- 1 file changed, 2 deletions(-)
+ nixos/modules/services/networking/nbd.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/networking/nbd.nix b/nixos/modules/services/networking/nbd.nix
-index 1fcbc1969543..457c423aa89b 100644
+index 457c423aa89b..054f265f1bbd 100644
 --- a/nixos/modules/services/networking/nbd.nix
 +++ b/nixos/modules/services/networking/nbd.nix
-@@ -36,8 +36,6 @@ let
-     generic = (
-       cfg.server.extraOptions
-       // {
--        user = "root";
--        group = "root";
-         port = cfg.server.listenPort;
-       }
-       // (optionalAttrs (cfg.server.listenAddress != null) {
+@@ -153,8 +153,8 @@ in
+       before = [ "multi-user.target" ];
+       wantedBy = [ "multi-user.target" ];
+       serviceConfig = {
+-        ExecStart = "${pkgs.nbd}/bin/nbd-server -C ${serverConfig}";
+-        Type = "forking";
++        ExecStart = "${pkgs.nbd}/bin/nbd-server -n -C ${serverConfig}";
++        Type = "simple";
+ 
+         DeviceAllow = map (path: "${path} rw") allowedDevices;
+         BindPaths = boundPaths;
