@@ -1,32 +1,43 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tshark: fix hash
-Date: Fri, 01 May 2026 12:24:44 +0000
-Message-ID: <515403.patch.28e54549dc45@nixpkgs.nixlore.dev>
-In-Reply-To: <515403@nixpkgs.nixlore.dev>
-References: <515403@nixpkgs.nixlore.dev>
+Subject: Heap-based Buffer Overflow in Wireshark
+Date: Fri, 01 May 2026 12:27:01 +0000
+Message-ID: <515404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515403/commits/28e54549dc45d788248775865405b1ea45c631fc
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515404
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0aa49fb3431c18346103889381ae91120f526626)
----
- pkgs/by-name/wi/wireshark/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- [CVE-2026-5405](https://nvd.nist.gov/vuln/detail/CVE-2026-5405)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1296)
 
-diff --git a/pkgs/by-name/wi/wireshark/package.nix b/pkgs/by-name/wi/wireshark/package.nix
-index b3c8f78ed800..8d9cd1a9e6b8 100644
---- a/pkgs/by-name/wi/wireshark/package.nix
-+++ b/pkgs/by-name/wi/wireshark/package.nix
-@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "wireshark";
-     owner = "wireshark";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-U30OJ8m+L/EVLN7NrqWNl77IMaO2cnw2N5uWzLVJE30=";
-+    hash = "sha256-Zvrwxjp4LK2J3QnxmPxKKrU01YHQvPyp54UWzeGNCjA=";
-   };
- 
-   patches = [
+## Description
+
+RDP protocol dissector crash in Wireshark 4.6.0 to 4.6.4 and 4.4.0 to 4.4.14 allows denial of service and possible code execution
+
+## References
+
+- https://www.wireshark.org/security/wnpa-sec-2026-17.html
+- [GitLab Issue #21105](https://gitlab.com/wireshark/wireshark/-/issues/21105) (`issue-tracking`, `permissions-required`)
+
+**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+
+Affected packages
+- `tshark` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
+- `wireshark` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
+- `wireshark-qt` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
+- `wireshark-cli` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/515404
