@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mildsunrise" <mildsunrise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papers: add macOS app bundle support
-Date: Fri, 01 May 2026 19:10:54 +0000
-Message-ID: <512801.r4212906497@nixpkgs.nixlore.dev>
-In-Reply-To: <512801@nixpkgs.nixlore.dev>
-References: <512801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackrf: 2024.02.1 -> 2026.01.3
+Date: Fri, 01 May 2026 22:23:52 +0000
+Message-ID: <512943.c4361921418@nixpkgs.nixlore.dev>
+In-Reply-To: <512943@nixpkgs.nixlore.dev>
+References: <512943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512801#pullrequestreview-4212906497
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512943#issuecomment-4361921418
+X-GitHub-Login: mildsunrise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 4022 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+I understand the other two failures are not related to this package, if so let me know
