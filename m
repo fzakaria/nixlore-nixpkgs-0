@@ -1,28 +1,39 @@
-From: "epireyn" <epireyn@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-web: nodejs_20 EOL -> nodejs_22
-Date: Fri, 01 May 2026 08:15:12 +0000
-Message-ID: <515337.c4358464489@nixpkgs.nixlore.dev>
-In-Reply-To: <515337@nixpkgs.nixlore.dev>
-References: <515337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] joularjx: 2.9.0 -> 3.1.0
+Date: Fri, 01 May 2026 08:20:06 +0000
+Message-ID: <515340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515337#issuecomment-4358464489
-X-GitHub-Login: epireyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515340
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update to 3.1.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Added -Dmaven.javadoc.skip=true to mvnParameters to fix build
 
-Command: `nixpkgs-review pr 515337`
-Commit: `fca9336d6dbfd0bd8df1f67398c5c6754a9bc444`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- jellyfin
-- jellyfin-web
+GitHub: https://github.com/NixOS/nixpkgs/pull/515340
+base-commit: 1989c334304a3f9c48587a155f1c4cd16d3c3c89
