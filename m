@@ -1,17 +1,17 @@
-From: "dbeley" <dbeley@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stress-ng: 0.21.00 -> 0.21.01
-Date: Fri, 01 May 2026 19:04:15 +0000
-Message-ID: <515471.r4212873823@nixpkgs.nixlore.dev>
-In-Reply-To: <515471@nixpkgs.nixlore.dev>
-References: <515471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.modelsearch: 1.3 -> 1.3.1
+Date: Fri, 01 May 2026 19:04:25 +0000
+Message-ID: <515378.r4212874461@nixpkgs.nixlore.dev>
+In-Reply-To: <515378@nixpkgs.nixlore.dev>
+References: <515378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515471#pullrequestreview-4212873823
-X-GitHub-Login: dbeley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515378#pullrequestreview-4212874461
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: dbeley <dbeley@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
