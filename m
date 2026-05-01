@@ -1,83 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.identify: 2.6.18 -> 2.6.19
-Date: Fri, 01 May 2026 12:00:20 +0000
-Message-ID: <515373.c4359170096@nixpkgs.nixlore.dev>
-In-Reply-To: <515373@nixpkgs.nixlore.dev>
-References: <515373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lx-music-desktop: 2.12.1 -> 2.12.2, unpin nodejs
+Date: Fri, 01 May 2026 12:05:09 +0000
+Message-ID: <515399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515373#issuecomment-4359170096
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515399
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/lyswhut/lx-music-desktop/releases/tag/v2.12.2
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 515373`
-Commit: `e7be9cd326dc85d55b376be0f6e6dccf7dbf8a18`
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :x: 3 packages failed to build:
-
-- tt-smi
-- tt-smi.dist
-- tt-system-tools
-
-  :white_check_mark: 25 packages built:
-
-- changedetection-io
-- changedetection-io.dist
-- check-jsonschema
-- check-jsonschema.dist
-- jj-pre-push
-- jj-pre-push.dist
-- pre-commit
-- pre-commit.dist
-- python313Packages.identify
-- python313Packages.identify.dist
-- python313Packages.pyppeteer-ng
-- python313Packages.pyppeteer-ng.dist
-- python313Packages.reflex
-- python313Packages.reflex-chakra
-- python313Packages.reflex-chakra.dist
-- python313Packages.reflex.dist
-- python314Packages.identify
-- python314Packages.identify.dist
-- python314Packages.pyppeteer-ng
-- python314Packages.pyppeteer-ng.dist
-- python314Packages.reflex
-- python314Packages.reflex-chakra
-- python314Packages.reflex-chakra.dist
-- python314Packages.reflex.dist
-- tmuxPlugins.tmux-which-key
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-Error logs: `x86_64-linux`
-
-tt-smi
-<pre>adding &#x27;tt_smi/log.py&#x27;
-adding &#x27;tt_smi/tt_smi.py&#x27;
-adding &#x27;tt_smi/tt_smi_backend.py&#x27;
-adding &#x27;tt_smi/tt_smi_style.css&#x27;
-adding &#x27;tt_smi-3.0.30.dist-info/licenses/LICENSE&#x27;
-adding &#x27;tt_smi-3.0.30.dist-info/licenses/LICENSE_understanding.txt&#x27;
-adding &#x27;tt_smi-3.0.30.dist-info/METADATA&#x27;
-adding &#x27;tt_smi-3.0.30.dist-info/WHEEL&#x27;
-adding &#x27;tt_smi-3.0.30.dist-info/entry_points.txt&#x27;
-adding &#x27;tt_smi-3.0.30.dist-info/top_level.txt&#x27;
-adding &#x27;tt_smi-3.0.30.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built tt_smi-3.0.30-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for tt_smi-3.0.30-py3-none-any.whl
-  - tt-tools-common==1.4.28 not satisfied by version 1.6.0</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/515399
+base-commit: 6ba2db6316c5201e90da46b92b34badb1052bc4b
