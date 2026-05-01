@@ -1,15 +1,15 @@
-From: "Notarin" <Notarin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.zha: 1.1.2 -> 1.3.0
-Date: Fri, 01 May 2026 21:01:24 +0000
-Message-ID: <515610.c4361624941@nixpkgs.nixlore.dev>
-In-Reply-To: <515610@nixpkgs.nixlore.dev>
-References: <515610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libressl: add 4.3.1, remove unsupported 4.1.2, add myself as maintainer
+Date: Fri, 01 May 2026 21:04:02 +0000
+Message-ID: <515600.closed.1777669442@nixpkgs.nixlore.dev>
+In-Reply-To: <515600@nixpkgs.nixlore.dev>
+References: <515600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515610#issuecomment-4361624941
-X-GitHub-Login: Notarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515600
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Holy sh*t 53 out of 60 is SO much better than I thought I was gonna do...
+Closed without merging.
