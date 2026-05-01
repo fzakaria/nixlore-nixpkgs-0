@@ -1,35 +1,47 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Traefik Kubernetes CRD allows unauthorized cross-namespace middleware binding
-Date: Fri, 01 May 2026 12:45:00 +0000
-Message-ID: <515461@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?All_versions_of_the_package_django-mdeditor_are_vulnerable_to_M?= =?utf-8?q?issing_=E2=80=A6?=
+Date: Fri, 01 May 2026 12:45:01 +0000
+Message-ID: <515462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515462
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-41174](https://nvd.nist.gov/vuln/detail/CVE-2026-41174)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1346)
-- affected package maintainers: cc @vdemeester, @djds
+- [CVE-2025-13030](https://nvd.nist.gov/vuln/detail/CVE-2025-13030)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1347)
+- affected package maintainers: cc @augustebaum
 
 ## Description
 
-Traefik is an HTTP reverse proxy and load balancer. Prior to versions 2.11.43, 3.6.14, and 3.7.0-rc.2, there is a potential vulnerability in Traefik's Kubernetes CRD provider cross-namespace isolation enforcement. When providers.kubernetesCRD.allowCrossNamespace=false, Traefik correctly rejects direct cross-namespace middleware references from IngressRoute objects, but fails to apply the same restriction to middleware references nested inside a Chain middleware's spec.chain.middlewares[]. An actor with permission to create or update Traefik CRDs in their own namespace can exploit this to cause Traefik to resolve and apply middleware objects from another namespace, bypassing the documented isolation boundary. This issue has been patched in versions 2.11.43, 3.6.14, and 3.7.0-rc.2.
+All versions of the package django-mdeditor are vulnerable to Missing Authentication for Critical Function in the image upload endpoint. An attacker can upload malicious files and achieve arbitrary code execution since this endpoint lacks authentication protection and proper sanitisation of file names.
 
 ## References
 
-- [https://github.com/traefik/traefik/security/advisories/GHSA-xhjw-95fp-8vgq](https://github.com/traefik/traefik/security/advisories/GHSA-xhjw-95fp-8vgq) (`x_refsource_CONFIRM`)
-- [https://github.com/traefik/traefik/commit/df00d82fc7f12e07199551832b54de6d0e55414d](https://github.com/traefik/traefik/commit/df00d82fc7f12e07199551832b54de6d0e55414d) (`x_refsource_MISC`)
+- https://github.com/pylixm/django-mdeditor/blob/e8dd73fb8571ddff2e7a20a4bfa88c376cc33b62/mdeditor/views.py%23L25
+- https://github.com/pylixm/django-mdeditor/issues/151
+- https://github.com/pylixm/django-mdeditor/pull/185
+- https://github.com/pylixm/django-mdeditor/commit/3e80f9edcabc5d2fc136b05a501964b8a5e97cfe
+- https://security.snyk.io/vuln/SNYK-PYTHON-DJANGOMDEDITOR-8630926
+
+**7.1 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L/E:P
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): Low (L)
+- Exploit Code Maturity (E): Proof-of-Concept (P)
 
 Affected packages
-- `traefik` (3.6.10@nixos-25.11, 3.7.0-ea.2@nixos-unstable)
-
-## Additional comment
-```
-No real impact in standard NixOS use case.
-```
+- `python312Packages.django-mdeditor` (0.1.20@nixos-25.11)
+- `python313Packages.django-mdeditor` (0.1.20@nixos-25.11, 0.1.20@nixos-unstable)
+- `python314Packages.django-mdeditor` (0.1.20@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/515461
+GitHub: https://github.com/NixOS/nixpkgs/issues/515462
