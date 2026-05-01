@@ -1,54 +1,44 @@
-From: "albertonoys" <albertonoys@users.noreply.github.com>
+From: "albertonoys" <albertonoys@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ticktick: 8.0.0 -> 8.0.10
-Date: Fri, 01 May 2026 12:40:55 +0000
-Message-ID: <515456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ticktick: 8.0.0 -> 8.0.10
+Date: Fri, 01 May 2026 12:40:56 +0000
+Message-ID: <515456.patch.ab8d1efd3c27@nixpkgs.nixlore.dev>
+In-Reply-To: <515456@nixpkgs.nixlore.dev>
+References: <515456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515456/commits/ab8d1efd3c27f53f130e33bf1cd45de59660e1d5
 X-GitHub-Login: albertonoys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TickTick doesn't publish public release notes. Changes in 8.0.10 (from in-app update dialog):
-- Custom Dark Theme: freely choose accent color in Dark Mode
-- New Countdown Notes: capture meaningful moments and helpful reminders
-- AI Recording Summary: audio attachments can now be transcribed and summarized with AI
-- Countdown Improvements
-- Day Calculation Option: choose whether the anniversary date counts as Day 1
-- Custom repeat rules: support advanced recurrence patterns, including last day of each month or special annual dates
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515456
-base-commit: 4be4e22e506a40aab8955231efd06141eb2fe15a
+ pkgs/by-name/ti/ticktick/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ti/ticktick/package.nix b/pkgs/by-name/ti/ticktick/package.nix
+index d35f12d58fcc..a76980ddd4c1 100644
+--- a/pkgs/by-name/ti/ticktick/package.nix
++++ b/pkgs/by-name/ti/ticktick/package.nix
+@@ -19,18 +19,18 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ticktick";
+-  version = "8.0.0";
++  version = "8.0.10";
+ 
+   src =
+     if stdenv.hostPlatform.system == "x86_64-linux" then
+       fetchurl {
+         url = "${baseUrl}/linux/linux_deb_x64/ticktick-${finalAttrs.version}-amd64.deb";
+-        hash = "sha256-s8mE66Tv3TyL4rMvok6cM5VM6pzWxPkiviS30KWcN1o=";
++        hash = "sha256-5zIhLpoqZM8+RC4YBhdDyMq2aEg31O8U6Q5gD8Bo9es=";
+       }
+     else if stdenv.hostPlatform.system == "aarch64-linux" then
+       fetchurl {
+         url = "${baseUrl}/linux/linux_deb_arm64/ticktick-${finalAttrs.version}-arm64.deb";
+-        hash = "sha256-Lgfa4+VZH1XIAMZr7+RiwxZ1smswQOisOhmFSg2pyTE=";
++        hash = "sha256-R9dMGUiSXX/CRfVXoW3w2Gk1UfknfmNWoIqkhL/FRJs=";
+       }
+     else
+       throw "Unsupported system: ${stdenv.hostPlatform.system}";
