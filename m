@@ -1,31 +1,40 @@
-From: "Bruno Rodrigues" <brodriguesco@protonmail.com>
+From: "miampf" <miampf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symphony: fix changelog url
-Date: Fri, 01 May 2026 08:45:42 +0000
-Message-ID: <515344.patch.b439fd07ab02@nixpkgs.nixlore.dev>
-In-Reply-To: <515344@nixpkgs.nixlore.dev>
-References: <515344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli-extensions.confcom: update maintainer
+Date: Fri, 01 May 2026 08:48:55 +0000
+Message-ID: <515343.c4358568614@nixpkgs.nixlore.dev>
+In-Reply-To: <515343@nixpkgs.nixlore.dev>
+References: <515343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515344/commits/b439fd07ab02afedc52f2c68e3bae99ec0c9f966
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515343#issuecomment-4358568614
+X-GitHub-Login: miampf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/symphony/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sy/symphony/package.nix b/pkgs/by-name/sy/symphony/package.nix
-index 8dbe496aa554..bfaee963453d 100644
---- a/pkgs/by-name/sy/symphony/package.nix
-+++ b/pkgs/by-name/sy/symphony/package.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Open-source solver, callable library, and development framework for mixed-integer linear programs (MILPs)";
-     homepage = "https://www.coin-or.org/SYMPHONY/index.htm";
--    changelog = "https://github.com/coin-or/SYMPHONY/blob/${finalAttrs.version}/CHANGELOG.md";
-+    changelog = "https://github.com/coin-or/SYMPHONY/blob/releases/${finalAttrs.version}/CHANGELOG.md";
-     platforms = lib.platforms.linux;
-     license = lib.licenses.epl20;
-     maintainers = with lib.maintainers; [ b-rodrigues ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515343`
+Commit: [`c641fb97f69d07b0579a650832c06f2a55ee7ffa`](https://github.com/NixOS/nixpkgs/commit/c641fb97f69d07b0579a650832c06f2a55ee7ffa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c641fb97f69d07b0579a650832c06f2a55ee7ffa..pull/515343/head))
+Merge: [`3d2519ef9e7fc49b4f6c42bdb1936ab21848837d`](https://github.com/NixOS/nixpkgs/commit/3d2519ef9e7fc49b4f6c42bdb1936ab21848837d)
+
+Logs: https://github.com/miampf/nixpkgs-review-gha/actions/runs/25208407535
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
