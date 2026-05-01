@@ -1,36 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/56] lilypond-unstable: 2.25.34 -> 2.27.0
-Date: Fri, 01 May 2026 21:36:25 +0000
-Message-ID: <515623.patch.ee0ee0de34ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/56] gh-gei: 1.28.0 -> 1.29.0
+Date: Fri, 01 May 2026 21:36:26 +0000
+Message-ID: <515623.patch.e0e6d1a3bec5@nixpkgs.nixlore.dev>
 In-Reply-To: <515623@nixpkgs.nixlore.dev>
 References: <515623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/ee0ee0de34ffcc65ba52112142b07529e48b9c69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/e0e6d1a3bec515847ef8e279f77b689957dee15a
 X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/lilypond-unstable/package.nix | 4 ++--
+ pkgs/by-name/gh/gh-gei/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/lilypond-unstable/package.nix b/pkgs/by-name/li/lilypond-unstable/package.nix
-index d0f46eca1787..d9900c23348a 100644
---- a/pkgs/by-name/li/lilypond-unstable/package.nix
-+++ b/pkgs/by-name/li/lilypond-unstable/package.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/by-name/gh/gh-gei/package.nix b/pkgs/by-name/gh/gh-gei/package.nix
+index d54cb774a8b4..01d7935927b4 100644
+--- a/pkgs/by-name/gh/gh-gei/package.nix
++++ b/pkgs/by-name/gh/gh-gei/package.nix
+@@ -7,13 +7,13 @@
  
- lilypond.overrideAttrs (
-   finalAttrs: prevAttrs: {
--    version = "2.25.34";
-+    version = "2.27.0";
+ buildDotnetModule rec {
+   pname = "gh-gei";
+-  version = "1.28.0";
++  version = "1.29.0";
  
-     src = fetchzip {
-       url = "https://lilypond.org/download/sources/v${lib.versions.majorMinor finalAttrs.version}/lilypond-${finalAttrs.version}.tar.gz";
--      hash = "sha256-UFuL8TZ7uLZhXgFoMGxAye04dNcvrw1gqQMOnE4P2fc=";
-+      hash = "sha256-uZKpHmuYFkmj1kI+D09rPNLov83EO1QdXyUSSscBRPE=";
-     };
+   src = fetchFromGitHub {
+     owner = "github";
+     repo = "gh-gei";
+     rev = "v${version}";
+-    hash = "sha256-8KVEI6k3MWYYEJVi/fyXCDS6DpNwtEr1uz4JEz2R+WY=";
++    hash = "sha256-qHlORWmMBHo8PtuGG4JaWdkCdIdybNfzWDEM/JNlCOc=";
+   };
  
-     patches = [ ];
+   dotnet-sdk = dotnetCorePackages.sdk_8_0_4xx;
