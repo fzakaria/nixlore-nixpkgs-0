@@ -1,44 +1,28 @@
-From: "Daniel McCarney" <daniel@binaryparadox.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hickory-dns: 0.26.0 -> 0.26.1
-Date: Fri, 01 May 2026 16:10:30 +0000
-Message-ID: <515526.patch.f5f64d5001c1@nixpkgs.nixlore.dev>
-In-Reply-To: <515526@nixpkgs.nixlore.dev>
-References: <515526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdkmanager: 0.7.0 -> 0.7.1
+Date: Fri, 01 May 2026 16:11:49 +0000
+Message-ID: <515447.c4360266925@nixpkgs.nixlore.dev>
+In-Reply-To: <515447@nixpkgs.nixlore.dev>
+References: <515447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515526/commits/f5f64d5001c116e946447d64cf959c09d750faf2
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515447#issuecomment-4360266925
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This addresses RUSTSEC-2026-0120 and RUSTSEC-2026-0119 by updating
-hickory-dns from 0.26.0 to 0.26.1.
----
- pkgs/by-name/hi/hickory-dns/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@linsui wants to merge this PR.
 
-diff --git a/pkgs/by-name/hi/hickory-dns/package.nix b/pkgs/by-name/hi/hickory-dns/package.nix
-index 3fd94aea4ee2..48c1d31fc580 100644
---- a/pkgs/by-name/hi/hickory-dns/package.nix
-+++ b/pkgs/by-name/hi/hickory-dns/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hickory-dns";
--  version = "0.26.0";
-+  version = "0.26.1";
- 
-   src = fetchFromGitHub {
-     owner = "hickory-dns";
-     repo = "hickory-dns";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1VryKiE7kri7XQmVpCmZjc98L9iN60UVz5bNgphjDAU=";
-+    hash = "sha256-jRcq9b409O5bjta8hFLFBFC6ILf8QA2EZ8tQqk2m1Rk=";
-   };
- 
--  cargoHash = "sha256-El5NuGevzTpHJP5MVYjyED0UwV7xM9iwv/X7x5Gz/+I=";
-+  cargoHash = "sha256-zszSkclNCLGVchWiNdtNLJeY2j5CmubjMjhwVwsvRP8=";
- 
-   buildFeatures = [
-     "blocklist"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: linsui is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
