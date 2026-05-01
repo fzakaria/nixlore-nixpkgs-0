@@ -1,39 +1,33 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-bindgen-cli_0_2_120: init at 0.2.120
-Date: Fri, 01 May 2026 10:06:11 +0000
-Message-ID: <514867.r4210785122@nixpkgs.nixlore.dev>
-In-Reply-To: <514867@nixpkgs.nixlore.dev>
-References: <514867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file: 5.45 -> 5.47
+Date: Fri, 01 May 2026 10:53:36 +0000
+Message-ID: <514964.rc3172933963@nixpkgs.nixlore.dev>
+In-Reply-To: <514964.patch.8281160d1586@nixpkgs.nixlore.dev>
+References: <514964@nixpkgs.nixlore.dev> <514964.patch.8281160d1586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514867#pullrequestreview-4210785122
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514964#discussion_r3172933963
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs!
+> diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
+> @@ -33,17 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    # https://bugs.astron.com/view.php?id=622
+> -    # https://bugs.astron.com/view.php?id=638
+> -    #
+> -    # are resolved. See also description of the 1st bug here:
+> -    #
+> -    # https://github.com/NixOS/nixpkgs/pull/402318#issuecomment-2881163359
+> -    ./32-bit-time_t.patch
+> +    # Fixes `cat archive.zip | file -` just showing a generic "data" type
 
-To fix the CI, you'll need to edit `pkgs/build-support/wasm-bindgen-cli/default.nix` like this:
-
-```diff
-diff --git a/pkgs/build-support/wasm-bindgen-cli/default.nix b/pkgs/build-support/wasm-bindgen-cli/default.nix
-index c4688dfec76eb9..059c8c511b6589 100644
---- a/pkgs/build-support/wasm-bindgen-cli/default.nix
-+++ b/pkgs/build-support/wasm-bindgen-cli/default.nix
-@@ -37,6 +37,8 @@ rustPlatform.buildRustPackage {
-
-   passthru.updateScript = nix-update-script { };
-
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://wasm-bindgen.github.io/wasm-bindgen/";
-     license = with lib.licenses; [
+```suggestion
+    # Fixes `cat archive.zip | file -` just showing a generic "data" type. See:
+    # - https://bugs.astron.com/view.php?id=764
+    # - https://github.com/file/file/commit/12b76648185104ce9118d8b5fa57aa34a77ad084
+    # Vendored patch because using fetchpatch is impossible for a package in
+    # this part of the bootstrap chain.
 ```
-
-Please make a separate commit with the diff above, and ensure it is the first commit in this PR. You can name it something like `buildWasmBindgenCli: enable __structuredAttrs`.
-
-Don't forget to address the other review comments as well.
-
-Thanks for your contribution!
