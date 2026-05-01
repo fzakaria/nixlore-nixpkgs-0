@@ -1,38 +1,24 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_chroma:_2.24.0_=E2=86=92_2.24.1?=
-Date: Fri, 01 May 2026 21:43:39 +0000
-Message-ID: <515628.patch.a9d5f5501519@nixpkgs.nixlore.dev>
-In-Reply-To: <515628@nixpkgs.nixlore.dev>
-References: <515628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/56] python3Packages.aiohttp: 3.13.4 -> 3.13.5
+Date: Fri, 01 May 2026 21:43:50 +0000
+Message-ID: <515623.r4213548602@nixpkgs.nixlore.dev>
+In-Reply-To: <515623@nixpkgs.nixlore.dev>
+References: <515623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515628/commits/a9d5f5501519eab5d70cd78aa4066cd520ace2ad
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623#pullrequestreview-4213548602
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chroma/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ch/chroma/package.nix b/pkgs/by-name/ch/chroma/package.nix
-index dd31926f9880..74596cba3327 100644
---- a/pkgs/by-name/ch/chroma/package.nix
-+++ b/pkgs/by-name/ch/chroma/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "chroma";
--  version = "2.24.0";
-+  version = "2.24.1";
- 
-   src = fetchFromGitHub {
-     owner = "alecthomas";
-     repo = "chroma";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KfojHrRJjGT03WeBobvBO9pHsJP6I7fSxzcSlmCsaxE=";
-+    hash = "sha256-AcXfyqwcDCVG3msdUOA8M5sRgKM6UjUsou9/zKEHnE8=";
-   };
- 
-   vendorHash = "sha256-Vq5k4Jz4r5iZs7Yy175Ubj92eSr4v1xCtbLYhfo3OAg=";
+The PR's base branch is set to `staging`, but 109 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto b180442a65b916137ec8002a1712325b2bfd5688 34a79ce1ee0085ce129c00be06b9960d9205180d
+  git push --force-with-lease
+  ```
