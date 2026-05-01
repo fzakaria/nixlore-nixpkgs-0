@@ -1,47 +1,46 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.typer-injector: 0.2.0 -> 0.3.0
-Date: Fri, 01 May 2026 15:42:05 +0000
-Message-ID: <515509.patch.5fe25516d9b8@nixpkgs.nixlore.dev>
-In-Reply-To: <515509@nixpkgs.nixlore.dev>
-References: <515509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ytmusicapi: 1.11.5 -> 1.12.0
+Date: Fri, 01 May 2026 15:43:07 +0000
+Message-ID: <515505.c4360127472@nixpkgs.nixlore.dev>
+In-Reply-To: <515505@nixpkgs.nixlore.dev>
+References: <515505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515509/commits/5fe25516d9b841f6bd6d494807de64c9b96d7ba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515505#issuecomment-4360127472
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/BenjyWiener/typer-injector/compare/v0.2.0...v0.3.0
----
- .../python-modules/typer-injector/default.nix            | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/typer-injector/default.nix b/pkgs/development/python-modules/typer-injector/default.nix
-index b65096ff5aa6..768fd480039b 100644
---- a/pkgs/development/python-modules/typer-injector/default.nix
-+++ b/pkgs/development/python-modules/typer-injector/default.nix
-@@ -10,21 +10,16 @@
- 
- buildPythonPackage rec {
-   pname = "typer-injector";
--  version = "0.2.0";
-+  version = "0.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "BenjyWiener";
-     repo = "typer-injector";
-     tag = "v${version}";
--    hash = "sha256-nwEYFw+4jeF/SoaZWR51VWRezqBFjGoLiVgJWdPNoIk=";
-+    hash = "sha256-rhYeTNQh1DZuQ7/yNleZPMMBiF29OrcT0vr/yb5HJXk=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "typer-slim" "typer"
--  '';
--
-   build-system = [
-     hatch-vcs
-     hatchling
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515505`
+Commit: `839392c0f76d7f79cd8e5d6abbd65a540068c4d1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- kdePackages.audiotube
+- kdePackages.audiotube.debug
+- kdePackages.audiotube.dev
+- kdePackages.audiotube.devtools
+- monophony
+- monophony.dist
+- mopidy-youtube (mopidyPackages.mopidy-youtube)
+- mopidy-youtube.dist (mopidyPackages.mopidy-youtube.dist)
+- mopidy-ytmusic (mopidyPackages.mopidy-ytmusic)
+- mopidy-ytmusic.dist (mopidyPackages.mopidy-ytmusic.dist)
+- python313Packages.ytmusicapi
+- python313Packages.ytmusicapi.dist
+- python314Packages.ytmusicapi
+- python314Packages.ytmusicapi.dist
+- shira
+- shira.dist
+- spotdl
+- spotdl.dist
+- ytmdl
+- ytmdl.dist
