@@ -1,17 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.125.0 -> 0.128.0
-Date: Fri, 01 May 2026 10:25:02 +0000
-Message-ID: <515153.r4210832324@nixpkgs.nixlore.dev>
-In-Reply-To: <515153@nixpkgs.nixlore.dev>
-References: <515153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.axis: 68 -> 69
+Date: Fri, 01 May 2026 10:26:14 +0000
+Message-ID: <515169.merged.1777631174@nixpkgs.nixlore.dev>
+In-Reply-To: <515169@nixpkgs.nixlore.dev>
+References: <515169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515153#pullrequestreview-4210832324
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515169
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: delafthi <delafthi@users.noreply.github.com>
+Merged into master as cae4874e6fdc84ac00eafab807a04ba075e4fc5e.
