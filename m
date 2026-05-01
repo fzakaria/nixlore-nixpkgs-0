@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-plymouth: 0-unstable-2026-02-18 -> 0-unstable-2026-04-28
-Date: Fri, 01 May 2026 04:21:06 +0000
-Message-ID: <515021.merged.1777609266@nixpkgs.nixlore.dev>
-In-Reply-To: <515021@nixpkgs.nixlore.dev>
-References: <515021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] thunderbird-latest-bin-unwrapped: 149.0.2 -> 150.0
+Date: Fri, 01 May 2026 04:23:26 +0000
+Message-ID: <514958.merged.1777609406@nixpkgs.nixlore.dev>
+In-Reply-To: <514958@nixpkgs.nixlore.dev>
+References: <514958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515021
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514958
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a97f2edde98377796f67b984ddf61da944ac420.
+Merged into release-25.11 as 3e1fb377534d8df8ae8d4a3336d2301885f452ba.
