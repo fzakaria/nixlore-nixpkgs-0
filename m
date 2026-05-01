@@ -1,34 +1,19 @@
-From: "Vladislav Glagolev" <glagol15@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocenaudio: fix build error
-Date: Fri, 01 May 2026 17:33:40 +0000
-Message-ID: <515551.patch.e35ecdab0eaf@nixpkgs.nixlore.dev>
-In-Reply-To: <515551@nixpkgs.nixlore.dev>
-References: <515551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hickory-dns: 0.26.0 -> 0.26.1
+Date: Fri, 01 May 2026 17:34:33 +0000
+Message-ID: <515526.c4360683407@nixpkgs.nixlore.dev>
+In-Reply-To: <515526@nixpkgs.nixlore.dev>
+References: <515526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515551/commits/e35ecdab0eaf96009223919d1755da7503fb5d55
-X-GitHub-Login: Himura2la
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515526#issuecomment-4360683407
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/ocenaudio/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Happy to have you on board. I always appreciate when upstream gets involved. :) I hope @uninsane agrees, but if not we can revisit.
 
-diff --git a/pkgs/by-name/oc/ocenaudio/package.nix b/pkgs/by-name/oc/ocenaudio/package.nix
-index 57e30ec97b92..ed9e08d88f2f 100644
---- a/pkgs/by-name/oc/ocenaudio/package.nix
-+++ b/pkgs/by-name/oc/ocenaudio/package.nix
-@@ -37,6 +37,11 @@ stdenv.mkDerivation (finalAttrs: {
-     libpulseaudio
-   ];
- 
-+  autoPatchelfIgnoreMissingDeps = [
-+    "libqtocenai.so.*"
-+    "libqtocencore.so.*"
-+  ];
-+
-   dontBuild = true;
-   dontStrip = true;
- 
+We could backport the 0.26 line if we think the security issues are concerning enough. Otherwise, 26.05 should be out soonish.
+
+Moving forward (26.05+) I'd suggest a default policy of backport releases, unless there are significant breaking changes.
