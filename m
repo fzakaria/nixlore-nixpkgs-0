@@ -1,44 +1,16 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Stack-based Buffer Overflow in Wireshark
-Date: Fri, 01 May 2026 12:29:07 +0000
-Message-ID: <515445@nixpkgs.nixlore.dev>
+Subject: Re: Stack-based Buffer Overflow in Wireshark
+Date: Fri, 01 May 2026 12:30:27 +0000
+Message-ID: <515445.c4359269009@nixpkgs.nixlore.dev>
+In-Reply-To: <515445@nixpkgs.nixlore.dev>
+References: <515445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515445
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515445#issuecomment-4359269009
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-6538](https://nvd.nist.gov/vuln/detail/CVE-2026-6538)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1337)
-
-## Description
-
-BEEP protocol dissector crash in Wireshark 4.6.0 to 4.6.4 and 4.4.0 to 4.4.14 allows denial of service
-
-## References
-
-- https://www.wireshark.org/security/wnpa-sec-2026-23.html
-- [GitLab Issue #21120](https://gitlab.com/wireshark/wireshark/-/issues/21120) (`issue-tracking`, `permissions-required`)
-- https://gitlab.com/wireshark/wireshark/-/work_items/21120 (`exploit`)
-
-**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
-- CVSS version: 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-
-Affected packages
-- `tshark` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
-- `wireshark` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
-- `wireshark-qt` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
-- `wireshark-cli` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/515445
+Unstable: https://github.com/NixOS/nixpkgs/pull/514930 and https://github.com/NixOS/nixpkgs/pull/515269
+25.11: #515403
