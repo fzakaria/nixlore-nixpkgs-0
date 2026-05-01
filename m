@@ -1,73 +1,63 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] neatvnc: 0.9.6 -> 1.0.0
-Date: Fri, 01 May 2026 20:33:20 +0000
-Message-ID: <515606.patch.5b9438fa89e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] wayvnc: 0.9.1 -> 0.10.0
+Date: Fri, 01 May 2026 20:33:21 +0000
+Message-ID: <515606.patch.e7362d22b944@nixpkgs.nixlore.dev>
 In-Reply-To: <515606@nixpkgs.nixlore.dev>
 References: <515606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515606/commits/5b9438fa89e52b663f5188932f8b9472317b6683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515606/commits/e7362d22b944e6a6cbf781b1593dd11db02af011
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/any1/neatvnc/compare/v0.9.6...v1.0.0
+Diff: https://github.com/any1/wayvnc/compare/v0.9.1...v0.10.0
 
-Changelog: https://github.com/any1/neatvnc/releases/tag/v1.0.0
+Changelog: https://github.com/any1/wayvnc/releases/tag/v0.10.0
 ---
- pkgs/by-name/ne/neatvnc/package.nix | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ pkgs/by-name/wa/wayvnc/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ne/neatvnc/package.nix b/pkgs/by-name/ne/neatvnc/package.nix
-index 4acbb12b429a..4d0730f08e66 100644
---- a/pkgs/by-name/ne/neatvnc/package.nix
-+++ b/pkgs/by-name/ne/neatvnc/package.nix
-@@ -8,21 +8,25 @@
+diff --git a/pkgs/by-name/wa/wayvnc/package.nix b/pkgs/by-name/wa/wayvnc/package.nix
+index d300c7b36fe7..e9adab82fde4 100644
+--- a/pkgs/by-name/wa/wayvnc/package.nix
++++ b/pkgs/by-name/wa/wayvnc/package.nix
+@@ -9,6 +9,7 @@
+   wayland-scanner,
    aml,
-   ffmpeg,
-   gnutls,
+   jansson,
 +  libdrm,
-   libjpeg_turbo,
+   libxkbcommon,
    libgbm,
-+  nettle,
-   pixman,
-   zlib,
-+  python3,
-+  openssl,
- }:
+   neatvnc,
+@@ -19,13 +20,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "neatvnc";
--  version = "0.9.6";
-+  version = "1.0.0";
+   pname = "wayvnc";
+-  version = "0.9.1";
++  version = "0.10.0";
  
    src = fetchFromGitHub {
      owner = "any1";
-     repo = "neatvnc";
+     repo = "wayvnc";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-VStlTsfXbFxTnRGdK1y7MLtCzxbHzraw5GGph3sS/kI=";
-+    hash = "sha256-yEWNiazRxc8G7ToqOcTtCXEuBCgXO64v31Xx1YeOPCM=";
+-    hash = "sha256-LINzkC18gitj1a8Giqlt/6LyydOdV+8YXRJmuxT/Nq8=";
++    hash = "sha256-+CAH2jcIIQqImonWeWxMQyTtEEuuQlaGyl/ajPfClh8=";
    };
  
    strictDeps = true;
-@@ -37,17 +41,26 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -45,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
      aml
-     ffmpeg
-     gnutls
+     jansson
 +    libdrm
-     libjpeg_turbo
+     libxkbcommon
      libgbm
-+    nettle
-     pixman
-     zlib
+     neatvnc
+@@ -54,10 +56,12 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
-+  nativeCheckInputs = [
-+    python3
-+    openssl
-+  ];
-+
    mesonFlags = [
 -    (lib.mesonBool "tests" true)
 +    (lib.mesonBool "tests" finalAttrs.finalPackage.doCheck)
@@ -79,4 +69,18 @@ index 4acbb12b429a..4d0730f08e66 100644
 +  __structuredAttrs = true;
  
    meta = {
-     description = "VNC server library";
+     description = "VNC server for wlroots based Wayland compositors";
+@@ -68,11 +72,11 @@ stdenv.mkDerivation (finalAttrs: {
+       headless one, so it is also possible to run wayvnc without a physical
+       display attached.
+     '';
+-    mainProgram = "wayvnc";
+-    inherit (finalAttrs.src.meta) homepage;
++    homepage = "https://github.com/any1/wayvnc";
+     changelog = "https://github.com/any1/wayvnc/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.isc;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ nickcao ];
++    mainProgram = "wayvnc";
+   };
+ })
