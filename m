@@ -1,12 +1,12 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Loop with Unreachable Exit Condition ('Infinite Loop') in Wireshark
-Date: Fri, 01 May 2026 12:32:51 +0000
-Message-ID: <515418.c4359278220@nixpkgs.nixlore.dev>
-In-Reply-To: <515418@nixpkgs.nixlore.dev>
-References: <515418@nixpkgs.nixlore.dev>
+Subject: Re: Heap-based Buffer Overflow in Wireshark
+Date: Fri, 01 May 2026 12:32:53 +0000
+Message-ID: <515417.c4359278384@nixpkgs.nixlore.dev>
+In-Reply-To: <515417@nixpkgs.nixlore.dev>
+References: <515417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515418#issuecomment-4359278220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515417#issuecomment-4359278384
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
