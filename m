@@ -1,15 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "oidro" <oidro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt: use structuredAttrs instead of passAsFile in test
-Date: Fri, 01 May 2026 22:06:10 +0000
-Message-ID: <515389.r4213579303@nixpkgs.nixlore.dev>
-In-Reply-To: <515389@nixpkgs.nixlore.dev>
-References: <515389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brygada-1918: use installFonts hook
+Date: Fri, 01 May 2026 22:11:07 +0000
+Message-ID: <515230.c4361879165@nixpkgs.nixlore.dev>
+In-Reply-To: <515230@nixpkgs.nixlore.dev>
+References: <515230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515389#pullrequestreview-4213579303
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515230#issuecomment-4361879165
+X-GitHub-Login: oidro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Minor tweaks, then LGTM
+> Currently missing `variable` fonts 🤔
+
+The variable fonts get installed alongside the TrueType ones, I've come to think that having them in a separate directory didn't make a semantic difference in the first place?[^1]
+
+[^1]: I thought it did when I first wrote the derivation, but `fc-match --all "Brygada 1918"` reports them all the same, with or without this patch.
