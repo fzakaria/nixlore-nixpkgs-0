@@ -1,48 +1,60 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] srt: 1.5.4 -> 1.5.5
-Date: Fri, 01 May 2026 20:35:30 +0000
-Message-ID: <515609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] srt: 1.5.4 -> 1.5.5
+Date: Fri, 01 May 2026 20:35:31 +0000
+Message-ID: <515609.patch.f0847890f430@nixpkgs.nixlore.dev>
+In-Reply-To: <515609@nixpkgs.nixlore.dev>
+References: <515609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515609/commits/f0847890f4303c4c69c3c252eb183bf60fc46a45
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://github.com/Haivision/srt/releases/tag/v1.5.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515609
-base-commit: d84c9e3eef3366ba201940e7b4635fe6b5b84e3a
+ pkgs/by-name/sr/srt/package.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/sr/srt/package.nix b/pkgs/by-name/sr/srt/package.nix
+index a5190b8b6d36..d02efdc3d4e6 100644
+--- a/pkgs/by-name/sr/srt/package.nix
++++ b/pkgs/by-name/sr/srt/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   openssl,
+   windows,
+@@ -10,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "srt";
+-  version = "1.5.4";
++  version = "1.5.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Haivision";
+     repo = "srt";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-NLy9GuP4OT/kKAIIDXSHtsmaBzXRuFohFM/aM+46cao=";
++    sha256 = "sha256-hOkLlmtF9dKqXZTjAeBntkkg5WsmsZN6DKhyakoIF1k=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -29,12 +28,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   patches = [
+-    # Fix the build with CMake 4.
+-    (fetchpatch {
+-      name = "srt-fix-cmake-4.patch";
+-      url = "https://github.com/Haivision/srt/commit/0def1b1a1094fc57752f241250e9a1aed71bbffd.patch";
+-      hash = "sha256-dnBGNut+I9trkQzr81Wo36O2Pt7d2gsjA1buJBegPMM=";
+-    })
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isMinGW [
+     ./no-msvc-compat-headers.patch
