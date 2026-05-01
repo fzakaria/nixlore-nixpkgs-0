@@ -1,30 +1,44 @@
 From: "Daniel McCarney" <daniel@binaryparadox.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hickory-dns: add cpu to maintainers
-Date: Fri, 01 May 2026 16:10:29 +0000
-Message-ID: <515526.patch.43c60d4f1d8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hickory-dns: 0.26.0 -> 0.26.1
+Date: Fri, 01 May 2026 16:10:30 +0000
+Message-ID: <515526.patch.f5f64d5001c1@nixpkgs.nixlore.dev>
 In-Reply-To: <515526@nixpkgs.nixlore.dev>
 References: <515526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515526/commits/43c60d4f1d8b4d3fbe9b9ceca6dae427ce55bc43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515526/commits/f5f64d5001c116e946447d64cf959c09d750faf2
 X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This addresses RUSTSEC-2026-0120 and RUSTSEC-2026-0119 by updating
+hickory-dns from 0.26.0 to 0.26.1.
 ---
- pkgs/by-name/hi/hickory-dns/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/hi/hickory-dns/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/hi/hickory-dns/package.nix b/pkgs/by-name/hi/hickory-dns/package.nix
-index af2aa2003423..3fd94aea4ee2 100644
+index 3fd94aea4ee2..48c1d31fc580 100644
 --- a/pkgs/by-name/hi/hickory-dns/package.nix
 +++ b/pkgs/by-name/hi/hickory-dns/package.nix
-@@ -89,6 +89,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       adamcstephens
-       colinsane
-+      cpu
-     ];
-     platforms = lib.platforms.linux;
-     license = with lib.licenses; [
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hickory-dns";
+-  version = "0.26.0";
++  version = "0.26.1";
+ 
+   src = fetchFromGitHub {
+     owner = "hickory-dns";
+     repo = "hickory-dns";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1VryKiE7kri7XQmVpCmZjc98L9iN60UVz5bNgphjDAU=";
++    hash = "sha256-jRcq9b409O5bjta8hFLFBFC6ILf8QA2EZ8tQqk2m1Rk=";
+   };
+ 
+-  cargoHash = "sha256-El5NuGevzTpHJP5MVYjyED0UwV7xM9iwv/X7x5Gz/+I=";
++  cargoHash = "sha256-zszSkclNCLGVchWiNdtNLJeY2j5CmubjMjhwVwsvRP8=";
+ 
+   buildFeatures = [
+     "blocklist"
