@@ -1,19 +1,15 @@
-From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.32 -> 1.0.39
-Date: Fri, 01 May 2026 14:32:25 +0000
-Message-ID: <515141.r4211556077@nixpkgs.nixlore.dev>
-In-Reply-To: <515141@nixpkgs.nixlore.dev>
-References: <515141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-redis-exporter: 1.82.0 -> 1.83.0
+Date: Fri, 01 May 2026 14:46:46 +0000
+Message-ID: <515140.merged.1777646806@nixpkgs.nixlore.dev>
+In-Reply-To: <515140@nixpkgs.nixlore.dev>
+References: <515140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515141#pullrequestreview-4211556077
-X-GitHub-Login: dbreyfogle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515140
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: dbreyfogle <dbreyfogle@users.noreply.github.com>
+Merged into master as 946fc46e4f9c064bc97352d5d2f308b50cb3cc19.
