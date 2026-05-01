@@ -1,18 +1,17 @@
-From: "ottnorml" <ottnorml@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep: 1.152.0 -> 1.161.0
-Date: Fri, 01 May 2026 13:44:32 +0000
-Message-ID: <506451.c4359568380@nixpkgs.nixlore.dev>
-In-Reply-To: <506451@nixpkgs.nixlore.dev>
-References: <506451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcpucycles: 20250925 -> 20260105
+Date: Fri, 01 May 2026 14:59:58 +0000
+Message-ID: <506147.r4211676279@nixpkgs.nixlore.dev>
+In-Reply-To: <506147@nixpkgs.nixlore.dev>
+References: <506147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506451#issuecomment-4359568380
-X-GitHub-Login: ottnorml
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506147#pullrequestreview-4211676279
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just wanted to note that Semgrep 1.161.0 was released last week:
-https://github.com/semgrep/semgrep/releases/tag/v1.161.0
+Approved.
 
-Not sure whether it’s worth updating this PR again, but since it was already bumped once for a newer release, maybe bumping it to 1.161.0 would make sense.
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
