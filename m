@@ -1,41 +1,54 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "albertonoys" <albertonoys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gnutls: gnutls: remote denial of service via crafted clienthello with invalid psk binder
-Date: Fri, 01 May 2026 12:40:52 +0000
-Message-ID: <515455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ticktick: 8.0.0 -> 8.0.10
+Date: Fri, 01 May 2026 12:40:55 +0000
+Message-ID: <515456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515455
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515456
+X-GitHub-Login: albertonoys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-1584](https://nvd.nist.gov/vuln/detail/CVE-2026-1584)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1342)
-- affected package maintainers: cc @vcunat
+TickTick doesn't publish public release notes. Changes in 8.0.10 (from in-app update dialog):
+- Custom Dark Theme: freely choose accent color in Dark Mode
+- New Countdown Notes: capture meaningful moments and helpful reminders
+- AI Recording Summary: audio attachments can now be transcribed and summarized with AI
+- Countdown Improvements
+- Day Calculation Option: choose whether the anniversary date counts as Day 1
+- Custom repeat rules: support advanced recurrence patterns, including last day of each month or special annual dates
 
-## Description
+## Things done
 
-A flaw was found in gnutls. A remote, unauthenticated attacker can exploit this vulnerability by sending a specially crafted ClientHello message with an invalid Pre-Shared Key (PSK) binder value during the TLS handshake. This can lead to a NULL pointer dereference, causing the server to crash and resulting in a remote Denial of Service (DoS) condition.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-## References
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- https://access.redhat.com/security/cve/CVE-2026-1584 (`vdb-entry`, `x_refsource_REDHAT`)
-- [RHBZ#2435258](https://bugzilla.redhat.com/show_bug.cgi?id=2435258) (`issue-tracking`, `x_refsource_REDHAT`)
-
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-
-Affected packages
-- `gnutls` (3.8.12@nixos-25.11, 3.8.12@nixos-unstable)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/515455
+GitHub: https://github.com/NixOS/nixpkgs/pull/515456
+base-commit: 4be4e22e506a40aab8955231efd06141eb2fe15a
