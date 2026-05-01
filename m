@@ -1,15 +1,17 @@
-From: "arikgrahl" <arikgrahl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scip-go: 0.2.1 -> 0.2.4
-Date: Fri, 01 May 2026 07:52:41 +0000
-Message-ID: <515238.c4358396508@nixpkgs.nixlore.dev>
-In-Reply-To: <515238@nixpkgs.nixlore.dev>
-References: <515238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: enable separateDebugInfo
+Date: Fri, 01 May 2026 07:54:09 +0000
+Message-ID: <515330.r4210480794@nixpkgs.nixlore.dev>
+In-Reply-To: <515330@nixpkgs.nixlore.dev>
+References: <515330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515238#issuecomment-4358396508
-X-GitHub-Login: arikgrahl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515330#pullrequestreview-4210480794
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The PR's base branch is set to `master`, but this PR causes 5557 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
