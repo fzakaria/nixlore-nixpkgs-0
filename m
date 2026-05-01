@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] upsies: 2026.01.26 -> 2026.04.06
-Date: Fri, 01 May 2026 17:15:53 +0000
-Message-ID: <514683.rc3174274383@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 18:23:34 +0000
+Message-ID: <514683.rc3174557225@nixpkgs.nixlore.dev>
 In-Reply-To: <514683.rc3160121476@nixpkgs.nixlore.dev>
 References: <514683@nixpkgs.nixlore.dev> <514683.rc3160121476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514683#discussion_r3174274383
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514683#discussion_r3174557225
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      sha256 = "sha256-WHhsWCQkkCLBByoGnxw127c/grbjkLDsenytchFUweI=";
 > +    })
 
-Probably but then we risk running into a situation where upstream adds another bound and we just ignore it, fasely.
+Yeah, but that's the usual solution for Python packages 🤷.
