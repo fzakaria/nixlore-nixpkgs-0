@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.auth0_auth0: 1.43.0 -> 1.45.0
-Date: Fri, 01 May 2026 06:40:12 +0000
-Message-ID: <515311.merged.1777617612@nixpkgs.nixlore.dev>
-In-Reply-To: <515311@nixpkgs.nixlore.dev>
-References: <515311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.125.0 -> 0.128.0
+Date: Fri, 01 May 2026 06:45:01 +0000
+Message-ID: <515153.c4358199702@nixpkgs.nixlore.dev>
+In-Reply-To: <515153@nixpkgs.nixlore.dev>
+References: <515153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515311
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515153#issuecomment-4358199702
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27c716e17cea810e3887285106dcb94e2d8c2d86.
+Since 0.126.0, a bump like this does not seem to be sufficient on `aarch64-darwin`, the binary size is too large for the linker now.
