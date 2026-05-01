@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] litecli: adopt package, cleanup
-Date: Fri, 01 May 2026 01:29:21 +0000
-Message-ID: <515251.c4357284435@nixpkgs.nixlore.dev>
-In-Reply-To: <515251@nixpkgs.nixlore.dev>
-References: <515251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-typify: 0.6.1 -> 0.6.2, adopt package
+Date: Fri, 01 May 2026 01:29:22 +0000
+Message-ID: <515257.c4357284470@nixpkgs.nixlore.dev>
+In-Reply-To: <515257@nixpkgs.nixlore.dev>
+References: <515257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515251#issuecomment-4357284435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515257#issuecomment-4357284470
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
