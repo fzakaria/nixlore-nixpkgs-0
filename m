@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nathan Gill" <nathan.j.gill@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] littlegptracker: update source hash
-Date: Fri, 01 May 2026 17:14:09 +0000
-Message-ID: <515546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] littlegptracker: update source hash
+Date: Fri, 01 May 2026 17:14:10 +0000
+Message-ID: <515546.patch.49e6324b4459@nixpkgs.nixlore.dev>
+In-Reply-To: <515546@nixpkgs.nixlore.dev>
+References: <515546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515546/commits/49e6324b4459366690271e84e1369576af4d862e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #501346.
+- update source hash for `littlegptracker`, upstream `1.5.0` tag was moved
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Resolves #497220
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e42c7652a1ab86965474300b4784611c24ad794e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515546
-base-commit: acf201fe400a6ee0e5c4830bdfaf92a6e64bce6c
+ pkgs/by-name/li/littlegptracker/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/littlegptracker/package.nix b/pkgs/by-name/li/littlegptracker/package.nix
+index 885772e4d402..a021d05fa800 100644
+--- a/pkgs/by-name/li/littlegptracker/package.nix
++++ b/pkgs/by-name/li/littlegptracker/package.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "djdiskmachine";
+     repo = "littlegptracker";
+     tag = finalAttrs.version;
+-    hash = "sha256-SidrFsqAn0JQqthEoYA9H0RdF6jeCeP2Pe+UpAbbL48=";
++    hash = "sha256-j6r2iFJ3YJ3XOHwn/ENQmpZyIdMAdrWXd+EO3EWIBCw=";
+   };
+ 
+   nativeBuildInputs = [
