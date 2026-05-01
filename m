@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: init at 0.0.21
-Date: Fri, 01 May 2026 01:31:07 +0000
-Message-ID: <510466.c4357289682@nixpkgs.nixlore.dev>
-In-Reply-To: <510466@nixpkgs.nixlore.dev>
-References: <510466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qemu-guest: add virtiofs
+Date: Fri, 01 May 2026 13:31:21 +0000
+Message-ID: <510241.merged.1777642281@nixpkgs.nixlore.dev>
+In-Reply-To: <510241@nixpkgs.nixlore.dev>
+References: <510241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510466#issuecomment-4357289682
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510241
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2991
+Merged into staging-nixos as f783ef86511aef002f2afcc2f5416049ea403073.
