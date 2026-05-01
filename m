@@ -1,17 +1,15 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uptime-kuma: 2.2.1 -> 2.3.0
-Date: Fri, 01 May 2026 09:23:54 +0000
-Message-ID: <515315.r4210691705@nixpkgs.nixlore.dev>
-In-Reply-To: <515315@nixpkgs.nixlore.dev>
-References: <515315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.19.12-zen1 -> 7.0.3-zen1
+Date: Fri, 01 May 2026 09:24:33 +0000
+Message-ID: <515186.merged.1777627473@nixpkgs.nixlore.dev>
+In-Reply-To: <515186@nixpkgs.nixlore.dev>
+References: <515186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515315#pullrequestreview-4210691705
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515186
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kybe236 <kybe236@users.noreply.github.com>
+Merged into master as 8900219b8fa26845112fd0eacaa6b1fb055da13f.
