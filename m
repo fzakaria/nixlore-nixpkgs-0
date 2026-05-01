@@ -1,17 +1,50 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.151.0 -> 1.152.0
-Date: Fri, 01 May 2026 11:55:11 +0000
-Message-ID: <514546.c4359155026@nixpkgs.nixlore.dev>
-In-Reply-To: <514546@nixpkgs.nixlore.dev>
-References: <514546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mempalace: init at 3.3.3
+Date: Fri, 01 May 2026 12:04:52 +0000
+Message-ID: <514385.c4359183836@nixpkgs.nixlore.dev>
+In-Reply-To: <514385@nixpkgs.nixlore.dev>
+References: <514385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514546#issuecomment-4359155026
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514385#issuecomment-4359183836
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/133
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514385`
+Commit: `dc805b34e1939bb9697eff2d8ab7f68a54e3ee1c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- mempalace (python313Packages.mempalace)
+- mempalace.dist (python313Packages.mempalace.dist)
+- python314Packages.mempalace
+- python314Packages.mempalace.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- mempalace (python313Packages.mempalace)
+- mempalace.dist (python313Packages.mempalace.dist)
+- python314Packages.mempalace
+- python314Packages.mempalace.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- mempalace (python313Packages.mempalace)
+- mempalace.dist (python313Packages.mempalace.dist)
+- python314Packages.mempalace
+- python314Packages.mempalace.dist
