@@ -1,47 +1,36 @@
-From: "player131007" <player131007@users.noreply.github.com>
+From: =?utf-8?q?L=C6=B0=C6=A1ng_Vi=E1=BB=87t_Ho=C3=A0ng?= <tcm4095@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/etc-overlay: replace `pkgs.move-mount-beneath` with `mount`, move-mount-beneath: drop
-Date: Fri, 01 May 2026 05:27:37 +0000
-Message-ID: <515304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/etc-overlay: replace `pkgs.move-mount-beneath` with `mount`
+Date: Fri, 01 May 2026 05:27:38 +0000
+Message-ID: <515304.patch.35fb2e4ac065@nixpkgs.nixlore.dev>
+In-Reply-To: <515304@nixpkgs.nixlore.dev>
+References: <515304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515304/commits/35fb2e4ac065ed124e51144eb29d5eabd3c1425c
 X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 As of util-linux v2.42, we can use `mount` to move mounts beneath.
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515304
-base-commit: 7a544fb75e975f756df7e7681512ed22dcf54c18
+ nixos/modules/system/etc/etc.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
+index 65d3a5192c45..dcd2f7fccca7 100644
+--- a/nixos/modules/system/etc/etc.nix
++++ b/nixos/modules/system/etc/etc.nix
+@@ -330,11 +330,7 @@ in
+               done
+ 
+               # Move the new temporary /etc mount underneath the current /etc mount.
+-              #
+-              # This should eventually use util-linux to perform this move beneath,
+-              # however, this functionality is not yet in util-linux. See this
+-              # tracking issue: https://github.com/util-linux/util-linux/issues/2604
+-              ${pkgs.move-mount-beneath}/bin/move-mount --move --beneath "$tmpEtcMount" /etc
++              mount --move --beneath "$tmpEtcMount" /etc
+ 
+               # Unmount the top /etc mount to atomically reveal the new mount.
+               umount --lazy --recursive /etc
