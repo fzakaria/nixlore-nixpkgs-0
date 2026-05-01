@@ -1,43 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shogihome: 1.27.0 -> 1.27.1
-Date: Fri, 01 May 2026 07:17:47 +0000
-Message-ID: <515324.patch.410d9f6047be@nixpkgs.nixlore.dev>
-In-Reply-To: <515324@nixpkgs.nixlore.dev>
-References: <515324@nixpkgs.nixlore.dev>
+Subject: Re: Drop `resholve` to unblock Python 2.7 removal
+Date: Fri, 01 May 2026 07:18:11 +0000
+Message-ID: <515180.c4358299462@nixpkgs.nixlore.dev>
+In-Reply-To: <515180@nixpkgs.nixlore.dev>
+References: <515180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515324/commits/410d9f6047be51d6282bc246076ffba690805dd1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515180#issuecomment-4358299462
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eac89dfe60a854769601458aeb41d57fcf284cf3)
----
- pkgs/by-name/sh/shogihome/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> This can also be achieved by the PR author of the version update running resholve manually, which would allow all of the Python 2 stuff to be moved to the resolve repo.
 
-diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
-index 1e5cb1add837..1d635bc05acd 100644
---- a/pkgs/by-name/sh/shogihome/package.nix
-+++ b/pkgs/by-name/sh/shogihome/package.nix
-@@ -22,16 +22,16 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "shogihome";
--  version = "1.27.0";
-+  version = "1.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "sunfish-shogi";
-     repo = "shogihome";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-T1MgcqCi9rwN86vgCAshokznMXh+masFLcO43sz2bo0=";
-+    hash = "sha256-Uns66oj5TGlIgOTayRqFa8wGntbgm9Molerzn5yJWDE=";
-   };
- 
--  npmDepsHash = "sha256-5tZQCxql6jZAEU+e/hkQYnaHy1l5dWaH/p2rbGDAX14=";
-+  npmDepsHash = "sha256-xl4B77luiMTT1L7E4FXP3q2lZT2WhUhH9zDu1HYAjQ0=";
- 
-   postPatch = ''
-     substituteInPlace package.json \
+This would be dropping quality and increasing overhead in manual work for purely aesthetical reasons.
+
+> Running resholve can probably even be automated in the update script.
+
+But then a working `resholve` should still be reachable from Nixpkgs.
