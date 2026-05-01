@@ -1,19 +1,45 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distroshelf: 1.0.15 -> 1.4.8
-Date: Fri, 01 May 2026 07:31:08 +0000
-Message-ID: <515271.r4210427185@nixpkgs.nixlore.dev>
-In-Reply-To: <515271@nixpkgs.nixlore.dev>
-References: <515271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] shogihome: 1.27.0 -> 1.27.1
+Date: Fri, 01 May 2026 07:33:00 +0000
+Message-ID: <515324.r4210433074@nixpkgs.nixlore.dev>
+In-Reply-To: <515324@nixpkgs.nixlore.dev>
+References: <515324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515271#pullrequestreview-4210427185
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515324#pullrequestreview-4210433074
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-as for the code, LGTM
+## `nixpkgs-review` result
 
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515324`
+Commit: `410d9f6047be51d6282bc246076ffba690805dd1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
