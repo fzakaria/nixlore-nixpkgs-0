@@ -1,19 +1,40 @@
-From: "Tsuyumi25" <Tsuyumi25@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tetrio-desktop: fix StartupWMClass for Wayland dock icon matching
-Date: Fri, 01 May 2026 15:34:29 +0000
-Message-ID: <515316.c4360084260@nixpkgs.nixlore.dev>
-In-Reply-To: <515316@nixpkgs.nixlore.dev>
-References: <515316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] various: move netbox plugins to package set
+Date: Fri, 01 May 2026 15:38:26 +0000
+Message-ID: <515498.c4360103972@nixpkgs.nixlore.dev>
+In-Reply-To: <515498@nixpkgs.nixlore.dev>
+References: <515498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515316#issuecomment-4360084260
-X-GitHub-Login: Tsuyumi25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515498#issuecomment-4360103972
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sounds good, we should probably let upstream know about this too lol, wish they open sourced their desktop client
+## `nixpkgs-review` result
 
-Yeah, wish so too. 
-Btw it was already reported in the official TETR.IO Discord back in 2024 with the same fix, though it doesn't seem like it got picked up.
-  https://discordapp.com/channels/673303546107658242/1278300159620681758
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515498`
+Commit: [`e584909ec37a2832c2955b8a98e56543ebcfffa6`](https://github.com/NixOS/nixpkgs/commit/e584909ec37a2832c2955b8a98e56543ebcfffa6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e584909ec37a2832c2955b8a98e56543ebcfffa6..pull/515498/head))
+Merge: [`96289993cc13889cb810e964844556f4ea10a82e`](https://github.com/NixOS/nixpkgs/commit/96289993cc13889cb810e964844556f4ea10a82e)
+
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/25220585553
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
