@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/53] various: update github owner names
-Date: Fri, 01 May 2026 00:41:23 +0000
-Message-ID: <514908.merged.1777596083@nixpkgs.nixlore.dev>
-In-Reply-To: <514908@nixpkgs.nixlore.dev>
-References: <514908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unrar: 7.2.5 -> 7.2.6
+Date: Fri, 01 May 2026 00:58:48 +0000
+Message-ID: <514918.merged.1777597128@nixpkgs.nixlore.dev>
+In-Reply-To: <514918@nixpkgs.nixlore.dev>
+References: <514918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514908
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514918
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 588b42b8783746e3f09418dad7bef0bc95f5e191.
+Merged into master as a23094b93bbc027656042540b5cd6ee9d3910292.
