@@ -1,37 +1,34 @@
-From: "Robert Rose" <robert.rose@mailbox.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/k3s: run tests only for linux platforms
-Date: Fri, 01 May 2026 07:55:47 +0000
-Message-ID: <515335.patch.b586d27741f3@nixpkgs.nixlore.dev>
-In-Reply-To: <515335@nixpkgs.nixlore.dev>
-References: <515335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.certipy-ad: relax requests dep
+Date: Fri, 01 May 2026 07:58:36 +0000
+Message-ID: <515276.c4358413378@nixpkgs.nixlore.dev>
+In-Reply-To: <515276@nixpkgs.nixlore.dev>
+References: <515276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515335/commits/b586d27741f345315e5e7d8d7be551202affdb68
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515276#issuecomment-4358413378
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All k3s packages are also built exclusively for linux platforms.
----
- nixos/tests/all-tests.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index b276d07786bc..959dc92a4304 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -813,8 +813,12 @@ in
-   jool = import ./jool.nix { inherit pkgs runTest; };
-   jotta-cli = runTest ./jotta-cli.nix;
-   k3s = import ./rancher {
--    inherit pkgs runTest;
-+    inherit pkgs;
-     inherit (pkgs) lib;
-+    runTest = runTestOn [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-     rancherDistro = "k3s";
-   };
-   kafka = handleTest ./kafka { };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515276`
+Commit: `d8609d60c0d9231e3b15b7d52bcfae6f26365501`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- certipy (python313Packages.certipy-ad)
+- certipy.dist (python313Packages.certipy-ad.dist)
+- certsync
+- certsync.dist
+- netexec
+- netexec.dist
+- python314Packages.certipy-ad
+- python314Packages.certipy-ad.dist
