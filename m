@@ -1,42 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jsonschema-path: 0.4.5 -> 0.4.6
-Date: Fri, 01 May 2026 16:03:27 +0000
-Message-ID: <515522.patch.b77f8c634b8d@nixpkgs.nixlore.dev>
-In-Reply-To: <515522@nixpkgs.nixlore.dev>
-References: <515522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] komikku: 50.2.0 -> 50.4.0
+Date: Fri, 01 May 2026 16:04:30 +0000
+Message-ID: <515523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515522/commits/b77f8c634b8df9184dbadaf18387e5bfcc30c0cd
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515523
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/p1c2u/jsonschema-path/compare/0.4.5...0.4.6
+https://codeberg.org/valos/Komikku/compare/v50.2.0...v50.3.0
 
-Changelog: https://github.com/p1c2u/jsonschema-path/releases/tag/0.4.6
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/jsonschema-path/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jsonschema-path/default.nix b/pkgs/development/python-modules/jsonschema-path/default.nix
-index b6be7d4e5171..85cdc1f45b59 100644
---- a/pkgs/development/python-modules/jsonschema-path/default.nix
-+++ b/pkgs/development/python-modules/jsonschema-path/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "jsonschema-path";
--  version = "0.4.5";
-+  version = "0.4.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "p1c2u";
-     repo = "jsonschema-path";
-     tag = version;
--    hash = "sha256-xDNWQddw4ftq762EPvTjyXUEsyRfgs2ffeKVgbWVUs4=";
-+    hash = "sha256-abAhWtBnZUeg1VGphfnvxPzSnPM6VjM/XKLPJVIrIXg=";
-   };
- 
-   build-system = [ poetry-core ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/515523
+base-commit: 9fa1813df385ae62a535955bd196bbbfbf0754d3
