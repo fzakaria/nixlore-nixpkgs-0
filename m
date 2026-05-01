@@ -1,49 +1,57 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.151.0 -> 1.152.0
-Date: Fri, 01 May 2026 14:20:14 +0000
-Message-ID: <515491.patch.7b1b69d02cf1@nixpkgs.nixlore.dev>
-In-Reply-To: <515491@nixpkgs.nixlore.dev>
-References: <515491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] wireshark: 4.6.4 -> 4.6.5
+Date: Fri, 01 May 2026 14:22:39 +0000
+Message-ID: <515403.c4359737739@nixpkgs.nixlore.dev>
+In-Reply-To: <515403@nixpkgs.nixlore.dev>
+References: <515403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515491/commits/7b1b69d02cf1a2941721a9586b71ea61d9fb4927
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515403#issuecomment-4359737739
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/element-hq/synapse/releases/tag/v1.152.0
-Full changelog: https://github.com/element-hq/synapse/compare/v1.151.0...v1.152.0
+## `nixpkgs-review` result
 
-(cherry picked from commit 9b8970988199c70b011b705751626893db7bbe0b)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515403`
+Commit: `28e54549dc45d788248775865405b1ea45c631fc`
+
 ---
- pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-index d51d302de3f0..8d133c39067b 100644
---- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-+++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-@@ -14,19 +14,19 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.151.0";
-+  version = "1.152.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-Ha0GXVdOyAqBwC0iRX41kZSW9onutdsfkhn7z/fNai8=";
-+    hash = "sha256-cjc9vC3sfsFaxcxEpXAAAza9/p3fk/2oCa4oB1fWAdA=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-bEAXUoyerS7KjP1f15Z+5nktX1H7Mx4wATJBRfbJW+4=";
-+    hash = "sha256-RwUsiS6JM5dmqquKVtyaBp67DYZys6Uecy0V6AabTk4=";
-   };
- 
-   build-system =
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- credslayer
+- credslayer.dist
+- qtwirediff
+
+  :white_check_mark: 25 packages built:
+
+- compactor
+- dbmonster
+- hfinger
+- hfinger.dist
+- nixpkgs-manual
+- ostinato
+- python312Packages.dissect-cobaltstrike
+- python312Packages.dissect-cobaltstrike.dist
+- python312Packages.manuf
+- python312Packages.manuf.dist
+- python312Packages.pyshark
+- python312Packages.pyshark.dist
+- python313Packages.dissect-cobaltstrike
+- python313Packages.dissect-cobaltstrike.dist
+- python313Packages.manuf
+- python313Packages.manuf.dist
+- python313Packages.pyshark
+- python313Packages.pyshark.dist
+- termshark
+- tshark
+- tshark.dev
+- wifite2
+- wifite2.dist
+- wireshark
+- wireshark.dev
