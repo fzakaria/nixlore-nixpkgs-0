@@ -1,19 +1,27 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krita: font selection menu in krita text tool menu not working
-Date: Fri, 01 May 2026 04:32:01 +0000
-Message-ID: <513984.c4357819399@nixpkgs.nixlore.dev>
-In-Reply-To: <513984@nixpkgs.nixlore.dev>
-References: <513984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mullvad-vpn: {2025.14 -> 2026.1, add jackr, airone01 as maintainers, modernize}
+Date: Fri, 01 May 2026 09:21:37 +0000
+Message-ID: <513943.c4358679076@nixpkgs.nixlore.dev>
+In-Reply-To: <513943@nixpkgs.nixlore.dev>
+References: <513943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513984#issuecomment-4357819399
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513943#issuecomment-4358679076
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah sorry you're right, it seems to be an another known issue that happens with qt 6.9+, and the devs just became aware of it
+## `nixpkgs-review` result
 
-https://krita-artists.org/t/need-testing-for-krita-on-newer-qt-6-11-0/181549/5
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Not much we can do here in nixpkgs, perhaps use appimage version for text tool. If it's something that's easy to fix maybe it will get fixed in the next few days
+Command: `nixpkgs-review pr 513943`
+Commit: `ab7474dff9ea44a3c9e61dae11916ee047efbd31`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mullvad-vpn
