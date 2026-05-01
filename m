@@ -1,71 +1,49 @@
-From: "Dylan M. Taylor" <dylan@dylanmtaylor.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.meraki: 2.1.0 -> 3.0.1
-Date: Fri, 01 May 2026 21:37:08 +0000
-Message-ID: <515624.patch.24a914f85988@nixpkgs.nixlore.dev>
-In-Reply-To: <515624@nixpkgs.nixlore.dev>
-References: <515624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine{64, Wow}Packages.*: add aarch64 support
+Date: Fri, 01 May 2026 21:38:26 +0000
+Message-ID: <515625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515624/commits/24a914f85988febfa2e851906a652528ff252169
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515625
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/meraki/default.nix         | 24 ++++---------------
- 1 file changed, 5 insertions(+), 19 deletions(-)
+Fix : https://github.com/NixOS/nixpkgs/issues/412458
+Depend on : https://github.com/NixOS/nixpkgs/pull/515784
 
-diff --git a/pkgs/development/python-modules/meraki/default.nix b/pkgs/development/python-modules/meraki/default.nix
-index b2f2b45da6fa..17e0cf792e6a 100644
---- a/pkgs/development/python-modules/meraki/default.nix
-+++ b/pkgs/development/python-modules/meraki/default.nix
-@@ -3,43 +3,29 @@
-   aiohttp,
-   buildPythonPackage,
-   fetchFromGitHub,
--  jinja2,
--  poetry-core,
--  pytest,
-+  hatchling,
-   requests,
--  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "meraki";
--  version = "2.1.0";
-+  version = "3.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "meraki";
-     repo = "dashboard-api-python";
-     tag = version;
--    hash = "sha256-B9eda7ccpCRGuBB2XfRI/Fz+MVBUIjFZzHYWfckQT2g=";
-+    hash = "sha256-XP0wvq9CoUpjGsIKmzgLrAmxhJ0F2mHDXJZdeU+AEkE=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "setuptools>=78.1.1,<79.0.0" "setuptools"
--  '';
-+  pythonRelaxDeps = [ "aiohttp" ];
- 
--  pythonRelaxDeps = [
--    "pytest"
--    "setuptools"
--  ];
--
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     aiohttp
--    jinja2
--    pytest
-     requests
--    setuptools
-   ];
- 
-   # All tests require an API key
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515625
+base-commit: abd5b0efa752bfcc14f2cbfaf34f246b5635e9cf
