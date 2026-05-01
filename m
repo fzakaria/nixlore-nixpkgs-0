@@ -1,27 +1,31 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Nixos test driver: Use ty and ruff instead of mypy and pyflakes on test scripts
-Date: Fri, 01 May 2026 20:05:47 +0000
-Message-ID: <509615.rc3174966164@nixpkgs.nixlore.dev>
-In-Reply-To: <509615.rc3173449354@nixpkgs.nixlore.dev>
-References: <509615@nixpkgs.nixlore.dev> <509615.rc3173449354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: Replace custom logger with python logging framework
+Date: Fri, 01 May 2026 21:03:13 +0000
+Message-ID: <509687.rc3175213337@nixpkgs.nixlore.dev>
+In-Reply-To: <509687.rc3076276011@nixpkgs.nixlore.dev>
+References: <509687@nixpkgs.nixlore.dev> <509687.rc3076276011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#discussion_r3174966164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509687#discussion_r3175213337
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/scion/freestanding-deployment/default.nix b/nixos/tests/scion/freestanding-deployment/default.nix
-> @@ -141,27 +141,33 @@ in
+> diff --git a/nixos/lib/test-driver/src/test_driver/logger.py b/nixos/lib/test-driver/src/test_driver/logger.py
+> @@ -56,146 +61,33 @@ def log_serial(self, message: str, machine: str) -> None:
 > [...]
-> -      machines = [scion01, scion02, scion03, scion04, scion05]
-> +      machines: list[QemuMachine] = [scion01, scion02, scion03, scion04, scion05]
-> +      vms = [
-> +          m for m in machines
-> +          if isinstance(m, QemuMachine)
-> +      ]
-> +      if len(vms) != len(machines):
-> +          raise Exception("One or more machines were not of type VM")
+> -    def __init__(self, outfile: Path) -> None:
+> -        self.tests: dict[str, JunitXMLLogger.TestCaseState] = {
+> -            "main": self.TestCaseState()
+> -        }
+> -        self.currentSubtest = "main"
+> -        self.outfile: Path = outfile
+> -        self._print_serial_logs = True
+> -        atexit.register(self.close)
 
-I believe this is due to `machines` being typed before: https://github.com/NixOS/nixpkgs/pull/509615/changes#diff-1135048d01377de3e046923f9a9eb0f1635c2f5975f8b382a6f4f97ea81f0391R52 ?
+> For our use-case we only found the log of the failed tests to be of interest
+
+@m1-s I assume this was brought up because of the question whether this should be a logger vs. something else, no?
+
+What I'm trying to get at, if we have the use-case of failed logs, I believe keeping this in the logging infra and not differentiating between successful and failed testcases is the most sensible thing to do, no?
