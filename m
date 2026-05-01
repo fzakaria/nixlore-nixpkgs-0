@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.ohme: 1.8.0 -> 1.9.0
-Date: Fri, 01 May 2026 10:24:54 +0000
-Message-ID: <515172.merged.1777631094@nixpkgs.nixlore.dev>
-In-Reply-To: <515172@nixpkgs.nixlore.dev>
-References: <515172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.125.0 -> 0.128.0
+Date: Fri, 01 May 2026 10:25:02 +0000
+Message-ID: <515153.r4210832324@nixpkgs.nixlore.dev>
+In-Reply-To: <515153@nixpkgs.nixlore.dev>
+References: <515153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515172
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515153#pullrequestreview-4210832324
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b16ec86bfe615375d23569f54275726cb4933c9a.
+Approved.
+
+Reviewed-by: delafthi <delafthi@users.noreply.github.com>
