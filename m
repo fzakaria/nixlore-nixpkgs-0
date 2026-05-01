@@ -1,58 +1,74 @@
-From: "stefan" <stefan.r.boca@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/56] python3Packages.accelerate: 1.12.0 -> 1.13.0
-Date: Fri, 01 May 2026 21:35:42 +0000
-Message-ID: <515623.patch.6b79f184a0d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/56] kando: 2.1.2 -> 2.3.0
+Date: Fri, 01 May 2026 21:35:43 +0000
+Message-ID: <515623.patch.24e6522e3f87@nixpkgs.nixlore.dev>
 In-Reply-To: <515623@nixpkgs.nixlore.dev>
 References: <515623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/6b79f184a0d803f77775269a3f9b7082c3f3ff49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/24e6522e3f87da2f7c90387f25021b2abc76b2ca
 X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/huggingface/accelerate/releases/tag/v1.13.0
-Diff: https://github.com/huggingface/accelerate/compare/v1.12.0...v1.13.0
 ---
- .../python-modules/accelerate/default.nix          | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/by-name/ka/kando/add-deep-link-note.patch | 12 ++++++++++++
+ pkgs/by-name/ka/kando/package.nix              | 11 ++++++++---
+ 2 files changed, 20 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/ka/kando/add-deep-link-note.patch
 
-diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
-index e90ed4ddfe38..0672d6fb97cd 100644
---- a/pkgs/development/python-modules/accelerate/default.nix
-+++ b/pkgs/development/python-modules/accelerate/default.nix
-@@ -34,14 +34,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "accelerate";
--  version = "1.12.0";
-+  version = "1.13.0";
-   pyproject = true;
+diff --git a/pkgs/by-name/ka/kando/add-deep-link-note.patch b/pkgs/by-name/ka/kando/add-deep-link-note.patch
+new file mode 100644
+index 000000000000..4ace5ae7e048
+--- /dev/null
++++ b/pkgs/by-name/ka/kando/add-deep-link-note.patch
+@@ -0,0 +1,12 @@
++diff --git a/src/main/index.ts b/src/main/index.ts
++index ad541ba..7879fdb 100644
++--- a/src/main/index.ts
+++++ b/src/main/index.ts
++@@ -122,6 +122,7 @@ try {
++ 
++   if (!deepLinkSupport) {
++     console.error('Failed to register kando:// protocol. Deep links will not work.');
+++    console.log("Note for nixpkgs: If you're using NixOS or home-manager on Linux, it should still work.")
++   }
++ 
++   // Choose the backend to use. We quit the app if no backend is found.
+diff --git a/pkgs/by-name/ka/kando/package.nix b/pkgs/by-name/ka/kando/package.nix
+index 548a7519ecca..9ac58eaeaeb1 100644
+--- a/pkgs/by-name/ka/kando/package.nix
++++ b/pkgs/by-name/ka/kando/package.nix
+@@ -26,16 +26,20 @@ let
+ in
+ buildNpmPackage.override { inherit nodejs; } rec {
+   pname = "kando";
+-  version = "2.1.2";
++  version = "2.3.0";
  
    src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "accelerate";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PwwaQSLOm+8Hd3trM1P+jRhYyoWM3QxOe5XT99haEmg=";
-+    hash = "sha256-IfKePiU38fUd5HefaS7J1s8Mb6hVmldINemxAJY+83o=";
+     owner = "kando-menu";
+     repo = "kando";
+     tag = "v${version}";
+-    hash = "sha256-x+emk0N5AL5Nfk9d1+RehdLoEvqVe5DafZL1WRPFdrc=";
++    hash = "sha256-eCR+CL3EMV3eLXzpzKFGuec3YBWDnFjNyTEHpG51PLQ=";
    };
  
-   buildInputs = [ llvmPackages.openmp ];
-@@ -180,15 +180,7 @@ buildPythonPackage (finalAttrs: {
-   ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-     # RuntimeError: torch_shm_manager: execl failed: Permission denied
-     "CheckpointTest"
--  ]
--  ++
--    lib.optionals
--      (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 && (pythonAtLeast "3.14"))
--      [
--        # https://github.com/huggingface/accelerate/issues/3899
--        "test_accelerate_test"
--        "test_cpu"
--      ];
+-  npmDepsHash = "sha256-zbPrQpm2IgIMqGvMzj6fzEV/lV/FszfU3fnFx3kPHr4=";
++  patches = [
++    ./add-deep-link-note.patch
 +  ];
++
++  npmDepsHash = "sha256-VsWmM+CSAv3yFVelFNb3kUAeh4t+k04NFXVRz4AwFkI=";
  
-   disabledTestPaths = lib.optionals (!(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64)) [
-     # numerous instances of torch.multiprocessing.spawn.ProcessRaisedException:
+   npmFlags = [ "--ignore-scripts" ];
+ 
+@@ -130,6 +134,7 @@ buildNpmPackage.override { inherit nodejs; } rec {
+       genericName = "Pie Menu";
+       comment = "The Cross-Platform Pie Menu";
+       categories = [ "Utility" ];
++      mimeTypes = [ "x-scheme-handler/kando" ];
+     })
+   ];
+ 
