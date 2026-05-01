@@ -1,50 +1,19 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mempalace: init at 3.3.3
-Date: Fri, 01 May 2026 12:04:52 +0000
-Message-ID: <514385.c4359183836@nixpkgs.nixlore.dev>
-In-Reply-To: <514385@nixpkgs.nixlore.dev>
-References: <514385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencollada{,-blender}: drop
+Date: Fri, 01 May 2026 13:07:04 +0000
+Message-ID: <514283.c4359404650@nixpkgs.nixlore.dev>
+In-Reply-To: <514283@nixpkgs.nixlore.dev>
+References: <514283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514385#issuecomment-4359183836
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514283#issuecomment-4359404650
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+There are a lot of vendored libs in the source with known vulnerabilities, see more discussion on the [Blender thread](https://devtalk.blender.org/t/moving-collada-i-o-to-legacy-status/34621/10). The Nixpkgs drv does build some of them from the vendored libs (e.g. zlib).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+IMO a drop of a security-vulnerable pkg with only one in-tree consumer (that’s been approved by that consuming pkg’s maintainer) is probably fine, but I would defer to release managers (cc @yayayayaka @jopejoe1). Realistically, the alternative to dropping (besides just waiting) is to mark as vulnerable, but that’s nearly the same breakage.
 
-Command: `nixpkgs-review pr 514385`
-Commit: `dc805b34e1939bb9697eff2d8ab7f68a54e3ee1c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- mempalace (python313Packages.mempalace)
-- mempalace.dist (python313Packages.mempalace.dist)
-- python314Packages.mempalace
-- python314Packages.mempalace.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- mempalace (python313Packages.mempalace)
-- mempalace.dist (python313Packages.mempalace.dist)
-- python314Packages.mempalace
-- python314Packages.mempalace.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- mempalace (python313Packages.mempalace)
-- mempalace.dist (python313Packages.mempalace.dist)
-- python314Packages.mempalace
-- python314Packages.mempalace.dist
+There’s [some precedence for backporting drops](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+drop+in%3Atitle+label%3A%22backport+release-25.11%22+is%3Aclosed) as well, including two merged since the breaking change restriction started.
