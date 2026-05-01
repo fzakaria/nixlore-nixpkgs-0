@@ -1,22 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.{compiler,packages}.microhs: Support cross
-Date: Fri, 01 May 2026 22:34:28 +0000
-Message-ID: <515258.rc3175460879@nixpkgs.nixlore.dev>
-In-Reply-To: <515258.rc3173353269@nixpkgs.nixlore.dev>
-References: <515258@nixpkgs.nixlore.dev> <515258.rc3173353269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt: use structuredAttrs instead of passAsFile in test
+Date: Fri, 01 May 2026 22:38:15 +0000
+Message-ID: <515389.r4213686001@nixpkgs.nixlore.dev>
+In-Reply-To: <515389@nixpkgs.nixlore.dev>
+References: <515389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515258#discussion_r3175460879
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515389#pullrequestreview-4213686001
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/microhs/targets.conf b/pkgs/development/compilers/microhs/targets.conf
-> @@ -0,0 +1,5 @@
-> +[default]
-> +cc = "$CC"
-> +ccflags = "$CCFLAGS"
-> +cclibs = "$CCLIBS"
+Approved.
 
-I think `-lm` is platform specific. IIRC musl doesn't require it. I'm not sure though if cc-wrapper will pass it for us with glibc (I suspect not).
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
