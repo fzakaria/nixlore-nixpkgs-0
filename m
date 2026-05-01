@@ -1,22 +1,51 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libressl: add 4.3.1, remove unsupported 4.1.2, add myself as maintainer
-Date: Fri, 01 May 2026 21:04:30 +0000
-Message-ID: <515600.r4213420249@nixpkgs.nixlore.dev>
-In-Reply-To: <515600@nixpkgs.nixlore.dev>
-References: <515600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lisette: 0.1.17 -> 0.1.23
+Date: Fri, 01 May 2026 21:04:33 +0000
+Message-ID: <515597.c4361637573@nixpkgs.nixlore.dev>
+In-Reply-To: <515597@nixpkgs.nixlore.dev>
+References: <515597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515600#pullrequestreview-4213420249
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515597#issuecomment-4361637573
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 94 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto b180442a65b916137ec8002a1712325b2bfd5688 2470337a306d8a2160d88b8e1d78f228e6e3e4a6
-  git push --force-with-lease
-  ```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515597`
+Commit: [`bd69afb41bed8784e23ab93872e039082c4bb629`](https://github.com/NixOS/nixpkgs/commit/bd69afb41bed8784e23ab93872e039082c4bb629) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd69afb41bed8784e23ab93872e039082c4bb629..pull/515597/head))
+Merge: [`b3c40b26a657dbe93ae4ca7803e653ecccd713d4`](https://github.com/NixOS/nixpkgs/commit/b3c40b26a657dbe93ae4ca7803e653ecccd713d4)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/25232270987
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lisette
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lisette
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lisette
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lisette
