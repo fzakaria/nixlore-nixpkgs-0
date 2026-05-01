@@ -1,17 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uptime-kuma: 2.2.1 -> 2.3.0
-Date: Fri, 01 May 2026 10:59:19 +0000
-Message-ID: <515315.r4210905044@nixpkgs.nixlore.dev>
-In-Reply-To: <515315@nixpkgs.nixlore.dev>
-References: <515315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] linuxKernel.kernels.linux_zen: 6.19.12-zen1 -> 7.0.3-zen1
+Date: Fri, 01 May 2026 11:03:23 +0000
+Message-ID: <515353.r4210916093@nixpkgs.nixlore.dev>
+In-Reply-To: <515353@nixpkgs.nixlore.dev>
+References: <515353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515315#pullrequestreview-4210905044
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515353#pullrequestreview-4210916093
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
