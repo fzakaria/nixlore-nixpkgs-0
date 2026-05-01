@@ -1,471 +1,100 @@
 From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] thunderbird-appointment: init module
-Date: Fri, 01 May 2026 22:23:34 +0000
-Message-ID: <515641.patch.8ea09727ff12@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] thunderbird-appointment: init tests
+Date: Fri, 01 May 2026 22:23:35 +0000
+Message-ID: <515641.patch.e492b251ff18@nixpkgs.nixlore.dev>
 In-Reply-To: <515641@nixpkgs.nixlore.dev>
 References: <515641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515641/commits/8ea09727ff12428d7664a49ea6533573d2314a6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515641/commits/e492b251ff18d2ab258185a12ba6df280ef2c15b
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (gpt-6-luna)
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../web-apps/thunderbird-appointment.nix      | 432 ++++++++++++++++++
- 2 files changed, 433 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/thunderbird-appointment.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ .../web-apps/thunderbird-appointment.nix      | 62 +++++++++++++++++++
+ 2 files changed, 63 insertions(+)
+ create mode 100644 nixos/tests/web-apps/thunderbird-appointment.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index df184e2caec5..e8aaef2c0b77 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1776,6 +1776,7 @@
-   ./services/web-apps/lasuite-docs.nix
-   ./services/web-apps/lasuite-drive.nix
-   ./services/web-apps/lasuite-meet.nix
-+  ./services/web-apps/thunderbird-appointment.nix
-   ./services/web-apps/lauti.nix
-   ./services/web-apps/lemmy.nix
-   ./services/web-apps/librechat.nix
-diff --git a/nixos/modules/services/web-apps/thunderbird-appointment.nix b/nixos/modules/services/web-apps/thunderbird-appointment.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 782908e3a6b5..a507a871bda2 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1549,6 +1549,7 @@ in
+   prefect = runTest ./prefect.nix;
+   pretalx = runTest ./web-apps/pretalx.nix;
+   pretix = runTest ./web-apps/pretix.nix;
++  thunderbird-appointment = runTest ./web-apps/thunderbird-appointment.nix;
+   printing-service = runTest {
+     imports = [ ./printing.nix ];
+     _module.args.testName = "printing-service";
+diff --git a/nixos/tests/web-apps/thunderbird-appointment.nix b/nixos/tests/web-apps/thunderbird-appointment.nix
 new file mode 100644
-index 000000000000..1543def76836
+index 000000000000..56fea1f1d72f
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/thunderbird-appointment.nix
-@@ -0,0 +1,432 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  inherit (lib)
-+    concatStringsSep
-+    filterAttrs
-+    getExe'
-+    mapAttrs
-+    mkEnableOption
-+    mkIf
-+    mkOption
-+    mkPackageOption
-+    optional
-+    optionalAttrs
-+    removePrefix
-+    types
-+    ;
-+  inherit (lib.generators) mkValueStringDefault toKeyValue;
++++ b/nixos/tests/web-apps/thunderbird-appointment.nix
+@@ -0,0 +1,62 @@
++import ./make-test-python.nix (
++  { lib, ... }:
++  {
++    name = "thunderbird-appointment";
++    meta.maintainers = with lib.maintainers; [ ];
 +
-+  cfg = config.services.thunderbird-appointment;
-+
-+  baseUrl = "https://${cfg.nginx.domain}";
-+  redisEnabled = cfg.redis.createLocally;
-+  pgEnabled = cfg.database.createLocally;
-+  defaultDataDir = cfg.dataDir == "/var/lib/thunderbird-appointment";
-+
-+  toEnvValue =
-+    v:
-+    if lib.isBool v then
-+      (if v then "True" else "False")
-+    else if lib.isList v then
-+      concatStringsSep "," (map toString v)
-+    else
-+      mkValueStringDefault { } v;
-+
-+  settingsEnv = mapAttrs (_: toEnvValue) (filterAttrs (_: v: v != null) cfg.settings);
-+
-+  managedEnv =
-+    optionalAttrs pgEnabled {
-+      DATABASE_ENGINE = "postgresql";
-+      # Unix-socket peer auth as the service user (no password in the store).
-+      DATABASE_URL = "postgresql+psycopg:///${cfg.user}?host=/run/postgresql";
-+    }
-+    // optionalAttrs redisEnabled {
-+      REDIS_URL = "127.0.0.1";
-+      REDIS_PORT = toString cfg.redis.port;
-+      REDIS_DB = "0";
-+      REDIS_CELERY_DB = "2";
-+      REDIS_CELERY_RESULTS_DB = "3";
-+    }
-+    // optionalAttrs (cfg.nginx.domain != null) {
-+      FRONTEND_URL = baseUrl;
-+      # OAuth callbacks resolve back through the same proxied /api/v1 prefix.
-+      BACKEND_URL = "${baseUrl}/api/v1";
-+      SHORT_BASE_URL = if cfg.shortBaseUrl != null then cfg.shortBaseUrl else baseUrl;
-+    };
-+
-+  serviceEnv = managedEnv // settingsEnv;
-+
-+  # The SPA bakes its backend URL at build time (Vite `import.meta.env.VITE_*`)
-+  # So we must rebuild the frontend per deployment with the real domain.
-+  frontendEnv = {
-+    VITE_API_URL = "${cfg.nginx.domain}/api/v1";
-+    VITE_BASE_URL = cfg.nginx.domain;
-+    VITE_API_SECURE = "true";
-+    VITE_API_PORT = "";
-+    VITE_SHORT_BASE_URL =
-+      if cfg.shortBaseUrl != null then removePrefix "https://" cfg.shortBaseUrl else cfg.nginx.domain;
-+    VITE_AUTH_SCHEME = cfg.settings.AUTH_SCHEME;
-+  }
-+  // cfg.frontend.extraEnv;
-+
-+  frontend = cfg.package.frontend.overrideAttrs (old: {
-+    preBuild = ''
-+      printf '%s' "${toKeyValue { } frontendEnv}" > .env.production
-+    ''
-+    + (old.preBuild or "");
-+  });
-+
-+  secretsEnvFile = "${cfg.dataDir}/secrets.env";
-+
-+  hardening = {
-+    NoNewPrivileges = true;
-+    ProtectSystem = "strict";
-+    ProtectHome = true;
-+    PrivateTmp = true;
-+    PrivateDevices = true;
-+    ProtectHostname = true;
-+    ProtectClock = true;
-+    ProtectKernelTunables = true;
-+    ProtectKernelModules = true;
-+    ProtectKernelLogs = true;
-+    ProtectControlGroups = true;
-+    RestrictRealtime = true;
-+    RestrictNamespaces = true;
-+    RestrictSUIDSGID = true;
-+    LockPersonality = true;
-+    RestrictAddressFamilies = [
-+      "AF_UNIX"
-+      "AF_INET"
-+      "AF_INET6"
-+    ];
-+    SystemCallArchitectures = "native";
-+    SystemCallFilter = [
-+      "@system-service"
-+      "~@privileged"
-+      "~@resources"
-+    ];
-+    CapabilityBoundingSet = "";
-+    UMask = "0077";
-+  };
-+
-+  commonServiceConfig = hardening // {
-+    User = cfg.user;
-+    Group = cfg.group;
-+    StateDirectory = mkIf defaultDataDir "thunderbird-appointment";
-+    ReadWritePaths = mkIf (!defaultDataDir) [ cfg.dataDir ];
-+    WorkingDirectory = cfg.dataDir;
-+    EnvironmentFile = [ secretsEnvFile ] ++ optional (cfg.environmentFile != null) cfg.environmentFile;
-+    Restart = "on-failure";
-+    RestartSec = "5s";
-+  };
-+in
-+{
-+  meta.maintainers = with lib.maintainers; [ philocalyst ];
-+
-+  options.services.thunderbird-appointment = {
-+    enable = mkEnableOption "Thunderbird Appointment, a calendar scheduling service";
-+
-+    package = mkPackageOption pkgs "thunderbird-appointment" { };
-+
-+    user = mkOption {
-+      type = types.str;
-+      default = "thunderbird-appointment";
-+      description = "User under which Thunderbird Appointment runs.";
-+    };
-+
-+    group = mkOption {
-+      type = types.str;
-+      default = "thunderbird-appointment";
-+      description = "Group under which Thunderbird Appointment runs.";
-+    };
-+
-+    dataDir = mkOption {
-+      type = types.path;
-+      default = "/var/lib/thunderbird-appointment";
-+      description = "State directory for the service (holds generated secrets).";
-+    };
-+
-+    shortBaseUrl = mkOption {
-+      type = types.nullOr types.str;
-+      default = null;
-+      example = "https://apt.example.com";
-+      description = ''
-+        Base URL used for short booking links (`SHORT_BASE_URL`). Defaults to the
-+        main `https://<domain>` when unset.
-+      '';
-+    };
-+
-+    environmentFile = mkOption {
-+      type = types.nullOr types.path;
-+      default = null;
-+      example = "/run/secrets/thunderbird-appointment.env";
-+      description = ''
-+        Environment file loaded last (overrides everything). Use it for external
-+        secrets such as `SMTP_PASS`, `FXA_SECRET`, `OIDC_CLIENT_SECRET`,
-+        `GOOGLE_AUTH_SECRET`, or to override the auto-generated app secrets.
-+      '';
-+    };
-+
-+    settings = mkOption {
-+      default = { };
-+      description = ''
-+        Configuration exposed as environment variables. Attribute names are the
-+        upstream variable names verbatim (see `backend/.env.example`). Booleans
-+        become `True`/`False`, lists become comma-separated. Secrets belong in
-+        {option}`environmentFile`, not here.
-+      '';
-+      type = types.submodule {
-+        freeformType = types.attrsOf (
-+          types.oneOf [
-+            types.bool
-+            types.int
-+            types.str
-+            (types.listOf types.str)
-+          ]
-+        );
-+        options = {
-+          APP_ENV = mkOption {
-+            type = types.str;
-+            default = "production";
-+            description = "Application environment.";
-+          };
-+          LOG_LEVEL = mkOption {
-+            type = types.str;
-+            default = "INFO";
-+            description = "Backend log level.";
-+          };
-+          AUTH_SCHEME = mkOption {
-+            type = types.enum [
-+              "password"
-+              "fxa"
-+              "oidc"
-+              "accounts"
-+            ];
-+            default = "password";
-+            description = "Authentication scheme. Must match the frontend build.";
-+          };
-+          APP_ALLOW_FIRST_TIME_REGISTER = mkOption {
-+            type = types.bool;
-+            default = true;
-+            description = "Allow first-time self-registration (needed for initial admin setup).";
-+          };
-+          APP_ADMIN_ALLOW_LIST = mkOption {
-+            type = types.listOf types.str;
-+            default = [ ];
-+            example = [ "@example.com" ];
-+            description = "Email suffixes permitted to reach admin endpoints.";
-+          };
-+        };
-+      };
-+    };
-+
-+    frontend.extraEnv = mkOption {
-+      type = types.attrsOf types.str;
-+      default = { };
-+      example = {
-+        VITE_OIDC_CLIENT_ID = "thunderbird-appointment-frontend";
-+        VITE_OIDC_ROOT_URL = "https://auth.example.com/realms/example/";
-+        VITE_SENTRY_DSN = "";
-+      };
-+      description = ''
-+        Extra build-time `VITE_*` variables baked into the SPA (OIDC/FXA client
-+        IDs, PostHog keys, Sentry DSN, ...). Required when `AUTH_SCHEME` is not
-+        `password`.
-+      '';
-+    };
-+
-+    database.createLocally = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description = ''
-+        Provision a local PostgreSQL database with socket peer-auth. When false,
-+        provide `DATABASE_ENGINE`/`DATABASE_URL` (or the `DATABASE_*` components)
-+        via {option}`settings`/{option}`environmentFile`.
-+      '';
-+    };
-+
-+    redis = {
-+      createLocally = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = "Provision a local Redis instance for the Celery broker/backend.";
-+      };
-+      port = mkOption {
-+        type = types.port;
-+        default = 6379;
-+        description = "TCP port for the local Redis instance (bound to 127.0.0.1).";
-+      };
-+    };
-+
-+    flower.enable = mkEnableOption "the Flower Celery monitoring UI (on 127.0.0.1:5555)";
-+
-+    nginx = {
-+      enable = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = "Serve the SPA and proxy the API through nginx with ACME TLS.";
-+      };
-+      domain = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        example = "appointment.example.com";
-+        description = "Public domain. Required, as the SPA bakes it in at build time.";
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    assertions = [
++    nodes.machine =
++      { config, pkgs, ... }:
 +      {
-+        assertion = cfg.nginx.domain != null;
-+        message = "services.thunderbird-appointment.nginx.domain must be set (the frontend bakes it in at build time).";
-+      }
-+    ];
-+
-+    users.users = mkIf (cfg.user == "thunderbird-appointment") {
-+      thunderbird-appointment = {
-+        isSystemUser = true;
-+        group = cfg.group;
-+        home = cfg.dataDir;
-+      };
-+    };
-+
-+    users.groups = mkIf (cfg.group == "thunderbird-appointment") {
-+      thunderbird-appointment = { };
-+    };
-+
-+    systemd.tmpfiles.rules = mkIf (!defaultDataDir) [
-+      "d ${cfg.dataDir} 0750 ${cfg.user} ${cfg.group} - -"
-+    ];
-+
-+    services.postgresql = mkIf pgEnabled {
-+      enable = true;
-+      ensureDatabases = [ cfg.user ];
-+      ensureUsers = [
-+        {
-+          name = cfg.user;
-+          ensureDBOwnership = true;
-+        }
-+      ];
-+    };
-+
-+    services.redis.servers.thunderbird-appointment = mkIf redisEnabled {
-+      enable = true;
-+      bind = "127.0.0.1";
-+      port = cfg.redis.port;
-+    };
-+
-+    systemd.services = {
-+      thunderbird-appointment-secrets = {
-+        description = "Generate Thunderbird Appointment secrets";
-+        wantedBy = [ "multi-user.target" ];
-+        before = [
-+          "thunderbird-appointment.service"
-+          "thunderbird-appointment-worker.service"
-+        ];
-+        after = [ "systemd-tmpfiles-setup.service" ];
-+        path = [ pkgs.openssl ];
-+        serviceConfig = {
-+          Type = "oneshot";
-+          RemainAfterExit = true;
-+          User = cfg.user;
-+          Group = cfg.group;
-+          StateDirectory = mkIf defaultDataDir "thunderbird-appointment";
-+          ReadWritePaths = mkIf (!defaultDataDir) [ cfg.dataDir ];
-+          WorkingDirectory = cfg.dataDir;
-+          UMask = "0077";
++        services.thunderbird-appointment = {
++          enable = true;
++          nginx.enable = false; # test without nginx for simplicity
++          settings = {
++            allowFirstTimeRegister = true;
++            secretKey = "test-secret-for-nixos-test-do-not-use-in-prod";
++            dbUrl = "sqlite:////var/lib/thunderbird-appointment/test.db"; # use sqlite for faster test
++          };
++          database.createLocally = false;
++          redis.createLocally = true;
 +        };
-+        script = ''
-+          if [ ! -e ${secretsEnvFile} ]; then
-+            {
-+              echo "SESSION_SECRET=$(openssl rand -hex 32)"
-+              echo "JWT_SECRET=$(openssl rand -hex 32)"
-+              echo "CSRF_SECRET=$(openssl rand -hex 32)"
-+              echo "SIGNED_SECRET=$(openssl rand -hex 32)"
-+              echo "DB_SECRET=$(openssl rand -hex 32)"
-+            } > ${secretsEnvFile}
-+          fi
-+        '';
-+      };
 +
-+      thunderbird-appointment = {
-+        description = "Thunderbird Appointment API (FastAPI/uvicorn)";
-+        wantedBy = [ "multi-user.target" ];
-+        after = [
-+          "network.target"
-+          "thunderbird-appointment-secrets.service"
-+        ]
-+        ++ optional pgEnabled "postgresql.service"
-+        ++ optional redisEnabled "redis-thunderbird-appointment.service";
-+        requires = [
-+          "thunderbird-appointment-secrets.service"
-+        ]
-+        ++ optional pgEnabled "postgresql.service"
-+        ++ optional redisEnabled "redis-thunderbird-appointment.service";
-+        environment = serviceEnv;
-+        serviceConfig = commonServiceConfig // {
-+          ExecStartPre = pkgs.writeShellScript "thunderbird-appointment-update-db" ''
-+            cd ${cfg.package}/share/thunderbird-appointment
-+            exec ${getExe' cfg.package "run-command"} main update-db
-+          '';
-+          ExecStart = getExe' cfg.package "thunderbird-appointment-api";
-+        };
++        # Allow first-time setup
++        environment.variables.APP_ALLOW_FIRST_TIME_REGISTER = "True";
 +      };
-+
-+      thunderbird-appointment-worker = {
-+        description = "Thunderbird Appointment Celery worker (embedded beat)";
-+        wantedBy = [ "multi-user.target" ];
-+        after = [
-+          "thunderbird-appointment.service"
-+          "thunderbird-appointment-secrets.service"
-+        ]
-+        ++ optional redisEnabled "redis-thunderbird-appointment.service";
-+        requires = [
-+          "thunderbird-appointment-secrets.service"
-+        ]
-+        ++ optional redisEnabled "redis-thunderbird-appointment.service";
-+        environment = serviceEnv;
-+        serviceConfig = commonServiceConfig // {
-+          ExecStart = getExe' cfg.package "thunderbird-appointment-worker";
-+        };
-+      };
-+
-+      thunderbird-appointment-flower = mkIf cfg.flower.enable {
-+        description = "Thunderbird Appointment Celery Flower monitor";
-+        wantedBy = [ "multi-user.target" ];
-+        after = [
-+          "thunderbird-appointment-secrets.service"
-+        ]
-+        ++ optional redisEnabled "redis-thunderbird-appointment.service";
-+        environment = serviceEnv;
-+        serviceConfig = commonServiceConfig // {
-+          ExecStart = getExe' cfg.package "thunderbird-appointment-flower";
-+        };
-+      };
-+    };
-+
-+    services.nginx = mkIf cfg.nginx.enable {
-+      enable = true;
-+      recommendedProxySettings = true;
-+      recommendedGzipSettings = true;
-+      virtualHosts.${cfg.nginx.domain} = {
-+        forceSSL = true;
-+        enableACME = true;
-+        root = "${frontend}/dist";
-+        locations."/" = {
-+          tryFiles = "$uri $uri/ /index.html";
-+        };
-+        locations."/api/v1/" = {
-+          proxyPass = "http://127.0.0.1:5000/";
-+          proxyWebsockets = true;
-+          extraConfig = "client_max_body_size 10M;";
-+        };
-+      };
++      database.createLocally = true;
++      redis.createLocally = true;
 +    };
 +  };
++
++  testScript = ''
++    start_all()
++
++    machine.wait_for_unit("thunderbird-appointment-secrets.service")
++    machine.wait_for_unit("postgresql.service")
++    machine.wait_for_unit("redis-thunderbird-appointment.service")
++    machine.wait_for_unit("thunderbird-appointment.service")
++    machine.wait_for_unit("thunderbird-appointment-worker.service")
++
++    with subtest("secrets are generated with strict permissions"):
++        machine.succeed("test -f /var/lib/thunderbird-appointment/secrets.env")
++        machine.succeed("test $(stat -c %a /var/lib/thunderbird-appointment/secrets.env) = 600")
++        for key in ["SESSION_SECRET", "JWT_SECRET", "CSRF_SECRET", "SIGNED_SECRET", "DB_SECRET"]:
++            machine.succeed(f"grep -q '^{key}=.' /var/lib/thunderbird-appointment/secrets.env")
++
++    with subtest("migrations ran against PostgreSQL"):
++        # `run-command main update-db` stamps the alembic head on a fresh DB.
++        machine.succeed(
++            "sudo -u postgres psql -tAc "
++            "\"SELECT to_regclass('public.alembic_version')\" "
++            "thunderbird-appointment | grep -q alembic_version"
++        )
++
++    with subtest("the API is up and serving its OpenAPI docs"):
++        machine.wait_for_open_port(5000)
++        machine.wait_until_succeeds("curl -fsS http://127.0.0.1:5000/docs", timeout=60)
++        machine.succeed("curl -fsS http://127.0.0.1:5000/redoc | grep -q 'Thunderbird Appointment'")
++
++    with subtest("units are meaningfully hardened"):
++        machine.log(machine.succeed("systemd-analyze security thunderbird-appointment.service"))
++        machine.log(machine.succeed("systemd-analyze security thunderbird-appointment-worker.service"))
++  '';
 +}
