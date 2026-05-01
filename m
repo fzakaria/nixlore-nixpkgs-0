@@ -1,36 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "misogihagi" <misogihagi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gerrit: 3.13.5 -> 3.13.6
-Date: Fri, 01 May 2026 14:58:16 +0000
-Message-ID: <515501.patch.95e798fba92c@nixpkgs.nixlore.dev>
-In-Reply-To: <515501@nixpkgs.nixlore.dev>
-References: <515501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ghasec: init at 0.15.0
+Date: Fri, 01 May 2026 14:59:51 +0000
+Message-ID: <515502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515501/commits/95e798fba92cf3978fbc58c65fbf247a3437ef03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515502
+X-GitHub-Login: misogihagi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gerrit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/ge/gerrit/package.nix b/pkgs/by-name/ge/gerrit/package.nix
-index 756095f202e3..adf149804c93 100644
---- a/pkgs/by-name/ge/gerrit/package.nix
-+++ b/pkgs/by-name/ge/gerrit/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gerrit";
--  version = "3.13.5";
-+  version = "3.13.6";
- 
-   src = fetchurl {
-     url = "https://gerrit-releases.storage.googleapis.com/gerrit-${finalAttrs.version}.war";
--    hash = "sha256-Imhi9mZsLmjbwpUipQEdQLBbyBvMJw2THXkfxaikNkA=";
-+    hash = "sha256-nGKl5KNundR+FkiQ5CO/qBezOSNAHDHcPsssm1lZAhk=";
-   };
- 
-   buildCommand = ''
+Add `ghasec`, a CLI tool for Catch security risks in your GitHub Actions workflows. 
+
+- **Homepage**: https://github.com/koki-develop/ghasec
+- **License**: MIT
+
+I have verified the build and basic functionality on `x86_64-linux`.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+    - Ran `./result/bin/awesome-go-cli --version` and verified output.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515502
+base-commit: 9aa0e37eb2552d20cc4aad4dd57fff06be9b286a
