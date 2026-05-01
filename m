@@ -1,27 +1,27 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Access of Uninitialized Pointer in Wireshark
-Date: Fri, 01 May 2026 12:27:21 +0000
-Message-ID: <515414@nixpkgs.nixlore.dev>
+Subject: Double Free in Wireshark
+Date: Fri, 01 May 2026 12:27:22 +0000
+Message-ID: <515415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515415
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-6524](https://nvd.nist.gov/vuln/detail/CVE-2026-6524)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1306)
-- affected package maintainers: cc @fpletz, @bjornfor
+- [CVE-2026-5657](https://nvd.nist.gov/vuln/detail/CVE-2026-5657)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1307)
 
 ## Description
 
-MySQL protocol dissector crash in Wireshark 4.6.0 to 4.6.4 and 4.4.0 to 4.4.14 allows denial of service
+iLBC codec crash in Wireshark 4.6.0 to 4.6.4 and 4.4.0 to 4.4.14 allows denial of service
 
 ## References
 
-- https://www.wireshark.org/security/wnpa-sec-2026-37.html
-- https://gitlab.com/wireshark/wireshark/-/work_items/21172
+- https://www.wireshark.org/security/wnpa-sec-2026-20.html
+- [GitLab Issue #21113](https://gitlab.com/wireshark/wireshark/-/issues/21113) (`issue-tracking`, `permissions-required`)
+- https://gitlab.com/wireshark/wireshark/-/work_items/21113 (`exploit`)
 
 **5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
 - CVSS version: 3.1
@@ -41,4 +41,4 @@ Affected packages
 - `wireshark-cli` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/515414
+GitHub: https://github.com/NixOS/nixpkgs/issues/515415
