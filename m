@@ -1,58 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gemini-cli: 0.38.2 -> 0.40.1
-Date: Fri, 01 May 2026 11:40:22 +0000
-Message-ID: <515387.patch.de68cfca7f55@nixpkgs.nixlore.dev>
-In-Reply-To: <515387@nixpkgs.nixlore.dev>
-References: <515387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] victoriatraces: 0.8.0 -> 0.8.2
+Date: Fri, 01 May 2026 11:40:40 +0000
+Message-ID: <515388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515387/commits/de68cfca7f55a23ab15497672cca975a393e80b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515388
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../Google.gemini-cli-vscode-ide-companion/default.nix      | 2 ++
- pkgs/by-name/ge/gemini-cli/package.nix                      | 6 +++---
- 2 files changed, 5 insertions(+), 3 deletions(-)
+Closes #513411
 
-diff --git a/pkgs/applications/editors/vscode/extensions/Google.gemini-cli-vscode-ide-companion/default.nix b/pkgs/applications/editors/vscode/extensions/Google.gemini-cli-vscode-ide-companion/default.nix
-index 87125c0ed7cb..d78d9bf22ca3 100644
---- a/pkgs/applications/editors/vscode/extensions/Google.gemini-cli-vscode-ide-companion/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/Google.gemini-cli-vscode-ide-companion/default.nix
-@@ -19,6 +19,8 @@ vscode-utils.buildVscodeExtension (finalAttrs: {
-     installPhase = ''
-       runHook preInstall
- 
-+      patchShebangs .
-+
-       npm --workspace=gemini-cli-vscode-ide-companion run prepackage
- 
-       # the bundled vsce is broken, using our packaged version
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index 43f9e5ab6d0a..440462e68e9b 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -15,18 +15,18 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "gemini-cli";
--  version = "0.38.2";
-+  version = "0.40.1";
- 
-   src = fetchFromGitHub {
-     owner = "google-gemini";
-     repo = "gemini-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DPJMpm+hOQQxG87/NyrCrlomeR4AD1WNfNoIsdaakaE=";
-+    hash = "sha256-oWznf9xleb9bpW2dnMIUehkMqKCb6AecZjcVwZgBrdo=";
-   };
- 
-   nodejs = nodejs_22;
- 
--  npmDepsHash = "sha256-6UnLSmKdnXwEXgGcyRTibDkEqvlRr75e3fRld0v6T2s=";
-+  npmDepsHash = "sha256-sscqcey+hPsfajrTspy6FScjfFmtvJMP1w56cFuu3DI=";
- 
-   dontPatchElf = stdenv.isDarwin;
- 
+ChangeLogs:
+* https://github.com/VictoriaMetrics/VictoriaTraces/releases/tag/v0.8.1
+* https://github.com/VictoriaMetrics/VictoriaTraces/releases/tag/v0.8.2
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515388
+base-commit: 4f70b21b6dbd760cb73944425246ebeb1afda475
