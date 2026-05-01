@@ -1,48 +1,52 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] various: move netbox plugins to package set
-Date: Fri, 01 May 2026 14:49:24 +0000
-Message-ID: <515498@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] netbox: add passthru.plugins
+Date: Fri, 01 May 2026 14:49:25 +0000
+Message-ID: <515498.patch.b6d8e841f9e7@nixpkgs.nixlore.dev>
+In-Reply-To: <515498@nixpkgs.nixlore.dev>
+References: <515498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515498/commits/b6d8e841f9e72986722ca02ef525872b9999f1ae
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @minijackson @RaitoBezarius @Chaostheorie @xanderio @benley
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515498
-base-commit: 507b9f4d072bab5c89de83d2eb07fd8e98ba6192
+ pkgs/by-name/ne/netbox_4_5/package.nix | 9 +++++++++
+ pkgs/top-level/all-packages.nix        | 2 ++
+ 2 files changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/ne/netbox_4_5/package.nix b/pkgs/by-name/ne/netbox_4_5/package.nix
+index 9df6802b9991..4f8ffa396e77 100644
+--- a/pkgs/by-name/ne/netbox_4_5/package.nix
++++ b/pkgs/by-name/ne/netbox_4_5/package.nix
+@@ -122,6 +122,15 @@ py.pkgs.buildPythonApplication rec {
+       inherit (nixosTests) netbox-upgrade;
+     };
+     updateScript = nix-update-script { };
++    plugins = lib.recurseIntoAttrs (
++      lib.makeExtensible (
++        self:
++        lib.packagesFromDirectoryRecursive {
++          inherit (py.pkgs) callPackage;
++          directory = ./plugins;
++        }
++      )
++    );
+   };
+ 
+   meta = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d5e551257992..ad12b336ec31 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2864,6 +2864,8 @@ with pkgs;
+   # Not in aliases because it wouldn't get picked up by callPackage
+   netbox = netbox_4_5;
+ 
++  netboxPlugins = recurseIntoAttrs netbox.plugins;
++
+   netcap-nodpi = callPackage ../by-name/ne/netcap/package.nix {
+     withDpi = false;
+   };
