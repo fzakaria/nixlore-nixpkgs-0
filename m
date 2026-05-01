@@ -1,19 +1,22 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squix: init at 0.4.0-beta
-Date: Fri, 01 May 2026 01:49:01 +0000
-Message-ID: <510711.r4209518718@nixpkgs.nixlore.dev>
-In-Reply-To: <510711@nixpkgs.nixlore.dev>
-References: <510711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffstat: 1.68 -> 1.69
+Date: Fri, 01 May 2026 05:45:10 +0000
+Message-ID: <511025.r4210172256@nixpkgs.nixlore.dev>
+In-Reply-To: <511025@nixpkgs.nixlore.dev>
+References: <511025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510711#pullrequestreview-4209518718
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511025#pullrequestreview-4210172256
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+> [2026/04/14 (diffstat 1.69)](https://invisible-island.net/diffstat/CHANGES.html#index-t20260414)
+        + fixes for cppcheck and gcc 16 warnings.
 
-Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
+        + modify makefile rule, adding CFLAGS to link command for ASAN.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
