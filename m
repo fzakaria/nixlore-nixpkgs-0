@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zarf: 0.75.0 -> 0.76.0
-Date: Fri, 01 May 2026 06:53:48 +0000
-Message-ID: <515319.patch.682e1726ecb8@nixpkgs.nixlore.dev>
-In-Reply-To: <515319@nixpkgs.nixlore.dev>
-References: <515319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytorch-lightning: 2.6.1 -> 2.6.4
+Date: Fri, 01 May 2026 07:00:01 +0000
+Message-ID: <515195.c4358245222@nixpkgs.nixlore.dev>
+In-Reply-To: <515195@nixpkgs.nixlore.dev>
+References: <515195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515319/commits/682e1726ecb8bbac4a86508601fbbaff5b008ccc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515195#issuecomment-4358245222
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zarf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > Oh, not sure 2.6.4 is standard published version. Not on https://github.com/Lightning-AI/pytorch-lightning/releases or PyPI and the GHSA says they recommend 2.6.1.
+> 
+> My guess is that they re-tagged the 2.6.1 commit as 2.6.4 so that people could "upgrade" to a safe version. I think it's ok to do so.
 
-diff --git a/pkgs/by-name/za/zarf/package.nix b/pkgs/by-name/za/zarf/package.nix
-index 920f3935b2c7..b9942e5fc767 100644
---- a/pkgs/by-name/za/zarf/package.nix
-+++ b/pkgs/by-name/za/zarf/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "zarf";
--  version = "0.75.0";
-+  version = "0.76.0";
- 
-   src = fetchFromGitHub {
-     owner = "zarf-dev";
-     repo = "zarf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gQWEKLtNvb61UddbVj7SbwOXHYQxzE2ve5xuuxv3dC8=";
-+    hash = "sha256-IipisjgJZszgFZ+BfB81/Q5jpzpFc+rM6gyxr/nQ1dA=";
-   };
- 
--  vendorHash = "sha256-djU3gNWDQtzCR0U+DNrcENQktrozjEN8/lDs53LeeGQ=";
-+  vendorHash = "sha256-9l2fVCHhsZu8uJgAXucbSHbozNPi2Pbhh81IYYCMjM4=";
-   proxyVendor = true;
- 
-   nativeBuildInputs = [
+They indeed point to the same commit, screenshot in https://github.com/NixOS/nixpkgs/pull/515195#issuecomment-4356362429 and https://github.com/Lightning-AI/pytorch-lightning/tags confirms.
