@@ -1,12 +1,12 @@
 From: "ElSebas41" <ElSebas41@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] catppuccin-hyprland: init at 1.3
-Date: Fri, 01 May 2026 15:38:57 +0000
-Message-ID: <515253.rc3173843340@nixpkgs.nixlore.dev>
-In-Reply-To: <515253.rc3172680130@nixpkgs.nixlore.dev>
-References: <515253@nixpkgs.nixlore.dev> <515253.rc3172680130@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 15:39:39 +0000
+Message-ID: <515253.rc3173846127@nixpkgs.nixlore.dev>
+In-Reply-To: <515253.rc3172681100@nixpkgs.nixlore.dev>
+References: <515253@nixpkgs.nixlore.dev> <515253.rc3172681100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515253#discussion_r3173843340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515253#discussion_r3173846127
 X-GitHub-Login: ElSebas41
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ca/catppuccin-hyprland/package.nix b/pkgs/by-name/ca/catppuccin-hyprland/package.nix
 > @@ -0,0 +1,54 @@
 > [...]
-> +
-> +      runHook postInstall
-> +    '';
-> +
 > +    meta = {
 > +      description = "Soothing pastel theme for Hyprland";
 > +      homepage = "https://github.com/catppuccin/hyprland";
 > +      downloadPage = "https://github.com/catppuccin/hyprland/releases/tag/v1.3";
+> +      license = lib.licenses.mit;
+> +      maintainers = with lib.maintainers; [ ElSebas41 ];
+> +      platforms = lib.platforms.linux;
+> +      sourceProvenance = with lib.sourceTypes; [ fromSource ];
 
-Ok, thanks
+Yeah, sorry, I saw that in other people's `package.nix` files
