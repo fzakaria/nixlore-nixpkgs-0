@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] major updates 2026-01-21
-Date: Fri, 01 May 2026 13:57:46 +0000
-Message-ID: <482364.c4359624805@nixpkgs.nixlore.dev>
-In-Reply-To: <482364@nixpkgs.nixlore.dev>
-References: <482364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lasuite-docs: admin improvements
+Date: Fri, 01 May 2026 14:19:19 +0000
+Message-ID: <482329.c4359722788@nixpkgs.nixlore.dev>
+In-Reply-To: <482329@nixpkgs.nixlore.dev>
+References: <482329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364#issuecomment-4359624805
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482329#issuecomment-4359722788
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How to do this?
-
-Grep for e.g. `poetryPlugins`.
+Thanks for the review, I'll get to fixing these in an hour or so.
