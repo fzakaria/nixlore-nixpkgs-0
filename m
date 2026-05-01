@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] grocy: fix vendorHash
-Date: Fri, 01 May 2026 21:32:24 +0000
-Message-ID: <515350.merged.1777671144@nixpkgs.nixlore.dev>
-In-Reply-To: <515350@nixpkgs.nixlore.dev>
-References: <515350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slskd: nodejs_20 EOL -> nodejs_24
+Date: Fri, 01 May 2026 21:36:24 +0000
+Message-ID: <515341.c4361758764@nixpkgs.nixlore.dev>
+In-Reply-To: <515341@nixpkgs.nixlore.dev>
+References: <515341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515350
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515341#issuecomment-4361758764
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 3076a7c5ce862eb7681743f1d16f240485fddab1.
+I would prefer to track upstream if we have a pinned version- minimizing differences from their setup reduces troubleshooting work I think.
