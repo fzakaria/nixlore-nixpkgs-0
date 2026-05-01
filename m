@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pangolin-cli: 0.6.1 -> 0.8.0
-Date: Fri, 01 May 2026 18:57:56 +0000
-Message-ID: <515265.merged.1777661876@nixpkgs.nixlore.dev>
-In-Reply-To: <515265@nixpkgs.nixlore.dev>
-References: <515265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] font-util: 1.4.1 -> 1.4.2
+Date: Fri, 01 May 2026 18:58:21 +0000
+Message-ID: <515160.r4212851721@nixpkgs.nixlore.dev>
+In-Reply-To: <515160@nixpkgs.nixlore.dev>
+References: <515160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515160#pullrequestreview-4212851721
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61ab9a34bfbde5c89fc9e7397ef9b3e671d6d4e7.
+Approved.
+
+Diff: https://gitlab.freedesktop.org/xorg/font/util/-/compare/font-util-1.4.1...font-util-1.4.2
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
