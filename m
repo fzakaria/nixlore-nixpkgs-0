@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exim: 4.99.1 -> 4.99.2
-Date: Fri, 01 May 2026 12:49:25 +0000
-Message-ID: <514915.c4359338722@nixpkgs.nixlore.dev>
-In-Reply-To: <514915@nixpkgs.nixlore.dev>
-References: <514915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] river-classic: 0.3.15 -> 0.3.17
+Date: Fri, 01 May 2026 12:52:27 +0000
+Message-ID: <514774.merged.1777639947@nixpkgs.nixlore.dev>
+In-Reply-To: <514774@nixpkgs.nixlore.dev>
+References: <514774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514915#issuecomment-4359338722
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514774
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-40684, CVE-2026-40685, CVE-2026-40686 and CVE-2026-40687.
+Merged into master as 15fb20fce62dcb7f274ee54aa77d18e7ada54930.
