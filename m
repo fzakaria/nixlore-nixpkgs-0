@@ -1,48 +1,89 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maddy: 0.8.2 -> 0.9.5
-Date: Fri, 01 May 2026 00:28:51 +0000
-Message-ID: <515244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maddy: 0.8.2 -> 0.9.4
+Date: Fri, 01 May 2026 00:28:52 +0000
+Message-ID: <515244.patch.c33058f7c67b@nixpkgs.nixlore.dev>
+In-Reply-To: <515244@nixpkgs.nixlore.dev>
+References: <515244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515244/commits/c33058f7c67b4a11ecda11d97078c1e539d73858
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/foxcpp/maddy/compare/v0.8.2...v0.9.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/foxcpp/maddy/compare/v0.8.2...v0.9.4
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515244
-base-commit: 114feaecc1064a5a36527f02267a19885bb0c748
+ pkgs/by-name/ma/maddy/package.nix | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/ma/maddy/package.nix b/pkgs/by-name/ma/maddy/package.nix
+index e8a523ecd06e..21a391e5a717 100644
+--- a/pkgs/by-name/ma/maddy/package.nix
++++ b/pkgs/by-name/ma/maddy/package.nix
+@@ -12,16 +12,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "maddy";
+-  version = "0.8.2";
++  version = "0.9.4";
+ 
+   src = fetchFromGitHub {
+     owner = "foxcpp";
+     repo = "maddy";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-+tj2h1rAdr0SPgLGGzVf5sdFmhcwY76fkMm2P/gYFuo=";
++    sha256 = "sha256-U7czabdpOC+vb5ERFbbS5W4h7pOCwbEZuXbU/MXRvW4=";
+   };
+ 
+-  vendorHash = "sha256-+xsG7z2wSxoZ1vEJIDBtwDMiU7zKCtZOsYPUhv6HMpQ=";
++  vendorHash = "sha256-8dMS2kFlQ762u4Ifv1O1Capr8Jb7wsQuHSsJvHwa0j0=";
+ 
+   tags = [ "libpam" ];
+ 
+@@ -29,9 +29,14 @@ buildGoModule (finalAttrs: {
+     "-s"
+     "-w"
+     "-X github.com/foxcpp/maddy.Version=${finalAttrs.version}"
++    "-X github.com/foxcpp/maddy.DefaultLibexecDirectory=/run/wrappers/bin"
+   ];
+ 
+-  subPackages = [ "cmd/maddy" ];
++  subPackages = [
++    "cmd/maddy"
++    "cmd/maddy-pam-helper"
++    "cmd/maddy-shadow-helper"
++  ];
+ 
+   buildInputs = [ pam ];
+ 
+@@ -49,15 +54,18 @@ buildGoModule (finalAttrs: {
+ 
+     ln -s "$out/bin/maddy" "$out/bin/maddyctl"
+ 
++    mkdir -p "$out/libexec/maddy"
++    mv "$out/bin/maddy-pam-helper" "$out/bin/maddy-shadow-helper" "$out/libexec/maddy"
++
+     mkdir -p $out/lib/systemd/system
+ 
+     substitute dist/systemd/maddy.service $out/lib/systemd/system/maddy.service \
+-      --replace "/usr/local/bin/maddy" "$out/bin/maddy" \
+-      --replace "/bin/kill" "${coreutils}/bin/kill"
++      --replace-fail "/usr/local/bin/maddy" "$out/bin/maddy" \
++      --replace-fail "/bin/kill" "${coreutils}/bin/kill"
+ 
+     substitute dist/systemd/maddy@.service $out/lib/systemd/system/maddy@.service \
+-      --replace "/usr/local/bin/maddy" "$out/bin/maddy" \
+-      --replace "/bin/kill" "${coreutils}/bin/kill"
++      --replace-fail "/usr/local/bin/maddy" "$out/bin/maddy" \
++      --replace-fail "/bin/kill" "${coreutils}/bin/kill"
+   '';
+ 
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=strict-prototypes";
+@@ -69,5 +77,6 @@ buildGoModule (finalAttrs: {
+     homepage = "https://maddy.email";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ nickcao ];
++    mainProgram = "maddy";
+   };
+ })
