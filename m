@@ -1,29 +1,98 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] server-box: 1.0.1365 -> 1.0.1390
-Date: Fri, 01 May 2026 14:51:24 +0000
-Message-ID: <515367.c4359871906@nixpkgs.nixlore.dev>
-In-Reply-To: <515367@nixpkgs.nixlore.dev>
-References: <515367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.primp: fix deprecated pytestFlagsArray flag
+Date: Fri, 01 May 2026 14:52:34 +0000
+Message-ID: <515474.c4359877370@nixpkgs.nixlore.dev>
+In-Reply-To: <515474@nixpkgs.nixlore.dev>
+References: <515474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515367#issuecomment-4359871906
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515474#issuecomment-4359877370
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@UlyssesZh wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 515474`
+Commit: [`3b99d45c86c5b2dcc42fd7f76b89545d1eabdd1a`](https://github.com/NixOS/nixpkgs/commit/3b99d45c86c5b2dcc42fd7f76b89545d1eabdd1a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3b99d45c86c5b2dcc42fd7f76b89545d1eabdd1a..pull/515474/head))
+Merge: [`8fd130dbd8a3d034e0b5b7459935794b111e48b2`](https://github.com/NixOS/nixpkgs/commit/8fd130dbd8a3d034e0b5b7459935794b111e48b2)
+
+Logs: https://github.com/returntoreality/nixpkgs-review-gha/actions/runs/25215192658
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python314Packages.txtai
+- python314Packages.txtai.dist
+
+  :white_check_mark: 16 packages built:
+
+- open-webui
+- open-webui.dist
+- python313Packages.ddgs
+- python313Packages.ddgs.dist
+- python313Packages.primp
+- python313Packages.primp.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python314Packages.ddgs
+- python314Packages.ddgs.dist
+- python314Packages.primp
+- python314Packages.primp.dist
+- python314Packages.smolagents
+- python314Packages.smolagents.dist
+
+---
+### `aarch64-linux`
+
+  :x: 6 packages failed to build:
+
+- open-webui
+- open-webui.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.ddgs
+- python313Packages.ddgs.dist
+- python313Packages.primp
+- python313Packages.primp.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python314Packages.ddgs
+- python314Packages.ddgs.dist
+- python314Packages.primp
+- python314Packages.primp.dist
+- python314Packages.smolagents
+- python314Packages.smolagents.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 4 packages failed to build:
+
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python314Packages.smolagents
+- python314Packages.smolagents.dist
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.ddgs
+- python313Packages.ddgs.dist
+- python313Packages.primp
+- python313Packages.primp.dist
+- python314Packages.ddgs
+- python314Packages.ddgs.dist
+- python314Packages.primp
+- python314Packages.primp.dist
