@@ -1,15 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_chroma:_2.24.0_=E2=86=92_2.24.1?=
-Date: Fri, 01 May 2026 21:51:32 +0000
-Message-ID: <515628.c4361811724@nixpkgs.nixlore.dev>
-In-Reply-To: <515628@nixpkgs.nixlore.dev>
-References: <515628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipaexfont: use installFonts
+Date: Fri, 01 May 2026 21:53:46 +0000
+Message-ID: <515602.r4213572992@nixpkgs.nixlore.dev>
+In-Reply-To: <515602@nixpkgs.nixlore.dev>
+References: <515602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515628#issuecomment-4361811724
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515602#pullrequestreview-4213572992
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref: https://github.com/alecthomas/chroma/issues/1252
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
