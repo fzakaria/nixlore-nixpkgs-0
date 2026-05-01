@@ -1,23 +1,27 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] casacpp, libsakura, python3Packages.{casaconfig,casatools,casatasks}: init; casacore: update build inputs
-Date: Fri, 01 May 2026 03:38:10 +0000
-Message-ID: <507670.r4209800513@nixpkgs.nixlore.dev>
-In-Reply-To: <507670@nixpkgs.nixlore.dev>
-References: <507670@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 03:39:19 +0000
+Message-ID: <507670.rc3171967215@nixpkgs.nixlore.dev>
+In-Reply-To: <507670.patch.b9f0120dd30e@nixpkgs.nixlore.dev>
+References: <507670@nixpkgs.nixlore.dev> <507670.patch.b9f0120dd30e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507670#pullrequestreview-4209800513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507670#discussion_r3171967215
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ca/casacore/package.nix b/pkgs/by-name/ca/casacore/package.nix
+> @@ -27,31 +52,55 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+>    buildInputs = [
+>      blas
+>      lapack
+> -    cfitsio
+> -    wcslib
+>      fftw
+>      fftwFloat
 
-Mostly looks good.
-
-mpi override stuff isn't amazing but I'm sure I've checked in worse in ROCm 🙈 
-
-Question/suggestion combo inline about format = other + $HOME setup that might result in some simplification.
-
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+oh these aren't using the ones in the override block above. so that perfectly demonstrates the fragility I was getting at [in my earlier comment.](https://github.com/NixOS/nixpkgs/pull/507670/changes#r3170555326) :P
