@@ -1,30 +1,45 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinx-last-updated-by-git: remove changelog
-Date: Fri, 01 May 2026 18:47:35 +0000
-Message-ID: <515573.patch.bdf0f78441fe@nixpkgs.nixlore.dev>
-In-Reply-To: <515573@nixpkgs.nixlore.dev>
-References: <515573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] box64: 0.4.0 -> 0.4.3-1
+Date: Fri, 01 May 2026 18:49:02 +0000
+Message-ID: <515564.c4361029563@nixpkgs.nixlore.dev>
+In-Reply-To: <515564@nixpkgs.nixlore.dev>
+References: <515564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515573/commits/bdf0f78441fed57554d61c43c3ce8bdb7838403f
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515564#issuecomment-4361029563
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sphinx-last-updated-by-git/default.nix        | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sphinx-last-updated-by-git/default.nix b/pkgs/development/python-modules/sphinx-last-updated-by-git/default.nix
-index dbafa2b0550a..3e1a4f8069fd 100644
---- a/pkgs/development/python-modules/sphinx-last-updated-by-git/default.nix
-+++ b/pkgs/development/python-modules/sphinx-last-updated-by-git/default.nix
-@@ -55,7 +55,6 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/mgeier/sphinx-last-updated-by-git/blob/${finalAttrs.version}/NEWS.rst";
-     description = "Get the last updated time for each Sphinx page from Git";
-     homepage = "https://github.com/mgeier/sphinx-last-updated-by-git";
-     license = lib.licenses.bsd2;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515564`
+Commit: [`0f981b628174cd872330221d6186e4c6dee8f578`](https://github.com/NixOS/nixpkgs/commit/0f981b628174cd872330221d6186e4c6dee8f578) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0f981b628174cd872330221d6186e4c6dee8f578..pull/515564/head))
+Merge: [`27d243111349d7e6006c9de78cb585134309ef6a`](https://github.com/NixOS/nixpkgs/commit/27d243111349d7e6006c9de78cb585134309ef6a)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/25227762983
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- box64
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- box64
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
