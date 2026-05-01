@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinx-codeautolink: 0.17.5 -> 0.18.1
-Date: Fri, 01 May 2026 11:49:19 +0000
-Message-ID: <515396.patch.0248c1ca3e72@nixpkgs.nixlore.dev>
-In-Reply-To: <515396@nixpkgs.nixlore.dev>
-References: <515396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .gitattributes: update lock file attributes
+Date: Fri, 01 May 2026 11:50:10 +0000
+Message-ID: <515379.c4359139932@nixpkgs.nixlore.dev>
+In-Reply-To: <515379@nixpkgs.nixlore.dev>
+References: <515379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515396/commits/0248c1ca3e720cece8e69f95f4ee86cd8f406db1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515379#issuecomment-4359139932
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sphinx-codeautolink/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It seems that linguist is already aware about most of the generated files, such as `yarn.lock`, `package-lock.json`, `Cargo.lock`, `Gemfile.lock`, `composer.lock`
 
-diff --git a/pkgs/development/python-modules/sphinx-codeautolink/default.nix b/pkgs/development/python-modules/sphinx-codeautolink/default.nix
-index 864ba81d611e..800193ea2648 100644
---- a/pkgs/development/python-modules/sphinx-codeautolink/default.nix
-+++ b/pkgs/development/python-modules/sphinx-codeautolink/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "sphinx-codeautolink";
--  version = "0.17.5";
-+  version = "0.18.1";
-   pyproject = true;
- 
-   outputs = [
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "felix-hilden";
-     repo = "sphinx-codeautolink";
-     tag = "v${version}";
--    hash = "sha256-43XDCajH+uSHnofjK/gH4EAiv2ljjuBr8UbJtm/DsDI=";
-+    hash = "sha256-kNnz8MzffqPCxS0uXdbw2ntcdGnz6KDBanFug5+SjOk=";
-   };
- 
-   build-system = [ setuptools ];
+- `github-linguit` test suite: https://github.com/github-linguist/linguist/blob/917e8405bff895642ed7bbd718658b4cdd23df5e/test/test_file_blob.rb 
+- https://github.com/github-linguist/linguist/pull/4100
+
+So accounting for this, i think we can reduce to the following:
+```
+**/yarn.nix linguist-generated
+pkgs/build-support/rust/**/Cargo.lock -linguist-generated
+**/gemset.nix linguist-generated
+**/deps.nix linguist-generated
+```
