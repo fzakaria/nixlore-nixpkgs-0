@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stealthybox" <stealthybox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librepods: 0.2.0 -> 0.2.5
-Date: Fri, 01 May 2026 23:02:28 +0000
-Message-ID: <515650.patch.1502cc549fea@nixpkgs.nixlore.dev>
-In-Reply-To: <515650@nixpkgs.nixlore.dev>
-References: <515650@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] [25.11] fluxcd: 2.7.5 -> 2.8.6
+Date: Fri, 01 May 2026 23:02:51 +0000
+Message-ID: <515651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515650/commits/1502cc549feaf01ab5a505c43ce78a564bdc2dff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515651
+X-GitHub-Login: stealthybox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librepods/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Manual backport of #514702 to `release-25.11`.
+The automated backport failed due to conflicts (release branch has fluxcd 2.7.5, not 2.8.5).
 
-diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
-index 4ac898aff051..180d130f621a 100644
---- a/pkgs/by-name/li/librepods/package.nix
-+++ b/pkgs/by-name/li/librepods/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "librepods";
--  version = "0.2.0";
-+  version = "0.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "kavishdevar";
-     repo = "librepods";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nLRbVnm+4jr7yH6e/BsygkC4kOx1PJNy6jU5ioe2c54=";
-+    hash = "sha256-6l1WjwjDbv5e3tDaWo9+XSEjr9ge/hKysIkeUqyiO4U=";
-   };
- 
-   sourceRoot = "source/linux";
+We also bump go to buildGo126Module to meet the new build requirements on this release branch.
+
+~Pre-req to #515072~ (fluxcd-operator-mcp maintainer backport).
+edit:  this PR now contains #515072
+
+Release: https://github.com/fluxcd/flux2/releases/tag/v2.8.6
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515651
+base-commit: 80523a86f2fb169868476088c828ca84c6f00e33
