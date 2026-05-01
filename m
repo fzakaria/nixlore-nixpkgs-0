@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phpstan: 2.1.51 -> 2.1.54
-Date: Fri, 01 May 2026 10:53:55 +0000
-Message-ID: <515261.merged.1777632835@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 10:54:37 +0000
+Message-ID: <515261.c4358972610@nixpkgs.nixlore.dev>
 In-Reply-To: <515261@nixpkgs.nixlore.dev>
 References: <515261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515261#issuecomment-4358972610
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a547c278f8cd0a13181243f948a751c439e80b76.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-515261-to-release-25.11 origin/release-25.11
+cd .worktree/backport-515261-to-release-25.11
+git switch --create backport-515261-to-release-25.11
+git cherry-pick -x 512d4bc3c37d80d866426a56f544d9e696d916d3
+```
