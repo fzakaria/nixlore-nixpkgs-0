@@ -1,17 +1,17 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] iosevka: prepare for structuredAttrs, modernize, enable strictDeps, use go-toml
-Date: Fri, 01 May 2026 23:56:46 +0000
-Message-ID: <515510.r4213838988@nixpkgs.nixlore.dev>
-In-Reply-To: <515510@nixpkgs.nixlore.dev>
-References: <515510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-auth-oauthlib: 1.2.4 -> 1.3.1
+Date: Fri, 01 May 2026 23:58:01 +0000
+Message-ID: <515542.r4213840552@nixpkgs.nixlore.dev>
+In-Reply-To: <515542@nixpkgs.nixlore.dev>
+References: <515542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515510#pullrequestreview-4213838988
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515542#pullrequestreview-4213840552
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: lunik1 <lunik1@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
