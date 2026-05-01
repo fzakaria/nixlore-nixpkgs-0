@@ -1,31 +1,31 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CryptPad unbounded WebSocket frame flood
-Date: Fri, 01 May 2026 12:46:07 +0000
-Message-ID: <515464@nixpkgs.nixlore.dev>
+Subject: FRRouting < 10.5.3 Integer Overflow in OSPF TLV Parser Functions
+Date: Fri, 01 May 2026 12:46:10 +0000
+Message-ID: <515465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515465
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2025-51846](https://nvd.nist.gov/vuln/detail/CVE-2025-51846)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1349)
-- affected package maintainers: cc @martinetd
+- [CVE-2026-28532](https://nvd.nist.gov/vuln/detail/CVE-2026-28532)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1350)
+- affected package maintainers: cc @thillux, @woffs
 
 ## Description
 
-CryptPad 2025.3.1 allows unbounded WebSocket frame flood. A remote, unauthenticated attacker can significantly degrade or deny service for all users of a CryptPad instance. Fixed in 2026.2.2.
+FRRouting before 10.5.3 contains an integer overflow vulnerability in seven OSPF Traffic Engineering and Segment Routing TLV parser functions where a uint16_t accumulator variable truncates uint32_t values returned by the TLV_SIZE() macro, causing the loop termination condition to fail while pointer advancement continues unchecked. Attackers with an established OSPF adjacency can send a crafted LS Update packet with a malicious Type 10 or Type 11 Opaque LSA to trigger out-of-bounds memory reads and crash all affected routers in the OSPF area or autonomous system.
 
 ## References
 
-- [url](https://github.com/cryptpad/cryptpad/pull/2239/changes/1e0c06ad8a0c5dab795f85f9730ec2693320c62e)
-- [url](https://github.com/JohnPerifanis/cryptpad-cve-2025-51846-advisory/blob/main/README.md)
+- https://github.com/FRRouting/frr/pull/21002 (`issue-tracking`)
+- https://github.com/FRRouting/frr/commit/f098decf02987fbf1c891766c1516ac832adadfd (`patch`)
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+**6.5 MEDIUM** | CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
 - CVSS version: 3.1
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Adjacent (A)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
@@ -35,7 +35,7 @@ CryptPad 2025.3.1 allows unbounded WebSocket frame flood. A remote, unauthentica
 - Availability (A): High (H)
 
 Affected packages
-- `cryptpad` (2025.9.0@nixos-25.11, 2025.9.0@nixos-unstable)
+- `frr` (10.4.1@nixos-25.11, 10.5.3@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/515464
+GitHub: https://github.com/NixOS/nixpkgs/issues/515465
