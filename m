@@ -1,39 +1,50 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dockerfmt: 0.3.9 -> 0.5.2
-Date: Fri, 01 May 2026 08:55:15 +0000
-Message-ID: <515345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dockerfmt: 0.3.9 -> 0.5.2
+Date: Fri, 01 May 2026 08:55:16 +0000
+Message-ID: <515345.patch.cbf1d507ddbf@nixpkgs.nixlore.dev>
+In-Reply-To: <515345@nixpkgs.nixlore.dev>
+References: <515345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515345/commits/cbf1d507ddbf2ca2acf4750a740fdc96031cc032
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update 0.5.2
- - Added ldflags to set version string
- - subPackages = [ "." ]; to restrict to the main package (avoids build constraint errors for js/)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515345
-base-commit: 4e1953f44195d5168fd1d7a572b8d3234ee171e7
+ pkgs/by-name/do/dockerfmt/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/do/dockerfmt/package.nix b/pkgs/by-name/do/dockerfmt/package.nix
+index 98bbbfa00381..fc5c4eec4d9c 100644
+--- a/pkgs/by-name/do/dockerfmt/package.nix
++++ b/pkgs/by-name/do/dockerfmt/package.nix
+@@ -9,16 +9,24 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "dockerfmt";
+-  version = "0.3.9";
++  version = "0.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "reteps";
+     repo = "dockerfmt";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eTsYL2UAVW2M1aQGc5X1gT5cXpXKgshLmN+U5Qro/Qw=";
++    hash = "sha256-WfwrFe3E+CzfZ0ITSjMD8h4yrG+mnC6y0L+7OSYjMsw=";
+   };
+ 
+-  vendorHash = "sha256-fLGgvAxSAiVSrsnF7r7EpPKCOOD9jzUsXxVQNWjYq80=";
++  vendorHash = "sha256-r8vmbZ4oyplqIU6R/6hhcyjoR3E/mOFrB69TrfPYxRI=";
++
++  subPackages = [ "." ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/reteps/dockerfmt/cmd.Version=${finalAttrs.version}"
++  ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
