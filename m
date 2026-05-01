@@ -1,50 +1,31 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dockerfmt: 0.3.9 -> 0.5.2
-Date: Fri, 01 May 2026 08:55:16 +0000
-Message-ID: <515345.patch.cbf1d507ddbf@nixpkgs.nixlore.dev>
-In-Reply-To: <515345@nixpkgs.nixlore.dev>
-References: <515345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-hyprland: init at 1.3
+Date: Fri, 01 May 2026 08:56:09 +0000
+Message-ID: <515253.rc3172665139@nixpkgs.nixlore.dev>
+In-Reply-To: <515253.patch.e5c239dbabb0@nixpkgs.nixlore.dev>
+References: <515253@nixpkgs.nixlore.dev> <515253.patch.e5c239dbabb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515345/commits/cbf1d507ddbf2ca2acf4750a740fdc96031cc032
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515253#discussion_r3172665139
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dockerfmt/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ca/catppuccin-hyprland/package.nix b/pkgs/by-name/ca/catppuccin-hyprland/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    inherit pname version;
+> +    strictDeps = true;
+> +    __structuredAttrs = true;
+> +
+> +    src = fetchFromGitHub {
+> +      owner = "catppuccin";
+> +      repo = "hyprland";
+> +      rev = version;
 
-diff --git a/pkgs/by-name/do/dockerfmt/package.nix b/pkgs/by-name/do/dockerfmt/package.nix
-index 98bbbfa00381..fc5c4eec4d9c 100644
---- a/pkgs/by-name/do/dockerfmt/package.nix
-+++ b/pkgs/by-name/do/dockerfmt/package.nix
-@@ -9,16 +9,24 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dockerfmt";
--  version = "0.3.9";
-+  version = "0.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "reteps";
-     repo = "dockerfmt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eTsYL2UAVW2M1aQGc5X1gT5cXpXKgshLmN+U5Qro/Qw=";
-+    hash = "sha256-WfwrFe3E+CzfZ0ITSjMD8h4yrG+mnC6y0L+7OSYjMsw=";
-   };
- 
--  vendorHash = "sha256-fLGgvAxSAiVSrsnF7r7EpPKCOOD9jzUsXxVQNWjYq80=";
-+  vendorHash = "sha256-r8vmbZ4oyplqIU6R/6hhcyjoR3E/mOFrB69TrfPYxRI=";
-+
-+  subPackages = [ "." ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/reteps/dockerfmt/cmd.Version=${finalAttrs.version}"
-+  ];
- 
-   nativeBuildInputs = [ installShellFiles ];
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+if you tried to build what you submit, you'd see it's a wrong tag: the upstream prepends `v` to the number
+```suggestion
+      tag = "v${finalAttrs.version}";
+```
+(also `tag` was specifically created for tag-based fetches, to differentiate them from commit-based ones)
