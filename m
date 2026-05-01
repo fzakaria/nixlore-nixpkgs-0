@@ -1,45 +1,20 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] box64: 0.4.0 -> 0.4.3-1
-Date: Fri, 01 May 2026 18:49:02 +0000
-Message-ID: <515564.c4361029563@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 18:54:40 +0000
+Message-ID: <515564.c4361054637@nixpkgs.nixlore.dev>
 In-Reply-To: <515564@nixpkgs.nixlore.dev>
 References: <515564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515564#issuecomment-4361029563
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515564#issuecomment-4361054637
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+These tags go against upstream's previously established release versioning scheme (even numbers only), and have neither an entry in the `Releases` section of their repo, nor a blog post announcing their release on their website. So I've considered them as beta releases so far, and told the package's update script to ignore them.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+https://github.com/NixOS/nixpkgs/pull/499848
+https://github.com/NixOS/nixpkgs/blob/430ebc6c073f40c4e4d7d66c39edd2ef8c933333/pkgs/applications/emulators/box64/default.nix#L91-L94
 
-Command: `nixpkgs-review pr 515564`
-Commit: [`0f981b628174cd872330221d6186e4c6dee8f578`](https://github.com/NixOS/nixpkgs/commit/0f981b628174cd872330221d6186e4c6dee8f578) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0f981b628174cd872330221d6186e4c6dee8f578..pull/515564/head))
-Merge: [`27d243111349d7e6006c9de78cb585134309ef6a`](https://github.com/NixOS/nixpkgs/commit/27d243111349d7e6006c9de78cb585134309ef6a)
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/25227762983
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- box64
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- box64
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+But bump to 0.4.2 should be fine, if you could adjust the PR please.
