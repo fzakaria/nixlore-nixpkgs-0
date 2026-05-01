@@ -1,35 +1,31 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rcu: set correct `meta.license` for source tarball
-Date: Fri, 01 May 2026 16:40:17 +0000
-Message-ID: <515536.patch.a4c95800a7b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] doc: clarify effect of `meta.hydraPlatforms` on reverse dependencies
+Date: Fri, 01 May 2026 16:40:18 +0000
+Message-ID: <515536.patch.009aa0c9169f@nixpkgs.nixlore.dev>
 In-Reply-To: <515536@nixpkgs.nixlore.dev>
 References: <515536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515536/commits/a4c95800a7b3da5c3b0c6ad933bd71ff4438dc83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515536/commits/009aa0c9169f1576d2a684fdd4ebbdba856eb3a7
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`requireFile` now sets `meta.license` to `lib.licenses.unfree` by
-default.
 ---
- pkgs/by-name/rc/rcu/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ doc/stdenv/meta.chapter.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
-index 701f9c6c7129..389126e2ce29 100644
---- a/pkgs/by-name/rc/rcu/package.nix
-+++ b/pkgs/by-name/rc/rcu/package.nix
-@@ -34,6 +34,10 @@ python3Packages.buildPythonApplication rec {
-         name = "rcu-${version}-source.tar.gz";
-         hash = "sha256-9YhhsLqAcevjJmENWVWfA1ursPz3mgFz8mzLLSNlXVM=";
-         url = "https://www.davisr.me/projects/rcu/";
-+        meta = {
-+          # `requireFile` sets `lib.licenses.unfree` by default
-+          inherit (meta) license;
-+        };
-       };
-     in
-     runCommand "${src-tarball.name}-unpacked" { } ''
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index a88683ed37b7..a510dd1489ce 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -151,6 +151,8 @@ The list of Nix platform types for which the [Hydra](https://github.com/nixos/hy
+ }
+ ```
+ 
++Note that this does not affect whether reverse dependencies of the package are built on Hydra.
++
+ ### `broken` {#var-meta-broken}
+ 
+ If set to `true`, the package is marked as "broken", meaning that it won’t show up in [search.nixos.org](https://search.nixos.org/packages), and cannot be built or installed unless [explicitly allowed](#sec-allow-broken).
