@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unrar: 7.2.5 -> 7.2.6
-Date: Fri, 01 May 2026 00:58:48 +0000
-Message-ID: <514918.merged.1777597128@nixpkgs.nixlore.dev>
-In-Reply-To: <514918@nixpkgs.nixlore.dev>
-References: <514918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autokey: fix package metadata and enable tests
+Date: Fri, 01 May 2026 01:29:20 +0000
+Message-ID: <514936.c4357284400@nixpkgs.nixlore.dev>
+In-Reply-To: <514936@nixpkgs.nixlore.dev>
+References: <514936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514918
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514936#issuecomment-4357284400
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a23094b93bbc027656042540b5cd6ee9d3910292.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6834
