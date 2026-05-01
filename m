@@ -1,15 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "shokerplz" <shokerplz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_globalprotect-openconnect_1.4.9_=E2=86=92_2?= =?utf-8?q?.5.1?=
-Date: Thu, 30 Apr 2026 23:47:56 +0000
-Message-ID: <505440.reopened.1777592876@nixpkgs.nixlore.dev>
-In-Reply-To: <505440@nixpkgs.nixlore.dev>
-References: <505440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cloudflare-ddns: package new options and update assertions
+Date: Fri, 01 May 2026 06:42:02 +0000
+Message-ID: <505505.c4358190965@nixpkgs.nixlore.dev>
+In-Reply-To: <505505@nixpkgs.nixlore.dev>
+References: <505505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505440
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505505#issuecomment-4358190965
+X-GitHub-Login: shokerplz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Looks great. To be honest the format doesn’t really matter since it will be up to user to make a template via sops-nix or whatever. The most important thing is that we can pass it as file.
+
+I will try to bring attention to this PR in matrix chat  later this week, so hopefully it will be approved in the near future
