@@ -1,41 +1,15 @@
-From: "Edgar Pireyn" <edgar@pireyn.be>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-web: nodejs_20 EOL -> nodejs_22
-Date: Fri, 01 May 2026 08:05:54 +0000
-Message-ID: <515337.patch.fca9336d6dbf@nixpkgs.nixlore.dev>
-In-Reply-To: <515337@nixpkgs.nixlore.dev>
-References: <515337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] shogihome: 1.27.0 -> 1.27.1
+Date: Fri, 01 May 2026 08:06:00 +0000
+Message-ID: <515324.merged.1777622760@nixpkgs.nixlore.dev>
+In-Reply-To: <515324@nixpkgs.nixlore.dev>
+References: <515324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515337/commits/fca9336d6dbfd0bd8df1f67398c5c6754a9bc444
-X-GitHub-Login: epireyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515324
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #515284 for reference.
----
- pkgs/by-name/je/jellyfin-web/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/je/jellyfin-web/package.nix b/pkgs/by-name/je/jellyfin-web/package.nix
-index 5e764d395ddd..64a18cea81eb 100644
---- a/pkgs/by-name/je/jellyfin-web/package.nix
-+++ b/pkgs/by-name/je/jellyfin-web/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   buildNpmPackage,
--  nodejs_20,
-+  nodejs_22,
-   nix-update-script,
-   pkg-config,
-   xcbuild,
-@@ -24,7 +24,7 @@ buildNpmPackage (finalAttrs: {
-       hash = "sha256-Nrh4BNlhJyzj9cXQ6Yr7349r5H+4r9W3aldcg9+J6dU=";
-     };
- 
--  nodejs = nodejs_20; # does not build with 22
-+  nodejs = nodejs_22;
- 
-   postPatch = ''
-     substituteInPlace webpack.common.js \
+Merged into release-25.11 as 17f47191dcffb68054c5260f905c360ade03b9f1.
