@@ -1,61 +1,26 @@
-From: "Alyaman Massarani" <alyaman.maasarani@gmail.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex-auth: init at 0.2.8
-Date: Fri, 01 May 2026 14:45:11 +0000
-Message-ID: <515497.patch.6257084dd1f5@nixpkgs.nixlore.dev>
-In-Reply-To: <515497@nixpkgs.nixlore.dev>
-References: <515497@nixpkgs.nixlore.dev>
+Subject: Re: Drop `resholve` to unblock Python 2.7 removal
+Date: Fri, 01 May 2026 14:47:31 +0000
+Message-ID: <515180.c4359853106@nixpkgs.nixlore.dev>
+In-Reply-To: <515180@nixpkgs.nixlore.dev>
+References: <515180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515497/commits/6257084dd1f55d25c3d8cbbd5fe704d99a767441
-X-GitHub-Login: AlyamanMas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515180#issuecomment-4359853106
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codex-auth/package.nix | 36 ++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/co/codex-auth/package.nix
 
-diff --git a/pkgs/by-name/co/codex-auth/package.nix b/pkgs/by-name/co/codex-auth/package.nix
-new file mode 100644
-index 000000000000..5f89c0a78519
---- /dev/null
-+++ b/pkgs/by-name/co/codex-auth/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  zigStdenv,
-+  fetchFromGitHub,
-+  zig_0_15,
-+}:
-+
-+zigStdenv.mkDerivation rec {
-+  __structuredAttrs = true;
-+  pname = "codex-auth";
-+  version = "0.2.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "Loongphy";
-+    repo = "codex-auth";
-+    rev = "v${version}";
-+    hash = "sha256-J1aq5ieWkHqze4HF/7Lw+VIa+FxO7vmsXaDJc7VH+Wk=";
-+  };
-+
-+  nativeBuildInputs = [
-+    zig_0_15.hook
-+  ];
-+
-+  strictDeps = true;
-+
-+  meta = {
-+    description = "A CLI tool to switch and manage OpenAI Codex accounts";
-+    homepage = "https://github.com/Loongphy/codex-auth";
-+    changelog = "https://github.com/Loongphy/codex-auth/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+
-+    maintainers = [ lib.maintainers.alyamanmas ];
-+    mainProgram = "codex-auth";
-+    platforms = lib.platforms.unix ++ lib.platforms.windows;
-+  };
-+}
+> This can also be achieved by the PR author of the version update running resholve manually, which would allow all of the Python 2 stuff to be moved to the resolve repo.
+
+It doesn't, really, because it ignores the part where I said makeWrapper is useless for shell libraries. These can't be wrapped; they have to be ~patched (or leave consumers to discover and specify the library's dependencies by trial/error). This tends to be prohibitively tedious whether done with a patch file or substitute*, and uncontrolled overmatching with substitute* is a great footgun.
+
+---
+
+> Just curious, if resholve could be rewritten into something maintainable using this as a library -- https://github.com/drewwalton19216801/rush-sh
+
+Anyone's welcome to reimplement resholve on any parser they imagine is capable of parsing enough wild shell/bash not to be a waste of their time. 
+
+This looks like a vibecoded POSIX-facing shell with a specific kind of "Comprehensive" test suite. I'd be astonished if it's fit for purpose.
