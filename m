@@ -1,65 +1,29 @@
-From: =?utf-8?q?=E5=B1=B1=E4=B8=8B?= <git@yamashit.ax>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unclack: init at 1.3.0
-Date: Fri, 01 May 2026 23:25:48 +0000
-Message-ID: <515659.patch.259b368cb613@nixpkgs.nixlore.dev>
-In-Reply-To: <515659@nixpkgs.nixlore.dev>
-References: <515659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] motrix-next: 3.8.3 -> 3.8.5
+Date: Fri, 01 May 2026 23:26:12 +0000
+Message-ID: <515595.c4362126486@nixpkgs.nixlore.dev>
+In-Reply-To: <515595@nixpkgs.nixlore.dev>
+References: <515595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515659/commits/259b368cb613ca68afb32286cb7e7606ead09e99
-X-GitHub-Login: yamashitax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515595#issuecomment-4362126486
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unclack/package.nix | 40 +++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/un/unclack/package.nix
+@ccicnce113424 wants to merge this PR.
 
-diff --git a/pkgs/by-name/un/unclack/package.nix b/pkgs/by-name/un/unclack/package.nix
-new file mode 100644
-index 000000000000..539812a63e24
---- /dev/null
-+++ b/pkgs/by-name/un/unclack/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  stdenv,
-+  lib,
-+  undmg,
-+  fetchurl,
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "Unclack";
-+  version = "1.3.0";
-+
-+  src = fetchurl {
-+    name = "Unclack.dmg";
-+    url = "https://unclack.app/app/${version}/Unclack.dmg";
-+    hash = "sha256-aNmpbNO31thcty4rQUzQl7KHzDbSdcjJB49zdmx4Kjs=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ undmg ];
-+
-+  sourceRoot = ".";
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/Applications
-+    cp -R Unclack.app $out/Applications
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Unclack is the small but mighty Mac utility that mutes your microphone while you type.";
-+    homepage = "https://unclack.app";
-+    license = lib.licenses.unfree;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    mainProgram = "Unclack.app";
-+    maintainers = with lib.maintainers; [ yamashitax ];
-+    platforms = lib.platforms.darwin;
-+  };
-+}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ccicnce113424 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ccicnce113424 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
