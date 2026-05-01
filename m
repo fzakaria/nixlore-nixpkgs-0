@@ -1,40 +1,52 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] wlvncc: 0-unstable-2025-07-07 -> 0-unstable-2026-04-29
+Subject: [PATCH 0/1] send: use nodejs_22
 Date: Fri, 01 May 2026 20:33:23 +0000
-Message-ID: <515606.patch.1bbd587ee37d@nixpkgs.nixlore.dev>
-In-Reply-To: <515606@nixpkgs.nixlore.dev>
-References: <515606@nixpkgs.nixlore.dev>
+Message-ID: <515607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515606/commits/1bbd587ee37deb7069f862053e6d146df655b884
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515607
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/any1/wlvncc/compare/bc6063aeacd4fbe9ac8f58f4ba3c5388b3e1f1f2...cc0abf87c37920540f2439a556e6a480c28f8f46
----
- pkgs/by-name/wl/wlvncc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+nodejs_20 is EOL
 
-diff --git a/pkgs/by-name/wl/wlvncc/package.nix b/pkgs/by-name/wl/wlvncc/package.nix
-index 33209a300ed9..b2abde634167 100644
---- a/pkgs/by-name/wl/wlvncc/package.nix
-+++ b/pkgs/by-name/wl/wlvncc/package.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation {
-   pname = "wlvncc";
--  version = "0-unstable-2025-07-07";
-+  version = "0-unstable-2026-04-29";
- 
-   src = fetchFromGitHub {
-     owner = "any1";
-     repo = "wlvncc";
--    rev = "bc6063aeacd4fbe9ac8f58f4ba3c5388b3e1f1f2";
--    hash = "sha256-Udu/CtrNBqnlgZCK2cS8VWNTfHJGXdijTnNIWnAW2Nw=";
-+    rev = "cc0abf87c37920540f2439a556e6a480c28f8f46";
-+    hash = "sha256-VPZJd4/yerWZeLl+NVH1EDtSokeS/XMS6lQUXOn9a7Q=";
-   };
- 
-   nativeBuildInputs = [
+#515284
+
+`dannycoates-express-ws-drop-esm-loader.patch` is to replace the outdated `esm` runtime loader in `@dannycoates/express-ws` so it works with nodejs_22.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515607
+base-commit: 0ce6ccb30fce33e82295f7462d3894f791230dfd
