@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-redis-exporter: 1.82.0 -> 1.83.0
-Date: Fri, 01 May 2026 14:46:46 +0000
-Message-ID: <515140.merged.1777646806@nixpkgs.nixlore.dev>
-In-Reply-To: <515140@nixpkgs.nixlore.dev>
-References: <515140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: Make a library
+Date: Fri, 01 May 2026 15:10:54 +0000
+Message-ID: <515095.c4359966617@nixpkgs.nixlore.dev>
+In-Reply-To: <515095@nixpkgs.nixlore.dev>
+References: <515095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515140
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515095#issuecomment-4359966617
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 946fc46e4f9c064bc97352d5d2f308b50cb3cc19.
+@spiage: thank you for clarifying. Nono, everything is fine, don't worry.
+
+@pkpbynum: I added an example for an IDE-able test package here: https://github.com/applicative-systems/nixos-test-driver-manual/blob/extra-package/examples/python-package/default.nix is that along the lines of what you wanted to have or are we imagining completely different things?
