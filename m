@@ -1,46 +1,48 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libkrun: 1.17.4 -> 1.18.0, krunvm: 0.2.4 -> 0.2.6
-Date: Fri, 01 May 2026 19:59:45 +0000
-Message-ID: <515591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libkrun: 1.17.4 -> 1.18.0
+Date: Fri, 01 May 2026 19:59:46 +0000
+Message-ID: <515591.patch.8f148362b72a@nixpkgs.nixlore.dev>
+In-Reply-To: <515591@nixpkgs.nixlore.dev>
+References: <515591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515591/commits/8f148362b72a602b2f2bcf14ec9d1eb510044f56
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/containers/libkrun/compare/v1.17.4...v1.18.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515591
-base-commit: 0ce6ccb30fce33e82295f7462d3894f791230dfd
+ pkgs/by-name/li/libkrun/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libkrun/package.nix b/pkgs/by-name/li/libkrun/package.nix
+index aecdc47cb31f..f0858bba7c31 100644
+--- a/pkgs/by-name/li/libkrun/package.nix
++++ b/pkgs/by-name/li/libkrun/package.nix
+@@ -34,13 +34,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libkrun" + lib.optionalString (variant != null) "-${variant}";
+-  version = "1.17.4";
++  version = "1.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "libkrun";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Th4vCg3xHb6lbo26IDZES7tLOUAJTebQK2+h3xSYX7U=";
++    hash = "sha256-R7q52ZwiL9JsGofLPhXVTk/eH6bEob3DoZe21PHSBrU=";
+   };
+ 
+   outputs = [
+@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+-    hash = "sha256-0xpAyNe1jF1OMtc7FXMsejqIv0xKc1ktEvm3rj/mVFU=";
++    hash = "sha256-3IAEWF+XGeKnb61SUpuVHMPiX6q0FgQFN4/eOBCH80c=";
+   };
+ 
+   # Make sure libkrunfw can be found by dlopen()
