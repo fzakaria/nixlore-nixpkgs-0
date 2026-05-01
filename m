@@ -1,26 +1,26 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Loop with Unreachable Exit Condition ('Infinite Loop') in Wireshark
-Date: Fri, 01 May 2026 12:27:09 +0000
-Message-ID: <515409@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 12:27:11 +0000
+Message-ID: <515410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515410
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-6522](https://nvd.nist.gov/vuln/detail/CVE-2026-6522)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1301)
+- [CVE-2026-7375](https://nvd.nist.gov/vuln/detail/CVE-2026-7375)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1302)
 
 ## Description
 
-RPKI-Router protocol dissector infinite loop in Wireshark 4.6.0 to 4.6.4 and 4.4.0 to 4.4.14 allows denial of service
+UDS protocol dissector infinite loop in Wireshark 4.6.0 to 4.6.4 and 4.4.0 to 4.4.14 allows denial of service
 
 ## References
 
-- https://www.wireshark.org/security/wnpa-sec-2026-42.html
-- https://gitlab.com/wireshark/wireshark/-/work_items/21186 (`exploit`)
+- https://www.wireshark.org/security/wnpa-sec-2026-50.html
+- https://gitlab.com/wireshark/wireshark/-/work_items/21225
 
 **5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
 - CVSS version: 3.1
@@ -40,4 +40,4 @@ Affected packages
 - `wireshark-cli` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/515409
+GitHub: https://github.com/NixOS/nixpkgs/issues/515410
