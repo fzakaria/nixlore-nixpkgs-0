@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uptime-kuma: 2.2.1 -> 2.3.0
-Date: Fri, 01 May 2026 06:30:02 +0000
-Message-ID: <515315.patch.69fc2bd4f811@nixpkgs.nixlore.dev>
-In-Reply-To: <515315@nixpkgs.nixlore.dev>
-References: <515315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tshark: fix hash
+Date: Fri, 01 May 2026 06:32:59 +0000
+Message-ID: <515269.c4358164872@nixpkgs.nixlore.dev>
+In-Reply-To: <515269@nixpkgs.nixlore.dev>
+References: <515269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515315/commits/69fc2bd4f8116c30f71bd36056284854ac880cea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515269#issuecomment-4358164872
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/up/uptime-kuma/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff obtained:
 
-diff --git a/pkgs/by-name/up/uptime-kuma/package.nix b/pkgs/by-name/up/uptime-kuma/package.nix
-index 6b31a0f17ff0..8d3f30f7dc24 100644
---- a/pkgs/by-name/up/uptime-kuma/package.nix
-+++ b/pkgs/by-name/up/uptime-kuma/package.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "uptime-kuma";
--  version = "2.2.1";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "louislam";
-     repo = "uptime-kuma";
-     tag = finalAttrs.version;
--    hash = "sha256-pofxivhITkYezxjZkCY5jgOkoyEnmbzTrGZRKF5jAqQ=";
-+    hash = "sha256-L/+vadToq9CXz6SZnucIMg4Lf43aZ3OKLVhuFblY7zY=";
-   };
- 
--  npmDepsHash = "sha256-jg8NUnQlH/7Pw2at4beTbzA+WbGu21aWAHQ4cLJGXNc=";
-+  npmDepsHash = "sha256-kD+nOU+FVdnlVphVJ3FGUjuHf1f5UbSbpq7Cjc1muh4=";
- 
-   patches = [
-     # Fixes the permissions of the database being not set correctly
+```diff
+diff -ur /nix/store/fq34vnclakpnc7jf83pzzj8i59hjs556-source/tools/make-version.py /nix/store/qh08p96kavcxxw8spdqva0ip7svahc5x-source/tools/make-version.py
+--- /nix/store/fq34vnclakpnc7jf83pzzj8i59hjs556-source/tools/make-version.py    1970-01-01 03:00:01.000000000 +0300
++++ /nix/store/qh08p96kavcxxw8spdqva0ip7svahc5x-source/tools/make-version.py    1970-01-01 03:00:01.000000000 +0300
+@@ -49,7 +49,7 @@
+ # git archive did not replace the $Format string, which
+ # means that this not a git archive.
+ GIT_EXPORT_SUBST_H = 'b40c46f8386770910317bea2e9187b835502d1b4'
+-GIT_EXPORT_SUBST_D = 'tag: v4.6.5, refs/merge-requests/24673/head, refs/keep-around/b40c46f8386770910317bea2e9187b835502d1b4, release-4.6, refs/environments/windows-package/deployments/3450, refs/environments/windows-package/deployments/3449, refs/environments/macos-package/deployments/3451'
++GIT_EXPORT_SUBST_D = 'tag: v4.6.5, refs/merge-requests/24673/head, refs/keep-around/b40c46f8386770910317bea2e9187b835502d1b4, refs/environments/windows-package/deployments/3450, refs/environments/windows-package/deployments/3449, refs/environments/macos-package/deployments/3451'
+ IS_GIT_ARCHIVE = not GIT_EXPORT_SUBST_H.startswith('$Format')
+```
