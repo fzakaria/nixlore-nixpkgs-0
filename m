@@ -1,53 +1,41 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Nixos test driver: Use ty and ruff instead of mypy and pyflakes on test scripts
-Date: Fri, 01 May 2026 13:59:11 +0000
-Message-ID: <509615.rc3173449354@nixpkgs.nixlore.dev>
-In-Reply-To: <509615.patch.18eae4ef102c@nixpkgs.nixlore.dev>
-References: <509615@nixpkgs.nixlore.dev> <509615.patch.18eae4ef102c@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 14:07:42 +0000
+Message-ID: <509615.rc3173479271@nixpkgs.nixlore.dev>
+In-Reply-To: <509615.patch.3e075f434ab4@nixpkgs.nixlore.dev>
+References: <509615@nixpkgs.nixlore.dev> <509615.patch.3e075f434ab4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#discussion_r3173449354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#discussion_r3173479271
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/scion/freestanding-deployment/default.nix b/nixos/tests/scion/freestanding-deployment/default.nix
-> @@ -141,27 +141,33 @@ in
+> diff --git a/nixos/lib/test-script-prepend.py b/nixos/lib/test-script-prepend.py
+> @@ -28,34 +38,86 @@ def __call__(
 > [...]
-> -      machines = [scion01, scion02, scion03, scion04, scion05]
-> +      machines: list[QemuMachine] = [scion01, scion02, scion03, scion04, scion05]
-> +      vms = [
-> +          m for m in machines
-> +          if isinstance(m, QemuMachine)
-> +      ]
-> +      if len(vms) != len(machines):
-> +          raise Exception("One or more machines were not of type VM")
+> -log: AbstractLogger
+> -create_machine: CreateMachineProtocol
+> -run_tests: Callable[[], None]
+> -join_all: Callable[[], None]
+> -serial_stdout_off: Callable[[], None]
+> -serial_stdout_on: Callable[[], None]
+> -polling_condition: PollingConditionProtocol
+> -debug: DebugAbstract
 
-With
+Sorry, missed it before, but `debug` is still needed, otherwise I get
 
-```diff
-diff --git a/nixos/tests/scion/freestanding-deployment/default.nix b/nixos/tests/scion/freestanding-deployment/default.nix
-index 3019812e8485..96345b993044 100644
---- a/nixos/tests/scion/freestanding-deployment/default.nix
-+++ b/nixos/tests/scion/freestanding-deployment/default.nix
-@@ -141,13 +141,7 @@ in
-     # python
-     ''
-       # List of AS instances
--      machines: list[QemuMachine] = [scion01, scion02, scion03, scion04, scion05]
--      vms = [
--          m for m in machines
--          if isinstance(m, QemuMachine)
--      ]
--      if len(vms) != len(machines):
--          raise Exception("One or more machines were not of type VM")
-+      vms = [scion01, scion02, scion03, scion04, scion05]
- 
-       # Functions to avoid many for loops
-       def start(allow_reboot=False):
+```
+error[unresolved-reference]: Name `debug` used when not defined0m 1/1 files 
+   --> testScriptWithTypes:117:1
+    |
+117 | debug.breakpoint()
+    | ^^^^^
+    |
+
+Found 1 diagnostic
+error: builder for '/nix/store/bkhwaci80p8sfz3sp38gjxw4z5zx5jas-nixos-test-driver-misc.drv' failed with exit code 1
 ```
 
-The driver still builds for me.
-
-I'd prefer a removal of this diff. Otherwise I'd be curious in the motivation for that.
+when enabling the debug hook on a test.
