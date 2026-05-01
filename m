@@ -1,31 +1,17 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "arikgrahl" <arikgrahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipewire: enable separateDebugInfo
-Date: Fri, 01 May 2026 07:49:03 +0000
-Message-ID: <515330.patch.699047a0f079@nixpkgs.nixlore.dev>
-In-Reply-To: <515330@nixpkgs.nixlore.dev>
-References: <515330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scip-go: 0.2.1 -> 0.2.4
+Date: Fri, 01 May 2026 07:52:08 +0000
+Message-ID: <515238.r4210475212@nixpkgs.nixlore.dev>
+In-Reply-To: <515238@nixpkgs.nixlore.dev>
+References: <515238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515330/commits/699047a0f079f1308e59714a9759f46d9972b62e
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515238#pullrequestreview-4210475212
+X-GitHub-Login: arikgrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A while back, I was getting pipewire and wireplumber crashes. Adds seperateDebugInfo so that debug symbols are made available to nixseperatedebuginfod2.
----
- pkgs/by-name/pi/pipewire/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/pi/pipewire/package.nix b/pkgs/by-name/pi/pipewire/package.nix
-index 0bfd934ecb21..b2f5003a9010 100644
---- a/pkgs/by-name/pi/pipewire/package.nix
-+++ b/pkgs/by-name/pi/pipewire/package.nix
-@@ -117,6 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-+  separateDebugInfo = true;
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [
+Reviewed-by: arikgrahl <arikgrahl@users.noreply.github.com>
