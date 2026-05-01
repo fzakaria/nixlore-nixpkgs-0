@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/56] ghalint: 1.5.5 -> 1.5.6
-Date: Fri, 01 May 2026 21:36:04 +0000
-Message-ID: <515623.patch.d02aad166f39@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/56] python3Packages.modelsearch: 1.3 -> 1.3.1
+Date: Fri, 01 May 2026 21:36:05 +0000
+Message-ID: <515623.patch.9c80ad399b13@nixpkgs.nixlore.dev>
 In-Reply-To: <515623@nixpkgs.nixlore.dev>
 References: <515623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/d02aad166f39139b218960877eab900b2d055d10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/9c80ad399b13ecf4e9f9dbee6b96c90924f13cd3
 X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gh/ghalint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/modelsearch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gh/ghalint/package.nix b/pkgs/by-name/gh/ghalint/package.nix
-index a6a755fe68bd..82bbefe9a324 100644
---- a/pkgs/by-name/gh/ghalint/package.nix
-+++ b/pkgs/by-name/gh/ghalint/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/development/python-modules/modelsearch/default.nix b/pkgs/development/python-modules/modelsearch/default.nix
+index 9a084e475d65..8caa4a4f6007 100644
+--- a/pkgs/development/python-modules/modelsearch/default.nix
++++ b/pkgs/development/python-modules/modelsearch/default.nix
+@@ -21,14 +21,14 @@
  
- buildGoModule (finalAttrs: {
-   pname = "ghalint";
--  version = "1.5.5";
-+  version = "1.5.6";
+ buildPythonPackage (finalAttrs: {
+   pname = "modelsearch";
+-  version = "1.3";
++  version = "1.3.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "suzuki-shunsuke";
-     repo = "ghalint";
+     owner = "wagtail";
+     repo = "django-modelsearch";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-xAXcvvSwcJjdG2BCItBLdsu6vZiID5FmRYYF9PZe1QE=";
-+    hash = "sha256-u85vX9lg5JKUvRjFloE4KZUm/qs8RmjoY/hybtJk/kc=";
+-    hash = "sha256-eQ0ZWUR9xXm0RkBpZ3Z+ruxlWvJdWed2sX6XkZIAZBk=";
++    hash = "sha256-UH1t/CXJ7OX250SoUZYKMIAHuCxYxOT6l79RXI/oMLs=";
    };
  
--  vendorHash = "sha256-XIalA/usvyvzrvGU7Ygf1DWSlTm1YYaN+X0Xm+YiiTI=";
-+  vendorHash = "sha256-n++Rq79KHyRVhIXIdN9IOADTGEG73Wl2SUq/YEo++WM=";
- 
-   subPackages = [ "cmd/ghalint" ];
- 
+   build-system = [
