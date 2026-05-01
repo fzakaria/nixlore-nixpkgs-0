@@ -1,15 +1,18 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ottnorml" <ottnorml@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.buildMix: compile non-deterministic deps in $out/src
-Date: Fri, 01 May 2026 13:03:59 +0000
-Message-ID: <506184.c4359393043@nixpkgs.nixlore.dev>
-In-Reply-To: <506184@nixpkgs.nixlore.dev>
-References: <506184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep: 1.152.0 -> 1.161.0
+Date: Fri, 01 May 2026 13:44:32 +0000
+Message-ID: <506451.c4359568380@nixpkgs.nixlore.dev>
+In-Reply-To: <506451@nixpkgs.nixlore.dev>
+References: <506451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506184#issuecomment-4359393043
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506451#issuecomment-4359568380
+X-GitHub-Login: ottnorml
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is it necessary to change the global default for this? Can't surface, or other packages, disable deterministic individually?
+Just wanted to note that Semgrep 1.161.0 was released last week:
+https://github.com/semgrep/semgrep/releases/tag/v1.161.0
+
+Not sure whether it’s worth updating this PR again, but since it was already bumped once for a newer release, maybe bumping it to 1.161.0 would make sense.
