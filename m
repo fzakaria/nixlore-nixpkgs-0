@@ -1,23 +1,17 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dirsearch: fix changelog url
-Date: Fri, 01 May 2026 11:53:05 +0000
-Message-ID: <515003.rc3173066383@nixpkgs.nixlore.dev>
-In-Reply-To: <515003.rc3172271215@nixpkgs.nixlore.dev>
-References: <515003@nixpkgs.nixlore.dev> <515003.rc3172271215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-attachments: 11.0.1 -> 11.1.0
+Date: Fri, 01 May 2026 12:03:32 +0000
+Message-ID: <515042.r4211051895@nixpkgs.nixlore.dev>
+In-Reply-To: <515042@nixpkgs.nixlore.dev>
+References: <515042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515003#discussion_r3173066383
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515042#pullrequestreview-4211051895
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dirsearch/default.nix b/pkgs/development/python-modules/dirsearch/default.nix
-> @@ -40,7 +40,7 @@ buildPythonPackage rec {
->    src = fetchFromGitHub {
->      owner = "maurosoria";
->      repo = "dirsearch";
-> -    rev = "v${version}";
-> +    tag = "v${version}";
+Approved.
 
-should i add + refactor to the commit message?
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>
