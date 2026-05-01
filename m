@@ -1,46 +1,45 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.11] KDE security backports
-Date: Fri, 01 May 2026 05:24:27 +0000
-Message-ID: <515303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kdePackages.kcoreaddons: cherry-pick security fix
+Date: Fri, 01 May 2026 05:24:28 +0000
+Message-ID: <515303.patch.6bac6293c0ec@nixpkgs.nixlore.dev>
+In-Reply-To: <515303@nixpkgs.nixlore.dev>
+References: <515303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515303/commits/6bac6293c0ec381ff7e1aa7ebc9fefb709850fb2
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes #514682
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515303
-base-commit: d3a3ec14c61339040354d271291a2c485fc028e2
+ pkgs/kde/frameworks/kcoreaddons/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/kde/frameworks/kcoreaddons/default.nix b/pkgs/kde/frameworks/kcoreaddons/default.nix
+index adeec792b9dd..67d4929fad1e 100644
+--- a/pkgs/kde/frameworks/kcoreaddons/default.nix
++++ b/pkgs/kde/frameworks/kcoreaddons/default.nix
+@@ -1,5 +1,6 @@
+ {
+   mkKdeDerivation,
++  fetchpatch,
+   qttools,
+   shared-mime-info,
+   qtdeclarative,
+@@ -7,6 +8,14 @@
+ mkKdeDerivation {
+   pname = "kcoreaddons";
+ 
++  patches = [
++    # https://kde.org/info/security/advisory-20260427-1.txt
++    (fetchpatch {
++      url = "https://invent.kde.org/frameworks/kcoreaddons/-/commit/6153c9ae025fa570174bb4a143df38fa2f46606b.diff";
++      hash = "sha256-eFHEW7wEuOXClCAoBeo3lpmNcDg1YMwhBcr24pE6Urk=";
++    })
++  ];
++
+   hasPythonBindings = true;
+ 
+   extraNativeBuildInputs = [
