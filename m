@@ -1,15 +1,29 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .gitattributes: update lock file attributes
-Date: Fri, 01 May 2026 11:22:34 +0000
-Message-ID: <515379.c4359057571@nixpkgs.nixlore.dev>
-In-Reply-To: <515379@nixpkgs.nixlore.dev>
-References: <515379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 2.2.1 -> 2.3.0
+Date: Fri, 01 May 2026 11:23:20 +0000
+Message-ID: <515315.c4359059844@nixpkgs.nixlore.dev>
+In-Reply-To: <515315@nixpkgs.nixlore.dev>
+References: <515315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515379#issuecomment-4359057571
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515315#issuecomment-4359059844
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdaniels5757 There doesn't appear any particular code owner for `.gitattributes`, but I figured you might be able to review if you find the time this since you are active in the `.github` directory and `linguist-generated` is a GitHub feature.
+@felixsinger wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixsinger is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
