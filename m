@@ -1,49 +1,43 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tandoor-recipes: use nodejs_22 for frontend
-Date: Fri, 01 May 2026 09:59:34 +0000
-Message-ID: <515361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tandoor-recipes: use nodejs_22 for frontend
+Date: Fri, 01 May 2026 09:59:35 +0000
+Message-ID: <515361.patch.4f586a19d1f6@nixpkgs.nixlore.dev>
+In-Reply-To: <515361@nixpkgs.nixlore.dev>
+References: <515361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515361/commits/4f586a19d1f6eb2e1e82df384c0138a10cfab293
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: #515284
-Upstream uses Node.js 22 in CI. https://github.com/TandoorRecipes/recipes/blob/2.6.9/.github/workflows/ci.yml#L13
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Upstream uses Node.js 22 in CI.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515361
-base-commit: fda73327de67aff7b78a082ad5b05c45a805c37d
+ pkgs/by-name/ta/tandoor-recipes/frontend.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tandoor-recipes/frontend.nix b/pkgs/by-name/ta/tandoor-recipes/frontend.nix
+index 7b529ec5be6f..a01c4189e8fb 100644
+--- a/pkgs/by-name/ta/tandoor-recipes/frontend.nix
++++ b/pkgs/by-name/ta/tandoor-recipes/frontend.nix
+@@ -3,7 +3,7 @@
+   fetchYarnDeps,
+   fixup-yarn-lock,
+   callPackage,
+-  nodejs_20,
++  nodejs_22,
+   yarn,
+ }:
+ let
+@@ -22,8 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     fixup-yarn-lock
+-    nodejs_20
+-    (yarn.override { nodejs = nodejs_20; })
++    nodejs_22
++    (yarn.override { nodejs = nodejs_22; })
+   ];
+ 
+   configurePhase = ''
