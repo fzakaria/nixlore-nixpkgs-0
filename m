@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meshcentral: 1.1.57 -> 1.1.59
-Date: Fri, 01 May 2026 13:19:57 +0000
-Message-ID: <513384.merged.1777641597@nixpkgs.nixlore.dev>
-In-Reply-To: <513384@nixpkgs.nixlore.dev>
-References: <513384@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mlt:_gate_frei0r/LADSPA_env_vars_to_Linux,_use_?= =?utf-8?q?--replace-fail_in_post=E2=80=A6?=
+Date: Fri, 01 May 2026 14:17:15 +0000
+Message-ID: <513428.c4359713570@nixpkgs.nixlore.dev>
+In-Reply-To: <513428@nixpkgs.nixlore.dev>
+References: <513428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513384
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513428#issuecomment-4359713570
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97ff081941f8b565c2c4ee09ec6897816c07468e.
+calling `wrapProgram` twice is not optimal. Consider gating `enableJackrack` on `isLinux`
