@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffstat: 1.68 -> 1.69
-Date: Fri, 01 May 2026 05:51:04 +0000
-Message-ID: <511025.merged.1777614664@nixpkgs.nixlore.dev>
-In-Reply-To: <511025@nixpkgs.nixlore.dev>
-References: <511025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/haskell/eval-pkg-sets.sh: add script for checking eval
+Date: Fri, 01 May 2026 07:43:02 +0000
+Message-ID: <510902.r4210454678@nixpkgs.nixlore.dev>
+In-Reply-To: <510902@nixpkgs.nixlore.dev>
+References: <510902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511025
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510902#pullrequestreview-4210454678
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7394fde3235fe42ce1e7195a12dc10d447649bba.
+Approved.
+
+I only skimmed the script, did not test it. Can't hurt to add it.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
