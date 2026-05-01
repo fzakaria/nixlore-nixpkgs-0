@@ -1,40 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/56] codeql: 2.25.2 -> 2.25.3
-Date: Fri, 01 May 2026 21:36:13 +0000
-Message-ID: <515623.patch.897fc5a8e8b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/56] libretro.puae: 0-unstable-2026-04-19 -> 0-unstable-2026-05-01
+Date: Fri, 01 May 2026 21:36:14 +0000
+Message-ID: <515623.patch.3cde5e359c7c@nixpkgs.nixlore.dev>
 In-Reply-To: <515623@nixpkgs.nixlore.dev>
 References: <515623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/897fc5a8e8b40fa8d9dcfb39a5c2ea1215a164c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/3cde5e359c7c8a486b454bd4279fa6314486884a
 X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/codeql/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/emulators/libretro/cores/puae.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/codeql/package.nix b/pkgs/by-name/co/codeql/package.nix
-index b54ea14506f3..0b2f0c27a9ac 100644
---- a/pkgs/by-name/co/codeql/package.nix
-+++ b/pkgs/by-name/co/codeql/package.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/applications/emulators/libretro/cores/puae.nix b/pkgs/applications/emulators/libretro/cores/puae.nix
+index f71a0989c3ac..a896f0aa58fe 100644
+--- a/pkgs/applications/emulators/libretro/cores/puae.nix
++++ b/pkgs/applications/emulators/libretro/cores/puae.nix
+@@ -5,13 +5,13 @@
+ }:
+ mkLibretroCore {
+   core = "puae";
+-  version = "0-unstable-2026-04-19";
++  version = "0-unstable-2026-05-01";
  
- stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.25.2";
-+  version = "2.25.3";
- 
-   dontConfigure = true;
-   dontBuild = true;
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    hash = "sha256-ENPcgyZpvxMK/FXAMQmNLRFH9o6K82EOEpzzJR+YO5s=";
-+    hash = "sha256-dOoGJk3YT35XlykbXcpkURXP7HUNorJPUdPF0K9v92U=";
+   src = fetchFromGitHub {
+     owner = "libretro";
+     repo = "libretro-uae";
+-    rev = "bd2ef50e22f5ded91cae347e98352f5bd2e7e6c2";
+-    hash = "sha256-/C483el8uS2ZhmRpsIXMa0kILxyMyLBqkkySJ78rj+A=";
++    rev = "20e019d4405e33472a3c20824c53bcd79f474a1b";
++    hash = "sha256-4yQtwE7Ghm2/43u2Xcht4WctTNkQjAhMTZtXj4EoJTA=";
    };
  
-   nativeBuildInputs = [
+   makefile = "Makefile";
