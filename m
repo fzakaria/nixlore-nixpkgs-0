@@ -1,51 +1,24 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] k3s: update all packages
-Date: Fri, 01 May 2026 14:19:55 +0000
-Message-ID: <515339.r4211508565@nixpkgs.nixlore.dev>
-In-Reply-To: <515339@nixpkgs.nixlore.dev>
-References: <515339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] matrix-synapse: 1.151.0 -> 1.152.0
+Date: Fri, 01 May 2026 14:20:13 +0000
+Message-ID: <515491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515339#pullrequestreview-4211508565
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515491
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #514546.
 
-LGTM
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-## `nixpkgs-review` result
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 515339`
-Commit: `a9efc066e682854eae0a139a1e66300ba790ee8e`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- k3s (k3s_1_35)
-- k3s_1_33
-- k3s_1_34
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 515339`
-Commit: `a9efc066e682854eae0a139a1e66300ba790ee8e`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- k3s
-- k3s_1_33
-- k3s_1_34
-
-Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/515491
+base-commit: 1c676989e24123eccb29aef0203b4b26000498b0
