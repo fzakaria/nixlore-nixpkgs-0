@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-esr-140-unwrapped: 140.10.0esr -> 140.10.1esr
-Date: Fri, 01 May 2026 01:25:51 +0000
-Message-ID: <515262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-esr-140-unwrapped: 140.10.0esr -> 140.10.1esr
+Date: Fri, 01 May 2026 01:25:52 +0000
+Message-ID: <515262.patch.27926ceaea5a@nixpkgs.nixlore.dev>
+In-Reply-To: <515262@nixpkgs.nixlore.dev>
+References: <515262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515262/commits/27926ceaea5a44124dfd9de1dda505881a616a7f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +16,25 @@ https://www.firefox.com/en-US/firefox/140.10.1/releasenotes/
 https://www.mozilla.org/en-US/security/advisories/mfsa2026-36/
 
 Fixes: CVE-2026-7320, CVE-2026-7321, CVE-2026-7322, CVE-2026-7323
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515262
-base-commit: fada675d5d2b7fcec9c7fbced7c912325f511dee
+ .../networking/browsers/firefox/packages/firefox-esr-140.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
+index ee0b2849228d..b4261e3197a3 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
+@@ -9,11 +9,11 @@
+ 
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "140.10.0esr";
++  version = "140.10.1esr";
+   applicationName = "Firefox ESR";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "56b274df21d0a908e826af6dda89a42b77fb0f597b75542b0330d448ae22be07a3636a3187ff1b488e466cc8c5264a8a75f79901354a49e35a3e99dcb0852514";
++    sha512 = "aa3481dbdda0a302acefff52007ba2e6927962523408b942a7df673e80618fc381faf1ca70ebaac3760645bf7cb382b85658af49beca705cd636ce9de58349a5";
+   };
+ 
+   meta = {
