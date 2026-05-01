@@ -1,19 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srt: 1.5.4 -> 1.5.5
-Date: Fri, 01 May 2026 21:26:21 +0000
-Message-ID: <515609.r4213500314@nixpkgs.nixlore.dev>
-In-Reply-To: <515609@nixpkgs.nixlore.dev>
-References: <515609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbom-tool: 4.1.10 -> 4.1.11
+Date: Fri, 01 May 2026 21:29:13 +0000
+Message-ID: <515596.c4361732320@nixpkgs.nixlore.dev>
+In-Reply-To: <515596@nixpkgs.nixlore.dev>
+References: <515596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515609#pullrequestreview-4213500314
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515596#issuecomment-4361732320
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff and upstream changelog look good.
-
-Reviewed-by: nh2 <nh2@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
