@@ -1,27 +1,26 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Loop with Unreachable Exit Condition ('Infinite Loop') in Wireshark
-Date: Fri, 01 May 2026 12:27:14 +0000
-Message-ID: <515412@nixpkgs.nixlore.dev>
+Subject: NULL Pointer Dereference in Wireshark
+Date: Fri, 01 May 2026 12:27:15 +0000
+Message-ID: <515413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515413
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-6528](https://nvd.nist.gov/vuln/detail/CVE-2026-6528)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1304)
+- [CVE-2026-6526](https://nvd.nist.gov/vuln/detail/CVE-2026-6526)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1305)
 
 ## Description
 
-TLS protocol dissector infinite loop in Wireshark 4.6.0 to 4.6.4 allows denial of service
+RTSP protocol dissector crash in Wireshark 4.6.0 to 4.6.4
 
 ## References
 
-- https://www.wireshark.org/security/wnpa-sec-2026-33.html
-- https://gitlab.com/wireshark/wireshark/-/work_items/21151
-- https://gitlab.com/wireshark/wireshark/-/work_items/21147
+- https://www.wireshark.org/security/wnpa-sec-2026-35.html
+- https://gitlab.com/wireshark/wireshark/-/work_items/21173
 
 **5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
 - CVSS version: 3.1
@@ -41,4 +40,4 @@ Affected packages
 - `wireshark-cli` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/515412
+GitHub: https://github.com/NixOS/nixpkgs/issues/515413
