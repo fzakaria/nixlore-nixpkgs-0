@@ -1,12 +1,12 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Double Free in Wireshark
-Date: Fri, 01 May 2026 12:32:58 +0000
-Message-ID: <515415.c4359278708@nixpkgs.nixlore.dev>
-In-Reply-To: <515415@nixpkgs.nixlore.dev>
-References: <515415@nixpkgs.nixlore.dev>
+Subject: Re: Access of Uninitialized Pointer in Wireshark
+Date: Fri, 01 May 2026 12:33:01 +0000
+Message-ID: <515414.c4359278852@nixpkgs.nixlore.dev>
+In-Reply-To: <515414@nixpkgs.nixlore.dev>
+References: <515414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515415#issuecomment-4359278708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515414#issuecomment-4359278852
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
