@@ -1,15 +1,44 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nmtrust: 0.1.0 -> 0.1.1
-Date: Fri, 01 May 2026 14:07:15 +0000
-Message-ID: <515077.c4359668249@nixpkgs.nixlore.dev>
-In-Reply-To: <515077@nixpkgs.nixlore.dev>
-References: <515077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-agent-acp: 0.21.0 -> 0.32.0
+Date: Fri, 01 May 2026 14:21:43 +0000
+Message-ID: <515145.c4359733340@nixpkgs.nixlore.dev>
+In-Reply-To: <515145@nixpkgs.nixlore.dev>
+References: <515145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515077#issuecomment-4359668249
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515145#issuecomment-4359733340
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff lgtm, but I defer to the previous reviewer with more domain knowledge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515145`
+Commit: [`a508d97376ed79e73ad7cb381fceeb259375dc82`](https://github.com/NixOS/nixpkgs/commit/a508d97376ed79e73ad7cb381fceeb259375dc82) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a508d97376ed79e73ad7cb381fceeb259375dc82..pull/515145/head))
+Merge: [`c77dc78419456a75091edc0d2cab36cc580f7468`](https://github.com/NixOS/nixpkgs/commit/c77dc78419456a75091edc0d2cab36cc580f7468)
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/25217703502
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
