@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emscripten: 5.0.6 -> 5.0.7
-Date: Fri, 01 May 2026 18:33:25 +0000
-Message-ID: <515568.patch.8cc3f0ceccf6@nixpkgs.nixlore.dev>
-In-Reply-To: <515568@nixpkgs.nixlore.dev>
-References: <515568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bcc: apply upstream patch
+Date: Fri, 01 May 2026 18:34:14 +0000
+Message-ID: <515569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515568/commits/8cc3f0ceccf6d99272794f7ac0122cd6e8d16834
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515569
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/emscripten/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes an issue with recent kernels (6.19 and later): https://github.com/iovisor/bcc/issues/5501. Tested by running `execsnoop` on 7.0.0 and 6.18.22.
 
-diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
-index 997b5c29ab33..31c2452b5378 100644
---- a/pkgs/development/compilers/emscripten/default.nix
-+++ b/pkgs/development/compilers/emscripten/default.nix
-@@ -22,7 +22,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "emscripten";
--  version = "5.0.6";
-+  version = "5.0.7";
- 
-   llvmEnv = symlinkJoin {
-     name = "emscripten-llvm-${version}";
-@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "emscripten-core";
-     repo = "emscripten";
--    hash = "sha256-1lsM/qyNS1rRj0D45mSTtTz7ba+OZggdE0t9N4SHLBU=";
-+    hash = "sha256-EZYjaTja0rojl27UYFbhjHpSBvWu6Vlr6Xe7S+5C4Xc=";
-     rev = version;
-   };
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515569
+base-commit: 4b25572649e151d2128cd5333d3646d66d37adee
