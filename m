@@ -1,22 +1,25 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Fri, 01 May 2026 21:00:08 +0000
-Message-ID: <514587.rc3175203529@nixpkgs.nixlore.dev>
-In-Reply-To: <514587.rc3163362758@nixpkgs.nixlore.dev>
-References: <514587@nixpkgs.nixlore.dev> <514587.rc3163362758@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 21:00:20 +0000
+Message-ID: <514587.rc3175204223@nixpkgs.nixlore.dev>
+In-Reply-To: <514587.rc3163731636@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev> <514587.rc3163731636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3175203529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3175204223
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/ISSUE_TEMPLATE/01_bug_report.yml b/.github/ISSUE_TEMPLATE/01_bug_report.yml
-> @@ -121,6 +121,8 @@ body:
->            required: true
->          - label: "I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it."
->            required: true
-> +        - label: "I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it."
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -888,3 +888,74 @@ As mentioned previously, it is unfortunately perfectly normal for a PR to sit ar
+>  
+>  Please don't blow up situations where progress is happening but is merely not going fast enough for your tastes.
+>  Honking in a traffic jam will not make you go any faster.
+> +
+> +# Automation/AI policy
 
-I personally think this is fine as‐is – I would say it’s primarily an “automation policy” and the reason for the slashed term is discoverability – and I don’t think we can satisfy both this and https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3163731636 :)
+While I don’t love the slashes, I think “and” here is misleading, as the policy considers automation in general quite uniformly and treats the latter a subset of the former. I think adding the quotes would be more likely to confuse people than help; in the actual body text, “LLM‐based AI tools” is used consistently, which I think should be sufficiently precise, but the title should aim for obviousness and discoverability, which means sticking to common terminology. (Otherwise, it could just be the “automation policy”.)
+
+A non‐standard term like “data-driven programs” seems like it would invite more bikeshedding over the boundaries. I’m tempted to say this and https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3163362758 cancel each other out 😅
