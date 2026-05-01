@@ -1,50 +1,39 @@
-From: "epireyn" <epireyn@users.noreply.github.com>
+From: "Edgar Pireyn" <edgar@pireyn.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slskd: nodejs_20 EOL -> nodejs_24
-Date: Fri, 01 May 2026 08:20:49 +0000
-Message-ID: <515341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slskd: nodejs_20 EOL -> nodejs_24
+Date: Fri, 01 May 2026 08:20:50 +0000
+Message-ID: <515341.patch.c4cf2d95abf5@nixpkgs.nixlore.dev>
+In-Reply-To: <515341@nixpkgs.nixlore.dev>
+References: <515341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515341/commits/c4cf2d95abf565412d89ac9b1ca02420176b0fde
 X-GitHub-Login: epireyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps nodejs version from 20 to 24.
-
-See #515284 for reference (announces nodejs 20 EOL).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515341
-base-commit: 1989c334304a3f9c48587a155f1c4cd16d3c3c89
+ pkgs/by-name/sl/slskd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sl/slskd/package.nix b/pkgs/by-name/sl/slskd/package.nix
+index 73c6b5999cb9..ddfc28a916c1 100644
+--- a/pkgs/by-name/sl/slskd/package.nix
++++ b/pkgs/by-name/sl/slskd/package.nix
+@@ -6,14 +6,14 @@
+   fetchFromGitHub,
+   fetchNpmDeps,
+   mono,
+-  nodejs_20,
++  nodejs_24,
+   slskd,
+   testers,
+   nix-update-script,
+ }:
+ 
+ let
+-  nodejs = nodejs_20;
++  nodejs = nodejs_24;
+   # https://github.com/NixOS/nixpkgs/blob/d88947e91716390bdbefccdf16f7bebcc41436eb/pkgs/build-support/node/build-npm-package/default.nix#L62
+   npmHooks = buildPackages.npmHooks.override { inherit nodejs; };
+ in
