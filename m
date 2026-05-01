@@ -1,26 +1,26 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Uncontrolled Recursion in Wireshark
-Date: Fri, 01 May 2026 12:28:07 +0000
-Message-ID: <515436@nixpkgs.nixlore.dev>
+Subject: Improperly Controlled Sequential Memory Allocation in Wireshark
+Date: Fri, 01 May 2026 12:28:08 +0000
+Message-ID: <515437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515437
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-5401](https://nvd.nist.gov/vuln/detail/CVE-2026-5401)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1328)
+- [CVE-2026-6867](https://nvd.nist.gov/vuln/detail/CVE-2026-6867)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1329)
 
 ## Description
 
-AFP Spotlight protocol dissector crash in Wireshark 4.6.0 to 4.6.4 and 4.4.0 to 4.4.14 allows denial of service
+SMB2 protocol dissector crash in Wireshark 4.6.0 to 4.6.4 and 4.4.0 to 4.4.14 allows denial of service
 
 ## References
 
-- https://www.wireshark.org/security/wnpa-sec-2026-13.html
-- [GitLab Issue #21088](https://gitlab.com/wireshark/wireshark/-/issues/21088) (`exploit`, `issue-tracking`, `permissions-required`)
+- https://www.wireshark.org/security/wnpa-sec-2026-45.html
+- https://gitlab.com/wireshark/wireshark/-/work_items/21191
 
 **5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
 - CVSS version: 3.1
@@ -40,4 +40,4 @@ Affected packages
 - `wireshark-cli` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/515436
+GitHub: https://github.com/NixOS/nixpkgs/issues/515437
