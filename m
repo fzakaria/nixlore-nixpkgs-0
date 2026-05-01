@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.virtualjaguar: 0-unstable-2026-04-16 -> 0-unstable-2026-05-01
-Date: Fri, 01 May 2026 10:18:58 +0000
-Message-ID: <515356.merged.1777630738@nixpkgs.nixlore.dev>
-In-Reply-To: <515356@nixpkgs.nixlore.dev>
-References: <515356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slskd: nodejs_20 EOL -> nodejs_24
+Date: Fri, 01 May 2026 10:19:36 +0000
+Message-ID: <515341.c4358862331@nixpkgs.nixlore.dev>
+In-Reply-To: <515341@nixpkgs.nixlore.dev>
+References: <515341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515356
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515341#issuecomment-4358862331
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 504b1a8994981e0c95e8ebe4f432d9596d75620c.
+The [upstream Dockerfile](https://github.com/slskd/slskd/blob/master/Dockerfile) uses nodejs_22, maybe we can be conservative and use that major version too instead?
