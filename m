@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresql: use structuredAttrs instead of passAsFile in tests
-Date: Fri, 01 May 2026 13:17:22 +0000
-Message-ID: <515386.merged.1777641442@nixpkgs.nixlore.dev>
-In-Reply-To: <515386@nixpkgs.nixlore.dev>
-References: <515386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.forgit: 26.04.2 -> 26.05.0
+Date: Fri, 01 May 2026 13:21:07 +0000
+Message-ID: <515264.merged.1777641667@nixpkgs.nixlore.dev>
+In-Reply-To: <515264@nixpkgs.nixlore.dev>
+References: <515264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515386
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515264
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cea1cbed8dfbfd9c4d07a8184883283ef8cdc6de.
+Merged into master as c6d65881c5624c9cae5ea6cedef24699b0c0a4c0.
