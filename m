@@ -1,29 +1,39 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-hyprland: init at 1.3
-Date: Fri, 01 May 2026 08:54:30 +0000
-Message-ID: <515253.rc3172661333@nixpkgs.nixlore.dev>
-In-Reply-To: <515253.patch.e5c239dbabb0@nixpkgs.nixlore.dev>
-References: <515253@nixpkgs.nixlore.dev> <515253.patch.e5c239dbabb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerfmt: 0.3.9 -> 0.5.2
+Date: Fri, 01 May 2026 08:55:15 +0000
+Message-ID: <515345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515253#discussion_r3172661333
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515345
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/catppuccin-hyprland/package.nix b/pkgs/by-name/ca/catppuccin-hyprland/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +      homepage = "https://github.com/catppuccin/hyprland";
-> +      downloadPage = "https://github.com/catppuccin/hyprland/releases/tag/v1.3";
-> +      license = lib.licenses.mit;
-> +      maintainers = with lib.maintainers; [ ElSebas41 ];
-> +      platforms = lib.platforms.linux;
-> +      sourceProvenance = with lib.sourceTypes; [ fromSource ];
-> +    };
-> +  }
+Update 0.5.2
+ - Added ldflags to set version string
+ - subPackages = [ "." ]; to restrict to the main package (avoids build constraint errors for js/)
 
-```suggestion
-  })
-```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515345
+base-commit: 4e1953f44195d5168fd1d7a572b8d3234ee171e7
