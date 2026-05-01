@@ -1,43 +1,53 @@
-From: "Colin" <colin@uninsane.org>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hare: fix musl build
-Date: Fri, 01 May 2026 22:23:49 +0000
-Message-ID: <515642.patch.1dcbce2c6702@nixpkgs.nixlore.dev>
-In-Reply-To: <515642@nixpkgs.nixlore.dev>
-References: <515642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linja-sike: update source
+Date: Fri, 01 May 2026 22:39:23 +0000
+Message-ID: <515643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515642/commits/1dcbce2c67020513b5cadaffcf18da4b96dd75a4
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515643
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes `nix-build -A pkgsMusl.hare` as well as cross-compilation
-of hare programs for musl users, e.g.
-`nix-build -A pkgsMusl.pkgsCross.aarch64-multiplatform-musl.bonsai`.
----
- pkgs/by-name/ha/hare/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+- https://github.com/NixOS/nixpkgs/issues/495640
 
-diff --git a/pkgs/by-name/ha/hare/package.nix b/pkgs/by-name/ha/hare/package.nix
-index 1cdcd07eb8b7..5f9601c5a2aa 100644
---- a/pkgs/by-name/ha/hare/package.nix
-+++ b/pkgs/by-name/ha/hare/package.nix
-@@ -10,9 +10,14 @@
-   callPackage,
-   enableCrossCompilation ? (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.is64bit),
-   pkgsCross,
--  x86_64PkgsCrossToolchain ? pkgsCross.gnu64,
--  aarch64PkgsCrossToolchain ? pkgsCross.aarch64-multiplatform,
--  riscv64PkgsCrossToolchain ? pkgsCross.riscv64,
-+  x86_64PkgsCrossToolchain ? if stdenv.hostPlatform.isMusl then pkgsCross.musl64 else pkgsCross.gnu64,
-+  aarch64PkgsCrossToolchain ?
-+    if stdenv.hostPlatform.isMusl then
-+      pkgsCross.aarch64-multiplatform-musl
-+    else
-+      pkgsCross.aarch64-multiplatform,
-+  riscv64PkgsCrossToolchain ?
-+    if stdenv.hostPlatform.isMusl then pkgsCross.riscv64-musl else pkgsCross.riscv64,
- }:
- 
- # There's no support for `aarch64` or `riscv64` for freebsd nor for openbsd on nix.
+Previous link was no longer working (404)
+Contacted @lipamanka who gave me a new source
+
+https://github.com/user-attachments/assets/616deb32-53e9-4b06-af70-306afb89371c
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515643
+base-commit: fcf7e7b9ad042a2076b41509fbf07383d3b3cc81
