@@ -1,19 +1,29 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] various: move netbox plugins to package set
-Date: Fri, 01 May 2026 14:50:54 +0000
-Message-ID: <515498.c4359869704@nixpkgs.nixlore.dev>
-In-Reply-To: <515498@nixpkgs.nixlore.dev>
-References: <515498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] server-box: 1.0.1365 -> 1.0.1390
+Date: Fri, 01 May 2026 14:51:24 +0000
+Message-ID: <515367.c4359871906@nixpkgs.nixlore.dev>
+In-Reply-To: <515367@nixpkgs.nixlore.dev>
+References: <515367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515498#issuecomment-4359869704
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515367#issuecomment-4359871906
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As suggested in https://github.com/NixOS/nixpkgs/pull/482364 I'm trying to move the netbox plugins to a package set.
+@UlyssesZh wants to merge this PR.
 
-I'm unsure if I added the plugins to netbox_4_5 properly. Feel free to advise me on how to do this.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
 
-If this is being merged before netbox_4_4 has been removed, the plugins also need to be copied to netbox_4_4 and downgraded to the appropriate versions (see netbox compability matrix of individual plugin).
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
