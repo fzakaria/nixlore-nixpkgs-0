@@ -1,15 +1,15 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] motrix-next: 3.8.3 -> 3.8.5
-Date: Fri, 01 May 2026 23:13:10 +0000
-Message-ID: <515595.c4362091472@nixpkgs.nixlore.dev>
-In-Reply-To: <515595@nixpkgs.nixlore.dev>
-References: <515595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove sudoforge
+Date: Fri, 01 May 2026 23:15:08 +0000
+Message-ID: <515653.merged.1777677308@nixpkgs.nixlore.dev>
+In-Reply-To: <515653@nixpkgs.nixlore.dev>
+References: <515653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515595#issuecomment-4362091472
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515653
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as f10e56e024a6746c3d221ff4c20a61f3d3d836f5.
