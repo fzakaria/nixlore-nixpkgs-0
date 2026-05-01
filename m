@@ -1,36 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202604301 -> 0.1.202605011
-Date: Fri, 01 May 2026 10:09:06 +0000
-Message-ID: <515334.c4358829893@nixpkgs.nixlore.dev>
-In-Reply-To: <515334@nixpkgs.nixlore.dev>
-References: <515334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor-recipes: use nodejs_22 for frontend
+Date: Fri, 01 May 2026 10:10:53 +0000
+Message-ID: <515361.r4210803673@nixpkgs.nixlore.dev>
+In-Reply-To: <515361@nixpkgs.nixlore.dev>
+References: <515361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515334#issuecomment-4358829893
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515361#pullrequestreview-4210803673
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 515334`
-Commit: `f3c26b0b45058da8f87790b5b2718141fc5a9d9d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- prowler
-- prowler.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
-- python314Packages.iamdata
-- python314Packages.iamdata.dist
-- python314Packages.py-iam-expand
-- python314Packages.py-iam-expand.dist
+Reviewed-by: jvanbruegge <jvanbruegge@users.noreply.github.com>
