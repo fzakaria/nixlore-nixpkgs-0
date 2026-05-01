@@ -1,41 +1,71 @@
 From: "Notarin Steele" <424c414e4b@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.zha-quirks: 1.1.1 -> 1.2.0
-Date: Fri, 01 May 2026 20:47:56 +0000
-Message-ID: <515610.patch.5d508235ebc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.zigpy: 1.2.2 -> 1.4.0
+Date: Fri, 01 May 2026 20:47:57 +0000
+Message-ID: <515610.patch.d67be04f96bf@nixpkgs.nixlore.dev>
 In-Reply-To: <515610@nixpkgs.nixlore.dev>
 References: <515610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515610/commits/5d508235ebc5cfc2f135b3ede6b9fbd819a4a553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515610/commits/d67be04f96bfc4f4e6a8091df6d82216f3df7836
 X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #514757
+Co-authored-by: dotlambda <github@dotlambda.de>
 ---
- pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zigpy/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index 34825adc5ba9..26ac23392425 100644
---- a/pkgs/development/python-modules/zha-quirks/default.nix
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
+index f6f0f32b18c1..db72b8d1fcd9 100644
+--- a/pkgs/development/python-modules/zigpy/default.nix
++++ b/pkgs/development/python-modules/zigpy/default.nix
+@@ -13,10 +13,10 @@
+   freezegun,
+   frozendict,
+   jsonschema,
+-  pyserial-asyncio-fast,
+-  pytest-asyncio_0,
++  pytest-asyncio,
+   pytest-timeout,
+   pytestCheckHook,
++  serialx,
+   setuptools,
+   typing-extensions,
+   voluptuous,
+@@ -24,14 +24,14 @@
  
  buildPythonPackage rec {
-   pname = "zha-quirks";
--  version = "1.1.1";
-+  version = "1.2.0";
+   pname = "zigpy";
+-  version = "1.2.2";
++  version = "1.4.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "zigpy";
-     repo = "zha-device-handlers";
+     repo = "zigpy";
      tag = version;
--    hash = "sha256-GxNxc+cu3wBjz/1VF2+0DJ/PBTLlJKm0ncgzeaw5Fxw=";
-+    hash = "sha256-mDcvVwqzSmszaJDahzkRNteiO4C/eU+BqTdBpWj5yGw=";
+-    hash = "sha256-xCgQJYZJTjt81RC6rLb5hEyauJD3qxMK5TXTxTgXwT4=";
++    hash = "sha256-iBv7FKPeVzHc8xNvRLHDgWAuwHgTf4ByI1fA6Z134v8=";
    };
  
    postPatch = ''
+@@ -50,7 +50,7 @@ buildPythonPackage rec {
+     cryptography
+     frozendict
+     jsonschema
+-    pyserial-asyncio-fast
++    serialx
+     typing-extensions
+     voluptuous
+   ];
+@@ -59,7 +59,7 @@ buildPythonPackage rec {
+     aioresponses
+     filelock
+     freezegun
+-    pytest-asyncio_0
++    pytest-asyncio
+     pytest-timeout
+     pytestCheckHook
+   ];
