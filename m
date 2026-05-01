@@ -1,17 +1,15 @@
 From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kdePackages.qtspell, qt6Packages.qtspell: fix changelog url
-Date: Fri, 01 May 2026 15:40:43 +0000
-Message-ID: <515117.r4211879110@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 15:46:19 +0000
+Message-ID: <515117.merged.1777650379@nixpkgs.nixlore.dev>
 In-Reply-To: <515117@nixpkgs.nixlore.dev>
 References: <515117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515117#pullrequestreview-4211879110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515117
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Merged into master as 1da2acd445af708a0bdcdc18c6c71078f604fa3d.
