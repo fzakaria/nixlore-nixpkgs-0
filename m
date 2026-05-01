@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matterircd: 0.28.0 -> 0.29.0
-Date: Fri, 01 May 2026 05:28:32 +0000
-Message-ID: <515305.patch.3314281fe50b@nixpkgs.nixlore.dev>
-In-Reply-To: <515305@nixpkgs.nixlore.dev>
-References: <515305@nixpkgs.nixlore.dev>
+Subject: Re: Drop `resholve` to unblock Python 2.7 removal
+Date: Fri, 01 May 2026 05:32:40 +0000
+Message-ID: <515180.c4357994324@nixpkgs.nixlore.dev>
+In-Reply-To: <515180@nixpkgs.nixlore.dev>
+References: <515180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515305/commits/3314281fe50b9e1d18a8e61ab9600fdf22826998
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515180#issuecomment-4357994324
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matterircd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> resholve continually protects against new dependencies creeping in uncaught on every version update
 
-diff --git a/pkgs/by-name/ma/matterircd/package.nix b/pkgs/by-name/ma/matterircd/package.nix
-index 4e0d748d6e8f..644de7bca07d 100644
---- a/pkgs/by-name/ma/matterircd/package.nix
-+++ b/pkgs/by-name/ma/matterircd/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "matterircd";
--  version = "0.28.0";
-+  version = "0.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "42wim";
-     repo = "matterircd";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-qA07i31fGLLIfWoCBW1f5nvf4AWEIkSXZh22F6rRnpM=";
-+    sha256 = "sha256-7pOhUeUT95nk6kk03xAaIYHgXwr09m6LSbib2YSi1Ck=";
-   };
- 
-   vendorHash = null;
+This can also be achieved by the PR author of the version update running resholve manually, which would allow all of the Python 2 stuff to be moved to the resolve repo.
+Running resholve can probably even be automated in the update script.
