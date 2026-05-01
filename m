@@ -1,46 +1,30 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] litecli: adopt package, cleanup
-Date: Fri, 01 May 2026 00:56:33 +0000
-Message-ID: <515251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] litecli: add iamanaws as maintainer
+Date: Fri, 01 May 2026 00:56:34 +0000
+Message-ID: <515251.patch.a77979b0ee48@nixpkgs.nixlore.dev>
+In-Reply-To: <515251@nixpkgs.nixlore.dev>
+References: <515251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515251/commits/a77979b0ee4836795a455ef3eacba2db29ad9d18
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515251
-base-commit: 41a8214c1c020c0973ad6980728c6b89ccfb5147
+ pkgs/by-name/li/litecli/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/litecli/package.nix b/pkgs/by-name/li/litecli/package.nix
+index f865ba5927ee..c860b6bf5f6f 100644
+--- a/pkgs/by-name/li/litecli/package.nix
++++ b/pkgs/by-name/li/litecli/package.nix
+@@ -54,6 +54,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     homepage = "https://litecli.com";
+     changelog = "https://github.com/dbcli/litecli/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.bsd3;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ iamanaws ];
+   };
+ })
