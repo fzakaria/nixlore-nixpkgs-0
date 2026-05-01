@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/lib/make-options-doc: use structuredAttrs instead of passAsFile
-Date: Fri, 01 May 2026 22:48:32 +0000
-Message-ID: <498932.rc3175494848@nixpkgs.nixlore.dev>
-In-Reply-To: <498932.patch.a64df99abac4@nixpkgs.nixlore.dev>
-References: <498932@nixpkgs.nixlore.dev> <498932.patch.a64df99abac4@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 23:10:27 +0000
+Message-ID: <498932.rc3175548902@nixpkgs.nixlore.dev>
+In-Reply-To: <498932.rc3175494848@nixpkgs.nixlore.dev>
+References: <498932@nixpkgs.nixlore.dev> <498932.rc3175494848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498932#discussion_r3175494848
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498932#discussion_r3175548902
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,21 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +        baseOptions =
 > +          if baseOptionsJSON == null then { } else (builtins.fromJSON (builtins.readFile baseOptionsJSON));
 
-```
-       … while calling the 'readFile' builtin
-         at /nix/store/4w9ai1wgcx9jjaqm9na5vm7qj3dy69jk-source/nixos/lib/make-options-doc/default.nix:222:72:
-          221|         baseOptions =
-          222|           if baseOptionsJSON == null then { } else (builtins.fromJSON (builtins.readFile baseOptionsJSON));
-             |                                                                        ^
-          223|         __structuredAttrs = true;
+Right, I get a very clear error message when I do run it locally with `--option allow-import-from-derivation false`.
 
-       … while realising the context of path '/nix/store/xi0iakbr6vw06r0dfpajidq7d2ag63l2-lazy-options.json'
+New attempt (cherry-picked onto master) tested with:
 
-       error: path 'xqm3nmbm6d4dfrakdvavp0brm0q3qxgz-lazy-options.json.drv' is not valid
-```
-
-This is a bit critic, probably because of how the eval CI chunks up derivations to eval and doesn't actually try to build them.
-
-Essentially, this is failing because it is [IFD](https://nix.dev/manual/nix/2.34/language/import-from-derivation). The `baseOptionsJSON` [supplied](https://github.com/NixOS/nixpkgs/blob/01f34771b4ecb71c5d6c246d25fc0a3e5b25028f/nixos/modules/misc/documentation.nix#L111-L180) is a derivation that must be built before it can be read.
-
-If we want to support `baseOptions` being another derivation, then it must be passed in as a path (or derivation) not an attrset.
+* `nix-build nixos/release.nix --option allow-import-from-derivation false -A manual.x86_64-linux`
+* `nix-build  --option allow-import-from-derivation false -A nixos-install-tools`
+* `nix-build  --option allow-import-from-derivation false -A tests.nixosOptionsDoc`
