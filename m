@@ -1,27 +1,17 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cmake: setup-hooks: take structural `cmakeEntries`
-Date: Fri, 01 May 2026 00:23:13 +0000
-Message-ID: <442017.rc3171526104@nixpkgs.nixlore.dev>
-In-Reply-To: <442017.rc3171396650@nixpkgs.nixlore.dev>
-References: <442017@nixpkgs.nixlore.dev> <442017.rc3171396650@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 00:44:00 +0000
+Message-ID: <442017.c4357136296@nixpkgs.nixlore.dev>
+In-Reply-To: <442017@nixpkgs.nixlore.dev>
+References: <442017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#discussion_r3171526104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#issuecomment-4357136296
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake/setup-hook.sh b/pkgs/by-name/cm/cmake/setup-hook.sh
-> @@ -46,61 +179,62 @@ cmakeConfigurePhase() {
-> [...]
-> 
-> +    # Redefine cmakeFlags for backward compatibility purposes.
-> +    # Some packages may still expect cmakeConfigurePhase
-> +    # to add the full list of flags into cmakeFlags.
-> +    if [[ -z "${separateCMakeEntries-}" ]]; then
-> +        if [[ "$(declare -p cmakeFlags)" =~ "^declare -a" ]]; then
-> +            cmakeFlags=()
-> +        else
+The `noExecuteCMake` functionality that is currently inside PR #512469 could allow us to test `cmake/setup-hook.sh` without lengthy rebuilding and help prevent Bash scripting issues like https://github.com/NixOS/nixpkgs/pull/442017#pullrequestreview-4209163811
 
-Argh! I'll correct it.
+Do you think I should pull it here? Or should I write the tests there and we can discuss about the interface design (alternative name for `noExecuteCMake`, etc.) after merging this cmakeEntries PR?
