@@ -1,27 +1,23 @@
-From: "howtonotwin" <howtonotwin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: fix `import std` support with Clang + LLVM libc++
-Date: Fri, 01 May 2026 11:47:15 +0000
-Message-ID: <514323.c4359131095@nixpkgs.nixlore.dev>
-In-Reply-To: <514323@nixpkgs.nixlore.dev>
-References: <514323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.151.0 -> 1.152.0
+Date: Fri, 01 May 2026 11:54:07 +0000
+Message-ID: <514546.r4211028019@nixpkgs.nixlore.dev>
+In-Reply-To: <514546@nixpkgs.nixlore.dev>
+References: <514546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514323#issuecomment-4359131095
-X-GitHub-Login: howtonotwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514546#pullrequestreview-4211028019
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe I am missing something, but I guess they are kept in the same libcxx output because `libc++.modules.json` refers to the libc++ module interface files, including `std.cppm`.
+Approved.
 
-Those too can be moved to the `dev` output, I think. They are not needed to run dependent binaries (which is what `lib`) is for, only to compile them. 
+LGTM, will merge in a few hours.
 
-> The `-B` change here is only meant to make the existing `lib/libc++.modules.json` discoverable through `clang++ --print-file-name=libc++.modules.json`. If the output layout should be changed, I think that would be a separate libcxx packaging cleanup rather than something this PR needs to resolve.
+> Is this release note worthy? https://github.com/element-hq/synapse/blob/develop/docs/upgrade.md#upgrading-to-v11520
 
-Fair enough.
+I guess it's noteworthy in the unstable announcement. However, for packages where we have no choice other than regularly backporting full releases people will have to watch out anyways when using advanced configurations that aren't fully covered by the module (which I'd argue is the case here) and I don't expect the vast majority of people to diff release notes when updating a stable channel, so I'm not sure if this actually helps.
 
-> Also, CMake 4.2 should allow the modules JSON file to be specified directly via `CMAKE_CXX_STDLIB_MODULES_JSON`, so we may not need to force this through the compiler search path here.
-> 
-> Would you prefer that I drop the `libc++.modules.json` / `-B` part from this PR for now?
-
-No, I think adding `-B` to the compiler flags is the right thing to do. This lets non-CMake users discover the `modules.json`.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
