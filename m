@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bombsquad: 1.7.37 -> 1.7.62
-Date: Fri, 01 May 2026 07:35:54 +0000
-Message-ID: <503820.closed.1777620954@nixpkgs.nixlore.dev>
-In-Reply-To: <503820@nixpkgs.nixlore.dev>
-References: <503820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 4.2.2 -> 5.0.3
+Date: Fri, 01 May 2026 10:01:29 +0000
+Message-ID: <504025.merged.1777629689@nixpkgs.nixlore.dev>
+In-Reply-To: <504025@nixpkgs.nixlore.dev>
+References: <504025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503820
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504025
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d943df7315d4069033ee05aca1453c4785745b6b.
