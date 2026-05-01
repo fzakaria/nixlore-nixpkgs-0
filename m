@@ -1,71 +1,37 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] adslib: 0-unstable-2021-11-07 -> 0-unstable-2026-04-27
-Date: Fri, 01 May 2026 03:42:28 +0000
-Message-ID: <515286.patch.66670c3d29c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pyads: disable flaky network tests
+Date: Fri, 01 May 2026 03:42:29 +0000
+Message-ID: <515286.patch.52c8e469c10a@nixpkgs.nixlore.dev>
 In-Reply-To: <515286@nixpkgs.nixlore.dev>
 References: <515286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515286/commits/66670c3d29c426cd5efbcd50bf81dde10f46ac4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515286/commits/52c8e469c10ac95cc367b3b6cadc42ef19b8c6ee
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Both tests bind UDP 48899 in a daemon thread without SO_REUSEADDR,
+so they race each other and sometimes segfault Python on shutdown.
 ---
- pkgs/by-name/ad/adslib/package.nix | 27 +++++++++++++++++++--------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/pyads/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/ad/adslib/package.nix b/pkgs/by-name/ad/adslib/package.nix
-index f29815505912..72f9602714ac 100644
---- a/pkgs/by-name/ad/adslib/package.nix
-+++ b/pkgs/by-name/ad/adslib/package.nix
-@@ -2,23 +2,33 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-   unstableGitUpdater,
- }:
+diff --git a/pkgs/development/python-modules/pyads/default.nix b/pkgs/development/python-modules/pyads/default.nix
+index 6b1e06cf6669..bf6f8dedc8b1 100644
+--- a/pkgs/development/python-modules/pyads/default.nix
++++ b/pkgs/development/python-modules/pyads/default.nix
+@@ -44,6 +44,12 @@ buildPythonPackage rec {
+   # Test suite has port reuse races and UDP timing issues on darwin
+   doCheck = !stdenv.hostPlatform.isDarwin;
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "adslib";
--  version = "0-unstable-2021-11-07";
-+  version = "0-unstable-2026-04-27";
- 
-   src = fetchFromGitHub {
-     owner = "stlehmann";
-     repo = "ADS";
--    rev = "a894d4512a51f3ada026efbf9553e75ba9351e2e";
--    sha256 = "SEh4yneTM1dfbWRdWlb5gP/uSeoOeE3g7g/rJWSTba8=";
-+    rev = "77953d58f2690436e82db9954e2e55878c5edaa4";
-+    hash = "sha256-UDPuzqD1krEZa7436k1NvE0lJUmNYG4kiP5fstoRDMc=";
-   };
- 
--  installPhase = ''
--    mkdir -p $out/lib
--    cp adslib.so $out/lib/adslib.so
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
++  disabledTests = [
++    # Race over UDP 48899 (no SO_REUSEADDR), occasionally segfaulting on shutdown
++    "test_correct_route"
++    "test_get_ams"
 +  ];
 +
-+  postInstall = ''
-+    # Downstream consumers (e.g. pyads) load the shared library as
-+    # `adslib.so` rather than the meson default `libadslib.so`.
-+    ln -s libadslib.so $out/lib/adslib.so
-   '';
+   pythonImportsCheck = [ "pyads" ];
  
-   passthru.updateScript = unstableGitUpdater { };
-@@ -28,5 +38,6 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/stlehmann/ADS";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ jamiemagee ];
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
+   passthru.updateScript = nix-update-script {
