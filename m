@@ -1,60 +1,29 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] srt: 1.5.4 -> 1.5.5
-Date: Fri, 01 May 2026 20:35:31 +0000
-Message-ID: <515609.patch.f0847890f430@nixpkgs.nixlore.dev>
-In-Reply-To: <515609@nixpkgs.nixlore.dev>
-References: <515609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-gei: 1.28.0 -> 1.29.0
+Date: Fri, 01 May 2026 20:38:28 +0000
+Message-ID: <515598.c4361529147@nixpkgs.nixlore.dev>
+In-Reply-To: <515598@nixpkgs.nixlore.dev>
+References: <515598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515609/commits/f0847890f4303c4c69c3c252eb183bf60fc46a45
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515598#issuecomment-4361529147
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/Haivision/srt/releases/tag/v1.5.5
----
- pkgs/by-name/sr/srt/package.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+@lafrenierejm wants to merge this PR.
 
-diff --git a/pkgs/by-name/sr/srt/package.nix b/pkgs/by-name/sr/srt/package.nix
-index a5190b8b6d36..d02efdc3d4e6 100644
---- a/pkgs/by-name/sr/srt/package.nix
-+++ b/pkgs/by-name/sr/srt/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   openssl,
-   windows,
-@@ -10,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "srt";
--  version = "1.5.4";
-+  version = "1.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "Haivision";
-     repo = "srt";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-NLy9GuP4OT/kKAIIDXSHtsmaBzXRuFohFM/aM+46cao=";
-+    sha256 = "sha256-hOkLlmtF9dKqXZTjAeBntkkg5WsmsZN6DKhyakoIF1k=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -29,12 +28,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   patches = [
--    # Fix the build with CMake 4.
--    (fetchpatch {
--      name = "srt-fix-cmake-4.patch";
--      url = "https://github.com/Haivision/srt/commit/0def1b1a1094fc57752f241250e9a1aed71bbffd.patch";
--      hash = "sha256-dnBGNut+I9trkQzr81Wo36O2Pt7d2gsjA1buJBegPMM=";
--    })
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isMinGW [
-     ./no-msvc-compat-headers.patch
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: lafrenierejm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lafrenierejm is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
