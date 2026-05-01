@@ -1,43 +1,83 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] assimp: 6.0.4 -> 6.0.5
-Date: Fri, 01 May 2026 11:59:35 +0000
-Message-ID: <515398.patch.b0af552236ff@nixpkgs.nixlore.dev>
-In-Reply-To: <515398@nixpkgs.nixlore.dev>
-References: <515398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.identify: 2.6.18 -> 2.6.19
+Date: Fri, 01 May 2026 12:00:20 +0000
+Message-ID: <515373.c4359170096@nixpkgs.nixlore.dev>
+In-Reply-To: <515373@nixpkgs.nixlore.dev>
+References: <515373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515398/commits/b0af552236ff2e10d2fd7c3de4819079062c8055
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515373#issuecomment-4359170096
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/assimp/assimp/blob/master/CHANGES.md
+## `nixpkgs-review` result
 
-diff: https://github.com/assimp/assimp/compare/v6.0.4...v6.0.5
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515373`
+Commit: `e7be9cd326dc85d55b376be0f6e6dccf7dbf8a18`
+
 ---
- pkgs/by-name/as/assimp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/as/assimp/package.nix b/pkgs/by-name/as/assimp/package.nix
-index 717fd1a0746f..24769c4a231c 100644
---- a/pkgs/by-name/as/assimp/package.nix
-+++ b/pkgs/by-name/as/assimp/package.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "assimp";
--  version = "6.0.4";
-+  version = "6.0.5";
-   outputs = [
-     "out"
-     "lib"
-@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "assimp";
-     repo = "assimp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ryTgsN0z9BZBz7i9aUMKuneN5oqfxpduwJlb+Q0q3Mk=";
-+    hash = "sha256-QWBi1pl5C76UtPhB6SmFipm9oEdnfhELMT3MqfV6oxg=";
-   };
- 
-   postPatch = ''
+  :x: 3 packages failed to build:
+
+- tt-smi
+- tt-smi.dist
+- tt-system-tools
+
+  :white_check_mark: 25 packages built:
+
+- changedetection-io
+- changedetection-io.dist
+- check-jsonschema
+- check-jsonschema.dist
+- jj-pre-push
+- jj-pre-push.dist
+- pre-commit
+- pre-commit.dist
+- python313Packages.identify
+- python313Packages.identify.dist
+- python313Packages.pyppeteer-ng
+- python313Packages.pyppeteer-ng.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
+- python314Packages.identify
+- python314Packages.identify.dist
+- python314Packages.pyppeteer-ng
+- python314Packages.pyppeteer-ng.dist
+- python314Packages.reflex
+- python314Packages.reflex-chakra
+- python314Packages.reflex-chakra.dist
+- python314Packages.reflex.dist
+- tmuxPlugins.tmux-which-key
+
+---
+
+Error logs: `x86_64-linux`
+
+tt-smi
+<pre>adding &#x27;tt_smi/log.py&#x27;
+adding &#x27;tt_smi/tt_smi.py&#x27;
+adding &#x27;tt_smi/tt_smi_backend.py&#x27;
+adding &#x27;tt_smi/tt_smi_style.css&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/licenses/LICENSE&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/licenses/LICENSE_understanding.txt&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/METADATA&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/WHEEL&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/entry_points.txt&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/top_level.txt&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/RECORD&#x27;
+removing build/bdist.linux-x86_64/wheel
+Successfully built tt_smi-3.0.30-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for tt_smi-3.0.30-py3-none-any.whl
+  - tt-tools-common==1.4.28 not satisfied by version 1.6.0</pre>
