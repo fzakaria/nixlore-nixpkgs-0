@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gurk-rs: 0.9.1 -> 0.9.3
-Date: Fri, 01 May 2026 22:07:06 +0000
-Message-ID: <513701.c4361865112@nixpkgs.nixlore.dev>
-In-Reply-To: <513701@nixpkgs.nixlore.dev>
-References: <513701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.11] librechat: mark vulnerable
+Date: Fri, 01 May 2026 22:16:24 +0000
+Message-ID: <513974.merged.1777673784@nixpkgs.nixlore.dev>
+In-Reply-To: <513974@nixpkgs.nixlore.dev>
+References: <513974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513701#issuecomment-4361865112
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513974
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@devhell wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: devhell is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: devhell is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+Merged into release-25.11 as 26ef669cffa904b6f6832ab57b77892a37c1a671.
