@@ -1,17 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.netbox-attachments: 11.0.1 -> 11.1.0
-Date: Fri, 01 May 2026 12:03:32 +0000
-Message-ID: <515042.r4211051895@nixpkgs.nixlore.dev>
-In-Reply-To: <515042@nixpkgs.nixlore.dev>
-References: <515042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exim: 4.99.1 -> 4.99.2
+Date: Fri, 01 May 2026 12:49:25 +0000
+Message-ID: <514915.c4359338722@nixpkgs.nixlore.dev>
+In-Reply-To: <514915@nixpkgs.nixlore.dev>
+References: <514915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515042#pullrequestreview-4211051895
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514915#issuecomment-4359338722
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: felbinger <felbinger@users.noreply.github.com>
+Fixes CVE-2026-40684, CVE-2026-40685, CVE-2026-40686 and CVE-2026-40687.
