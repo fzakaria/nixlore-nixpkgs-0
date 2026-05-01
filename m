@@ -1,38 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/56] matterircd: 0.28.0 -> 0.29.0
-Date: Fri, 01 May 2026 21:35:48 +0000
-Message-ID: <515623.patch.fc3558e325f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/56] cloudfoundry-cli: 8.18.0 -> 8.18.3
+Date: Fri, 01 May 2026 21:35:49 +0000
+Message-ID: <515623.patch.28eeec6dba5b@nixpkgs.nixlore.dev>
 In-Reply-To: <515623@nixpkgs.nixlore.dev>
 References: <515623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/fc3558e325f0936a66923977ae99cdbe9feac118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/28eeec6dba5bf19a7e3306e1b0875d9940cb0b46
 X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/matterircd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cl/cloudfoundry-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ma/matterircd/package.nix b/pkgs/by-name/ma/matterircd/package.nix
-index 4e0d748d6e8f..644de7bca07d 100644
---- a/pkgs/by-name/ma/matterircd/package.nix
-+++ b/pkgs/by-name/ma/matterircd/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/cl/cloudfoundry-cli/package.nix b/pkgs/by-name/cl/cloudfoundry-cli/package.nix
+index 5bc78abfbcff..a32cc8bb88ea 100644
+--- a/pkgs/by-name/cl/cloudfoundry-cli/package.nix
++++ b/pkgs/by-name/cl/cloudfoundry-cli/package.nix
+@@ -8,15 +8,15 @@
  
  buildGoModule (finalAttrs: {
-   pname = "matterircd";
--  version = "0.28.0";
-+  version = "0.29.0";
+   pname = "cloudfoundry-cli";
+-  version = "8.18.0";
++  version = "8.18.3";
  
    src = fetchFromGitHub {
-     owner = "42wim";
-     repo = "matterircd";
+     owner = "cloudfoundry";
+     repo = "cli";
      rev = "v${finalAttrs.version}";
--    sha256 = "sha256-qA07i31fGLLIfWoCBW1f5nvf4AWEIkSXZh22F6rRnpM=";
-+    sha256 = "sha256-7pOhUeUT95nk6kk03xAaIYHgXwr09m6LSbib2YSi1Ck=";
+-    sha256 = "sha256-M7fqd7xidW6+9Er/JhIQWliKWWm0YncCFcxry0b6JNk=";
++    sha256 = "sha256-0+osaSI+qOBGMbkVBvoT69qbXLZLHHOs6ML3kx6OIMQ=";
    };
+-  vendorHash = "sha256-9BDcCZkOft0H8EEn582/eXg6fd/NzPOBGLnqECP1Dyg=";
++  vendorHash = "sha256-8ozKd8kT+QDgk1t86AIdlRObZPooO77mEFGKcpGCy3s=";
  
-   vendorHash = null;
+   subPackages = [ "." ];
+ 
