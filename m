@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbd: 3.25 -> 3.27.0
-Date: Fri, 01 May 2026 00:06:13 +0000
-Message-ID: <515194.c4356985108@nixpkgs.nixlore.dev>
-In-Reply-To: <515194@nixpkgs.nixlore.dev>
-References: <515194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.67.1 -> 0.67.2
+Date: Fri, 01 May 2026 00:06:25 +0000
+Message-ID: <515227.merged.1777593985@nixpkgs.nixlore.dev>
+In-Reply-To: <515227@nixpkgs.nixlore.dev>
+References: <515227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515194#issuecomment-4356985108
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515227
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/515240
+Merged into master as 57cef49accb17969c82582fe8bc83a69bf6e50be.
