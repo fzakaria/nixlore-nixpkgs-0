@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.newrelic_newrelic: 3.85.0 -> 3.85.1
-Date: Fri, 01 May 2026 19:13:52 +0000
-Message-ID: <515400.merged.1777662832@nixpkgs.nixlore.dev>
-In-Reply-To: <515400@nixpkgs.nixlore.dev>
-References: <515400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.modelsearch: 1.3 -> 1.3.1
+Date: Fri, 01 May 2026 19:14:27 +0000
+Message-ID: <515378.merged.1777662867@nixpkgs.nixlore.dev>
+In-Reply-To: <515378@nixpkgs.nixlore.dev>
+References: <515378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515378
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acd2f43ec9bf190a5103d9af32da74dd8885a525.
+Merged into master as 662edea3b8f2caa962be98f4389ae645076de7cc.
