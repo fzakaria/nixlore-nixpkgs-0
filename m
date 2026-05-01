@@ -1,48 +1,53 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cooper-hewitt: use installFonts
-Date: Fri, 01 May 2026 20:19:20 +0000
-Message-ID: <515599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cooper-hewitt: use installFonts
+Date: Fri, 01 May 2026 20:19:21 +0000
+Message-ID: <515599.patch.fe78fd006994@nixpkgs.nixlore.dev>
+In-Reply-To: <515599@nixpkgs.nixlore.dev>
+References: <515599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515599/commits/fe78fd0069944759c623935516e95974f537c84b
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #495640
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515599
-base-commit: 0ce6ccb30fce33e82295f7462d3894f791230dfd
+ pkgs/by-name/co/cooper-hewitt/package.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/co/cooper-hewitt/package.nix b/pkgs/by-name/co/cooper-hewitt/package.nix
+index f016cfe4a8e5..4fd140fa1621 100644
+--- a/pkgs/by-name/co/cooper-hewitt/package.nix
++++ b/pkgs/by-name/co/cooper-hewitt/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchzip,
++  installFonts,
+ }:
+ 
+ stdenvNoCC.mkDerivation {
+@@ -13,20 +14,13 @@ stdenvNoCC.mkDerivation {
+     hash = "sha256-bTlEXQeYNNspvnNdvQhJn6CNBrcSKYWuNWF/N6+3Vb0=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/fonts/opentype
+-    mv *.otf $out/share/fonts/opentype
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = {
+     homepage = "https://www.cooperhewitt.org/open-source-at-cooper-hewitt/cooper-hewitt-the-typeface-by-chester-jenkins/";
+     description = "Contemporary sans serif, with characters composed of modified-geometric curves and arches";
+     license = lib.licenses.ofl;
+     platforms = lib.platforms.all;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ pancaek ];
+   };
+ }
