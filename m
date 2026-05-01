@@ -1,49 +1,58 @@
-From: "hustlerone" <nine-ball@tutanota.com>
+From: "stefan" <stefan.r.boca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/56] libbluray-full: switch from jdk21_headless to jdk21
-Date: Fri, 01 May 2026 21:35:41 +0000
-Message-ID: <515623.patch.ff3abdfdfc1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/56] python3Packages.accelerate: 1.12.0 -> 1.13.0
+Date: Fri, 01 May 2026 21:35:42 +0000
+Message-ID: <515623.patch.6b79f184a0d8@nixpkgs.nixlore.dev>
 In-Reply-To: <515623@nixpkgs.nixlore.dev>
 References: <515623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/ff3abdfdfc1c0d78af3793449da067842eb66cef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/6b79f184a0d803f77775269a3f9b7082c3f3ff49
 X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/huggingface/accelerate/releases/tag/v1.13.0
+Diff: https://github.com/huggingface/accelerate/compare/v1.12.0...v1.13.0
 ---
- pkgs/by-name/li/libbluray/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/accelerate/default.nix          | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/li/libbluray/package.nix b/pkgs/by-name/li/libbluray/package.nix
-index 57183e0bf583..f32dc6936dea 100644
---- a/pkgs/by-name/li/libbluray/package.nix
-+++ b/pkgs/by-name/li/libbluray/package.nix
-@@ -7,7 +7,7 @@
-   meson,
-   ninja,
-   withJava ? false,
--  jdk21_headless,
-+  jdk21,
-   jre21_minimal, # Newer JDK's depend on a release with a fix for https://code.videolan.org/videolan/libbluray/-/issues/46
-   ant,
-   stripJavaArchivesHook,
-@@ -31,7 +31,7 @@ let
-       "java.rmi"
-       "java.xml"
-     ];
--    jdk = jdk21_headless;
-+    jdk = jdk21;
+diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
+index e90ed4ddfe38..0672d6fb97cd 100644
+--- a/pkgs/development/python-modules/accelerate/default.nix
++++ b/pkgs/development/python-modules/accelerate/default.nix
+@@ -34,14 +34,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "accelerate";
+-  version = "1.12.0";
++  version = "1.13.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = "accelerate";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PwwaQSLOm+8Hd3trM1P+jRhYyoWM3QxOe5XT99haEmg=";
++    hash = "sha256-IfKePiU38fUd5HefaS7J1s8Mb6hVmldINemxAJY+83o=";
    };
- in
- stdenv.mkDerivation rec {
-@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
-     pkg-config
-   ]
-   ++ lib.optionals withJava [
--    jdk21_headless
-+    jdk21
-     ant
-     stripJavaArchivesHook
-   ];
+ 
+   buildInputs = [ llvmPackages.openmp ];
+@@ -180,15 +180,7 @@ buildPythonPackage (finalAttrs: {
+   ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
+     # RuntimeError: torch_shm_manager: execl failed: Permission denied
+     "CheckpointTest"
+-  ]
+-  ++
+-    lib.optionals
+-      (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 && (pythonAtLeast "3.14"))
+-      [
+-        # https://github.com/huggingface/accelerate/issues/3899
+-        "test_accelerate_test"
+-        "test_cpu"
+-      ];
++  ];
+ 
+   disabledTestPaths = lib.optionals (!(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64)) [
+     # numerous instances of torch.multiprocessing.spawn.ProcessRaisedException:
