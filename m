@@ -1,19 +1,27 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencollada{,-blender}: drop
-Date: Fri, 01 May 2026 13:07:04 +0000
-Message-ID: <514283.c4359404650@nixpkgs.nixlore.dev>
-In-Reply-To: <514283@nixpkgs.nixlore.dev>
-References: <514283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmalert: Fail if encountering missing rule paths
+Date: Fri, 01 May 2026 13:21:55 +0000
+Message-ID: <514441.rc3173312163@nixpkgs.nixlore.dev>
+In-Reply-To: <514441.patch.29bdb29ab29b@nixpkgs.nixlore.dev>
+References: <514441@nixpkgs.nixlore.dev> <514441.patch.29bdb29ab29b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514283#issuecomment-4359404650
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514441#discussion_r3173312163
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a lot of vendored libs in the source with known vulnerabilities, see more discussion on the [Blender thread](https://devtalk.blender.org/t/moving-collada-i-o-to-legacy-status/34621/10). The Nixpkgs drv does build some of them from the vendored libs (e.g. zlib).
+> diff --git a/nixos/modules/services/monitoring/vmalert.nix b/nixos/modules/services/monitoring/vmalert.nix
+> @@ -25,14 +25,16 @@ let
+> [...]
+> +
+>    mkLine =
+>      key: value:
+>      if value == true then
+>        "-${key}"
+>      else if isList value then
+> -      concatMapStringsSep " " (v: "-${key}=${escapeShellArg (toString v)}") value
+> +      concatMapStringsSep " " (v: "-${key}=${escapeShellArg (mkCliVal v)}") value
 
-IMO a drop of a security-vulnerable pkg with only one in-tree consumer (that’s been approved by that consuming pkg’s maintainer) is probably fine, but I would defer to release managers (cc @yayayayaka @jopejoe1). Realistically, the alternative to dropping (besides just waiting) is to mark as vulnerable, but that’s nearly the same breakage.
-
-There’s [some precedence for backporting drops](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+drop+in%3Atitle+label%3A%22backport+release-25.11%22+is%3Aclosed) as well, including two merged since the breaking change restriction started.
+This seems overly complicated. It seems way easier to just do `escapeShellArg "${v}"`, no?
