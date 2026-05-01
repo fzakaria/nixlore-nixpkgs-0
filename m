@@ -1,57 +1,173 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kicad-testing: 10.0-2026-04-24 -> 10.0-2026-05-09
-Date: Fri, 01 May 2026 10:49:33 +0000
-Message-ID: <515375.patch.ed17e4ff35f0@nixpkgs.nixlore.dev>
-In-Reply-To: <515375@nixpkgs.nixlore.dev>
-References: <515375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.matter-python-client: 0.4.3 -> 0.6.4
+Date: Fri, 01 May 2026 10:50:54 +0000
+Message-ID: <515370.c4358961777@nixpkgs.nixlore.dev>
+In-Reply-To: <515370@nixpkgs.nixlore.dev>
+References: <515370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515375/commits/ed17e4ff35f07f3d063b5da854fd7ce07dda1c64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515370#issuecomment-4358961777
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kicad/versions.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ki/kicad/versions.nix b/pkgs/by-name/ki/kicad/versions.nix
-index 2c2288e38f2b..890806ae81b4 100644
---- a/pkgs/by-name/ki/kicad/versions.nix
-+++ b/pkgs/by-name/ki/kicad/versions.nix
-@@ -25,23 +25,23 @@
-   };
-   "kicad-testing" = {
-     kicadVersion = {
--      version = "10.0-2026-04-24";
-+      version = "10.0-2026-05-09";
-       src = {
--        rev = "af3087321723164309476c75bc60776c70471fc9";
--        sha256 = "1afbky7kbfk8z65jmnfky5p7icjvxv0qm8yikbhmxmzj61ry4fhy";
-+        rev = "58a1e6556bf606cbc8da10733db8a9801cdfade3";
-+        sha256 = "1myln0iyl3z4s9h8867rr4zjka9xw04gdl29pqgj8ivjpm8gxw95";
-       };
-     };
-     libVersion = {
--      version = "10.0-2026-04-24";
-+      version = "10.0-2026-05-09";
-       libSources = {
--        symbols.rev = "49f3091e7fea8d9b935635f3328cbf07b7548625";
--        symbols.sha256 = "0iz4lb33wdsw4f82a0ln8ycgaf39gjws03mvl2j1q9npwj6xl1cm";
--        templates.rev = "66727540677590f988f8448fd3b632d3f26cc1b4";
-+        symbols.rev = "f31042c9759771f10754f02e54344dee750692b1";
-+        symbols.sha256 = "05h8dbygch2kp4s5ikspxngwv999j7jwsiwm4pzwwcrir7dqzdfl";
-+        templates.rev = "db5a3e2a99d5200cabfb03199fe28a5f3ba59191";
-         templates.sha256 = "0zs29zn8qjgxv0w1vyr8yxmj02m8752zagn4vcraqgik46dwg2id";
--        footprints.rev = "ab2f97eaa2ab7769ec3ad0487ff9bcafabe8641a";
--        footprints.sha256 = "0jqgyi1yb2zc6w56ba7xama0wnhrqwbbnf2fqvr47xihvdcvs87v";
--        packages3d.rev = "efef8c6631221341db2549c52b921e33dd05bbb4";
--        packages3d.sha256 = "0jr70ry6inzc2fy3s300z0zlmihbq95ba1zckyd1wwbpplaj1gbl";
-+        footprints.rev = "c076368c29f8f5c3ad2ee7ed91083815b79ddb72";
-+        footprints.sha256 = "1h1v44qc5lvvqvmi1i7b79jhxsfq8snk0mcfl6r73hj6w0b25l84";
-+        packages3d.rev = "3720ad929a99187fc55a8d35895672ef9aaf9cb7";
-+        packages3d.sha256 = "01nbjcs3890hyfmafc623ldmfi9n8sjr5m0wripz5fq5fjdnzqxl";
-       };
-     };
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515370`
+Commit: `f12ca3c4909199bb7ca33dbc76ef0d6c6d7cc62e`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- home-assistant-custom-components.mypyllant
+- home-assistant-custom-components.yandex-station
+- tests.home-assistant-components.google_assistant
+- tests.home-assistant-components.matter
+
+  :white_check_mark: 48 packages built:
+
+- home-assistant
+- home-assistant-custom-components.auth_oidc
+- home-assistant-custom-components.dreo
+- home-assistant-custom-components.elegoo_printer
+- home-assistant-custom-components.frigate
+- home-assistant-custom-components.gtfs-realtime
+- home-assistant-custom-components.hass_web_proxy
+- home-assistant-custom-components.homematicip_local
+- home-assistant-custom-components.midea_ac
+- home-assistant-custom-components.mitsubishi
+- home-assistant-custom-components.moonraker
+- home-assistant-custom-components.octopus_energy
+- home-assistant-custom-components.openplantbook
+- home-assistant-custom-components.oref_alert
+- home-assistant-custom-components.pirate-weather
+- home-assistant-custom-components.plant
+- home-assistant-custom-components.powercalc
+- home-assistant-custom-components.sleep_as_android_mqtt
+- home-assistant-custom-components.thewatchman
+- home-assistant-custom-components.waste_collection_schedule
+- home-assistant.dist
+- python313Packages.matter-python-client
+- python313Packages.matter-python-client.dist
+- python314Packages.homeassistant-stubs
+- python314Packages.homeassistant-stubs.dist
+- python314Packages.matter-python-client
+- python314Packages.matter-python-client.dist
+- tests.home-assistant-components.alexa
+- tests.home-assistant-components.automation
+- tests.home-assistant-components.cast
+- tests.home-assistant-components.cloud
+- tests.home-assistant-components.default_config
+- tests.home-assistant-components.http
+- tests.home-assistant-components.loqed
+- tests.home-assistant-components.miele
+- tests.home-assistant-components.mobile_app
+- tests.home-assistant-components.netatmo
+- tests.home-assistant-components.onedrive
+- tests.home-assistant-components.onedrive_for_business
+- tests.home-assistant-components.overseerr
+- tests.home-assistant-components.owntracks
+- tests.home-assistant-components.plaato
+- tests.home-assistant-components.rachio
+- tests.home-assistant-components.script
+- tests.home-assistant-components.toon
+- tests.home-assistant-components.watts
+- tests.home-assistant-components.withings
+- tests.home-assistant-components.yolink
+
+---
+
+Error logs: `x86_64-linux`
+
+home-assistant-custom-components.mypyllant
+<pre>  File &quot;/nix/store/i53k5a9kngmi9mrjc82mpb8qzh977xqj-homeassistant-2026.4.4/lib/python3.14/site-packages/homeassistant/core.py&quot;, line 902, in async_run_hass_job
+    hassjob.target(*args)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File &quot;/nix/store/i53k5a9kngmi9mrjc82mpb8qzh977xqj-homeassistant-2026.4.4/lib/python3.14/site-packages/homeassistant/helpers/entity_registry.py&quot;, line 1628, in async_device_modified
+    entities = async_entries_for_device(
+        self, event.data[&quot;device_id&quot;], include_disabled_entities=True
+    )
+  File &quot;/nix/store/i53k5a9kngmi9mrjc82mpb8qzh977xqj-homeassistant-2026.4.4/lib/python3.14/site-packages/homeassistant/helpers/entity_registry.py&quot;, line 2262, in async_entries_for_device
+    return registry.entities.get_entries_for_device_id(
+           ^^^^^^^^^^^^^^^^^
+AttributeError: &#x27;EntityRegistry&#x27; object has no attribute &#x27;entities&#x27;
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1488 Registered new water_heater.mypyllant entity: water_heater.a82209a6c2b941c095f4776b125c1b3e0833deaf_domestic_hot_water_0
+INFO     homeassistant.setup:setup.py:393 Setting up calendar
+INFO     homeassistant.components.calendar:entity_platform.py:440 Setting up mypyllant.calendar
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1488 Registered new calendar.mypyllant entity: calendar.a82209a6c2b941c095f4776b125c1b3e0833deaf_domestic_hot_water_0
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1488 Registered new calendar.mypyllant entity: calendar.a82209a6c2b941c095f4776b125c1b3e0833deaf_domestic_hot_water_0_circulating_water_in_a82209a6c2b941c095f4776b125c1b3e0833deaf_domestic_hot_water_0
+=========================== short test summary info ============================
+ERROR tests/test_services.py::test_service_export[test_data3] - AttributeError: &#x27;NoneType&#x27; object has no attribute &#x27;general&#x27;
+ERROR tests/test_services.py::test_service_generate_test_data[test_data3] - AttributeError: &#x27;NoneType&#x27; object has no attribute &#x27;general&#x27;
+================== 315 passed, 16 skipped, 2 errors in 34.26s ==================</pre>
+
+home-assistant-custom-components.yandex-station
+<pre>            &quot;xy_color&quot;: None,
+        }
+E       AssertionError: assert {&#x27;min_color_t...re.EFFECT: 4&gt;} == {&#x27;brightness&#x27;...n&#x27;: None, ...}
+E
+E         Omitting 13 identical items, use -vv to show
+E         Right contains 3 more items:
+E         {&#x27;color_temp&#x27;: None, &#x27;max_mireds&#x27;: 370, &#x27;min_mireds&#x27;: 153}
+E         Use -v to get more diff
+
+tests/test_light.py:840: AssertionError
+=============================== warnings summary ===============================
+../../nix/store/i53k5a9kngmi9mrjc82mpb8qzh977xqj-homeassistant-2026.4.4/lib/python3.14/site-packages/homeassistant/components/http/__init__.py:350
+  /nix/store/i53k5a9kngmi9mrjc82mpb8qzh977xqj-homeassistant-2026.4.4/lib/python3.14/site-packages/homeassistant/components/http/__init__.py:350: DeprecationWarning: Inheritance class HomeAssistantApplication from web.Application is discouraged
+    class HomeAssistantApplication(web.Application):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_light.py::test_issue465 - AssertionError: assert {&#x27;brightness&#x27;...t&#x27;: None, ...} == {&#x27;brightness&#x27;...n&#x27;...
+FAILED tests/test_light.py::test_strip - AssertionError: assert {&#x27;min_color_t...re.EFFECT: 4&gt;} == {&#x27;brightness&#x27;...n&#x27;...
+============ 2 failed, 48 passed, 2 deselected, 1 warning in 2.12s =============</pre>
+
+tests.home-assistant-components.google_assistant
+<pre>        async_setup_entry = &lt;function async_setup_entry at 0x7fff602f9430&gt;
+        callback   = &lt;function callback at 0x7ffff2e75f30&gt;
+        clusters   = &lt;module &#x27;chip.clusters.Objects&#x27; from &#x27;/nix/store/kb5ik9z4j1lybjivsbi32d5adlrk5xw2-python3.14-matter-python-client-0.6.4/lib/python3.14/site-packages/chip/clusters/Objects.py&#x27;&gt;
+        dataclass  = &lt;function dataclass at 0x7ffff70cc3b0&gt;
+        device_types = &lt;module &#x27;matter_server.client.models.device_types&#x27; from &#x27;/nix/store/kb5ik9z4j1lybjivsbi32d5adlrk5xw2-python3.14-matter-python-client-0.6.4/lib/python3.14/site-packages/matter_server/client/models/device_types.py&#x27;&gt;
+        get_matter = &lt;function get_matter at 0x7fff603a7c10&gt;
+=============================== warnings summary ===============================
+homeassistant/runner.py:176
+  /build/source/homeassistant/runner.py:176: DeprecationWarning: &#x27;asyncio.DefaultEventLoopPolicy&#x27; is deprecated and slated for removal in Python 3.16
+    class HassEventLoopPolicy(asyncio.DefaultEventLoopPolicy):  # type: ignore[name-defined,misc]
+
+tests/conftest.py:154
+  /build/source/tests/conftest.py:154: DeprecationWarning: &#x27;asyncio.set_event_loop_policy&#x27; is deprecated and slated for removal in Python 3.16
+    asyncio.set_event_loop_policy(runner.HassEventLoopPolicy(False))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/components/google_assistant/test_helpers.py - AttributeError: module &#x27;matter_server.client.models.device_types&#x27; has no at...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 2 warnings, 1 error in 10.04s =========================</pre>
+
+tests.home-assistant-components.matter
+<pre>        device_types = &lt;module &#x27;matter_server.client.models.device_types&#x27; from &#x27;/nix/store/kb5ik9z4j1lybjivsbi32d5adlrk5xw2-python3.14-matter-python-client-0.6.4/lib/python3.14/site-packages/matter_server/client/models/device_types.py&#x27;&gt;
+        get_matter = &lt;function get_matter at 0x7fffeb814670&gt;
+=============================== warnings summary ===============================
+homeassistant/runner.py:176
+  /build/source/homeassistant/runner.py:176: DeprecationWarning: &#x27;asyncio.DefaultEventLoopPolicy&#x27; is deprecated and slated for removal in Python 3.16
+    class HassEventLoopPolicy(asyncio.DefaultEventLoopPolicy):  # type: ignore[name-defined,misc]
+
+tests/conftest.py:154
+  /build/source/tests/conftest.py:154: DeprecationWarning: &#x27;asyncio.set_event_loop_policy&#x27; is deprecated and slated for removal in Python 3.16
+    asyncio.set_event_loop_policy(runner.HassEventLoopPolicy(False))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/components/matter/test_adapter.py - AttributeError: module &#x27;matter_server.client.models.device_types&#x27; has no at...
+ERROR tests/components/matter/test_api.py - AttributeError: module &#x27;matter_server.client.models.device_types&#x27; has no at...
+ERROR tests/components/matter/test_diagnostics.py - AttributeError: module &#x27;matter_server.client.models.device_types&#x27; has no at...
+ERROR tests/components/matter/test_update.py - AttributeError: module &#x27;matter_server.client.models.device_types&#x27; has no at...
+ERROR tests/components/matter/test_water_heater.py - AttributeError: module &#x27;matter_server.client.models.device_types&#x27; has no at...
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!!
+======================== 2 warnings, 5 errors in 6.68s =========================</pre>
