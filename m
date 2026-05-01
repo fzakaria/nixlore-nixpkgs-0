@@ -1,46 +1,56 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treefmt: use structuredAttrs instead of passAsFile in test
-Date: Fri, 01 May 2026 11:43:58 +0000
-Message-ID: <515389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treefmt: use structuredAttrs instead of passAsFile in test
+Date: Fri, 01 May 2026 11:43:59 +0000
+Message-ID: <515389.patch.958259c3fb8c@nixpkgs.nixlore.dev>
+In-Reply-To: <515389@nixpkgs.nixlore.dev>
+References: <515389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515389/commits/958259c3fb8c49db32ec3fa2711c06e8dbd57102
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515389
-base-commit: c3db3eb3ddca9ca506abce37cf9d6c1633e15cb7
+ pkgs/by-name/tr/treefmt/tests.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/tr/treefmt/tests.nix b/pkgs/by-name/tr/treefmt/tests.nix
+index c13b26b67b0f..57bcfda45cd3 100644
+--- a/pkgs/by-name/tr/treefmt/tests.nix
++++ b/pkgs/by-name/tr/treefmt/tests.nix
+@@ -72,10 +72,6 @@ in
+     runCommand "run-nixfmt-example"
+       {
+         nativeBuildInputs = [ nixfmtExamplePackage ];
+-        passAsFile = [
+-          "input"
+-          "expected"
+-        ];
+         input = ''
+           {
+             foo="bar";
+@@ -90,18 +86,19 @@ in
+             list = [ ];
+           }
+         '';
++        __structuredAttrs = true;
+       }
+       ''
+         export XDG_CACHE_HOME=$(mktemp -d)
+         # The example config assumes the tree root has a .git/index file
+         mkdir .git && touch .git/index
+ 
+-        # Copy the input file, then format it using the wrapped treefmt
+-        cp $inputPath input.nix
++        # Create the input file, then format it using the wrapped treefmt
++        printf "%s" "$input" > input.nix
+         treefmt
+ 
+         # Assert that input.nix now matches expected
+-        if diff -u $expectedPath input.nix; then
++        if diff -u <(printf "%s" "$expected") input.nix; then
+           touch $out
+         else
+           echo
