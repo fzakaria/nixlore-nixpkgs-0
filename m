@@ -1,29 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebook: 0.3.37 -> 0.3.38
-Date: Fri, 01 May 2026 05:01:32 +0000
-Message-ID: <515297.c4357907699@nixpkgs.nixlore.dev>
-In-Reply-To: <515297@nixpkgs.nixlore.dev>
-References: <515297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison: 2.53.8 -> 2.54.0
+Date: Fri, 01 May 2026 05:01:37 +0000
+Message-ID: <515282.r4210023801@nixpkgs.nixlore.dev>
+In-Reply-To: <515282@nixpkgs.nixlore.dev>
+References: <515282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515297#issuecomment-4357907699
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515282#pullrequestreview-4210023801
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpds wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jpds is a maintainer of all touched packages on the master branch.
+Will drop compatibility with pre-2.52.0, but we've had 2.53 since 23.11, presumably safe.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Tested working.
+
+Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>
