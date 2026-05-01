@@ -1,53 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.url-normalize: migrate to finalAttrs
-Date: Fri, 01 May 2026 11:47:28 +0000
-Message-ID: <515391.patch.0e76884b453e@nixpkgs.nixlore.dev>
-In-Reply-To: <515391@nixpkgs.nixlore.dev>
-References: <515391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nextcloud: don't leak occ commands to journal
+Date: Fri, 01 May 2026 11:47:35 +0000
+Message-ID: <515392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515391/commits/0e76884b453efe3f0ded3839228bdff3a82f6a00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515392
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/url-normalize/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Closes #513470
 
-diff --git a/pkgs/development/python-modules/url-normalize/default.nix b/pkgs/development/python-modules/url-normalize/default.nix
-index a712357096a6..149a7f542020 100644
---- a/pkgs/development/python-modules/url-normalize/default.nix
-+++ b/pkgs/development/python-modules/url-normalize/default.nix
-@@ -9,7 +9,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "url-normalize";
-   version = "3.0.0";
-   pyproject = true;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "niksite";
-     repo = "url-normalize";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-RZORbZfeRfzGJFsLXJUuqXVFsD8TfcHzjBGb80cTetQ=";
-   };
- 
-@@ -34,10 +34,10 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "url_normalize" ];
- 
-   meta = {
--    changelog = "https://github.com/niksite/url-normalize/blob/${src.tag}/CHANGELOG.md";
-     description = "URL normalization for Python";
-     homepage = "https://github.com/niksite/url-normalize";
-+    changelog = "https://github.com/niksite/url-normalize/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+`nextcloud-occ` can be used to set sensitive parameters in `config.php`.
+However, the entire argv unconditionally ends up in the journal's
+metadata. Even with `--description=` being set, the full command is
+logged and thus persisted.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515392
+base-commit: a1671d01427a8a81bf81bdef5d85a57733a13eef
