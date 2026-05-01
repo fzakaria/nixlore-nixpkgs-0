@@ -1,27 +1,15 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.125.0 -> 0.128.0
-Date: Fri, 01 May 2026 07:33:03 +0000
-Message-ID: <515153.c4358342155@nixpkgs.nixlore.dev>
-In-Reply-To: <515153@nixpkgs.nixlore.dev>
-References: <515153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] shogihome: 1.27.0 -> 1.27.1
+Date: Fri, 01 May 2026 07:33:13 +0000
+Message-ID: <515324.c4358342575@nixpkgs.nixlore.dev>
+In-Reply-To: <515324@nixpkgs.nixlore.dev>
+References: <515324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515153#issuecomment-4358342155
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515324#issuecomment-4358342575
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 515153`
-Commit: `d964bbeabd121aac884bf1cb8e8596ce0c368e96`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- codex
+@NixOS/nixpkgs-merge-bot merge
