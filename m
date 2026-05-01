@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages.duckdb-ffi: include duckdb C++ library
-Date: Fri, 01 May 2026 08:36:51 +0000
-Message-ID: <506489.c4358528026@nixpkgs.nixlore.dev>
-In-Reply-To: <506489@nixpkgs.nixlore.dev>
-References: <506489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] minizip-ng{-compat}: split compat, fixup cmake options, 4.1.0 -> 4.2.1, strictDeps, add kuflierl as maintainer
+Date: Fri, 01 May 2026 12:35:19 +0000
+Message-ID: <506086.c4359287269@nixpkgs.nixlore.dev>
+In-Reply-To: <506086@nixpkgs.nixlore.dev>
+References: <506086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506489#issuecomment-4358528026
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506086#issuecomment-4359287269
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well the explicit bound may exist for a reason which is what I was concerned about.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6836
