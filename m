@@ -1,46 +1,37 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] autobrr: 1.76.0 -> 1.77.0
-Date: Fri, 01 May 2026 17:18:22 +0000
-Message-ID: <515547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] autobrr: 1.76.0 -> 1.77.0
+Date: Fri, 01 May 2026 17:18:23 +0000
+Message-ID: <515547.patch.8459e1615b6f@nixpkgs.nixlore.dev>
+In-Reply-To: <515547@nixpkgs.nixlore.dev>
+References: <515547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515547/commits/8459e1615b6f5bc128f6bf798dcd1411feee5c1d
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515547
-base-commit: 8cdd1c102d68bd3bad4a789c7d3bbeec8b954e56
+ pkgs/by-name/au/autobrr/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
+index da87e3dcd880..8acc84a56a28 100644
+--- a/pkgs/by-name/au/autobrr/package.nix
++++ b/pkgs/by-name/au/autobrr/package.nix
+@@ -16,12 +16,12 @@
+ 
+ let
+   pname = "autobrr";
+-  version = "1.76.0";
++  version = "1.77.0";
+   src = fetchFromGitHub {
+     owner = "autobrr";
+     repo = "autobrr";
+     tag = "v${version}";
+-    hash = "sha256-MGqsRRN73L6i/lhdhnoi3ehnDIRDQpgFYluO6ZeOPT0=";
++    hash = "sha256-Rz2rPV1IigaaSwk18vldNQ1RRK9cUJPy4yYkL1KTURw=";
+   };
+ 
+   autobrr-web = stdenvNoCC.mkDerivation {
