@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firebase-tools: 15.15.0 -> 15.16.0
-Date: Fri, 01 May 2026 21:38:25 +0000
-Message-ID: <515301.c4361766201@nixpkgs.nixlore.dev>
-In-Reply-To: <515301@nixpkgs.nixlore.dev>
-References: <515301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 2.0.67 -> 2.1.32
+Date: Fri, 01 May 2026 21:38:26 +0000
+Message-ID: <515485.c4361766256@nixpkgs.nixlore.dev>
+In-Reply-To: <515485@nixpkgs.nixlore.dev>
+References: <515485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515301#issuecomment-4361766201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515485#issuecomment-4361766256
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
