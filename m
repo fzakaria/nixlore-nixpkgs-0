@@ -1,10 +1,12 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: don't leak occ commands to journal
-Date: Fri, 01 May 2026 11:47:35 +0000
-Message-ID: <515392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: warn on secrets from OCC ending up in the journal
+Date: Fri, 01 May 2026 11:47:36 +0000
+Message-ID: <515392.patch.85022a753c68@nixpkgs.nixlore.dev>
+In-Reply-To: <515392@nixpkgs.nixlore.dev>
+References: <515392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515392/commits/85022a753c68f72da970c2e85d6a468fa3d477bf
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,38 +18,23 @@ Closes #513470
 However, the entire argv unconditionally ends up in the journal's
 metadata. Even with `--description=` being set, the full command is
 logged and thus persisted.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515392
-base-commit: a1671d01427a8a81bf81bdef5d85a57733a13eef
+ nixos/modules/services/web-apps/nextcloud.md | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.md b/nixos/modules/services/web-apps/nextcloud.md
+index 0becc863590b..69d7053d1adc 100644
+--- a/nixos/modules/services/web-apps/nextcloud.md
++++ b/nixos/modules/services/web-apps/nextcloud.md
+@@ -68,6 +68,11 @@ It requires elevated permissions to become the `nextcloud` user. Given the way t
+ escalation is implemented, parameters passed via the environment to Nextcloud are
+ currently ignored, except for `OC_PASS` and `NC_PASS`.
+ 
++::: {.warning}
++When Polkit is enabled, the command being executed by `nextcloud-occ` might be logged
++into the system's journal. Be careful to not leak secrets that way!
++:::
++
+ Custom service units that need to run `nextcloud-occ` either need elevated privileges
+ or the systemd configuration from `nextcloud-setup.service` (recommended):
+ 
