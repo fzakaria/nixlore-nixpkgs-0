@@ -1,15 +1,17 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nodejs 20 EOL
-Date: Fri, 01 May 2026 19:54:00 +0000
-Message-ID: <515284.c4361315758@nixpkgs.nixlore.dev>
-In-Reply-To: <515284@nixpkgs.nixlore.dev>
-References: <515284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-hyprland: init at 1.3
+Date: Fri, 01 May 2026 20:06:41 +0000
+Message-ID: <515253.rc3174969946@nixpkgs.nixlore.dev>
+In-Reply-To: <515253.patch.e5c239dbabb0@nixpkgs.nixlore.dev>
+References: <515253@nixpkgs.nixlore.dev> <515253.patch.e5c239dbabb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515284#issuecomment-4361315758
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515253#discussion_r3174969946
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`dashy-ui` just got a major release that includes a newer node version, I was planning on waiting for a few hotfix releases to allow time for bugs to get ironed out (there were some migration/regression issues). I can get it merged sooner if necessary.
+> diff --git a/pkgs/by-name/ca/catppuccin-hyprland/package.nix b/pkgs/by-name/ca/catppuccin-hyprland/package.nix
+
+I'll be honest here, the size of the output of the catppuccin hyprland theme is tiny and the compile time is fast too, so we may as well just install all the flavors. Also when in doubt for catppuccin stuff, use the american spellings (e.g. `flavours` -> `flavors`)
