@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faudio: 26.04 -> 26.05
-Date: Fri, 01 May 2026 17:50:14 +0000
-Message-ID: <515554.patch.f0098cea258c@nixpkgs.nixlore.dev>
-In-Reply-To: <515554@nixpkgs.nixlore.dev>
-References: <515554@nixpkgs.nixlore.dev>
+Subject: No e2fsprogs in ISO image
+Date: Fri, 01 May 2026 17:51:03 +0000
+Message-ID: <515555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515554/commits/f0098cea258c8da58890e5dfa06d557e538bdecc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515555
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/faudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Since 5620d245adf03c58b74f803031ba2a85d204db31 (https://github.com/NixOS/nixpkgs/pull/435781), e2fsprogs (containing things like `fsck.ext4`) is not installed in the default minimal ISO image. (Please investigate the root cause, there might be more things missing!)
 
-diff --git a/pkgs/by-name/fa/faudio/package.nix b/pkgs/by-name/fa/faudio/package.nix
-index 58e304a7bfa1..946d585ca59a 100644
---- a/pkgs/by-name/fa/faudio/package.nix
-+++ b/pkgs/by-name/fa/faudio/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "faudio";
--  version = "26.04";
-+  version = "26.05";
- 
-   src = fetchFromGitHub {
-     owner = "FNA-XNA";
-     repo = "FAudio";
-     tag = finalAttrs.version;
--    hash = "sha256-Vbz/7C8yHgNJBnh8Tk5HsEcbpiQwqL0dj0T0afEZXRw=";
-+    hash = "sha256-VrY6NbmnUk6fUEa3+NukcuPRaH+RbFrT9bnN4Rnuxuk=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+```shellsession
+nixpkgs/nixos $ ls $(nix-build -A config.system.path -I nixos-config=modules/installer/cd-dvd/installation-cd-minimal.nix default.nix)/bin/fsck.*
+/nix/store/i56mfqjh5chdi6k1x9r2krfk39kmw76f-system-path/bin/fsck.btrfs
+/nix/store/i56mfqjh5chdi6k1x9r2krfk39kmw76f-system-path/bin/fsck.cramfs
+/nix/store/i56mfqjh5chdi6k1x9r2krfk39kmw76f-system-path/bin/fsck.f2fs
+/nix/store/i56mfqjh5chdi6k1x9r2krfk39kmw76f-system-path/bin/fsck.fat
+/nix/store/i56mfqjh5chdi6k1x9r2krfk39kmw76f-system-path/bin/fsck.minix
+/nix/store/i56mfqjh5chdi6k1x9r2krfk39kmw76f-system-path/bin/fsck.msdos
+/nix/store/i56mfqjh5chdi6k1x9r2krfk39kmw76f-system-path/bin/fsck.vfat
+/nix/store/i56mfqjh5chdi6k1x9r2krfk39kmw76f-system-path/bin/fsck.xfs
+/nix/store/i56mfqjh5chdi6k1x9r2krfk39kmw76f-system-path/bin/fsck.zfs
+```
+
+cc @NixOS/systemd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/515555
