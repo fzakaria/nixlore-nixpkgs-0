@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghalint: 1.5.5 -> 1.5.6
-Date: Fri, 01 May 2026 12:38:17 +0000
-Message-ID: <515449.patch.cc0555eeab1a@nixpkgs.nixlore.dev>
-In-Reply-To: <515449@nixpkgs.nixlore.dev>
-References: <515449@nixpkgs.nixlore.dev>
+Subject: Gnutls: gnutls: security bypass allows acceptance of revoked server certificates via crafted ocsp response
+Date: Fri, 01 May 2026 12:38:39 +0000
+Message-ID: <515450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515449/commits/cc0555eeab1a3db07bdfaa991242b249b6220e23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515450
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghalint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2026-3832](https://nvd.nist.gov/vuln/detail/CVE-2026-3832)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1339)
 
-diff --git a/pkgs/by-name/gh/ghalint/package.nix b/pkgs/by-name/gh/ghalint/package.nix
-index a6a755fe68bd..82bbefe9a324 100644
---- a/pkgs/by-name/gh/ghalint/package.nix
-+++ b/pkgs/by-name/gh/ghalint/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ghalint";
--  version = "1.5.5";
-+  version = "1.5.6";
- 
-   src = fetchFromGitHub {
-     owner = "suzuki-shunsuke";
-     repo = "ghalint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xAXcvvSwcJjdG2BCItBLdsu6vZiID5FmRYYF9PZe1QE=";
-+    hash = "sha256-u85vX9lg5JKUvRjFloE4KZUm/qs8RmjoY/hybtJk/kc=";
-   };
- 
--  vendorHash = "sha256-XIalA/usvyvzrvGU7Ygf1DWSlTm1YYaN+X0Xm+YiiTI=";
-+  vendorHash = "sha256-n++Rq79KHyRVhIXIdN9IOADTGEG73Wl2SUq/YEo++WM=";
- 
-   subPackages = [ "cmd/ghalint" ];
- 
+## Description
+
+A flaw was found in gnutls. A remote attacker could exploit this vulnerability by presenting a specially crafted Online Certificate Status Protocol (OCSP) response during a TLS handshake. Due to a logic error in how gnutls processes multi-record OCSP responses, a client with OCSP verification enabled may incorrectly accept a revoked server certificate, potentially leading to a compromise of trust.
+
+## References
+
+- https://gitlab.com/gnutls/gnutls/-/issues/1801 (`exploit`)
+
+**3.7 LOW** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+
+Affected packages
+- `gnutls` (3.8.12@nixos-25.11, 3.8.12@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/515450
