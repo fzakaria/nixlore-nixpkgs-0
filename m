@@ -1,33 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/56] grafanaPlugins.grafadruid-druid-datasource: 1.7.0 -> 1.8.0
-Date: Fri, 01 May 2026 21:36:17 +0000
-Message-ID: <515623.patch.1ae82c5812d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/56] stress-ng: 0.21.00 -> 0.21.01
+Date: Fri, 01 May 2026 21:36:18 +0000
+Message-ID: <515623.patch.4e7484c5ea0b@nixpkgs.nixlore.dev>
 In-Reply-To: <515623@nixpkgs.nixlore.dev>
 References: <515623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/1ae82c5812d6bf7a2fe19c109111bc8c8255dd33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/4e7484c5ea0bd41d8573f308ee6ed223c3299c28
 X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../grafana/plugins/grafadruid-druid-datasource/default.nix   | 4 ++--
+ pkgs/by-name/st/stress-ng/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafadruid-druid-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafadruid-druid-datasource/default.nix
-index adc045f07dc0..dae817af6bb0 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafadruid-druid-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafadruid-druid-datasource/default.nix
-@@ -2,8 +2,8 @@
+diff --git a/pkgs/by-name/st/stress-ng/package.nix b/pkgs/by-name/st/stress-ng/package.nix
+index 5c729a6ed242..17acae34113b 100644
+--- a/pkgs/by-name/st/stress-ng/package.nix
++++ b/pkgs/by-name/st/stress-ng/package.nix
+@@ -18,13 +18,13 @@
  
- grafanaPlugin {
-   pname = "grafadruid-druid-datasource";
--  version = "1.7.0";
--  zipHash = "sha256-aVAIk5x+zKdq5SYjsl5LekZ96LW7g/ykaq/lPUNUi7k=";
-+  version = "1.8.0";
-+  zipHash = "sha256-iCd6OejO+AQtN3tzEJUDZUGa4Fg1X9k4DzUXN9U0Udc=";
-   meta = {
-     description = "Connects Grafana to Druid";
-     license = lib.licenses.asl20;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "stress-ng";
+-  version = "0.21.00";
++  version = "0.21.01";
+ 
+   src = fetchFromGitHub {
+     owner = "ColinIanKing";
+     repo = "stress-ng";
+     tag = "V${finalAttrs.version}";
+-    hash = "sha256-kFIrbt/jJuQnuWmQUBuiFGuAfBb2pUtujhj6bwpDF4k=";
++    hash = "sha256-GC9FN8nHhBLS9E+7kN0aNAIo8VbUIPG26/bRUarsiIc=";
+   };
+ 
+   postPatch = ''
