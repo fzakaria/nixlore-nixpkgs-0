@@ -1,17 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: set meta.{position,license,teams,identifiers.cpeParts}
-Date: Fri, 01 May 2026 18:16:53 +0000
-Message-ID: <512181.r4212644358@nixpkgs.nixlore.dev>
-In-Reply-To: <512181@nixpkgs.nixlore.dev>
-References: <512181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmix: ensure build info pointing to dev outputs is removed
+Date: Fri, 01 May 2026 18:21:29 +0000
+Message-ID: <512074.c4360899469@nixpkgs.nixlore.dev>
+In-Reply-To: <512074@nixpkgs.nixlore.dev>
+References: <512074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512181#pullrequestreview-4212644358
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512074#issuecomment-4360899469
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+@wegank  that is possible. I have no access to darwin builders.
