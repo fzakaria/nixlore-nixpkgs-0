@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison: 2.53.8 -> 2.54.0
-Date: Fri, 01 May 2026 06:06:17 +0000
-Message-ID: <515282.merged.1777615577@nixpkgs.nixlore.dev>
-In-Reply-To: <515282@nixpkgs.nixlore.dev>
-References: <515282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kavita: 0.8.8.3 -> 0.9.0.2
+Date: Fri, 01 May 2026 06:08:28 +0000
+Message-ID: <515309.c4358094951@nixpkgs.nixlore.dev>
+In-Reply-To: <515309@nixpkgs.nixlore.dev>
+References: <515309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515282
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515309#issuecomment-4358094951
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c4a37782c2bee477ed2a3050b17a789a68becd2.
+@ofborg test kavita
