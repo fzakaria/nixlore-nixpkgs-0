@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.acme-tiny: 5.0.2 -> 5.0.3
-Date: Fri, 01 May 2026 18:56:33 +0000
-Message-ID: <515231.r4212843502@nixpkgs.nixlore.dev>
-In-Reply-To: <515231@nixpkgs.nixlore.dev>
-References: <515231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.copier: 9.14.3 -> 9.15.0
+Date: Fri, 01 May 2026 18:57:31 +0000
+Message-ID: <515249.merged.1777661851@nixpkgs.nixlore.dev>
+In-Reply-To: <515249@nixpkgs.nixlore.dev>
+References: <515249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515231#pullrequestreview-4212843502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515249
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 84cab538fa9cfcf504515f7ecbf98c41d8c1f899.
