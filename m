@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.edalize: 0.6.1 -> 0.6.8
-Date: Wed, 22 Apr 2026 02:17:04 +0000
-Message-ID: <448495.c4293106529@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 05:37:30 +0000
+Message-ID: <448495.c4358007590@nixpkgs.nixlore.dev>
 In-Reply-To: <448495@nixpkgs.nixlore.dev>
 References: <448495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448495#issuecomment-4293106529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448495#issuecomment-4358007590
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for python3Packages.edalize is: Abstraction library for interfa
 
 meta.homepage for python3Packages.edalize is: https://github.com/olofk/edalize
 
-meta.changelog for python3Packages.edalize is: https://github.com/olofk/edalize/releases/tag/v0.6.7
+meta.changelog for python3Packages.edalize is: https://github.com/olofk/edalize/releases/tag/v0.6.8
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,8 +33,8 @@ meta.changelog for python3Packages.edalize is: https://github.com/olofk/edalize/
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.6.7 with grep in /nix/store/zfa5cns79gllsd23bq5wr8anm38mf5lf-python3.13-edalize-0.6.7
-- found 0.6.7 in filename of file in /nix/store/zfa5cns79gllsd23bq5wr8anm38mf5lf-python3.13-edalize-0.6.7
+- found 0.6.8 with grep in /nix/store/dcgzn20j2cmr51jf82cr07habdhsrzba-python3.13-edalize-0.6.8
+- found 0.6.8 in filename of file in /nix/store/dcgzn20j2cmr51jf82cr07habdhsrzba-python3.13-edalize-0.6.8
 
 ---
 
@@ -56,7 +56,7 @@ silice
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/zfa5cns79gllsd23bq5wr8anm38mf5lf-python3.13-edalize-0.6.7 \
+nix-store -r /nix/store/dcgzn20j2cmr51jf82cr07habdhsrzba-python3.13-edalize-0.6.8 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -68,16 +68,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.edalize https://github.com/r-ryantm/nixpkgs/archive/41b7706668cfb86ec46dc3030f0772a00372bf2c.tar.gz
+nix-build -A python3Packages.edalize https://github.com/r-ryantm/nixpkgs/archive/662ce007cc937dc10682e849ff19cef22e59e1ec.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/41b7706668cfb86ec46dc3030f0772a00372bf2c#python3Packages.edalize
+nix build github:r-ryantm/nixpkgs/662ce007cc937dc10682e849ff19cef22e59e1ec#python3Packages.edalize
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/zfa5cns79gllsd23bq5wr8anm38mf5lf-python3.13-edalize-0.6.7
-ls -la /nix/store/zfa5cns79gllsd23bq5wr8anm38mf5lf-python3.13-edalize-0.6.7/bin
+ls -la /nix/store/dcgzn20j2cmr51jf82cr07habdhsrzba-python3.13-edalize-0.6.8
+ls -la /nix/store/dcgzn20j2cmr51jf82cr07habdhsrzba-python3.13-edalize-0.6.8/bin
 ```
 ---
 
@@ -95,7 +95,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `41b7706668cfb86ec46dc3030f0772a00372bf2c`
+Commit: `662ce007cc937dc10682e849ff19cef22e59e1ec`
 
 ---
 ### `x86_64-linux`
