@@ -1,59 +1,53 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-typify: 0.6.1 -> 0.6.2
-Date: Fri, 01 May 2026 01:06:48 +0000
-Message-ID: <515257.patch.19ef658fe384@nixpkgs.nixlore.dev>
-In-Reply-To: <515257@nixpkgs.nixlore.dev>
-References: <515257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.{compiler,packages}.microhs: Support cross
+Date: Fri, 01 May 2026 01:08:42 +0000
+Message-ID: <515258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515257/commits/19ef658fe384d191009eaf3195b4833b329abec6
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515258
+X-GitHub-Login: AlexandreTunstall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-typify/package.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+Fix cross-compilation for `haskell.compiler.microhs` and `haskell.packages.microhs`.
 
-diff --git a/pkgs/by-name/ca/cargo-typify/package.nix b/pkgs/by-name/ca/cargo-typify/package.nix
-index 94ba952b5786..b292a4632890 100644
---- a/pkgs/by-name/ca/cargo-typify/package.nix
-+++ b/pkgs/by-name/ca/cargo-typify/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-typify";
--  version = "0.6.1";
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "oxidecomputer";
-     repo = "typify";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-tsZY+Ygh+9xOOAKcNh2U2k47o+uNAC2zguL+qW/wiqg=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Ym3xPMn36+Y8dnImmuegjwrARPzozhwI+qhDCXmFsHg=";
-   };
- 
--  cargoHash = "sha256-K5Fj261Jh+NVipR71cYo5CqHx31czfgs6kr6uifHvaw=";
-+  cargoHash = "sha256-3hh4M5cqwLDHcHI+YGKXQOeTXGcVTec+xk+mZcVp0IU=";
- 
-   nativeBuildInputs = [
-     rustfmt
-@@ -46,13 +46,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --set RUSTFMT "${lib.getExe rustfmt}"
-   '';
- 
--  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
--
-   meta = {
-     description = "JSON Schema to Rust type converter";
--    mainProgram = "cargo-typify";
-     homepage = "https://github.com/oxidecomputer/typify";
-+    changelog = "https://github.com/oxidecomputer/typify/blob/${finalAttrs.src.tag}/CHANGELOG.adoc";
-     license = with lib.licenses; [ asl20 ];
-     maintainers = with lib.maintainers; [ iamanaws ];
-+    mainProgram = "cargo-typify";
-   };
- })
+Tested:
+
+* `pkgsCross.riscv64.haskell.compiler.microhs`
+* `pkgsCross.riscv64.haskell.packages.microhs.hscolour`
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515258
+base-commit: 9e95613617772cde99c99bdeafad44ca609004b6
