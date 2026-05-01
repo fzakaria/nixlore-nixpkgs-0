@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lenianiva" <lenianiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-notify: 0.2.1 -> 0.2.2 + clean + adopt
-Date: Fri, 01 May 2026 02:22:37 +0000
-Message-ID: <496919.merged.1777602157@nixpkgs.nixlore.dev>
-In-Reply-To: <496919@nixpkgs.nixlore.dev>
-References: <496919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openbao: Allow openbao service sockets to be accessed by other services
+Date: Fri, 01 May 2026 04:03:25 +0000
+Message-ID: <496820.c4357737269@nixpkgs.nixlore.dev>
+In-Reply-To: <496820@nixpkgs.nixlore.dev>
+References: <496820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496919
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496820#issuecomment-4357737269
+X-GitHub-Login: lenianiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d09f2267676ab7e3996db7fcf933e28372f9093f.
+> @lenianiva sorry for not finding the time to respond to you earlier. There is just a lot on my plate to balance lately.
+> 
+> Would you be fine with me pushing an additional commit for a test and maybe to amend the existing commit? I think that would spare us from another review round. I know you ticked the little "_Maintainers are allowed to edit this pull request._" box when opening this PR, but I just want to double-check with you on this.
+
+sure
