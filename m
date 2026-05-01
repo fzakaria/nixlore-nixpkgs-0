@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] minizip-ng{-compat}: split compat, fixup cmake options, 4.1.0 -> 4.2.1, strictDeps, add kuflierl as maintainer
-Date: Fri, 01 May 2026 12:35:19 +0000
-Message-ID: <506086.c4359287269@nixpkgs.nixlore.dev>
-In-Reply-To: <506086@nixpkgs.nixlore.dev>
-References: <506086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamPackages.buildMix: compile non-deterministic deps in $out/src
+Date: Fri, 01 May 2026 13:03:59 +0000
+Message-ID: <506184.c4359393043@nixpkgs.nixlore.dev>
+In-Reply-To: <506184@nixpkgs.nixlore.dev>
+References: <506184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506086#issuecomment-4359287269
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506184#issuecomment-4359393043
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6836
+Why is it necessary to change the global default for this? Can't surface, or other packages, disable deterministic individually?
