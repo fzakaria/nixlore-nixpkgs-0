@@ -1,51 +1,67 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpstan: 2.1.51 -> 2.1.54
-Date: Fri, 01 May 2026 10:08:44 +0000
-Message-ID: <515261.c4358828673@nixpkgs.nixlore.dev>
-In-Reply-To: <515261@nixpkgs.nixlore.dev>
-References: <515261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] grocy: fix vendorHash
+Date: Fri, 01 May 2026 10:09:00 +0000
+Message-ID: <515350.r4210799000@nixpkgs.nixlore.dev>
+In-Reply-To: <515350@nixpkgs.nixlore.dev>
+References: <515350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515261#issuecomment-4358828673
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515350#pullrequestreview-4210799000
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Tested with `nixpkgs-review-gha` to ensure other drvs in the store don't affect it this time.
+nixpkgs-review-gha appears to only be able to run the tests on x86_64-linux.
+
+## `nixpkgs-review` result for [#515350](https://github.com/NixOS/nixpkgs/pull/515350)
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 515261`
-Commit: [`512d4bc3c37d80d866426a56f544d9e696d916d3`](https://github.com/NixOS/nixpkgs/commit/512d4bc3c37d80d866426a56f544d9e696d916d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/512d4bc3c37d80d866426a56f544d9e696d916d3..pull/515261/head))
-Merge: [`881f59d217a8554744009f4aba9f95e12c4f5f4e`](https://github.com/NixOS/nixpkgs/commit/881f59d217a8554744009f4aba9f95e12c4f5f4e)
+Command: `nixpkgs-review pr 515350 -a grocy.tests`
+Commit: [`01a4e14e5f6c13a21291a4768b45ef1bfa198ccb`](https://github.com/NixOS/nixpkgs/commit/01a4e14e5f6c13a21291a4768b45ef1bfa198ccb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01a4e14e5f6c13a21291a4768b45ef1bfa198ccb..pull/515350/head))
+Merge: [`2de20b618c12c63e30c7504aac1c1af865999f91`](https://github.com/NixOS/nixpkgs/commit/2de20b618c12c63e30c7504aac1c1af865999f91)
 
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/25210503158
+Logs: https://github.com/diogotcorreia/nixpkgs-review-gha/actions/runs/25209592652
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- phpstan
+- grocy
+- grocy.tests.grocy
 
 ---
 ### `aarch64-linux`
 
+  :x: 1 package failed to build:
+
+- grocy.tests.grocy
+
   :white_check_mark: 1 package built:
 
-- phpstan
+- grocy
 
 ---
-### `x86_64-darwin` (sandbox = true)
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- grocy.tests.grocy
 
   :white_check_mark: 1 package built:
 
-- phpstan
+- grocy
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- grocy.tests.grocy
 
   :white_check_mark: 1 package built:
 
-- phpstan
+- grocy
