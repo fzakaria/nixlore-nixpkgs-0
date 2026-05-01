@@ -1,43 +1,51 @@
-From: "6543" <6543@obermui.de>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] woodpecker-{agent,cli,server}: 3.13.0 -> 3.14.0
-Date: Fri, 01 May 2026 14:19:14 +0000
-Message-ID: <515490.patch.c4a13fddf674@nixpkgs.nixlore.dev>
-In-Reply-To: <515490@nixpkgs.nixlore.dev>
-References: <515490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] k3s: update all packages
+Date: Fri, 01 May 2026 14:19:55 +0000
+Message-ID: <515339.r4211508565@nixpkgs.nixlore.dev>
+In-Reply-To: <515339@nixpkgs.nixlore.dev>
+References: <515339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515490/commits/c4a13fddf674efb6921a8f5b539044756e74aa27
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515339#pullrequestreview-4211508565
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/woodpecker/common.nix    | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-index 254ca4f61924..a62f97f5dffc 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-@@ -1,8 +1,8 @@
- { lib, fetchFromGitHub }:
- let
--  version = "3.13.0";
--  vendorHash = "sha256-EkOg1D+zeEbVBPr4fpCPI31CvMnTD7FZ2hhQW7UzN8A=";
--  nodeModulesHash = "sha256-wORM+24nE771llb1Q7bn6iDtlJpm3kOqO3wTLUQmjyQ=";
-+  version = "3.14.0";
-+  vendorHash = "sha256-fibx+Ky2cfP71tPzeiDybx+0f/+XvZbDXC7PAWQMRIY=";
-+  nodeModulesHash = "sha256-8QhWOlEWkRPZA3uktm2hDSon+UCPPGznvn/4cXqyvTY=";
- in
- {
-   inherit version vendorHash nodeModulesHash;
-@@ -11,7 +11,7 @@ in
-     owner = "woodpecker-ci";
-     repo = "woodpecker";
-     tag = "v${version}";
--    hash = "sha256-EeND2L5l37fo3JBlFORR4m0tXQWlJ2qqIXIdQ1vJdgM=";
-+    hash = "sha256-FFGNjQa4W6T1BmbNh3rD1m7vtJFBWmgxocRV+OO5ZfA=";
-   };
- 
-   postInstall = ''
+LGTM
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515339`
+Commit: `a9efc066e682854eae0a139a1e66300ba790ee8e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- k3s (k3s_1_35)
+- k3s_1_33
+- k3s_1_34
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515339`
+Commit: `a9efc066e682854eae0a139a1e66300ba790ee8e`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- k3s
+- k3s_1_33
+- k3s_1_34
+
+Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
