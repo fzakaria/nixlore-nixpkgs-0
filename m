@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stealthybox" <stealthybox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddns-go: 6.16.10 -> 6.17.0
-Date: Fri, 01 May 2026 23:35:19 +0000
-Message-ID: <515662.patch.df3a40c667de@nixpkgs.nixlore.dev>
-In-Reply-To: <515662@nixpkgs.nixlore.dev>
-References: <515662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [25.11] fluxcd: 2.7.5 -> 2.8.6
+Date: Fri, 01 May 2026 23:35:22 +0000
+Message-ID: <515651.c4362149409@nixpkgs.nixlore.dev>
+In-Reply-To: <515651@nixpkgs.nixlore.dev>
+References: <515651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515662/commits/df3a40c667deda4d85915f7a10d251dc4f84639f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515651#issuecomment-4362149409
+X-GitHub-Login: stealthybox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddns-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/dd/ddns-go/package.nix b/pkgs/by-name/dd/ddns-go/package.nix
-index 57732a549b22..ac1bfc9cd74c 100644
---- a/pkgs/by-name/dd/ddns-go/package.nix
-+++ b/pkgs/by-name/dd/ddns-go/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ddns-go";
--  version = "6.16.10";
-+  version = "6.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "jeessy2";
-     repo = "ddns-go";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-P9jc3MSMzHWQSi5rqaqAlX5/lgF8cNvvZXnsZ/yo5Fk=";
-+    hash = "sha256-si1+L523iXBhH/Jo7zm0M/zT5d/hrZvDTYS4WMaFdSQ=";
-   };
- 
-   vendorHash = "sha256-MbITJ2MxyTNE6LS9rQZ10IVgQuXpmbPf5HQgoy2OuOc=";
+need to bump to Go 1.26
