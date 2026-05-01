@@ -1,19 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq: Hangs with all plugins failing to load on nixpkgs unstable
-Date: Fri, 01 May 2026 15:29:43 +0000
-Message-ID: <506354.c4360059675@nixpkgs.nixlore.dev>
-In-Reply-To: <506354@nixpkgs.nixlore.dev>
-References: <506354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep: 1.152.0 -> 1.161.0
+Date: Fri, 01 May 2026 18:36:12 +0000
+Message-ID: <506451.c4360967994@nixpkgs.nixlore.dev>
+In-Reply-To: <506451@nixpkgs.nixlore.dev>
+References: <506451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506354#issuecomment-4360059675
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506451#issuecomment-4360967994
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry guys for not responding sooner! I have opened a fix PR: https://github.com/NixOS/nixpkgs/pull/515504
-I plan on merging it soon. But please do leave a review if you have the time.
+> Just wanted to note that Semgrep 1.161.0 was released last week: https://github.com/semgrep/semgrep/releases/tag/v1.161.0
+> 
+> Not sure whether it’s worth updating this PR again, but since it was already bumped once for a newer release, maybe bumping it to 1.161.0 would make sense.
 
-Do note that electron_39 will be EOL pretty soon, so you'll need to enable installing insecure packages to use it after we mark it EOL inside nixpkgs.
-https://endoflife.date/electron
+Thanks for the heads-up @ottnorml, bumping was straightforward, and it turned out to be a nice end-to-end test of the new `update.sh` so it was a win-win, now pinging @06kellyjac and @ambroisie again for review.
