@@ -1,27 +1,27 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Loop with Unreachable Exit Condition ('Infinite Loop') in Wireshark
-Date: Fri, 01 May 2026 12:27:31 +0000
-Message-ID: <515419@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 12:27:32 +0000
+Message-ID: <515420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515420
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-6531](https://nvd.nist.gov/vuln/detail/CVE-2026-6531)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1311)
+- [CVE-2026-6521](https://nvd.nist.gov/vuln/detail/CVE-2026-6521)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1312)
 
 ## Description
 
-SANE protocol dissector infinite loop in Wireshark 4.6.0 to 4.6.4 and 4.4.0 to 4.4.14 allows denial of service
+OpenFlow v5 protocol dissector infinite loops in Wireshark 4.6.0 to 4.6.4 and 4.4.0 to 4.4.14 allows denial of service
 
 ## References
 
-- https://www.wireshark.org/security/wnpa-sec-2026-30.html
-- [GitLab Issue #21139](https://gitlab.com/wireshark/wireshark/-/issues/21139) (`issue-tracking`, `permissions-required`)
-- https://gitlab.com/wireshark/wireshark/-/work_items/21139 (`exploit`)
+- https://www.wireshark.org/security/wnpa-sec-2026-39.html
+- https://gitlab.com/wireshark/wireshark/-/work_items/21182
+- https://gitlab.com/wireshark/wireshark/-/work_items/21188
 
 **5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
 - CVSS version: 3.1
@@ -41,4 +41,4 @@ Affected packages
 - `wireshark-cli` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/515419
+GitHub: https://github.com/NixOS/nixpkgs/issues/515420
