@@ -1,65 +1,52 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "ElSebas41" <ElSebas41@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghcWithPackages: throw on non-derivation inputs
-Date: Fri, 01 May 2026 00:57:25 +0000
-Message-ID: <515252.patch.35ce86165095@nixpkgs.nixlore.dev>
-In-Reply-To: <515252@nixpkgs.nixlore.dev>
-References: <515252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] catppuccin-hyprland: init at 1.3
+Date: Fri, 01 May 2026 00:59:02 +0000
+Message-ID: <515253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515252/commits/35ce86165095543a2244b14251ca21bd5b67d824
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515253
+X-GitHub-Login: ElSebas41
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously the user-supplied package list was passed directly through
-`lib.closePropagation` and an `isHaskellLibrary`-attribute filter, so
-mistakes such as `[ dontCheck hp.foo ]` (forgetting parentheses around
-the override) silently produced a GHC environment with the affected
-package missing instead of failing.
+Catppuccin themes for Hyprland. Catppuccin themes are very popular, as is Hyprland, so I thought it would be a great idea to add this package.
+The changes shouldn't break anything, it only copies the themes files selected into /share/themes/catppuccin-hyprland-themes.
 
-Validate each top-level entry up front. We deliberately accept any
-derivation (not just Haskell libraries), because shellFor passes
-mixed inputs like `libraryFrameworkDepends` through here on Darwin;
-those are still silently dropped by the existing closure-side filter.
-The user-error case the issue is about -- non-derivation values like
-functions or strings -- is now rejected with a helpful message that
-points at the canonical fix.
+[Catppuccin Hyprland Homepage]
 
-Fixes #30304
+## Things done
 
-Assisted-by: claude-code with claude-opus-4-8[1m]-high
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Catppuccin Hyprland Homepage]: https://github.com/catppuccin/hyprland
+
 ---
- .../haskell-modules/with-packages-wrapper.nix | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-index 9968ea355363..37bf1e450314 100644
---- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
-+++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-@@ -48,7 +48,24 @@ let
- 
-   hoogleWithPackages' = if withHoogle then hoogleWithPackages selectPackages else null;
- 
--  packages = selectPackages haskellPackages ++ [ hoogleWithPackages' ];
-+  # Catches obviously-wrong inputs (functions, strings, etc.) but lets
-+  # non-Haskell derivations through; shellFor passes libraryFrameworkDepends
-+  # and similar mixed inputs in, and those are dropped later by the
-+  # closure-side `isHaskellLibrary` filter.
-+  checkPackage =
-+    p:
-+    if p == null || lib.isDerivation p then
-+      p
-+    else
-+      throw ''
-+        ghcWithPackages: expected a derivation, got a ${builtins.typeOf p}.
-+        A common cause is missing parentheses around an override, e.g.
-+          (hp: [ dontCheck hp.foo ])
-+        should be written as
-+          (hp: [ (dontCheck hp.foo) ]).
-+      '';
-+
-+  packages = map checkPackage (selectPackages haskellPackages ++ [ hoogleWithPackages' ]);
- 
-   isHaLVM = ghc.isHaLVM or false;
-   ghcCommand' = "ghc";
+GitHub: https://github.com/NixOS/nixpkgs/pull/515253
+base-commit: a985801a300eb32354628a5b8018dbd8cfb3fd7a
