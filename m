@@ -1,45 +1,50 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "epireyn" <epireyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joularjx: 2.9.0 -> 3.1.0
-Date: Fri, 01 May 2026 08:20:07 +0000
-Message-ID: <515340.patch.c3d0f465885c@nixpkgs.nixlore.dev>
-In-Reply-To: <515340@nixpkgs.nixlore.dev>
-References: <515340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slskd: nodejs_20 EOL -> nodejs_24
+Date: Fri, 01 May 2026 08:20:49 +0000
+Message-ID: <515341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515340/commits/c3d0f465885c1298a2a4e6ee8e90928557856f25
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515341
+X-GitHub-Login: epireyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/joularjx/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bumps nodejs version from 20 to 24.
 
-diff --git a/pkgs/by-name/jo/joularjx/package.nix b/pkgs/by-name/jo/joularjx/package.nix
-index 0710781fa0aa..4233f4b861bc 100644
---- a/pkgs/by-name/jo/joularjx/package.nix
-+++ b/pkgs/by-name/jo/joularjx/package.nix
-@@ -8,18 +8,18 @@
- 
- maven.buildMavenPackage rec {
-   pname = "joularjx";
--  version = "2.9.0";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "joular";
-     repo = "joularjx";
-     rev = version;
--    hash = "sha256-/Drv6PVMmz3QNEu8zMokTKBZeYWMjuKczu18qKqNAx4=";
-+    hash = "sha256-hr8a3Qr1LdFfGBLVJVkm6hhCW7knG4VpXj7nCtcptuU=";
-   };
- 
--  mvnHash = "sha256-TKHo0hZBjgBeUWYvbjF3MZ6Egp3qB2LGwWfrGrcVkOk=";
-+  mvnHash = "sha256-3y39873pxlQD7d02sbVtZ2I/zcQtPZ30XrA2qY84EzA=";
- 
--  mvnParameters = "-DskipTests";
-+  mvnParameters = "-DskipTests -Dmaven.javadoc.skip=true";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+See #515284 for reference (announces nodejs 20 EOL).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515341
+base-commit: 1989c334304a3f9c48587a155f1c4cd16d3c3c89
