@@ -1,32 +1,15 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] catppuccin-hyprland: init at 1.3
-Date: Fri, 01 May 2026 09:05:41 +0000
-Message-ID: <515253.rc3172688917@nixpkgs.nixlore.dev>
-In-Reply-To: <515253.patch.e5c239dbabb0@nixpkgs.nixlore.dev>
-References: <515253@nixpkgs.nixlore.dev> <515253.patch.e5c239dbabb0@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 09:08:06 +0000
+Message-ID: <515253.r4210615079@nixpkgs.nixlore.dev>
+In-Reply-To: <515253@nixpkgs.nixlore.dev>
+References: <515253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515253#discussion_r3172688917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515253#pullrequestreview-4210615079
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/catppuccin-hyprland/package.nix b/pkgs/by-name/ca/catppuccin-hyprland/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +
-> +      for FLAVOUR in ${toString catppuccinFlavours}; do
-> +        cp -va $src/themes/"$FLAVOUR".conf $out/share/themes/catppuccin-hyprland-themes
-> +      done;
-> +
-> +      runHook postInstall
-> +    '';
-> +
-
-and speaking of auto-updates: let's also set an update script
-```suggestion
-
-  passthru.updateScript = nix-update-script { };
-
-```
+oi there and welcome to Nixpkgs. make sure to amend these edits to your package init commit
