@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lisette: 0.1.17 -> 0.1.23
-Date: Fri, 01 May 2026 20:18:02 +0000
-Message-ID: <515597.patch.bd69afb41bed@nixpkgs.nixlore.dev>
-In-Reply-To: <515597@nixpkgs.nixlore.dev>
-References: <515597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emscripten: 5.0.6 -> 5.0.7
+Date: Fri, 01 May 2026 20:18:17 +0000
+Message-ID: <515568.r4213198772@nixpkgs.nixlore.dev>
+In-Reply-To: <515568@nixpkgs.nixlore.dev>
+References: <515568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515597/commits/bd69afb41bed8784e23ab93872e039082c4bb629
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515568#pullrequestreview-4213198772
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lisette/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/lisette/package.nix b/pkgs/by-name/li/lisette/package.nix
-index 555bf015d763..6de83752508d 100644
---- a/pkgs/by-name/li/lisette/package.nix
-+++ b/pkgs/by-name/li/lisette/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lisette";
--  version = "0.1.17";
-+  version = "0.1.23";
- 
-   src = fetchFromGitHub {
-     owner = "ivov";
-     repo = "lisette";
-     tag = "lisette-v${finalAttrs.version}";
--    hash = "sha256-PzQQd5tgn3g+Gq0qVe8p9FSbIIpR178fDXvGcwmdcvU=";
-+    hash = "sha256-sSNQKVfclSXXt1hp1AVBUKAjLhG9RSKxpoC8zWvOSz4=";
-   };
- 
--  cargoHash = "sha256-3g8Vqr2PydVvp1k7E2fJGrDc1n5OjSQ7Ksl/UKEwWns=";
-+  cargoHash = "sha256-MlRx0lXuGyz7P8DT2tCsxVQ/W5P+W5+8YBt43wTz2IE=";
- 
-   preCheck = ''
-     export NO_COLOR=true
+Reviewed-by: willcohen <willcohen@users.noreply.github.com>
