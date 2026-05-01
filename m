@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] limine-full: 12.0.2 -> 12.1.0
-Date: Fri, 01 May 2026 02:34:20 +0000
-Message-ID: <515279.patch.aabbcaf69ad9@nixpkgs.nixlore.dev>
-In-Reply-To: <515279@nixpkgs.nixlore.dev>
-References: <515279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] terminal-notifier: build from source, cleanup, adopt
+Date: Fri, 01 May 2026 02:57:02 +0000
+Message-ID: <515280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515279/commits/aabbcaf69ad9e7995e4e38cad1d9b221c58d4f91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515280
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/limine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See individual commits for details.
 
-diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-index 184e64700b66..ffa19e612a01 100644
---- a/pkgs/by-name/li/limine/package.nix
-+++ b/pkgs/by-name/li/limine/package.nix
-@@ -47,14 +47,14 @@ in
- # as bootloader for various platforms and corresponding binary and helper files.
- stdenv.mkDerivation (finalAttrs: {
-   pname = "limine";
--  version = "12.0.2";
-+  version = "12.1.0";
- 
-   # We don't use the Git source but the release tarball, as the source has a
-   # `./bootstrap` script performing network access to download resources.
-   # Packaging that in Nix is very cumbersome.
-   src = fetchurl {
-     url = "https://github.com/Limine-Bootloader/Limine/releases/download/v${finalAttrs.version}/limine-${finalAttrs.version}.tar.gz";
--    hash = "sha256-bHHBqQrQLY0J+8RkfS9qsyRGk4fw21xsb0nB2HVkKwg=";
-+    hash = "sha256-DcVL7SYEIZKgY/TTsX8mW6wjAituCF+eBeISt6gMZhk=";
-   };
- 
-   enableParallelBuilding = true;
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515280
+base-commit: 3441dd1f4828581ab10f5df9815825bda054b16a
