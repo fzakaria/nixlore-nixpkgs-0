@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafadruid-druid-datasource: 1.7.0 -> 1.8.0
-Date: Fri, 01 May 2026 19:13:46 +0000
-Message-ID: <515539.r4212920882@nixpkgs.nixlore.dev>
-In-Reply-To: <515539@nixpkgs.nixlore.dev>
-References: <515539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.newrelic_newrelic: 3.85.0 -> 3.85.1
+Date: Fri, 01 May 2026 19:13:52 +0000
+Message-ID: <515400.merged.1777662832@nixpkgs.nixlore.dev>
+In-Reply-To: <515400@nixpkgs.nixlore.dev>
+References: <515400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515539#pullrequestreview-4212920882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515400
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as acd2f43ec9bf190a5103d9af32da74dd8885a525.
