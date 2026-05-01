@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nono: 0.43.1 -> 0.45.0
-Date: Fri, 01 May 2026 10:08:19 +0000
-Message-ID: <515366.patch.95f7a511089c@nixpkgs.nixlore.dev>
-In-Reply-To: <515366@nixpkgs.nixlore.dev>
-References: <515366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpstan: 2.1.51 -> 2.1.54
+Date: Fri, 01 May 2026 10:08:44 +0000
+Message-ID: <515261.c4358828673@nixpkgs.nixlore.dev>
+In-Reply-To: <515261@nixpkgs.nixlore.dev>
+References: <515261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515366/commits/95f7a511089c7383a3faa230a5d877e6bc50502b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515261#issuecomment-4358828673
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nono/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/no/nono/package.nix b/pkgs/by-name/no/nono/package.nix
-index 7bfc52646cc8..55433ffe145d 100644
---- a/pkgs/by-name/no/nono/package.nix
-+++ b/pkgs/by-name/no/nono/package.nix
-@@ -13,7 +13,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nono";
--  version = "0.43.1";
-+  version = "0.45.0";
- 
-   __darwinAllowLocalNetworking = true; # required for tests
- 
-@@ -21,9 +21,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "always-further";
-     repo = "nono";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-a9RwEbe0x49EyBSGX0mBk2GNeWmc6NhanExqbDyTM40=";
-+    hash = "sha256-18k5ScTwOGhCoxN9CPv3KdgL1XJqew2QKgkDlnSP5fM=";
-   };
--  cargoHash = "sha256-/+CfiWbg3anUbzgGigFxWs0+KavGEa2odo5kBF9c7Wg=";
-+  cargoHash = "sha256-iSxs7bDeycWyzpnVPTjlezXrPwlfx/U3TYX52Atwp1A=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515261`
+Commit: [`512d4bc3c37d80d866426a56f544d9e696d916d3`](https://github.com/NixOS/nixpkgs/commit/512d4bc3c37d80d866426a56f544d9e696d916d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/512d4bc3c37d80d866426a56f544d9e696d916d3..pull/515261/head))
+Merge: [`881f59d217a8554744009f4aba9f95e12c4f5f4e`](https://github.com/NixOS/nixpkgs/commit/881f59d217a8554744009f4aba9f95e12c4f5f4e)
+
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/25210503158
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- phpstan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- phpstan
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- phpstan
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- phpstan
