@@ -1,15 +1,17 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages: transition from pytestFlagsArray (round 3) and ban pytestFlagsArray
-Date: Fri, 01 May 2026 13:00:23 +0000
-Message-ID: <513772.c4359379331@nixpkgs.nixlore.dev>
-In-Reply-To: <513772@nixpkgs.nixlore.dev>
-References: <513772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.37.3 -> 0.37.4
+Date: Fri, 01 May 2026 13:17:15 +0000
+Message-ID: <513955.r4211262267@nixpkgs.nixlore.dev>
+In-Reply-To: <513955@nixpkgs.nixlore.dev>
+References: <513955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513772#issuecomment-4359379331
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513955#pullrequestreview-4211262267
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems python3Packages.primp fell through the cracks. I created #515474 to fix it.
+Approved.
+
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
