@@ -1,15 +1,19 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevia: 0.52.1 -> 0.53.0
-Date: Fri, 01 May 2026 15:07:18 +0000
-Message-ID: <506158.closed.1777648038@nixpkgs.nixlore.dev>
-In-Reply-To: <506158@nixpkgs.nixlore.dev>
-References: <506158@nixpkgs.nixlore.dev>
+Subject: Re: Logseq: Hangs with all plugins failing to load on nixpkgs unstable
+Date: Fri, 01 May 2026 15:29:43 +0000
+Message-ID: <506354.c4360059675@nixpkgs.nixlore.dev>
+In-Reply-To: <506354@nixpkgs.nixlore.dev>
+References: <506354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506158
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506354#issuecomment-4360059675
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry guys for not responding sooner! I have opened a fix PR: https://github.com/NixOS/nixpkgs/pull/515504
+I plan on merging it soon. But please do leave a review if you have the time.
+
+Do note that electron_39 will be EOL pretty soon, so you'll need to enable installing insecure packages to use it after we mark it EOL inside nixpkgs.
+https://endoflife.date/electron
