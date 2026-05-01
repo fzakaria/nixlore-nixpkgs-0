@@ -1,42 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/56] kubernetes-helmPlugins.helm-schema: 2.3.1 -> 2.4.0
-Date: Fri, 01 May 2026 21:35:56 +0000
-Message-ID: <515623.patch.d3d69c13d603@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/56] goose: 3.27.0 -> 3.27.1
+Date: Fri, 01 May 2026 21:35:57 +0000
+Message-ID: <515623.patch.99a72cc17b99@nixpkgs.nixlore.dev>
 In-Reply-To: <515623@nixpkgs.nixlore.dev>
 References: <515623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/d3d69c13d603c8dd25e679b3a6f4040847ab3c00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/99a72cc17b991b95d03f366f5aa4bfd185f78379
 X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/helm/plugins/helm-schema.nix         | 6 +++---
+ pkgs/by-name/go/goose/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix
-index 07da05cc59c0..3056f1c92f40 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-schema.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/go/goose/package.nix b/pkgs/by-name/go/goose/package.nix
+index 27b63ca43ba1..d90533967545 100644
+--- a/pkgs/by-name/go/goose/package.nix
++++ b/pkgs/by-name/go/goose/package.nix
+@@ -7,17 +7,17 @@
  
  buildGoModule (finalAttrs: {
-   pname = "helm-schema";
--  version = "2.3.1";
-+  version = "2.4.0";
+   pname = "goose";
+-  version = "3.27.0";
++  version = "3.27.1";
  
    src = fetchFromGitHub {
-     owner = "losisin";
-     repo = "helm-values-schema-json";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F4tfPZnvvagWEO25JOjtYPYDn+8k6sRH0k1UvHIQRzg=";
-+    hash = "sha256-2u3cJaSxfHcP9cNknWMdmWm0OjeQX1N2SdJcDGi69Ls=";
+     owner = "pressly";
+     repo = "goose";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-wpnheZJ2+xnk8N/hE5Cyf38/yODQC5+SlDml9vH0oRw=";
++    hash = "sha256-dzeB5QXjQAyJlaM6I82C4gNoj7ELA4sgkfHkXADN9+Y=";
    };
  
--  vendorHash = "sha256-2HnbASIZqOPM9WOlZeEQKYbkBHXBjV0JaeKKYAAwQ3w=";
-+  vendorHash = "sha256-SWzKgQn9s4Nj54s0N6D+onIbpRwXRvJqWVG8LQ31KQA=";
+   proxyVendor = true;
+-  vendorHash = "sha256-0G6kE5ScpsIG2hLzZ9hnyig4LuN6rTdwirR+ldC2+ps=";
++  vendorHash = "sha256-JsLpcV5SSBin6U7Kj5O0mhXNdIwyV+xdteEJBxW8zuY=";
  
-   ldflags = [
-     "-s"
+   # skipping: end-to-end tests require a docker daemon
+   postPatch = ''
