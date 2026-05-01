@@ -1,15 +1,40 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mupen64plus: 0-unstable-2026-03-03 -> 0-unstable-2026-04-02
-Date: Fri, 01 May 2026 18:10:09 +0000
-Message-ID: <515552.merged.1777659009@nixpkgs.nixlore.dev>
-In-Reply-To: <515552@nixpkgs.nixlore.dev>
-References: <515552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] iosevka: prepare for structuredAttrs, modernize, enable strictDeps, use go-toml
+Date: Fri, 01 May 2026 18:12:43 +0000
+Message-ID: <515510.c4360858433@nixpkgs.nixlore.dev>
+In-Reply-To: <515510@nixpkgs.nixlore.dev>
+References: <515510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515552
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515510#issuecomment-4360858433
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f8b0c03f1175c0ffab4c8dad77f0cca0e7af5ce.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515510`
+Commit: `98932e256f3f3165f18973e50054fa3aca005690`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- aporetic
+- iosevka
+- iosevka-comfy.comfy
+- iosevka-comfy.comfy-duo
+- iosevka-comfy.comfy-fixed
+- iosevka-comfy.comfy-motion
+- iosevka-comfy.comfy-motion-duo
+- iosevka-comfy.comfy-motion-fixed
+- iosevka-comfy.comfy-wide
+- iosevka-comfy.comfy-wide-duo
+- iosevka-comfy.comfy-wide-fixed
+- iosevka-comfy.comfy-wide-motion
+- iosevka-comfy.comfy-wide-motion-duo
+- iosevka-comfy.comfy-wide-motion-fixed
