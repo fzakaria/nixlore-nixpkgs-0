@@ -1,46 +1,65 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] iosevka: prepare for structuredAttrs, modernize, enable strictDeps, use go-toml
-Date: Fri, 01 May 2026 15:43:23 +0000
-Message-ID: <515510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] iosevka: use structuredAttrs instead of passAsFile
+Date: Fri, 01 May 2026 15:43:24 +0000
+Message-ID: <515510.patch.457fa154e28d@nixpkgs.nixlore.dev>
+In-Reply-To: <515510@nixpkgs.nixlore.dev>
+References: <515510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515510/commits/457fa154e28d97831ff299b1368b54e0575097c9
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515510
-base-commit: 1da2acd445af708a0bdcdc18c6c71078f604fa3d
+ pkgs/by-name/io/iosevka/package.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/io/iosevka/package.nix b/pkgs/by-name/io/iosevka/package.nix
+index bf611919b08e..6c1cd6f931f2 100644
+--- a/pkgs/by-name/io/iosevka/package.nix
++++ b/pkgs/by-name/io/iosevka/package.nix
+@@ -85,22 +85,16 @@ buildNpmPackage rec {
+       privateBuildPlan;
+ 
+   inherit extraParameters;
+-  passAsFile = [
+-    "extraParameters"
+-  ]
+-  ++ lib.optionals (
+-    !(builtins.isString privateBuildPlan && lib.hasPrefix builtins.storeDir privateBuildPlan)
+-  ) [ "buildPlan" ];
+ 
+   configurePhase = ''
+     runHook preConfigure
+     ${lib.optionalString (builtins.isAttrs privateBuildPlan) ''
+-      remarshal -i "$buildPlanPath" -o private-build-plans.toml -if json -of toml
++      printf "%s" "$buildPlan" | remarshal -o private-build-plans.toml -if json -of toml
+     ''}
+     ${lib.optionalString
+       (builtins.isString privateBuildPlan && (!lib.hasPrefix builtins.storeDir privateBuildPlan))
+       ''
+-        cp "$buildPlanPath" private-build-plans.toml
++        printf "%s" "$buildPlan" > private-build-plans.toml
+       ''
+     }
+     ${lib.optionalString
+@@ -111,7 +105,7 @@ buildNpmPackage rec {
+     }
+     ${lib.optionalString (extraParameters != null) ''
+       echo -e "\n" >> params/parameters.toml
+-      cat "$extraParametersPath" >> params/parameters.toml
++      printf "%s" "$extraParameters" >> params/parameters.toml
+     ''}
+     runHook postConfigure
+   '';
+@@ -137,6 +131,8 @@ buildNpmPackage rec {
+   enableParallelBuilding = true;
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://typeof.net/Iosevka/";
+     downloadPage = "https://github.com/be5invis/Iosevka/releases";
