@@ -1,35 +1,50 @@
-From: "Jason Yundt" <jason@jasonyundt.email>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libev: Add meta.homepage
-Date: Fri, 01 May 2026 11:48:50 +0000
-Message-ID: <515394.patch.e1564fe25d35@nixpkgs.nixlore.dev>
-In-Reply-To: <515394@nixpkgs.nixlore.dev>
-References: <515394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-matter-hub: 2.0.42 -> 2.0.43
+Date: Fri, 01 May 2026 11:49:02 +0000
+Message-ID: <515395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515394/commits/e1564fe25d354effaae312d9ce4b5a667853fa76
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515395
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m adding a meta.homepage value to libev in order to make it easier to
-find libev’s homepage. I recently tried to use
-<https://search.nixos.org> in order to find libev’s homepage, but that
-didn’t work because libev did not have a meta.homepage value. This
-change fixes that issue.
----
- pkgs/by-name/li/libev/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Diff: https://github.com/RiDDiX/home-assistant-matter-hub/compare/v2.0.42...v2.0.43
 
-diff --git a/pkgs/by-name/li/libev/package.nix b/pkgs/by-name/li/libev/package.nix
-index cc7cc7047374..e51b04890ee6 100644
---- a/pkgs/by-name/li/libev/package.nix
-+++ b/pkgs/by-name/li/libev/package.nix
-@@ -44,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "High-performance event loop/event model with lots of features";
-+    homepage = "https://software.schmorp.de/pkg/libev.html";
-     maintainers = [ lib.maintainers.raskin ];
-     platforms = lib.platforms.all;
-     license = lib.licenses.bsd2; # or GPL2+
+Changelog: https://github.com/RiDDiX/home-assistant-matter-hub/releases/tag/v2.0.43
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515395
+base-commit: 1406bbbab2d3bd432b5e74617f0d89ef3f26794b
