@@ -1,27 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add shadow and shadowtools (local discrete-event network simulator)
-Date: Fri, 01 May 2026 21:14:41 +0000
-Message-ID: <511525.rc3175250476@nixpkgs.nixlore.dev>
-In-Reply-To: <511525.patch.b6a68b2ae40a@nixpkgs.nixlore.dev>
-References: <511525@nixpkgs.nixlore.dev> <511525.patch.b6a68b2ae40a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: set __structuredAttrs and strictDeps
+Date: Fri, 01 May 2026 21:15:34 +0000
+Message-ID: <511170.c4361681356@nixpkgs.nixlore.dev>
+In-Reply-To: <511170@nixpkgs.nixlore.dev>
+References: <511170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511525#discussion_r3175250476
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511170#issuecomment-4361681356
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shadow-network-simulator/package.nix b/pkgs/by-name/sh/shadow-network-simulator/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +  '';
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/shadow \
-> +      --prefix PATH : ${lib.makeBinPath [ util-linux ]}
-> +  '';
-> +
-> +  doCheck = false;
-
-Just noting it down, no action needed: it's rather unfortunate that the tests don't seem to be working. I've tried to fiddle with it a bit and can't seem to get them to work >.>
+Hydra does not build passthru.tests (except for e.g. NixOS tests); ofborg does.
