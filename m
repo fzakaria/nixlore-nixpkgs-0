@@ -1,48 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.identify: 2.6.18 -> 2.6.19
-Date: Fri, 01 May 2026 10:21:00 +0000
-Message-ID: <515373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.identify: 2.6.18 -> 2.6.19
+Date: Fri, 01 May 2026 10:21:01 +0000
+Message-ID: <515373.patch.e7be9cd326dc@nixpkgs.nixlore.dev>
+In-Reply-To: <515373@nixpkgs.nixlore.dev>
+References: <515373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515373/commits/e7be9cd326dc85d55b376be0f6e6dccf7dbf8a18
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/pre-commit/identify/compare/v2.6.18...v2.6.19
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515373
-base-commit: 504b1a8994981e0c95e8ebe4f432d9596d75620c
+ pkgs/development/python-modules/identify/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
+index f7111651b85f..9395ca37f998 100644
+--- a/pkgs/development/python-modules/identify/default.nix
++++ b/pkgs/development/python-modules/identify/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "identify";
+-  version = "2.6.18";
++  version = "2.6.19";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pre-commit";
+     repo = "identify";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Va1aWNeavA0iR/gKSrheJI/PIIy+KfmjEK1I97n9V/c=";
++    hash = "sha256-YaPVRyJ0mKvtHPxLJZVVWlBkp4jXbjt21c3yNtn11p8=";
+   };
+ 
+   build-system = [ setuptools ];
