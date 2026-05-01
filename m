@@ -1,31 +1,23 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "epireyn" <epireyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-hyprland: init at 1.3
-Date: Fri, 01 May 2026 08:56:09 +0000
-Message-ID: <515253.rc3172665139@nixpkgs.nixlore.dev>
-In-Reply-To: <515253.patch.e5c239dbabb0@nixpkgs.nixlore.dev>
-References: <515253@nixpkgs.nixlore.dev> <515253.patch.e5c239dbabb0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-web: nodejs_20 EOL -> nodejs_22
+Date: Fri, 01 May 2026 08:58:48 +0000
+Message-ID: <515337.rc3172671001@nixpkgs.nixlore.dev>
+In-Reply-To: <515337.rc3172617577@nixpkgs.nixlore.dev>
+References: <515337@nixpkgs.nixlore.dev> <515337.rc3172617577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515253#discussion_r3172665139
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515337#discussion_r3172671001
+X-GitHub-Login: epireyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/catppuccin-hyprland/package.nix b/pkgs/by-name/ca/catppuccin-hyprland/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    inherit pname version;
-> +    strictDeps = true;
-> +    __structuredAttrs = true;
-> +
-> +    src = fetchFromGitHub {
-> +      owner = "catppuccin";
-> +      repo = "hyprland";
-> +      rev = version;
+> diff --git a/pkgs/by-name/je/jellyfin-web/package.nix b/pkgs/by-name/je/jellyfin-web/package.nix
+> @@ -24,7 +24,7 @@ buildNpmPackage (finalAttrs: {
+>        hash = "sha256-Nrh4BNlhJyzj9cXQ6Yr7349r5H+4r9W3aldcg9+J6dU=";
+>      };
+>  
+> -  nodejs = nodejs_20; # does not build with 22
+> +  nodejs = nodejs_22;
 
-if you tried to build what you submit, you'd see it's a wrong tag: the upstream prepends `v` to the number
-```suggestion
-      tag = "v${finalAttrs.version}";
-```
-(also `tag` was specifically created for tag-based fetches, to differentiate them from commit-based ones)
+Oddly enough, it does not build with the NodeJS 24 packaged here, since it comes with npm 11.11.0 and upstream expects npm <= 11.0.0 (iirc)
