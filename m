@@ -1,23 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dirsearch: fix changelog url
-Date: Fri, 01 May 2026 05:59:08 +0000
-Message-ID: <515003.rc3172271215@nixpkgs.nixlore.dev>
-In-Reply-To: <515003.patch.ba96ddaecb30@nixpkgs.nixlore.dev>
-References: <515003@nixpkgs.nixlore.dev> <515003.patch.ba96ddaecb30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop rmgpinto
+Date: Fri, 01 May 2026 06:14:49 +0000
+Message-ID: <514778.r4210236088@nixpkgs.nixlore.dev>
+In-Reply-To: <514778@nixpkgs.nixlore.dev>
+References: <514778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515003#discussion_r3172271215
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514778#pullrequestreview-4210236088
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dirsearch/default.nix b/pkgs/development/python-modules/dirsearch/default.nix
-> @@ -40,7 +40,7 @@ buildPythonPackage rec {
->    src = fetchFromGitHub {
->      owner = "maurosoria";
->      repo = "dirsearch";
-> -    rev = "v${version}";
-> +    tag = "v${version}";
+Approved.
 
-Unrelated.
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
