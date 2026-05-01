@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sophronesis" <sophronesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lute: init at 1.0.0
-Date: Fri, 01 May 2026 10:07:31 +0000
-Message-ID: <511134.c4358824619@nixpkgs.nixlore.dev>
-In-Reply-To: <511134@nixpkgs.nixlore.dev>
-References: <511134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nirimod: init at 0-unstable-2026-07-27
+Date: Fri, 01 May 2026 11:40:59 +0000
+Message-ID: <511328.rc3173038129@nixpkgs.nixlore.dev>
+In-Reply-To: <511328.rc3172682502@nixpkgs.nixlore.dev>
+References: <511328@nixpkgs.nixlore.dev> <511328.rc3172682502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511134#issuecomment-4358824619
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511328#discussion_r3173038129
+X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ni/nirimod/package.nix b/pkgs/by-name/ni/nirimod/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +    libadwaita
+> +  ];
+> +
+> +  dependencies = [ python3Packages.pygobject3 ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail 'nirimod = "nirimod.main:main"' 'nirimod = "nirimod.__main__:main"'
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6835
+thanks, didn't notice. bumped to afb2b7c and dropped the postPatch.
