@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] matrix-synapse: 1.151.0 -> 1.152.0
-Date: Fri, 01 May 2026 14:50:41 +0000
-Message-ID: <515491.merged.1777647041@nixpkgs.nixlore.dev>
-In-Reply-To: <515491@nixpkgs.nixlore.dev>
-References: <515491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] various: move netbox plugins to package set
+Date: Fri, 01 May 2026 14:50:54 +0000
+Message-ID: <515498.c4359869704@nixpkgs.nixlore.dev>
+In-Reply-To: <515498@nixpkgs.nixlore.dev>
+References: <515498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515491
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515498#issuecomment-4359869704
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 2b738ec1df23802b98e325b41e6107d030b88bf6.
+As suggested in https://github.com/NixOS/nixpkgs/pull/482364 I'm trying to move the netbox plugins to a package set.
+
+I'm unsure if I added the plugins to netbox_4_5 properly. Feel free to advise me on how to do this.
+
+If this is being merged before netbox_4_4 has been removed, the plugins also need to be copied to netbox_4_4 and downgraded to the appropriate versions (see netbox compability matrix of individual plugin).
