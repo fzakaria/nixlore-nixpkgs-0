@@ -1,22 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-completion-sync: add updateScript
-Date: Fri, 01 May 2026 18:24:34 +0000
-Message-ID: <515525.rc3174561282@nixpkgs.nixlore.dev>
-In-Reply-To: <515525.patch.301eb24cc514@nixpkgs.nixlore.dev>
-References: <515525@nixpkgs.nixlore.dev> <515525.patch.301eb24cc514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrcget: 2.0.1 -> 2.1.0
+Date: Fri, 01 May 2026 18:27:26 +0000
+Message-ID: <515548.c4360927196@nixpkgs.nixlore.dev>
+In-Reply-To: <515548@nixpkgs.nixlore.dev>
+References: <515548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515525#discussion_r3174561282
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515548#issuecomment-4360927196
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zs/zsh-completion-sync/package.nix b/pkgs/by-name/zs/zsh-completion-sync/package.nix
-> @@ -23,6 +24,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      install -D zsh-completion-sync.plugin.zsh  $out/share/zsh-completion-sync/zsh-completion-sync.plugin.zsh
->    '';
->  
-> +  passthru.updateScript = gitUpdater {
+## `nixpkgs-review` result
 
-Please split that into an additional commit :-)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515548`
+Commit: `c5747c49a56c8b3ee177c669a4b54a0dd7798735`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lrcget
