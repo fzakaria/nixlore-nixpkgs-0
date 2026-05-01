@@ -1,12 +1,12 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Loop with Unreachable Exit Condition ('Infinite Loop') in Wireshark
-Date: Fri, 01 May 2026 12:32:46 +0000
-Message-ID: <515420.c4359277959@nixpkgs.nixlore.dev>
-In-Reply-To: <515420@nixpkgs.nixlore.dev>
-References: <515420@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 12:32:48 +0000
+Message-ID: <515419.c4359278085@nixpkgs.nixlore.dev>
+In-Reply-To: <515419@nixpkgs.nixlore.dev>
+References: <515419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515420#issuecomment-4359277959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515419#issuecomment-4359278085
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
