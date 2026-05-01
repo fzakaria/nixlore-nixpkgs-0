@@ -1,167 +1,131 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] python3Packages.netbox-qrcode: move to package set
-Date: Fri, 01 May 2026 14:49:36 +0000
-Message-ID: <515498.patch.5c6b94c73f66@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] python3Packages.netbox-reorder-rack: move to package set
+Date: Fri, 01 May 2026 14:49:37 +0000
+Message-ID: <515498.patch.6f4cdc0c96cd@nixpkgs.nixlore.dev>
 In-Reply-To: <515498@nixpkgs.nixlore.dev>
 References: <515498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515498/commits/5c6b94c73f66596e3a5813e3ea1e91f9fecbaef3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515498/commits/6f4cdc0c96cd5b95a14c4fdd6e031c3d53e84d0b
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/netbox-qrcode/package.nix         | 60 +++++++++++++++++++
- .../python-modules/netbox-qrcode/default.nix  | 60 -------------------
- pkgs/top-level/python-packages.nix            |  2 +-
- 3 files changed, 61 insertions(+), 61 deletions(-)
- create mode 100644 pkgs/by-name/ne/netbox_4_5/plugins/netbox-qrcode/package.nix
- delete mode 100644 pkgs/development/python-modules/netbox-qrcode/default.nix
+ .../plugins/netbox-reorder-rack/package.nix   | 41 +++++++++++++++++++
+ .../netbox-reorder-rack/default.nix           | 41 -------------------
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 3 files changed, 44 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/by-name/ne/netbox_4_5/plugins/netbox-reorder-rack/package.nix
+ delete mode 100644 pkgs/development/python-modules/netbox-reorder-rack/default.nix
 
-diff --git a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-qrcode/package.nix b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-qrcode/package.nix
+diff --git a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-reorder-rack/package.nix b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-reorder-rack/package.nix
 new file mode 100644
-index 000000000000..24932bcc2a64
+index 000000000000..91923acc031f
 --- /dev/null
-+++ b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-qrcode/package.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-reorder-rack/package.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+
-+  # build-system
 +  setuptools,
-+
-+  # dependencies
-+  pillow,
-+  qrcode,
-+  psycopg2,
-+
-+  # nativeCheckInputs
-+  django,
-+  netaddr,
 +  netbox,
++  python,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "netbox-qrcode";
-+  version = "0.0.20";
++buildPythonPackage rec {
++  pname = "netbox-reorder-rack";
++  version = "1.1.4";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "netbox-community";
-+    repo = "netbox-qrcode";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7dPMpuJ2nuj9rRmVrfthD+xrEHoUaLFqDJWC6cGGCwY=";
++    repo = "netbox-reorder-rack";
++    tag = "v${version}";
++    hash = "sha256-lWC+Br66POJe3M8L+Pt5D1pWBr9qSpRLn2TcVMXKje4=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    qrcode
-+    pillow
++  build-system = [
++    setuptools
 +  ];
 +
-+  nativeCheckInputs = [
-+    django
-+    netaddr
-+    netbox
-+    psycopg2 # not specified in pyproject.toml, but required at import time
-+  ];
++  checkInputs = [ netbox ];
 +
 +  preFixup = ''
 +    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
 +  '';
 +
-+  pythonImportsCheck = [ "netbox_qrcode" ];
++  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
++  pythonImportsCheck = [ "netbox_reorder_rack" ];
 +
 +  meta = {
-+    description = "Netbox plugin for generate QR codes for objects: Rack, Device, Cable";
-+    homepage = "https://github.com/netbox-community/netbox-qrcode";
-+    changelog = "https://github.com/netbox-community/netbox-qrcode/releases/tag/${finalAttrs.src.tag}";
++    description = "NetBox plugin to allow users to reorder devices within a rack using a drag and drop UI";
++    homepage = "https://github.com/netbox-community/netbox-reorder-rack";
 +    license = lib.licenses.asl20;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ felbinger ];
++    maintainers = with lib.maintainers; [ minijackson ];
 +  };
-+})
-diff --git a/pkgs/development/python-modules/netbox-qrcode/default.nix b/pkgs/development/python-modules/netbox-qrcode/default.nix
++}
+diff --git a/pkgs/development/python-modules/netbox-reorder-rack/default.nix b/pkgs/development/python-modules/netbox-reorder-rack/default.nix
 deleted file mode 100644
-index 24932bcc2a64..000000000000
---- a/pkgs/development/python-modules/netbox-qrcode/default.nix
+index 91923acc031f..000000000000
+--- a/pkgs/development/python-modules/netbox-reorder-rack/default.nix
 +++ /dev/null
-@@ -1,60 +0,0 @@
+@@ -1,41 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--
--  # build-system
 -  setuptools,
--
--  # dependencies
--  pillow,
--  qrcode,
--  psycopg2,
--
--  # nativeCheckInputs
--  django,
--  netaddr,
 -  netbox,
+-  python,
 -}:
 -
--buildPythonPackage (finalAttrs: {
--  pname = "netbox-qrcode";
--  version = "0.0.20";
+-buildPythonPackage rec {
+-  pname = "netbox-reorder-rack";
+-  version = "1.1.4";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
 -    owner = "netbox-community";
--    repo = "netbox-qrcode";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-7dPMpuJ2nuj9rRmVrfthD+xrEHoUaLFqDJWC6cGGCwY=";
+-    repo = "netbox-reorder-rack";
+-    tag = "v${version}";
+-    hash = "sha256-lWC+Br66POJe3M8L+Pt5D1pWBr9qSpRLn2TcVMXKje4=";
 -  };
 -
--  build-system = [ setuptools ];
--
--  dependencies = [
--    qrcode
--    pillow
+-  build-system = [
+-    setuptools
 -  ];
 -
--  nativeCheckInputs = [
--    django
--    netaddr
--    netbox
--    psycopg2 # not specified in pyproject.toml, but required at import time
--  ];
+-  checkInputs = [ netbox ];
 -
 -  preFixup = ''
 -    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
 -  '';
 -
--  pythonImportsCheck = [ "netbox_qrcode" ];
+-  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
+-  pythonImportsCheck = [ "netbox_reorder_rack" ];
 -
 -  meta = {
--    description = "Netbox plugin for generate QR codes for objects: Rack, Device, Cable";
--    homepage = "https://github.com/netbox-community/netbox-qrcode";
--    changelog = "https://github.com/netbox-community/netbox-qrcode/releases/tag/${finalAttrs.src.tag}";
+-    description = "NetBox plugin to allow users to reorder devices within a rack using a drag and drop UI";
+-    homepage = "https://github.com/netbox-community/netbox-reorder-rack";
 -    license = lib.licenses.asl20;
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ felbinger ];
+-    maintainers = with lib.maintainers; [ minijackson ];
 -  };
--})
+-}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9e91311e05d3..362d7796b7f8 100644
+index 362d7796b7f8..1577be39029f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11102,7 +11102,7 @@ self: super: with self; {
-     callPackage ../by-name/ne/netbox_4_5/plugins/netbox-plugin-prometheus-sd/package.nix
-       { };
+@@ -11104,7 +11104,9 @@ self: super: with self; {
  
--  netbox-qrcode = callPackage ../development/python-modules/netbox-qrcode { };
-+  netbox-qrcode = callPackage ../by-name/ne/netbox_4_5/plugins/netbox-qrcode/package.nix { };
+   netbox-qrcode = callPackage ../by-name/ne/netbox_4_5/plugins/netbox-qrcode/package.nix { };
  
-   netbox-reorder-rack = callPackage ../development/python-modules/netbox-reorder-rack { };
+-  netbox-reorder-rack = callPackage ../development/python-modules/netbox-reorder-rack { };
++  netbox-reorder-rack =
++    callPackage ../by-name/ne/netbox_4_5/plugins/netbox-reorder-rack/package.nix
++      { };
+ 
+   netbox-routing = callPackage ../development/python-modules/netbox-routing { };
  
