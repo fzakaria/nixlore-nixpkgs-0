@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/56] stress-ng: 0.21.00 -> 0.21.01
-Date: Fri, 01 May 2026 21:36:18 +0000
-Message-ID: <515623.patch.4e7484c5ea0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/56] tinfoil-cli: 0.12.3 -> 0.13.0
+Date: Fri, 01 May 2026 21:36:19 +0000
+Message-ID: <515623.patch.ff510eb087a3@nixpkgs.nixlore.dev>
 In-Reply-To: <515623@nixpkgs.nixlore.dev>
 References: <515623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/4e7484c5ea0bd41d8573f308ee6ed223c3299c28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515623/commits/ff510eb087a3f768da817772cef0b78afa60aa21
 X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stress-ng/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ti/tinfoil-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/st/stress-ng/package.nix b/pkgs/by-name/st/stress-ng/package.nix
-index 5c729a6ed242..17acae34113b 100644
---- a/pkgs/by-name/st/stress-ng/package.nix
-+++ b/pkgs/by-name/st/stress-ng/package.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/by-name/ti/tinfoil-cli/package.nix b/pkgs/by-name/ti/tinfoil-cli/package.nix
+index 1da98e685f21..b117887c87ea 100644
+--- a/pkgs/by-name/ti/tinfoil-cli/package.nix
++++ b/pkgs/by-name/ti/tinfoil-cli/package.nix
+@@ -7,16 +7,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "stress-ng";
--  version = "0.21.00";
-+  version = "0.21.01";
+ buildGoModule (finalAttrs: {
+   pname = "tinfoil-cli";
+-  version = "0.12.3";
++  version = "0.13.0";
  
    src = fetchFromGitHub {
-     owner = "ColinIanKing";
-     repo = "stress-ng";
-     tag = "V${finalAttrs.version}";
--    hash = "sha256-kFIrbt/jJuQnuWmQUBuiFGuAfBb2pUtujhj6bwpDF4k=";
-+    hash = "sha256-GC9FN8nHhBLS9E+7kN0aNAIo8VbUIPG26/bRUarsiIc=";
+     owner = "tinfoilsh";
+     repo = "tinfoil-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ykaJRuMpcXKBBDFC5jft7BIcSREz3xYxxmNgVHWcacI=";
++    hash = "sha256-HfKcuonVpUzE2aTR1GX4jrlhrNPBotbZuEjRvJs0Xkc=";
    };
  
-   postPatch = ''
+-  vendorHash = "sha256-+CZ4Jjl+Ynn0J0cNol9djSs1AkjD8YzVgg8qoRF2tDQ=";
++  vendorHash = "sha256-b6UmayV913SVyV5+1BMZiRM7SV/Asau6xkx87DWTf9k=";
+ 
+   # The attestation test requires internet access
+   checkFlags = [ "-skip=TestAttestationVerifySEV" ];
