@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pipewire: enable separateDebugInfo
-Date: Fri, 01 May 2026 23:47:42 +0000
-Message-ID: <515330.closed.1777679262@nixpkgs.nixlore.dev>
+Date: Fri, 01 May 2026 23:47:44 +0000
+Message-ID: <515330.reopened.1777679264@nixpkgs.nixlore.dev>
 In-Reply-To: <515330@nixpkgs.nixlore.dev>
 References: <515330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
