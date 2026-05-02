@@ -1,15 +1,29 @@
-From: "ReeSilva" <ReeSilva@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [25.11] direnv: build failure on darwin due to test-fish failure
-Date: Fri, 01 May 2026 21:59:53 +0000
-Message-ID: <507531.c4361840251@nixpkgs.nixlore.dev>
-In-Reply-To: <507531@nixpkgs.nixlore.dev>
-References: <507531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imapgoose: install zsh completion
+Date: Sat, 02 May 2026 14:37:35 +0000
+Message-ID: <507519.c4364044419@nixpkgs.nixlore.dev>
+In-Reply-To: <507519@nixpkgs.nixlore.dev>
+References: <507519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507531#issuecomment-4361840251
-X-GitHub-Login: ReeSilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507519#issuecomment-4364044419
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Facing the same issue. What I'm doing as a workaround is to use a `direnv` package from a commit of https://github.com/NixOS/nixpkgs.git before the issue.
+@bobberb wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: bobberb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bobberb is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
