@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ultralytics: 8.4.41 -> 8.4.46
-Date: Sat, 02 May 2026 08:54:06 +0000
-Message-ID: <515789.patch.0eaa3304a686@nixpkgs.nixlore.dev>
-In-Reply-To: <515789@nixpkgs.nixlore.dev>
-References: <515789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radcli: 1.5.0 -> 1.5.1
+Date: Sat, 02 May 2026 08:55:13 +0000
+Message-ID: <515716.r4214770727@nixpkgs.nixlore.dev>
+In-Reply-To: <515716@nixpkgs.nixlore.dev>
+References: <515716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515789/commits/0eaa3304a6869460541b5970e0e322a1b5fc1c74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515716#pullrequestreview-4214770727
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ultralytics/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/ultralytics/default.nix b/pkgs/development/python-modules/ultralytics/default.nix
-index c792c463d625..ae11832410bc 100644
---- a/pkgs/development/python-modules/ultralytics/default.nix
-+++ b/pkgs/development/python-modules/ultralytics/default.nix
-@@ -34,14 +34,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ultralytics";
--  version = "8.4.41";
-+  version = "8.4.46";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ultralytics";
-     repo = "ultralytics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ad8GuxPhpCRFOz6/0LiDjkqPMq7ooPRLJ6GKDLCfaKc=";
-+    hash = "sha256-yU1aCUGNhbAWASF80qAHCORL/CZy3Cd0Odm7ZYhJAZs=";
-   };
- 
-   build-system = [ setuptools ];
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
