@@ -1,65 +1,63 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.bbox: 0.9.4 -> 0.9.4-unstable-2025-10-21
-Date: Sat, 02 May 2026 12:14:45 +0000
-Message-ID: <515858.patch.d422aa6cd8a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python314Packages.summarytools: unbreak by adding missing jinja2 dependency
+Date: Sat, 02 May 2026 12:14:46 +0000
+Message-ID: <515858.patch.ec7ae13737a1@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/d422aa6cd8a202550fc1b04b108f3091f519398c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/ec7ae13737a159419d27ca587e10c384868e384a
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds have been broken in Hydra since numpy 2. Upstream has fixed this,
-but has not made a release. This bumps to current `main` in the
-meantime.
 ---
- pkgs/development/python-modules/bbox/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ .../python-modules/summarytools/default.nix            | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bbox/default.nix b/pkgs/development/python-modules/bbox/default.nix
-index 771a21fa2a44..dd561e53ee69 100644
---- a/pkgs/development/python-modules/bbox/default.nix
-+++ b/pkgs/development/python-modules/bbox/default.nix
-@@ -9,19 +9,20 @@
-   pillow,
-   poetry-core,
-   pyquaternion,
-+  loguru,
-+  hatchling,
+diff --git a/pkgs/development/python-modules/summarytools/default.nix b/pkgs/development/python-modules/summarytools/default.nix
+index e2b15f3202a1..6d5325b72d82 100644
+--- a/pkgs/development/python-modules/summarytools/default.nix
++++ b/pkgs/development/python-modules/summarytools/default.nix
+@@ -4,18 +4,19 @@
+   fetchPypi,
+   setuptools,
+   ipython,
++  jinja2,
+   matplotlib,
+   numpy,
+   pandas,
  }:
  
- buildPythonPackage {
-   pname = "bbox";
--  version = "0.9.4";
-+  version = "0.9.4-unstable-2025-10-21";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "summarytools";
+   version = "0.4.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "varunagrawal";
-     repo = "bbox";
--    # matches 0.9.4 on PyPi + tests
--    rev = "d3f07ed0e38b6015cf4181e3b3edae6a263f8565";
--    hash = "sha256-FrJ8FhlqwmnEB/QvPlkDfqZncNGPhwY9aagM9yv1LGs=";
-+    rev = "ac3bc3036415337722dcaf46ab59f83b38d19828";
-+    hash = "sha256-IikvXxIhuZRkODMEiGUsu16GKiwfe62NxE5hOf5OfWk=";
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-q5A2jayv9Mb3KKRNXRMydZbokLWdzC4JmsMijqp/0J0=";
    };
  
-   nativeBuildInputs = [ poetry-core ];
-@@ -31,9 +32,14 @@ buildPythonPackage {
-       --replace-warn round_ round
-   '';
+@@ -23,6 +24,7 @@ buildPythonPackage rec {
  
-+  build-system = [
-+    hatchling
-+  ];
-+
-   propagatedBuildInputs = [
-     pyquaternion
+   dependencies = [
+     ipython
++    jinja2
+     matplotlib
      numpy
-+    loguru
-   ];
- 
-   nativeCheckInputs = [
+     pandas
+@@ -33,8 +35,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python port of the R summarytools package for summarizing dataframes";
+     homepage = "https://github.com/6chaoran/jupyter-summarytools";
+-    changelog = "https://github.com/6chaoran/jupyter-summarytools/releases/tag/v${version}";
++    changelog = "https://github.com/6chaoran/jupyter-summarytools/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ bcdarwin ];
+   };
+-}
++})
