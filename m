@@ -1,19 +1,17 @@
-From: "keegancsmith" <keegancsmith@users.noreply.github.com>
+From: "augustebaum" <augustebaum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1776834056-gfb3ba0 -> 0.0.1777624460-g8bb2f0
-Date: Sat, 02 May 2026 09:31:54 +0000
-Message-ID: <515355.r4214795871@nixpkgs.nixlore.dev>
-In-Reply-To: <515355@nixpkgs.nixlore.dev>
-References: <515355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.django-mdeditor: drop
+Date: Sat, 02 May 2026 09:39:19 +0000
+Message-ID: <515503.c4363518002@nixpkgs.nixlore.dev>
+In-Reply-To: <515503@nixpkgs.nixlore.dev>
+References: <515503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515355#pullrequestreview-4214795871
-X-GitHub-Login: keegancsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515503#issuecomment-4363518002
+X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Also needs an alias in `pkgs/top-level/python-aliases.nix`.
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: keegancsmith <keegancsmith@users.noreply.github.com>
+~Not sure what you mean by this?~ Done, I think
