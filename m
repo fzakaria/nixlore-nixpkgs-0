@@ -1,43 +1,38 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] nixosTests.qemu-vm-restrictnetwork: migrate to runTest
-Date: Sat, 02 May 2026 12:14:42 +0000
-Message-ID: <515858.patch.1a4e46048e7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] lout: 3.43.4 -> 3.43.5
+Date: Sat, 02 May 2026 12:14:43 +0000
+Message-ID: <515858.patch.431f373cf4bb@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/1a4e46048e7f8da40f3c60895c83fd1cdbcc34b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/431f373cf4bbe884d42742d7db894ae1f23fd874
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- nixos/tests/all-tests.nix               | 2 +-
- nixos/tests/qemu-vm-restrictnetwork.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/lo/lout/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1a56849c29d5..742b3f78fbc9 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1606,7 +1606,7 @@ in
-   qboot = runTestOn [ "x86_64-linux" "i686-linux" ] ./qboot.nix;
-   qemu-firmware = runTestOn [ "x86_64-linux" ] ./qemu-firmware.nix;
-   qemu-vm-external-disk-image = runTest ./qemu-vm-external-disk-image.nix;
--  qemu-vm-restrictnetwork = handleTest ./qemu-vm-restrictnetwork.nix { };
-+  qemu-vm-restrictnetwork = runTest ./qemu-vm-restrictnetwork.nix;
-   qemu-vm-shared-directories = runTest ./qemu-vm-shared-directories.nix;
-   qemu-vm-store = runTest ./qemu-vm-store.nix;
-   qemu-vm-volatile-root = runTest ./qemu-vm-volatile-root.nix;
-diff --git a/nixos/tests/qemu-vm-restrictnetwork.nix b/nixos/tests/qemu-vm-restrictnetwork.nix
-index bba3e61beecd..319b744248ed 100644
---- a/nixos/tests/qemu-vm-restrictnetwork.nix
-+++ b/nixos/tests/qemu-vm-restrictnetwork.nix
-@@ -1,4 +1,4 @@
--import ./make-test-python.nix {
-+{
-   name = "qemu-vm-restrictnetwork";
+diff --git a/pkgs/by-name/lo/lout/package.nix b/pkgs/by-name/lo/lout/package.nix
+index 609174be5e5b..1068da71d0ff 100644
+--- a/pkgs/by-name/lo/lout/package.nix
++++ b/pkgs/by-name/lo/lout/package.nix
+@@ -7,13 +7,13 @@
  
-   nodes = {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lout";
+-  version = "3.43.4";
++  version = "3.43.5";
+ 
+   src = fetchFromGitHub {
+     owner = "william8000";
+     repo = "lout";
+     rev = finalAttrs.version;
+-    hash = "sha256-tozvedvIW4e/DRXliEdPmHUCPkMKM7tHNInDXSOrRic=";
++    hash = "sha256-UAAIAQ2BPF51mQPakN4Tvydr5PibP1JerM04d0bg0QQ=";
+   };
+ 
+   buildInputs = [ ghostscript ];
