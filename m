@@ -1,47 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kyverno: 1.17.2 -> 1.18.0
-Date: Sat, 02 May 2026 18:56:46 +0000
-Message-ID: <515942.patch.31dc2433b1bd@nixpkgs.nixlore.dev>
-In-Reply-To: <515942@nixpkgs.nixlore.dev>
-References: <515942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-cuda: add cudaCapabilities argument
+Date: Sat, 02 May 2026 18:57:25 +0000
+Message-ID: <515928.c4364506547@nixpkgs.nixlore.dev>
+In-Reply-To: <515928@nixpkgs.nixlore.dev>
+References: <515928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515942/commits/31dc2433b1bd55a6da65087deec7b9f104314a47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515928#issuecomment-4364506547
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ky/kyverno/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+``````bash
+[reap@jager:~/Desktop/nixpkgs-cuda-pr]$  nix run nixpkgs#nixpkgs-review -- pr 515928 --no-shell  
 
-diff --git a/pkgs/by-name/ky/kyverno/package.nix b/pkgs/by-name/ky/kyverno/package.nix
-index 1283696cb5ba..3bda1e170320 100644
---- a/pkgs/by-name/ky/kyverno/package.nix
-+++ b/pkgs/by-name/ky/kyverno/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kyverno";
--  version = "1.17.2";
-+  version = "1.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "kyverno";
-     repo = "kyverno";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-RB+X1+eZ7v6YWzVhy/73JamxGCWbHmBQavvAPh2fDCA=";
-+    hash = "sha256-emjXUd9yr6Rwv3I/em+BicC2MppGdT736DMuWBLdSZM=";
-   };
- 
-   ldflags = [
-@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
-     "-X github.com/kyverno/kyverno/pkg/version.BuildTime=1970-01-01_00:00:00"
-   ];
- 
--  vendorHash = "sha256-vko/06bHxyGc33lFWlAAf+H06qibjyZaElcRv/jn0sc=";
-+  vendorHash = "sha256-z6kqFBWDWxJB/V+lhcCgataJCQ7NNh08yutdPDgBdkc=";
- 
-   subPackages = [ "cmd/cli/kubectl-kyverno" ];
- 
+================================================================================
+PR #515928: release-cuda: add cudaCapabilities parameter
+================================================================================
+Author: 81reap
+Branch: 81reap:release-cuda-cudaCapabilities -> NixOS:master
+State: open
+
+Description:
+----------------------------------------
+Adds an optional `cudaCapabilities` parameter to `pkgs/top-level/release-cuda.nix`. When non-null, it's merged into the default `nixpkgsArgs.config`, scoping evaluation to the given GPU compute capabilities. Default behaviour is preserved (parameter defaults to `null`).
+
+### Motivation
+
+`release-cuda.nix` already evaluates for `aarch64-linux`, but `config.cudaCapabilities` is left at the default — which targets dGPU architectures (sm_50 / 60 / 70 / 75 / 80 / 86 / 89 / 90). The resulting closure doesn't match the store paths consumed by NVIDIA Jetson users on aarch64-linux:
+
+- Jetson Xavier: `sm_72`
+- Jetson Orin: `sm_87`
+- Jetson Thor: `sm_110`
+
+### Test plan
+
+This is an eval-only change; the parameter defaults to `null` so existing callers see no behavioural difference.
+
+```
+$ nix-instantiate --eval --strict --expr \
+    'builtins.attrNames (builtins.functionArgs (import ./pkgs/top-level/release-cuda.nix))'
+[ "cudaCapabilities" "nixpkgsArgs" "supportedSystems" "varian
+
+... (truncated)
+----------------------------------------
+
+Files changed (1 files):
+  - pkgs/top-level/release-cuda.nix
+================================================================================
+
+-> Fetching eval results from GitHub actions
+$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs --depth=2 393b1e193ba9f9183df24f5c24138fa18a9f08a6:refs/nixpkgs-review/0
+remote: Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+$ git worktree prune
+$ git worktree add /home/reap/.cache/nixpkgs-review/pr-515928-1/nixpkgs 393b1e193ba9f9183df24f5c24138fa18a9f08a6
+Preparing worktree (detached HEAD 393b1e193)
+HEAD is now at 393b1e193 Merge ab4fa5d077c917414921e7cdbf7470e8cfec06f5 into e9d5d591991953c284827ec1d50f70af873d7ad9
+Nothing to be built.
+``````
