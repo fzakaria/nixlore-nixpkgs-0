@@ -1,27 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nbd: 3.25 -> 3.27.1
-Date: Sat, 02 May 2026 12:14:34 +0000
-Message-ID: <515240.rc3176604077@nixpkgs.nixlore.dev>
-In-Reply-To: <515240.patch.be431d2db070@nixpkgs.nixlore.dev>
-References: <515240@nixpkgs.nixlore.dev> <515240.patch.be431d2db070@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2026 12:14:59 +0000
+Message-ID: <515240.r4214924898@nixpkgs.nixlore.dev>
+In-Reply-To: <515240@nixpkgs.nixlore.dev>
+References: <515240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515240#discussion_r3176604077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515240#pullrequestreview-4214924898
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nb/nbd/package.nix b/pkgs/by-name/nb/nbd/package.nix
-> @@ -15,26 +21,45 @@
-> [...]
->      (fetchpatch {
-> -      url = "https://github.com/NetworkBlockDevice/nbd/commit/915444bc0b8a931d32dfb755542f4bd1d37f1449.patch";
-> -      hash = "sha256-6z+c2cXhY92WPDqRO6AJ5BBf1N38yTgOE1foduIr5Dg=";
-> +      url = "https://github.com/NetworkBlockDevice/nbd/commit/d120710c956dac111ee2a0c3bfa66d1dde5aa0a8.patch";
-> +      hash = "sha256-udZtvU/TeB/YSAiQKEhVGoNEWHTPopDAxB8kdg0fWjs=";
-> +    })
-> +    # Revert: Fix nbd-client cannot find the index when the device name were given without /dev/ prefix
-> +    # this breaks when the device name is given with the /dev/ prefix
-
-Upstream report?
+Changes requested.
