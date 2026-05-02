@@ -1,46 +1,34 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vencord: fix tag attribute
-Date: Sat, 02 May 2026 14:56:39 +0000
-Message-ID: <515892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vencord: fix tag attribute
+Date: Sat, 02 May 2026 14:56:40 +0000
+Message-ID: <515892.patch.efe891ff5b44@nixpkgs.nixlore.dev>
+In-Reply-To: <515892@nixpkgs.nixlore.dev>
+References: <515892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515892/commits/efe891ff5b440a501ae6c47c10a582166437a2e3
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515892
-base-commit: 304246fb630fc9b6a49b20e534940950c0664f53
+ pkgs/by-name/ve/vencord/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+index fcd21a782cb1..a703d967a871 100644
+--- a/pkgs/by-name/ve/vencord/package.nix
++++ b/pkgs/by-name/ve/vencord/package.nix
+@@ -24,9 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "Vendicated";
+     repo = "Vencord";
+-    # For some reason 1.14.10 is not tagged
+-    rev = "cacd0efd87a8aba95ad2a3be8ae569a295b9eaae";
+-    hash = "sha256-RnxhUGI0eji7gQf+FJnG+BoHphJmjxT9EF5FYUWYCbs=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Ylu1O4zvnVVEXzNQ5j1+Y2X54lVCyqVJLJa1Ngz+7aA=";
+   };
+ 
+   patches = [ ./fix-deps.patch ];
