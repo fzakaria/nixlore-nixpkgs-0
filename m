@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] esphome: 2026.3.3 -> 2026.4.3
-Date: Sat, 02 May 2026 12:21:57 +0000
-Message-ID: <513695.merged.1777724517@nixpkgs.nixlore.dev>
-In-Reply-To: <513695@nixpkgs.nixlore.dev>
-References: <513695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu: Add Canokey and Ceph support by default in the full QEMU package
+Date: Sat, 02 May 2026 12:41:23 +0000
+Message-ID: <514045.c4363801079@nixpkgs.nixlore.dev>
+In-Reply-To: <514045@nixpkgs.nixlore.dev>
+References: <514045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513695
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514045#issuecomment-4363801079
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62c7f3de2cea11855a05c96acfa12aa1ac78baa8.
+We already do. It is called `qemu_test`.
