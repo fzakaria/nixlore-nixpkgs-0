@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.14.10 -> 1.14.11
-Date: Sat, 02 May 2026 14:45:11 +0000
-Message-ID: <515880.merged.1777733111@nixpkgs.nixlore.dev>
-In-Reply-To: <515880@nixpkgs.nixlore.dev>
-References: <515880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] incus: 6.23.0 -> 7.0.0; incus-lts: 6.0.6-unstable-2026-03-27 -> 7.0.0
+Date: Sat, 02 May 2026 14:45:30 +0000
+Message-ID: <515853.rc3176778460@nixpkgs.nixlore.dev>
+In-Reply-To: <515853.rc3176672328@nixpkgs.nixlore.dev>
+References: <515853@nixpkgs.nixlore.dev> <515853.rc3176672328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515880
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515853#discussion_r3176778460
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb6ee6004f5622dd656d56a505a1e926a6120ff4.
+> diff --git a/nixos/tests/incus/incus-tests-module.nix b/nixos/tests/incus/incus-tests-module.nix
+> @@ -142,11 +142,11 @@ in
+> [...]
+> -                      server.set_instance_config(instance_name, "limits.cpu 1", restart=True)
+> +                      server.set_instance_config(instance_name, "limits.cpu=1", restart=True)
+>                        server.wait_instance_exec_success(instance_name, "nproc | grep '^1$'", timeout=90)
+>  
+>                    with subtest("[${image_id}] CPU limits can be hotplug changed"):
+> -                      server.set_instance_config(instance_name, "limits.cpu 2")
+> +                      server.set_instance_config(instance_name, "limits.cpu=2")
+>                        server.wait_instance_exec_success(instance_name, "nproc | grep '^2$'", timeout=90)
+
+i only tried building the tests (not a live system), but yes i was able to reproduce.
