@@ -1,19 +1,19 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "ArmelClo" <ArmelClo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gr-dect2: init at 0-unstable-2025-03-16
-Date: Fri, 01 May 2026 23:08:20 +0000
-Message-ID: <499864.r4213748218@nixpkgs.nixlore.dev>
-In-Reply-To: <499864@nixpkgs.nixlore.dev>
-References: <499864@nixpkgs.nixlore.dev>
+Subject: Re: phosh: move module out of xserver
+Date: Sat, 02 May 2026 17:33:38 +0000
+Message-ID: <499593.c4364359339@nixpkgs.nixlore.dev>
+In-Reply-To: <499593@nixpkgs.nixlore.dev>
+References: <499593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499864#pullrequestreview-4213748218
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499593#issuecomment-4364359339
+X-GitHub-Login: ArmelClo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build is failing for me on `x86_64-linux`:
+It is totally true. It should be moved out of x11. 
+It is on my list of tasks to do, but I have a hard time finding the time to do it.
+I will try to do that in the next few weeks.
 
-```
-/nix/store/v2i1hgv567g3v91im5x4g5bff52143i0-cmake-4.1.2/nix-support/setup-hook: line 106: cmake: command not found
-```
+In any case, thanks for reminding me!
