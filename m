@@ -1,52 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Viacheslav Lotsmanov" <lotsmanov89@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] cursor-cli: 0-unstable-2026-10-01 -> 0-unstable-2026-11-05
-Date: Sat, 02 May 2026 12:15:14 +0000
-Message-ID: <515858.patch.b778883e5430@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] vimPlugins.confetti-vim-syntax: init at 0.1.0
+Date: Sat, 02 May 2026 12:15:15 +0000
+Message-ID: <515858.patch.3ebf42498739@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/b778883e543089776c9cbd3899ecd1f9e6f2ee01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/3ebf42498739e785cc055ac102d2f3e511732e7a
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/unclechu/confetti-vim-syntax
 ---
- pkgs/by-name/cu/cursor-cli/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names           |  1 +
+ 2 files changed, 15 insertions(+)
 
-diff --git a/pkgs/by-name/cu/cursor-cli/package.nix b/pkgs/by-name/cu/cursor-cli/package.nix
-index 0f9ecbb1893c..22817b1ec691 100644
---- a/pkgs/by-name/cu/cursor-cli/package.nix
-+++ b/pkgs/by-name/cu/cursor-cli/package.nix
-@@ -10,22 +10,22 @@ let
-   inherit (stdenv) hostPlatform;
-   sources = {
-     x86_64-linux = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.10.01-e373342/linux/x64/agent-cli-package.tar.gz";
--      hash = "sha256-p5cmxuZEUg6ZOXC+TEV3WmiJgCtnq+RhpnelMhmuKOg=";
-+      url = "https://downloads.cursor.com/lab/2026.11.05-86047df/linux/x64/agent-cli-package.tar.gz";
-+      hash = "sha256-Fwt3eGy/TJMGTWT/8StxoXi5aHMFYcZK/C6OdSU1RC4=";
-     };
-     aarch64-linux = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.10.01-e373342/linux/arm64/agent-cli-package.tar.gz";
--      hash = "sha256-eFxfa/KmDrESHiftjBT17gftG1tmkjJPLZqZcjgkXrU=";
-+      url = "https://downloads.cursor.com/lab/2026.11.05-86047df/linux/arm64/agent-cli-package.tar.gz";
-+      hash = "sha256-ExVUv9v2g9jr/vg6K7RqxOXQYPGYcRBAsH7QY8JHGHE=";
-     };
-     aarch64-darwin = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.10.01-e373342/darwin/arm64/agent-cli-package.tar.gz";
--      hash = "sha256-Yp5R3kOgt/s7hvXrx+V59999+UGznynoKUXN51AUWvw=";
-+      url = "https://downloads.cursor.com/lab/2026.11.05-86047df/darwin/arm64/agent-cli-package.tar.gz";
-+      hash = "sha256-Z4R+R+Pr0ytkw/tObzbUdfGXG3bgM7DtbJ4Bo8G0QNc=";
-     };
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 728a87ec658c..16721c2a799b 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -4015,6 +4015,20 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
    };
- in
- stdenv.mkDerivation {
-   pname = "cursor-cli";
--  version = "0-unstable-2026-10-01";
-+  version = "0-unstable-2026-11-05";
  
-   src = sources.${hostPlatform.system};
- 
++  confetti-vim-syntax = buildVimPlugin {
++    pname = "confetti-vim-syntax";
++    version = "0.1.0";
++    src = fetchFromGitHub {
++      owner = "unclechu";
++      repo = "confetti-vim-syntax";
++      tag = "v0.1.0";
++      hash = "sha256-1aUmEG2x+WsrjL+6Tixoh4rzx1PeCBw2JxyWuh6qxjA=";
++    };
++    meta.homepage = "https://github.com/unclechu/confetti-vim-syntax/";
++    meta.license = getLicenseFromSpdxId "Unlicense";
++    meta.hydraPlatforms = [ ];
++  };
++
+   conflict-marker-vim = buildVimPlugin {
+     pname = "conflict-marker.vim";
+     version = "0-unstable-2024-05-20";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 3dd6d371b62b..c8e7efd0cb1b 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -285,6 +285,7 @@ https://github.com/Zeioth/compiler.nvim/,,
+ https://github.com/steelsojka/completion-buffers/,,
+ https://github.com/nvim-lua/completion-nvim/,,
+ https://github.com/chikatoike/concealedyank.vim/,,
++https://github.com/unclechu/confetti-vim-syntax/,,
+ https://github.com/rhysd/conflict-marker.vim/,,
+ https://github.com/niekdomi/conflict.nvim/,,
+ https://github.com/stevearc/conform.nvim/,,
