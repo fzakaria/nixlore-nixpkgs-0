@@ -1,27 +1,15 @@
 From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Nixos test driver: Use ty and ruff instead of mypy and pyflakes on test scripts
-Date: Sat, 02 May 2026 13:40:18 +0000
-Message-ID: <509615.rc3176695430@nixpkgs.nixlore.dev>
-In-Reply-To: <509615.rc3173449354@nixpkgs.nixlore.dev>
-References: <509615@nixpkgs.nixlore.dev> <509615.rc3173449354@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2026 13:40:58 +0000
+Message-ID: <509615.c4363915127@nixpkgs.nixlore.dev>
+In-Reply-To: <509615@nixpkgs.nixlore.dev>
+References: <509615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#discussion_r3176695430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#issuecomment-4363915127
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/scion/freestanding-deployment/default.nix b/nixos/tests/scion/freestanding-deployment/default.nix
-> @@ -141,27 +141,33 @@ in
-> [...]
-> -      machines = [scion01, scion02, scion03, scion04, scion05]
-> +      machines: list[QemuMachine] = [scion01, scion02, scion03, scion04, scion05]
-> +      vms = [
-> +          m for m in machines
-> +          if isinstance(m, QemuMachine)
-> +      ]
-> +      if len(vms) != len(machines):
-> +          raise Exception("One or more machines were not of type VM")
-
-ok
+@ma27 rebased (after merging your other PR) and retested. synced the list of symbols again with `test_symbols`. had a few leftovers there that i forgot.
