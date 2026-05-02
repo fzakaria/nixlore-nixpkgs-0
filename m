@@ -1,63 +1,58 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.redisvl: init at 0.19.0
-Date: Sat, 02 May 2026 05:05:00 +0000
-Message-ID: <515745.c4363009751@nixpkgs.nixlore.dev>
-In-Reply-To: <515745@nixpkgs.nixlore.dev>
-References: <515745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kanji-stroke-order-font: use installFonts
+Date: Sat, 02 May 2026 05:05:29 +0000
+Message-ID: <515748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515745#issuecomment-4363009751
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515748
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+https://github.com/NixOS/nixpkgs/issues/495640.
 
-Command: `nixpkgs-review pr 515745`
-Commit: [`b719d03b0266de5d4a06a2c7311f01225d015d51`](https://github.com/NixOS/nixpkgs/commit/b719d03b0266de5d4a06a2c7311f01225d015d51) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b719d03b0266de5d4a06a2c7311f01225d015d51..pull/515745/head))
-Merge: [`bdea65b5b0cda8a7b5401e8f00eb44c31e2c7a05`](https://github.com/NixOS/nixpkgs/commit/bdea65b5b0cda8a7b5401e8f00eb44c31e2c7a05)
+Builds to
+```text
+$out/share/fonts/truetype/KanjiStrokeOrders_v4.005.ttf
+```
+rather than
+```text
+$out/share/fonts/kanji-stroke-order/KanjiStrokeOrders_v4.005.ttf
+```
+but otherwise identical.
 
-Logs: https://github.com/codgician/nixpkgs-review-gha/actions/runs/25244233890
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.redisvl
-- python313Packages.redisvl.dist
-- python314Packages.redisvl
-- python314Packages.redisvl.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.redisvl
-- python313Packages.redisvl.dist
-- python314Packages.redisvl
-- python314Packages.redisvl.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.redisvl
-- python313Packages.redisvl.dist
-- python314Packages.redisvl
-- python314Packages.redisvl.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.redisvl
-- python313Packages.redisvl.dist
-- python314Packages.redisvl
-- python314Packages.redisvl.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/515748
+base-commit: 7911ee5c8ba4ad014ef2ded216773cb650f499c5
