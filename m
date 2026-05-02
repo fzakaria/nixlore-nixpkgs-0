@@ -1,34 +1,50 @@
 From: "Duane McKinney" <dmckinney@dabmi.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] fix all-packages
-Date: Sat, 02 May 2026 14:34:45 +0000
-Message-ID: <515887.patch.da047f712964@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] fix dependencies
+Date: Sat, 02 May 2026 14:34:46 +0000
+Message-ID: <515887.patch.6497e1c1cae0@nixpkgs.nixlore.dev>
 In-Reply-To: <515887@nixpkgs.nixlore.dev>
 References: <515887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515887/commits/da047f712964934128e3b3a1f2a2f780d1a49c23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515887/commits/6497e1c1cae09455addb9a6bd97e574e670726f4
 X-GitHub-Login: DewJunkie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/remote/citrix-workspace/generic.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee06ca3ffbb6..7f2b608a75e2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1963,9 +1963,9 @@ with pkgs;
-   };
+diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+index 2321f370f986..6ad033c2da01 100644
+--- a/pkgs/applications/networking/remote/citrix-workspace/generic.nix
++++ b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+@@ -78,6 +78,13 @@
+   xdpyinfo,
+   libxcb,
+   zlib,
++  webkitgtk_4_0,
++  webkitgtk_4_1,
++  networkmanager,
++  libproxy,
++  gpgme,
++  libayatana-appindicator,
++  pugixml,
  
-   inherit (callPackage ../applications/networking/remote/citrix-workspace { })
--    citrix_workspace_25_08_10
-+    citrix_workspace_26_01_0
-     ;
--  citrix_workspace = citrix_workspace_25_08_10;
-+  citrix_workspace = citrix_workspace_26_01_0;
+   homepage,
+   version,
+@@ -214,6 +221,13 @@ stdenv.mkDerivation rec {
+     libxmu
+     libxtst
+     zlib
++    webkitgtk_4_0
++    webkitgtk_4_1
++    networkmanager
++    libproxy
++    gpgme
++    libayatana-appindicator
++    pugixml
+   ];
  
-   colord-gtk4 = colord-gtk.override { withGtk4 = true; };
- 
+   runtimeDependencies = [
