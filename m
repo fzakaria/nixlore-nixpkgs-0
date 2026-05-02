@@ -1,43 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-sendxmpp: 0.15.5 -> 0.15.6
-Date: Sat, 02 May 2026 12:00:16 +0000
-Message-ID: <515854.patch.72369a83b447@nixpkgs.nixlore.dev>
-In-Reply-To: <515854@nixpkgs.nixlore.dev>
-References: <515854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine{64, Wow}Packages.*: add aarch64 support
+Date: Sat, 02 May 2026 12:00:21 +0000
+Message-ID: <515625.c4363733541@nixpkgs.nixlore.dev>
+In-Reply-To: <515625@nixpkgs.nixlore.dev>
+References: <515625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515854/commits/72369a83b4479b80c8302cdfbbb46e4c15796dbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515625#issuecomment-4363733541
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-sendxmpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/go-sendxmpp/package.nix b/pkgs/by-name/go/go-sendxmpp/package.nix
-index 6cfd1d7884e5..b1fe5902ade5 100644
---- a/pkgs/by-name/go/go-sendxmpp/package.nix
-+++ b/pkgs/by-name/go/go-sendxmpp/package.nix
-@@ -9,17 +9,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-sendxmpp";
--  version = "0.15.5";
-+  version = "0.15.6";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "mdosch";
-     repo = "go-sendxmpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uOJ7pI+6ETjb0iRMM3XDeztXHjxNQlU05ODTiBi72LY=";
-+    hash = "sha256-HoK13rhsH5OyRHLuuCC+zGpcrK1591Zqy0hUinHbhcE=";
-   };
- 
--  vendorHash = "sha256-tt70h/JG8t9tbhqJoPu0KPVJ8ZbNKq0h7oLfiPAL4jg=";
-+  vendorHash = "sha256-Zy3oewVeoKEIOmh2lxyjBIHNCJX/YtWxuGOk6IM9CXs=";
- 
-   passthru = {
-     tests = { inherit (nixosTests) ejabberd prosody; };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515625`
+Commit: `d830e61651a543e2f5950e4966f465b743104d11`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 23 packages built:
+
+- iscc
+- slushload
+- synthesia
+- vtfedit
+- winbox3
+- wine64 (wine64Packages.full, wine64Packages.stableFull)
+- wine64Packages.base (wine64Packages.stable)
+- wine64Packages.minimal
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- wine64Packages.unstable
+- wine64Packages.unstableFull
+- wine64Packages.wayland
+- wine64Packages.waylandFull
+- wineWow64Packages.base (wineWow64Packages.stable)
+- wineWow64Packages.full (wineWow64Packages.stableFull)
+- wineWow64Packages.minimal
+- wineWow64Packages.staging
+- wineWow64Packages.stagingFull
+- wineWow64Packages.unstable
+- wineWow64Packages.unstableFull
+- wineWow64Packages.wayland
+- wineWow64Packages.waylandFull
