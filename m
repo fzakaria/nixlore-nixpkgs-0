@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli-extensions.confcom: 2.0.0b1 -> 2.0.0b2
-Date: Sat, 02 May 2026 04:18:17 +0000
-Message-ID: <514884.merged.1777695497@nixpkgs.nixlore.dev>
-In-Reply-To: <514884@nixpkgs.nixlore.dev>
-References: <514884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Don't merge yet] [Backport 25.11] python2Packages.buildPytonPackage: restructure with lib.extendMkDerivation
+Date: Sat, 02 May 2026 06:02:43 +0000
+Message-ID: <514861.c4363109138@nixpkgs.nixlore.dev>
+In-Reply-To: <514861@nixpkgs.nixlore.dev>
+References: <514861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514884
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514861#issuecomment-4363109138
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a75f3b19b29f74d56a73a6b9e006bfbd2b4c8868.
+The backport commits are now pushed to PR #476950. Thank you Matt for helping out!
