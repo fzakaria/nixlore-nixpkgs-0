@@ -1,27 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iscc: fix link issue
-Date: Sat, 02 May 2026 11:19:20 +0000
-Message-ID: <515784.rc3176548222@nixpkgs.nixlore.dev>
-In-Reply-To: <515784.rc3176538116@nixpkgs.nixlore.dev>
-References: <515784@nixpkgs.nixlore.dev> <515784.rc3176538116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.dc_580: 580.126.09 -> 580.159.03
+Date: Sat, 02 May 2026 11:19:46 +0000
+Message-ID: <515826.c4363672163@nixpkgs.nixlore.dev>
+In-Reply-To: <515826@nixpkgs.nixlore.dev>
+References: <515826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515784#discussion_r3176548222
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515826#issuecomment-4363672163
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/is/iscc/package.nix b/pkgs/by-name/is/iscc/package.nix
-> @@ -62,7 +65,7 @@ stdenvNoCC.mkDerivation rec {
->      homepage = "https://jrsoftware.org/isinfo.php";
->      changelog = "https://jrsoftware.org/files/is6-whatsnew.htm";
->      license = lib.licenses.unfreeRedistributable;
-> -    maintainers = [ ];
-> +    maintainers = [ liberodark ];
-
-Hi,
-
-Yes have miss that on this PR thank.
-
-Best Regards
+Hmm, this is a slight problem. After the refactor it looks like `nixpkgs-review` no longer picks up the kernel module derivations
