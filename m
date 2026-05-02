@@ -1,19 +1,22 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftformat: 0.61.0 -> 0.61.1
-Date: Sat, 02 May 2026 15:53:30 +0000
-Message-ID: <515178.r4215206606@nixpkgs.nixlore.dev>
-In-Reply-To: <515178@nixpkgs.nixlore.dev>
-References: <515178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-completion-sync: add updateScript
+Date: Sat, 02 May 2026 16:11:59 +0000
+Message-ID: <515525.rc3176882454@nixpkgs.nixlore.dev>
+In-Reply-To: <515525.rc3174561282@nixpkgs.nixlore.dev>
+References: <515525@nixpkgs.nixlore.dev> <515525.rc3174561282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515178#pullrequestreview-4215206606
-X-GitHub-Login: bdesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515525#discussion_r3176882454
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/zs/zsh-completion-sync/package.nix b/pkgs/by-name/zs/zsh-completion-sync/package.nix
+> @@ -23,6 +24,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      install -D zsh-completion-sync.plugin.zsh  $out/share/zsh-completion-sync/zsh-completion-sync.plugin.zsh
+>    '';
+>  
+> +  passthru.updateScript = gitUpdater {
 
-Tested on macOS 14.8.5.
-
-Reviewed-by: bdesham <bdesham@users.noreply.github.com>
+Sure.
