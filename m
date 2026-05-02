@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "electrified" <electrified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyoxigraph: 0.5.5 -> 0.5.9
-Date: Fri, 01 May 2026 19:14:04 +0000
-Message-ID: <500645.c4361141587@nixpkgs.nixlore.dev>
-In-Reply-To: <500645@nixpkgs.nixlore.dev>
-References: <500645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sjasmplus: 1.21.1 -> 1.23.0
+Date: Sat, 02 May 2026 08:08:11 +0000
+Message-ID: <500771.r4214725661@nixpkgs.nixlore.dev>
+In-Reply-To: <500771@nixpkgs.nixlore.dev>
+References: <500771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500645#issuecomment-4361141587
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500771#pullrequestreview-4214725661
+X-GitHub-Login: electrified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dadada wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: dadada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: electrified <electrified@users.noreply.github.com>
