@@ -1,73 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.actron-neo-api: 0.5.5 -> 0.5.11
-Date: Sat, 02 May 2026 04:30:56 +0000
-Message-ID: <515738.patch.9fa8e635a793@nixpkgs.nixlore.dev>
-In-Reply-To: <515738@nixpkgs.nixlore.dev>
-References: <515738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] topydo: 0.14 -> 0.16
+Date: Sat, 02 May 2026 04:35:58 +0000
+Message-ID: <515739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515738/commits/9fa8e635a793e422ff057f13da04063ce5e7d12b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515739
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kclif9/actronneoapi/compare/v0.5.5...v0.5.11
+Update to 0.16
 
-Changelog: https://github.com/kclif9/actronneoapi/releases/tag/v0.5.6
-           https://github.com/kclif9/actronneoapi/releases/tag/v0.5.7
-           https://github.com/kclif9/actronneoapi/releases/tag/v0.5.8
-           https://github.com/kclif9/actronneoapi/releases/tag/v0.5.9
-           https://github.com/kclif9/actronneoapi/releases/tag/v0.5.10
-           https://github.com/kclif9/actronneoapi/releases/tag/v0.5.11
+remove outdated patch
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
 ---
- .../python-modules/actron-neo-api/default.nix      | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/actron-neo-api/default.nix b/pkgs/development/python-modules/actron-neo-api/default.nix
-index 91c56ade8efa..ee9c51f11d14 100644
---- a/pkgs/development/python-modules/actron-neo-api/default.nix
-+++ b/pkgs/development/python-modules/actron-neo-api/default.nix
-@@ -1,34 +1,36 @@
- {
-   aiohttp,
-+  aiomqtt,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  hatch-vcs,
-+  hatchling,
-   lib,
-   pydantic,
-   pytest-asyncio,
-   pytestCheckHook,
--  setuptools,
--  setuptools-scm,
- }:
- 
- buildPythonPackage rec {
-   pname = "actron-neo-api";
--  version = "0.5.5";
-+  version = "0.5.11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kclif9";
-     repo = "actronneoapi";
-     tag = "v${version}";
--    hash = "sha256-bBPhwiJQYDBEPZKA1Cq94X9LYAmBkOWCI+4afrQntmw=";
-+    hash = "sha256-1cXYMYS8quBVtUbv+Wrcvm13I47VuSKTHwwlQKvGcRI=";
-   };
- 
-   build-system = [
--    setuptools
--    setuptools-scm
-+    hatch-vcs
-+    hatchling
-   ];
- 
-   dependencies = [
-     aiohttp
-+    aiomqtt
-     pydantic
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/515739
+base-commit: fc6736c1b6c68c8f1a28a28d852ae3467c1fffa2
