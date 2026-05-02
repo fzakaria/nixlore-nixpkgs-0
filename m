@@ -1,50 +1,31 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "kilyanni" <github@nkilian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] subxt: 0.44.2 -> 0.50.0
-Date: Sat, 02 May 2026 23:39:05 +0000
-Message-ID: <515998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] subxt: rev -> tag
+Date: Sat, 02 May 2026 23:39:06 +0000
+Message-ID: <515998.patch.72911b31cde9@nixpkgs.nixlore.dev>
+In-Reply-To: <515998@nixpkgs.nixlore.dev>
+References: <515998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515998/commits/72911b31cde976ece2f3df36edcca676e4a8b43c
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the package, drops a now-outdated dependency and slightly improves `meta` section (changelog, description)
-
-Since the maintainer seems inactive (hasn't responded to update bot PR in over a month), I adopted the package
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515998
-base-commit: c9c9a2756c360de04c64b980a5018fb4596fc8f8
+ pkgs/by-name/su/subxt/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/su/subxt/package.nix b/pkgs/by-name/su/subxt/package.nix
+index 5a04072a41a2..fa507843d721 100644
+--- a/pkgs/by-name/su/subxt/package.nix
++++ b/pkgs/by-name/su/subxt/package.nix
+@@ -12,7 +12,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "paritytech";
+     repo = "subxt";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-3yTX2H4T0nnA0Kh1Lx1/blK/Edd1ZOHQVEXiiOLxino=";
+   };
+ 
