@@ -1,48 +1,56 @@
-From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
+From: "Skye J" <skye@skyenet.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.colortils-nvim: init at 1.2.0
-Date: Sat, 02 May 2026 17:41:12 +0000
-Message-ID: <515916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.colortils-nvim: init at 1.2.0
+Date: Sat, 02 May 2026 17:41:13 +0000
+Message-ID: <515916.patch.4e32b041ee56@nixpkgs.nixlore.dev>
+In-Reply-To: <515916@nixpkgs.nixlore.dev>
+References: <515916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515916/commits/4e32b041ee5603ea242d1ab252911b8f06e8b4a7
 X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [colortils.nvim](https://github.com/max397574/colortils.nvim) package to vimPlugins. Plugin allows interactive selection of colors.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515916
-base-commit: 026c310c258711fe663c956c3114a5702a763125
+ .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names           |  1 +
+ 2 files changed, 15 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 6b59a2641b7f..335435b85d9a 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -3675,6 +3675,20 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  colortils-nvim = buildVimPlugin {
++    pname = "colortils.nvim";
++    version = "1.2.0";
++    src = fetchFromGitHub {
++      owner = "max397574";
++      repo = "colortils.nvim";
++      tag = "v1.2.0";
++      hash = "sha256-GaAgkNmzKTJaKBlLY/fP2Z1ZyBhfyGRkPiwjUj8Rkg4=";
++    };
++    meta.homepage = "https://github.com/max397574/colortils.nvim/";
++    meta.license = lib.meta.getLicenseFromSpdxId "GPL-2.0-only";
++    meta.hydraPlatforms = [ ];
++  };
++
+   com-cloudedmountain-ide-neovim = buildVimPlugin {
+     pname = "com.cloudedmountain.ide.neovim";
+     version = "0.0.1-unstable-2023-09-25";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 273cc737a08e..e13118523ecf 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -261,6 +261,7 @@ https://github.com/tjdevries/colorbuddy.nvim/,,
+ https://github.com/xzbdmw/colorful-menu.nvim/,,
+ https://github.com/nvim-zh/colorful-winsep.nvim/,,
+ https://github.com/lilydjwg/colorizer/,,
++https://github.com/max397574/colortils.nvim/,,
+ https://github.com/Domeee/com.cloudedmountain.ide.neovim/,,
+ https://github.com/mluders/comfy-line-numbers.nvim/,,
+ https://github.com/wincent/command-t/,,
