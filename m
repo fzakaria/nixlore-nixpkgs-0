@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wit-bindgen: 0.56.0 -> 0.57.1
-Date: Sat, 02 May 2026 09:00:32 +0000
-Message-ID: <515790.patch.7f7c590ae2b0@nixpkgs.nixlore.dev>
-In-Reply-To: <515790@nixpkgs.nixlore.dev>
-References: <515790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knockpy: 7.0.2 -> 9.0.0
+Date: Sat, 02 May 2026 09:00:36 +0000
+Message-ID: <515757.r4214774187@nixpkgs.nixlore.dev>
+In-Reply-To: <515757@nixpkgs.nixlore.dev>
+References: <515757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515790/commits/7f7c590ae2b0c33c8e57b186e69a722274ae582a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515757#pullrequestreview-4214774187
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wit-bindgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wi/wit-bindgen/package.nix b/pkgs/by-name/wi/wit-bindgen/package.nix
-index 08861faa22d6..566cac20ca83 100644
---- a/pkgs/by-name/wi/wit-bindgen/package.nix
-+++ b/pkgs/by-name/wi/wit-bindgen/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wit-bindgen";
--  version = "0.56.0";
-+  version = "0.57.1";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wit-bindgen";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-NRiY++H4nJxETdix7dkeybsMqTPzWGUBK2Dnqq/pzuQ=";
-+    hash = "sha256-i/SjZPemfs3bxAUVVU0YDZ3Pa+oH38iRTu9/LgWArco=";
-   };
- 
--  cargoHash = "sha256-r/ngamXZrZj94kCz3YvCh8IhX68gIpmlzPAhstIgVtk=";
-+  cargoHash = "sha256-NuWckpK7P3fKbzoGQbuamJiN30gcBy/Hygv++vUW/xY=";
- 
-   # Some tests fail because they need network access to install the `wasm32-unknown-unknown` target.
-   # However, GitHub Actions ensures a proper build.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
