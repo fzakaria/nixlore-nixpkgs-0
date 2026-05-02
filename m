@@ -1,27 +1,52 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elmPackages.elm-watch: init at 1.2.6
-Date: Sat, 02 May 2026 10:48:02 +0000
-Message-ID: <515825.rc3176521428@nixpkgs.nixlore.dev>
-In-Reply-To: <515825.patch.faf8f7063a91@nixpkgs.nixlore.dev>
-References: <515825@nixpkgs.nixlore.dev> <515825.patch.faf8f7063a91@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.nvidiaPackages.dc_580: 580.126.09 -> 580.159.03
+Date: Sat, 02 May 2026 10:49:21 +0000
+Message-ID: <515826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515825#discussion_r3176521428
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515826
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/elm-watch/default.nix b/pkgs/development/compilers/elm/packages/elm-watch/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "`elm make` in watch mode. Fast and reliable";
-> +    homepage = "https://github.com/lydell/elm-watch";
-> +    license = lib.licenses.mit;
-> +    maintainers = [ ];
-> +    mainProgram = "elm-watch";
-> +    platforms = lib.platforms.all;
+- https://docs.nvidia.com/datacenter/tesla/tesla-release-notes-580-159-03/index.html
+- https://docs.nvidia.com/datacenter/tesla/tesla-release-notes-580-126-20/index.html
+- https://docs.nvidia.com/datacenter/tesla/tesla-release-notes-580-126-16/index.html
 
-`meta.platforms = lib.platforms.all;` overrides `buildNpmPackage`'s default (which already constrains platforms to `nodejs.meta.platforms`). Marking this as `all` can make the package appear available on platforms where Node.js (or dependencies) aren't supported. Suggest dropping this attribute (let `buildNpmPackage` fill it) or setting it to the same platforms as Node.js.
+@NixOS/cuda-maintainers This is the default 'dc' driver, and I noticed it is built for cuda 13.x. While the default `cudaPackages` appears to be 12.9 at the moment. This doesn't change anything since the 580.126.09 driver was 13.x as well.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515826
+base-commit: e59d8bfa2cc42b1e1104595ac4292cfedce7f1a4
