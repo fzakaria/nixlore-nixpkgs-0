@@ -1,15 +1,15 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] samtools: 1.22.1 -> 1.23.1; htslib: 1.22 -> 1.23.1; bcftools: 1.22 -> 1.23.1
-Date: Sat, 02 May 2026 15:59:30 +0000
-Message-ID: <514848.c4364189736@nixpkgs.nixlore.dev>
-In-Reply-To: <514848@nixpkgs.nixlore.dev>
-References: <514848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file: 5.45 -> 5.47
+Date: Sat, 02 May 2026 17:39:56 +0000
+Message-ID: <514964.c4364369878@nixpkgs.nixlore.dev>
+In-Reply-To: <514964@nixpkgs.nixlore.dev>
+References: <514964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514848#issuecomment-4364189736
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514964#issuecomment-4364369878
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can't figure out why Darwin is failing
+OK thanks. Let's cook this in `staging`.
