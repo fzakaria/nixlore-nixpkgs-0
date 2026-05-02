@@ -1,30 +1,24 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.django-mdeditor: drop
-Date: Sat, 02 May 2026 19:13:40 +0000
-Message-ID: <515503.rc3177097418@nixpkgs.nixlore.dev>
-In-Reply-To: <515503.patch.8ab8c75c394c@nixpkgs.nixlore.dev>
-References: <515503@nixpkgs.nixlore.dev> <515503.patch.8ab8c75c394c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gcc-unwrapped: enable static-pie by default for static builds
+Date: Sat, 02 May 2026 19:40:41 +0000
+Message-ID: <515233.rc3177126615@nixpkgs.nixlore.dev>
+In-Reply-To: <515233.patch.10d1e4bc7bcb@nixpkgs.nixlore.dev>
+References: <515233@nixpkgs.nixlore.dev> <515233.patch.10d1e4bc7bcb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515503#discussion_r3177097418
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515233#discussion_r3177126615
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -154,6 +154,7 @@ mapAliases {
->    django-crispy-bootstrap4 = crispy-bootstrap4; # added 2025-06-11
->    django-crispy-bootstrap5 = crispy-bootstrap5; # added 2025-06-11
->    django-cryptography = throw "'django-cryptography' has been removed as it was unmaintained upstream"; # Added 2026-03-22
-> +  django-mdeditor = throw "'django-mdeditor' has been removed as the upstream repository has severe security issues."; # Converted to throw 2026-05-02
+> diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
+> @@ -19,7 +19,8 @@
+>    cargo,
+>    staticCompiler ? false,
+>    enableShared ? stdenv.targetPlatform.hasSharedLibraries,
+> -  enableDefaultPie ? stdenv.targetPlatform.hasSharedLibraries,
+> +  enableDefaultPie ? stdenv.targetPlatform.canReloc,
+> +  enableDefaultStaticPie ? enableDefaultPie, # static -> static-pie
 
-```suggestion
-  django-mdeditor = throw "'django-mdeditor' has been removed as it was unmaintained upstream and the latest release was vulnerable"; # Added 2026-05-02
-```
-
-Nit: Maybe this wording is a bit better given that at least a fix for the missing auth check was merged upstream (https://github.com/pylixm/django-mdeditor/pull/185).
-
-However I'm not seeing any file name sanitization being introduced in that PR... I'm definitely looking forward to dropping this.
-
-(Also "Added" because there was no alias for this package before.)
+I don't think there is a need for an extra option. We can just add the specs flags when `targetPlatform.isStatic && enableDefaultPie`, or maybe even just the latter.
