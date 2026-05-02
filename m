@@ -1,43 +1,24 @@
-From: "Edgar Pireyn" <edgar@pireyn.be>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-web: nodejs_20 EOL -> nodejs_22
-Date: Sat, 02 May 2026 02:36:50 +0000
-Message-ID: <515717.patch.96b75c0b9b9b@nixpkgs.nixlore.dev>
-In-Reply-To: <515717@nixpkgs.nixlore.dev>
-References: <515717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] tandoor-recipes: use nodejs_22 for frontend
+Date: Sat, 02 May 2026 02:37:41 +0000
+Message-ID: <515718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515717/commits/96b75c0b9b9b0c0f06785f381b5b7da5b94d5893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515718
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #515284 for reference.
+Bot-based backport to `release-25.11`, triggered by a label in #515361.
 
-(cherry picked from commit fca9336d6dbfd0bd8df1f67398c5c6754a9bc444)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/je/jellyfin-web/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/je/jellyfin-web/package.nix b/pkgs/by-name/je/jellyfin-web/package.nix
-index dde18e264903..5a9a1f0afde5 100644
---- a/pkgs/by-name/je/jellyfin-web/package.nix
-+++ b/pkgs/by-name/je/jellyfin-web/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   buildNpmPackage,
--  nodejs_20,
-+  nodejs_22,
-   nix-update-script,
-   pkg-config,
-   xcbuild,
-@@ -24,7 +24,7 @@ buildNpmPackage rec {
-       hash = "sha256-Nrh4BNlhJyzj9cXQ6Yr7349r5H+4r9W3aldcg9+J6dU=";
-     };
- 
--  nodejs = nodejs_20; # does not build with 22
-+  nodejs = nodejs_22;
- 
-   postPatch = ''
-     substituteInPlace webpack.common.js \
+GitHub: https://github.com/NixOS/nixpkgs/pull/515718
+base-commit: 26ef669cffa904b6f6832ab57b77892a37c1a671
