@@ -1,54 +1,49 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zensical: 0.0.31 -> 0.0.39
-Date: Sat, 02 May 2026 08:19:16 +0000
-Message-ID: <515780.patch.435191101e1b@nixpkgs.nixlore.dev>
-In-Reply-To: <515780@nixpkgs.nixlore.dev>
-References: <515780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] isso: 0.13.0 -> 0.14.0
+Date: Sat, 02 May 2026 08:19:37 +0000
+Message-ID: <515781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515780/commits/435191101e1b298f543d845bd6e75ca2c4394366
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515781
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zensical/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Fixes the NixOS test.
+Removes EOL node version (#515284).
 
-diff --git a/pkgs/by-name/ze/zensical/package.nix b/pkgs/by-name/ze/zensical/package.nix
-index f6ac57056cc8..4712b614b36e 100644
---- a/pkgs/by-name/ze/zensical/package.nix
-+++ b/pkgs/by-name/ze/zensical/package.nix
-@@ -8,7 +8,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "zensical";
--  version = "0.0.31";
-+  version = "0.0.39";
-   pyproject = true;
- 
-   # We fetch from PyPi, because GitHub repo does not contain all sources.
-@@ -16,12 +16,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   # We could combine sources, but then nix-update won't work.
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-nBLwe95wxL/bE9bK4b7fjRgGTSV6boESihUlArKKj8M=";
-+    hash = "sha256-KocTxUNirbCIHpsFFLWtmmljJHVmmd7bVfocvzzMDto=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-5lsL42TYg7AsnCxzLcg/KEewcTKLBKvRMJtu+fBkgeY=";
-+    hash = "sha256-dsmb65a/dDQJXxPqM2re1w9NkomuL4JtJm0c09rN4BI=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
-@@ -36,6 +36,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     pygments
-     pymdown-extensions
-     pyyaml
-+    tomli
-   ];
- 
-   nativeCheckInputs = [ versionCheckHook ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515781
+base-commit: ee972c2b0026ed3ab442d1bd9fbb6189e5b6f3ad
