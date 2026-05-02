@@ -1,12 +1,12 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlf: 1.4.1 -> 1.4.1-unstable-2026-03-27
-Date: Sat, 02 May 2026 14:14:20 +0000
-Message-ID: <512561.c4364000779@nixpkgs.nixlore.dev>
-In-Reply-To: <512561@nixpkgs.nixlore.dev>
-References: <512561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uif2iso: fix build with gcc15, fix version
+Date: Sat, 02 May 2026 14:19:05 +0000
+Message-ID: <512570.c4364010972@nixpkgs.nixlore.dev>
+In-Reply-To: <512570@nixpkgs.nixlore.dev>
+References: <512570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512561#issuecomment-4364000779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512570#issuecomment-4364010972
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 512561`
-Commit: `37f7b74f067c36784b175f933723536a54a9aa5a`
+Command: `nixpkgs-review pr 512570`
+Commit: `2d351f7b2c4eae14c1b4408af008fd8300e43475`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- tlf
+- uif2iso
+```
+trying https://gitweb.gentoo.org/repo/gentoo.git/plain/app-cdr/uif2iso/files/uif2iso-0.1.7c-fix_c23.patch?id=80ed6e7c6b7b628e80f9f76d614c49f583ed5152
+ > curl: (22) The requested URL returned error: 502
+ > error: cannot download uif2iso-0.1.7c-fix_c23.patch?id=80ed6e7c6b7b628e80f9f76d614c49f583ed5152 from any mirror
+```
+cant seem to download the patch... could be temporary error, will try again in an hour or so
