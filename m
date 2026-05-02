@@ -1,17 +1,229 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.tibber_local: 2026.3.5 -> 2026.4.0
-Date: Sat, 02 May 2026 00:12:10 +0000
-Message-ID: <514844.r4213860510@nixpkgs.nixlore.dev>
-In-Reply-To: <514844@nixpkgs.nixlore.dev>
-References: <514844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioshelly: 13.24.0 -> 13.24.2
+Date: Sat, 02 May 2026 00:16:57 +0000
+Message-ID: <514976.c4362276995@nixpkgs.nixlore.dev>
+In-Reply-To: <514976@nixpkgs.nixlore.dev>
+References: <514976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514844#pullrequestreview-4213860510
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514976#issuecomment-4362276995
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 514976`
+Commit: [`a1c6c7aee1d6ee558e6bbcf7d995c7cbecbc1492`](https://github.com/NixOS/nixpkgs/commit/a1c6c7aee1d6ee558e6bbcf7d995c7cbecbc1492) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a1c6c7aee1d6ee558e6bbcf7d995c7cbecbc1492..pull/514976/head))
+Merge: [`6c522db07aec359eaa8b68d496072de5cb071d92`](https://github.com/NixOS/nixpkgs/commit/6c522db07aec359eaa8b68d496072de5cb071d92)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25238526114
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.home-assistant-components.shelly
+
+  :white_check_mark: 56 packages built:
+
+- python313Packages.aioshelly
+- python313Packages.aioshelly.dist
+- python314Packages.aioshelly
+- python314Packages.aioshelly.dist
+- tests.home-assistant-components.acaia
+- tests.home-assistant-components.airthings_ble
+- tests.home-assistant-components.aranet
+- tests.home-assistant-components.bluemaestro
+- tests.home-assistant-components.bluetooth_adapters
+- tests.home-assistant-components.bluetooth_le_tracker
+- tests.home-assistant-components.bthome
+- tests.home-assistant-components.dormakaba_dkey
+- tests.home-assistant-components.eq3btsmart
+- tests.home-assistant-components.eufylife_ble
+- tests.home-assistant-components.fjaraskupan
+- tests.home-assistant-components.gardena_bluetooth
+- tests.home-assistant-components.govee_ble
+- tests.home-assistant-components.homekit_controller
+- tests.home-assistant-components.hue_ble
+- tests.home-assistant-components.husqvarna_automower_ble
+- tests.home-assistant-components.ibeacon
+- tests.home-assistant-components.idasen_desk
+- tests.home-assistant-components.improv_ble
+- tests.home-assistant-components.inkbird
+- tests.home-assistant-components.iron_os
+- tests.home-assistant-components.kegtron
+- tests.home-assistant-components.keymitt_ble
+- tests.home-assistant-components.kulersky
+- tests.home-assistant-components.lamarzocco
+- tests.home-assistant-components.ld2410_ble
+- tests.home-assistant-components.leaone
+- tests.home-assistant-components.led_ble
+- tests.home-assistant-components.medcom_ble
+- tests.home-assistant-components.melnor
+- tests.home-assistant-components.moat
+- tests.home-assistant-components.mopeka
+- tests.home-assistant-components.motionblinds_ble
+- tests.home-assistant-components.opendisplay
+- tests.home-assistant-components.oralb
+- tests.home-assistant-components.private_ble_device
+- tests.home-assistant-components.probe_plus
+- tests.home-assistant-components.qingping
+- tests.home-assistant-components.rapt_ble
+- tests.home-assistant-components.ruuvitag_ble
+- tests.home-assistant-components.sensirion_ble
+- tests.home-assistant-components.sensorpro
+- tests.home-assistant-components.sensorpush
+- tests.home-assistant-components.snooz
+- tests.home-assistant-components.switchbot
+- tests.home-assistant-components.thermobeacon
+- tests.home-assistant-components.thermopro
+- tests.home-assistant-components.tilt_ble
+- tests.home-assistant-components.victron_ble
+- tests.home-assistant-components.xiaomi_ble
+- tests.home-assistant-components.yalexs_ble
+- tests.home-assistant-components.zeroconf
+
+---
+
+Error logs: `x86_64-linux`
+
+tests.home-assistant-components.shelly
+<pre>FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_discovery_mac_in_manufacturer_data - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_discovery_mac_unknown_model - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_discovery_already_configured_clears_match_history - AssertionError: Expected &#x27;async_clear_address_from_match_history&#x27; to be cal...
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_wifi_scan_failure - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_unexpected_exception - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_device_connection_error_after_wifi - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_with_zeroconf_discovery_fast_path - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_timeout_active_lookup_fails - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_timeout_ble_fallback_fails - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_timeout_ble_exception - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_only_ble_disabled - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_with_restart_required - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_fails_gracefully - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_ble_shutdown_exception_handled - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/shelly/test_coordinator.py::test_rpc_sleeping_device_late_setup - AssertionError: assert None
+FAILED tests/components/shelly/test_update.py::test_rpc_sleeping_update - AssertionError: assert &lt;state update.test_name_firmware=on; auto_update=Fal...
+ERROR tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_both_enabled - TypeError: Type is not JSON serializable: coroutine
+ERROR tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_only_ap_disabled - TypeError: Type is not JSON serializable: coroutine
+ERROR tests/components/shelly/test_device_trigger.py::test_rpc_no_runtime_data - AttributeError: &#x27;MockConfigEntry&#x27; object has no attribute &#x27;runtime_data&#x27;
+====== 22 failed, 591 passed, 16 warnings, 3 errors in 111.99s (0:01:51) =======</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- tests.home-assistant-components.shelly
+- tests.home-assistant-components.switchbot
+
+  :white_check_mark: 55 packages built:
+
+- python313Packages.aioshelly
+- python313Packages.aioshelly.dist
+- python314Packages.aioshelly
+- python314Packages.aioshelly.dist
+- tests.home-assistant-components.acaia
+- tests.home-assistant-components.airthings_ble
+- tests.home-assistant-components.aranet
+- tests.home-assistant-components.bluemaestro
+- tests.home-assistant-components.bluetooth_adapters
+- tests.home-assistant-components.bluetooth_le_tracker
+- tests.home-assistant-components.bthome
+- tests.home-assistant-components.dormakaba_dkey
+- tests.home-assistant-components.eq3btsmart
+- tests.home-assistant-components.eufylife_ble
+- tests.home-assistant-components.fjaraskupan
+- tests.home-assistant-components.gardena_bluetooth
+- tests.home-assistant-components.govee_ble
+- tests.home-assistant-components.homekit_controller
+- tests.home-assistant-components.hue_ble
+- tests.home-assistant-components.husqvarna_automower_ble
+- tests.home-assistant-components.ibeacon
+- tests.home-assistant-components.idasen_desk
+- tests.home-assistant-components.improv_ble
+- tests.home-assistant-components.inkbird
+- tests.home-assistant-components.iron_os
+- tests.home-assistant-components.kegtron
+- tests.home-assistant-components.keymitt_ble
+- tests.home-assistant-components.kulersky
+- tests.home-assistant-components.lamarzocco
+- tests.home-assistant-components.ld2410_ble
+- tests.home-assistant-components.leaone
+- tests.home-assistant-components.led_ble
+- tests.home-assistant-components.medcom_ble
+- tests.home-assistant-components.melnor
+- tests.home-assistant-components.moat
+- tests.home-assistant-components.mopeka
+- tests.home-assistant-components.motionblinds_ble
+- tests.home-assistant-components.opendisplay
+- tests.home-assistant-components.oralb
+- tests.home-assistant-components.private_ble_device
+- tests.home-assistant-components.probe_plus
+- tests.home-assistant-components.qingping
+- tests.home-assistant-components.rapt_ble
+- tests.home-assistant-components.ruuvitag_ble
+- tests.home-assistant-components.sensirion_ble
+- tests.home-assistant-components.sensorpro
+- tests.home-assistant-components.sensorpush
+- tests.home-assistant-components.snooz
+- tests.home-assistant-components.thermobeacon
+- tests.home-assistant-components.thermopro
+- tests.home-assistant-components.tilt_ble
+- tests.home-assistant-components.victron_ble
+- tests.home-assistant-components.xiaomi_ble
+- tests.home-assistant-components.yalexs_ble
+- tests.home-assistant-components.zeroconf
+
+---
+
+Error logs: `aarch64-linux`
+
+tests.home-assistant-components.shelly
+<pre>FAILED tests/components/shelly/test_config_flow.py::test_user_flow_both_ble_and_zeroconf_prefers_zeroconf - AssertionError: assert &#x27;user_manual&#x27; == &#x27;user&#x27;
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_discovery_already_configured_clears_match_history - AssertionError: Expected &#x27;async_clear_address_from_match_history&#x27; to be cal...
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_wifi_scan_ble_not_permitted - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_wifi_scan_unexpected_exception - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_unexpected_exception - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_requires_auth - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_validate_input_fails - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_timeout_active_lookup_fails - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_timeout_ble_fallback_fails - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_timeout_ble_exception - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_only_ap_disabled - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_only_ble_disabled - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_with_restart_required - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_flow_abort_cleans_up_ble_connection - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_ble_shutdown_exception_handled - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/shelly/test_coordinator.py::test_rpc_sleeping_device_late_setup - AssertionError: assert None
+ERROR tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_both_enabled - TypeError: Type is not JSON serializable: coroutine
+ERROR tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_fails_gracefully - TypeError: Type is not JSON serializable: coroutine
+ERROR tests/components/shelly/test_device_trigger.py::test_rpc_no_runtime_data - AttributeError: &#x27;MockConfigEntry&#x27; object has no attribute &#x27;runtime_data&#x27;
+======= 20 failed, 593 passed, 16 warnings, 3 errors in 75.67s (0:01:15) =======</pre>
+
+tests.home-assistant-components.switchbot
+<pre>2026-05-02 00:11:28.667 INFO     SyncWorker_0 homeassistant.loader:loader.py:784 Loaded event from homeassistant.components.event
+2026-05-02 00:11:28.667 INFO     MainThread homeassistant.setup:setup.py:393 Setting up event
+2026-05-02 00:11:28.667 INFO     MainThread homeassistant.components.event:entity_platform.py:440 Setting up switchbot.event
+2026-05-02 00:11:28.667 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1488 Registered new event.switchbot entity: event.test_name_doorbell
+2026-05-02 00:11:28.667 INFO     MainThread homeassistant.components.switchbot.coordinator:coordinator.py:96 Device test-name is unavailable
+=============================== warnings summary ===============================
+homeassistant/runner.py:176
+  /build/source/homeassistant/runner.py:176: DeprecationWarning: &#x27;asyncio.DefaultEventLoopPolicy&#x27; is deprecated and slated for removal in Python 3.16
+    class HassEventLoopPolicy(asyncio.DefaultEventLoopPolicy):  # type: ignore[name-defined,misc]
+
+tests/conftest.py:154
+  /build/source/tests/conftest.py:154: DeprecationWarning: &#x27;asyncio.set_event_loop_policy&#x27; is deprecated and slated for removal in Python 3.16
+    asyncio.set_event_loop_policy(runner.HassEventLoopPolicy(False))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------------- snapshot report summary ----------------------------
+1 snapshot passed.
+=========================== short test summary info ============================
+FAILED tests/components/switchbot/test_event.py::test_keypad_vision_pro_doorbell_event - AssertionError: assert &#x27;unavailable&#x27; == &#x27;unknown&#x27;
+================== 1 failed, 281 passed, 2 warnings in 25.02s ==================</pre>
