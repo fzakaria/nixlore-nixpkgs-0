@@ -1,46 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AcademySoftwareFoundation OpenImageIO DDS Image ddsinput.cpp out-of-bounds write
-Date: Sat, 02 May 2026 11:29:21 +0000
-Message-ID: <515837@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?An_issue_was_discovered_in_Prosody_before_0.12.6_and_1.0.0_?= =?utf-8?q?=E2=80=A6?=
+Date: Sat, 02 May 2026 11:29:25 +0000
+Message-ID: <515838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515838
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-7582](https://nvd.nist.gov/vuln/detail/CVE-2026-7582)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1355)
-- affected package maintainers: cc @yzx9
+- [CVE-2026-43505](https://nvd.nist.gov/vuln/detail/CVE-2026-43505)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1356)
+- affected package maintainers: cc @astro, @SuperSandro2000, @gshipunov, @toastal, @tanneberger, @mirror230469
 
 ## Description
 
-A vulnerability was detected in AcademySoftwareFoundation OpenImageIO up to 3.2.0.1-dev. This vulnerability affects unknown code of the file src/dds.imageio/ddsinput.cpp of the component DDS Image Handler. The manipulation results in out-of-bounds write. The attack needs to be approached locally. The exploit is now public and may be used. The patch is identified as 94ec2deec3e3bf2f2e2ff84d008e27425d626fe2. Applying a patch is advised to resolve this issue.
+An issue was discovered in Prosody before 0.12.6 and 1.0.0 through 13.0.0 before 13.0.5, when mod_proxy65 is enabled. Because mod_proxy65 mishandles access control in the activation scenario, relaying of unauthenticated traffic can occur.
 
 ## References
 
-- [Submit #803548 | AcademySoftwareFoundation OpenImageIO 3.2.0.1-dev Out-of-bounds Write](https://vuldb.com/submit/803548) (`third-party-advisory`)
-- https://github.com/biniamf/pocs/tree/main/oiio_ddsinput-readimg (`exploit`)
-- https://github.com/AcademySoftwareFoundation/OpenImageIO/pull/5131 (`patch`, `issue-tracking`)
-- https://github.com/AcademySoftwareFoundation/OpenImageIO/commit/94ec2deec3e3bf2f2e2ff84d008e27425d626fe2 (`patch`)
+- https://www.openwall.com/lists/oss-security/2026/05/01/5
+- https://prosody.im/security/advisory_735dd9d3/
 
-**5.3 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L/E:P/RL:O/RC:C
+**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L
 - CVSS version: 3.1
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
+- Confidentiality (C): None (N)
 - Integrity (I): Low (L)
 - Availability (A): Low (L)
-- Exploit Code Maturity (E): Proof-of-Concept (P)
-- Remediation Level (RL): Official Fix (O)
-- Report Confidence (RC): Confirmed (C)
 
 Affected packages
-- `openimageio` (3.1.7.0@nixos-25.11, 3.1.12.0@nixos-unstable)
+- `prosody` (13.0.3@nixos-25.11, 13.0.3@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/515837
+GitHub: https://github.com/NixOS/nixpkgs/issues/515838
