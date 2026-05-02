@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] somo: 1.3.2 -> 1.3.3
-Date: Sat, 02 May 2026 18:51:19 +0000
-Message-ID: <515941.patch.39d9bf0b9f2b@nixpkgs.nixlore.dev>
-In-Reply-To: <515941@nixpkgs.nixlore.dev>
-References: <515941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s2png: 0.7.2 -> 1.0.0, adopt
+Date: Sat, 02 May 2026 18:51:33 +0000
+Message-ID: <515938.c4364496878@nixpkgs.nixlore.dev>
+In-Reply-To: <515938@nixpkgs.nixlore.dev>
+References: <515938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515941/commits/39d9bf0b9f2be090e262b6b7d91b08d85854bc27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515938#issuecomment-4364496878
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/somo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/somo/package.nix b/pkgs/by-name/so/somo/package.nix
-index 44749dc532f7..40d6971423b9 100644
---- a/pkgs/by-name/so/somo/package.nix
-+++ b/pkgs/by-name/so/somo/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "somo";
--  version = "1.3.2";
-+  version = "1.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "theopfr";
-     repo = "somo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EFU2JuNAWtlyS8UI4wnxgQEWVGSRu+02wPqUsWkQD9A=";
-+    hash = "sha256-+NXB+iOuimd3nz8EqMNL0j2N15fZtURH40dwicytd88=";
-   };
- 
--  cargoHash = "sha256-/l8nHbJWqSvJ/u1K/S+icHOdXfWe/aR9sJndGvKEOyM=";
-+  cargoHash = "sha256-TAIUgyq8NBx7gQdZeY0dTGEvkRveMdozBjINQeyJOss=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515938`
+Commit: [`3f406fbac84caa1b9d34cd1e761920be4b2c0e13`](https://github.com/NixOS/nixpkgs/commit/3f406fbac84caa1b9d34cd1e761920be4b2c0e13) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f406fbac84caa1b9d34cd1e761920be4b2c0e13..pull/515938/head))
+Merge: [`dfd3b178a417756f585b8d9b8123167183d20e67`](https://github.com/NixOS/nixpkgs/commit/dfd3b178a417756f585b8d9b8123167183d20e67)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/25259101012
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- s2png
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- s2png
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- s2png
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- s2png
