@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.smartthinq-sensors: 0.42.0 -> 0.42.2
-Date: Sat, 02 May 2026 10:30:16 +0000
-Message-ID: <515816.merged.1777717816@nixpkgs.nixlore.dev>
-In-Reply-To: <515816@nixpkgs.nixlore.dev>
-References: <515816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtrace: 4.0.30-1 -> 4.0.31-1
+Date: Sat, 02 May 2026 10:33:30 +0000
+Message-ID: <515741.r4214837324@nixpkgs.nixlore.dev>
+In-Reply-To: <515741@nixpkgs.nixlore.dev>
+References: <515741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515816
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515741#pullrequestreview-4214837324
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c349f423eb145e01cf866e1d5e3b0d9117d0201.
+Approved.
+
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>
