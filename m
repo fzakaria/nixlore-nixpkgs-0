@@ -1,19 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maturin: 1.12.6 -> 1.13.1
-Date: Sat, 02 May 2026 06:29:33 +0000
-Message-ID: <515592.r4214581169@nixpkgs.nixlore.dev>
-In-Reply-To: <515592@nixpkgs.nixlore.dev>
-References: <515592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] act: 0.2.87 -> 0.2.88
+Date: Sat, 02 May 2026 06:32:09 +0000
+Message-ID: <515727.merged.1777703529@nixpkgs.nixlore.dev>
+In-Reply-To: <515727@nixpkgs.nixlore.dev>
+References: <515727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515592#pullrequestreview-4214581169
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515727
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Merged into master as 2c055a13a8b9a946a5c17f5c42a7e59b6d48323c.
