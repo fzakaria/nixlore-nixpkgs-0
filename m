@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcloud: 1.62.2 -> 1.64.1
-Date: Sat, 02 May 2026 22:36:13 +0000
-Message-ID: <515855.merged.1777761373@nixpkgs.nixlore.dev>
-In-Reply-To: <515855@nixpkgs.nixlore.dev>
-References: <515855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: change `format = "pyproject"/"other";` to `pyproject = true/false;`
+Date: Sat, 02 May 2026 22:36:57 +0000
+Message-ID: <515980.c4364870322@nixpkgs.nixlore.dev>
+In-Reply-To: <515980@nixpkgs.nixlore.dev>
+References: <515980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515855
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515980#issuecomment-4364870322
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55671bd7af3540fb0b05aaeed63e76017f4b7cb5.
+oh for a minute i though you had made a treewide for the 2300 packages :eyes:
