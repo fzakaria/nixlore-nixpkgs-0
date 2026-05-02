@@ -1,33 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python3Packages.elasticsearch8: update GitHub org
-Date: Sat, 02 May 2026 16:41:45 +0000
-Message-ID: <515908.patch.626f846b330b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] python3Packages.sniffio: modernize
+Date: Sat, 02 May 2026 16:41:46 +0000
+Message-ID: <515908.patch.45bbe37094ec@nixpkgs.nixlore.dev>
 In-Reply-To: <515908@nixpkgs.nixlore.dev>
 References: <515908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515908/commits/626f846b330bfaaeb624714a40c637a9fd0b38e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515908/commits/45bbe37094ec494067cf45692cbb1babb6c8e944
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/elasticsearch8/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/sniffio/default.nix        | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/elasticsearch8/default.nix b/pkgs/development/python-modules/elasticsearch8/default.nix
-index 58c8d28b045e..64b981cedac8 100644
---- a/pkgs/development/python-modules/elasticsearch8/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch8/default.nix
-@@ -43,8 +43,8 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/sniffio/default.nix b/pkgs/development/python-modules/sniffio/default.nix
+index 4908346c2e59..6433bc08c12a 100644
+--- a/pkgs/development/python-modules/sniffio/default.nix
++++ b/pkgs/development/python-modules/sniffio/default.nix
+@@ -1,24 +1,20 @@
+ {
+-  buildPythonPackage,
+   lib,
++  buildPythonPackage,
++  curio,
+   fetchPypi,
+-  setuptools,
+-  setuptools-scm,
+-  glibcLocales,
+-  isPy3k,
+   pytestCheckHook,
+-  curio,
++  setuptools-scm,
++  setuptools,
+ }:
  
-   meta = {
-     description = "Official low-level client for Elasticsearch";
--    homepage = "https://github.com/elasticsearch/elasticsearch-py";
--    changelog = "https://github.com/elastic/elasticsearch-py/releases/tag/v${finalAttrs.version}";
-+    homepage = "https://github.com/elastic/elasticsearch-py";
-+    changelog = "https://github.com/elastic/elastic-py/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "sniffio";
+   version = "1.3.1";
+   pyproject = true;
+ 
+-  disabled = !isPy3k;
+-
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-9DJO3GcKD0l1CoG4lfNcOtuEPMpG8FMPefwbq7I3idw=";
    };
+ 
+@@ -27,16 +23,17 @@ buildPythonPackage rec {
+     setuptools-scm
+   ];
+ 
+-  buildInputs = [ glibcLocales ];
+-
+   nativeCheckInputs = [
+     curio
+     pytestCheckHook
+   ];
+ 
++  pythonImportsCheck = [ "sniffio" ];
++
+   meta = {
++    description = "Sniff out which async library your code is running under";
+     homepage = "https://github.com/python-trio/sniffio";
+     license = lib.licenses.asl20;
+-    description = "Sniff out which async library your code is running under";
++    maintainers = [ ];
+   };
+-}
++})
