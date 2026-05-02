@@ -1,39 +1,30 @@
-From: "Cameron Brown" <me@cbrxyz.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yamllint: 1.37.1 -> 1.38.0
-Date: Sat, 02 May 2026 21:47:36 +0000
-Message-ID: <515973.patch.f49b857bf9ea@nixpkgs.nixlore.dev>
-In-Reply-To: <515973@nixpkgs.nixlore.dev>
-References: <515973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixfmt-rs: init at 0.1.4
+Date: Sat, 02 May 2026 21:47:48 +0000
+Message-ID: <515926.rc3177271161@nixpkgs.nixlore.dev>
+In-Reply-To: <515926.patch.baf250e5c616@nixpkgs.nixlore.dev>
+References: <515926@nixpkgs.nixlore.dev> <515926.patch.baf250e5c616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515973/commits/f49b857bf9eaaa56f9f6993e0df094ad7c88ee38
-X-GitHub-Login: cbrxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515926#discussion_r3177271161
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yamllint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ni/nixfmt-rs/package.nix b/pkgs/by-name/ni/nixfmt-rs/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  nativeCheckInputs = [ nixfmt ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A from-scratch Rust reimplementation of nixfmt that produces byte-identical output to the Haskell original";
+> +    homepage = "https://github.com/Mic92/nixfmt-rs";
 
-diff --git a/pkgs/development/python-modules/yamllint/default.nix b/pkgs/development/python-modules/yamllint/default.nix
-index 1f427196c9f8..b5a3c8f1ea19 100644
---- a/pkgs/development/python-modules/yamllint/default.nix
-+++ b/pkgs/development/python-modules/yamllint/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "yamllint";
--  version = "1.37.1";
-+  version = "1.38.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "adrienverge";
-     repo = "yamllint";
-     tag = "v${version}";
--    hash = "sha256-CohqiBoQcgvGVP0Bt6U768BY1aIwh59YRsgzJfaDmP0=";
-+    hash = "sha256-4H8tbn2TRzTGIXmP9Hnmc93rGSLsWh5A5R9KAIz0mKM=";
-   };
- 
-   build-system = [ setuptools ];
+```suggestion
+    homepage = "https://github.com/Mic92/nixfmt-rs";
+    changelog = "https://github.com/Mic92/nixfmt-rs/releases/tag/${finalAttrs.src.tag}";
+```
