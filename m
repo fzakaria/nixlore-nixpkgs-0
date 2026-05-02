@@ -1,52 +1,58 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Sam Estep" <sam@samestep.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] libtirpc: enable rpcdb feature
-Date: Sat, 02 May 2026 12:14:34 +0000
-Message-ID: <515858@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] llvmPackages_18.compiler-rt: fix Darwin build
+Date: Sat, 02 May 2026 12:14:35 +0000
+Message-ID: <515858.patch.db55912538f5@nixpkgs.nixlore.dev>
+In-Reply-To: <515858@nixpkgs.nixlore.dev>
+References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/db55912538f5f8d3d200ddfb9dab84fbb32326fb
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this causes `libtirpc` to export fallback implementations for `getrpcbynumber`, `getrpcbyname` and `getrpcent` in the event that these functions aren't found in the libc's `netdb.h`. some libc's (glibc, freebsd.libc) define these functions, others (musl, uclibc-ng) do not.
-
-a primary beneficiary of this is `pkgsMusl.nfs-utils`, previously erroring like:
-
-> configure: error: Neither getrpcbynumber_r nor getrpcbynumber are available
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude:opus-4.7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515858
-base-commit: 65cfa4928e26e8a8def482b62199488a1174829d
+ .../llvm/common/compiler-rt/default.nix       | 28 +++++++++++++++----
+ 1 file changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+index 12e989a2b0d5..2f4bb3390c6d 100644
+--- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+@@ -155,12 +155,28 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals noSanitizers [
+     (lib.cmakeBool "COMPILER_RT_BUILD_SANITIZERS" false)
+   ]
+-  ++ lib.optionals ((useLLVM && !haveLibcxx) || !haveLibc || bareMetal || isMusl || isDarwinStatic) [
+-    (lib.cmakeBool "COMPILER_RT_BUILD_XRAY" false)
+-    (lib.cmakeBool "COMPILER_RT_BUILD_LIBFUZZER" false)
+-    (lib.cmakeBool "COMPILER_RT_BUILD_MEMPROF" false)
+-    (lib.cmakeBool "COMPILER_RT_BUILD_ORC" false) # may be possible to build with musl if necessary
+-  ]
++  ++
++    lib.optionals
++      (
++        (useLLVM && !haveLibcxx)
++        || !haveLibc
++        || bareMetal
++        || isMusl
++        || isDarwinStatic
++        # On Darwin, `darwin.libcxx` is the libcxx shipped inside the Apple SDK,
++        # so it is bumped together with the SDK. In libcxx 21 (Apple SDK 26.4+),
++        # the fallbacks for `__builtin_ctzg`/`__builtin_clzg` were removed because
++        # clang 18 support was dropped: https://github.com/llvm/llvm-project/pull/133920
++        # Clang 18 itself doesn't recognize those builtins, so the C++ components
++        # of compiler-rt 18 (which include `<algorithm>` etc.) fail to compile.
++        || (lib.versions.major release_version == "18" && stdenv.hostPlatform.isDarwin)
++      )
++      [
++        (lib.cmakeBool "COMPILER_RT_BUILD_XRAY" false)
++        (lib.cmakeBool "COMPILER_RT_BUILD_LIBFUZZER" false)
++        (lib.cmakeBool "COMPILER_RT_BUILD_MEMPROF" false)
++        (lib.cmakeBool "COMPILER_RT_BUILD_ORC" false) # may be possible to build with musl if necessary
++      ]
+   ++ lib.optionals (!haveLibc || bareMetal) [
+     (lib.cmakeBool "COMPILER_RT_BUILD_PROFILE" false)
+     (lib.cmakeBool "CMAKE_C_COMPILER_WORKS" true)
