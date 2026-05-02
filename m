@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github: Bump korthout/backport-action from 4.4.0 to 4.5.0
-Date: Sat, 02 May 2026 15:43:03 +0000
-Message-ID: <515476.c4364161338@nixpkgs.nixlore.dev>
-In-Reply-To: <515476@nixpkgs.nixlore.dev>
-References: <515476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftformat: 0.61.0 -> 0.61.1
+Date: Sat, 02 May 2026 15:53:30 +0000
+Message-ID: <515178.r4215206606@nixpkgs.nixlore.dev>
+In-Reply-To: <515178@nixpkgs.nixlore.dev>
+References: <515178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515476#issuecomment-4364161338
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515178#pullrequestreview-4215206606
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #515899
+Approved.
+
+Tested on macOS 14.8.5.
+
+Reviewed-by: bdesham <bdesham@users.noreply.github.com>
