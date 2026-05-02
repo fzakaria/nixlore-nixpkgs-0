@@ -1,29 +1,51 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Moving `format` to `pyproject`
-Date: Sat, 02 May 2026 21:53:24 +0000
-Message-ID: <515974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phrasendrescher: fix build with gcc15
+Date: Sat, 02 May 2026 21:54:28 +0000
+Message-ID: <515934.c4364801906@nixpkgs.nixlore.dev>
+In-Reply-To: <515934@nixpkgs.nixlore.dev>
+References: <515934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515974
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515934#issuecomment-4364801906
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #253154 
+## `nixpkgs-review` result
 
-This issue represent the state of phase 3 from I moved it here, to avoid cluttering the main issue.
-The full list can be generated with the [following script](https://gist.github.com/Sigmanificient/adf17ca6477fea2cf5ce9a24473cd18a).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### When doing a pr
+Command: `nixpkgs-review pr 515934`
+Commit: [`52d7e1300a9552081fb12a249daa44c68c79867f`](https://github.com/NixOS/nixpkgs/commit/52d7e1300a9552081fb12a249daa44c68c79867f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/52d7e1300a9552081fb12a249daa44c68c79867f..pull/515934/head))
+Merge: [`914799ad9092553eb03fcb6b20216af0cebbb5ab`](https://github.com/NixOS/nixpkgs/commit/914799ad9092553eb03fcb6b20216af0cebbb5ab)
 
-Consider:
-- checking for new releases
-- dropping archive / broken packages
-- some modernization (`finalAttrs`, `dependencies`, rev` -> `tag`)
-- checking if he homepage is still up
-- if test are disabled, whether it still holds
-- ensure the package still work if upstream is inactive
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25262665804
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/515974
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- phrasendrescher
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- phrasendrescher
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- phrasendrescher
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- phrasendrescher
