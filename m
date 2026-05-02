@@ -1,38 +1,89 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waymore: 6.5 -> 8.7
-Date: Sat, 02 May 2026 17:57:19 +0000
-Message-ID: <515919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waymore: 6.5 -> 8.7
+Date: Sat, 02 May 2026 17:57:20 +0000
+Message-ID: <515919.patch.c28bb594a3f8@nixpkgs.nixlore.dev>
+In-Reply-To: <515919@nixpkgs.nixlore.dev>
+References: <515919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515919/commits/c28bb594a3f8d7a1bbd6e2ac3f2eec240d395a1a
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 8.7
-Fix dependencies and version test.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515919
-base-commit: c3e6c377effa006f8c8477b046248138d5df361f
+ pkgs/by-name/wa/waymore/package.nix | 29 ++++++++++++++++++-----------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/wa/waymore/package.nix b/pkgs/by-name/wa/waymore/package.nix
+index e3eed35b59a1..54ef5148db7c 100644
+--- a/pkgs/by-name/wa/waymore/package.nix
++++ b/pkgs/by-name/wa/waymore/package.nix
+@@ -2,26 +2,33 @@
+   lib,
+   fetchFromGitHub,
+   python3Packages,
+-  waymore,
+   testers,
++  versionCheckHook,
+ }:
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "waymore";
+-  version = "6.5";
++  version = "8.7";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "xnl-h4ck3r";
+     repo = "waymore";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3nvdbQydtnk/tod2WyJLAGKKjwTv6Z6JA7+qwqgp2o4=";
++    hash = "sha256-Mis0QbXWNre5H7VyXz6HzgArgQV0AdjUjZDQM+y3j0c=";
+   };
+ 
+   preBuild = ''
+     export HOME=$(mktemp -d)
+   '';
+ 
++  # Allow version test
++  postPatch = ''
++    substituteInPlace waymore/waymore.py \
++      --replace-fail 'if (sys.stdout.isatty() or (not sys.stdout.isatty() and pipe))' \
++                'if (sys.stdout.isatty() or (not sys.stdout.isatty() and (pipe or "--version" in sys.argv)))'
++  '';
++
+   build-system = with python3Packages; [
+     setuptools
+   ];
+@@ -32,21 +39,21 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   ];
+ 
+   dependencies = with python3Packages; [
++    aiohttp
++    psutil
++    pyyaml
+     requests
+     termcolor
+-    pyyaml
+-    psutil
+-    uritools
+     tldextract
+   ];
+ 
+   pythonImportsCheck = [ "waymore.waymore" ];
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = waymore;
+-    command = "waymore --version";
+-    version = "Waymore - v${finalAttrs.version}";
+-  };
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  doInstallCheck = true;
+ 
+   meta = {
+     description = "Find way more from the Wayback Machine";
