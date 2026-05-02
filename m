@@ -1,91 +1,52 @@
-From: "thesn10" <38666407+thesn10@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.flask-versioned: remove
-Date: Sat, 02 May 2026 12:15:13 +0000
-Message-ID: <515858.patch.b92f70a181a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] cursor-cli: 0-unstable-2026-10-01 -> 0-unstable-2026-11-05
+Date: Sat, 02 May 2026 12:15:14 +0000
+Message-ID: <515858.patch.b778883e5430@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/b92f70a181a7d37393473eeffb7717b8f9bec336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/b778883e543089776c9cbd3899ecd1f9e6f2ee01
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
- .../flask-versioned/default.nix               | 38 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 40 deletions(-)
- delete mode 100644 pkgs/development/python-modules/flask-versioned/default.nix
+ pkgs/by-name/cu/cursor-cli/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-versioned/default.nix b/pkgs/development/python-modules/flask-versioned/default.nix
-deleted file mode 100644
-index dd47e310eaf3..000000000000
---- a/pkgs/development/python-modules/flask-versioned/default.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
--  flask,
--  pytestCheckHook,
--}:
--
--buildPythonPackage {
--  pname = "flask-versioned";
--  version = "0.9.4";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "pilt";
--    repo = "flask-versioned";
--    rev = "38046fb53a09060de437c90a5f7370a6b94ffc31"; # no tags
--    hash = "sha256-Z/jwCFTTvxXJpzI+HX9NfBNJxj3MAlbGc7/T0zdMNfI=";
--  };
--
--  build-system = [ setuptools ];
--
--  dependencies = [ flask ];
--
--  pythonImportsCheck = [ "flaskext.versioned" ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  pythonNamespaces = [ "flaskext" ];
--
--  meta = {
--    description = "Flask plugin to rewrite file paths to add version info";
--    homepage = "https://github.com/pilt/flask-versioned";
--    license = lib.licenses.bsd3;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 66acc4e78ea8..682538b0042b 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -275,6 +275,7 @@ mapAliases {
-   flask-security-too = throw "'flask-security-too' has been renamed to/replaced by 'flask-security'"; # Converted to throw 2025-10-29
-   flask-silk = throw "flask-silk was removed, as it is unmaintained since 2018."; # added 2025-05-25
-   flask-themes2 = throw "'flask-themes2' was removed as the only consumer pyload-ng was removed"; # added 2026-03-21
-+  flask-versioned = throw "flask-versioned has been removed, as it has been unmaintained upstream since 2015"; # added 2026-11-07
-   flask_assets = throw "'flask_assets' has been renamed to/replaced by 'flask-assets'"; # Converted to throw 2025-10-29
-   flask_elastic = throw "'flask_elastic' has been renamed to/replaced by 'flask-elastic'"; # Converted to throw 2025-10-29
-   flask_login = throw "'flask_login' has been renamed to/replaced by 'flask-login'"; # Converted to throw 2025-10-29
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ebb6b0ca8d29..e65761f9e834 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6399,8 +6399,6 @@ self: super: with self; {
+diff --git a/pkgs/by-name/cu/cursor-cli/package.nix b/pkgs/by-name/cu/cursor-cli/package.nix
+index 0f9ecbb1893c..22817b1ec691 100644
+--- a/pkgs/by-name/cu/cursor-cli/package.nix
++++ b/pkgs/by-name/cu/cursor-cli/package.nix
+@@ -10,22 +10,22 @@ let
+   inherit (stdenv) hostPlatform;
+   sources = {
+     x86_64-linux = fetchurl {
+-      url = "https://downloads.cursor.com/lab/2026.10.01-e373342/linux/x64/agent-cli-package.tar.gz";
+-      hash = "sha256-p5cmxuZEUg6ZOXC+TEV3WmiJgCtnq+RhpnelMhmuKOg=";
++      url = "https://downloads.cursor.com/lab/2026.11.05-86047df/linux/x64/agent-cli-package.tar.gz";
++      hash = "sha256-Fwt3eGy/TJMGTWT/8StxoXi5aHMFYcZK/C6OdSU1RC4=";
+     };
+     aarch64-linux = fetchurl {
+-      url = "https://downloads.cursor.com/lab/2026.10.01-e373342/linux/arm64/agent-cli-package.tar.gz";
+-      hash = "sha256-eFxfa/KmDrESHiftjBT17gftG1tmkjJPLZqZcjgkXrU=";
++      url = "https://downloads.cursor.com/lab/2026.11.05-86047df/linux/arm64/agent-cli-package.tar.gz";
++      hash = "sha256-ExVUv9v2g9jr/vg6K7RqxOXQYPGYcRBAsH7QY8JHGHE=";
+     };
+     aarch64-darwin = fetchurl {
+-      url = "https://downloads.cursor.com/lab/2026.10.01-e373342/darwin/arm64/agent-cli-package.tar.gz";
+-      hash = "sha256-Yp5R3kOgt/s7hvXrx+V59999+UGznynoKUXN51AUWvw=";
++      url = "https://downloads.cursor.com/lab/2026.11.05-86047df/darwin/arm64/agent-cli-package.tar.gz";
++      hash = "sha256-Z4R+R+Pr0ytkw/tObzbUdfGXG3bgM7DtbJ4Bo8G0QNc=";
+     };
+   };
+ in
+ stdenv.mkDerivation {
+   pname = "cursor-cli";
+-  version = "0-unstable-2026-10-01";
++  version = "0-unstable-2026-11-05";
  
-   flask-unsign = callPackage ../development/python-modules/flask-unsign { };
+   src = sources.${hostPlatform.system};
  
--  flask-versioned = callPackage ../development/python-modules/flask-versioned { };
--
-   flask-webtest = callPackage ../development/python-modules/flask-webtest { };
- 
-   flask-wtf = callPackage ../development/python-modules/flask-wtf { };
