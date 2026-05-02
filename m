@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-auth-oauthlib: 1.2.4 -> 1.3.1
-Date: Sat, 02 May 2026 00:03:51 +0000
-Message-ID: <515542.merged.1777680231@nixpkgs.nixlore.dev>
-In-Reply-To: <515542@nixpkgs.nixlore.dev>
-References: <515542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-matter-hub: 2.0.42 -> 2.0.43
+Date: Sat, 02 May 2026 00:08:53 +0000
+Message-ID: <515395.r4213856137@nixpkgs.nixlore.dev>
+In-Reply-To: <515395@nixpkgs.nixlore.dev>
+References: <515395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515395#pullrequestreview-4213856137
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5018d858b9b0de64a5bb29e58efee2a57f0fa70b.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
