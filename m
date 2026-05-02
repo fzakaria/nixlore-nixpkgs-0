@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.identify: 2.6.18 -> 2.6.19
-Date: Sat, 02 May 2026 21:26:35 +0000
-Message-ID: <515373.merged.1777757195@nixpkgs.nixlore.dev>
-In-Reply-To: <515373@nixpkgs.nixlore.dev>
-References: <515373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clboss: 0.15.1 -> 0.16.0
+Date: Sat, 02 May 2026 21:34:28 +0000
+Message-ID: <515295.merged.1777757668@nixpkgs.nixlore.dev>
+In-Reply-To: <515295@nixpkgs.nixlore.dev>
+References: <515295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515373
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515295
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23c8e73103b1218979039ad7ed582df42c6ef6ab.
+Merged into master as f856ac5eb8ee9a5755d35f0ce297c2e332cb2a9a.
