@@ -1,29 +1,29 @@
-From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] python3Packages.comfyui-workflow-templates-core: init at 0.3.284
-Date: Sat, 02 May 2026 04:53:02 +0000
-Message-ID: <515744.patch.0dd5be15bc2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] python3Packages.comfyui-workflow-templates-json: init at 0.1.18
+Date: Sat, 02 May 2026 04:53:03 +0000
+Message-ID: <515744.patch.b9a722ed03d1@nixpkgs.nixlore.dev>
 In-Reply-To: <515744@nixpkgs.nixlore.dev>
 References: <515744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515744/commits/0dd5be15bc2d9a80ae0a10a50bbf8a40d1ab1813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515744/commits/b9a722ed03d1e152f39e8b1c9bcc46448bc8d301
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 36 +++++++++++++++++++
+ .../default.nix                               | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  4 +++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/comfyui-workflow-templates-core/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/comfyui-workflow-templates-json/default.nix
 
-diff --git a/pkgs/development/python-modules/comfyui-workflow-templates-core/default.nix b/pkgs/development/python-modules/comfyui-workflow-templates-core/default.nix
+diff --git a/pkgs/development/python-modules/comfyui-workflow-templates-json/default.nix b/pkgs/development/python-modules/comfyui-workflow-templates-json/default.nix
 new file mode 100644
-index 000000000000..5c39bc189ac8
+index 000000000000..c64930528544
 --- /dev/null
-+++ b/pkgs/development/python-modules/comfyui-workflow-templates-core/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/comfyui-workflow-templates-json/default.nix
+@@ -0,0 +1,33 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -33,43 +33,40 @@ index 000000000000..5c39bc189ac8
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "comfyui-workflow-templates-core";
-+  version = "0.3.284";
++  pname = "comfyui-workflow-templates-json";
++  version = "0.1.18";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    pname = "comfyui_workflow_templates_core";
++    pname = "comfyui_workflow_templates_json";
 +    inherit (finalAttrs) version;
-+    hash = "sha256-KNw2OqMz3AhK+kVpTjABIqGz9jDwqimN3xjs0w2jCfI=";
++    hash = "sha256-ukfUq3sFMzjQxHzK7rXVHuEU2nKrEbHkr84R8C9DZW0=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  # Upstream ships a `tests/` suite that resolves sibling packages by
-+  # walking up to the source monorepo (`packages/{core,meta,media_*}/src`).
-+  # That layout is not part of the published sdist, so the suite cannot
-+  # run from a PyPI source checkout.
++  # Package only ships static workflow JSON assets; no tests.
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "comfyui_workflow_templates_core" ];
++  pythonImportsCheck = [ "comfyui_workflow_templates_json" ];
 +
 +  meta = {
-+    description = "Core loader for ComfyUI workflow templates";
++    description = "Workflow template JSON definitions for ComfyUI";
 +    homepage = "https://github.com/Comfy-Org/workflow_templates";
 +    license = lib.licenses.mit;
 +    inherit (comfyui.meta) maintainers;
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0b7305573a29..750e7e29e8b1 100644
+index 750e7e29e8b1..b6d5fffb1b1d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3467,6 +3467,10 @@ self: super: with self; {
+@@ -3471,6 +3471,10 @@ self: super: with self; {
+     callPackage ../development/python-modules/comfyui-workflow-templates-core
+       { };
  
-   comfyui-frontend-package = callPackage ../development/python-modules/comfyui-frontend-package { };
- 
-+  comfyui-workflow-templates-core =
-+    callPackage ../development/python-modules/comfyui-workflow-templates-core
++  comfyui-workflow-templates-json =
++    callPackage ../development/python-modules/comfyui-workflow-templates-json
 +      { };
 +
    comicapi = callPackage ../development/python-modules/comicapi { };
