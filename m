@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopls: 0.21.1 -> 0.22.0-pre.4
-Date: Sat, 02 May 2026 00:08:33 +0000
-Message-ID: <515670.patch.d421c408d2f8@nixpkgs.nixlore.dev>
-In-Reply-To: <515670@nixpkgs.nixlore.dev>
-References: <515670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatzone-desktop: 5.6.1 -> 5.6.2
+Date: Sat, 02 May 2026 00:08:43 +0000
+Message-ID: <515667.c4362233494@nixpkgs.nixlore.dev>
+In-Reply-To: <515667@nixpkgs.nixlore.dev>
+References: <515667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515670/commits/d421c408d2f8e7dc70dc968b76e6e005002245fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515667#issuecomment-4362233494
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gopls/package.nix b/pkgs/by-name/go/gopls/package.nix
-index c097a90c3341..231f09659871 100644
---- a/pkgs/by-name/go/gopls/package.nix
-+++ b/pkgs/by-name/go/gopls/package.nix
-@@ -11,17 +11,17 @@
- 
- buildGoLatestModule (finalAttrs: {
-   pname = "gopls";
--  version = "0.21.1";
-+  version = "0.22.0-pre.4";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "tools";
-     tag = "gopls/v${finalAttrs.version}";
--    hash = "sha256-D/HBqFy5pNSOhMxx/G102HuL+l+oPljsG8rPNLZjUCs=";
-+    hash = "sha256-JO3FHKBjAGPPuVvrgdc4RZJreiPHbZp+4RwiZubusVg=";
-   };
- 
-   modRoot = "gopls";
--  vendorHash = "sha256-hT0rvmTyniUdZx1ZVd80nJgsWUpOMKkb9VaCAlKM4lk=";
-+  vendorHash = "sha256-mZvjoEgVZ5iNTiduLEC3Oy4RCcxEdVlN6a0Us47IdIQ=";
- 
-   # https://github.com/golang/tools/blob/9ed98faa/gopls/main.go#L27-L30
-   ldflags = [ "-X main.version=v${finalAttrs.version}" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515667`
+Commit: `dbc50a92e888866d2a0d74f3e80567cc070d2660`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chatzone-desktop
