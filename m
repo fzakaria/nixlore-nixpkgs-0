@@ -1,19 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor-recipes: use nodejs_22 for frontend
-Date: Sat, 02 May 2026 02:29:52 +0000
-Message-ID: <515361.r4214200444@nixpkgs.nixlore.dev>
-In-Reply-To: <515361@nixpkgs.nixlore.dev>
-References: <515361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerfmt: 0.3.9 -> 0.5.2
+Date: Sat, 02 May 2026 02:34:33 +0000
+Message-ID: <515345.r4214211428@nixpkgs.nixlore.dev>
+In-Reply-To: <515345@nixpkgs.nixlore.dev>
+References: <515345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515361#pullrequestreview-4214200444
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515345#pullrequestreview-4214211428
+X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+lgtm
 
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+Reviewed-by: mahyarmirrashed <mahyarmirrashed@users.noreply.github.com>
