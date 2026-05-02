@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/send: Add `environmentFile` option for securely passing secrets
-Date: Sat, 02 May 2026 15:32:29 +0000
-Message-ID: <462978.merged.1777735949@nixpkgs.nixlore.dev>
-In-Reply-To: <462978@nixpkgs.nixlore.dev>
-References: <462978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven: deprecate maven.buildMaven and remove mvn2nix documentation
+Date: Sat, 02 May 2026 17:54:40 +0000
+Message-ID: <462735.c4364395975@nixpkgs.nixlore.dev>
+In-Reply-To: <462735@nixpkgs.nixlore.dev>
+References: <462735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462978
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462735#issuecomment-4364395975
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 963acab9a1e77a9bcfd2b5b64d0b3a919647cfc1.
+This PR sucks.
