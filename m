@@ -1,37 +1,53 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nvidiaPackages.vulkan_beta: 595.44.05 -> 595.44.06
-Date: Sat, 02 May 2026 10:37:53 +0000
-Message-ID: <515823.patch.fdea3e24768d@nixpkgs.nixlore.dev>
-In-Reply-To: <515823@nixpkgs.nixlore.dev>
-References: <515823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg_25_experimental: init at 2.5.24
+Date: Sat, 02 May 2026 10:42:47 +0000
+Message-ID: <515601.c4363615358@nixpkgs.nixlore.dev>
+In-Reply-To: <515601@nixpkgs.nixlore.dev>
+References: <515601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515823/commits/fdea3e24768d1ef819a73f8e1a6fc7c1573e726a
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515601#issuecomment-4363615358
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#515601](https://github.com/NixOS/nixpkgs/pull/515601)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index ecdc9fd765d2..2b4c21515800 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -101,11 +101,11 @@ rec {
-   # Vulkan developer beta driver
-   # See here for more information: https://developer.nvidia.com/vulkan-driver
-   vulkan_beta = generic rec {
--    version = "595.44.05";
-+    version = "595.44.06";
-     persistencedVersion = "595.45.04";
-     settingsVersion = "595.45.04";
--    sha256_64bit = "sha256-fOUoqTUFXYQyDxj67egK3o4O0Z6hbfNypnSehW24K8Y=";
--    openSha256 = "sha256-jSJqpWMdITf8jdxTSGQHC9jlNbhffAdY8N+Zd7sTHqQ=";
-+    sha256_64bit = "sha256-Gq7peoXLeYVuVHBx+2EIx3/bZIVl56c35qS/30Q7208=";
-+    openSha256 = "sha256-RSlpdGhYTxxywMQ+0tBkpJG5ohnmJYh8pzedin1sBBs=";
-     settingsSha256 = "sha256-Y45pryyM+6ZTJyRaRF3LMKaiIWxB5gF5gGEEcQVr9nA=";
-     persistencedSha256 = "sha256-5FoeUaRRMBIPEWGy4Uo0Aho39KXmjzQsuAD9m/XkNpA=";
-     url = "https://developer.nvidia.com/downloads/vulkan-beta-${lib.concatStrings (lib.splitVersion version)}-linux";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515601`
+Commit: [`2ef8be6f4320e80741106efee361438029804714`](https://github.com/NixOS/nixpkgs/commit/2ef8be6f4320e80741106efee361438029804714) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2ef8be6f4320e80741106efee361438029804714..pull/515601/head))
+Merge: [`a76fea7cdab1d00352b3964615e5c151c823f05d`](https://github.com/NixOS/nixpkgs/commit/a76fea7cdab1d00352b3964615e5c151c823f05d)
+
+Logs: https://github.com/dstremur/nixpkgs-review-gha/actions/runs/25248113229
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- gnupg_25_experimental
+- gnupg_25_experimental.doc
+- gnupg_25_experimental.info
+- gnupg_25_experimental.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- gnupg_25_experimental
+- gnupg_25_experimental.doc
+- gnupg_25_experimental.info
+- gnupg_25_experimental.man
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- gnupg_25_experimental
+- gnupg_25_experimental.doc
+- gnupg_25_experimental.info
+- gnupg_25_experimental.man
