@@ -1,53 +1,101 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pytr: 0.4.7 -> 0.4.9
-Date: Sat, 02 May 2026 22:10:34 +0000
-Message-ID: <515977.patch.0f18e852b2ab@nixpkgs.nixlore.dev>
-In-Reply-To: <515977@nixpkgs.nixlore.dev>
-References: <515977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] alerta: migrate to pyproject
+Date: Sat, 02 May 2026 22:11:19 +0000
+Message-ID: <515970.c4364830332@nixpkgs.nixlore.dev>
+In-Reply-To: <515970@nixpkgs.nixlore.dev>
+References: <515970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515977/commits/0f18e852b2ab4697aa7101a33bd1357d7b3620c9
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515970#issuecomment-4364830332
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytr-org/pytr/compare/v0.4.7...v0.4.9
+## `nixpkgs-review` result
 
-Changelog: https://github.com/pytr-org/pytr/releases/tag/v0.4.9
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515970`
+Commit: [`d222b746204a90f346e33137e3601a6d75683985`](https://github.com/NixOS/nixpkgs/commit/d222b746204a90f346e33137e3601a6d75683985) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d222b746204a90f346e33137e3601a6d75683985..pull/515970/head))
+Merge: [`110151f25077c2897053ba7bb8ea78adccef536b`](https://github.com/NixOS/nixpkgs/commit/110151f25077c2897053ba7bb8ea78adccef536b)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/25263029489
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-515970-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/nz0yr7lbp787vhf03lbb3p1gfzdzfk4s-alerta-8.5.3 \
+  /nix/store/bjhsjhlzp9mhlj69159fv6b9nbzz3ynd-alerta-8.5.3-dist
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-515970-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/n6aqmj0sv7nbqla1p9ikjp4fb2s6lkj8-alerta-8.5.3 \
+  /nix/store/i3kcv6f7f2k3f09pzjda2j7zncskdv4h-alerta-8.5.3-dist
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-515970-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/x45dn8mpqks5irykcgw1jzdw1ivng98w-alerta-8.5.3 \
+  /nix/store/aphz02n35sb6h6c06vg398pnh1hwavim-alerta-8.5.3-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-515970-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/vzm1zz202jiw2i8b5q1wgp8dsgv93riq-alerta-8.5.3 \
+  /nix/store/bhz95hsg49ifd99pay599xdhbxhjygvn-alerta-8.5.3-dist
+```
 ---
- pkgs/by-name/py/pytr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/py/pytr/package.nix b/pkgs/by-name/py/pytr/package.nix
-index 7adb5efa55e6..49c905775d6a 100644
---- a/pkgs/by-name/py/pytr/package.nix
-+++ b/pkgs/by-name/py/pytr/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pytr";
--  version = "0.4.7";
-+  version = "0.4.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pytr-org";
-     repo = "pytr";
-     tag = "v${version}";
--    hash = "sha256-+GIjNtlg9q125jf8p5AyE1F+lT0mfqQaSJbusp0kRmo=";
-+    hash = "sha256-W6OtXK9c8NV8wIhvaym2tAg6UNJtCEPk1mt5VB0+Rkg=";
-   };
- 
-   build-system = with python3Packages; [
-@@ -30,9 +30,9 @@ python3Packages.buildPythonApplication rec {
-     coloredlogs
-     cryptography
-     curl-cffi
--    ecdsa
-     packaging
-     pathvalidate
-+    playwright
-     pygments
-     requests-futures
-     shtab
+  :white_check_mark: 2 packages built:
+
+- alerta
+- alerta.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- alerta
+- alerta.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- alerta
+- alerta.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- alerta
+- alerta.dist
