@@ -1,17 +1,90 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.dc_580: 580.126.09 -> 580.159.03
-Date: Sat, 02 May 2026 11:14:15 +0000
-Message-ID: <515826.c4363664314@nixpkgs.nixlore.dev>
-In-Reply-To: <515826@nixpkgs.nixlore.dev>
-References: <515826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.33 -> 0.0.34
+Date: Sat, 02 May 2026 11:14:30 +0000
+Message-ID: <515764.c4363664679@nixpkgs.nixlore.dev>
+In-Reply-To: <515764@nixpkgs.nixlore.dev>
+References: <515764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515826#issuecomment-4363664314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515764#issuecomment-4363664679
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NixOS/cuda-maintainers This is the default 'dc' driver, and I noticed it is built for cuda 13.x. While the default `cudaPackages` appears to be 12.9 at the moment. This doesn't change anything since the 580.126.09 driver was 13.x as well.
+## `nixpkgs-review` result
 
-Thanks. Glad that this isn't a problem for us. The cuda 12->13 bump in nixpkgs will definitely not occur before 26.05. I'm planning to work on it in ~June. Also, we're still very much hardware bound which makes proper testing really hard for now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515764`
+Commit: `242249aa9220d7f45e4f8e44616c5f1d7f5059c9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.simple
+
+  :white_check_mark: 12 packages built:
+
+- nixos-test-driver
+- nixos-test-driver.dist
+- python313Packages.ty
+- python313Packages.ty.dist
+- python314Packages.ty
+- python314Packages.ty.dist
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- ty
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.simple
+
+  :white_check_mark: 12 packages built:
+
+- nixos-test-driver
+- nixos-test-driver.dist
+- python313Packages.ty
+- python313Packages.ty.dist
+- python314Packages.ty
+- python314Packages.ty.dist
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- ty
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- nixos-test-driver
+- nixos-test-driver.dist
+- python313Packages.ty
+- python313Packages.ty.dist
+- python314Packages.ty
+- python314Packages.ty.dist
+- ty
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- nixos-test-driver
+- nixos-test-driver.dist
+- python313Packages.ty
+- python313Packages.ty.dist
+- python314Packages.ty
+- python314Packages.ty.dist
+- ty
