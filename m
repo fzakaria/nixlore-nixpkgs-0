@@ -1,15 +1,15 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] brlcad: 7.38.2 -> 7.42.2
-Date: Sat, 02 May 2026 16:51:36 +0000
-Message-ID: <515775.c4364286429@nixpkgs.nixlore.dev>
-In-Reply-To: <515775@nixpkgs.nixlore.dev>
-References: <515775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2026-04-30 -> 2026-05-01
+Date: Sat, 02 May 2026 16:52:16 +0000
+Message-ID: <515893.c4364287729@nixpkgs.nixlore.dev>
+In-Reply-To: <515893@nixpkgs.nixlore.dev>
+References: <515893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515775#issuecomment-4364286429
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515893#issuecomment-4364287729
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So apparently we only need `gtmathematics` from `gte` so I changed to that to remove libX11 dependency.
+@NixOS/nixpkgs-merge-bot merge
