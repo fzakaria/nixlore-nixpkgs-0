@@ -1,17 +1,33 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.35.0_=E2=86=92_2.36.0?=
-Date: Sat, 02 May 2026 20:58:19 +0000
-Message-ID: <513478.c4364707855@nixpkgs.nixlore.dev>
-In-Reply-To: <513478@nixpkgs.nixlore.dev>
-References: <513478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distro-info-data: 0.68 -> 0.69
+Date: Sat, 02 May 2026 20:59:26 +0000
+Message-ID: <513358.c4364709637@nixpkgs.nixlore.dev>
+In-Reply-To: <513358@nixpkgs.nixlore.dev>
+References: <513358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513478#issuecomment-4364707855
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513358#issuecomment-4364709637
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6841
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513358`
+Commit: `aefd3dcb1acf60b1ff01683bdee33e16fbe6ef13`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- distro-info-data
+- dput-ng
+- dput-ng.dist
+- python313Packages.distro-info
+- python313Packages.distro-info.dist
+- python314Packages.distro-info
+- python314Packages.distro-info.dist
