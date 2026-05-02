@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namespace-cli: 0.0.501 -> 0.0.506
-Date: Sat, 02 May 2026 22:30:49 +0000
-Message-ID: <515613.c4364860985@nixpkgs.nixlore.dev>
-In-Reply-To: <515613@nixpkgs.nixlore.dev>
-References: <515613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcloud: 1.62.2 -> 1.64.1
+Date: Sat, 02 May 2026 22:30:50 +0000
+Message-ID: <515855.c4364861003@nixpkgs.nixlore.dev>
+In-Reply-To: <515855@nixpkgs.nixlore.dev>
+References: <515855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515613#issuecomment-4364860985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515855#issuecomment-4364861003
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
