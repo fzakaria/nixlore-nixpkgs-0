@@ -1,17 +1,23 @@
-From: "caarlos0" <caarlos0@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svu: 3.4.0 -> 3.4.1
-Date: Sat, 02 May 2026 16:46:59 +0000
-Message-ID: <515688.r4215268742@nixpkgs.nixlore.dev>
-In-Reply-To: <515688@nixpkgs.nixlore.dev>
-References: <515688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] comfyui: init at 0.29.0; nixos/comfyui: init
+Date: Sat, 02 May 2026 16:47:44 +0000
+Message-ID: <515744.rc3176925449@nixpkgs.nixlore.dev>
+In-Reply-To: <515744.patch.c7058321aa70@nixpkgs.nixlore.dev>
+References: <515744@nixpkgs.nixlore.dev> <515744.patch.c7058321aa70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515688#pullrequestreview-4215268742
-X-GitHub-Login: caarlos0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515744#discussion_r3176925449
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
+> @@ -0,0 +1,107 @@
+> +{
+> +  lib,
+> +  stdenvNoCC,
+> +  fetchFromGitHub,
+> +  makeWrapper,
 
-Reviewed-by: caarlos0 <caarlos0@users.noreply.github.com>
+makeBinaryWrapper should be the default
