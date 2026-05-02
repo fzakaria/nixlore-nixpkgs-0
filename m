@@ -1,74 +1,18 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos: incus: drop module compatibility with v6
-Date: Sat, 02 May 2026 11:46:16 +0000
-Message-ID: <515853.patch.65cda367f69f@nixpkgs.nixlore.dev>
-In-Reply-To: <515853@nixpkgs.nixlore.dev>
-References: <515853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.psycopg: 3.3.3 -> 3.3.4
+Date: Sat, 02 May 2026 11:49:55 +0000
+Message-ID: <515852.r4214901824@nixpkgs.nixlore.dev>
+In-Reply-To: <515852@nixpkgs.nixlore.dev>
+References: <515852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515853/commits/65cda367f69f201fadef7f29d7b881f125fbdf29
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515852#pullrequestreview-4214901824
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/incus.nix | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
-
-diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-index 985f477f9962..83a5a731ccb7 100644
---- a/nixos/modules/virtualisation/incus.nix
-+++ b/nixos/modules/virtualisation/incus.nix
-@@ -39,8 +39,8 @@ let
-       dnsmasq
-       e2fsprogs
-       findutils
--      getent
-       gawk
-+      getent
-       gnugrep
-       gnused
-       gnutar
-@@ -50,37 +50,29 @@ let
-       iptables
-       iw
-       kmod
-+      lego
-       libxfs
-       lvm2
--      lz4
-       lxcfs
-+      lz4
-       nftables
-       qemu-utils
-       qemu_kvm
-       rsync
-+      skopeo
-       squashfs-tools-ng
-       squashfsTools
-       sshfs
-       swtpm
-       systemd
-       thin-provisioning-tools
-+      umoci
-       util-linux
-       virtiofsd
-       xdelta
-       xz
-       zstd
-     ]
--    ++ lib.optionals (lib.versionAtLeast cfg.package.version "6.3.0") [
--      skopeo
--      umoci
--    ]
--    ++ lib.optionals (lib.versionAtLeast cfg.package.version "6.11.0") [
--      lego
--    ]
--    ++ lib.optionals (lib.versionOlder cfg.package.version "7.0.0") [
--      minio
--      minio-client
--    ]
-     ++ lib.optionals config.security.apparmor.enable [
-       apparmor-bin-utils
- 
+The PR's base branch is set to `master`, and this PR causes 550 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
