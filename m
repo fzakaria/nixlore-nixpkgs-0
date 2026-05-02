@@ -1,15 +1,31 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woodpecker-pipeline-transform: 0.2.0 -> 0.3.0
-Date: Sat, 02 May 2026 20:47:27 +0000
-Message-ID: <515931.c4364690152@nixpkgs.nixlore.dev>
-In-Reply-To: <515931@nixpkgs.nixlore.dev>
-References: <515931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.11.1 -> 3.11.2
+Date: Sat, 02 May 2026 20:47:36 +0000
+Message-ID: <515930.c4364690384@nixpkgs.nixlore.dev>
+In-Reply-To: <515930@nixpkgs.nixlore.dev>
+References: <515930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515931#issuecomment-4364690152
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515930#issuecomment-4364690384
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ambroisie -> https://github.com/NixOS/nixpkgs/pull/515965 Backport ...
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515930`
+Commit: `9d6d79c16029d416e3293eeca50cff6584a28306`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mailman
+- mailman-hyperkitty
+- mailman-hyperkitty.dist
+- mailman.dist
+- postfix
