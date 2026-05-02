@@ -1,19 +1,19 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: skip flaky syncreplication tests
-Date: Sat, 02 May 2026 20:21:51 +0000
-Message-ID: <515956.r4215470234@nixpkgs.nixlore.dev>
-In-Reply-To: <515956@nixpkgs.nixlore.dev>
-References: <515956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcc: replace usage of libgcc.lib with libgcc
+Date: Sat, 02 May 2026 20:23:54 +0000
+Message-ID: <515911.r4215471762@nixpkgs.nixlore.dev>
+In-Reply-To: <515911@nixpkgs.nixlore.dev>
+References: <515911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515956#pullrequestreview-4215470234
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515911#pullrequestreview-4215471762
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Its probably better to remove failing tests in preCheck, but lets unblock other builds faster
+Tested `plasticscm-*` and basic functionality works for me.
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Reviewed-by: musjj <musjj@users.noreply.github.com>
