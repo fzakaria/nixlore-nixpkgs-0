@@ -1,48 +1,65 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek@applicative.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-test-driver: fix vlan/bridge cleanup
-Date: Sat, 02 May 2026 13:52:41 +0000
-Message-ID: <515874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-test-driver: fix vlan/bridge cleanup
+Date: Sat, 02 May 2026 13:52:42 +0000
+Message-ID: <515874.patch.948c5d0da2da@nixpkgs.nixlore.dev>
+In-Reply-To: <515874@nixpkgs.nixlore.dev>
+References: <515874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515874/commits/948c5d0da2da9331dbeb215ffce1e5ba831cd023
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running the test driver in interactive mode with containers, we create bridge devices that are not properly cleaned up. This PR fixes that.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515874
-base-commit: 5342316c89386b4d362fd77bf78ef6f4639de109
+ .../test-driver/src/test_driver/machine/__init__.py | 11 +++++++++++
+ .../run-nspawn/src/run_nspawn/__init__.py           | 13 +++++++++++--
+ 2 files changed, 22 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+index f763fa2d12bc..3dc4f1f8d171 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+@@ -1495,6 +1495,17 @@ class NspawnMachine(BaseMachine):
+         self.logger.info(f"kill NspawnMachine (pid {self.pid})")
+         assert self.process is not None
+         self.process.terminate()
++        # Wait for the wrapper to finish its context-manager cleanups
++        # (veth/bridge/netns teardown) before returning, so the driver's
++        # subsequent vlan teardown does not race against it.
++        try:
++            self.process.wait(timeout=30)
++        except subprocess.TimeoutExpired:
++            self.logger.error(
++                f"NspawnMachine {self.name} (pid {self.pid}) did not exit after SIGTERM; sending SIGKILL"
++            )
++            self.process.kill()
++            self.process.wait()
+         self.process = None
+ 
+     def is_up(self) -> bool:
+diff --git a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
+index 3eb622cbbfe8..4a28b18d8216 100644
+--- a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
++++ b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
+@@ -101,8 +101,17 @@ def ensure_vlan_bridge(vlan: int) -> typing.Generator[str, None, None]:
+         # releasing this vlan, grab an exclusive lock.
+         with vlan_lock(vlan):
+             if bridge_path.exists():
+-                child_intf_count = len(list((bridge_path / "brif").iterdir()))
+-                if child_intf_count == 0:
++                # The VDE tap is owned by the test driver's vde_plug2tap
++                # and shares its lifetime with the vlan, not with any
++                # container. Don't count it when deciding whether the
++                # bridge is still in use, otherwise the bridge would
++                # never be deleted as long as vde_plug2tap is alive.
++                child_intfs = [
++                    p.name
++                    for p in (bridge_path / "brif").iterdir()
++                    if p.name != tap_name
++                ]
++                if not child_intfs:
+                     logger.info("deleting bridge %s", bridge_name)
+                     run_ip("link", "delete", bridge_name)
+ 
