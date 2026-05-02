@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zerofs: 1.0.8 -> 1.1.0
-Date: Sat, 02 May 2026 09:10:15 +0000
-Message-ID: <515795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zerofs: 1.0.8 -> 1.1.0
+Date: Sat, 02 May 2026 09:10:16 +0000
+Message-ID: <515795.patch.e9149c635cd2@nixpkgs.nixlore.dev>
+In-Reply-To: <515795@nixpkgs.nixlore.dev>
+References: <515795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515795/commits/e9149c635cd2699477c1d85ca572b34403dac48a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,33 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Barre/ZeroFS/compare/v1.0.8...v1.1.0
 
 Changelog: https://github.com/Barre/ZeroFS/releases/tag/v1.1.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515795
-base-commit: a440990510498287bac4570fc761ef73a1dd8770
+ pkgs/by-name/ze/zerofs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zerofs/package.nix b/pkgs/by-name/ze/zerofs/package.nix
+index 818f6359f4f1..40153cd72f7b 100644
+--- a/pkgs/by-name/ze/zerofs/package.nix
++++ b/pkgs/by-name/ze/zerofs/package.nix
+@@ -10,18 +10,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zerofs";
+-  version = "1.0.8";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Barre";
+     repo = "ZeroFS";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-iMLms2UY4Ko2JMgkYEF8SlES4wYSWBiRQtKXUzi9iiQ=";
++    hash = "sha256-XTug8FytzAL1L9wNPlyKQBx/LnszLCFCfW9U5S0tark=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/zerofs";
+ 
+-  cargoHash = "sha256-9rR3Za3pnlh/t/5tBbIbhwSGvPpQ9VA4Z0vG7HNIPu8=";
++  cargoHash = "sha256-X2Sd1N4BLRhbInownKsXXvZX39gtBy3CaKbW+xRx5UE=";
+ 
+   nativeBuildInputs = [ cmake ];
+ 
