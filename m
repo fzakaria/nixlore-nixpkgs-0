@@ -1,49 +1,46 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mkPythonEditablePackage: keep attrs structured
-Date: Sat, 02 May 2026 11:39:33 +0000
-Message-ID: <515851.patch.8df0eff0a217@nixpkgs.nixlore.dev>
-In-Reply-To: <515851@nixpkgs.nixlore.dev>
-References: <515851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailspring: 1.19.0 -> 1.20.1
+Date: Sat, 02 May 2026 11:40:51 +0000
+Message-ID: <515850.c4363703980@nixpkgs.nixlore.dev>
+In-Reply-To: <515850@nixpkgs.nixlore.dev>
+References: <515850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515851/commits/8df0eff0a21765f3697143ea8883902f7ff4659d
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515850#issuecomment-4363703980
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/editable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#515850](https://github.com/NixOS/nixpkgs/pull/515850)
 
-diff --git a/pkgs/development/interpreters/python/editable.nix b/pkgs/development/interpreters/python/editable.nix
-index f401d1e7f7d5..102a31ac1d4c 100644
---- a/pkgs/development/interpreters/python/editable.nix
-+++ b/pkgs/development/interpreters/python/editable.nix
-@@ -39,7 +39,7 @@ let
-   # In editable mode build-system's are considered to be runtime dependencies.
-   dependencies' = dependencies ++ build-system;
- 
--  pyproject = {
-+  pyprojectContents = {
-     # PEP-621 project table
-     project = {
-       name = pname;
-@@ -81,7 +81,7 @@ buildPythonPackage (
-     pyproject = true;
- 
-     unpackPhase = ''
--      printf "%s" "$pyprojectContents" | python -c "import json, sys, tomli_w; print(tomli_w.dumps(json.load(sys.stdin)))" > pyproject.toml
-+      python -c "import json, os, tomli_w; attrs = json.load(open(os.environ['NIX_ATTRS_JSON_FILE'], 'r')); print(tomli_w.dumps(attrs['pyprojectContents']))" > pyproject.toml
-       echo 'import os.path, sys; sys.path.insert(0, os.path.expandvars("${root}"))' > _${pname}.pth
-     '';
- 
-@@ -92,7 +92,7 @@ buildPythonPackage (
-     # Note: Using formats.toml generates another intermediary derivation that needs to be built.
-     # We inline the same functionality for better UX.
-     nativeBuildInputs = (derivationArgs.nativeBuildInputs or [ ]) ++ [ tomli-w ];
--    pyprojectContents = builtins.toJSON pyproject;
-+    inherit pyprojectContents;
-     preferLocalBuild = true;
-     __structuredAttrs = true;
-   }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515850`
+Commit: [`9e432f8dd3887931733b7d9cffa7eb4f88639991`](https://github.com/NixOS/nixpkgs/commit/9e432f8dd3887931733b7d9cffa7eb4f88639991) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e432f8dd3887931733b7d9cffa7eb4f88639991..pull/515850/head))
+Merge: [`ce459cff7e39df47953e3f25db19ec765873f645`](https://github.com/NixOS/nixpkgs/commit/ce459cff7e39df47953e3f25db19ec765873f645)
+
+Logs: https://github.com/dstremur/nixpkgs-review-gha/actions/runs/25250968376
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mailspring
+- unigine-superposition
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mailspring
