@@ -1,33 +1,29 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notesnook: 3.3.15 -> 3.3.16
-Date: Sat, 02 May 2026 15:15:22 +0000
-Message-ID: <515859.r4215165793@nixpkgs.nixlore.dev>
-In-Reply-To: <515859@nixpkgs.nixlore.dev>
-References: <515859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clock-rs: 0.1.216 -> 0.2.0
+Date: Sat, 02 May 2026 15:15:33 +0000
+Message-ID: <515890.rc3176815346@nixpkgs.nixlore.dev>
+In-Reply-To: <515890.patch.0be42b759c89@nixpkgs.nixlore.dev>
+References: <515890@nixpkgs.nixlore.dev> <515890.patch.0be42b759c89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515859#pullrequestreview-4215165793
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515890#discussion_r3176815346
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cl/clock-rs/package.nix b/pkgs/by-name/cl/clock-rs/package.nix
+> @@ -6,16 +6,16 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "Oughie";
+>      repo = "clock-rs";
+> -    tag = "v${finalAttrs.version}";
+> -    sha256 = "sha256-sSofMZThR025O2J4PnOMWVEuBt/+oZ01yDAQAijca0A=";
+> +    tag = finalAttrs.version;
+> +    sha256 = "sha256-mC7jZ0ZCSfjpF+p2TtNjt7oRowYkOujSkbuFzChYJ3U=";
 
-@NixOS/nixpkgs-merge-bot merge
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 515859`
-Commit: `055510b96f31a0f106c6d47d9aaf8a0ec7879fac`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- notesnook
-
-Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
+```suggestion
+    hash = "sha256-mC7jZ0ZCSfjpF+p2TtNjt7oRowYkOujSkbuFzChYJ3U=";
+```
