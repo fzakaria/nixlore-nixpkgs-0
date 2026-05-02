@@ -1,66 +1,36 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] cudaPackages.buildRedist: test cmake, pkg-config modules
-Date: Sat, 02 May 2026 12:14:37 +0000
-Message-ID: <515858.patch.37548915a42e@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] cudaPackages.cuda_cudart: use meta.pkgConfigModules
+Date: Sat, 02 May 2026 12:14:38 +0000
+Message-ID: <515858.patch.9e01051ae9ca@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/37548915a42e4e12f9b3830d8903e23bd6b06dcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/9e01051ae9ca070f478d345b619a39d1b7e5a759
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be a useful early warning
-
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- .../cuda-modules/buildRedist/default.nix           | 14 ++++++++++++++
- pkgs/development/cuda-modules/default.nix          |  1 +
- 2 files changed, 15 insertions(+)
+ pkgs/development/cuda-modules/packages/cuda_cudart.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/cuda-modules/buildRedist/default.nix b/pkgs/development/cuda-modules/buildRedist/default.nix
-index bdf8a75494a1..4b4a2191d47b 100644
---- a/pkgs/development/cuda-modules/buildRedist/default.nix
-+++ b/pkgs/development/cuda-modules/buildRedist/default.nix
-@@ -19,6 +19,7 @@
-   stdenv,
-   stdenvNoCC,
-   zstd,
-+  testers,
- }:
- let
-   inherit (backendStdenv) hostRedistSystem;
-@@ -381,6 +382,19 @@ extendMkDerivation {
-         supportedRedistSystems =
-           passthru.supportedRedistSystems or (naturalSort (attrNames finalAttrs.passthru.supportedReleases));
+diff --git a/pkgs/development/cuda-modules/packages/cuda_cudart.nix b/pkgs/development/cuda-modules/packages/cuda_cudart.nix
+index 1b6a488c968c..3a935affb6fa 100644
+--- a/pkgs/development/cuda-modules/packages/cuda_cudart.nix
++++ b/pkgs/development/cuda-modules/packages/cuda_cudart.nix
+@@ -95,5 +95,11 @@ buildRedist (finalAttrs: {
+   # "Never again", cf. https://github.com/NixOS/nixpkgs/pull/457424
+   disallowedRequisites = [ (lib.getBin cuda_nvcc) ];
  
-+        tests =
-+          passthru.tests or { }
-+          // optionalAttrs (meta ? cmakeConfigModules) {
-+            cmake-config = testers.hasCmakeConfigModules {
-+              package = finalAttrs.finalPackage;
-+            };
-+          }
-+          // optionalAttrs (meta ? pkgConfigModules) {
-+            pkg-config = testers.hasPkgConfigModules {
-+              package = finalAttrs.finalPackage;
-+            };
-+          };
-+
-         # NOTE: Downstream may expand this to include other outputs, but they must remember to set the appropriate
-         # outputNameVarFallbacks!
-         inherit expectedOutputs;
-diff --git a/pkgs/development/cuda-modules/default.nix b/pkgs/development/cuda-modules/default.nix
-index 714921dc479d..1180f9c9b9b3 100644
---- a/pkgs/development/cuda-modules/default.nix
-+++ b/pkgs/development/cuda-modules/default.nix
-@@ -142,6 +142,7 @@ let
-           stdenv
-           stdenvNoCC
-           zstd
-+          testers
-           ;
-         inherit (finalCudaPackages)
-           autoAddCudaCompatRunpath
+-  meta.description = "CUDA Runtime";
++  meta = {
++    description = "CUDA Runtime";
++    pkgConfigModules = [
++      "cuda"
++      "cudart"
++    ];
++  };
+ })
