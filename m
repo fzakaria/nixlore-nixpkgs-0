@@ -1,24 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.django-mdeditor: drop
-Date: Sat, 02 May 2026 19:44:41 +0000
-Message-ID: <515503.rc3177132440@nixpkgs.nixlore.dev>
-In-Reply-To: <515503.patch.8ab8c75c394c@nixpkgs.nixlore.dev>
-References: <515503@nixpkgs.nixlore.dev> <515503.patch.8ab8c75c394c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gcc-unwrapped: enable static-pie by default for static builds
+Date: Sat, 02 May 2026 19:47:36 +0000
+Message-ID: <515233.r4215433228@nixpkgs.nixlore.dev>
+In-Reply-To: <515233@nixpkgs.nixlore.dev>
+References: <515233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515503#discussion_r3177132440
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515233#pullrequestreview-4215433228
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-> @@ -191,6 +191,8 @@
->  
->  - `python3Packages.pikepdf` no longer builds with mupdf support by default, which may be nice in Jupyter and iPython. Build with `withMupdf = true` if this is required.
->  
-> +- `python3Packages.django-mdeditor` has been removed, as it was unmaintained and the subject of a [significant security vulnerability](https://github.com/NixOS/nixpkgs/issues/515462).
+Approved.
 
-```suggestion
-- `python3Packages.django-mdeditor` has been removed, as it was unmaintained upstream and the latest release was vulnerable to a [critical security vulnerability](https://github.com/NixOS/nixpkgs/issues/515462).
+A very neat solution.
+
+Tested with:
+```bash
+> nix-build -A nixStatic
+🕐 🕑 🕒 🕓 
+> file $(readlink -f result/bin/nix)
+/nix/store/pydp93m2hcr3m8vakhhipp7zn7r2a0vv-nix-static-x86_64-unknown-linux-musl-2.34.6/bin/nix: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), static-pie linked, not stripped
+🎉
 ```
+
+Reviewed-by: tobim <tobim@users.noreply.github.com>
