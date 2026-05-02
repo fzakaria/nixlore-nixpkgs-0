@@ -1,15 +1,16 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "korken89" <korken89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-core-utils: 6.3.2 -> 6.3.3
-Date: Sat, 02 May 2026 06:56:12 +0000
-Message-ID: <515648.c4363234600@nixpkgs.nixlore.dev>
-In-Reply-To: <515648@nixpkgs.nixlore.dev>
-References: <515648@nixpkgs.nixlore.dev>
+Subject: Re: kicad: built-in libraries have disappeared after upgrade to 10.0
+Date: Sat, 02 May 2026 06:56:32 +0000
+Message-ID: <515658.c4363235371@nixpkgs.nixlore.dev>
+In-Reply-To: <515658@nixpkgs.nixlore.dev>
+References: <515658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515648#issuecomment-4363234600
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515658#issuecomment-4363235371
+X-GitHub-Login: korken89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@Pandapip1 can you test https://github.com/NixOS/nixpkgs/pull/515763 ?
+It worked for me as an stop-gap NixOS-only fix.
