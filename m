@@ -1,27 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qemu: Add Canokey and Ceph support by default in the full QEMU package
-Date: Sat, 02 May 2026 12:42:20 +0000
-Message-ID: <514045.rc3176630788@nixpkgs.nixlore.dev>
-In-Reply-To: <514045.rc3148473360@nixpkgs.nixlore.dev>
-References: <514045@nixpkgs.nixlore.dev> <514045.rc3148473360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mullvad-vpn: {2025.14 -> 2026.1, add jackr, airone01 as maintainers, modernize}
+Date: Sat, 02 May 2026 13:44:23 +0000
+Message-ID: <513943.c4363924257@nixpkgs.nixlore.dev>
+In-Reply-To: <513943@nixpkgs.nixlore.dev>
+References: <513943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514045#discussion_r3176630788
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513943#issuecomment-4363924257
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-initrd-luks-fido2.nix b/nixos/tests/systemd-initrd-luks-fido2.nix
-> @@ -1,14 +1,11 @@
-> [...]
->    ...
->  }:
->  {
->    name = "systemd-initrd-luks-fido2";
->  
-> -  qemu.package = hostPkgs.qemu_test.override { canokeySupport = true; };
-> -
-> +  # Non minimal QEMU contains Canokey by default now.
+## `nixpkgs-review` result
 
-This is going to go out of date very quickly. If we added changelogs in comments at every call site it'd drown the code.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513943`
+Commit: `c6d0e1edfc3fa910f6661d04cb2c2a0f16a2b16d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mullvad-vpn
