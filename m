@@ -1,224 +1,38 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] comfyui: init at 0.29.0; nixos/comfyui: init
-Date: Sat, 02 May 2026 06:05:56 +0000
-Message-ID: <515744.c4363114253@nixpkgs.nixlore.dev>
-In-Reply-To: <515744@nixpkgs.nixlore.dev>
-References: <515744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] knockpy: 7.0.2 -> 9.0.0
+Date: Sat, 02 May 2026 06:09:23 +0000
+Message-ID: <515757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515744#issuecomment-4363114253
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515757
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Updated to 9.0.0 and fixed the build errors by updating the dependencies, and renamed the repository
+  and module name in the package definition.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 515744`
-Commit: [`cb2a3947af0d02e04b27fd898ab354920b9e37f8`](https://github.com/NixOS/nixpkgs/commit/cb2a3947af0d02e04b27fd898ab354920b9e37f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cb2a3947af0d02e04b27fd898ab354920b9e37f8..pull/515744/head))
-Merge: [`b96f848d8cecc8bf9e34fddf3ab97afa40ee0c38`](https://github.com/NixOS/nixpkgs/commit/b96f848d8cecc8bf9e34fddf3ab97afa40ee0c38)
-
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/25244712006
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 45 packages built:
-
-- comfyui
-- python313Packages.comfy-aimdo
-- python313Packages.comfy-aimdo.dist
-- python313Packages.comfy-kitchen
-- python313Packages.comfy-kitchen.dist
-- python313Packages.comfyui-embedded-docs
-- python313Packages.comfyui-embedded-docs.dist
-- python313Packages.comfyui-frontend-package
-- python313Packages.comfyui-frontend-package.dist
-- python313Packages.comfyui-workflow-templates
-- python313Packages.comfyui-workflow-templates-core
-- python313Packages.comfyui-workflow-templates-core.dist
-- python313Packages.comfyui-workflow-templates-media-api
-- python313Packages.comfyui-workflow-templates-media-api.dist
-- python313Packages.comfyui-workflow-templates-media-image
-- python313Packages.comfyui-workflow-templates-media-image.dist
-- python313Packages.comfyui-workflow-templates-media-other
-- python313Packages.comfyui-workflow-templates-media-other.dist
-- python313Packages.comfyui-workflow-templates-media-video
-- python313Packages.comfyui-workflow-templates-media-video.dist
-- python313Packages.comfyui-workflow-templates.dist
-- python313Packages.spandrel
-- python313Packages.spandrel.dist
-- python314Packages.comfy-aimdo
-- python314Packages.comfy-aimdo.dist
-- python314Packages.comfy-kitchen
-- python314Packages.comfy-kitchen.dist
-- python314Packages.comfyui-embedded-docs
-- python314Packages.comfyui-embedded-docs.dist
-- python314Packages.comfyui-frontend-package
-- python314Packages.comfyui-frontend-package.dist
-- python314Packages.comfyui-workflow-templates
-- python314Packages.comfyui-workflow-templates-core
-- python314Packages.comfyui-workflow-templates-core.dist
-- python314Packages.comfyui-workflow-templates-media-api
-- python314Packages.comfyui-workflow-templates-media-api.dist
-- python314Packages.comfyui-workflow-templates-media-image
-- python314Packages.comfyui-workflow-templates-media-image.dist
-- python314Packages.comfyui-workflow-templates-media-other
-- python314Packages.comfyui-workflow-templates-media-other.dist
-- python314Packages.comfyui-workflow-templates-media-video
-- python314Packages.comfyui-workflow-templates-media-video.dist
-- python314Packages.comfyui-workflow-templates.dist
-- python314Packages.spandrel
-- python314Packages.spandrel.dist
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 44 packages built:
-
-- python313Packages.comfy-aimdo
-- python313Packages.comfy-aimdo.dist
-- python313Packages.comfy-kitchen
-- python313Packages.comfy-kitchen.dist
-- python313Packages.comfyui-embedded-docs
-- python313Packages.comfyui-embedded-docs.dist
-- python313Packages.comfyui-frontend-package
-- python313Packages.comfyui-frontend-package.dist
-- python313Packages.comfyui-workflow-templates
-- python313Packages.comfyui-workflow-templates-core
-- python313Packages.comfyui-workflow-templates-core.dist
-- python313Packages.comfyui-workflow-templates-media-api
-- python313Packages.comfyui-workflow-templates-media-api.dist
-- python313Packages.comfyui-workflow-templates-media-image
-- python313Packages.comfyui-workflow-templates-media-image.dist
-- python313Packages.comfyui-workflow-templates-media-other
-- python313Packages.comfyui-workflow-templates-media-other.dist
-- python313Packages.comfyui-workflow-templates-media-video
-- python313Packages.comfyui-workflow-templates-media-video.dist
-- python313Packages.comfyui-workflow-templates.dist
-- python313Packages.spandrel
-- python313Packages.spandrel.dist
-- python314Packages.comfy-aimdo
-- python314Packages.comfy-aimdo.dist
-- python314Packages.comfy-kitchen
-- python314Packages.comfy-kitchen.dist
-- python314Packages.comfyui-embedded-docs
-- python314Packages.comfyui-embedded-docs.dist
-- python314Packages.comfyui-frontend-package
-- python314Packages.comfyui-frontend-package.dist
-- python314Packages.comfyui-workflow-templates
-- python314Packages.comfyui-workflow-templates-core
-- python314Packages.comfyui-workflow-templates-core.dist
-- python314Packages.comfyui-workflow-templates-media-api
-- python314Packages.comfyui-workflow-templates-media-api.dist
-- python314Packages.comfyui-workflow-templates-media-image
-- python314Packages.comfyui-workflow-templates-media-image.dist
-- python314Packages.comfyui-workflow-templates-media-other
-- python314Packages.comfyui-workflow-templates-media-other.dist
-- python314Packages.comfyui-workflow-templates-media-video
-- python314Packages.comfyui-workflow-templates-media-video.dist
-- python314Packages.comfyui-workflow-templates.dist
-- python314Packages.spandrel
-- python314Packages.spandrel.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 44 packages built:
-
-- python313Packages.comfy-aimdo
-- python313Packages.comfy-aimdo.dist
-- python313Packages.comfy-kitchen
-- python313Packages.comfy-kitchen.dist
-- python313Packages.comfyui-embedded-docs
-- python313Packages.comfyui-embedded-docs.dist
-- python313Packages.comfyui-frontend-package
-- python313Packages.comfyui-frontend-package.dist
-- python313Packages.comfyui-workflow-templates
-- python313Packages.comfyui-workflow-templates-core
-- python313Packages.comfyui-workflow-templates-core.dist
-- python313Packages.comfyui-workflow-templates-media-api
-- python313Packages.comfyui-workflow-templates-media-api.dist
-- python313Packages.comfyui-workflow-templates-media-image
-- python313Packages.comfyui-workflow-templates-media-image.dist
-- python313Packages.comfyui-workflow-templates-media-other
-- python313Packages.comfyui-workflow-templates-media-other.dist
-- python313Packages.comfyui-workflow-templates-media-video
-- python313Packages.comfyui-workflow-templates-media-video.dist
-- python313Packages.comfyui-workflow-templates.dist
-- python313Packages.spandrel
-- python313Packages.spandrel.dist
-- python314Packages.comfy-aimdo
-- python314Packages.comfy-aimdo.dist
-- python314Packages.comfy-kitchen
-- python314Packages.comfy-kitchen.dist
-- python314Packages.comfyui-embedded-docs
-- python314Packages.comfyui-embedded-docs.dist
-- python314Packages.comfyui-frontend-package
-- python314Packages.comfyui-frontend-package.dist
-- python314Packages.comfyui-workflow-templates
-- python314Packages.comfyui-workflow-templates-core
-- python314Packages.comfyui-workflow-templates-core.dist
-- python314Packages.comfyui-workflow-templates-media-api
-- python314Packages.comfyui-workflow-templates-media-api.dist
-- python314Packages.comfyui-workflow-templates-media-image
-- python314Packages.comfyui-workflow-templates-media-image.dist
-- python314Packages.comfyui-workflow-templates-media-other
-- python314Packages.comfyui-workflow-templates-media-other.dist
-- python314Packages.comfyui-workflow-templates-media-video
-- python314Packages.comfyui-workflow-templates-media-video.dist
-- python314Packages.comfyui-workflow-templates.dist
-- python314Packages.spandrel
-- python314Packages.spandrel.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 44 packages built:
-
-- python313Packages.comfy-aimdo
-- python313Packages.comfy-aimdo.dist
-- python313Packages.comfy-kitchen
-- python313Packages.comfy-kitchen.dist
-- python313Packages.comfyui-embedded-docs
-- python313Packages.comfyui-embedded-docs.dist
-- python313Packages.comfyui-frontend-package
-- python313Packages.comfyui-frontend-package.dist
-- python313Packages.comfyui-workflow-templates
-- python313Packages.comfyui-workflow-templates-core
-- python313Packages.comfyui-workflow-templates-core.dist
-- python313Packages.comfyui-workflow-templates-media-api
-- python313Packages.comfyui-workflow-templates-media-api.dist
-- python313Packages.comfyui-workflow-templates-media-image
-- python313Packages.comfyui-workflow-templates-media-image.dist
-- python313Packages.comfyui-workflow-templates-media-other
-- python313Packages.comfyui-workflow-templates-media-other.dist
-- python313Packages.comfyui-workflow-templates-media-video
-- python313Packages.comfyui-workflow-templates-media-video.dist
-- python313Packages.comfyui-workflow-templates.dist
-- python313Packages.spandrel
-- python313Packages.spandrel.dist
-- python314Packages.comfy-aimdo
-- python314Packages.comfy-aimdo.dist
-- python314Packages.comfy-kitchen
-- python314Packages.comfy-kitchen.dist
-- python314Packages.comfyui-embedded-docs
-- python314Packages.comfyui-embedded-docs.dist
-- python314Packages.comfyui-frontend-package
-- python314Packages.comfyui-frontend-package.dist
-- python314Packages.comfyui-workflow-templates
-- python314Packages.comfyui-workflow-templates-core
-- python314Packages.comfyui-workflow-templates-core.dist
-- python314Packages.comfyui-workflow-templates-media-api
-- python314Packages.comfyui-workflow-templates-media-api.dist
-- python314Packages.comfyui-workflow-templates-media-image
-- python314Packages.comfyui-workflow-templates-media-image.dist
-- python314Packages.comfyui-workflow-templates-media-other
-- python314Packages.comfyui-workflow-templates-media-other.dist
-- python314Packages.comfyui-workflow-templates-media-video
-- python314Packages.comfyui-workflow-templates-media-video.dist
-- python314Packages.comfyui-workflow-templates.dist
-- python314Packages.spandrel
-- python314Packages.spandrel.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/515757
+base-commit: 7911ee5c8ba4ad014ef2ded216773cb650f499c5
