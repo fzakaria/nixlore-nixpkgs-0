@@ -1,53 +1,15 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gammu: 1.42.0 -> 1.43.2
-Date: Sat, 02 May 2026 13:48:40 +0000
-Message-ID: <515870.c4363935129@nixpkgs.nixlore.dev>
-In-Reply-To: <515870@nixpkgs.nixlore.dev>
-References: <515870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghciwatch: 1.3.2 -> 1.3.5
+Date: Sat, 02 May 2026 13:52:06 +0000
+Message-ID: <515857.merged.1777729926@nixpkgs.nixlore.dev>
+In-Reply-To: <515857@nixpkgs.nixlore.dev>
+References: <515857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515870#issuecomment-4363935129
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515857
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 515870`
-Commit: [`e5a6b739949ade5c169f3ed2bb15452322372f72`](https://github.com/NixOS/nixpkgs/commit/e5a6b739949ade5c169f3ed2bb15452322372f72) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e5a6b739949ade5c169f3ed2bb15452322372f72..pull/515870/head))
-Merge: [`cb018dde9a3d532453beeb17f7713f6b48298d88`](https://github.com/NixOS/nixpkgs/commit/cb018dde9a3d532453beeb17f7713f6b48298d88)
-
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/25253240850
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- gammu
-- python313Packages.python-gammu
-- python313Packages.python-gammu.dist
-- python314Packages.python-gammu
-- python314Packages.python-gammu.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- gammu
-- python313Packages.python-gammu
-- python313Packages.python-gammu.dist
-- python314Packages.python-gammu
-- python314Packages.python-gammu.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Merged into master as c59558d0d2fdeccf25e704b009fe3c774e4ad732.
