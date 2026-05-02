@@ -1,15 +1,57 @@
-From: "twassman" <twassman@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-beta-unwrapped: 150.0b9 -> 151.0b5
-Date: Sat, 02 May 2026 22:02:48 +0000
-Message-ID: <515777.c4364814976@nixpkgs.nixlore.dev>
-In-Reply-To: <515777@nixpkgs.nixlore.dev>
-References: <515777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] malwoverview: 6.1.1 -> 8.0.1
+Date: Sat, 02 May 2026 22:03:04 +0000
+Message-ID: <515976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515777#issuecomment-4364814976
-X-GitHub-Login: twassman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515976
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This could also target master, but I think that may need additional [patching for `apple-sdk`](https://github.com/NixOS/nixpkgs/blob/84a302f87ce6c7d88d37972e84bb22ce50cc769e/pkgs/build-support/build-mozilla-mach/default.nix#L335).
+Diff: https://github.com/alexandreborges/malwoverview/compare/v6.1.1...v8.0.1
+
+Changelogs:
+> https://github.com/alexandreborges/malwoverview/releases/tag/v8.0.1
+> https://github.com/alexandreborges/malwoverview/releases/tag/v8.0.0
+> https://github.com/alexandreborges/malwoverview/releases/tag/v7.1.2
+> https://github.com/alexandreborges/malwoverview/releases/tag/v7.1.1
+> https://github.com/alexandreborges/malwoverview/releases/tag/v7.1
+> https://github.com/alexandreborges/malwoverview/releases/tag/v7.0
+> https://github.com/alexandreborges/malwoverview/releases/tag/v6.2
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515976
+base-commit: 2438eda940252dc1bd2e1b26b2179fd4143e5744
