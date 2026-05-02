@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: 0.17.1 -> 0.17.2
-Date: Sat, 02 May 2026 21:49:14 +0000
-Message-ID: <515818.c4364793918@nixpkgs.nixlore.dev>
-In-Reply-To: <515818@nixpkgs.nixlore.dev>
-References: <515818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixfmt-rs: init at 0.1.4
+Date: Sat, 02 May 2026 21:50:20 +0000
+Message-ID: <515926.rc3177273768@nixpkgs.nixlore.dev>
+In-Reply-To: <515926.rc3177271161@nixpkgs.nixlore.dev>
+References: <515926@nixpkgs.nixlore.dev> <515926.rc3177271161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515818#issuecomment-4364793918
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515926#discussion_r3177273768
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DanielSidhion wants to merge this PR.
+> diff --git a/pkgs/by-name/ni/nixfmt-rs/package.nix b/pkgs/by-name/ni/nixfmt-rs/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  nativeCheckInputs = [ nixfmt ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A from-scratch Rust reimplementation of nixfmt that produces byte-identical output to the Haskell original";
+> +    homepage = "https://github.com/Mic92/nixfmt-rs";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: DanielSidhion is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: DanielSidhion is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+thank you, fixed.
