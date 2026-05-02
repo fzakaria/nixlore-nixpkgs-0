@@ -1,30 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {ci,workflows}: allow multiple blocking reviews
-Date: Sat, 02 May 2026 20:49:36 +0000
-Message-ID: <515922.rc3177205424@nixpkgs.nixlore.dev>
-In-Reply-To: <515922.rc3177091083@nixpkgs.nixlore.dev>
-References: <515922@nixpkgs.nixlore.dev> <515922.rc3177091083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liferea: 1.16.8 -> 1.16.9
+Date: Sat, 02 May 2026 20:49:55 +0000
+Message-ID: <515964.c4364694315@nixpkgs.nixlore.dev>
+In-Reply-To: <515964@nixpkgs.nixlore.dev>
+References: <515964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515922#discussion_r3177205424
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515964#issuecomment-4364694315
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-> @@ -16,6 +16,14 @@ on:
->          required: true
->          type: string
->      secrets:
-> +      # Can be provided in pull requests because the job it is used in does
-> +      # not evaluate untrusted code.
-> +      NIXPKGS_COMMIT_CHECK_APP_PRIVATE_KEY:
+## `nixpkgs-review` result
 
-SGTM. I think my objection was based on me (wrongly) conflating "pull requests" with "`pull_request` context".
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> > If my understanding is correct, it's therefore misleading to suggest that the secrets themselves can be trusted in a `pull_request` (from a fork).
-> 
-> Not sure what you mean by "the secrets themselves can be trusted" here.
+Command: `nixpkgs-review pr 515964`
+Commit: `c889307bcd2c3757ae1fb7f12b53a161b9b270cf`
 
-I was trying to say that `pull_request` runs don't have access to secrets, so the question of trust is irrelevant there. But _my_ statement is irrelevant if we're not specifically talking about `pull_request` context anyway.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- liferea
