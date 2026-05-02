@@ -1,28 +1,29 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symlinkJoin: support `__structuredAttrs`
-Date: Sat, 02 May 2026 02:27:40 +0000
-Message-ID: <510526.rc3175917406@nixpkgs.nixlore.dev>
-In-Reply-To: <510526.rc3175749496@nixpkgs.nixlore.dev>
-References: <510526@nixpkgs.nixlore.dev> <510526.rc3175749496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandora-launcher: init at 5.2.2
+Date: Sat, 02 May 2026 04:01:23 +0000
+Message-ID: <510425.rc3176061546@nixpkgs.nixlore.dev>
+In-Reply-To: <510425.patch.0d4d32f1481a@nixpkgs.nixlore.dev>
+References: <510425@nixpkgs.nixlore.dev> <510425.patch.0d4d32f1481a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510526#discussion_r3175917406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510425#discussion_r3176061546
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-> @@ -557,7 +557,10 @@ rec {
->          paths = mapPaths (path: "${path}${stripPrefix}") paths;
->          buildCommand = ''
->            mkdir -p $out
-> -          for i in $(cat $pathsPath); do
-> +          [ -n "$__structuredAttrs" ] || {
+> diff --git a/pkgs/by-name/pa/pandora-launcher/package.nix b/pkgs/by-name/pa/pandora-launcher/package.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +      (lib.makeBinPath runtimePrograms)
+> +    ];
+> +
+> +  postBuild = ''
+> +    wrapProgram $out/bin/pandora_launcher $makeWrapperArgs
+> +  '';
+> +
+> +  inherit (pandora-launcher') meta;
 
-Went with
-```sh
-if [ -n "''${pathsPath:-}" ] && [ -f "$pathsPath" ]; then
-  mapfile -d " " -t paths < "$pathsPath"
-fi
-```
+This will accidentally inherit `meta.pos`, meaning NixOS Search will link to the unwrapped package file.
+
+Something like `removeAttrs meta ["pos"]` or `{ inherit (meta) description etc; }` should work better.
