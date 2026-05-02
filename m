@@ -1,25 +1,28 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_movim:_0.32.1_=E2=86=92_0.33.1;_nixos/movim:_ad?= =?utf-8?q?d_public/images?=
-Date: Sat, 02 May 2026 20:43:04 +0000
-Message-ID: <513278.rc3177198387@nixpkgs.nixlore.dev>
-In-Reply-To: <513278.rc3176294183@nixpkgs.nixlore.dev>
-References: <513278@nixpkgs.nixlore.dev> <513278.rc3176294183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.requests-sse: 0.5.3 -> 0.6.0b0
+Date: Sat, 02 May 2026 20:43:38 +0000
+Message-ID: <513360.c4364683832@nixpkgs.nixlore.dev>
+In-Reply-To: <513360@nixpkgs.nixlore.dev>
+References: <513360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513278#discussion_r3177198387
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513360#issuecomment-4364683832
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/movim/package.nix b/pkgs/by-name/mo/movim/package.nix
-> @@ -110,6 +110,10 @@ php.buildComposerProject2 (finalAttrs: {
->      substituteInPlace src/Movim/Image.php \
->        --replace-fail "Imagick::ALPHACHANNEL_REMOVE" "Imagick::ALPHACHANNEL_OFF" \
->        --replace-fail "Imagick::ALPHACHANNEL_ACTIVATE" "Imagick::ALPHACHANNEL_ON"
-> +
-> +    # Remove debug var_dump that was accidentally left in
-> +    substituteInPlace src/Movim/i18n/Locale.php \
-> +      --replace-fail "var_dump(LOCALES_PATH . \$language . '.po');" ""
+@eljamm wants to merge this PR.
 
-I had reported it to the MUC, but the maintainer didn’t give any feedback on it.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
