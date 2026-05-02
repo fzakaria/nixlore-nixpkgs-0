@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itgmaniaPackages.digital-dance: 1.1.3-unstable-2026-04-19 -> 1.1.3-unstable-2026-04-29
-Date: Sat, 02 May 2026 02:00:00 +0000
-Message-ID: <515705.patch.fa52bac5d95e@nixpkgs.nixlore.dev>
-In-Reply-To: <515705@nixpkgs.nixlore.dev>
-References: <515705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: 26.3.1-57396 -> 26.3.2-57398
+Date: Sat, 02 May 2026 02:00:20 +0000
+Message-ID: <515691.c4362608081@nixpkgs.nixlore.dev>
+In-Reply-To: <515691@nixpkgs.nixlore.dev>
+References: <515691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515705/commits/fa52bac5d95eaa20894f907c2c7537f35ad7285a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515691#issuecomment-4362608081
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/it/itgmania/themes/digital-dance.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@codgician wants to merge this PR.
 
-diff --git a/pkgs/by-name/it/itgmania/themes/digital-dance.nix b/pkgs/by-name/it/itgmania/themes/digital-dance.nix
-index 9061c8a7e7e0..f0144e4acd46 100644
---- a/pkgs/by-name/it/itgmania/themes/digital-dance.nix
-+++ b/pkgs/by-name/it/itgmania/themes/digital-dance.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "digital-dance";
--  version = "1.1.3-unstable-2026-04-19";
-+  version = "1.1.3-unstable-2026-04-29";
- 
-   src = fetchFromCodeberg {
-     owner = "JNero";
-     repo = "Digital-Dance-ITGMania";
--    rev = "bfce7a6d719189a3eec1577b54256941e8d602a5";
--    hash = "sha256-yrXdU73Jokm+nMMi8mtxdEL5+xuFj4sHIW+/nulcJJI=";
-+    rev = "a26bc9f19be8b899ed5af35c01cdd21fe48ec94f";
-+    hash = "sha256-4A87hM+yG6mKfYdC2fZ5lhSDVVH4FPtXStkjC95CcLs=";
-   };
- 
-   postInstall = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: codgician is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: codgician is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
