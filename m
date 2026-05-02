@@ -1,38 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] snac2: 2.96 -> 2.97
-Date: Sat, 02 May 2026 12:14:55 +0000
-Message-ID: <515858.patch.5e5c0e7835fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] monkeys-audio: 13.43 -> 13.45
+Date: Sat, 02 May 2026 12:14:56 +0000
+Message-ID: <515858.patch.85b64298ca2d@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/5e5c0e7835fe99441153add9573c1e8ed9fa6d86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/85b64298ca2d6a25d39c1cb018e4e19b5a255e3e
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sn/snac2/package.nix | 4 ++--
+ pkgs/by-name/mo/monkeys-audio/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sn/snac2/package.nix b/pkgs/by-name/sn/snac2/package.nix
-index 96c64c9bd9b1..449b934f3090 100644
---- a/pkgs/by-name/sn/snac2/package.nix
-+++ b/pkgs/by-name/sn/snac2/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/by-name/mo/monkeys-audio/package.nix b/pkgs/by-name/mo/monkeys-audio/package.nix
+index 8702446ceab9..8cb371e0eb34 100644
+--- a/pkgs/by-name/mo/monkeys-audio/package.nix
++++ b/pkgs/by-name/mo/monkeys-audio/package.nix
+@@ -6,12 +6,12 @@
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "snac2";
--  version = "2.96";
-+  version = "2.97";
+-  version = "13.43";
++  version = "13.45";
+   pname = "monkeys-audio";
  
-   src = fetchFromCodeberg {
-     owner = "grunfink";
-     repo = "snac2";
-     tag = finalAttrs.version;
--    hash = "sha256-5yVQhD+uRCnvk9TUvBWvNxjnZ6M4unSOxm2BQ4qpr7E=";
-+    hash = "sha256-2MeVTXD8n2hKnp/WE4PFN/kxkV0zHAZunM25xge3fA8=";
+   src = fetchzip {
+     url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
+-    hash = "sha256-bZbWUPfWVODjuSg0nLp0+Ac7vmW2mfqeslL/AmQ3xzo=";
++    hash = "sha256-NJeXmI2GqEaMXhGm7cIWP5q+2JipgL/NSXZ+7Fh1IOQ=";
+     stripRoot = false;
    };
  
-   buildInputs = [
