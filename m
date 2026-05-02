@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openldap: skip flaky syncreplication tests
-Date: Sat, 02 May 2026 20:41:54 +0000
-Message-ID: <515956.closed.1777754514@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2026 20:41:55 +0000
+Message-ID: <515956.reopened.1777754515@nixpkgs.nixlore.dev>
 In-Reply-To: <515956@nixpkgs.nixlore.dev>
 References: <515956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
