@@ -1,19 +1,15 @@
-From: "ArmelClo" <ArmelClo@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: phosh: move module out of xserver
-Date: Sat, 02 May 2026 17:33:38 +0000
-Message-ID: <499593.c4364359339@nixpkgs.nixlore.dev>
-In-Reply-To: <499593@nixpkgs.nixlore.dev>
-References: <499593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/soft-serve: fix executing hooks
+Date: Sat, 02 May 2026 18:10:58 +0000
+Message-ID: <499923.merged.1777745458@nixpkgs.nixlore.dev>
+In-Reply-To: <499923@nixpkgs.nixlore.dev>
+References: <499923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499593#issuecomment-4364359339
-X-GitHub-Login: ArmelClo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499923
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is totally true. It should be moved out of x11. 
-It is on my list of tasks to do, but I have a hard time finding the time to do it.
-I will try to do that in the next few weeks.
-
-In any case, thanks for reminding me!
+Merged into master as e9d5d591991953c284827ec1d50f70af873d7ad9.
