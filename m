@@ -1,22 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc16, gccgo16, gfortran16, gnat16: init at 16.1.0
-Date: Sat, 02 May 2026 08:08:15 +0000
-Message-ID: <515185.rc3176370503@nixpkgs.nixlore.dev>
-In-Reply-To: <515185.rc3176308272@nixpkgs.nixlore.dev>
-References: <515185@nixpkgs.nixlore.dev> <515185.rc3176308272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitrise: 2.39.2 -> 2.39.4
+Date: Sat, 02 May 2026 08:09:22 +0000
+Message-ID: <515496.r4214727220@nixpkgs.nixlore.dev>
+In-Reply-To: <515496@nixpkgs.nixlore.dev>
+References: <515496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515185#discussion_r3176370503
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515496#pullrequestreview-4214727220
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4004,6 +4034,7 @@ with pkgs;
->    gnat13Packages = recurseIntoAttrs (callPackage ./ada-packages.nix { gnat = buildPackages.gnat13; });
->    gnat14Packages = recurseIntoAttrs (callPackage ./ada-packages.nix { gnat = buildPackages.gnat14; });
->    gnat15Packages = recurseIntoAttrs (callPackage ./ada-packages.nix { gnat = buildPackages.gnat15; });
-> +  gnat16Packages = recurseIntoAttrs (callPackage ./ada-packages.nix { gnat = buildPackages.gnat15; });
+Approved.
 
-Good catch! Applied `gnat16`. Did not touch `gnatprove` versions.
+Reviewed-by: ofalvai <ofalvai@users.noreply.github.com>
