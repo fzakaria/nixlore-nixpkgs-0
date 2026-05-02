@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitrise: 2.39.2 -> 2.39.4
-Date: Sat, 02 May 2026 08:46:18 +0000
-Message-ID: <515496.merged.1777711578@nixpkgs.nixlore.dev>
-In-Reply-To: <515496@nixpkgs.nixlore.dev>
-References: <515496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switchres: fix hash
+Date: Sat, 02 May 2026 08:53:04 +0000
+Message-ID: <515515.r4214766869@nixpkgs.nixlore.dev>
+In-Reply-To: <515515@nixpkgs.nixlore.dev>
+References: <515515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515496
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515515#pullrequestreview-4214766869
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc218303bc16d2c27bea8b62ef83f3083e0c1fe9.
+Approved.
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
