@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.actron-neo-api: 0.5.5 -> 0.5.11
-Date: Sat, 02 May 2026 22:01:02 +0000
-Message-ID: <515738.c4364812173@nixpkgs.nixlore.dev>
-In-Reply-To: <515738@nixpkgs.nixlore.dev>
-References: <515738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotdl: 4.4.3 -> 4.4.4
+Date: Sat, 02 May 2026 22:01:24 +0000
+Message-ID: <515743.c4364812762@nixpkgs.nixlore.dev>
+In-Reply-To: <515743@nixpkgs.nixlore.dev>
+References: <515743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515738#issuecomment-4364812173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515743#issuecomment-4364812762
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 515738`
-Commit: `9fa8e635a793e422ff057f13da04063ce5e7d12b`
+Command: `nixpkgs-review pr 515743`
+Commit: `bb642659a85ef0f3dca21f7fb0788a20e4c0cfb9`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 6 packages built:
 
-- python313Packages.actron-neo-api
-- python313Packages.actron-neo-api.dist
-- python314Packages.actron-neo-api
-- python314Packages.actron-neo-api.dist
-- tests.home-assistant-components.actron_air
+- python313Packages.datastar-py
+- python313Packages.datastar-py.dist
+- python314Packages.datastar-py
+- python314Packages.datastar-py.dist
+- spotdl
+- spotdl.dist
