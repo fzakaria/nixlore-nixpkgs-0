@@ -1,13 +1,13 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/lasuite-docs: admin improvements
-Date: Fri, 01 May 2026 15:21:49 +0000
-Message-ID: <482329.rc3173774624@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2026 08:07:50 +0000
+Message-ID: <482329.rc3176370207@nixpkgs.nixlore.dev>
 In-Reply-To: <482329.rc3173356268@nixpkgs.nixlore.dev>
 References: <482329@nixpkgs.nixlore.dev> <482329.rc3173356268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482329#discussion_r3173774624
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482329#discussion_r3176370207
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,9 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    lib.mapAttrsToList (name: value: "-E \"${name}=${value}\"") pythonEnvironment
 > +  );
 
-I added this, but it makes the command not work, as it adds extra quotes to `DJANGO_LANGUAGES`: `-E "DJANGO_LANGUAGES='en-us,English;fr-fr,Français;el-el,Wrong;nl-nl,Nederlands;es-es,Español;uk-ua,Українська;ru-ru,Русский'"`
-
-This breaks the command due to: `django.core.exceptions.ImproperlyConfigured: The value for PARLER_LANGUAGES['defaults']['code'] ('en-us') does not exist in LANGUAGES`
-
-I checked, and indeed removing those single quotes does indeed fix it.
-Some guidance on what I should use for this would be much appreciated, thanks.
+What about quoting the entire `${name}=${value}` thing? It's a single argument passed on the shell after all?
