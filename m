@@ -1,48 +1,57 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] terracotta: fix build with system libs
-Date: Sat, 02 May 2026 12:14:58 +0000
-Message-ID: <515858.patch.900b6e4ba1a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] hentai-at-home: 1.6.5 -> 1.6.6
+Date: Sat, 02 May 2026 12:14:59 +0000
+Message-ID: <515858.patch.15191bd2085e@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/900b6e4ba1a803ff51dfba06033398f785c02be2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/15191bd2085ec0bdf28731874f48aa9c554a7b25
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+Changelog: https://forums.e-hentai.org/index.php?showtopic=234458
 ---
- pkgs/by-name/te/terracotta/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/he/hentai-at-home/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/te/terracotta/package.nix b/pkgs/by-name/te/terracotta/package.nix
-index ffff761c9723..5742cd787dbc 100644
---- a/pkgs/by-name/te/terracotta/package.nix
-+++ b/pkgs/by-name/te/terracotta/package.nix
-@@ -5,8 +5,10 @@
-   fetchFromGitHub,
-   callPackage,
-   easytier,
-+  pkg-config,
-   replaceVars,
-   imagemagick,
-+  zstd,
+diff --git a/pkgs/by-name/he/hentai-at-home/package.nix b/pkgs/by-name/he/hentai-at-home/package.nix
+index 7dfb5ac2f0db..aa30174377ac 100644
+--- a/pkgs/by-name/he/hentai-at-home/package.nix
++++ b/pkgs/by-name/he/hentai-at-home/package.nix
+@@ -1,7 +1,8 @@
+ {
+   lib,
+   stdenvNoCC,
+-  fetchzip,
++  fetchurl,
++  unzip,
+   jdk_headless,
+   makeWrapper,
+   buildPackages,
+@@ -9,15 +10,18 @@
  }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "hentai-at-home";
+-  version = "1.6.5";
++  version = "1.6.6";
  
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -51,7 +53,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '/Library/LaunchAgents/net.burningtnt.terracotta.daemon.plist' "$daemon_plist"
-   '';
+-  src = fetchzip {
+-    url = "https://repo.e-hentai.org/hath/HentaiAtHome_${finalAttrs.version}_src.zip";
+-    hash = "sha512-oKyvzHZTPwSTcjsNOQ0LIl6rV+b7JDnuWbYKFogWWkyKcR/xDcNPNhUrKv8QLH6a1AQ2T8DYkxcJYnjhgsaovA==";
+-    stripRoot = false;
++  src = fetchurl {
++    url = "https://upld.e-hentai.org/hath/HentaiAtHome_${finalAttrs.version}_src.zip";
++    # sha256 from upstream: https://e-hentai.org/hentaiathome.php
++    hash = "sha256-WyfjAC4d6OHTaKKU0koLac89wcvJchxlySt1DmUoGoc=";
+   };
  
--  nativeBuildInputs = [ imagemagick ];
-+  nativeBuildInputs = [
-+    imagemagick
-+    pkg-config
-+  ];
++  sourceRoot = ".";
 +
-+  buildInputs = [ zstd ];
- 
-   cargoBuildFlags = [
-     "--bin"
+   nativeBuildInputs = [
++    unzip
+     jdk_headless
+     makeWrapper
+   ];
