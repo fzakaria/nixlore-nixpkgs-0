@@ -1,31 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pip-api: disable failing tests
-Date: Sat, 02 May 2026 09:22:31 +0000
-Message-ID: <515798.patch.fe9f23241b90@nixpkgs.nixlore.dev>
-In-Reply-To: <515798@nixpkgs.nixlore.dev>
-References: <515798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] offat: relax openapi-spec-validator
+Date: Sat, 02 May 2026 09:22:33 +0000
+Message-ID: <515796.c4363490987@nixpkgs.nixlore.dev>
+In-Reply-To: <515796@nixpkgs.nixlore.dev>
+References: <515796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515798/commits/fe9f23241b90329602499946b45a5e30c2deb6cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515796#issuecomment-4363490987
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pip-api/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pip-api/default.nix b/pkgs/development/python-modules/pip-api/default.nix
-index f7c1e91808ec..5d4f315f5a1e 100644
---- a/pkgs/development/python-modules/pip-api/default.nix
-+++ b/pkgs/development/python-modules/pip-api/default.nix
-@@ -40,6 +40,8 @@ buildPythonPackage (finalAttrs: {
-     "test_invoke_install"
-     "test_invoke_uninstall"
-     "test_isolation"
-+    # Tests fails on hydra
-+    "test_parse_requirements_editable"
-   ];
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515796`
+Commit: `f5da79e88556a9fef3d5f1a5ead7ac7121fea328`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- offat
+- offat.dist
