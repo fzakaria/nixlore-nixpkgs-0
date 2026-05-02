@@ -1,15 +1,15 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gurk-rs: 0.9.1 -> 0.9.3
-Date: Sat, 02 May 2026 00:11:08 +0000
-Message-ID: <513701.c4362239088@nixpkgs.nixlore.dev>
-In-Reply-To: <513701@nixpkgs.nixlore.dev>
-References: <513701@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.formats.toml: strings are generated in single quotes, which isn't recognized by some programs
+Date: Sat, 02 May 2026 00:11:10 +0000
+Message-ID: <513610.c4362239147@nixpkgs.nixlore.dev>
+In-Reply-To: <513610@nixpkgs.nixlore.dev>
+References: <513610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513701#issuecomment-4362239088
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513610#issuecomment-4362239147
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh right. Always forget about that.
+I propose adding a toggle for the old behaviour with something like `pkgs.formats.toml { legacyImpl = true; }`. Option name may require some <strike>bikeshedding</strike> deliberation.
