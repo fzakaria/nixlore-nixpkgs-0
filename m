@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Sat, 02 May 2026 09:03:54 +0000
-Message-ID: <514587.rc3176425760@nixpkgs.nixlore.dev>
-In-Reply-To: <514587.rc3164150206@nixpkgs.nixlore.dev>
-References: <514587@nixpkgs.nixlore.dev> <514587.rc3164150206@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2026 10:03:19 +0000
+Message-ID: <514587.rc3176480632@nixpkgs.nixlore.dev>
+In-Reply-To: <514587.rc3173552049@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev> <514587.rc3173552049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3176425760
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#discussion_r3176480632
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +# Automation/AI policy
 
-> If we are to copy our free-software policy, and agree that LLMs and their output are at least as problematic as non-free software
-
-«if we agree» evaluates to false over Nixpkgs, regardless of what goes afterwards.
+Is the hedging with "more or less" even needed? CI should be completely reproducible from one run to another. It sounds like a good time to make it explicit. While I'm fine with genAI use overall, this is one of the places I'd be happy to completely ban the idea.
