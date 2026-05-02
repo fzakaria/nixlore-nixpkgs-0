@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svelte-language-server: 0.17.30 -> 0.17.31
-Date: Sat, 02 May 2026 05:49:32 +0000
-Message-ID: <515755.patch.e3d5e71c74c0@nixpkgs.nixlore.dev>
-In-Reply-To: <515755@nixpkgs.nixlore.dev>
-References: <515755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itgmaniaPackages.arrowcloud-theme: 20260328 -> 20260424
+Date: Sat, 02 May 2026 05:50:17 +0000
+Message-ID: <515703.c4363090111@nixpkgs.nixlore.dev>
+In-Reply-To: <515703@nixpkgs.nixlore.dev>
+References: <515703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515755/commits/e3d5e71c74c03564bb1bb1755695df193795ec64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515703#issuecomment-4363090111
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svelte-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sv/svelte-language-server/package.nix b/pkgs/by-name/sv/svelte-language-server/package.nix
-index 5a872714c66a..b7122901b341 100644
---- a/pkgs/by-name/sv/svelte-language-server/package.nix
-+++ b/pkgs/by-name/sv/svelte-language-server/package.nix
-@@ -11,13 +11,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "svelte-language-server";
--  version = "0.17.30";
-+  version = "0.17.31";
- 
-   src = fetchFromGitHub {
-     owner = "sveltejs";
-     repo = "language-tools";
-     tag = "svelte-language-server@${finalAttrs.version}";
--    hash = "sha256-BuDWp+eC6IIKkZCzvGk62E1Kgecns4fciu3BquJ58zo=";
-+    hash = "sha256-qcY8ikS7spfbMk1zJ1pu+yyBsFYIFCWB/YqANyCZrVc=";
-   };
- 
-   pnpmWorkspaces = [ "svelte-language-server..." ];
+@NixOS/nixpkgs-merge-bot merge
