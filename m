@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-mockito: 0.0.6 -> 0.0.6.post1
-Date: Sat, 02 May 2026 21:58:37 +0000
-Message-ID: <515514.c4364808317@nixpkgs.nixlore.dev>
-In-Reply-To: <515514@nixpkgs.nixlore.dev>
-References: <515514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysignalr: 1.3.0 -> 1.3.2
+Date: Sat, 02 May 2026 21:58:46 +0000
+Message-ID: <515516.c4364808507@nixpkgs.nixlore.dev>
+In-Reply-To: <515516@nixpkgs.nixlore.dev>
+References: <515516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515514#issuecomment-4364808317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515516#issuecomment-4364808507
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,35 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 515514`
-Commit: `17dae66db1526ae33ab874b49c9fe0833bbe9dc3`
+Command: `nixpkgs-review pr 515516`
+Commit: `82105cc60a86e3e43d6a2bb39d857fb86cee667a`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 24 packages built:
+  :white_check_mark: 9 packages built:
 
-- python313Packages.pytest-mockito
-- python313Packages.pytest-mockito.dist
-- python313Packages.robotframework-assertion-engine
-- python313Packages.robotframework-assertion-engine.dist
-- python313Packages.robotframework-databaselibrary
-- python313Packages.robotframework-databaselibrary.dist
-- python313Packages.robotframework-pythonlibcore
-- python313Packages.robotframework-pythonlibcore.dist
-- python313Packages.robotframework-selenium2library
-- python313Packages.robotframework-selenium2library.dist
-- python313Packages.robotframework-seleniumlibrary
-- python313Packages.robotframework-seleniumlibrary.dist
-- python314Packages.pytest-mockito
-- python314Packages.pytest-mockito.dist
-- python314Packages.robotframework-assertion-engine
-- python314Packages.robotframework-assertion-engine.dist
-- python314Packages.robotframework-databaselibrary
-- python314Packages.robotframework-databaselibrary.dist
-- python314Packages.robotframework-pythonlibcore
-- python314Packages.robotframework-pythonlibcore.dist
-- python314Packages.robotframework-selenium2library
-- python314Packages.robotframework-selenium2library.dist
-- python314Packages.robotframework-seleniumlibrary
-- python314Packages.robotframework-seleniumlibrary.dist
+- python313Packages.pysignalr
+- python313Packages.pysignalr.dist
+- python313Packages.pysmarlaapi
+- python313Packages.pysmarlaapi.dist
+- python314Packages.pysignalr
+- python314Packages.pysignalr.dist
+- python314Packages.pysmarlaapi
+- python314Packages.pysmarlaapi.dist
+- tests.home-assistant-components.smarla
