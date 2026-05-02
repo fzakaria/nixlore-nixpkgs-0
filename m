@@ -1,15 +1,17 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] slskd: nodejs_20 EOL -> nodejs_24
-Date: Sat, 02 May 2026 14:55:20 +0000
-Message-ID: <515712.c4364074934@nixpkgs.nixlore.dev>
-In-Reply-To: <515712@nixpkgs.nixlore.dev>
-References: <515712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.14.10 -> 1.14.11
+Date: Sat, 02 May 2026 14:56:00 +0000
+Message-ID: <515880.rc3176790983@nixpkgs.nixlore.dev>
+In-Reply-To: <515880.rc3176783868@nixpkgs.nixlore.dev>
+References: <515880@nixpkgs.nixlore.dev> <515880.rc3176783868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515712#issuecomment-4364074934
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515880#discussion_r3176790983
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+
+Oops.
