@@ -1,22 +1,29 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] incus: 6.23.0 -> 7.0.0; incus-lts: 6.0.6-unstable-2026-03-27 -> 7.0.0
-Date: Sat, 02 May 2026 13:45:02 +0000
-Message-ID: <515853.rc3176703388@nixpkgs.nixlore.dev>
-In-Reply-To: <515853.rc3176649097@nixpkgs.nixlore.dev>
-References: <515853@nixpkgs.nixlore.dev> <515853.rc3176649097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghciwatch: 1.3.2 -> 1.3.5
+Date: Sat, 02 May 2026 13:46:07 +0000
+Message-ID: <515857.c4363928424@nixpkgs.nixlore.dev>
+In-Reply-To: <515857@nixpkgs.nixlore.dev>
+References: <515857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515853#discussion_r3176703388
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515857#issuecomment-4363928424
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-> @@ -77,6 +77,10 @@ let
->      ++ lib.optionals (lib.versionAtLeast cfg.package.version "6.11.0") [
->        lego
->      ]
-> +    ++ lib.optionals (lib.versionOlder cfg.package.version "7.0.0") [
+@MangoIV wants to merge this PR.
 
-I've added a commit which drops v6 compatibility. Probably should be squashed together if we actually go this route.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: MangoIV is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MangoIV is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
