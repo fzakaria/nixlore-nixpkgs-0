@@ -1,181 +1,121 @@
 From: "FlameFlag" <git@ps1.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] discord: update distro source generation
-Date: Sat, 02 May 2026 13:56:37 +0000
-Message-ID: <515876.patch.0f6c97b536c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] discord-canary: 0.0.1088 -> 0.0.1102
+Date: Sat, 02 May 2026 13:56:38 +0000
+Message-ID: <515876.patch.fda82730c08c@nixpkgs.nixlore.dev>
 In-Reply-To: <515876@nixpkgs.nixlore.dev>
 References: <515876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515876/commits/0f6c97b536c10d40518fb2dbc28e5b747f137374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515876/commits/fda82730c08c4dc68f53917f8530a635aae60279
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/discord/update.py      | 91 ++++---------------
- 1 file changed, 16 insertions(+), 75 deletions(-)
+ .../instant-messengers/discord/sources.json   | 92 ++++++++++++++++++-
+ 1 file changed, 88 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/update.py b/pkgs/applications/networking/instant-messengers/discord/update.py
-index 49f90ca9e1c5..71dd5b665907 100755
---- a/pkgs/applications/networking/instant-messengers/discord/update.py
-+++ b/pkgs/applications/networking/instant-messengers/discord/update.py
-@@ -4,28 +4,16 @@
- from dataclasses import asdict, dataclass, field
- from enum import StrEnum
- from typing import List
--from subprocess import PIPE, Popen
-+import base64
- import json
- import urllib.request
--import re
- import os.path
- 
--SRC_NAME = "source"
--
--VERSION_REGEX = re.compile(r"\/([\d.]+)\/")
--
- 
- class Platform(StrEnum):
-     LINUX = "linux"
-     MACOS = "osx"
- 
--    def format_type(self):
--        if self.value == Platform.LINUX.value:
--            return "tar.gz"
--        elif self.value == Platform.MACOS.value:
--            return "dmg"
--        raise RuntimeError("Invalid platform")
--
- 
- class Branch(StrEnum):
-     STABLE = "stable"
-@@ -35,8 +23,6 @@ class Branch(StrEnum):
- 
- 
- class Kind(StrEnum):
--    # Single tarball or dmg fetched via discord.com/api/download redirect
--    LEGACY = "legacy"
-     # Brotli-compressed host + module distros from the distributions API
-     DISTRO = "distro"
- 
-@@ -57,50 +43,10 @@ def serialize_variant(variant: Variant) -> str:
-     return f"{variant.platform}-{variant.branch}"
- 
- 
--def url_for_variant(variant: Variant) -> str:
--    return f"https://discord.com/api/download/{variant.branch.value}?platform={variant.platform.value}&format={variant.platform.format_type()}"
--
--
- def distro_manifest_url_for_variant(variant: Variant) -> str:
-     return f"https://updates.discord.com/distributions/app/manifests/latest?channel={variant.branch.value}&platform={variant.platform.value}&arch=x64"
- 
- 
--def fetch_redirect_url(url: str) -> str:
--    headers = {"user-agent": "Nixpkgs-Discord-Update-Script/0.0.0"}
--    # note that urllib follows redirects by default. So we can extract the final url from the response object
--    req = urllib.request.Request(url, headers=headers)
--    with urllib.request.urlopen(req) as response:
--        return response.url
--
--
--def version_from_url(url: str) -> str:
--    matches = VERSION_REGEX.search(url)
--    assert matches, f"Url {url} must contain version number"
--    version = matches.group(1)
--    assert version
--    return version
--
--
--def prefetch(url: str) -> str:
--    with Popen(["nix-prefetch-url", "--name", "source", url], stdout=PIPE) as p:
--        assert p.stdout
--        b32_hash = p.stdout.read().decode("utf-8").strip()
--    with Popen(
--        ["nix-hash", "--to-sri", "--type", "sha256", b32_hash], stdout=PIPE
--    ) as p:
--        assert p.stdout
--        sri_hash = p.stdout.read().decode("utf-8").strip()
--    return sri_hash
--
--
--@dataclass
--class LegacySource:
--    version: str
--    url: str
--    hash: str
--    kind: Kind = Kind.LEGACY
--
--
- @dataclass
- class DistroRef:
-     url: str
-@@ -133,6 +79,10 @@ def version_triple_to_str(triple: list) -> str:
-     return ".".join(str(x) for x in triple)
- 
- 
-+def sri_from_sha256_hex(hex_hash: str) -> str:
-+    return "sha256-" + base64.b64encode(bytes.fromhex(hex_hash)).decode("utf-8")
-+
-+
- def fetch_distro_source(variant: Variant) -> DistroSource:
-     manifest = fetch_distro_manifest(variant)
- 
-@@ -141,46 +91,37 @@ def fetch_distro_source(variant: Variant) -> DistroSource:
-         name: DistroModule(
-             version=mod["full"]["module_version"],
-             url=mod["full"]["url"],
--            hash=prefetch(mod["full"]["url"]),
-+            hash=sri_from_sha256_hex(mod["full"]["package_sha256"]),
-         )
-         for name, mod in manifest["modules"].items()
-     }
- 
-     return DistroSource(
-         version=version_triple_to_str(manifest["full"]["host_version"]),
--        distro=DistroRef(url=distro_url, hash=prefetch(distro_url)),
-+        distro=DistroRef(
-+            url=distro_url,
-+            hash=sri_from_sha256_hex(manifest["full"]["package_sha256"]),
-+        ),
-         modules=modules,
-     )
- 
- 
--def fetch_legacy_source(variant: Variant) -> LegacySource:
--    url = fetch_redirect_url(url_for_variant(variant))
--    return LegacySource(
--        version=version_from_url(url),
--        url=url,
--        hash=prefetch(url),
--    )
--
--
- def main():
-     variants: List[Variant] = [
--        Variant(Platform.LINUX, Branch.STABLE, Kind.LEGACY),
-+        Variant(Platform.LINUX, Branch.STABLE, Kind.DISTRO),
-         Variant(Platform.LINUX, Branch.PTB, Kind.DISTRO),
-         Variant(Platform.LINUX, Branch.CANARY, Kind.DISTRO),
-         Variant(Platform.LINUX, Branch.DEVELOPMENT, Kind.DISTRO),
--        Variant(Platform.MACOS, Branch.STABLE, Kind.LEGACY),
--        Variant(Platform.MACOS, Branch.PTB, Kind.LEGACY),
--        Variant(Platform.MACOS, Branch.CANARY, Kind.LEGACY),
--        Variant(Platform.MACOS, Branch.DEVELOPMENT, Kind.LEGACY),
-+        Variant(Platform.MACOS, Branch.STABLE, Kind.DISTRO),
-+        Variant(Platform.MACOS, Branch.PTB, Kind.DISTRO),
-+        Variant(Platform.MACOS, Branch.CANARY, Kind.DISTRO),
-+        Variant(Platform.MACOS, Branch.DEVELOPMENT, Kind.DISTRO),
-     ]
- 
-     sources = {}
- 
-     for v in variants:
--        source = (
--            fetch_distro_source(v) if v.kind == Kind.DISTRO else fetch_legacy_source(v)
--        )
--        sources[serialize_variant(v)] = asdict(source)
-+        sources[serialize_variant(v)] = asdict(fetch_distro_source(v))
- 
-     with open(os.path.join(os.path.dirname(__file__), "sources.json"), "w") as f:
-         json.dump(sources, f, indent=2, sort_keys=True)
+diff --git a/pkgs/applications/networking/instant-messengers/discord/sources.json b/pkgs/applications/networking/instant-messengers/discord/sources.json
+index 5e75bae0683a..2f9f8f7fc456 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/sources.json
++++ b/pkgs/applications/networking/instant-messengers/discord/sources.json
+@@ -216,10 +216,94 @@
+     "version": "0.0.135"
+   },
+   "osx-canary": {
+-    "hash": "sha256-tR52aLUTW5iLzOQnXVS6muqsu44rXplHeXNKsR3u4Sw=",
+-    "kind": "legacy",
+-    "url": "https://canary.dl2.discordapp.net/apps/osx/0.0.1088/DiscordCanary.dmg",
+-    "version": "0.0.1088"
++    "distro": {
++      "hash": "sha256-wQlaOR2PYbfKl4b6kVeM1Uy8dkgXMYUUcl20lAD0xSQ=",
++      "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/full.distro"
++    },
++    "kind": "distro",
++    "modules": {
++      "discord_cloudsync": {
++        "hash": "sha256-CrGlifM5ueOBujGd/QOJnvDYMwJaldMqS5BVxLYuyyM=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_cloudsync/1/full.distro",
++        "version": 1
++      },
++      "discord_desktop_core": {
++        "hash": "sha256-6d3A2/BZxN6Zj0G1g+IP0gtqRlxUhs9LZ9lvZIY2a9A=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_desktop_core/1/full.distro",
++        "version": 1
++      },
++      "discord_dispatch": {
++        "hash": "sha256-heZgQ4S8Adc4avG2mynZOGe6yf5TELJyZB6WK8Y/ZmY=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_dispatch/1/full.distro",
++        "version": 1
++      },
++      "discord_erlpack": {
++        "hash": "sha256-As8c8MJ7/cGpUD+vTwTSXhFLlmMLdfpj9HkPxj8vDRk=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_erlpack/1/full.distro",
++        "version": 1
++      },
++      "discord_game_utils": {
++        "hash": "sha256-wa7oeH1lh/wC9N8LUYFhns5J4wEzG60LH+cbJnvRhD0=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_game_utils/1/full.distro",
++        "version": 1
++      },
++      "discord_intents": {
++        "hash": "sha256-2aiIIKV2x60aBDbtnjPzWHINtOCiLvpGSPakSv1ljCU=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_intents/1/full.distro",
++        "version": 1
++      },
++      "discord_krisp": {
++        "hash": "sha256-wfB8/FEDm9NLEZsPmOckGY7KW6pv2GECIvyCHumJF9w=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_krisp/2/full.distro",
++        "version": 2
++      },
++      "discord_ml": {
++        "hash": "sha256-Ha32zoNYXG/j8tvW1EKWXi0aNXKNsDgu8QVdyCSgrXk=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_ml/1/full.distro",
++        "version": 1
++      },
++      "discord_modules": {
++        "hash": "sha256-p8TsMEBjLr32FhoySty10Y8gk+23buKbf2rW/CUZa0o=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_modules/1/full.distro",
++        "version": 1
++      },
++      "discord_notifications": {
++        "hash": "sha256-c0UNFWEKjwP8SJsARnXMuwZgCRAVUcxtOZSPz3KbAqY=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_notifications/1/full.distro",
++        "version": 1
++      },
++      "discord_rpc": {
++        "hash": "sha256-pLbJODfGx51Ysp58S7aIdZhIvi6an0+BPqHkuYXOvDM=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_rpc/1/full.distro",
++        "version": 1
++      },
++      "discord_spellcheck": {
++        "hash": "sha256-TiXMgJ2tLVKEKQFtJ2DG4/pvDDWfGJZo0wiZ8hP37yc=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_spellcheck/1/full.distro",
++        "version": 1
++      },
++      "discord_utils": {
++        "hash": "sha256-vkPu6xaH6uZXummgs1zl9k8S5roMJi4BfXI/GxzaJJw=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_utils/1/full.distro",
++        "version": 1
++      },
++      "discord_voice": {
++        "hash": "sha256-+8itKyOGtocpt3pUE/qwsemZmUpqZ4jrkjrDzAygi5Q=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_voice/4/full.distro",
++        "version": 4
++      },
++      "discord_webauthn": {
++        "hash": "sha256-bKVnWFyBTwTAbYZNb2OvOXEZZsqrjM2pAC/9LflNW7M=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_webauthn/1/full.distro",
++        "version": 1
++      },
++      "discord_zstd": {
++        "hash": "sha256-VDckm6+FUaa5OidWc9L0jfP93p/siSOtoFbTnB9sRh0=",
++        "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1102/discord_zstd/1/full.distro",
++        "version": 1
++      }
++    },
++    "version": "0.0.1102"
+   },
+   "osx-development": {
+     "hash": "sha256-gyZ2H9dsGYRlkPtRSE7hwRfFl6sr4pK2kB6Jq/51dhE=",
