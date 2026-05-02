@@ -1,41 +1,23 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exiftool: 13.52 -> 13.58
-Date: Sat, 02 May 2026 15:19:55 +0000
-Message-ID: <515897.patch.d6bd52239b60@nixpkgs.nixlore.dev>
-In-Reply-To: <515897@nixpkgs.nixlore.dev>
-References: <515897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clock-rs: 0.1.216 -> 0.2.0
+Date: Sat, 02 May 2026 15:23:07 +0000
+Message-ID: <515890.rc3176823993@nixpkgs.nixlore.dev>
+In-Reply-To: <515890.rc3176817217@nixpkgs.nixlore.dev>
+References: <515890@nixpkgs.nixlore.dev> <515890.rc3176817217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515897/commits/d6bd52239b607904feb26ffa35abaa8529fe042b
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515890#discussion_r3176823993
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://exiftool.org/history.html
+> diff --git a/pkgs/by-name/cl/clock-rs/package.nix b/pkgs/by-name/cl/clock-rs/package.nix
+> @@ -6,16 +6,16 @@
+>  
+>  rustPlatform.buildRustPackage (finalAttrs: {
+>    pname = "clock-rs";
+> -  version = "0.1.216";
+> +  version = "0.2.0";
 
-diff: https://github.com/exiftool/exiftool/compare/13.52...13.58
----
- pkgs/development/perl-modules/ImageExifTool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/perl-modules/ImageExifTool/default.nix b/pkgs/development/perl-modules/ImageExifTool/default.nix
-index 938de51ee095..faf5b87a8a6e 100644
---- a/pkgs/development/perl-modules/ImageExifTool/default.nix
-+++ b/pkgs/development/perl-modules/ImageExifTool/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPerlPackage rec {
-   pname = "Image-ExifTool";
--  version = "13.52";
-+  version = "13.58";
- 
-   src = fetchFromGitHub {
-     owner = "exiftool";
-     repo = "exiftool";
-     tag = version;
--    hash = "sha256-vsIktUk93fA8lqmphl2xk0Hqgh7VJ08LCP98NnD2o/Q=";
-+    hash = "sha256-Mzn1m26uBlulwlfkW+CSRBR8CVqy5oL8cv+85NGgwRc=";
-   };
- 
-   postPatch = ''
+isn't `strictDeps` enabled by default with `buildRustPackage`? https://github.com/NixOS/nixpkgs/blob/b7be6a78aea27ec6ad819d9ce6996fcaea56705b/pkgs/build-support/rust/build-rust-package/default.nix#L175
