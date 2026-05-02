@@ -1,51 +1,134 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python3Packages.elastic-transport: migrate to finalAttrs
-Date: Sat, 02 May 2026 16:41:47 +0000
-Message-ID: <515908.patch.cac806005f98@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python3Packages.elastic-transport: 8.17.1 -> 9.2.1
+Date: Sat, 02 May 2026 16:41:48 +0000
+Message-ID: <515908.patch.390716ac3167@nixpkgs.nixlore.dev>
 In-Reply-To: <515908@nixpkgs.nixlore.dev>
 References: <515908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515908/commits/cac806005f985e4bc5fa2d5ab6f4809b1bc8f35a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515908/commits/390716ac3167d55838988ebc3ac3405bdf98ca48
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/elastic/elastic-transport-python/releases/tag/v9.2.1
 ---
- .../python-modules/elastic-transport/default.nix          | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../elastic-transport/default.nix             | 14 ++---
+ .../python-modules/elasticsearch9/default.nix | 55 +++++++++++++++++++
+ 2 files changed, 59 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/development/python-modules/elasticsearch9/default.nix
 
 diff --git a/pkgs/development/python-modules/elastic-transport/default.nix b/pkgs/development/python-modules/elastic-transport/default.nix
-index d31de188f348..21cc897c0aba 100644
+index 21cc897c0aba..2590c726fd75 100644
 --- a/pkgs/development/python-modules/elastic-transport/default.nix
 +++ b/pkgs/development/python-modules/elastic-transport/default.nix
-@@ -20,7 +20,7 @@
+@@ -4,7 +4,6 @@
+   buildPythonPackage,
+   certifi,
+   fetchFromGitHub,
+-  fetchpatch,
+   mock,
+   opentelemetry-api,
+   opentelemetry-sdk,
+@@ -16,35 +15,30 @@
+   requests,
+   respx,
+   setuptools,
++  sniffio,
+   trustme,
    urllib3,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
    pname = "elastic-transport";
-   version = "8.17.1";
+-  version = "8.17.1";
++  version = "9.2.1";
    pyproject = true;
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "elastic";
      repo = "elastic-transport-python";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-LWSvE88wEwMxRi6IZsMkIRP8UTRfImC9QZnuka1oiso=";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LWSvE88wEwMxRi6IZsMkIRP8UTRfImC9QZnuka1oiso=";
++    hash = "sha256-bbqLpVRgWAaK27Uy0ch1f1Y2T0C+zFjqyH7TsuIdQUs=";
    };
  
-@@ -90,8 +90,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Transport classes and utilities shared among Python Elastic client libraries";
-     homepage = "https://github.com/elastic/elastic-transport-python";
--    changelog = "https://github.com/elastic/elastic-transport-python/releases/tag/${src.tag}";
-+    changelog = "https://github.com/elastic/elastic-transport-python/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
+-  # FIXME: backport fix for pytest-asyncio 1.2.0, as updating this entire ecosystem is painful
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/elastic/elastic-transport-python/commit/d749d0be54821e81979888ff34b1451354548863.patch";
+-      hash = "sha256-FrabqeLn3Sr1sg/lWWYsMPd0CZS/6BZYLnaK66T93BQ=";
+-    })
+-  ];
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+     urllib3
+     certifi
++    sniffio
+   ];
+ 
+   nativeCheckInputs = [
+diff --git a/pkgs/development/python-modules/elasticsearch9/default.nix b/pkgs/development/python-modules/elasticsearch9/default.nix
+new file mode 100644
+index 000000000000..37b73c929cf8
+--- /dev/null
++++ b/pkgs/development/python-modules/elasticsearch9/default.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  aiohttp,
++  anyio
++  buildPythonPackage,
++  elastic-transport,
++  fetchPypi,
++  hatchling,
++  orjson,
++  python-dateutil,
++  requests,
++  sniffio,
++  typing-extensions,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "elasticsearch9";
++  version = "9.3.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-WPj2PfqPLHXm2HVM6avl0noLL+35OHNW0z9zaKMvAXo=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    anyio
++    elastic-transport
++    python-dateutil
++    sniffio
++    typing-extensions
++  ];
++
++  optional-dependencies = {
++    async = [ aiohttp ];
++    requests = [ requests ];
++    orjson = [ orjson ];
++  };
++
++  # Check is disabled because running them destroy the content of the local cluster!
++  # https://github.com/elasticsearch/elasticsearch-py/tree/main/test_elasticsearch
++  doCheck = false;
++
++  pythonImportsCheck = [ "elasticsearch9" ];
++
++  meta = {
++    description = "Official low-level client for Elasticsearch";
++    homepage = "https://github.com/elasticsearch/elasticsearch-py";
++    changelog = "https://github.com/elastic/elasticsearch-py/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++  };
 +})
