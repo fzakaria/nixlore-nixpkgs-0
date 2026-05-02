@@ -1,15 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kyverno: 1.17.2 -> 1.18.0
-Date: Sat, 02 May 2026 21:14:32 +0000
-Message-ID: <515942.merged.1777756472@nixpkgs.nixlore.dev>
-In-Reply-To: <515942@nixpkgs.nixlore.dev>
-References: <515942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-datemath: disable failing test
+Date: Sat, 02 May 2026 21:21:50 +0000
+Message-ID: <515951.c4364748054@nixpkgs.nixlore.dev>
+In-Reply-To: <515951@nixpkgs.nixlore.dev>
+References: <515951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515942
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515951#issuecomment-4364748054
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6cbdcf76656a1f1cd293a0b23602773cd91a078.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515951`
+Commit: `9c19757fc28e3104ab609939c59294bfd65218d7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.python-datemath
+- python313Packages.python-datemath.dist
+- python314Packages.python-datemath
+- python314Packages.python-datemath.dist
