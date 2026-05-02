@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stealthybox" <stealthybox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-dock: 8.3.2 -> 8.3.3
-Date: Sat, 02 May 2026 03:48:05 +0000
-Message-ID: <515725.patch.baf771f9e9d8@nixpkgs.nixlore.dev>
-In-Reply-To: <515725@nixpkgs.nixlore.dev>
-References: <515725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluxcd: rewrite update script to use nix-update
+Date: Sat, 02 May 2026 03:58:08 +0000
+Message-ID: <515726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515725/commits/baf771f9e9d8ba1adb984f4d005ebe6b1406ef97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515726
+X-GitHub-Login: stealthybox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/pantheon/apps/elementary-dock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This reimplements the fluxcd update script using nix-update.
+The manifests hash logic is computed using the version info from the package.nix, similar to the fetchZip.
+nix-update updates the file if possible.
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
-index 8271addfc595..3d2f6065b81d 100644
---- a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
-@@ -18,7 +18,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "elementary-dock";
--  version = "8.3.2";
-+  version = "8.3.3";
- 
-   outputs = [
-     "out"
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "elementary";
-     repo = "dock";
-     rev = finalAttrs.version;
--    hash = "sha256-knnr9uKBf27tovucAgAX5N//3t70KtO++Ei/1l74ZFg=";
-+    hash = "sha256-13wXBqN4vovmiXXQyciy4yxIrByuLBvm+ypg2MLVMB4=";
-   };
- 
-   depsBuildBuild = [ pkg-config ];
+The previous script's grep-based vendor hash extraction (`grep "got:" | cut -d: -f2`)
+can fail (maybe the Nix error output format is not always reliable?)
+
+Logs from r-ryantm, show this has prevented some automated PRs:
+- [2026-03-01.log](https://r.ryantm.com/log/fluxcd/2026-03-01.log) — `Update failed. VENDOR_HASH is empty.`
+- [Full log index](https://r.ryantm.com/log/fluxcd/)
+- Last successful r-ryantm PR: [#450624](https://github.com/NixOS/nixpkgs/pull/450624) (Oct 2025)
+
+some comparable update scripts are: adguardhome, helix, perses, and viddy
+
+one improvement is that the old script used to log the GITHUB_TOKEN.
+now the script doesn't touch it directly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515726
+base-commit: a985801a300eb32354628a5b8018dbd8cfb3fd7a
