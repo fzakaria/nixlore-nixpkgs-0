@@ -1,13 +1,13 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Nixos test driver: Use ty and ruff instead of mypy and pyflakes on test scripts
-Date: Sat, 02 May 2026 11:33:36 +0000
-Message-ID: <509615.rc3176563728@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2026 11:47:42 +0000
+Message-ID: <509615.rc3176577311@nixpkgs.nixlore.dev>
 In-Reply-To: <509615.rc3173449354@nixpkgs.nixlore.dev>
 References: <509615@nixpkgs.nixlore.dev> <509615.rc3173449354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#discussion_r3176563728
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#discussion_r3176577311
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      if len(vms) != len(machines):
 > +          raise Exception("One or more machines were not of type VM")
 
-hmm... good point. that will be it. i feel like removing this might be actually useful. what do you think?
+For this PR I have a strong preference towards just renaming the variable and explaining the context in the commit message (or link this thread, fine either way).
+
+I don't know of any usage, but I haven't looked at all, so splitting this change of is what I'd prefer. Also, similarily to https://github.com/NixOS/nixpkgs/pull/511859 this could probably be done with a deprecation phase first, no?
