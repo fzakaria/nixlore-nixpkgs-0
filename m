@@ -1,50 +1,69 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixfmt-rs: init at 0.1.4
-Date: Sat, 02 May 2026 18:09:50 +0000
-Message-ID: <515926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixfmt-rs: init at 0.1.4
+Date: Sat, 02 May 2026 18:09:51 +0000
+Message-ID: <515926.patch.8a0f62decb3f@nixpkgs.nixlore.dev>
+In-Reply-To: <515926@nixpkgs.nixlore.dev>
+References: <515926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515926/commits/8a0f62decb3f5af67140cf0d4c3baaa89e65aa48
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Context: https://discourse.nixos.org/t/nixfmt-rs-towards-nicer-parser-error-messages/77377
-
-@mic92: Let me know if this is OK to add you as maintainer
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515926
-base-commit: 7a3e3829e3a2667f0f99ca5336a729aebe53236e
+ pkgs/by-name/ni/nixfmt-rs/package.nix | 44 +++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nixfmt-rs/package.nix
+
+diff --git a/pkgs/by-name/ni/nixfmt-rs/package.nix b/pkgs/by-name/ni/nixfmt-rs/package.nix
+new file mode 100644
+index 000000000000..3e94cda929db
+--- /dev/null
++++ b/pkgs/by-name/ni/nixfmt-rs/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++  nixfmt,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nixfmt-rs";
++  version = "0.1.4";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "Mic92";
++    repo = "nixfmt-rs";
++    tag = finalAttrs.version;
++    hash = "sha256-lfT+cFys0iJGkOgLO8LR7lnKMG7ZKJTVvOCm6dSBf8w=";
++  };
++
++  cargoHash = "sha256-TmZi99xxTlSTpqr6k29CsnTK8qfj5gjs1AGkx1hcXCg=";
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  nativeCheckInputs = [ nixfmt ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    changelog = "https://github.com/Mic92/nixfmt-rs/releases/tag/${finalAttrs.version}";
++    description = "Rust reimplementation of nixfmt that produces byte-identical output to the Haskell original";
++    homepage = "https://github.com/Mic92/nixfmt-rs";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [
++      drupol
++      mic92
++    ];
++    mainProgram = "nixfmt";
++  };
++})
