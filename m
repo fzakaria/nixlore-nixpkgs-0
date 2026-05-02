@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.velbus-aio: 2026.4.0 -> 2026.4.1
-Date: Sat, 02 May 2026 10:16:35 +0000
-Message-ID: <515807.c4363573238@nixpkgs.nixlore.dev>
-In-Reply-To: <515807@nixpkgs.nixlore.dev>
-References: <515807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xiaomi-ble: 1.10.1 -> 1.11.0
+Date: Sat, 02 May 2026 10:16:40 +0000
+Message-ID: <515809.c4363573381@nixpkgs.nixlore.dev>
+In-Reply-To: <515809@nixpkgs.nixlore.dev>
+References: <515809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515807#issuecomment-4363573238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515809#issuecomment-4363573381
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 515807`
-Commit: `13049b146329be2d4709983b2fb3d3ded52cb7b2`
+Command: `nixpkgs-review pr 515809`
+Commit: `7593b2a16782f2883c74b807a3b4a32820e6a193`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 5 packages built:
 
-- python313Packages.velbus-aio
-- python313Packages.velbus-aio.dist
-- python314Packages.velbus-aio
-- python314Packages.velbus-aio.dist
-- tests.home-assistant-components.velbus
+- python313Packages.xiaomi-ble
+- python313Packages.xiaomi-ble.dist
+- python314Packages.xiaomi-ble
+- python314Packages.xiaomi-ble.dist
+- tests.home-assistant-components.xiaomi_ble
