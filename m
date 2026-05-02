@@ -1,69 +1,39 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] terminal-typeracer: 2.1.5 -> 2.2.0
-Date: Sat, 02 May 2026 12:15:03 +0000
-Message-ID: <515858.patch.7e01f9729f20@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.fickling: 0.1.12 -> 0.1.13
+Date: Sat, 02 May 2026 12:15:04 +0000
+Message-ID: <515858.patch.21a8f9e56ecc@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/7e01f9729f206373694bc0eeb690bb4f44ffae8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/21a8f9e56ecce73f5afde27ecd6e144b3246822c
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ttyperacer/terminal-typeracer/-/releases/v2.1.6
-https://gitlab.com/ttyperacer/terminal-typeracer/-/releases/v2.2.0
 ---
- pkgs/by-name/te/terminal-typeracer/package.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/fickling/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/te/terminal-typeracer/package.nix b/pkgs/by-name/te/terminal-typeracer/package.nix
-index cb2ffe9ad4f8..63e60933588e 100644
---- a/pkgs/by-name/te/terminal-typeracer/package.nix
-+++ b/pkgs/by-name/te/terminal-typeracer/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitLab,
-   rustPlatform,
-   pkg-config,
-+  libgit2,
-   openssl,
-   sqlite,
-   libiconv,
-@@ -12,20 +13,21 @@
+diff --git a/pkgs/development/python-modules/fickling/default.nix b/pkgs/development/python-modules/fickling/default.nix
+index 9a6ff3459971..a99c372deede 100644
+--- a/pkgs/development/python-modules/fickling/default.nix
++++ b/pkgs/development/python-modules/fickling/default.nix
+@@ -14,14 +14,14 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "terminal-typeracer";
--  version = "2.1.5";
-+  version = "2.2.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "fickling";
+-  version = "0.1.12";
++  version = "0.1.13";
+   pyproject = true;
  
-   src = fetchFromGitLab {
-     owner = "ttyperacer";
-     repo = "terminal-typeracer";
+   src = fetchFromGitHub {
+     owner = "trailofbits";
+     repo = "fickling";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-7LKpOO+PVGGtFJh1dZW/n/zovTxxZbb2VQwzgmjZhIY=";
-+    hash = "sha256-xBuHYxpMh/gfdbzCK6lWr6n2rY6WcF3v1/Kx6AtzvKk=";
+-    hash = "sha256-7wbQdInnKFnI76UNmF1/qwFO+2pFt9BXGPnrzHK8rYI=";
++    hash = "sha256-KpX/QIWg8/MBYMWlEtu67kl5TUzi+JwAHcJ8OkB1w+g=";
    };
  
--  cargoHash = "sha256-PECQ6KoHLPgUosC7gxniIoLHA5tWb0JfAUm93XFCcpk=";
-+  cargoHash = "sha256-/g7xRWN+yiN9k3+nfxvQ3Ku4Yr7orHwa5jcXY3S+HSg=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
-+    libgit2
-     openssl
-     sqlite
-   ]
-@@ -33,11 +35,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libiconv
-   ];
- 
--  env = {
--    OPENSSL_NO_VENDOR = 1;
--    LIBGIT2_NO_VENDOR = 0;
--  };
--
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+   build-system = [
