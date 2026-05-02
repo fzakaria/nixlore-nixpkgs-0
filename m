@@ -1,49 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python3Packages.elasticsearch: migrate to finalAttrs
-Date: Sat, 02 May 2026 16:41:53 +0000
-Message-ID: <515908.patch.d818094f09e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] python3Packages.elasticsearch: 8.18.1 -> 9.3.0
+Date: Sat, 02 May 2026 16:41:54 +0000
+Message-ID: <515908.patch.168eaf1be561@nixpkgs.nixlore.dev>
 In-Reply-To: <515908@nixpkgs.nixlore.dev>
 References: <515908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515908/commits/d818094f09e32cbd57389305f0c5fee7e7076ea5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515908/commits/168eaf1be5612c6ced94b79c57517b642ab0c1cd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/elastic/elasticsearch-py/releases/tag/v9.3.0
 ---
- .../development/python-modules/elasticsearch/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/elasticsearch/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/elasticsearch/default.nix b/pkgs/development/python-modules/elasticsearch/default.nix
-index 6bb640315f3b..e5193c7495e4 100644
+index e5193c7495e4..4d0593557d5b 100644
 --- a/pkgs/development/python-modules/elasticsearch/default.nix
 +++ b/pkgs/development/python-modules/elasticsearch/default.nix
-@@ -12,13 +12,13 @@
-   typing-extensions,
- }:
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   aiohttp,
++  anyio,
+   buildPythonPackage,
+   elastic-transport,
+   fetchPypi,
+@@ -14,17 +15,18 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
    pname = "elasticsearch";
-   version = "8.18.1";
+-  version = "8.18.1";
++  version = "9.3.0";
    pyproject = true;
  
    src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-mYA18XqMH7p64msYPcp5fc+V24baan7LpW0xr8QPB8c=";
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-mYA18XqMH7p64msYPcp5fc+V24baan7LpW0xr8QPB8c=";
++    hash = "sha256-924UnAoi1cy7pYvcMMn1HPiUIxs1nvT9foObVYtZ+FY=";
    };
  
-@@ -46,7 +46,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Official low-level client for Elasticsearch";
-     homepage = "https://github.com/elasticsearch/elasticsearch-py";
--    changelog = "https://github.com/elastic/elasticsearch-py/releases/tag/v${version}";
-+    changelog = "https://github.com/elastic/elasticsearch-py/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   build-system = [ hatchling ];
+ 
+   dependencies = [
++    anyio
+     elastic-transport
+     python-dateutil
+     typing-extensions
