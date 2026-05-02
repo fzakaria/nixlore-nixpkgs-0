@@ -1,37 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] monkeys-audio: 13.43 -> 13.45
-Date: Sat, 02 May 2026 12:14:56 +0000
-Message-ID: <515858.patch.85b64298ca2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] matrix-sdk-crypto-nodejs: fix build with system libs
+Date: Sat, 02 May 2026 12:14:57 +0000
+Message-ID: <515858.patch.bc978bc15a8c@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/85b64298ca2d6a25d39c1cb018e4e19b5a255e3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/bc978bc15a8c479ee39dbddd8eeb58dadf99d6dd
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/mo/monkeys-audio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mo/monkeys-audio/package.nix b/pkgs/by-name/mo/monkeys-audio/package.nix
-index 8702446ceab9..8cb371e0eb34 100644
---- a/pkgs/by-name/mo/monkeys-audio/package.nix
-+++ b/pkgs/by-name/mo/monkeys-audio/package.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix b/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix
+index 593fa9eafa67..983bc5683a82 100644
+--- a/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix
++++ b/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix
+@@ -8,6 +8,8 @@
+   napi-rs-cli,
+   nodejs,
+   libiconv,
++  pkg-config,
++  sqlite,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
--  version = "13.43";
-+  version = "13.45";
-   pname = "monkeys-audio";
- 
-   src = fetchzip {
-     url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
--    hash = "sha256-bZbWUPfWVODjuSg0nLp0+Ac7vmW2mfqeslL/AmQ3xzo=";
-+    hash = "sha256-NJeXmI2GqEaMXhGm7cIWP5q+2JipgL/NSXZ+7Fh1IOQ=";
-     stripRoot = false;
+@@ -17,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "matrix-rust-sdk-crypto-nodejs";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-itTtLOLkqhcEQDmeVbYVokbTZw0xxdEi4BblIzY0iVY=";
    };
  
+@@ -32,9 +34,13 @@ stdenv.mkDerivation (finalAttrs: {
+     rustc
+     napi-rs-cli
+     nodejs
++    pkg-config
+   ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
++  buildInputs = [
++    sqlite
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+ 
+   buildPhase = ''
+     runHook preBuild
