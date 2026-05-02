@@ -1,15 +1,15 @@
-From: "thenonameguy" <thenonameguy@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] process-compose: 1.103.0 -> 1.110.0
-Date: Sat, 02 May 2026 05:55:19 +0000
-Message-ID: <515714.c4363097459@nixpkgs.nixlore.dev>
-In-Reply-To: <515714@nixpkgs.nixlore.dev>
-References: <515714@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_libinput_1.29.2_=E2=86=92_1.31.1?=
+Date: Sat, 02 May 2026 05:55:46 +0000
+Message-ID: <515638.c4363098112@nixpkgs.nixlore.dev>
+In-Reply-To: <515638@nixpkgs.nixlore.dev>
+References: <515638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515714#issuecomment-4363097459
-X-GitHub-Login: thenonameguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515638#issuecomment-4363098112
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+follow #493438
