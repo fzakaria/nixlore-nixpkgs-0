@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] openmeters: 1.17.0 -> 1.17.1
-Date: Sat, 02 May 2026 12:15:01 +0000
-Message-ID: <515858.patch.68365d32989b@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] terminal-typeracer: add updateScript
+Date: Sat, 02 May 2026 12:15:02 +0000
+Message-ID: <515858.patch.791bfac71ab2@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/68365d32989bc32f55e6c88a8b62caa30d6ebfb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/791bfac71ab21f3d3427446da8bb8de2e1d5e248
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openmeters/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/te/terminal-typeracer/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/op/openmeters/package.nix b/pkgs/by-name/op/openmeters/package.nix
-index 70ff5374a34e..6991e392681e 100644
---- a/pkgs/by-name/op/openmeters/package.nix
-+++ b/pkgs/by-name/op/openmeters/package.nix
-@@ -18,16 +18,16 @@
+diff --git a/pkgs/by-name/te/terminal-typeracer/package.nix b/pkgs/by-name/te/terminal-typeracer/package.nix
+index 69b75f9ad48f..cb2ffe9ad4f8 100644
+--- a/pkgs/by-name/te/terminal-typeracer/package.nix
++++ b/pkgs/by-name/te/terminal-typeracer/package.nix
+@@ -7,6 +7,7 @@
+   openssl,
+   sqlite,
+   libiconv,
++  nix-update-script,
  }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "openmeters";
--  version = "1.17.0";
-+  version = "1.17.1";
  
-   src = fetchFromGitHub {
-     owner = "httpsworldview";
-     repo = "openmeters";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0ozcuPjQS8NWNtfeTrVXkPTfNGZARfuvHD5VCxMH+/8=";
-+    hash = "sha256-MPAf01SKZ8X721G6nzYba+AJAyqGYAn0BnF2i4g2qds=";
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -37,6 +38,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     LIBGIT2_NO_VENDOR = 0;
    };
  
--  cargoHash = "sha256-yjCiCbHtsFxaWk4ZoVDw5BAgpv8KfzFhLFOIaWkjxNk=";
-+  cargoHash = "sha256-pgO/wrjr3JXVSr4bzQqPAD5V7dYMVcZM3Hm0olF4EF8=";
- 
-   nativeBuildInputs = [
-     pkg-config
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Open source terminal based version of Typeracer written in rust";
+     homepage = "https://gitlab.com/ttyperacer/terminal-typeracer";
