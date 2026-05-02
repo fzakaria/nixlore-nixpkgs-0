@@ -1,27 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "slashformotion" <slashformotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] incus: 6.23.0 -> 7.0.0; incus-lts: 6.0.6-unstable-2026-03-27 -> 7.0.0
-Date: Sat, 02 May 2026 14:45:30 +0000
-Message-ID: <515853.rc3176778460@nixpkgs.nixlore.dev>
-In-Reply-To: <515853.rc3176672328@nixpkgs.nixlore.dev>
-References: <515853@nixpkgs.nixlore.dev> <515853.rc3176672328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radioboat: 0.6.0 -> 0.7.0
+Date: Sat, 02 May 2026 14:46:53 +0000
+Message-ID: <515882.c4364060543@nixpkgs.nixlore.dev>
+In-Reply-To: <515882@nixpkgs.nixlore.dev>
+References: <515882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515853#discussion_r3176778460
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515882#issuecomment-4364060543
+X-GitHub-Login: slashformotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/incus/incus-tests-module.nix b/nixos/tests/incus/incus-tests-module.nix
-> @@ -142,11 +142,11 @@ in
-> [...]
-> -                      server.set_instance_config(instance_name, "limits.cpu 1", restart=True)
-> +                      server.set_instance_config(instance_name, "limits.cpu=1", restart=True)
->                        server.wait_instance_exec_success(instance_name, "nproc | grep '^1$'", timeout=90)
->  
->                    with subtest("[${image_id}] CPU limits can be hotplug changed"):
-> -                      server.set_instance_config(instance_name, "limits.cpu 2")
-> +                      server.set_instance_config(instance_name, "limits.cpu=2")
->                        server.wait_instance_exec_success(instance_name, "nproc | grep '^2$'", timeout=90)
-
-i only tried building the tests (not a live system), but yes i was able to reproduce.
+closed in favor of #515879
