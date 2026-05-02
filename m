@@ -1,31 +1,48 @@
-From: "gwg313" <gwg313@pm.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sesh: use __structuredAttrs
-Date: Sat, 02 May 2026 23:30:17 +0000
-Message-ID: <515996.patch.abd4c3beffeb@nixpkgs.nixlore.dev>
-In-Reply-To: <515996@nixpkgs.nixlore.dev>
-References: <515996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tofu-ls: 0.4.0 -> 0.4.1
+Date: Sat, 02 May 2026 23:33:23 +0000
+Message-ID: <515737.c4364951823@nixpkgs.nixlore.dev>
+In-Reply-To: <515737@nixpkgs.nixlore.dev>
+References: <515737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515996/commits/abd4c3beffeb69f8e338873e0179ffc075baca69
-X-GitHub-Login: gwg313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515737#issuecomment-4364951823
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: gwg313 <gwg313@pm.me>
----
- pkgs/by-name/se/sesh/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/sesh/package.nix b/pkgs/by-name/se/sesh/package.nix
-index 5b5bffdadd70..ce1a5d98f63b 100644
---- a/pkgs/by-name/se/sesh/package.nix
-+++ b/pkgs/by-name/se/sesh/package.nix
-@@ -9,6 +9,7 @@
- buildGoModule (finalAttrs: {
-   pname = "sesh";
-   version = "2.26.1";
-+  __structuredAttrs = true;
- 
-   nativeBuildInputs = [
-     go-mockery
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515737`
+Commit: `cd364118c53cd50fc4516a5f0f5cc5aaaa8517a8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tofu-ls
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tofu-ls
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tofu-ls
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tofu-ls
