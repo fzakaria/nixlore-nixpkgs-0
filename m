@@ -1,31 +1,44 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mistral-vibe: pin textual to 8.2.4
-Date: Sat, 02 May 2026 20:20:25 +0000
-Message-ID: <515957.patch.005c01b6a04d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] harlequin: pin textual to 8.2.4
+Date: Sat, 02 May 2026 20:20:26 +0000
+Message-ID: <515957.patch.ccc5d502f028@nixpkgs.nixlore.dev>
 In-Reply-To: <515957@nixpkgs.nixlore.dev>
 References: <515957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515957/commits/005c01b6a04d23d4014443bd040a1e711b745ff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515957/commits/ccc5d502f028ac26b83e81f45ef7e0dab92afe7b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/mistral-vibe/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/ha/harlequin/package.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
-index adbeb158d070..0552f7cc8946 100644
---- a/pkgs/by-name/mi/mistral-vibe/package.nix
-+++ b/pkgs/by-name/mi/mistral-vibe/package.nix
-@@ -22,6 +22,15 @@ let
-           hash = "sha256-1KVy9s+zjlB4w7E45PMCWRxPus24bgBmmM3k2R9d+Jg=";
-         };
-       });
-+      # 112/2907 tests fail with textual 8.2.5:
-+      # textual.app.InvalidThemeError: Theme 'textual-ansi' has not been registered.
+diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
+index e344a1a891c4..26246b46aa86 100644
+--- a/pkgs/by-name/ha/harlequin/package.nix
++++ b/pkgs/by-name/ha/harlequin/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  python3Packages,
++  python3,
+   fetchFromGitHub,
+   nix-update-script,
+   glibcLocales,
+@@ -10,6 +10,23 @@
+   withPostgresAdapter ? true,
+   withBigQueryAdapter ? true,
+ }:
++
++let
++  python = python3.override {
++    packageOverrides = _final: prev: {
++      # throws a runtime error with textual 8.2.5:
++      # KeyError: 'textual-ansi'
 +      textual = prev.textual.overridePythonAttrs (old: rec {
 +        version = "8.2.4";
 +        src = old.src.override {
@@ -33,6 +46,10 @@ index adbeb158d070..0552f7cc8946 100644
 +          hash = "sha256-827cm9pcj1o1FYeaoWKCJ6dEyXeDop4kYd205cySTfg=";
 +        };
 +      });
-     };
-   };
-   python3Packages = python.pkgs;
++    };
++  };
++  python3Packages = python.pkgs;
++in
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "harlequin";
+   version = "2.5.2";
