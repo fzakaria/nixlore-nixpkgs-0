@@ -1,15 +1,37 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pagefind: 1.4.0 -> 1.5.2
-Date: Fri, 01 May 2026 22:48:39 +0000
-Message-ID: <510126.merged.1777675719@nixpkgs.nixlore.dev>
-In-Reply-To: <510126@nixpkgs.nixlore.dev>
-References: <510126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symlinkJoin: support `__structuredAttrs`
+Date: Sat, 02 May 2026 01:01:16 +0000
+Message-ID: <510526.rc3175749496@nixpkgs.nixlore.dev>
+In-Reply-To: <510526.patch.bc67c840d62b@nixpkgs.nixlore.dev>
+References: <510526@nixpkgs.nixlore.dev> <510526.patch.bc67c840d62b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510126
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510526#discussion_r3175749496
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcf7e7b9ad042a2076b41509fbf07383d3b3cc81.
+> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+> @@ -557,7 +557,10 @@ rec {
+>          paths = mapPaths (path: "${path}${stripPrefix}") paths;
+>          buildCommand = ''
+>            mkdir -p $out
+> -          for i in $(cat $pathsPath); do
+> +          [ -n "$__structuredAttrs" ] || {
+
+Nit:
+
+```suggestion
+          [[ -n "${__structuredAttrs-}" ]] || {
+```
+
+
+In addition,
+```bash
+if [[ -z "${__structuredAttrs-}" ]]; then
+    # ...
+fi
+```
+
+seems more readable.
