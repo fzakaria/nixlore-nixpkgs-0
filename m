@@ -1,47 +1,19 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ugm: 1.8.0 -> 1.9.0
-Date: Sat, 02 May 2026 05:07:23 +0000
-Message-ID: <515749.patch.c4ba4d4e8629@nixpkgs.nixlore.dev>
-In-Reply-To: <515749@nixpkgs.nixlore.dev>
-References: <515749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] comfyui: init at 0.29.0; nixos/comfyui: init
+Date: Sat, 02 May 2026 05:12:56 +0000
+Message-ID: <515744.c4363025088@nixpkgs.nixlore.dev>
+In-Reply-To: <515744@nixpkgs.nixlore.dev>
+References: <515744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515749/commits/c4ba4d4e8629cb1749cbf8e5aebaf2fbf7fb3a3a
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515744#issuecomment-4363025088
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ug/ugm/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Thanks for pointing that out. I missed #441841 when opening this and called it out in the PR body.
 
-diff --git a/pkgs/by-name/ug/ugm/package.nix b/pkgs/by-name/ug/ugm/package.nix
-index e9dca0b8f50d..e9c30105aee8 100644
---- a/pkgs/by-name/ug/ugm/package.nix
-+++ b/pkgs/by-name/ug/ugm/package.nix
-@@ -1,20 +1,20 @@
- {
-   lib,
--  buildGo125Module,
-+  buildGo126Module,
-   fetchFromGitHub,
-   makeWrapper,
-   nix-update-script,
- }:
- 
--buildGo125Module (finalAttrs: {
-+buildGo126Module (finalAttrs: {
-   pname = "ugm";
--  version = "1.8.0";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "ariasmn";
-     repo = "ugm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AkiAF9zLgyzXRC6efjQ+eeAL3mOSQM94B8nr09pcY5M=";
-+    hash = "sha256-W4oHJAEppb17t1kxKxDF5fVZkqhOtvm7gCtlmSg7YFA=";
-   };
- 
-   vendorHash = "sha256-W9v52cxhXdNyW5RGk+SoA1u7Yid+63YYdd9YaGKEWDs=";
+My read: #441841 has valuable prior work on runtime ergonomics, custom-node packaging, ComfyUI-GGUF, and the broader module/security story. This PR is narrower and more current: ComfyUI 0.20.1, current dependency pins, local build/smoke/update-script validation, and nixpkgs-review-gha.
+
+I borrowed the low-risk package ergonomics from #441841, especially writable XDG runtime defaults and an in-package help smoke test, while leaving custom nodes / NixOS module work for follow-up or coordination with @06kellyjac.
