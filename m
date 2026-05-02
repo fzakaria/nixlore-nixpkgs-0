@@ -1,22 +1,16 @@
-From: "xmnlz" <xmnlz@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anytype: fix desktop entry wrapper
-Date: Sat, 02 May 2026 18:40:30 +0000
-Message-ID: <514596.c4364476780@nixpkgs.nixlore.dev>
-In-Reply-To: <514596@nixpkgs.nixlore.dev>
-References: <514596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dawarich: 1.6.1 -> 1.7.5
+Date: Sat, 02 May 2026 23:53:31 +0000
+Message-ID: <514714.c4364979847@nixpkgs.nixlore.dev>
+In-Reply-To: <514714@nixpkgs.nixlore.dev>
+References: <514714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514596#issuecomment-4364476780
-X-GitHub-Login: xmnlz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514714#issuecomment-4364979847
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that makes sense.
-
-I’ve pushed another commit where I try to patch out the app creating its own .desktop file.
-I’m not 100% sure if this is the right approach or if I missed something obvious.
-
-Would be great if you could take another look.
-
-cc: @autrimpo
+Dawarich 1.7.3 was released with security fixes, but new installations are broken: https://github.com/Freika/dawarich/issues/2593
+Not updating this PR until there is a fix upstream.
