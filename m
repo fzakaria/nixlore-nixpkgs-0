@@ -1,55 +1,29 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-normalize: 1.37.3 -> 1.37.6
-Date: Sat, 02 May 2026 14:36:46 +0000
-Message-ID: <515884.c4364043030@nixpkgs.nixlore.dev>
-In-Reply-To: <515884@nixpkgs.nixlore.dev>
-References: <515884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawterm: 0-unstable-2026-04-14 -> 0-unstable-2026-04-24
+Date: Sat, 02 May 2026 14:38:55 +0000
+Message-ID: <515802.c4364046823@nixpkgs.nixlore.dev>
+In-Reply-To: <515802@nixpkgs.nixlore.dev>
+References: <515802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515884#issuecomment-4364043030
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515802#issuecomment-4364046823
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@majiru wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: majiru is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: majiru is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 515884`
-Commit: [`25abaa96e43a01ace15e86954db5a86a4e726aa5`](https://github.com/NixOS/nixpkgs/commit/25abaa96e43a01ace15e86954db5a86a4e726aa5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/25abaa96e43a01ace15e86954db5a86a4e726aa5..pull/515884/head))
-Merge: [`355b80dfba35173662af581d549597d1af3ddfeb`](https://github.com/NixOS/nixpkgs/commit/355b80dfba35173662af581d549597d1af3ddfeb)
-
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/25254207662
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ffmpeg-normalize
-- ffmpeg-normalize.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ffmpeg-normalize
-- ffmpeg-normalize.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- ffmpeg-normalize
-- ffmpeg-normalize.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- ffmpeg-normalize
-- ffmpeg-normalize.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
