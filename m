@@ -1,64 +1,52 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "AkosSeres" <AkosSeres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/limine: add helpColor and helpColorBright options
-Date: Sat, 02 May 2026 20:33:49 +0000
-Message-ID: <515961.patch.833fe2d51101@nixpkgs.nixlore.dev>
-In-Reply-To: <515961@nixpkgs.nixlore.dev>
-References: <515961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-cli: build from source and 0.14.2 -> 0.14.3
+Date: Sat, 02 May 2026 20:34:33 +0000
+Message-ID: <515962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515961/commits/833fe2d51101901702c123c3c031fa7a83bd5d43
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515962
+X-GitHub-Login: AkosSeres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../boot/loader/limine/limine-install.py      |  2 ++
- .../system/boot/loader/limine/limine.nix      | 20 +++++++++++++++++--
- 2 files changed, 20 insertions(+), 2 deletions(-)
+Fixes #508076
 
-diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
-index 2d8e8b5741de..366d1285a74c 100644
---- a/nixos/modules/system/boot/loader/limine/limine-install.py
-+++ b/nixos/modules/system/boot/loader/limine/limine-install.py
-@@ -479,6 +479,8 @@ def install_bootloader() -> None:
-     config_file += option_from_config('interface_resolution', ['style', 'interface', 'resolution'])
-     config_file += option_from_config('interface_branding', ['style', 'interface', 'branding'])
-     config_file += option_from_config('interface_branding_colour', ['style', 'interface', 'brandingColor'])
-+    config_file += option_from_config('interface_help_colour', ['style', 'interface', 'helpColor'])
-+    config_file += option_from_config('interface_help_colour_bright', ['style', 'interface', 'helpColorBright'])
-     config_file += option_from_config('interface_help_hidden', ['style', 'interface', 'helpHidden'])
-     config_file += option_from_config('term_font_scale', ['style', 'graphicalTerminal', 'font', 'scale'])
-     config_file += option_from_config('term_font_spacing', ['style', 'graphicalTerminal', 'font', 'spacing'])
-diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
-index 62687e741638..fefc9ab78530 100644
---- a/nixos/modules/system/boot/loader/limine/limine.nix
-+++ b/nixos/modules/system/boot/loader/limine/limine.nix
-@@ -297,9 +297,25 @@ in
- 
-         brandingColor = lib.mkOption {
-           default = null;
--          type = lib.types.nullOr lib.types.int;
-+          type = lib.types.nullOr lib.types.str;
-+          description = ''
-+            Color of the title at the top of the screen in RRGGBB format (Limine defaults to #00AAAA (cyan)).
-+          '';
-+        };
-+
-+        helpColor = lib.mkOption {
-+          default = null;
-+          type = lib.types.nullOr lib.types.str;
-+          description = ''
-+            Color of the help text displayed beside keybinds in RRGGBB format (Limine defaults to #00AA00 (dark green)).
-+          '';
-+        };
-+
-+        helpColorBright = lib.mkOption {
-+          default = null;
-+          type = lib.types.nullOr lib.types.str;
-           description = ''
--            Color index of the title at the top of the screen in the range of 0-7 (Limine defaults to 6 (cyan)).
-+            Color of the bright help text used for the auto-boot countdown digit in RRGGBB format (Limine defaults to #55FF55 (bright green)).
-           '';
-         };
- 
+This PR makes `signal-cli` build from source instead of downloading the GitHub release tarballs. This ensures signal-cli works on all unix platforms Nix supports, including aarch64-linux which was previously broken.
+
+CC @notklea
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515962
+base-commit: 53ccd94c1e30c0bbf20e8b0d981dd9d05a734d46
