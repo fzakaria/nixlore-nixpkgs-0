@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghciwatch: 1.3.2 -> 1.3.5
-Date: Sat, 02 May 2026 12:14:31 +0000
-Message-ID: <515857.patch.99d6974ce0b0@nixpkgs.nixlore.dev>
-In-Reply-To: <515857@nixpkgs.nixlore.dev>
-References: <515857@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] libtirpc: enable rpcdb feature
+Date: Sat, 02 May 2026 12:14:34 +0000
+Message-ID: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515857/commits/99d6974ce0b047aaa3603f3c2c346e1ce76d7f63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghciwatch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+this causes `libtirpc` to export fallback implementations for `getrpcbynumber`, `getrpcbyname` and `getrpcent` in the event that these functions aren't found in the libc's `netdb.h`. some libc's (glibc, freebsd.libc) define these functions, others (musl, uclibc-ng) do not.
 
-diff --git a/pkgs/by-name/gh/ghciwatch/package.nix b/pkgs/by-name/gh/ghciwatch/package.nix
-index e5ba6c38acbc..d2025871b576 100644
---- a/pkgs/by-name/gh/ghciwatch/package.nix
-+++ b/pkgs/by-name/gh/ghciwatch/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ghciwatch";
--  version = "1.3.2";
-+  version = "1.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "MercuryTechnologies";
-     repo = "ghciwatch";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-3S9nw2wvl/ORwPGfWknqhsooH3XkF87OyiGFVLK/YqA=";
-+    hash = "sha256-ivSn1q/E0akz2JEkGcfB8i46Vom8/Pp/DlFBI+Zmo5Q=";
-   };
- 
--  cargoHash = "sha256-3vv6WPbxvZdcAr/ynzbmh6xHAPFB2Z/1TS7fMrq0EHE=";
-+  cargoHash = "sha256-LZIBQ5dKtqTsMjLrhBucsgSAdmsGKkhOFtMCGh3clPk=";
- 
-   # integration tests are not run but the macros need this variable to be set
-   env.GHC_VERSIONS = "";
+a primary beneficiary of this is `pkgsMusl.nfs-utils`, previously erroring like:
+
+> configure: error: Neither getrpcbynumber_r nor getrpcbynumber are available
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515858
+base-commit: 65cfa4928e26e8a8def482b62199488a1174829d
