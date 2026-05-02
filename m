@@ -1,15 +1,15 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghciwatch: 1.3.2 -> 1.3.5
-Date: Sat, 02 May 2026 13:29:10 +0000
-Message-ID: <515857.c4363880920@nixpkgs.nixlore.dev>
-In-Reply-To: <515857@nixpkgs.nixlore.dev>
-References: <515857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.esp-idf-size: 2.1.0 -> 2.2.0
+Date: Sat, 02 May 2026 13:32:11 +0000
+Message-ID: <515868.merged.1777728731@nixpkgs.nixlore.dev>
+In-Reply-To: <515868@nixpkgs.nixlore.dev>
+References: <515868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515857#issuecomment-4363880920
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515868
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as a3905402f211866bd4bc23d3221a32aa45494469.
