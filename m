@@ -1,17 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli-extensions.confcom: update maintainer
-Date: Sat, 02 May 2026 04:10:27 +0000
-Message-ID: <515343.r4214375745@nixpkgs.nixlore.dev>
-In-Reply-To: <515343@nixpkgs.nixlore.dev>
-References: <515343@nixpkgs.nixlore.dev>
+Subject: Re: Nodejs 20 EOL
+Date: Sat, 02 May 2026 05:27:39 +0000
+Message-ID: <515284.c4363050854@nixpkgs.nixlore.dev>
+In-Reply-To: <515284@nixpkgs.nixlore.dev>
+References: <515284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515343#pullrequestreview-4214375745
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515284#issuecomment-4363050854
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+`taler-wallet-core` updates nodejs in https://github.com/NixOS/nixpkgs/pull/515750.
 
-I don't want to maintain this. :D Please just unassigne yourself an leave it empty.
+Also, I see that there are backporting tasks, does that mean nodejs 20 will be dropped from 25.11?
