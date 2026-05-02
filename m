@@ -1,19 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: fix tag attribute
-Date: Sat, 02 May 2026 15:36:33 +0000
-Message-ID: <515892.r4215185860@nixpkgs.nixlore.dev>
-In-Reply-To: <515892@nixpkgs.nixlore.dev>
-References: <515892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: fix vlan/bridge cleanup
+Date: Sat, 02 May 2026 15:39:43 +0000
+Message-ID: <515874.c4364155332@nixpkgs.nixlore.dev>
+In-Reply-To: <515874@nixpkgs.nixlore.dev>
+References: <515874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515892#pullrequestreview-4215185860
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515874#issuecomment-4364155332
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff lgtm
-
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+@ma27 i'd love to get https://github.com/NixOS/nixpkgs/pull/509615 in first because currently this PR here fails on mypy typechecks that will go away anyway.
