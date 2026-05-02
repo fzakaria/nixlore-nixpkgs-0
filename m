@@ -1,26 +1,17 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httrack: 3.49.2 -> 3.49.6
-Date: Sat, 02 May 2026 15:08:31 +0000
-Message-ID: <512454.rc3176805911@nixpkgs.nixlore.dev>
-In-Reply-To: <512454.rc3176728848@nixpkgs.nixlore.dev>
-References: <512454@nixpkgs.nixlore.dev> <512454.rc3176728848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: expanded error message when no options defined
+Date: Sat, 02 May 2026 15:18:55 +0000
+Message-ID: <512256.c4364117774@nixpkgs.nixlore.dev>
+In-Reply-To: <512256@nixpkgs.nixlore.dev>
+References: <512256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512454#discussion_r3176805911
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512256#issuecomment-4364117774
+X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/httrack/package.nix b/pkgs/by-name/ht/httrack/package.nix
-> @@ -22,12 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
->      zlib
->    ];
->  
-> -  enableParallelBuilding = true;
-> -
->    meta = {
->      description = "Easy-to-use offline browser / website mirroring utility";
->      homepage = "http://www.httrack.com";
+> CI failed
 
-thank you - fixed
+ah, idk how I didnt notice that, ty
