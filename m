@@ -1,22 +1,29 @@
-From: "BronzeDeer" <BronzeDeer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-completion-sync: add updateScript
-Date: Sat, 02 May 2026 08:38:15 +0000
-Message-ID: <515525.rc3176397665@nixpkgs.nixlore.dev>
-In-Reply-To: <515525.rc3174561282@nixpkgs.nixlore.dev>
-References: <515525@nixpkgs.nixlore.dev> <515525.rc3174561282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitrise: 2.39.2 -> 2.39.4
+Date: Sat, 02 May 2026 08:41:26 +0000
+Message-ID: <515496.c4363426735@nixpkgs.nixlore.dev>
+In-Reply-To: <515496@nixpkgs.nixlore.dev>
+References: <515496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515525#discussion_r3176397665
-X-GitHub-Login: BronzeDeer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515496#issuecomment-4363426735
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zs/zsh-completion-sync/package.nix b/pkgs/by-name/zs/zsh-completion-sync/package.nix
-> @@ -23,6 +24,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      install -D zsh-completion-sync.plugin.zsh  $out/share/zsh-completion-sync/zsh-completion-sync.plugin.zsh
->    '';
->  
-> +  passthru.updateScript = gitUpdater {
+@ofalvai wants to merge this PR.
 
-I'll do that first and then let if r-ryantm do the actual version update
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ofalvai is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ofalvai is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
