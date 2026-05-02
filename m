@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.psycopg: 3.3.3 -> 3.3.4
-Date: Sat, 02 May 2026 14:12:32 +0000
-Message-ID: <515852.closed.1777731152@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2026 14:12:34 +0000
+Message-ID: <515852.reopened.1777731154@nixpkgs.nixlore.dev>
 In-Reply-To: <515852@nixpkgs.nixlore.dev>
 References: <515852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
