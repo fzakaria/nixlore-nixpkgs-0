@@ -1,24 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyclopts: 4.10.2 -> 4.16.0
-Date: Sat, 02 May 2026 19:52:19 +0000
-Message-ID: <514199.rc3177140557@nixpkgs.nixlore.dev>
-In-Reply-To: <514199.rc3177138935@nixpkgs.nixlore.dev>
-References: <514199@nixpkgs.nixlore.dev> <514199.rc3177138935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdrm: 2.4.131 -> 2.4.133
+Date: Sat, 02 May 2026 20:18:20 +0000
+Message-ID: <514115.r4215467552@nixpkgs.nixlore.dev>
+In-Reply-To: <514115@nixpkgs.nixlore.dev>
+References: <514115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514199#discussion_r3177140557
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514115#pullrequestreview-4215467552
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/gh-cherry-pick/package.nix b/pkgs/by-name/gh/gh-cherry-pick/package.nix
-> @@ -25,6 +25,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
->      httpx
->    ];
->  
-> +  # upstream has strict dependency pins, but it doesn't break with slightly
-> +  # newer/older versions
-> +  #   (c) upstream maintainer
+Approved.
 
-Like ©, but I will remove it
+We'll need this for testing newer Mesa
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
