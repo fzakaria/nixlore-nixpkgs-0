@@ -1,33 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-python.black-formatter: 2025.2.0 -> 2026.4.0
-Date: Sat, 02 May 2026 22:51:45 +0000
-Message-ID: <515987.patch.794566dbd96a@nixpkgs.nixlore.dev>
-In-Reply-To: <515987@nixpkgs.nixlore.dev>
-References: <515987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slsnif: fix build with gcc15
+Date: Sat, 02 May 2026 22:52:12 +0000
+Message-ID: <515984.c4364892515@nixpkgs.nixlore.dev>
+In-Reply-To: <515984@nixpkgs.nixlore.dev>
+References: <515984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515987/commits/794566dbd96a2d6b20c53d7065741f7067bf70cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515984#issuecomment-4364892515
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/ms-python.black-formatter/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.black-formatter/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.black-formatter/default.nix
-index 867d56588186..4b9f0d6033c6 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-python.black-formatter/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-python.black-formatter/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "ms-python";
-     name = "black-formatter";
--    version = "2025.2.0";
--    hash = "sha256-EPtxcp42KunVwVdT/xhVzuwvQ+5VswGNnOZpYXZOP04=";
-+    version = "2026.4.0";
-+    hash = "sha256-lt/68RWEpoBFTBWEsSSb/KL6BRmdt8mELBA1ypb5Pm0=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515984`
+Commit: [`556965937e2d9c48fc80a090d6f07e56de29ce0d`](https://github.com/NixOS/nixpkgs/commit/556965937e2d9c48fc80a090d6f07e56de29ce0d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/556965937e2d9c48fc80a090d6f07e56de29ce0d..pull/515984/head))
+Merge: [`ca81db56e4d1d723c4ab89845b3b0c9671980a0e`](https://github.com/NixOS/nixpkgs/commit/ca81db56e4d1d723c4ab89845b3b0c9671980a0e)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25263524896
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- slsnif
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- slsnif
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
