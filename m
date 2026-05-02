@@ -1,60 +1,58 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] discord: use distro layout for stable and Darwin
-Date: Sat, 02 May 2026 21:28:46 +0000
-Message-ID: <515876.c4364759421@nixpkgs.nixlore.dev>
-In-Reply-To: <515876@nixpkgs.nixlore.dev>
-References: <515876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] alerta: migrate to pyproject
+Date: Sat, 02 May 2026 21:29:44 +0000
+Message-ID: <515970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515876#issuecomment-4364759421
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515970
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- #515974
+- enable tests as there are provided in the wheel (only unittests)
+- remove `six`:
+	```
+    install_requires=[
+        'Click',
+        'requests',
+        'requests_hawk',
+        'tabulate',
+        'pytz'
+    ],
+	```
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 515876`
-Commit: [`50e92b669dc80fea01b5f944feaf628c2ae799dd`](https://github.com/NixOS/nixpkgs/commit/50e92b669dc80fea01b5f944feaf628c2ae799dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/50e92b669dc80fea01b5f944feaf628c2ae799dd..pull/515876/head))
-Merge: [`e14a0869858925857de215dc09d0ff6a50367ac1`](https://github.com/NixOS/nixpkgs/commit/e14a0869858925857de215dc09d0ff6a50367ac1)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/25262073749
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 3 packages marked as broken and skipped:
-
-- discord-canary
-- discord-development
-- discord-ptb
-
-  :white_check_mark: 1 package built:
-
-- discord
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- discord
-- discord-canary
-- discord-development
-- discord-ptb
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- discord
-- discord-canary
-- discord-development
-- discord-ptb
+GitHub: https://github.com/NixOS/nixpkgs/pull/515970
+base-commit: 23c8e73103b1218979039ad7ed582df42c6ef6ab
