@@ -1,61 +1,66 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] cirrus-cli: modernize
-Date: Sat, 02 May 2026 12:14:36 +0000
-Message-ID: <515858.patch.d71eb6be6aae@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] cudaPackages.buildRedist: test cmake, pkg-config modules
+Date: Sat, 02 May 2026 12:14:37 +0000
+Message-ID: <515858.patch.37548915a42e@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/d71eb6be6aaebaf35796ab281cb8dcf397704a4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/37548915a42e4e12f9b3830d8903e23bd6b06dcd
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Might be a useful early warning
+
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/ci/cirrus-cli/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../cuda-modules/buildRedist/default.nix           | 14 ++++++++++++++
+ pkgs/development/cuda-modules/default.nix          |  1 +
+ 2 files changed, 15 insertions(+)
 
-diff --git a/pkgs/by-name/ci/cirrus-cli/package.nix b/pkgs/by-name/ci/cirrus-cli/package.nix
-index 23f85cc8750e..a8318ecc70ed 100644
---- a/pkgs/by-name/ci/cirrus-cli/package.nix
-+++ b/pkgs/by-name/ci/cirrus-cli/package.nix
-@@ -4,22 +4,26 @@
-   fetchFromGitHub,
-   buildGoModule,
-   installShellFiles,
-+  versionCheckHook,
+diff --git a/pkgs/development/cuda-modules/buildRedist/default.nix b/pkgs/development/cuda-modules/buildRedist/default.nix
+index bdf8a75494a1..4b4a2191d47b 100644
+--- a/pkgs/development/cuda-modules/buildRedist/default.nix
++++ b/pkgs/development/cuda-modules/buildRedist/default.nix
+@@ -19,6 +19,7 @@
+   stdenv,
+   stdenvNoCC,
+   zstd,
++  testers,
  }:
+ let
+   inherit (backendStdenv) hostRedistSystem;
+@@ -381,6 +382,19 @@ extendMkDerivation {
+         supportedRedistSystems =
+           passthru.supportedRedistSystems or (naturalSort (attrNames finalAttrs.passthru.supportedReleases));
  
- buildGoModule (finalAttrs: {
-   pname = "cirrus-cli";
-   version = "1.0.0";
- 
-+  __structuredAttrs = true;
++        tests =
++          passthru.tests or { }
++          // optionalAttrs (meta ? cmakeConfigModules) {
++            cmake-config = testers.hasCmakeConfigModules {
++              package = finalAttrs.finalPackage;
++            };
++          }
++          // optionalAttrs (meta ? pkgConfigModules) {
++            pkg-config = testers.hasPkgConfigModules {
++              package = finalAttrs.finalPackage;
++            };
++          };
 +
-   src = fetchFromGitHub {
-     owner = "cirruslabs";
-     repo = "cirrus-cli";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Bh1fLHmd5iCMHMJHgBaeZ8zQ9Fjl5Q4jpk1GUyrhiic=";
-   };
- 
-   vendorHash = "sha256-RcgU3DR7ndF7YDCNQaeDh/EpCMs9JQhbpKP7dwB2ilI=";
- 
-   ldflags = [
-+    "-s"
-     "-X github.com/cirruslabs/cirrus-cli/internal/version.Version=v${finalAttrs.version}"
-     "-X github.com/cirruslabs/cirrus-cli/internal/version.Commit=v${finalAttrs.version}"
-   ];
-@@ -32,6 +36,9 @@ buildGoModule (finalAttrs: {
-       --fish <($out/bin/cirrus completion fish)
-   '';
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   # tests fail on read-only filesystem
-   doCheck = false;
- 
+         # NOTE: Downstream may expand this to include other outputs, but they must remember to set the appropriate
+         # outputNameVarFallbacks!
+         inherit expectedOutputs;
+diff --git a/pkgs/development/cuda-modules/default.nix b/pkgs/development/cuda-modules/default.nix
+index 714921dc479d..1180f9c9b9b3 100644
+--- a/pkgs/development/cuda-modules/default.nix
++++ b/pkgs/development/cuda-modules/default.nix
+@@ -142,6 +142,7 @@ let
+           stdenv
+           stdenvNoCC
+           zstd
++          testers
+           ;
+         inherit (finalCudaPackages)
+           autoAddCudaCompatRunpath
