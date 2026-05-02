@@ -1,27 +1,19 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "S0AndS0" <S0AndS0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yasr: fix build with gcc15
-Date: Sat, 02 May 2026 03:21:11 +0000
-Message-ID: <511186.rc3176013497@nixpkgs.nixlore.dev>
-In-Reply-To: <511186.rc3137365584@nixpkgs.nixlore.dev>
-References: <511186@nixpkgs.nixlore.dev> <511186.rc3137365584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prettier: 3.6.2 -> 3.8.1
+Date: Sat, 02 May 2026 16:14:59 +0000
+Message-ID: <511482.c4364218281@nixpkgs.nixlore.dev>
+In-Reply-To: <511482@nixpkgs.nixlore.dev>
+References: <511482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511186#discussion_r3176013497
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511482#issuecomment-4364218281
+X-GitHub-Login: S0AndS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yasr/package.nix b/pkgs/by-name/ya/yasr/package.nix
-> @@ -19,6 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    (fetchDebianPatch {
-> +      pname = "yasr";
-> +      version = "0.6.9";
-> +      debianRevision = "12";
-> +      patch = "gcc-15";
-> +      hash = "sha256-KraGxm1RegJpDGQMlo7OaLFBf8l+V8VO65ftjGDOJeg=";
-> +    })
->    ]; # taken from the debian yasr package
+> > Some guidance on how to resolve this would be much appreciated as "it builds on my device" be `true`, and no amount of web-searching on my end has so far exposed how to make `builtins.fetchTarball` happy here
+> 
+> you might have https://nix.dev/manual/nix/2.28/command-ref/conf-file#conf-restrict-eval enabled for some reason 🤷‍♂️
 
-As suggested, ignore these old comments, makes more sense to move this to a nixos module so that we can have some more influence about what backends are present/used
+Errors be when CI/CD pipelines try to do their thing, I.E. builds fine on my machine, so feels weird to me for Prettier to require messing with `config.allowed-uris`
