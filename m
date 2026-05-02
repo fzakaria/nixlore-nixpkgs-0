@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "epireyn" <epireyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imapgoose: install zsh completion
-Date: Sat, 02 May 2026 14:37:35 +0000
-Message-ID: <507519.c4364044419@nixpkgs.nixlore.dev>
-In-Reply-To: <507519@nixpkgs.nixlore.dev>
-References: <507519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/frp: add 'extraConfig' option
+Date: Sat, 02 May 2026 15:21:02 +0000
+Message-ID: <507312.c4364121604@nixpkgs.nixlore.dev>
+In-Reply-To: <507312@nixpkgs.nixlore.dev>
+References: <507312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507519#issuecomment-4364044419
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507312#issuecomment-4364121604
+X-GitHub-Login: epireyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobberb wants to merge this PR.
+Thank you for your awesome and thorough review! I changed everything according to your recommendation, but could not find an alternative to reading the file either... Kind of a bummer.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: bobberb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: bobberb is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+I thought about other tests I could implement for this new option, but could not think of any. Should I also add an assertion to check for the role of the instance and prevent the use of extraConfig?
