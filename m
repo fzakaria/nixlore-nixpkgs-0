@@ -1,75 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python3Packages.sniffio: modernize
-Date: Sat, 02 May 2026 16:41:46 +0000
-Message-ID: <515908.patch.45bbe37094ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python3Packages.elastic-transport: migrate to finalAttrs
+Date: Sat, 02 May 2026 16:41:47 +0000
+Message-ID: <515908.patch.cac806005f98@nixpkgs.nixlore.dev>
 In-Reply-To: <515908@nixpkgs.nixlore.dev>
 References: <515908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515908/commits/45bbe37094ec494067cf45692cbb1babb6c8e944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515908/commits/cac806005f985e4bc5fa2d5ab6f4809b1bc8f35a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sniffio/default.nix        | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ .../python-modules/elastic-transport/default.nix          | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sniffio/default.nix b/pkgs/development/python-modules/sniffio/default.nix
-index 4908346c2e59..6433bc08c12a 100644
---- a/pkgs/development/python-modules/sniffio/default.nix
-+++ b/pkgs/development/python-modules/sniffio/default.nix
-@@ -1,24 +1,20 @@
- {
--  buildPythonPackage,
-   lib,
-+  buildPythonPackage,
-+  curio,
-   fetchPypi,
--  setuptools,
--  setuptools-scm,
--  glibcLocales,
--  isPy3k,
-   pytestCheckHook,
--  curio,
-+  setuptools-scm,
-+  setuptools,
+diff --git a/pkgs/development/python-modules/elastic-transport/default.nix b/pkgs/development/python-modules/elastic-transport/default.nix
+index d31de188f348..21cc897c0aba 100644
+--- a/pkgs/development/python-modules/elastic-transport/default.nix
++++ b/pkgs/development/python-modules/elastic-transport/default.nix
+@@ -20,7 +20,7 @@
+   urllib3,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "sniffio";
-   version = "1.3.1";
+   pname = "elastic-transport";
+   version = "8.17.1";
    pyproject = true;
- 
--  disabled = !isPy3k;
--
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-9DJO3GcKD0l1CoG4lfNcOtuEPMpG8FMPefwbq7I3idw=";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "elastic";
+     repo = "elastic-transport-python";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-LWSvE88wEwMxRi6IZsMkIRP8UTRfImC9QZnuka1oiso=";
    };
  
-@@ -27,16 +23,17 @@ buildPythonPackage rec {
-     setuptools-scm
-   ];
- 
--  buildInputs = [ glibcLocales ];
--
-   nativeCheckInputs = [
-     curio
-     pytestCheckHook
-   ];
- 
-+  pythonImportsCheck = [ "sniffio" ];
-+
+@@ -90,8 +90,8 @@ buildPythonPackage rec {
    meta = {
-+    description = "Sniff out which async library your code is running under";
-     homepage = "https://github.com/python-trio/sniffio";
+     description = "Transport classes and utilities shared among Python Elastic client libraries";
+     homepage = "https://github.com/elastic/elastic-transport-python";
+-    changelog = "https://github.com/elastic/elastic-transport-python/releases/tag/${src.tag}";
++    changelog = "https://github.com/elastic/elastic-transport-python/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.asl20;
--    description = "Sniff out which async library your code is running under";
-+    maintainers = [ ];
+     maintainers = with lib.maintainers; [ fab ];
    };
 -}
 +})
