@@ -1,20 +1,21 @@
-From: "Red-M" <Red-M@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
-Date: Sat, 02 May 2026 22:27:21 +0000
-Message-ID: <473267.c4364855300@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2026 22:39:31 +0000
+Message-ID: <473267.c4364873961@nixpkgs.nixlore.dev>
 In-Reply-To: <473267@nixpkgs.nixlore.dev>
 References: <473267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#issuecomment-4364855300
-X-GitHub-Login: Red-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#issuecomment-4364873961
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What if we also add support for the use case you made this for to the NixOS module?
+If you have ideas to hook up the stuff you are building here in some way, then you should definitely include it in this PR. Not only would that make reviews easier for anyone, but would also showcase the actual use case. I remember reading about the use case way back when you opened the PR, but I honestly forgot since then. So to an outsider, this PR is highly technical and doesn't showcase what the changes can be used for.
 
-Honestly, with the amount of push back to just this PR, I don't really feel like anyone is going to accept the multi-arch builds for xrizer and monado or understand the builds, even before considering adding options to enable this in the monado and xrizer modules.
+So from my view there are three options to help move the PR forward:
 
-
-This was patch 1 for both monado and xrizer, there is a second build to merge the x64 and x32 builds together to provide the required libraries and manifests but if there is such an uphill struggle to get just this PR in, then the second build has no hope at all.
+1. Add documentation about the use case (IMO a description and an example derivation making use of the multi arch build in the PR body should be sufficient)
+2. Hook up the multi arch package in the module (i.e. add a i686/x86 openxr runtime manifest in the module?)
+3. Provide the derivation in this PR
