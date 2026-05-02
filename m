@@ -1,18 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] brlcad: 7.38.2 -> 7.42.2
-Date: Sat, 02 May 2026 14:43:53 +0000
-Message-ID: <515775.rc3176776797@nixpkgs.nixlore.dev>
-In-Reply-To: <515775.rc3176675319@nixpkgs.nixlore.dev>
-References: <515775@nixpkgs.nixlore.dev> <515775.rc3176675319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawterm: 0-unstable-2026-04-14 -> 0-unstable-2026-04-24
+Date: Sat, 02 May 2026 14:44:06 +0000
+Message-ID: <515802.merged.1777733046@nixpkgs.nixlore.dev>
+In-Reply-To: <515802@nixpkgs.nixlore.dev>
+References: <515802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515775#discussion_r3176776797
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515802
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stepcode/package.nix b/pkgs/by-name/st/stepcode/package.nix
-
-are github suggestions broken ?
-anyways, the point here is that 0.8.3 is not out yet
+Merged into master as 3f19146783e42ea643645524e35c2e8aa502a16d.
