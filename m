@@ -1,18 +1,29 @@
-From: "ArmelClo" <ArmelClo@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xdg-desktop-portal-phosh: pkgsCross.aarch64-multiplatform.xdg-desktop-portal-phosh fails on x86_64-linux
-Date: Sat, 02 May 2026 17:41:53 +0000
-Message-ID: <510098.c4364373337@nixpkgs.nixlore.dev>
-In-Reply-To: <510098@nixpkgs.nixlore.dev>
-References: <510098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandora-launcher: init at 5.2.2
+Date: Sat, 02 May 2026 17:44:05 +0000
+Message-ID: <510425.rc3176994395@nixpkgs.nixlore.dev>
+In-Reply-To: <510425.rc3176091870@nixpkgs.nixlore.dev>
+References: <510425@nixpkgs.nixlore.dev> <510425.rc3176091870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510098#issuecomment-4364373337
-X-GitHub-Login: ArmelClo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510425#discussion_r3176994395
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xdg-desktop-portal-phosh, is currently not in the latest update in nixpkgs, maybe it would help? (probably not)
-Because the XDPP compiles using multiple repositories with different versions of the same Rust libs, Nix with Cargo/Rust are unable to handle that, and so the build is very difficult to do without a major patch of the cargo deps.
+> diff --git a/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix b/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +      lib.makeLibraryPath [
+> +        libGL
+> +        vulkan-loader
+> +        wayland
+> +      ]
+> +    }" $out/bin/pandora_launcher
+> +  '';
+> +
 
-If I am unable to resolve this issue, I will just remove it from nixpkgs because I don't have the time to maintain  it.
+Rebuilding with all of your suggestions, hold on a sec 😅 Thanks for the review.
+
+Might make a PR to upstream (trivial since they use clap, but currently they don't even track versions in `Cargo.toml`, just in git tags...)
