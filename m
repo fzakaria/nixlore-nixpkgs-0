@@ -1,15 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc16, gccgo16, gfortran16, gnat16: init at 16.1.0
-Date: Sat, 02 May 2026 07:21:03 +0000
-Message-ID: <515185.r4214657623@nixpkgs.nixlore.dev>
-In-Reply-To: <515185@nixpkgs.nixlore.dev>
-References: <515185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.django-mdeditor: drop
+Date: Sat, 02 May 2026 07:23:55 +0000
+Message-ID: <515503.c4363281892@nixpkgs.nixlore.dev>
+In-Reply-To: <515503@nixpkgs.nixlore.dev>
+References: <515503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515185#pullrequestreview-4214657623
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515503#issuecomment-4363281892
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Also note that this would be a breaking change and we're in feature freeze right now according to the [release schedule](https://github.com/NixOS/nixpkgs/issues/503391), so I'd suggest to mark the package as vulnerable now (both on unstable and on stable) and drop after the feature freeze is over.
