@@ -1,149 +1,63 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch-lightning: 2.6.1 -> 2.6.4
-Date: Sat, 02 May 2026 23:22:04 +0000
-Message-ID: <515195.c4364935465@nixpkgs.nixlore.dev>
-In-Reply-To: <515195@nixpkgs.nixlore.dev>
-References: <515195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: don't leak occ commands to journal
+Date: Sat, 02 May 2026 23:27:04 +0000
+Message-ID: <515392.c4364942365@nixpkgs.nixlore.dev>
+In-Reply-To: <515392@nixpkgs.nixlore.dev>
+References: <515392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515195#issuecomment-4364935465
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515392#issuecomment-4364942365
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The cmdline is also being recorded by journald, you just don't see it by default. Remember, journald has a binary format with a bunch of additional metadata.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+E.g. `journalctl --unit nextcloud-setup.service --output verbose _COMM=.php-wrapped` leaks the full command including the `--admin-user` and `--admin-pass` from `nextcloud-setup.services`[^1] in e.g. `nixosTests.nextcloud.basic33`:
 
-Command: `nixpkgs-review pr 515195`
-Commit: `d326d9ec6f33666b7de8b778194b465322d394ba`
+```
+Sat 2026-05-02 23:19:54.918722 UTC [s=82c3590e4d51486ca94a1cea68d1b723;i=395;b=fa4813cebf2e4f1eb3fd613f4e392787;m=14dd367;t=650ddef695f42;x=a8c98ae3e474cdf1]
+    _BOOT_ID=fa4813cebf2e4f1eb3fd613f4e392787
+    _HOSTNAME=nextcloud
+    PRIORITY=6
+    SYSLOG_FACILITY=3
+    _SYSTEMD_SLICE=system.slice
+    _TRANSPORT=stdout
+    _MACHINE_ID=55bf64c15e7f4ddb855610a96ad91234
+    _RUNTIME_SCOPE=system
+    _CAP_EFFECTIVE=0
+    _UID=998
+    _GID=998
+    _STREAM_ID=242eadeaf57b4968b82be5a78f104e42
+    SYSLOG_IDENTIFIER=nextcloud-setup-start
+    MESSAGE=Nextcloud was successfully installed
+    _PID=973
+    _COMM=.php-wrapped
+    _EXE=/nix/store/m13fg5a8bfmzh5x6mch5g2r2n1b582iw-php-8.4.20/bin/php
+    _CMDLINE=/nix/store/1x2hkzz7szyrr1idxlk41ha2wgcbpmgf-php-with-extensions-8.4.20/bin/php occ maintenance:install --admin-pass hunter2 --admin-user root --data-dir /var/lib/nextcloud-data/data --database sqlite --database-host localhost --database-name nextcloud --database-pass "" --database-user nextcloud
+    _SYSTEMD_CGROUP=/system.slice/nextcloud-setup.service
+    _SYSTEMD_UNIT=nextcloud-setup.service
+    _SYSTEMD_INVOCATION_ID=3445c2056203402a8ff04867870a90a9
+```
 
----
-### `x86_64-linux`
+This can be reproduced by either running the VM test interactively or by applying the following patch. `_COMM=.php-wrapped` is used to cut down some of the noise for this demostration and may be dropped.
 
-  :x: 6 packages failed to build:
+```diff
+diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
+index 6062e198269c..a525f8a35754 100644
+--- a/nixos/tests/nextcloud/basic.nix
++++ b/nixos/tests/nextcloud/basic.nix
+@@ -122,6 +122,8 @@ runTest (
+ 
+         with subtest("secrets"):
+             assert "foobar" == nextcloud.succeed("nextcloud-occ config:system:get mysecret").strip()
++
++        print(nextcloud.succeed("journalctl --unit nextcloud-setup.service --output verbose _COMM=.php-wrapped"))
+       '';
+   }
+ )
+```
 
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- vllm (python313Packages.vllm)
-- vllm.dist (python313Packages.vllm.dist)
 
-  :white_check_mark: 88 packages built:
-
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- calibre
-- convertx
-- piper-tts
-- piper-tts.dist
-- python313Packages.encodec
-- python313Packages.encodec.dist
-- python313Packages.executorch
-- python313Packages.executorch.dist
-- python313Packages.fastmri
-- python313Packages.fastmri.dist
-- python313Packages.finetuning-scheduler
-- python313Packages.finetuning-scheduler.dist
-- python313Packages.gluonts
-- python313Packages.gluonts.dist
-- python313Packages.langchain-huggingface
-- python313Packages.langchain-huggingface.dist
-- python313Packages.lightning
-- python313Packages.lightning.dist
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-huggingface.dist
-- python313Packages.llm-sentence-transformers
-- python313Packages.llm-sentence-transformers.dist
-- python313Packages.manifest-ml
-- python313Packages.manifest-ml.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pytorch-lightning
-- python313Packages.pytorch-lightning.dist
-- python313Packages.sentence-transformers
-- python313Packages.sentence-transformers.dist
-- python313Packages.speechbrain
-- python313Packages.speechbrain.dist
-- python313Packages.torch-audiomentations
-- python313Packages.torch-audiomentations.dist
-- python313Packages.torch-pitch-shift
-- python313Packages.torch-pitch-shift.dist
-- python313Packages.torchaudio
-- python313Packages.torchaudio.dist
-- python313Packages.torchcrepe
-- python313Packages.torchcrepe.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- python314Packages.encodec
-- python314Packages.encodec.dist
-- python314Packages.fastmri
-- python314Packages.fastmri.dist
-- python314Packages.finetuning-scheduler
-- python314Packages.finetuning-scheduler.dist
-- python314Packages.langchain-huggingface
-- python314Packages.langchain-huggingface.dist
-- python314Packages.lightning
-- python314Packages.lightning.dist
-- python314Packages.llm-sentence-transformers
-- python314Packages.llm-sentence-transformers.dist
-- python314Packages.manifest-ml
-- python314Packages.manifest-ml.dist
-- python314Packages.pyannote-audio
-- python314Packages.pyannote-audio.dist
-- python314Packages.pytorch-lightning
-- python314Packages.pytorch-lightning.dist
-- python314Packages.sentence-transformers
-- python314Packages.sentence-transformers.dist
-- python314Packages.speechbrain
-- python314Packages.speechbrain.dist
-- python314Packages.torch-audiomentations
-- python314Packages.torch-audiomentations.dist
-- python314Packages.torch-pitch-shift
-- python314Packages.torch-pitch-shift.dist
-- python314Packages.torchaudio
-- python314Packages.torchaudio.dist
-- python314Packages.torchcrepe
-- python314Packages.torchcrepe.dist
-- python314Packages.whisperx
-- python314Packages.whisperx.dist
-- tts
-- tts.dist
-- unbook
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wyoming-piper
-- wyoming-piper.dist
-
----
-
-Error logs: `x86_64-linux`
-
-vllm
-<pre>    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/nix/store/2d3zqjxf1vgry5mci1sv5iicnhnrf882-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/dist.py&quot;, line 1107, in run_command
-    super().run_command(command)
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/nix/store/2d3zqjxf1vgry5mci1sv5iicnhnrf882-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/dist.py&quot;, line 1021, in run_command
-    cmd_obj.run()
-    ~~~~~~~~~~~^^
-  File &quot;&lt;string&gt;&quot;, line 370, in run
-  File &quot;/nix/store/2d3zqjxf1vgry5mci1sv5iicnhnrf882-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/command/build_ext.py&quot;, line 97, in run
-    _build_ext.run(self)
-    ~~~~~~~~~~~~~~^^^^^^
-  File &quot;/nix/store/2d3zqjxf1vgry5mci1sv5iicnhnrf882-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/_distutils/command/build_ext.py&quot;, line 368, in run
-    self.build_extensions()
-    ~~~~~~~~~~~~~~~~~~~~~^^
-  File &quot;&lt;string&gt;&quot;, line 339, in build_extensions
-  File &quot;/nix/store/0r6k8xa2kgqyp3r4v2w7yrb80ma2iawm-python3-3.13.12/lib/python3.13/subprocess.py&quot;, line 419, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command &#x27;[&#x27;cmake&#x27;, &#x27;--build&#x27;, &#x27;.&#x27;, &#x27;-j=64&#x27;, &#x27;--target=_C&#x27;]&#x27; returned non-zero exit status 1.
-
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+[^1]: https://github.com/NixOS/nixpkgs/blob/3ad5460ff7a0902724b5959d0bd5946ef6a8e451/nixos/modules/services/web-apps/nextcloud.nix#L1379-L1380
