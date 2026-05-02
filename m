@@ -1,24 +1,62 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] incus: 6.23.0 -> 7.0.0; incus-lts: 6.0.6-unstable-2026-03-27 -> 7.0.0
-Date: Sat, 02 May 2026 13:15:16 +0000
-Message-ID: <515853.rc3176667662@nixpkgs.nixlore.dev>
-In-Reply-To: <515853.rc3176649097@nixpkgs.nixlore.dev>
-References: <515853@nixpkgs.nixlore.dev> <515853.rc3176649097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lineax: 0.1.0 -> 0.1.1
+Date: Sat, 02 May 2026 13:15:41 +0000
+Message-ID: <515619.c4363857736@nixpkgs.nixlore.dev>
+In-Reply-To: <515619@nixpkgs.nixlore.dev>
+References: <515619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515853#discussion_r3176667662
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515619#issuecomment-4363857736
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-> @@ -77,6 +77,10 @@ let
->      ++ lib.optionals (lib.versionAtLeast cfg.package.version "6.11.0") [
->        lego
->      ]
-> +    ++ lib.optionals (lib.versionOlder cfg.package.version "7.0.0") [
+## `nixpkgs-review` result
 
-I've kept it in for now because i'm as of yet undecided whether we'll really get incus-lts bumped to 7.0 in time for 26.05.
-I know this PR attempts that and i really don't want to stick with 6.0. But who knows whether there will be stuff which prevents us from actually following through with that.
-But yeah, i would also like it more to just drop it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515619`
+Commit: `d889d9570e7d4041d02c6454f375f6333b606fbd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.lineax
+- python313Packages.lineax.dist
+- python313Packages.optimistix
+- python313Packages.optimistix.dist
+- python314Packages.lineax
+- python314Packages.lineax.dist
+- python314Packages.optimistix
+- python314Packages.optimistix.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.lineax
+- python313Packages.lineax.dist
+- python313Packages.optimistix
+- python313Packages.optimistix.dist
+- python314Packages.lineax
+- python314Packages.lineax.dist
+- python314Packages.optimistix
+- python314Packages.optimistix.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.lineax
+- python313Packages.lineax.dist
+- python313Packages.optimistix
+- python313Packages.optimistix.dist
+- python314Packages.lineax
+- python314Packages.lineax.dist
+- python314Packages.optimistix
+- python314Packages.optimistix.dist
