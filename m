@@ -1,27 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixfmt-rs: init at 0.1.4
-Date: Sat, 02 May 2026 21:52:41 +0000
-Message-ID: <515926.rc3177276479@nixpkgs.nixlore.dev>
-In-Reply-To: <515926.rc3177064671@nixpkgs.nixlore.dev>
-References: <515926@nixpkgs.nixlore.dev> <515926.rc3177064671@nixpkgs.nixlore.dev>
+Subject: Moving `format` to `pyproject`
+Date: Sat, 02 May 2026 21:53:24 +0000
+Message-ID: <515974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515926#discussion_r3177276479
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515974
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixfmt-rs/package.nix b/pkgs/by-name/ni/nixfmt-rs/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
-> +
-> +  nativeCheckInputs = [ nixfmt ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "A from-scratch Rust reimplementation of nixfmt that produces byte-identical output to the Haskell original";
+- #253154 
 
-You're right, I updated it.
+This issue represent the state of phase 3 from I moved it here, to avoid cluttering the main issue.
+The full list can be generated with the [following script](https://gist.github.com/Sigmanificient/adf17ca6477fea2cf5ce9a24473cd18a).
+
+### When doing a pr
+
+Consider:
+- checking for new releases
+- dropping archive / broken packages
+- some modernization (`finalAttrs`, `dependencies`, rev` -> `tag`)
+- checking if he homepage is still up
+- if test are disabled, whether it still holds
+- ensure the package still work if upstream is inactive
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/515974
