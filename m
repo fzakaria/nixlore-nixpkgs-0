@@ -1,15 +1,18 @@
-From: "liyangau" <liyangau@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck: 1.58.0 -> 1.59.1
-Date: Sat, 02 May 2026 00:14:16 +0000
-Message-ID: <515647.c4362258254@nixpkgs.nixlore.dev>
-In-Reply-To: <515647@nixpkgs.nixlore.dev>
-References: <515647@nixpkgs.nixlore.dev>
+Subject: Re: kicad: built-in libraries have disappeared after upgrade to 10.0
+Date: Sat, 02 May 2026 00:17:41 +0000
+Message-ID: <515658.c4362280317@nixpkgs.nixlore.dev>
+In-Reply-To: <515658@nixpkgs.nixlore.dev>
+References: <515658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515647#issuecomment-4362258254
-X-GitHub-Login: liyangau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515658#issuecomment-4362280317
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+See https://github.com/NixOS/nixpkgs/pull/502580#issuecomment-4232224502
+I'll have to look into this more.
+
+Looks like https://gitlab.com/kicad/code/kicad/-/work_items/23081 maybe?
