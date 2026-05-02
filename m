@@ -1,15 +1,22 @@
-From: "QF0xB" <QF0xB@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-displays: 0.3.28 -> 0.4.0
-Date: Sat, 02 May 2026 12:57:58 +0000
-Message-ID: <515794.c4363827607@nixpkgs.nixlore.dev>
-In-Reply-To: <515794@nixpkgs.nixlore.dev>
-References: <515794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] incus: 6.23.0 -> 7.0.0; incus-lts: 6.0.6-unstable-2026-03-27 -> 7.0.0
+Date: Sat, 02 May 2026 12:58:14 +0000
+Message-ID: <515853.rc3176649097@nixpkgs.nixlore.dev>
+In-Reply-To: <515853.patch.65cda367f69f@nixpkgs.nixlore.dev>
+References: <515853@nixpkgs.nixlore.dev> <515853.patch.65cda367f69f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515794#issuecomment-4363827607
-X-GitHub-Login: QF0xB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515853#discussion_r3176649097
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I only did a small test on niri and it looked fine, if any issues are there, let me know
+> diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+> @@ -77,6 +77,10 @@ let
+>      ++ lib.optionals (lib.versionAtLeast cfg.package.version "6.11.0") [
+>        lego
+>      ]
+> +    ++ lib.optionals (lib.versionOlder cfg.package.version "7.0.0") [
+
+I'd lean towards dropping minio from this list completely.
