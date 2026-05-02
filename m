@@ -1,15 +1,15 @@
-From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stirling-pdf: Proprietary features and login seem to be enabled
-Date: Sat, 02 May 2026 09:05:58 +0000
-Message-ID: <515792.c4363467423@nixpkgs.nixlore.dev>
-In-Reply-To: <515792@nixpkgs.nixlore.dev>
-References: <515792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acltoolkit: migrate to pyproject = true;
+Date: Sat, 02 May 2026 09:06:33 +0000
+Message-ID: <515676.merged.1777712793@nixpkgs.nixlore.dev>
+In-Reply-To: <515676@nixpkgs.nixlore.dev>
+References: <515676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515792#issuecomment-4363467423
-X-GitHub-Login: BlastboomStrice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515676
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried moving the `/var/lib/stirling-pdf` and `/var/lib/private` to other locations to force stirling to make the files again and the issue persists.
+Merged into master as 21c1942a451cb9e6f9d248951a159664f32cc77a.
