@@ -1,27 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nbd: 3.25 -> 3.27.1
-Date: Sat, 02 May 2026 12:45:48 +0000
-Message-ID: <515240.rc3176634746@nixpkgs.nixlore.dev>
-In-Reply-To: <515240.rc3176603129@nixpkgs.nixlore.dev>
-References: <515240@nixpkgs.nixlore.dev> <515240.rc3176603129@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2026 12:56:46 +0000
+Message-ID: <515240.r4214971848@nixpkgs.nixlore.dev>
+In-Reply-To: <515240@nixpkgs.nixlore.dev>
+References: <515240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515240#discussion_r3176634746
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515240#pullrequestreview-4214971848
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nb/nbd/package.nix b/pkgs/by-name/nb/nbd/package.nix
-> @@ -15,26 +21,45 @@
-> [...]
-> +    hash = "sha256-0ahoLnwLdQdpr0AuRpNoid17hXo9BWlIOWRjRwhJ/LM=";
->    };
->  
->    patches = [
-> -    # fix port setting from nbdtab
-> -    # https://github.com/NetworkBlockDevice/nbd/pull/154
-> +    # nbd-server: drop the double-fork
-> +    # https://github.com/NetworkBlockDevice/nbd/pull/184
+Approved.
 
-Dropped it.
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
