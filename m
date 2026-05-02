@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] cudaPackages.cuda_cudart: use meta.pkgConfigModules
-Date: Sat, 02 May 2026 12:14:38 +0000
-Message-ID: <515858.patch.9e01051ae9ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] cudaPackages.libcudss: use meta.cmakeConfigModules
+Date: Sat, 02 May 2026 12:14:39 +0000
+Message-ID: <515858.patch.48008b803879@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/9e01051ae9ca070f478d345b619a39d1b7e5a759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/48008b803879d6dbf5ef6182c45b7f7011013686
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/development/cuda-modules/packages/cuda_cudart.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/cuda-modules/packages/libcudss.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/cuda-modules/packages/cuda_cudart.nix b/pkgs/development/cuda-modules/packages/cuda_cudart.nix
-index 1b6a488c968c..3a935affb6fa 100644
---- a/pkgs/development/cuda-modules/packages/cuda_cudart.nix
-+++ b/pkgs/development/cuda-modules/packages/cuda_cudart.nix
-@@ -95,5 +95,11 @@ buildRedist (finalAttrs: {
-   # "Never again", cf. https://github.com/NixOS/nixpkgs/pull/457424
-   disallowedRequisites = [ (lib.getBin cuda_nvcc) ];
- 
--  meta.description = "CUDA Runtime";
-+  meta = {
-+    description = "CUDA Runtime";
-+    pkgConfigModules = [
-+      "cuda"
-+      "cudart"
-+    ];
-+  };
- })
+diff --git a/pkgs/development/cuda-modules/packages/libcudss.nix b/pkgs/development/cuda-modules/packages/libcudss.nix
+index 6dc547d592bd..0ef206a3ecdc 100644
+--- a/pkgs/development/cuda-modules/packages/libcudss.nix
++++ b/pkgs/development/cuda-modules/packages/libcudss.nix
+@@ -64,5 +64,6 @@ buildRedist {
+     '';
+     homepage = "https://developer.nvidia.com/cudss";
+     changelog = "https://docs.nvidia.com/cuda/cudss/release_notes.html";
++    cmakeConfigModules = [ "cudss" ];
+   };
+ }
