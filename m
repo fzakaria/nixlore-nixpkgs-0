@@ -1,41 +1,44 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?An_issue_was_discovered_in_Prosody_before_0.12.6_and_1.0.0_?= =?utf-8?q?=E2=80=A6?=
-Date: Sat, 02 May 2026 11:29:38 +0000
-Message-ID: <515842@nixpkgs.nixlore.dev>
+Subject: Open5GS AMF SBI Endpoint sdmsubscription-notify amf_namf_callback_handle_sdm_data_change_notify denial of service
+Date: Sat, 02 May 2026 11:29:41 +0000
+Message-ID: <515843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515843
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-43504](https://nvd.nist.gov/vuln/detail/CVE-2026-43504)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1360)
-- affected package maintainers: cc @astro, @SuperSandro2000, @gshipunov, @toastal, @tanneberger, @mirror230469
+- [CVE-2026-7518](https://nvd.nist.gov/vuln/detail/CVE-2026-7518)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1361)
+- affected package maintainers: cc @Bot-wxt1221, @xddxdd
 
 ## Description
 
-An issue was discovered in Prosody before 0.12.6 and 1.0.0 through 13.0.0 before 13.0.5, when mod_proxy65 is enabled. Because mod_proxy65 mishandles access control in a paused scenario, relaying of unauthenticated traffic can occur.
+A flaw has been found in Open5GS up to 2.7.7. This issue affects the function amf_namf_callback_handle_sdm_data_change_notify of the file /namf-callback/v1/{id}/sdmsubscription-notify of the component AMF SBI Endpoint. This manipulation of the argument changeItem.newValue causes denial of service. The attack can be initiated remotely. The exploit has been published and may be used. The project was informed of the problem early through an issue report but has not responded yet.
 
 ## References
 
-- https://www.openwall.com/lists/oss-security/2026/05/01/5
-- https://prosody.im/security/advisory_735dd9d3/
+- [VDB-360332 | Open5GS AMF SBI Endpoint sdmsubscription-notify amf_namf_callback_handle_sdm_data_change_notify denial of service](https://vuldb.com/vuln/360332) (`vdb-entry`, `technical-description`)
+- https://github.com/open5gs/open5gs/issues/4395 (`exploit`, `issue-tracking`)
 
-**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L
+**4.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L/E:P/RL:X/RC:R
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): None (N)
-- Integrity (I): Low (L)
+- Integrity (I): None (N)
 - Availability (A): Low (L)
+- Exploit Code Maturity (E): Proof-of-Concept (P)
+- Remediation Level (RL): Not Defined (X)
+- Report Confidence (RC): Reasonable (R)
 
 Affected packages
-- `prosody` (13.0.3@nixos-25.11, 13.0.3@nixos-unstable)
+- `open5gs` (2.7.7@nixos-25.11, 2.7.7@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/515842
+GitHub: https://github.com/NixOS/nixpkgs/issues/515843
