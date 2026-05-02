@@ -1,39 +1,130 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "3JlOy_PYCCKUI" <3jl0y_pycckui@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3Packages.fickling: 0.1.12 -> 0.1.13
-Date: Sat, 02 May 2026 12:15:04 +0000
-Message-ID: <515858.patch.21a8f9e56ecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] tomato-c: 0-unstable-2025-11-11 -> 1.2.2
+Date: Sat, 02 May 2026 12:15:05 +0000
+Message-ID: <515858.patch.56c4d16c73eb@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/21a8f9e56ecce73f5afde27ecd6e144b3246822c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/56c4d16c73ebd3c96f96e93711d4bad0699e628e
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fickling/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/to/tomato-c/package.nix | 68 +++++++++++++++++++---------
+ 1 file changed, 47 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fickling/default.nix b/pkgs/development/python-modules/fickling/default.nix
-index 9a6ff3459971..a99c372deede 100644
---- a/pkgs/development/python-modules/fickling/default.nix
-+++ b/pkgs/development/python-modules/fickling/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/by-name/to/tomato-c/package.nix b/pkgs/by-name/to/tomato-c/package.nix
+index 843a1991ef3e..8d6f971d2470 100644
+--- a/pkgs/by-name/to/tomato-c/package.nix
++++ b/pkgs/by-name/to/tomato-c/package.nix
+@@ -4,60 +4,86 @@
+   fetchFromGitHub,
+   libnotify,
+   makeWrapper,
+-  mpv,
++  makeDesktopItem,
++  copyDesktopItems,
+   ncurses,
++  alsa-lib,
++  libpulseaudio,
+   pkg-config,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "fickling";
--  version = "0.1.12";
-+  version = "0.1.13";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tomato-c";
+-  version = "0-unstable-2025-11-11";
++  version = "1.2.2";
  
    src = fetchFromGitHub {
-     owner = "trailofbits";
-     repo = "fickling";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7wbQdInnKFnI76UNmF1/qwFO+2pFt9BXGPnrzHK8rYI=";
-+    hash = "sha256-KpX/QIWg8/MBYMWlEtu67kl5TUzi+JwAHcJ8OkB1w+g=";
+     owner = "gabrielzschmitz";
+     repo = "Tomato.C";
+-    rev = "590224cbbf0f53f09d33080c4e83797a11ad02d1";
+-    hash = "sha256-TVvCqWWjfFHcFOMEO9frfrs9638cOjkV8yvqavdzdmI=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-by6ed/lZ2XABCMxjWN/iTKIg3cUX5+B/3s2oe3tzo8I=";
    };
  
-   build-system = [
+   nativeBuildInputs = [
+     makeWrapper
+     pkg-config
++    copyDesktopItems
+   ];
+ 
+   buildInputs = [
+     libnotify
+-    mpv
+     ncurses
+   ];
+ 
++  enableParallelBuilding = true;
+   makeFlags = [
++    "-C build"
++    "DATAPREFIX=${placeholder "out"}/share/tomato"
+     "PREFIX=${placeholder "out"}"
+   ];
+ 
+-  installFlags = [
+-    "CPPFLAGS=$NIX_CFLAGS_COMPILE"
+-    "LDFLAGS=$NIX_LDFLAGS"
+-  ];
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 build/${finalAttrs.meta.mainProgram} $out/bin/${finalAttrs.meta.mainProgram}
++    wrapProgram "$out/bin/tomato" \
++      --prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          alsa-lib
++          libpulseaudio
++        ]
++      }
++    mkdir -p $out/share/tomato/{sprites,sounds,icons}
++    cp resources/sprites/*.asc $out/share/tomato/sprites/
++    cp resources/sounds/*.mp3 $out/share/tomato/sounds/
++    cp resources/icons/* $out/share/tomato/icons/
+ 
+-  postFixup = ''
+-    for file in $out/bin/*; do
+-      wrapProgram $file \
+-        --prefix PATH : ${
+-          lib.makeBinPath [
+-            libnotify
+-            mpv
+-          ]
+-        }
+-    done
++    runHook postInstall
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "Tomato.c";
++      desktopName = "Pomodoro timer";
++      comment = finalAttrs.meta.description;
++      icon = "tomato";
++      exec = finalAttrs.meta.mainProgram;
++      terminal = true;
++      categories = [ "Utility" ];
++      keywords = [
++        "pomodoro"
++        "productivity"
++        "timer"
++      ];
++    })
++  ];
++
+   strictDeps = true;
+ 
+   meta = {
+     homepage = "https://github.com/gabrielzschmitz/Tomato.C";
+-    description = "Pomodoro timer written in pure C";
+-    license = lib.licenses.gpl3Plus;
++    description = "Terminal-based pomodoro timer written in pure C";
++    changelog = "https://github.com/gabrielzschmitz/Tomato.C/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ _3JlOy-PYCCKUi ];
+     mainProgram = "tomato";
+     platforms = lib.platforms.unix;
