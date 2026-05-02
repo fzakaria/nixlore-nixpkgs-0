@@ -1,15 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-displays: 0.3.28 -> 0.4.0
-Date: Sat, 02 May 2026 13:12:26 +0000
-Message-ID: <515794.merged.1777727546@nixpkgs.nixlore.dev>
-In-Reply-To: <515794@nixpkgs.nixlore.dev>
-References: <515794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.1.80 -> 0.1.86
+Date: Sat, 02 May 2026 13:12:40 +0000
+Message-ID: <515860.r4214993767@nixpkgs.nixlore.dev>
+In-Reply-To: <515860@nixpkgs.nixlore.dev>
+References: <515860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515794
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515860#pullrequestreview-4214993767
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2f22014be8fd8e4bd06914d8d9cd38329ed2ced.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515860`
+Commit: `b3f946cb31f8b7988d4994e9dd065912cc56c704`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
