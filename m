@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/network-interfaces: remove network-setup [v2]
-Date: Sat, 02 May 2026 08:06:05 +0000
-Message-ID: <515773.closed.1777709165@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2026 08:06:06 +0000
+Message-ID: <515773.reopened.1777709166@nixpkgs.nixlore.dev>
 In-Reply-To: <515773@nixpkgs.nixlore.dev>
 References: <515773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
