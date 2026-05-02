@@ -1,44 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lux-cli: 0.28.1 -> 0.28.6
-Date: Sat, 02 May 2026 22:12:33 +0000
-Message-ID: <515978.patch.ae0fff5f8a7a@nixpkgs.nixlore.dev>
-In-Reply-To: <515978@nixpkgs.nixlore.dev>
-References: <515978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] malwoverview: 6.1.1 -> 8.0.1
+Date: Sat, 02 May 2026 22:13:57 +0000
+Message-ID: <515976.c4364834324@nixpkgs.nixlore.dev>
+In-Reply-To: <515976@nixpkgs.nixlore.dev>
+References: <515976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515978/commits/ae0fff5f8a7a7d09fc83b22c3d8cefaa3f1e0e3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515976#issuecomment-4364834324
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lux-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
-index 6ba4c58da862..488648849021 100644
---- a/pkgs/by-name/lu/lux-cli/package.nix
-+++ b/pkgs/by-name/lu/lux-cli/package.nix
-@@ -18,18 +18,18 @@
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lux-cli";
- 
--  version = "0.28.1";
-+  version = "0.28.6";
- 
-   src = fetchFromGitHub {
-     owner = "lumen-oss";
-     repo = "lux";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-InsZGPiiPdZJEl3Nqa9i48ZKWU3eUKUPtoVtPz9FOsk=";
-+    hash = "sha256-AzERusMBjc1pQbG1Sbu9LijfVIaWhXetm0LbGTmDYx8=";
-   };
- 
-   buildAndTestSubdir = "lux-cli";
- 
--  cargoHash = "sha256-gnHhNf8dhCykgdbDzNJNM0tEc7UJR7bXNS0bkKqKEmw=";
-+  cargoHash = "sha256-JbSTMFRbj4y3DeTF54eRXPTRQGOg2A8bK/coFEWbOgs=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515976`
+Commit: [`44b06a4cfbae357828d55cd04ab7f76cc81eef04`](https://github.com/NixOS/nixpkgs/commit/44b06a4cfbae357828d55cd04ab7f76cc81eef04) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/44b06a4cfbae357828d55cd04ab7f76cc81eef04..pull/515976/head))
+Merge: [`6fcdf2eafee30c45e65bc08443926adb23797a9b`](https://github.com/NixOS/nixpkgs/commit/6fcdf2eafee30c45e65bc08443926adb23797a9b)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/25262986433
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- malwoverview
+- malwoverview.dist
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- malwoverview
+- malwoverview.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- malwoverview
+- malwoverview.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- malwoverview
+- malwoverview.dist
