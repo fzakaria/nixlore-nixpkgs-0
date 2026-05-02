@@ -1,81 +1,65 @@
-From: "Dmitry Bogatov" <kaction.cc@gmail.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jujutsu: build offline documentation
-Date: Sat, 02 May 2026 17:42:27 +0000
-Message-ID: <515917.patch.01b7bbd4b74a@nixpkgs.nixlore.dev>
-In-Reply-To: <515917@nixpkgs.nixlore.dev>
-References: <515917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] brlcad: 7.38.2 -> 7.42.2
+Date: Sat, 02 May 2026 17:42:56 +0000
+Message-ID: <515775.c4364375055@nixpkgs.nixlore.dev>
+In-Reply-To: <515775@nixpkgs.nixlore.dev>
+References: <515775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515917/commits/01b7bbd4b74ae97688f49298151fc25ad6817b70
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515775#issuecomment-4364375055
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/jujutsu/package.nix | 26 +++++++++++++++++++++++++-
- 1 file changed, 25 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ju/jujutsu/package.nix b/pkgs/by-name/ju/jujutsu/package.nix
-index 7732783ae57f..0659c767d2ee 100644
---- a/pkgs/by-name/ju/jujutsu/package.nix
-+++ b/pkgs/by-name/ju/jujutsu/package.nix
-@@ -10,11 +10,17 @@
-   buildPackages,
-   nix-update-script,
-   versionCheckHook,
-+  mkdocs,
-+  python3,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "jujutsu";
-   version = "0.46.0";
-+  outputs = [
-+    "out"
-+    "doc"
-+  ];
- 
-   src = fetchFromGitHub {
-     owner = "jj-vcs";
-@@ -27,7 +33,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     installShellFiles
--  ];
-+    mkdocs
-+  ]
-+  ++ (with python3.pkgs; [
-+    mdx-breakless-lists
-+    mdx-truly-sane-lists
-+    mike
-+    mkdocs-include-markdown-plugin
-+    mkdocs-material
-+    mkdocs-redirects
-+    mkdocs-table-reader-plugin
-+  ]);
- 
-   nativeCheckInputs = [
-     gitMinimal
-@@ -61,6 +77,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     LIBSSH2_SYS_USE_PKG_CONFIG = "1";
-   };
- 
-+  preBuild = ''
-+    mkdocs build -d $name
-+  '';
-+
-   postInstall =
-     let
-       jj = "${stdenv.hostPlatform.emulator buildPackages} $out/bin/jj";
-@@ -74,6 +94,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         --fish <(COMPLETE=fish ${jj}) \
-         --nushell <(${jj} util completion nushell) \
-         --zsh <(COMPLETE=zsh ${jj})
-+    ''
-+    + ''
-+      mkdir -p $doc/share/doc
-+      mv $name $doc/share/doc
-     '';
- 
-   doInstallCheck = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515775`
+Commit: [`6201d2863f6359c5dadc77586eff37bdf5642eff`](https://github.com/NixOS/nixpkgs/commit/6201d2863f6359c5dadc77586eff37bdf5642eff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6201d2863f6359c5dadc77586eff37bdf5642eff..pull/515775/head))
+Merge: [`96bab64b57a6b88d923ce2f1c36a1625dae6503b`](https://github.com/NixOS/nixpkgs/commit/96bab64b57a6b88d923ce2f1c36a1625dae6503b)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25256866047
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- adaptagrams
+- brlcad
+- gtmathematics
+- stepcode
+- tinygltf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- adaptagrams
+- brlcad
+- gtmathematics
+- stepcode
+- tinygltf
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- adaptagrams
+- gtmathematics
+- stepcode
+- tinygltf
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- adaptagrams
+- gtmathematics
+- stepcode
+- tinygltf
