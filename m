@@ -1,12 +1,12 @@
 From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] flanker: init at 0.9.11
-Date: Sat, 02 May 2026 16:41:31 +0000
-Message-ID: <515907.patch.0d56ad16a700@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] flask-debugtoolbar: init at 0.16.0
+Date: Sat, 02 May 2026 16:41:32 +0000
+Message-ID: <515907.patch.157455adcfaf@nixpkgs.nixlore.dev>
 In-Reply-To: <515907@nixpkgs.nixlore.dev>
 References: <515907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515907/commits/0d56ad16a700bfbf789e07e886e8dae30365bd7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515907/commits/157455adcfaf79855f92bc5dcd4006f4cef252dc
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,149 +14,82 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (gpt-6-luna)
 ---
- .../python-modules/flanker/default.nix        | 72 +++++++++++++++++++
- .../flanker/qualify-parsetab-imports.patch    | 42 +++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 116 insertions(+)
- create mode 100644 pkgs/development/python-modules/flanker/default.nix
- create mode 100644 pkgs/development/python-modules/flanker/qualify-parsetab-imports.patch
+ .../flask-debugtoolbar/default.nix            | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-debugtoolbar/default.nix
 
-diff --git a/pkgs/development/python-modules/flanker/default.nix b/pkgs/development/python-modules/flanker/default.nix
+diff --git a/pkgs/development/python-modules/flask-debugtoolbar/default.nix b/pkgs/development/python-modules/flask-debugtoolbar/default.nix
 new file mode 100644
-index 000000000000..88c2be010e79
+index 000000000000..69d89b019c02
 --- /dev/null
-+++ b/pkgs/development/python-modules/flanker/default.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/development/python-modules/flask-debugtoolbar/default.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  attrs,
-+  chardet,
-+  cryptography,
-+  idna,
-+  ply,
-+  regex,
-+  six,
-+  standard-imghdr,
-+  tld,
-+  webob,
++  flit-core,
++  flask,
++  flask-sqlalchemy,
++  blinker,
++  itsdangerous,
++  pytestCheckHook,
++  pygments,
++  werkzeug,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "flanker";
-+  version = "0.9.11";
++  pname = "flask-debugtoolbar";
++  version = "0.16.0";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "mailgun";
-+    repo = "flanker";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ThmfHgl8LbgDRUINen4JvOo6f7n5VJ+ULjaENCvfZvg=";
++    owner = "pallets-eco";
++    repo = "flask-debugtoolbar";
++    tag = finalAttrs.version;
++    hash = "sha256-qpVRMZPPegCsj9Rmo3tfNMlJAmPnaVTzGbqn1R0h3a4=";
 +  };
 +
-+  patches = [
-+    ./qualify-parsetab-imports.patch
-+  ];
-+
 +  build-system = [
-+    setuptools
++    flit-core
 +  ];
 +
 +  dependencies = [
-+    attrs
-+    chardet
-+    cryptography
-+    idna
-+    ply
-+    regex
-+    six
-+    standard-imghdr
-+    tld
-+    webob
++    flask
 +  ];
 +
-+  # Flanker's tests rely heavily on `nose` which is deprecated and removed from Nixpkgs.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "flanker"
-+    "flanker.addresslib.address"
++  nativeCheckInputs = [
++    pytestCheckHook
++    flask-sqlalchemy
++    pygments
 +  ];
++
++  pythonImportsCheck = [ "flask_debugtoolbar" ];
 +
 +  meta = {
-+    description = "Mailgun Parsing Tools for email addresses and MIME";
++    description = "Toolbar overlay for debugging Flask applications";
 +    longDescription = ''
-+      Flanker is an open source parsing library written in Python by the Mailgun Team.
-+      Flanker currently consists of an address parsing library as well as a MIME parsing library.
++      The Flask Debug Toolbar is an extension for Flask that adds a debugging toolbar to your app.
++      It intercepts database queries, request properties, and other details.
 +    '';
-+    homepage = "https://github.com/mailgun/flanker";
-+    changelog = "https://github.com/mailgun/flanker/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
++    homepage = "https://flask-debugtoolbar.readthedocs.io/";
++    changelog = "https://github.com/pallets-eco/flask-debugtoolbar/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ philocalyst ];
 +  };
 +})
-diff --git a/pkgs/development/python-modules/flanker/qualify-parsetab-imports.patch b/pkgs/development/python-modules/flanker/qualify-parsetab-imports.patch
-new file mode 100644
-index 000000000000..c15a1eb5785e
---- /dev/null
-+++ b/pkgs/development/python-modules/flanker/qualify-parsetab-imports.patch
-@@ -0,0 +1,42 @@
-+diff --git a/flanker/addresslib/_parser/parser.py b/flanker/addresslib/_parser/parser.py
-+index 8ce759f..8cedf27 100644
-+--- a/flanker/addresslib/_parser/parser.py
-++++ b/flanker/addresslib/_parser/parser.py
-+@@ -158,31 +158,31 @@ def p_error(p):
-+ # Build the parsers
-+ log.debug('building mailbox parser')
-+ mailbox_parser = yacc.yacc(start='mailbox',
-+                            errorlog=log,
-+-                           tabmodule='mailbox_parsetab',
-++                           tabmodule='flanker.addresslib._parser.mailbox_parsetab',
-+                            debug=False)
-+ 
-+ log.debug('building addr_spec parser')
-+ addr_spec_parser = yacc.yacc(start='addr_spec',
-+                              errorlog=log,
-+-                             tabmodule='addr_spec_parsetab',
-++                             tabmodule='flanker.addresslib._parser.addr_spec_parsetab',
-+                              debug=False)
-+ 
-+ log.debug('building url parser')
-+ url_parser = yacc.yacc(start='url',
-+                        errorlog=log,
-+-                       tabmodule='url_parsetab',
-++                       tabmodule='flanker.addresslib._parser.url_parsetab',
-+                        debug=False)
-+ 
-+ log.debug('building mailbox_or_url parser')
-+ mailbox_or_url_parser = yacc.yacc(start='mailbox_or_url',
-+                                   errorlog=log,
-+-                                  tabmodule='mailbox_or_url_parsetab',
-++                                  tabmodule='flanker.addresslib._parser.mailbox_or_url_parsetab',
-+                                   debug=False)
-+ 
-+ log.debug('building mailbox_or_url_list parser')
-+ mailbox_or_url_list_parser = yacc.yacc(start='mailbox_or_url_list',
-+                                        errorlog=log,
-+-                                       tabmodule='mailbox_or_url_list_parsetab',
-++                                       tabmodule='flanker.addresslib._parser.mailbox_or_url_list_parsetab',
-+                                        debug=False)
-+ 
-+ 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 60535a2f47e1..86d0041b3fef 100644
+index 86d0041b3fef..ffe8094d182c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6218,6 +6218,8 @@ self: super: with self; {
+@@ -6266,6 +6266,7 @@ self: super: with self; {
  
-   flammkuchen = callPackage ../development/python-modules/flammkuchen { };
+   flask-cors = callPackage ../development/python-modules/flask-cors { };
  
-+  flanker = callPackage ../development/python-modules/flanker { };
-+
-   flare-capa = callPackage ../development/python-modules/flare-capa { };
++  flask-debugtoolbar = callPackage ../development/python-modules/flask-debugtoolbar { };
+   flask-dance = callPackage ../development/python-modules/flask-dance { };
  
-   flasgger = callPackage ../development/python-modules/flasgger { };
+   flask-dramatiq = callPackage ../development/python-modules/flask-dramatiq { };
