@@ -1,41 +1,29 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cef-binary: 142.0.10 -> 147.0.10
-Date: Sat, 02 May 2026 20:26:27 +0000
-Message-ID: <513755.c4364654227@nixpkgs.nixlore.dev>
-In-Reply-To: <513755@nixpkgs.nixlore.dev>
-References: <513755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlc: 1.17.2 -> 2.0.0
+Date: Sat, 02 May 2026 21:26:24 +0000
+Message-ID: <513803.c4364755653@nixpkgs.nixlore.dev>
+In-Reply-To: <513803@nixpkgs.nixlore.dev>
+References: <513803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513755#issuecomment-4364654227
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513803#issuecomment-4364755653
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#513755](https://github.com/NixOS/nixpkgs/pull/513755)
+@paperdigits wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: paperdigits is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: paperdigits is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 513755`
-Commit: [`ed11b643dfd7e155068e44a69652475e757bf054`](https://github.com/NixOS/nixpkgs/commit/ed11b643dfd7e155068e44a69652475e757bf054) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed11b643dfd7e155068e44a69652475e757bf054..pull/513755/head))
-Merge: [`e5b778239c0ca2e690038e7cc8ca6ce674999da8`](https://github.com/NixOS/nixpkgs/commit/e5b778239c0ca2e690038e7cc8ca6ce674999da8)
-
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/25260344638
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- cef-binary
-- graphite
-- stremio-linux-shell
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- cef-binary
-- graphite
-- stremio-linux-shell
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
