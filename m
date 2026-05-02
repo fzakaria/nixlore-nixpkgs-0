@@ -1,269 +1,50 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Eval failure: pkgsCross.aarch64-multiplatform
-Date: Sat, 02 May 2026 16:37:57 +0000
-Message-ID: <515906@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] simplelogin: init module and package
+Date: Sat, 02 May 2026 16:41:29 +0000
+Message-ID: <515907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515906
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515907
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since PR : #508944 (based on git bisect) we can't eval the whole nixpkgs `pkgsCross.aarch64-multiplatform` subset.
-This is very useful to run nixpkgs-review against a pull request with `--pkgs pkgsCross.aarch64-multiplatform` (not released in a stable nixpkgs-review release but available in master branch)
+## Things done
 
-logs
-```
- $ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f "<nixpkgs>" --nix-path nixpkgs=/path/to/nixpkgs -qaP --xml --out-path --show-trace --no-allow-import-from-derivation -A pkgsCross.aarch64-multiplatform > /dev/null
+- I had to package a LOT of simpelogins dependencies.
+- I'm just looking for a review of the Nix code developed here, sure there's plenty wrong with commit structure, and would like to split this up into multiple PRs.
+- The module itself has not been tested, just assembled. I'm waiting on a friend to let me borrow their Linux machine.
 
-error:
-       … while querying the derivation named 'aider-chat-playwright-0.86.1-aarch64-unknown-linux-gnu'
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-       … while evaluating the attribute 'out.outPath'
-         at /home/eymeric/code_bidouille/projet/nixpkgs/lib/customisation.nix:427:13:
-          426|               drv.${outputName}.drvPath;
-          427|             outPath =
-             |             ^
-          428|               assert condition;
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-       … while calling the 'getAttr' builtin
-         at «nix-internal»/derivation-internal.nix:50:17:
-           49|     value = commonAttrs // {
-           50|       outPath = builtins.getAttr outputName strict;
-             |                 ^
-           51|       drvPath = strict.drvPath;
-
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
-
-       … while evaluating derivation 'aider-chat-playwright-0.86.1-aarch64-unknown-linux-gnu'
-         whose name attribute is located at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:541:11
-
-       … while evaluating attribute 'makeWrapperArgs' of derivation 'aider-chat-playwright-0.86.1-aarch64-unknown-linux-gnu'
-         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/by-name/ai/aider-chat/package.nix:291:13:
-          290|
-          291|             makeWrapperArgs =
-             |             ^
-          292|               makeWrapperArgs
-
-       … while calling the 'getAttr' builtin
-         at «nix-internal»/derivation-internal.nix:50:17:
-           49|     value = commonAttrs // {
-           50|       outPath = builtins.getAttr outputName strict;
-             |                 ^
-           51|       drvPath = strict.drvPath;
-
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
-
-       … while evaluating derivation 'playwright-browsers'
-         whose name attribute is located at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:541:11
-
-       … while evaluating attribute 'buildCommand' of derivation 'playwright-browsers'
-         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/build-support/trivial-builders/default.nix:80:17:
-           79|         enableParallelBuilding = true;
-           80|         inherit buildCommand name;
-             |                 ^
-           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
-
-       … while calling the 'concatStringsSep' builtin
-         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/build-support/trivial-builders/default.nix:639:11:
-          638|         cd $out
-          639|         ${lib.concatStrings linkCommands}
-             |           ^
-          640|       '';
-
-       … while calling anonymous lambda
-         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/build-support/trivial-builders/default.nix:617:48:
-          616|
-          617|       linkCommands = lib.mapAttrsToList (name: path: ''
-             |                                                ^
-          618|         mkdir -p -- "$(dirname -- ${lib.escapeShellArg "${name}"})"
-
-       … from call site
-         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/build-support/trivial-builders/default.nix:619:20:
-          618|         mkdir -p -- "$(dirname -- ${lib.escapeShellArg "${name}"})"
-          619|         ln -s -- ${lib.escapeShellArg "${path}"} ${lib.escapeShellArg "${name}"}
-             |                    ^
-          620|       '') entries';
-
-       … while calling 'escapeShellArg'
-         at /home/eymeric/code_bidouille/projet/nixpkgs/lib/strings.nix:1202:5:
-         1201|   escapeShellArg =
-         1202|     arg:
-             |     ^
-         1203|     let
-
-       … while evaluating a branch condition
-         at /home/eymeric/code_bidouille/projet/nixpkgs/lib/strings.nix:1206:5:
-         1205|     in
-         1206|     if match "[[:alnum:],._+:@%/-]+" string == null then
-             |     ^
-         1207|       "'${replaceString "'" "'\\''" string}'"
-
-       … while calling the 'match' builtin
-         at /home/eymeric/code_bidouille/projet/nixpkgs/lib/strings.nix:1206:8:
-         1205|     in
-         1206|     if match "[[:alnum:],._+:@%/-]+" string == null then
-             |        ^
-         1207|       "'${replaceString "'" "'\\''" string}'"
-
-       … while evaluating the second argument passed to builtins.match
-
-       … while calling the 'toString' builtin
-         at /home/eymeric/code_bidouille/projet/nixpkgs/lib/strings.nix:1204:16:
-         1203|     let
-         1204|       string = toString arg;
-             |                ^
-         1205|     in
-
-       … while calling the 'getAttr' builtin
-         at «nix-internal»/derivation-internal.nix:50:17:
-           49|     value = commonAttrs // {
-           50|       outPath = builtins.getAttr outputName strict;
-             |                 ^
-           51|       drvPath = strict.drvPath;
-
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
-
-       … while evaluating derivation 'playwright-chromium-headless-shell-aarch64-unknown-linux-gnu'
-         whose name attribute is located at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:541:11
-
-       … while evaluating attribute 'buildInputs' of derivation 'playwright-chromium-headless-shell-aarch64-unknown-linux-gnu'
-         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:593:11:
-          592|           depsHostHost = elemAt (elemAt dependencies 1) 0;
-          593|           buildInputs = elemAt (elemAt dependencies 1) 1;
-             |           ^
-          594|           depsTargetTarget = elemAt (elemAt dependencies 2) 0;
-
-       … while calling anonymous lambda
-         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:505:19:
-          504|             (map (drv: getDev drv.__spliced.hostHost or drv) (checkDependencyList "depsHostHost" depsHostHost))
-          505|             (map (drv: getDev drv.__spliced.hostTarget or drv) (checkDependencyList "buildInputs" buildInputs'))
-             |                   ^
-          506|           ]
-
-       … from call site
-         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:505:24:
-          504|             (map (drv: getDev drv.__spliced.hostHost or drv) (checkDependencyList "depsHostHost" depsHostHost))
-          505|             (map (drv: getDev drv.__spliced.hostTarget or drv) (checkDependencyList "buildInputs" buildInputs'))
-             |                        ^
-          506|           ]
-
-       … while calling 'getOutput'
-         at /home/eymeric/code_bidouille/projet/nixpkgs/lib/attrsets.nix:1923:13:
-         1922|   getOutput =
-         1923|     output: pkg:
-             |             ^
-         1924|     if !pkg ? outputSpecified || !pkg.outputSpecified then pkg.${output} or pkg.out or pkg else pkg;
-
-       … while evaluating a branch condition
-         at /home/eymeric/code_bidouille/projet/nixpkgs/lib/attrsets.nix:1924:5:
-         1923|     output: pkg:
-         1924|     if !pkg ? outputSpecified || !pkg.outputSpecified then pkg.${output} or pkg.out or pkg else pkg;
-             |     ^
-         1925|
-
-       … in the left operand of the OR (||) operator
-         at /home/eymeric/code_bidouille/projet/nixpkgs/lib/attrsets.nix:1924:31:
-         1923|     output: pkg:
-         1924|     if !pkg ? outputSpecified || !pkg.outputSpecified then pkg.${output} or pkg.out or pkg else pkg;
-             |                               ^
-         1925|
-
-       … in the argument of the not operator
-         at /home/eymeric/code_bidouille/projet/nixpkgs/lib/attrsets.nix:1924:9:
-         1923|     output: pkg:
-         1924|     if !pkg ? outputSpecified || !pkg.outputSpecified then pkg.${output} or pkg.out or pkg else pkg;
-             |         ^
-         1925|
-
-       … from call site
-         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:505:31:
-          504|             (map (drv: getDev drv.__spliced.hostHost or drv) (checkDependencyList "depsHostHost" depsHostHost))
-          505|             (map (drv: getDev drv.__spliced.hostTarget or drv) (checkDependencyList "buildInputs" buildInputs'))
-             |                               ^
-          506|           ]
-
-       … while calling anonymous lambda
-         at /home/eymeric/code_bidouille/projet/nixpkgs/lib/lists.nix:347:29:
-          346|   */
-          347|   imap1 = f: list: genList (n: f (n + 1) (elemAt list n)) (length list);
-             |                             ^
-          348|
-
-       … from call site
-         at /home/eymeric/code_bidouille/projet/nixpkgs/lib/lists.nix:347:32:
-          346|   */
-          347|   imap1 = f: list: genList (n: f (n + 1) (elemAt list n)) (length list);
-             |                                ^
-          348|
-
-       … while calling anonymous lambda
-         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:453:18:
-          452|         imap1 (
-          453|           index: dep:
-             |                  ^
-          454|           if dep == null || isDerivation dep || builtins.isString dep || builtins.isPath dep then
-
-       … while evaluating a branch condition
-         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:454:11:
-          453|           index: dep:
-          454|           if dep == null || isDerivation dep || builtins.isString dep || builtins.isPath dep then
-             |           ^
-          455|             dep
-
-       … in the left operand of the OR (||) operator
-         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:454:71:
-          453|           index: dep:
-          454|           if dep == null || isDerivation dep || builtins.isString dep || builtins.isPath dep then
-             |                                                                       ^
-          455|             dep
-
-       … in the left operand of the OR (||) operator
-         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:454:46:
-          453|           index: dep:
-          454|           if dep == null || isDerivation dep || builtins.isString dep || builtins.isPath dep then
-             |                                              ^
-          455|             dep
-
-       … in the left operand of the OR (||) operator
-         at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:454:26:
-          453|           index: dep:
-          454|           if dep == null || isDerivation dep || builtins.isString dep || builtins.isPath dep then
-             |                          ^
-          455|             dep
-
-       … while calling the 'elemAt' builtin
-         at /home/eymeric/code_bidouille/projet/nixpkgs/lib/lists.nix:347:43:
-          346|   */
-          347|   imap1 = f: list: genList (n: f (n + 1) (elemAt list n)) (length list);
-             |                                           ^
-          348|
-
-       error: attribute 'lib' missing
-       at /home/eymeric/code_bidouille/projet/nixpkgs/pkgs/development/web/playwright/chromium-headless-shell.nix:60:7:
-           59|       libgbm
-           60|       libgcc.lib
-             |       ^
-           61|       libxkbcommon
-
-
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/515906
+GitHub: https://github.com/NixOS/nixpkgs/pull/515907
+base-commit: 76bd0dd48c283def8cee73bbcddfef2d48e59035
