@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sub-store-frontend: 2.16.59 -> 2.16.79
-Date: Sat, 02 May 2026 15:57:26 +0000
-Message-ID: <515885.c4364186088@nixpkgs.nixlore.dev>
-In-Reply-To: <515885@nixpkgs.nixlore.dev>
-References: <515885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sub-store: 2.22.6 -> 2.22.15
+Date: Sat, 02 May 2026 15:57:27 +0000
+Message-ID: <515896.c4364186119@nixpkgs.nixlore.dev>
+In-Reply-To: <515896@nixpkgs.nixlore.dev>
+References: <515896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515885#issuecomment-4364186088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515896#issuecomment-4364186119
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
