@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmserve: init at 0.0.8
-Date: Sat, 02 May 2026 09:26:57 +0000
-Message-ID: <515018.merged.1777714017@nixpkgs.nixlore.dev>
-In-Reply-To: <515018@nixpkgs.nixlore.dev>
-References: <515018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kernel updates for 2026-04-30
+Date: Sat, 02 May 2026 09:50:17 +0000
+Message-ID: <515023.c4363533864@nixpkgs.nixlore.dev>
+In-Reply-To: <515023@nixpkgs.nixlore.dev>
+References: <515023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515018
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515023#issuecomment-4363533864
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28be6264e16a75d3ec7450c805a7ef5a0332dbbb.
+@zowoq would you mind modifying the description and/or title so that people can see that "copy fail" is already patched?
+
+That'd help with redundant questions. Thanks!
