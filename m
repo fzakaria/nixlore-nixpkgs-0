@@ -1,24 +1,24 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gcc-unwrapped: enable static-pie by default for static builds
-Date: Sat, 02 May 2026 19:40:41 +0000
-Message-ID: <515233.rc3177126615@nixpkgs.nixlore.dev>
-In-Reply-To: <515233.patch.10d1e4bc7bcb@nixpkgs.nixlore.dev>
-References: <515233@nixpkgs.nixlore.dev> <515233.patch.10d1e4bc7bcb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.django-mdeditor: drop
+Date: Sat, 02 May 2026 19:44:41 +0000
+Message-ID: <515503.rc3177132440@nixpkgs.nixlore.dev>
+In-Reply-To: <515503.patch.8ab8c75c394c@nixpkgs.nixlore.dev>
+References: <515503@nixpkgs.nixlore.dev> <515503.patch.8ab8c75c394c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515233#discussion_r3177126615
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515503#discussion_r3177132440
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-> @@ -19,7 +19,8 @@
->    cargo,
->    staticCompiler ? false,
->    enableShared ? stdenv.targetPlatform.hasSharedLibraries,
-> -  enableDefaultPie ? stdenv.targetPlatform.hasSharedLibraries,
-> +  enableDefaultPie ? stdenv.targetPlatform.canReloc,
-> +  enableDefaultStaticPie ? enableDefaultPie, # static -> static-pie
+> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+> @@ -191,6 +191,8 @@
+>  
+>  - `python3Packages.pikepdf` no longer builds with mupdf support by default, which may be nice in Jupyter and iPython. Build with `withMupdf = true` if this is required.
+>  
+> +- `python3Packages.django-mdeditor` has been removed, as it was unmaintained and the subject of a [significant security vulnerability](https://github.com/NixOS/nixpkgs/issues/515462).
 
-I don't think there is a need for an extra option. We can just add the specs flags when `targetPlatform.isStatic && enableDefaultPie`, or maybe even just the latter.
+```suggestion
+- `python3Packages.django-mdeditor` has been removed, as it was unmaintained upstream and the latest release was vulnerable to a [critical security vulnerability](https://github.com/NixOS/nixpkgs/issues/515462).
+```
