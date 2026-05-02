@@ -1,15 +1,17 @@
-From: "slashformotion" <slashformotion@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radioboat: 0.6.0 -> 0.7.0
-Date: Sat, 02 May 2026 14:53:58 +0000
-Message-ID: <515879.c4364072717@nixpkgs.nixlore.dev>
-In-Reply-To: <515879@nixpkgs.nixlore.dev>
-References: <515879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] slskd: nodejs_20 EOL -> nodejs_24
+Date: Sat, 02 May 2026 14:54:46 +0000
+Message-ID: <515712.r4215138917@nixpkgs.nixlore.dev>
+In-Reply-To: <515712@nixpkgs.nixlore.dev>
+References: <515712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515879#issuecomment-4364072717
-X-GitHub-Login: slashformotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515712#pullrequestreview-4215138917
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built it on my aarch64 macbook and it works as expected
+Approved.
+
+Reviewed-by: melvyn2 <melvyn2@users.noreply.github.com>
