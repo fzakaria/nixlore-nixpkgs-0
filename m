@@ -1,34 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] tree-sitter-grammars.tree-sitter-tera: 0.1.0 -> 0.1.2
-Date: Sat, 02 May 2026 12:14:44 +0000
-Message-ID: <515858.patch.1c28e274b5fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.bbox: 0.9.4 -> 0.9.4-unstable-2025-10-21
+Date: Sat, 02 May 2026 12:14:45 +0000
+Message-ID: <515858.patch.d422aa6cd8a2@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/1c28e274b5fc5081f851b4c343d836ca9128bdf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/d422aa6cd8a202550fc1b04b108f3091f519398c
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Builds have been broken in Hydra since numpy 2. Upstream has fixed this,
+but has not made a release. This bumps to current `main` in the
+meantime.
 ---
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/bbox/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 13eed4ef6a4e..aab0dc9be35a 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -3134,9 +3134,9 @@
+diff --git a/pkgs/development/python-modules/bbox/default.nix b/pkgs/development/python-modules/bbox/default.nix
+index 771a21fa2a44..dd561e53ee69 100644
+--- a/pkgs/development/python-modules/bbox/default.nix
++++ b/pkgs/development/python-modules/bbox/default.nix
+@@ -9,19 +9,20 @@
+   pillow,
+   poetry-core,
+   pyquaternion,
++  loguru,
++  hatchling,
+ }:
+ 
+ buildPythonPackage {
+   pname = "bbox";
+-  version = "0.9.4";
++  version = "0.9.4-unstable-2025-10-21";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "varunagrawal";
+     repo = "bbox";
+-    # matches 0.9.4 on PyPi + tests
+-    rev = "d3f07ed0e38b6015cf4181e3b3edae6a263f8565";
+-    hash = "sha256-FrJ8FhlqwmnEB/QvPlkDfqZncNGPhwY9aagM9yv1LGs=";
++    rev = "ac3bc3036415337722dcaf46ab59f83b38d19828";
++    hash = "sha256-IikvXxIhuZRkODMEiGUsu16GKiwfe62NxE5hOf5OfWk=";
    };
  
-   tera = {
--    version = "0.1.0";
-+    version = "0.1.2";
-     url = "github:uncenter/tree-sitter-tera";
--    hash = "sha256-1Gb947YJnEFrCVKAuz06kwJdKD9PMab/alFJtyYjBso=";
-+    hash = "sha256-zjD92no4d2aGb4HDR0sbnvV/igwsUbO19QnSnT0QtTg=";
-     meta = {
-       license = lib.licenses.mit;
-     };
+   nativeBuildInputs = [ poetry-core ];
+@@ -31,9 +32,14 @@ buildPythonPackage {
+       --replace-warn round_ round
+   '';
+ 
++  build-system = [
++    hatchling
++  ];
++
+   propagatedBuildInputs = [
+     pyquaternion
+     numpy
++    loguru
+   ];
+ 
+   nativeCheckInputs = [
