@@ -1,42 +1,50 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud32: 32.0.8 -> 32.0.9, nextcloud33: 33.0.2 -> 33.0.3
-Date: Sat, 02 May 2026 22:07:41 +0000
-Message-ID: <515733.c4364824702@nixpkgs.nixlore.dev>
-In-Reply-To: <515733@nixpkgs.nixlore.dev>
-References: <515733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pytr: 0.4.7 -> 0.4.9
+Date: Sat, 02 May 2026 22:10:33 +0000
+Message-ID: <515977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515733#issuecomment-4364824702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515977
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/pytr-org/pytr/compare/v0.4.7...v0.4.9
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/pytr-org/pytr/releases/tag/v0.4.9
 
-Command: `nixpkgs-review pr 515733 --additional-package nextcloud33.tests --additional-package nextcloud32.tests`
-Commit: `4e798b9e350a6ae60d052cbe60b41647b971ef1a`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- nextcloud32
-- nextcloud32.tests.basic32
-- nextcloud32.tests.with-declarative-redis-and-secrets32
-- nextcloud32.tests.with-mail32
-- nextcloud32.tests.with-mysql-and-memcached32
-- nextcloud32.tests.with-objectstore32
-- nextcloud32.tests.with-postgresql-and-redis32
-- nextcloud32.tests.without-admin-user32
-- nextcloud33
-- nextcloud33.tests.basic33
-- nextcloud33.tests.with-declarative-redis-and-secrets33
-- nextcloud33.tests.with-mail33
-- nextcloud33.tests.with-mysql-and-memcached33
-- nextcloud33.tests.with-objectstore33
-- nextcloud33.tests.with-postgresql-and-redis33
-- nextcloud33.tests.without-admin-user33
+GitHub: https://github.com/NixOS/nixpkgs/pull/515977
+base-commit: c03431a443309ba7c8e38732956da8615f3ab949
