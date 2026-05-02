@@ -1,24 +1,19 @@
 From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: OVMF (AAVMF): broken on nixos-unstable?
-Date: Sat, 02 May 2026 19:03:13 +0000
-Message-ID: <485220.c4364516249@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2026 19:19:28 +0000
+Message-ID: <485220.c4364543363@nixpkgs.nixlore.dev>
 In-Reply-To: <485220@nixpkgs.nixlore.dev>
 References: <485220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485220#issuecomment-4364516249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485220#issuecomment-4364543363
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made an interesting discovery just now.
+I actually now have a VM booted, with Secure Boot enabled, using OVMF with `QEMU_PV_VARS=true` and a JSON vars created with `virt-firmware-rs`.
 
-```
-- "-machine" "type=virt,gic-version=max"
-+ "-machine" "type=virt"
-```
+This basically is a path towards removing the msVarTemplate stuff entirely, and/or replaced with the simpler `virt-firmware-rs/virt-fw-vars-setup` utility.
 
-and now my qemu machine is booting with newer OVMF firmware. I'm not super familiar with this space. An LLM suggested that maybe gic-version=max was picking a ... version higher than my OVMF supports. But that doesn't make sense, as `gic-version=max` works with the 2024xx firmware.
-
-Maybe there's an OVMF regression specifically around the gic version, or they broke the later version(s) of GIC support? I'm not sure.
+Hopefully I'll update https://github.com/NixOS/nixpkgs/pull/489505 soon, now that this boot issue has been somewhat cleared up.
