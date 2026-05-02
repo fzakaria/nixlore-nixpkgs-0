@@ -1,17 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distribution: 3.1.0 -> 3.1.1
-Date: Sat, 02 May 2026 07:59:39 +0000
-Message-ID: <515679.r4214717173@nixpkgs.nixlore.dev>
-In-Reply-To: <515679@nixpkgs.nixlore.dev>
-References: <515679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/network-interfaces: remove network-setup [v2]
+Date: Sat, 02 May 2026 08:01:40 +0000
+Message-ID: <515773.r4214718456@nixpkgs.nixlore.dev>
+In-Reply-To: <515773@nixpkgs.nixlore.dev>
+References: <515773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515679#pullrequestreview-4214717173
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515773#pullrequestreview-4214718456
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
