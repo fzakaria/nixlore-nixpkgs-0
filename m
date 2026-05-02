@@ -1,63 +1,37 @@
-From: "Benedikt Ritter" <beneritter@gmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkstyle: use finalAttrs instead of rec
-Date: Sat, 02 May 2026 19:59:27 +0000
-Message-ID: <515953.patch.55374620d1d6@nixpkgs.nixlore.dev>
-In-Reply-To: <515953@nixpkgs.nixlore.dev>
-References: <515953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode: 1.14.31 -> 1.14.33
+Date: Sat, 02 May 2026 20:05:47 +0000
+Message-ID: <515954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515953/commits/55374620d1d6e311c9568d6fabd17a15307c6450
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515954
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/checkstyle/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+https://github.com/anomalyco/opencode/releases/tag/v1.14.33
 
-diff --git a/pkgs/by-name/ch/checkstyle/package.nix b/pkgs/by-name/ch/checkstyle/package.nix
-index 03ada727ad34..1cc0604b37ae 100644
---- a/pkgs/by-name/ch/checkstyle/package.nix
-+++ b/pkgs/by-name/ch/checkstyle/package.nix
-@@ -7,14 +7,14 @@
-   nix-update-script,
- }:
- 
--maven.buildMavenPackage rec {
-+maven.buildMavenPackage (finalAttrs: {
-   version = "13.2.0";
-   pname = "checkstyle";
- 
-   src = fetchFromGitHub {
-     owner = "checkstyle";
-     repo = "checkstyle";
--    tag = "checkstyle-${version}";
-+    tag = "checkstyle-${finalAttrs.version}";
-     hash = "sha256-f9jJK9zp7sm8VEn30qQA73+ynARJWY3BxbSMEppEDlk=";
-   };
- 
-@@ -31,7 +31,7 @@ maven.buildMavenPackage rec {
-     runHook preInstall
- 
-     mkdir -p $out/bin $out/share/checkstyle
--    install -Dm644 target/checkstyle-${version}-all.jar $out/share/checkstyle/checkstyle-all.jar
-+    install -Dm644 target/checkstyle-${finalAttrs.version}-all.jar $out/share/checkstyle/checkstyle-all.jar
- 
-     makeWrapper ${jre}/bin/java $out/bin/checkstyle \
-       --add-flags "-jar $out/share/checkstyle/checkstyle-all.jar"
-@@ -50,7 +50,7 @@ maven.buildMavenPackage rec {
-       Conventions, but is highly configurable.
-     '';
-     homepage = "https://checkstyle.org/";
--    changelog = "https://checkstyle.org/releasenotes.html#Release_${version}";
-+    changelog = "https://checkstyle.org/releasenotes.html#Release_${finalAttrs.version}";
-     sourceProvenance = with lib.sourceTypes; [
-       fromSource
-       binaryBytecode
-@@ -62,4 +62,4 @@ maven.buildMavenPackage rec {
-     ];
-     inherit (jre.meta) platforms;
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests).
+  - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
+  - [ ] Tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR (launched async, results will post as comment). See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage).
+- [x] Tested basic functionality of all binary files (`./result/bin/opencode --version` verified).
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515954
+base-commit: ef9f6da0223a436f9d328c918d44ed46a378ce18
