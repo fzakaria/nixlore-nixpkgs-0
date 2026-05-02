@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isso: 0.13.0 -> 0.14.0
-Date: Sat, 02 May 2026 17:10:44 +0000
-Message-ID: <515781.merged.1777741844@nixpkgs.nixlore.dev>
-In-Reply-To: <515781@nixpkgs.nixlore.dev>
-References: <515781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tinygltf: 2.9.7 -> 3.0.0
+Date: Sat, 02 May 2026 17:11:34 +0000
+Message-ID: <515799.c4364321085@nixpkgs.nixlore.dev>
+In-Reply-To: <515799@nixpkgs.nixlore.dev>
+References: <515799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515781
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515799#issuecomment-4364321085
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d57ebf974925c901bee4ac1fe7a2e54f04b605a5.
+It seems `stb` isn't handled yet.
+Could you take a look at the [debian patches](https://sources.debian.org/patches/tinygltf/2.9.7+dfsg-1/)?
+They look more comprehensive.
