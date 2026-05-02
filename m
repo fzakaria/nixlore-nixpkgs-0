@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "f8thl3ss" <f8thl3ss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imapgoose: fix to work on any unix platform
-Date: Sat, 02 May 2026 15:10:56 +0000
-Message-ID: <508164.merged.1777734656@nixpkgs.nixlore.dev>
-In-Reply-To: <508164@nixpkgs.nixlore.dev>
-References: <508164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tableplus: 0.1.284 -> 0.1.296
+Date: Sat, 02 May 2026 19:58:13 +0000
+Message-ID: <508352.c4364606218@nixpkgs.nixlore.dev>
+In-Reply-To: <508352@nixpkgs.nixlore.dev>
+References: <508352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508164
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508352#issuecomment-4364606218
+X-GitHub-Login: f8thl3ss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d6aedcab0d6c04265f98e9ea7a9f25642c48f96.
+> LGTM once you fix the lint
+
+Should be good now! Thanks for the review :)
