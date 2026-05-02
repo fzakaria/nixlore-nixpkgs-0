@@ -1,130 +1,41 @@
-From: "3JlOy_PYCCKUI" <3jl0y_pycckui@riseup.net>
+From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] tomato-c: 0-unstable-2025-11-11 -> 1.2.2
-Date: Sat, 02 May 2026 12:15:05 +0000
-Message-ID: <515858.patch.56c4d16c73eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] shadershark: fix build with GCC 15
+Date: Sat, 02 May 2026 12:15:06 +0000
+Message-ID: <515858.patch.8099408c8eec@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/56c4d16c73ebd3c96f96e93711d4bad0699e628e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/8099408c8eecd2d8d806f4e87b12d693e3f4549d
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tomato-c/package.nix | 68 +++++++++++++++++++---------
- 1 file changed, 47 insertions(+), 21 deletions(-)
+x11.h calls getpid() without including <unistd.h>, which used to be
+pulled in transitively by libstdc++ headers.
 
-diff --git a/pkgs/by-name/to/tomato-c/package.nix b/pkgs/by-name/to/tomato-c/package.nix
-index 843a1991ef3e..8d6f971d2470 100644
---- a/pkgs/by-name/to/tomato-c/package.nix
-+++ b/pkgs/by-name/to/tomato-c/package.nix
-@@ -4,60 +4,86 @@
-   fetchFromGitHub,
-   libnotify,
-   makeWrapper,
--  mpv,
-+  makeDesktopItem,
-+  copyDesktopItems,
-   ncurses,
-+  alsa-lib,
-+  libpulseaudio,
-   pkg-config,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tomato-c";
--  version = "0-unstable-2025-11-11";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "gabrielzschmitz";
-     repo = "Tomato.C";
--    rev = "590224cbbf0f53f09d33080c4e83797a11ad02d1";
--    hash = "sha256-TVvCqWWjfFHcFOMEO9frfrs9638cOjkV8yvqavdzdmI=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-by6ed/lZ2XABCMxjWN/iTKIg3cUX5+B/3s2oe3tzo8I=";
+Hydra build: https://hydra.nixos.org/build/352537094
+
+Assisted-by: Claude Code (claude-sonnet-5-5)
+---
+ pkgs/by-name/sh/shadershark/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/sh/shadershark/package.nix b/pkgs/by-name/sh/shadershark/package.nix
+index 80888fac95c3..6cc22cba5fba 100644
+--- a/pkgs/by-name/sh/shadershark/package.nix
++++ b/pkgs/by-name/sh/shadershark/package.nix
+@@ -24,6 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-AYZWfqMckPKgXNIX9kAAv1mvD3opLi5EUElFsigiF3c=";
    };
  
++  postPatch = ''
++    substituteInPlace x11.h \
++      --replace-fail "#include <cstring>" "#include <cstring>
++    #include <unistd.h>"
++  '';
++
    nativeBuildInputs = [
-     makeWrapper
      pkg-config
-+    copyDesktopItems
-   ];
- 
-   buildInputs = [
-     libnotify
--    mpv
-     ncurses
-   ];
- 
-+  enableParallelBuilding = true;
-   makeFlags = [
-+    "-C build"
-+    "DATAPREFIX=${placeholder "out"}/share/tomato"
-     "PREFIX=${placeholder "out"}"
-   ];
- 
--  installFlags = [
--    "CPPFLAGS=$NIX_CFLAGS_COMPILE"
--    "LDFLAGS=$NIX_LDFLAGS"
--  ];
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 build/${finalAttrs.meta.mainProgram} $out/bin/${finalAttrs.meta.mainProgram}
-+    wrapProgram "$out/bin/tomato" \
-+      --prefix LD_LIBRARY_PATH : ${
-+        lib.makeLibraryPath [
-+          alsa-lib
-+          libpulseaudio
-+        ]
-+      }
-+    mkdir -p $out/share/tomato/{sprites,sounds,icons}
-+    cp resources/sprites/*.asc $out/share/tomato/sprites/
-+    cp resources/sounds/*.mp3 $out/share/tomato/sounds/
-+    cp resources/icons/* $out/share/tomato/icons/
- 
--  postFixup = ''
--    for file in $out/bin/*; do
--      wrapProgram $file \
--        --prefix PATH : ${
--          lib.makeBinPath [
--            libnotify
--            mpv
--          ]
--        }
--    done
-+    runHook postInstall
-   '';
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "Tomato.c";
-+      desktopName = "Pomodoro timer";
-+      comment = finalAttrs.meta.description;
-+      icon = "tomato";
-+      exec = finalAttrs.meta.mainProgram;
-+      terminal = true;
-+      categories = [ "Utility" ];
-+      keywords = [
-+        "pomodoro"
-+        "productivity"
-+        "timer"
-+      ];
-+    })
-+  ];
-+
-   strictDeps = true;
- 
-   meta = {
-     homepage = "https://github.com/gabrielzschmitz/Tomato.C";
--    description = "Pomodoro timer written in pure C";
--    license = lib.licenses.gpl3Plus;
-+    description = "Terminal-based pomodoro timer written in pure C";
-+    changelog = "https://github.com/gabrielzschmitz/Tomato.C/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ _3JlOy-PYCCKUi ];
-     mainProgram = "tomato";
-     platforms = lib.platforms.unix;
+     makeWrapper
