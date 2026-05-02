@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfr: 0.9.10 -> 0.9.11
-Date: Sat, 02 May 2026 06:15:48 +0000
-Message-ID: <515759.patch.292e6487ca12@nixpkgs.nixlore.dev>
-In-Reply-To: <515759@nixpkgs.nixlore.dev>
-References: <515759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] act: 0.2.87 -> 0.2.88
+Date: Sat, 02 May 2026 06:16:57 +0000
+Message-ID: <515727.r4214561544@nixpkgs.nixlore.dev>
+In-Reply-To: <515727@nixpkgs.nixlore.dev>
+References: <515727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515759/commits/292e6487ca12594f64a68241c988c3edc4b5d46c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515727#pullrequestreview-4214561544
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xf/xfr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/xf/xfr/package.nix b/pkgs/by-name/xf/xfr/package.nix
-index c0c6577b7be0..0fd909f2b978 100644
---- a/pkgs/by-name/xf/xfr/package.nix
-+++ b/pkgs/by-name/xf/xfr/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xfr";
--  version = "0.9.10";
-+  version = "0.9.11";
- 
-   src = fetchFromGitHub {
-     owner = "lance0";
-     repo = "xfr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8vZ/29B7bdiWd+ckwMUPUMWHYtrgoIlzw3wM6khtrZo=";
-+    hash = "sha256-m41hICpbx8aZprKrjdAdvoDEzCi8gLoLia6TTi/AThY=";
-   };
- 
--  cargoHash = "sha256-Vkh1Rb1/MKN+8Rc00iVfrK4x3AcmyKVQ8FMQX2JhZX4=";
-+  cargoHash = "sha256-uUKAjq8jj/NPpi5DHktNGBLWvecSPUwYdMQF/4o7JnM=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
