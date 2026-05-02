@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep: 1.152.0 -> 1.161.0
-Date: Sat, 02 May 2026 16:23:10 +0000
-Message-ID: <506451.merged.1777738990@nixpkgs.nixlore.dev>
-In-Reply-To: <506451@nixpkgs.nixlore.dev>
-References: <506451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gridcoin-research: 5.4.9.0 -> 5.5.0.0
+Date: Sat, 02 May 2026 16:49:55 +0000
+Message-ID: <506438.c4364283743@nixpkgs.nixlore.dev>
+In-Reply-To: <506438@nixpkgs.nixlore.dev>
+References: <506438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506451
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506438#issuecomment-4364283743
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 502ec659a18f364794a41f1d2799f1058c6b8903.
+Could you split `pkgs/by-name` migration into a separate commit from the rest of the changes? That would make it easier to review.
