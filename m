@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotdl: 4.4.3 -> 4.4.4
-Date: Sat, 02 May 2026 22:01:24 +0000
-Message-ID: <515743.c4364812762@nixpkgs.nixlore.dev>
-In-Reply-To: <515743@nixpkgs.nixlore.dev>
-References: <515743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rocketchat-api: 3.6.0 -> 3.6.1
+Date: Sat, 02 May 2026 22:01:56 +0000
+Message-ID: <515932.c4364813608@nixpkgs.nixlore.dev>
+In-Reply-To: <515932@nixpkgs.nixlore.dev>
+References: <515932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515743#issuecomment-4364812762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515932#issuecomment-4364813608
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 515743`
-Commit: `bb642659a85ef0f3dca21f7fb0788a20e4c0cfb9`
+Command: `nixpkgs-review pr 515932`
+Commit: `961f3acb9fda006d504a19f3cf137cc559c72724`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 4 packages built:
 
-- python313Packages.datastar-py
-- python313Packages.datastar-py.dist
-- python314Packages.datastar-py
-- python314Packages.datastar-py.dist
-- spotdl
-- spotdl.dist
+- python313Packages.rocketchat-api
+- python313Packages.rocketchat-api.dist
+- python314Packages.rocketchat-api
+- python314Packages.rocketchat-api.dist
