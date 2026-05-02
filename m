@@ -1,12 +1,12 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] incus: 6.23.0 -> 7.0.0
-Date: Sat, 02 May 2026 11:46:13 +0000
-Message-ID: <515853.patch.ae202eac1f31@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] incus-lts: 6.0.6-unstable-2026-03-27 -> 7.0.0
+Date: Sat, 02 May 2026 11:46:14 +0000
+Message-ID: <515853.patch.6f28fa0488ca@nixpkgs.nixlore.dev>
 In-Reply-To: <515853@nixpkgs.nixlore.dev>
 References: <515853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515853/commits/ae202eac1f3156924e4daa4beee60e392c76cba6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515853/commits/6f28fa0488ca63295dd77248f6eb5aee3848e37f
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,22 +32,115 @@ Advisories:
 - https://github.com/lxc/incus/security/advisories/GHSA-c839-4qxr-j4x3 (Low)
 - https://github.com/lxc/incus/security/advisories/GHSA-67wx-r9xr-x75x (Low)
 ---
- pkgs/by-name/in/incus/package.nix | 84 +++++++++++++++++++++++++++++--
- 1 file changed, 80 insertions(+), 4 deletions(-)
+ doc/release-notes/rl-2605.section.md          |  2 +
+ ...b7e3ec65b4d0e166e2127d9f1835320165b8.patch | 29 ------
+ ...fb06f66f83ca95efa1b9386fceeaa1c9e11b.patch | 28 ------
+ pkgs/by-name/in/incus/lts.nix                 | 91 +++++++++++++++++--
+ 4 files changed, 83 insertions(+), 67 deletions(-)
+ delete mode 100644 pkgs/by-name/in/incus/0c37b7e3ec65b4d0e166e2127d9f1835320165b8.patch
+ delete mode 100644 pkgs/by-name/in/incus/572afb06f66f83ca95efa1b9386fceeaa1c9e11b.patch
 
-diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
-index 222218914368..a42740e649c0 100644
---- a/pkgs/by-name/in/incus/package.nix
-+++ b/pkgs/by-name/in/incus/package.nix
-@@ -1,8 +1,84 @@
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index 6a750ebde07f..84ee336f3fd6 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -308,6 +308,8 @@
+   If your SQLite database is corrupted, the migration might fail and require [manual intervention](https://github.com/louislam/uptime-kuma/issues/5281).
+   See the [migration guide](https://github.com/louislam/uptime-kuma/wiki/Migration-From-v1-To-v2) for more information.
+ 
++- `incus-lts` has been updated from v6 to v7
++
+ - The `libcxxhardeningextensive` hardening flag has been **disabled** by default. Enabling it by default in 25.11 was unintentional and may have had a negative effect on performance in some cases. `libcxxhardeningfast` remains enabled by default.
+ 
+ - The packages `ibtool`, `actool` and `re-plistbuddy` have been added, providing reimplementations of the corresponding proprietary Apple tools. They are more compatible with the originals than the previously existing `xcbuild` package, and should enable more darwin software to be built from source.
+diff --git a/pkgs/by-name/in/incus/0c37b7e3ec65b4d0e166e2127d9f1835320165b8.patch b/pkgs/by-name/in/incus/0c37b7e3ec65b4d0e166e2127d9f1835320165b8.patch
+deleted file mode 100644
+index d4f9cfccc21a..000000000000
+--- a/pkgs/by-name/in/incus/0c37b7e3ec65b4d0e166e2127d9f1835320165b8.patch
++++ /dev/null
+@@ -1,29 +0,0 @@
+-From 0c37b7e3ec65b4d0e166e2127d9f1835320165b8 Mon Sep 17 00:00:00 2001
+-From: =?UTF-8?q?St=C3=A9phane=20Graber?= <stgraber@stgraber.org>
+-Date: Fri, 6 Sep 2024 17:07:11 -0400
+-Subject: [PATCH] incusd/instance/qemu: Make O_DIRECT conditional on
+- directCache
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-Signed-off-by: Stéphane Graber <stgraber@stgraber.org>
+----
+- internal/server/instance/drivers/driver_qemu.go | 4 +++-
+- 1 file changed, 3 insertions(+), 1 deletion(-)
+-
+-diff --git a/internal/server/instance/drivers/driver_qemu.go b/internal/server/instance/drivers/driver_qemu.go
+-index 5a94c9db43..9609b73c1b 100644
+---- a/internal/server/instance/drivers/driver_qemu.go
+-+++ b/internal/server/instance/drivers/driver_qemu.go
+-@@ -4276,7 +4276,9 @@ func (d *qemu) addDriveConfig(qemuDev map[string]string, bootIndexes map[string]
+- 				permissions = unix.O_RDONLY
+- 			}
+- 
+--			permissions |= unix.O_DIRECT
+-+			if directCache {
+-+				permissions |= unix.O_DIRECT
+-+			}
+- 
+- 			f, err := os.OpenFile(driveConf.DevPath, permissions, 0)
+- 			if err != nil {
+diff --git a/pkgs/by-name/in/incus/572afb06f66f83ca95efa1b9386fceeaa1c9e11b.patch b/pkgs/by-name/in/incus/572afb06f66f83ca95efa1b9386fceeaa1c9e11b.patch
+deleted file mode 100644
+index e918deb8569c..000000000000
+--- a/pkgs/by-name/in/incus/572afb06f66f83ca95efa1b9386fceeaa1c9e11b.patch
++++ /dev/null
+@@ -1,28 +0,0 @@
+-From 572afb06f66f83ca95efa1b9386fceeaa1c9e11b Mon Sep 17 00:00:00 2001
+-From: =?UTF-8?q?St=C3=A9phane=20Graber?= <stgraber@stgraber.org>
+-Date: Fri, 6 Sep 2024 15:51:35 -0400
+-Subject: [PATCH] incusd/instance/qemu: Set O_DIRECT when passing in FDs
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-This is required in most cases with QEMU 9.1.0.
+-
+-Signed-off-by: Stéphane Graber <stgraber@stgraber.org>
+----
+- internal/server/instance/drivers/driver_qemu.go | 2 ++
+- 1 file changed, 2 insertions(+)
+-
+-diff --git a/internal/server/instance/drivers/driver_qemu.go b/internal/server/instance/drivers/driver_qemu.go
+-index 37da21f42f..e25aab0667 100644
+---- a/internal/server/instance/drivers/driver_qemu.go
+-+++ b/internal/server/instance/drivers/driver_qemu.go
+-@@ -4277,6 +4277,8 @@ func (d *qemu) addDriveConfig(qemuDev map[string]string, bootIndexes map[string]
+- 				permissions = unix.O_RDONLY
+- 			}
+- 
+-+			permissions |= unix.O_DIRECT
+-+
+- 			f, err := os.OpenFile(driveConf.DevPath, permissions, 0)
+- 			if err != nil {
+- 				return fmt.Errorf("Failed opening file descriptor for disk device %q: %w", driveConf.DevName, err)
+diff --git a/pkgs/by-name/in/incus/lts.nix b/pkgs/by-name/in/incus/lts.nix
+index 4b9ece2bc59e..a69ea11df4c5 100644
+--- a/pkgs/by-name/in/incus/lts.nix
++++ b/pkgs/by-name/in/incus/lts.nix
+@@ -1,16 +1,87 @@
  import ./generic.nix {
--  hash = "sha256-I+wwpsFGDX0W7pwzROGW1ZDHx+C7uc61ypO45BzOhoE=";
--  version = "6.23.0";
--  vendorHash = "sha256-R4q0FNu33qZrHrZQTqPCfw7FNUv6itl7y2AxdRF19CQ=";
--  patches = [ ];
+-  hash = "sha256-DgPSH5t1Zx2X9T8dbpz54M5nXNcCJbdfcq9AEd8kmYo=";
+-  version = "6.0.6-unstable-2026-03-27";
+-  vendorHash = "sha256-bVJwg9VaiSgfpKo+e2oMsYgmaKk42dktq0pahcfbjp0=";
+-  rev = "d0f2c86fcb4a7d38343807c83ea3541bb4661e1e";
+-  patches = [
+-    # qemu 9.1 compat, remove when added to LTS
+-    ./572afb06f66f83ca95efa1b9386fceeaa1c9e11b.patch
+-    ./0c37b7e3ec65b4d0e166e2127d9f1835320165b8.patch
+-  ];
 +  hash = "sha256-7s2gc+78O8jKypVe1itaUrsLPa2mLjNgUUrR/cv7ITA=";
 +  version = "7.0.0";
 +  vendorHash = "sha256-6irMB3hpWcxDuMQBxWXnhMLAOwTAl63JX6JJZMQXf5E=";
+   lts = true;
 +  patches = fetchpatch2: [
 +    (fetchpatch2 {
 +      name = "doc-devices-disk_Fix-broken-link.patch";
@@ -126,5 +219,8 @@ index 222218914368..a42740e649c0 100644
 +    })
 +  ];
    nixUpdateExtraArgs = [
-     "--override-filename=pkgs/by-name/in/incus/package.nix"
+-    "--version-regex=^v(6\\.0\\.[0-9]+)$"
++    "--version-regex=^v(7\\.0\\.[0-9]+)$"
+     "--override-filename=pkgs/by-name/in/incus/lts.nix"
    ];
+ }
