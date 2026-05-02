@@ -1,41 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] python3Packages.es-client: use elasticsearch9
-Date: Sat, 02 May 2026 16:41:51 +0000
-Message-ID: <515908.patch.4f5b5591c8ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] python3Packages.haystack-ai: migrate to finalAttrs
+Date: Sat, 02 May 2026 16:41:52 +0000
+Message-ID: <515908.patch.ed32ecc7baee@nixpkgs.nixlore.dev>
 In-Reply-To: <515908@nixpkgs.nixlore.dev>
 References: <515908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515908/commits/4f5b5591c8ee2a664a1a5d36d8ceea61d494bb1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515908/commits/ed32ecc7baee2754c91bbe39c59d78ecfa7054df
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/untergeek/es_client/releases/tag/v9.0.2
 ---
- pkgs/development/python-modules/es-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/haystack-ai/default.nix      | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/es-client/default.nix b/pkgs/development/python-modules/es-client/default.nix
-index bdc4958d1ec0..5f624423b41c 100644
---- a/pkgs/development/python-modules/es-client/default.nix
-+++ b/pkgs/development/python-modules/es-client/default.nix
-@@ -7,7 +7,7 @@
-   dotmap,
-   ecs-logging,
-   elastic-transport,
--  elasticsearch8,
-+  elasticsearch9,
-   fetchFromGitHub,
-   hatchling,
-   mock,
-@@ -42,7 +42,7 @@ buildPythonPackage (finalAttrs: {
-     dotmap
-     ecs-logging
-     elastic-transport
--    elasticsearch8
-+    elasticsearch9
-     pyyaml
-     tiered-debug
-     voluptuous
+diff --git a/pkgs/development/python-modules/haystack-ai/default.nix b/pkgs/development/python-modules/haystack-ai/default.nix
+index 07252bc18662..912fcd90180f 100644
+--- a/pkgs/development/python-modules/haystack-ai/default.nix
++++ b/pkgs/development/python-modules/haystack-ai/default.nix
+@@ -89,7 +89,7 @@
+   weaviate-client,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "haystack-ai";
+   version = "2.22.0";
+   pyproject = true;
+@@ -97,13 +97,11 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "deepset-ai";
+     repo = "haystack";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-QqQTlyVUJU90lzMUe43Qd0WXXaxUi/53apvz/GlrsY0=";
+   };
+ 
+-  nativeBuildInputs = [
+-    hatchling
+-  ];
++  nativeBuildInputs = [ hatchling ];
+ 
+   pythonRemoveDeps = [
+     # We call it faiss, not faiss-cpu.
+@@ -260,13 +258,16 @@ buildPythonPackage rec {
+   meta = {
+     description = "LLM orchestration framework to build customizable, production-ready LLM applications";
+     longDescription = ''
+-      LLM orchestration framework to build customizable, production-ready LLM applications. Connect components (models, vector DBs, file converters) to pipelines or agents that can interact with your data. With advanced retrieval methods, it's best suited for building RAG, question answering, semantic search or conversational agent chatbots
++      LLM orchestration framework to build customizable, production-ready LLM applications. Connect components
++      (models, vector DBs, file converters) to pipelines or agents that can interact with your data. With
++      advanced retrieval methods, it's best suited for building RAG, question answering, semantic search
++      or conversational agent chatbots
+     '';
+-    changelog = "https://github.com/deepset-ai/haystack/releases/tag/${src.tag}";
++    changelog = "https://github.com/deepset-ai/haystack/releases/tag/${finalAttrs.src.tag}";
+     homepage = "https://github.com/deepset-ai/haystack";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ happysalada ];
+     # https://github.com/deepset-ai/haystack/issues/5304
+     broken = lib.versionAtLeast pydantic.version "2";
+   };
+-}
++})
