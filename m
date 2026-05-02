@@ -1,57 +1,101 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spotdl: 4.4.3 -> 4.4.4
-Date: Sat, 02 May 2026 04:45:30 +0000
-Message-ID: <515743.patch.bb642659a85e@nixpkgs.nixlore.dev>
-In-Reply-To: <515743@nixpkgs.nixlore.dev>
-References: <515743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topydo: 0.14 -> 0.16
+Date: Sat, 02 May 2026 04:49:55 +0000
+Message-ID: <515739.c4362983596@nixpkgs.nixlore.dev>
+In-Reply-To: <515739@nixpkgs.nixlore.dev>
+References: <515739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515743/commits/bb642659a85ef0f3dca21f7fb0788a20e4c0cfb9
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515739#issuecomment-4362983596
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/spotDL/spotify-downloader/compare/v4.4.3...v4.4.4
+## `nixpkgs-review` result
 
-Changelog: https://github.com/spotDL/spotify-downloader/releases/tag/v4.4.4
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515739`
+Commit: [`6c17f3c302b477bfcdc39f890e206b71651b86bf`](https://github.com/NixOS/nixpkgs/commit/6c17f3c302b477bfcdc39f890e206b71651b86bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6c17f3c302b477bfcdc39f890e206b71651b86bf..pull/515739/head))
+Merge: [`eb19a886e08bd7717fcfbd8681de23598d4f7144`](https://github.com/NixOS/nixpkgs/commit/eb19a886e08bd7717fcfbd8681de23598d4f7144)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25244026317
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-515739-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/4zr018ampcskrbh8vgsivf5szwmz4cvq-topydo-0.16 \
+  /nix/store/568cpb1kf2qdgyj6ds3n8bwd1nd6dmkv-topydo-0.16-dist
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-515739-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/ml8f5gdirrkq50qch5ql4ivdzxx2836g-topydo-0.16 \
+  /nix/store/49d27sdxhxjf9y0vbm7k52l2j3vvrwfz-topydo-0.16-dist
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-515739-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/lapj4p09z0lwm4mlshhy5a9k0rird6i3-topydo-0.16 \
+  /nix/store/1mc7qjrfrjxnvx3i7mfvli3sykj8w9sj-topydo-0.16-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-515739-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/ryxhnhr7mldryfrz1bi6b0qnvb625x5j-topydo-0.16 \
+  /nix/store/3iqchiiy0dddgjws23lfcypb9cqsl711-topydo-0.16-dist
+```
 ---
- pkgs/by-name/sp/spotdl/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/sp/spotdl/package.nix b/pkgs/by-name/sp/spotdl/package.nix
-index f371f96ab698..7abb861e6d2e 100644
---- a/pkgs/by-name/sp/spotdl/package.nix
-+++ b/pkgs/by-name/sp/spotdl/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "spotdl";
--  version = "4.4.3";
-+  version = "4.4.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "spotDL";
-     repo = "spotify-downloader";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-opbbcYjsR+xuo2uQ7Ic/2+BfkiwdEe1xD/whRonDBWo=";
-+    hash = "sha256-GKkkYA1Z6YsthIKE8Hf/vKRHU7kPCKabOh28i/JSSOc=";
-   };
- 
-   build-system = with python3Packages; [ hatchling ];
-@@ -26,11 +26,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     with python3Packages;
-     [
-       beautifulsoup4
-+      datastar-py
-       fastapi
-+      jinja2
-       mutagen
-       platformdirs
-       pydantic
-       pykakasi
-+      python-multipart
-       python-slugify
-       pytube
-       rapidfuzz
+  :white_check_mark: 2 packages built:
+
+- topydo
+- topydo.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- topydo
+- topydo.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- topydo
+- topydo.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- topydo
+- topydo.dist
