@@ -1,51 +1,60 @@
-From: "skykanin" <skykanin@users.noreply.github.com>
+From: "skykanin" <3789764+skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ani-cli: 4.11 -> 4.14
-Date: Sat, 02 May 2026 18:32:43 +0000
-Message-ID: <515933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ani-cli: 4.11 -> 4.14
+Date: Sat, 02 May 2026 18:32:44 +0000
+Message-ID: <515933.patch.34e0a452b8e4@nixpkgs.nixlore.dev>
+In-Reply-To: <515933@nixpkgs.nixlore.dev>
+References: <515933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515933/commits/34e0a452b8e47d51f5fdc7db05692705db574dc3
 X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes made:
-- update ani-cli to version 4.14
-- add new required runtime dependency `openssl`
-- add `sourceProvenance` to `meta` attrset
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515933
-base-commit: ac3bc672c54dba04e740c6c50e1cf71ce306bf20
+ pkgs/by-name/an/ani-cli/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/an/ani-cli/package.nix b/pkgs/by-name/an/ani-cli/package.nix
+index 58dcf2ddb4ec..79b1d8bdab15 100644
+--- a/pkgs/by-name/an/ani-cli/package.nix
++++ b/pkgs/by-name/an/ani-cli/package.nix
+@@ -8,6 +8,7 @@
+   curl,
+   catt,
+   syncplay,
++  openssl,
+   ffmpeg,
+   fzf,
+   aria2,
+@@ -27,17 +28,18 @@ in
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "ani-cli";
+-  version = "4.11";
++  version = "4.14";
+ 
+   src = fetchFromGitHub {
+     owner = "pystardust";
+     repo = "ani-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gQprGtKXXpDm66dFWsrriL4G0NPav+nqm8T6wkdbgk8=";
++    hash = "sha256-OyCKDN89sBz59+3JncMDyNOq8UMqqjara+A0Owo3oko=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+   runtimeInputs = [
++    openssl
+     gnugrep
+     gnused
+     curl
+@@ -70,5 +72,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     ];
+     platforms = lib.platforms.unix;
+     mainProgram = "ani-cli";
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++    ];
+   };
+ })
