@@ -1,15 +1,27 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] convertx: init at 0.16.1
-Date: Sat, 02 May 2026 12:20:07 +0000
-Message-ID: <509813.closed.1777724407@nixpkgs.nixlore.dev>
-In-Reply-To: <509813@nixpkgs.nixlore.dev>
-References: <509813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Nixos test driver: Use ty and ruff instead of mypy and pyflakes on test scripts
+Date: Sat, 02 May 2026 13:40:18 +0000
+Message-ID: <509615.rc3176695430@nixpkgs.nixlore.dev>
+In-Reply-To: <509615.rc3173449354@nixpkgs.nixlore.dev>
+References: <509615@nixpkgs.nixlore.dev> <509615.rc3173449354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509813
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509615#discussion_r3176695430
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/tests/scion/freestanding-deployment/default.nix b/nixos/tests/scion/freestanding-deployment/default.nix
+> @@ -141,27 +141,33 @@ in
+> [...]
+> -      machines = [scion01, scion02, scion03, scion04, scion05]
+> +      machines: list[QemuMachine] = [scion01, scion02, scion03, scion04, scion05]
+> +      vms = [
+> +          m for m in machines
+> +          if isinstance(m, QemuMachine)
+> +      ]
+> +      if len(vms) != len(machines):
+> +          raise Exception("One or more machines were not of type VM")
+
+ok
