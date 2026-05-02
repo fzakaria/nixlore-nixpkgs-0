@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] .github: Bump korthout/backport-action from 4.4.0 to 4.5.0
-Date: Sat, 02 May 2026 15:42:21 +0000
-Message-ID: <515476.merged.1777736541@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2026 15:43:03 +0000
+Message-ID: <515476.c4364161338@nixpkgs.nixlore.dev>
 In-Reply-To: <515476@nixpkgs.nixlore.dev>
 References: <515476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515476
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515476#issuecomment-4364161338
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 457ab919411041fa46afd926a1cd655c26eb76f7.
+Successfully created backport PR for `release-25.11`:
+- #515899
