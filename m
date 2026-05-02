@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jax: Include only jax.*
-Date: Sat, 02 May 2026 20:58:18 +0000
-Message-ID: <513477.c4364707833@nixpkgs.nixlore.dev>
-In-Reply-To: <513477@nixpkgs.nixlore.dev>
-References: <513477@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.35.0_=E2=86=92_2.36.0?=
+Date: Sat, 02 May 2026 20:58:19 +0000
+Message-ID: <513478.c4364707855@nixpkgs.nixlore.dev>
+In-Reply-To: <513478@nixpkgs.nixlore.dev>
+References: <513478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513477#issuecomment-4364707833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513478#issuecomment-4364707855
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
