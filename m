@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 26.3.1-57396 -> 26.3.2-57398
-Date: Sat, 02 May 2026 02:00:20 +0000
-Message-ID: <515691.c4362608081@nixpkgs.nixlore.dev>
-In-Reply-To: <515691@nixpkgs.nixlore.dev>
-References: <515691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uboot*: use structuredAttrs instead of passAsFile
+Date: Sat, 02 May 2026 02:05:12 +0000
+Message-ID: <515673.r4214121464@nixpkgs.nixlore.dev>
+In-Reply-To: <515673@nixpkgs.nixlore.dev>
+References: <515673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515691#issuecomment-4362608081
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515673#pullrequestreview-4214121464
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@codgician wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: codgician is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: codgician is a maintainer of all touched packages on the master branch.
+Diff LGTM, passasFile make things hard when we try to debug the build with nix develop
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: qbisi <qbisi@users.noreply.github.com>
