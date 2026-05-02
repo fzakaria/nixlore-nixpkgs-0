@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] matrix-sdk-crypto-nodejs: fix build with system libs
-Date: Sat, 02 May 2026 12:14:57 +0000
-Message-ID: <515858.patch.bc978bc15a8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] terracotta: fix build with system libs
+Date: Sat, 02 May 2026 12:14:58 +0000
+Message-ID: <515858.patch.900b6e4ba1a8@nixpkgs.nixlore.dev>
 In-Reply-To: <515858@nixpkgs.nixlore.dev>
 References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/bc978bc15a8c479ee39dbddd8eeb58dadf99d6dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858/commits/900b6e4ba1a803ff51dfba06033398f785c02be2
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/te/terracotta/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix b/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix
-index 593fa9eafa67..983bc5683a82 100644
---- a/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix
-+++ b/pkgs/by-name/ma/matrix-sdk-crypto-nodejs/package.nix
-@@ -8,6 +8,8 @@
-   napi-rs-cli,
-   nodejs,
-   libiconv,
+diff --git a/pkgs/by-name/te/terracotta/package.nix b/pkgs/by-name/te/terracotta/package.nix
+index ffff761c9723..5742cd787dbc 100644
+--- a/pkgs/by-name/te/terracotta/package.nix
++++ b/pkgs/by-name/te/terracotta/package.nix
+@@ -5,8 +5,10 @@
+   fetchFromGitHub,
+   callPackage,
+   easytier,
 +  pkg-config,
-+  sqlite,
+   replaceVars,
+   imagemagick,
++  zstd,
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -17,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "matrix-rust-sdk-crypto-nodejs";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-itTtLOLkqhcEQDmeVbYVokbTZw0xxdEi4BblIzY0iVY=";
-   };
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -51,7 +53,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '/Library/LaunchAgents/net.burningtnt.terracotta.daemon.plist' "$daemon_plist"
+   '';
  
-@@ -32,9 +34,13 @@ stdenv.mkDerivation (finalAttrs: {
-     rustc
-     napi-rs-cli
-     nodejs
+-  nativeBuildInputs = [ imagemagick ];
++  nativeBuildInputs = [
++    imagemagick
 +    pkg-config
-   ];
++  ];
++
++  buildInputs = [ zstd ];
  
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
-+  buildInputs = [
-+    sqlite
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
- 
-   buildPhase = ''
-     runHook preBuild
+   cargoBuildFlags = [
+     "--bin"
