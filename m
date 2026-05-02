@@ -1,10 +1,12 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] malwoverview: 6.1.1 -> 8.0.1
-Date: Sat, 02 May 2026 22:03:04 +0000
-Message-ID: <515976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] malwoverview: 6.1.1 -> 8.0.1
+Date: Sat, 02 May 2026 22:03:05 +0000
+Message-ID: <515976.patch.ad333221a5e1@nixpkgs.nixlore.dev>
+In-Reply-To: <515976@nixpkgs.nixlore.dev>
+References: <515976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515976/commits/ad333221a5e1a5cf5e5bc20cf4c574c3aeab6843
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,38 +22,76 @@ Changelogs:
 > https://github.com/alexandreborges/malwoverview/releases/tag/v7.1
 > https://github.com/alexandreborges/malwoverview/releases/tag/v7.0
 > https://github.com/alexandreborges/malwoverview/releases/tag/v6.2
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/515976
-base-commit: 2438eda940252dc1bd2e1b26b2179fd4143e5744
+ pkgs/by-name/ma/malwoverview/package.nix | 31 +++++++++++++-----------
+ 1 file changed, 17 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/ma/malwoverview/package.nix b/pkgs/by-name/ma/malwoverview/package.nix
+index cb3aab996add..083ef6a6fcd4 100644
+--- a/pkgs/by-name/ma/malwoverview/package.nix
++++ b/pkgs/by-name/ma/malwoverview/package.nix
+@@ -1,30 +1,28 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  python3,
++  python3Packages,
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "malwoverview";
+-  version = "6.1.1";
++  version = "8.0.1";
+   pyproject = true;
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "alexandreborges";
+     repo = "malwoverview";
+-    tag = "v${version}";
+-    hash = "sha256-43LcrP89vhVFDRRRItFL6hl++mvdGoPugMwD3TEOSE0=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-yIlKrZaIJmz3INGTrk+ydU+8gjAt54glSteMUrXSAgU=";
+   };
+ 
+-  pythonRemoveDeps = [
+-    "pathlib"
+-  ];
+-
+-  build-system = with python3.pkgs; [
++  build-system = with python3Packages; [
+     setuptools
+   ];
+ 
+-  dependencies = with python3.pkgs; [
++  dependencies = with python3Packages; [
+     colorama
+     configparser
+     geocoder
+@@ -34,6 +32,11 @@ python3.pkgs.buildPythonApplication rec {
+     requests
+     simplejson
+     validators
++    tqdm
++    python-whois
++    ipwhois
++    # For --tui
++    textual
+   ];
+ 
+   # Project has no tests
+@@ -46,9 +49,9 @@ python3.pkgs.buildPythonApplication rec {
+   meta = {
+     description = "Tool for threat hunting and gathering intel information from various sources";
+     homepage = "https://github.com/alexandreborges/malwoverview";
+-    changelog = "https://github.com/alexandreborges/malwoverview/releases/tag/v${version}";
++    changelog = "https://github.com/alexandreborges/malwoverview/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ fab ];
+-    mainProgram = "malwoverview.py";
++    mainProgram = "malwoverview";
+   };
+-}
++})
