@@ -1,17 +1,19 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: set __structuredAttrs and strictDeps
-Date: Sat, 02 May 2026 02:16:52 +0000
-Message-ID: <511170.c4362643501@nixpkgs.nixlore.dev>
-In-Reply-To: <511170@nixpkgs.nixlore.dev>
-References: <511170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yasr: fix build with gcc15
+Date: Sat, 02 May 2026 03:20:09 +0000
+Message-ID: <511186.r4214291579@nixpkgs.nixlore.dev>
+In-Reply-To: <511186@nixpkgs.nixlore.dev>
+References: <511186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511170#issuecomment-4362643501
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511186#pullrequestreview-4214291579
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hydra does not build passthru.tests (except for e.g. NixOS tests); ofborg does.
+Approved.
 
-Thanks, TIL another nugget of nixpkgs infra wisdom.
+LGTM, I'll take a look at making nixos module when I have time. Thanks for the work!
+
+Reviewed-by: sempiternal-aurora <sempiternal-aurora@users.noreply.github.com>
