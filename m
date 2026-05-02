@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] warpgate 0.18.0 -> 0.23.1
-Date: Sat, 02 May 2026 18:43:34 +0000
-Message-ID: <511976.merged.1777747414@nixpkgs.nixlore.dev>
-In-Reply-To: <511976@nixpkgs.nixlore.dev>
-References: <511976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] debian-devscripts: Add missing dependencies
+Date: Sat, 02 May 2026 20:58:17 +0000
+Message-ID: <511906.c4364707808@nixpkgs.nixlore.dev>
+In-Reply-To: <511906@nixpkgs.nixlore.dev>
+References: <511906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511976
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511906#issuecomment-4364707808
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcb054eece3402d84d2bdc773902b12c75200c3d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6841
