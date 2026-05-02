@@ -1,115 +1,71 @@
 From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] python3Packages.comfy-kitchen: init at 0.2.22
-Date: Sat, 02 May 2026 04:52:59 +0000
-Message-ID: <515744.patch.60501c2470b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] python3Packages.comfyui-embedded-docs: init at 0.5.9
+Date: Sat, 02 May 2026 04:53:00 +0000
+Message-ID: <515744.patch.83ce262299c7@nixpkgs.nixlore.dev>
 In-Reply-To: <515744@nixpkgs.nixlore.dev>
 References: <515744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515744/commits/60501c2470b546cfaa96e1f83fcd73d699b4008e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515744/commits/83ce262299c74df119013a2c877a80a4045ca0da
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/comfy-kitchen/default.nix  | 77 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 79 insertions(+)
- create mode 100644 pkgs/development/python-modules/comfy-kitchen/default.nix
+ .../comfyui-embedded-docs/default.nix         | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/comfyui-embedded-docs/default.nix
 
-diff --git a/pkgs/development/python-modules/comfy-kitchen/default.nix b/pkgs/development/python-modules/comfy-kitchen/default.nix
+diff --git a/pkgs/development/python-modules/comfyui-embedded-docs/default.nix b/pkgs/development/python-modules/comfyui-embedded-docs/default.nix
 new file mode 100644
-index 000000000000..6b89656a2819
+index 000000000000..a18452d94b11
 --- /dev/null
-+++ b/pkgs/development/python-modules/comfy-kitchen/default.nix
-@@ -0,0 +1,77 @@
++++ b/pkgs/development/python-modules/comfyui-embedded-docs/default.nix
+@@ -0,0 +1,33 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  cmake,
-+  config,
-+  cudaSupport ? config.cudaSupport,
-+  fetchFromGitHub,
-+  nanobind,
++  fetchPypi,
 +  setuptools,
-+  torch,
 +  comfyui,
 +}:
 +
-+let
-+  inherit (torch) cudaPackages;
-+in
 +buildPythonPackage (finalAttrs: {
-+  pname = "comfy-kitchen";
-+  version = "0.2.22";
++  pname = "comfyui-embedded-docs";
++  version = "0.5.9";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "Comfy-Org";
-+    repo = "comfy-kitchen";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-3neQWBLlB0bFQYbbkIy78eaBBwWQEdpUtDFIt0EIzb0=";
++  src = fetchPypi {
++    pname = "comfyui_embedded_docs";
++    inherit (finalAttrs) version;
++    hash = "sha256-uz83lj91nLsqT4C/nHZdr1pfKI18FaFiU/dI2Dx9gZk=";
 +  };
 +
-+  nativeBuildInputs = lib.optionals cudaSupport [
-+    cmake
-+  ];
++  build-system = [ setuptools ];
 +
-+  buildInputs = lib.optionals cudaSupport (
-+    with cudaPackages;
-+    [
-+      cuda_cudart
-+      libcublas
-+    ]
-+  );
-+
-+  build-system = [
-+    nanobind
-+    setuptools
-+  ];
-+
-+  dependencies = [ torch ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  pypaBuildFlags =
-+    if cudaSupport then
-+      [
-+        ''--config-setting=--cuda-archs="${
-+          lib.concatMapStringsSep ";" cudaPackages.flags.dropDots torch.cudaCapabilities
-+        }"''
-+      ]
-+    else
-+      [ "-C--global-option=--no-cuda" ];
-+
-+  env = lib.optionalAttrs cudaSupport {
-+    CUDA_HOME = cudaPackages.cuda_nvcc;
-+  };
-+
-+  # Upstream tests exercise the CUDA/Triton kernel backends; this build
-+  # might use BUILD_NO_CUDA = True, so those backends would be unavailable
-+  # and additionally the nix sandbox would prevent it.
++  # Package only ships static Markdown documentation; no tests.
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "comfy_kitchen" ];
++  pythonImportsCheck = [ "comfyui_embedded_docs" ];
 +
 +  meta = {
-+    description = "Fast kernel library for ComfyUI with multiple compute backends";
-+    homepage = "https://github.com/Comfy-Org/comfy-kitchen";
-+    license = lib.licenses.asl20;
++    description = "Embedded node documentation for ComfyUI";
++    homepage = "https://github.com/Comfy-Org/embedded-docs";
++    license = lib.licenses.gpl3Only;
 +    inherit (comfyui.meta) maintainers;
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 257ebd4dfe73..67a1e9802df9 100644
+index 67a1e9802df9..aa3f58293815 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3461,6 +3461,8 @@ self: super: with self; {
+@@ -3463,6 +3463,8 @@ self: super: with self; {
  
-   comfy-angle = callPackage ../development/python-modules/comfy-angle { };
+   comfy-kitchen = callPackage ../development/python-modules/comfy-kitchen { };
  
-+  comfy-kitchen = callPackage ../development/python-modules/comfy-kitchen { };
++  comfyui-embedded-docs = callPackage ../development/python-modules/comfyui-embedded-docs { };
 +
    comicapi = callPackage ../development/python-modules/comicapi { };
  
