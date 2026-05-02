@@ -1,20 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tauri: 2.9.6 -> 2.11.0
-Date: Sat, 02 May 2026 12:01:32 +0000
-Message-ID: <515363.c4363735331@nixpkgs.nixlore.dev>
-In-Reply-To: <515363@nixpkgs.nixlore.dev>
-References: <515363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nbd: 3.25 -> 3.27.1
+Date: Sat, 02 May 2026 12:11:35 +0000
+Message-ID: <515240.rc3176601175@nixpkgs.nixlore.dev>
+In-Reply-To: <515240.patch.be1f2b3b7d2f@nixpkgs.nixlore.dev>
+References: <515240@nixpkgs.nixlore.dev> <515240.patch.be1f2b3b7d2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515363#issuecomment-4363735331
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515240#discussion_r3176601175
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I [fixed](https://github.com/NixOS/nixpkgs/compare/fe44bba00ae546188446a7dabf00f8ff9ce8f385..ebb711af78478cb6538ec3828865ab7c8e2412c1) the failure of  `cargo-tauri_1`, since we don't want `postPatch` to be set there. 
-- `chiri` failure seems to be unrelated and due to sandboxing
-- `en-croissant` *same here*
-- `modrinth-app{,-unwrapped}` *same here*
-- `pawn-appetit` [already fails](https://hydra.nixos.org/job/nixpkgs/unstable/pawn-appetit.aarch64-darwin) on darwin
-- `sftool-gui` is fixed in #513679.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8811,10 +8811,13 @@ with pkgs;
+>  
+>    dejavu_fonts = lowPrio (callPackage ../data/fonts/dejavu-fonts { });
+>  
+> -  docbook_sgml_dtd_31 = callPackage ../data/sgml+xml/schemas/sgml-dtd/docbook/3.1.nix { };
+> -
+>    docbook_sgml_dtd_41 = callPackage ../data/sgml+xml/schemas/sgml-dtd/docbook/4.1.nix { };
+
+How come this isn't folded in as well?
