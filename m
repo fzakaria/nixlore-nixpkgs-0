@@ -1,27 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-hyprland: init at 1.3
-Date: Sat, 02 May 2026 01:52:14 +0000
-Message-ID: <515253.rc3175827633@nixpkgs.nixlore.dev>
-In-Reply-To: <515253.rc3174975883@nixpkgs.nixlore.dev>
-References: <515253@nixpkgs.nixlore.dev> <515253.rc3174975883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slskd: nodejs_20 EOL -> nodejs_24
+Date: Sat, 02 May 2026 02:18:41 +0000
+Message-ID: <515341.c4362648749@nixpkgs.nixlore.dev>
+In-Reply-To: <515341@nixpkgs.nixlore.dev>
+References: <515341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515253#discussion_r3175827633
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515341#issuecomment-4362648749
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/catppuccin-hyprland/package.nix b/pkgs/by-name/ca/catppuccin-hyprland/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +    meta = {
-> +      description = "Soothing pastel theme for Hyprland";
-> +      homepage = "https://github.com/catppuccin/hyprland";
-> +      changelog = "https://github.com/catppuccin/hyprland/releases/tag/v${finalAttrs.version}";
-> +      license = lib.licenses.mit;
-> +      maintainers = with lib.maintainers; [ ElSebas41 ];
-> +      platforms = lib.platforms.linux;
+> I would prefer to track upstream if we have a pinned version- minimizing differences from their setup reduces troubleshooting work I think.
 
-I know but this package can certainly be built which is consistent with other themes in nixpkgs and catppuccin/nix.
+Sounds good to me.
