@@ -1,58 +1,50 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "outeiroDev" <outeiroDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shrikhand: use installFonts, fetch additional formats
-Date: Sat, 02 May 2026 01:03:59 +0000
-Message-ID: <515692.patch.c608debbb641@nixpkgs.nixlore.dev>
-In-Reply-To: <515692@nixpkgs.nixlore.dev>
-References: <515692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pangolin-cli: 0.6.1 -> 0.8.0
+Date: Sat, 02 May 2026 01:05:48 +0000
+Message-ID: <515693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515692/commits/c608debbb6416ad5aab01b702ecb608c838f137a
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515693
+X-GitHub-Login: outeiroDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shrikhand/package.nix | 21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+Tested build and basic CLI usage. Ready for PR.
 
-diff --git a/pkgs/by-name/sh/shrikhand/package.nix b/pkgs/by-name/sh/shrikhand/package.nix
-index 1e99ebad76ff..173c3b3e6c54 100644
---- a/pkgs/by-name/sh/shrikhand/package.nix
-+++ b/pkgs/by-name/sh/shrikhand/package.nix
-@@ -1,27 +1,22 @@
- {
-   lib,
-   stdenvNoCC,
--  fetchurl,
-+  fetchFromGitHub,
-+  installFonts,
- }:
- 
- stdenvNoCC.mkDerivation {
-   pname = "shrikhand";
-   version = "unstable-2016-03-03";
- 
--  src = fetchurl {
--    url = "https://github.com/jonpinhorn/shrikhand/raw/c11c9b0720fba977fad7cb4f339ebacdba1d1394/build/Shrikhand-Regular.ttf";
--    hash = "sha256-wHP1Bwu5Yw3a+RwDOHrmthsnuvwyCV4l6ma5EjA6EMA=";
-+  src = fetchFromGitHub {
-+    owner = "jonpinhorn";
-+    repo = "shrikhand";
-+    rev = "c11c9b0720fba977fad7cb4f339ebacdba1d1394";
-+    hash = "sha256-cxYS99ZZv3FED7pF91VMiKl/M7Dr5TZr/iAiTuReQbQ=";
-   };
- 
--  dontUnpack = true;
--
--  installPhase = ''
--    runHook preInstall
--
--    install -D -m644 $src $out/share/fonts/truetype/Shrikhand-Regular.ttf
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     homepage = "https://jonpinhorn.github.io/shrikhand/";
+Sorry new on doing PR, seems easy update, maybe i didnt check enough.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/515693
+base-commit: 1c3fe55ad329cbcb28471bb30f05c9827f724c76
