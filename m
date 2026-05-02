@@ -1,15 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] dprint-plugins.dprint-plugin-biome: 0.12.8 -> 0.12.9
-Date: Sat, 02 May 2026 16:51:29 +0000
-Message-ID: <515895.c4364286245@nixpkgs.nixlore.dev>
-In-Reply-To: <515895@nixpkgs.nixlore.dev>
-References: <515895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2026-04-30 -> 2026-05-01
+Date: Sat, 02 May 2026 16:51:34 +0000
+Message-ID: <515893.r4215272651@nixpkgs.nixlore.dev>
+In-Reply-To: <515893@nixpkgs.nixlore.dev>
+References: <515893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515895#issuecomment-4364286245
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515893#pullrequestreview-4215272651
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
