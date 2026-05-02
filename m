@@ -1,28 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.requests-sse: 0.5.3 -> 0.6.0b0
-Date: Sat, 02 May 2026 20:43:38 +0000
-Message-ID: <513360.c4364683832@nixpkgs.nixlore.dev>
-In-Reply-To: <513360@nixpkgs.nixlore.dev>
-References: <513360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jax: Include only jax.*
+Date: Sat, 02 May 2026 20:56:48 +0000
+Message-ID: <513477.rc3177213085@nixpkgs.nixlore.dev>
+In-Reply-To: <513477.rc3149255028@nixpkgs.nixlore.dev>
+References: <513477@nixpkgs.nixlore.dev> <513477.rc3149255028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513360#issuecomment-4364683832
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513477#discussion_r3177213085
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eljamm wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+> @@ -52,6 +53,15 @@ buildPythonPackage (finalAttrs: {
+>      hash = "sha256-/RCihrjONN/+QwyQRNEmlIa7JsCLzz+SkBe5sd+ThgU=";
+>    };
+>  
+> +  patches = [
+> +    # setup.py: Include only jax.* in the built wheel
+> +    # https://github.com/jax-ml/jax/pull/37182
+> +    (fetchpatch {
+> +      url = "https://github.com/jax-ml/jax/commit/cb5a91780f84f124090d8f94e99c8771e87590f6.patch";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+That’s the merge commit (which also works), but the patch itself is still jax-ml/jax@cb5a91780f84f124090d8f94e99c8771e87590f6, so no change is needed.
