@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.reportlab: 4.4.10 -> 4.5.1
-Date: Sat, 02 May 2026 20:49:30 +0000
-Message-ID: <515966.patch.f664efe19154@nixpkgs.nixlore.dev>
-In-Reply-To: <515966@nixpkgs.nixlore.dev>
-References: <515966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {ci,workflows}: allow multiple blocking reviews
+Date: Sat, 02 May 2026 20:49:36 +0000
+Message-ID: <515922.rc3177205424@nixpkgs.nixlore.dev>
+In-Reply-To: <515922.rc3177091083@nixpkgs.nixlore.dev>
+References: <515922@nixpkgs.nixlore.dev> <515922.rc3177091083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515966/commits/f664efe1915423339402aa3f776a1f17e82c80aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515922#discussion_r3177205424
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reportlab/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+> @@ -16,6 +16,14 @@ on:
+>          required: true
+>          type: string
+>      secrets:
+> +      # Can be provided in pull requests because the job it is used in does
+> +      # not evaluate untrusted code.
+> +      NIXPKGS_COMMIT_CHECK_APP_PRIVATE_KEY:
 
-diff --git a/pkgs/development/python-modules/reportlab/default.nix b/pkgs/development/python-modules/reportlab/default.nix
-index fccc6585cbdb..818d702160fd 100644
---- a/pkgs/development/python-modules/reportlab/default.nix
-+++ b/pkgs/development/python-modules/reportlab/default.nix
-@@ -17,7 +17,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "reportlab";
--  version = "4.4.10";
-+  version = "4.5.1";
-   pyproject = true;
- 
-   # See https://bitbucket.org/pypy/compatibility/wiki/reportlab%20toolkit
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-XLuzSsNUYDnQCG3rKTjN7AaxLaPNuDboEyWOszzShIc=";
-+    hash = "sha256-n99o9N6RcexmrLSl/u2PjKKvQ0eecHpvuw2qddiOVJQ=";
-   };
- 
-   postPatch = ''
+SGTM. I think my objection was based on me (wrongly) conflating "pull requests" with "`pull_request` context".
+
+> > If my understanding is correct, it's therefore misleading to suggest that the secrets themselves can be trusted in a `pull_request` (from a fork).
+> 
+> Not sure what you mean by "the secrets themselves can be trusted" here.
+
+I was trying to say that `pull_request` runs don't have access to secrets, so the question of trust is irrelevant there. But _my_ statement is irrelevant if we're not specifically talking about `pull_request` context anyway.
