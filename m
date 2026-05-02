@@ -1,30 +1,27 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] css-variables-language-server: init at 2.8.4
-Date: Sat, 02 May 2026 14:23:14 +0000
-Message-ID: <512618.rc3176751482@nixpkgs.nixlore.dev>
-In-Reply-To: <512618.patch.397f59e7d076@nixpkgs.nixlore.dev>
-References: <512618@nixpkgs.nixlore.dev> <512618.patch.397f59e7d076@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2026 14:27:25 +0000
+Message-ID: <512618.c4364025648@nixpkgs.nixlore.dev>
+In-Reply-To: <512618@nixpkgs.nixlore.dev>
+References: <512618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512618#discussion_r3176751482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512618#issuecomment-4364025648
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cs/css-variables-language-server/package.nix b/pkgs/by-name/cs/css-variables-language-server/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +
-> +    mv $out/bin/index.js $out/bin/css-variables-language-server
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "CSS Variables Language Server in node.";
+## `nixpkgs-review` result
 
-```suggestion
-    description = "CSS Variables Language Server in node";
-```
-small nit, see [docs](https://nixos.org/manual/nixpkgs/stable/#var-meta-description)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512618`
+Commit: `f4f9d2054b3fede04528c0602d893be472ec3eae`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- css-variables-language-server
