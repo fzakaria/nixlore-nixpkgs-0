@@ -1,15 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport 25.11] discord: fix darwin hash, enable strictDeps, fetch distros at build time
-Date: Sat, 02 May 2026 13:51:10 +0000
-Message-ID: <513083.closed.1777729870@nixpkgs.nixlore.dev>
-In-Reply-To: <513083@nixpkgs.nixlore.dev>
-References: <513083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop coffeeispower
+Date: Sat, 02 May 2026 14:19:15 +0000
+Message-ID: <513110.c4364011240@nixpkgs.nixlore.dev>
+In-Reply-To: <513110@nixpkgs.nixlore.dev>
+References: <513110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513083
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513110#issuecomment-4364011240
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> oh my bad, only got the notification about it today
+
+Yup same here. Hopefully the involved maintainer got theirs in time and is not run over by this.
