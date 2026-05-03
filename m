@@ -1,33 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-python.isort: 2025.0.0 -> 2026.4.0
-Date: Sun, 03 May 2026 16:49:56 +0000
-Message-ID: <516153.patch.ba0be230d5f3@nixpkgs.nixlore.dev>
-In-Reply-To: <516153@nixpkgs.nixlore.dev>
-References: <516153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cutter: fix build with shiboken 6.11
+Date: Sun, 03 May 2026 16:55:36 +0000
+Message-ID: <516154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516153/commits/ba0be230d5f3f66fabe9022ff2a11c4c6cc5e3d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516154
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/ms-python.isort/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fix https://github.com/NixOS/nixpkgs/issues/514250
+Hydra build failure
+https://hydra.nixos.org/build/326787764
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.isort/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.isort/default.nix
-index c0e7d4af4c30..c6477e2d5b1c 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-python.isort/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-python.isort/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "ms-python";
-     name = "isort";
--    version = "2025.0.0";
--    hash = "sha256-nwt9Pv084jt9nWvxSXLIWu7981UGSbCgVRTrFfJA6q4=";
-+    version = "2026.4.0";
-+    hash = "sha256-9UwAZfr8MnshHvZFCXl2v8IpgFJJrYuM5Z6Zn/uqlOQ=";
-   };
-   meta = {
-     description = "Import sorting extension for Visual Studio Code using isort";
+Got patch from https://github.com/rizinorg/cutter/pull/3606
+
+ZHF: #516381
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516154
+base-commit: bc57abace07689cfd34203aa5fb4027514895987
