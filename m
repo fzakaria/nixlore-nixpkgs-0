@@ -1,17 +1,52 @@
-From: "tiagolobocastro" <tiagolobocastro@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] p3x-onenote: 2025.10.111 -> 2026.4.132, add update script
-Date: Sun, 03 May 2026 19:09:15 +0000
-Message-ID: <515671.rc3178617894@nixpkgs.nixlore.dev>
-In-Reply-To: <515671.rc3178149210@nixpkgs.nixlore.dev>
-References: <515671@nixpkgs.nixlore.dev> <515671.rc3178149210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] statix: use molybdenumsoftware fork
+Date: Sun, 03 May 2026 19:18:31 +0000
+Message-ID: <516044.c4366957139@nixpkgs.nixlore.dev>
+In-Reply-To: <516044@nixpkgs.nixlore.dev>
+References: <516044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515671#discussion_r3178617894
-X-GitHub-Login: tiagolobocastro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516044#issuecomment-4366957139
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/p3/p3x-onenote/update.sh b/pkgs/by-name/p3/p3x-onenote/update.sh
+## `nixpkgs-review` result
 
-sorry had missed jq, fixed now
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516044`
+Commit: `573eed92fd1dc5e753274fbd3df5e3e7f991e75a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- statix
+- vimPlugins.statix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- statix
+- vimPlugins.statix
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- statix
+- vimPlugins.statix
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- statix
+- vimPlugins.statix
