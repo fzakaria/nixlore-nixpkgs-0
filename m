@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilai-deutel" <ilai-deutel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipsw: 3.1.672 -> 3.1.673
-Date: Sun, 03 May 2026 20:09:18 +0000
-Message-ID: <516213.patch.facbed264944@nixpkgs.nixlore.dev>
-In-Reply-To: <516213@nixpkgs.nixlore.dev>
-References: <516213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano-syntax-highlighting: 2026.03.14 -> 2026.05.01
+Date: Sun, 03 May 2026 20:12:03 +0000
+Message-ID: <516169.r4216772448@nixpkgs.nixlore.dev>
+In-Reply-To: <516169@nixpkgs.nixlore.dev>
+References: <516169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516213/commits/facbed264944df361326b55d50fe649f784ec571
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516169#pullrequestreview-4216772448
+X-GitHub-Login: ilai-deutel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/ipsw/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ip/ipsw/package.nix b/pkgs/by-name/ip/ipsw/package.nix
-index 18f6216e99cc..a746a4161c3c 100644
---- a/pkgs/by-name/ip/ipsw/package.nix
-+++ b/pkgs/by-name/ip/ipsw/package.nix
-@@ -6,17 +6,17 @@
- }:
- 
- buildGo126Module (finalAttrs: {
--  version = "3.1.672";
-+  version = "3.1.673";
-   pname = "ipsw";
- 
-   src = fetchFromGitHub {
-     owner = "blacktop";
-     repo = "ipsw";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wzxhTWd3aVB3RQLWajhKXlwgVvn/PgoL1+ovYO/IleA=";
-+    hash = "sha256-oK1pEqYTA+XQObjuf9QSvXOXFR3iQH6ZwvpD0M/IIJY=";
-   };
- 
--  vendorHash = "sha256-cyHfH/Ljz4wuMdKkSfySSK5kPRwq9M1+C/5CG5VwHoE=";
-+  vendorHash = "sha256-PELTN64zUUEQ3JhICRPWxAEM8j321T2h3q3lXb5qRQc=";
- 
-   ldflags = [
-     "-s"
+Reviewed-by: ilai-deutel <ilai-deutel@users.noreply.github.com>
