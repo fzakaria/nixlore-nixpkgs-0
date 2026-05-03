@@ -1,36 +1,36 @@
 From: =?utf-8?q?Richard_Tich=C3=BD?= <richard@tichy.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add artifycz
-Date: Sun, 03 May 2026 21:05:34 +0000
-Message-ID: <516236.patch.9a0bec4b8860@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] openttd-jgrpp: add artifycz as maintainer
+Date: Sun, 03 May 2026 21:05:35 +0000
+Message-ID: <516236.patch.da2f37970281@nixpkgs.nixlore.dev>
 In-Reply-To: <516236@nixpkgs.nixlore.dev>
 References: <516236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516236/commits/9a0bec4b8860f4740dd5440e4d7730593eea0536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516236/commits/da2f37970281cf2eee19d55ca9d7468865a1667d
 X-GitHub-Login: ArtifyCZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/op/openttd-jgrpp/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b771a590c9dd..b5241a5133eb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2323,6 +2323,13 @@
-     githubId = 14922630;
-     name = "Richard Smith";
+diff --git a/pkgs/by-name/op/openttd-jgrpp/package.nix b/pkgs/by-name/op/openttd-jgrpp/package.nix
+index 7bae65bcdbc1..6cb0ad949e16 100644
+--- a/pkgs/by-name/op/openttd-jgrpp/package.nix
++++ b/pkgs/by-name/op/openttd-jgrpp/package.nix
+@@ -1,4 +1,5 @@
+ {
++  lib,
+   fetchFromGitHub,
+   openttd,
+   zstd,
+@@ -22,6 +23,7 @@ openttd.overrideAttrs (oldAttrs: rec {
+     homepage = "https://github.com/JGRennison/OpenTTD-patches";
+     changelog = "https://github.com/JGRennison/OpenTTD-patches/blob/jgrpp-${version}/jgrpp-changelog.md";
+     mainProgram = "openttd";
++    maintainers = with lib.maintainers; [ artifycz ];
    };
-+  artifycz = {
-+    email = "richard@tichy.io";
-+    github = "ArtifyCZ";
-+    githubId = 57506608;
-+    matrix = "@artify:artify.zone";
-+    name = "Richard Tichy";
-+  };
-   artturin = {
-     email = "artturin@artturin.com";
-     matrix = "@artturin:matrix.org";
+ 
+ })
