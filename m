@@ -1,34 +1,31 @@
 From: "Benedikt Ritter" <beneritter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] doc: clarify minio situation in release notes
-Date: Sun, 03 May 2026 17:56:57 +0000
-Message-ID: <516173.patch.02a04f20b72c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] aliases: update minio_legacy_fs throw to recommend alternatives
+Date: Sun, 03 May 2026 17:56:58 +0000
+Message-ID: <516173.patch.2495dc1c52ef@nixpkgs.nixlore.dev>
 In-Reply-To: <516173@nixpkgs.nixlore.dev>
 References: <516173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516173/commits/02a04f20b72cd77f7c7b55c4b683fa77f73104eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516173/commits/2495dc1c52ef869ec4558c0edd1cb1ad91d31a64
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Context: #490996
 ---
- doc/release-notes/rl-2605.section.md | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/aliases.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-index bb962fe90445..35dea5227b41 100644
---- a/doc/release-notes/rl-2605.section.md
-+++ b/doc/release-notes/rl-2605.section.md
-@@ -155,7 +155,9 @@
- 
- - `eslint` has been updated from version 9 to version 10. Please see https://eslint.org/blog/2026/02/eslint-v10.0.0-released/ for details about the breaking changes included in the update.
- 
--- `minio_legacy_fs` has been removed. If you used that package, migrate your data to be compatible with the newest minio and use the package `minio`.
-+- `minio` has been abandoned by upstream and security issues won't be fixed. It is scheduled to be removed for 26.11. Users should migrate to alternatives such as Garage, SeaweedFS, or Ceph. S3-compatible clients such as rclone can be used to move data.
-+
-+`minio_legacy_fs` has been removed. Users should migrate to alternatives such as Garage, SeaweedFS, or Ceph. S3-compatible clients such as rclone can be used to move data.
- 
- - `mercure` has been update to `0.21.4` (or later). Version [0.21.0](https://github.com/dunglas/mercure/releases/v0.21.0) and [0.21.2](https://github.com/dunglas/mercure/releases/tag/v0.21.2) introduce breaking changes to the package.
- 
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 2e8656dbd5d0..2ee4fe6a36fa 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1389,7 +1389,7 @@ mapAliases {
+   minetestclient = throw "'minetestclient' has been renamed to/replaced by 'luanti-client'"; # Converted to throw 2025-10-27
+   minetestserver = throw "'minetestserver' has been renamed to/replaced by 'luanti-server'"; # Converted to throw 2025-10-27
+   miniHttpd = mini-httpd; # Added 2026-02-08
+-  minio_legacy_fs = throw "'minio_legacy_fs' has been removed, migrate your data and use 'minio'"; # Added 2026-02-02
++  minio_legacy_fs = throw "'minio_legacy_fs' has been removed. Users should migrate to alternatives such as Garage, SeaweedFS, or Ceph. S3-compatible clients such as rclone can be used to move data."; # Added 2026-02-02
+   minizincide = warnAlias "'minizincide' has been renamed to 'minizinc-ide'" minizinc-ide; # Added 2026-01-03
+   minizip2 = throw "'minizip2' has been renamed to/replaced by 'minizip-ng'"; # Converted to throw 2025-10-27
+   miru = throw "'miru' has been removed due to lack maintenance"; # Added 2025-08-21
