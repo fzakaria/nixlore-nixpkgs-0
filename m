@@ -1,15 +1,17 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/home-assistant: migrate lovelace config to dashboards format
-Date: Sun, 03 May 2026 19:11:00 +0000
-Message-ID: <490587.r4216714383@nixpkgs.nixlore.dev>
+Date: Sun, 03 May 2026 19:11:26 +0000
+Message-ID: <490587.r4216714764@nixpkgs.nixlore.dev>
 In-Reply-To: <490587@nixpkgs.nixlore.dev>
 References: <490587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490587#pullrequestreview-4216714383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490587#pullrequestreview-4216714764
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested on my instance of ha
+Approved.
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
