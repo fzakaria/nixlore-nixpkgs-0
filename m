@@ -1,19 +1,31 @@
-From: "habere-et-dispertire" <habere-et-dispertire@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {moarvm,nqp,rakudo}: 2026.02 -> 2026.03, zef: 1.0.0 -> 1.1.1
-Date: Sat, 02 May 2026 21:26:13 +0000
-Message-ID: <504598.c4364755347@nixpkgs.nixlore.dev>
-In-Reply-To: <504598@nixpkgs.nixlore.dev>
-References: <504598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installFonts: error about woff files being present
+Date: Sun, 03 May 2026 21:33:59 +0000
+Message-ID: <504978.rc3178804077@nixpkgs.nixlore.dev>
+In-Reply-To: <504978.patch.3a1d1f70cec3@nixpkgs.nixlore.dev>
+References: <504978@nixpkgs.nixlore.dev> <504978.patch.3a1d1f70cec3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504598#issuecomment-4364755347
-X-GitHub-Login: habere-et-dispertire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504978#discussion_r3178804077
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current version is now ~~2026.04~~ ~~2026.05~~ 2026.06
+> diff --git a/pkgs/build-support/setup-hooks/install-fonts.sh b/pkgs/build-support/setup-hooks/install-fonts.sh
+> @@ -41,11 +41,11 @@ installFonts() {
+> [...]
+>    installFont 'psf' "$out/share/consolefonts"
+> -  installFont 'psfu' "$out/share/consolefonts"
+>  
+>    if [ -n "${webfont-}" ]; then
+>      installFont 'woff' "$webfont/share/fonts/woff"
+>      installFont 'woff2' "$webfont/share/fonts/woff2"
+> +  elif [[ "${dontInstallWebfonts-}" != 1 && -n "$(find . \( -iname "*.woff" -o -iname "*.woff2" \) -print)" ]]; then
+> +    nixErrorLog "Please consider adding \"webfont\" to outputs to install woff/woff2 files. Or, set dontInstallWebfonts to silence this." "warning: Please consider adding \"webfont\" to outputs to install woff/woff2 files. Or, set dontInstallWebfonts to silence this."
 
-Maybe this could get bumped ?
-
-🍓
+```suggestion
+    nixErrorLog "Please consider adding \"webfont\" to outputs to install woff/woff2 files."
+    nixErrorLog "Or, set dontInstallWebfonts to silence this." 
+    exit 1
+```
