@@ -1,29 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magika-cli: 1.0.2 -> 1.1.0
-Date: Sun, 03 May 2026 03:20:52 +0000
-Message-ID: <515924.c4365292525@nixpkgs.nixlore.dev>
-In-Reply-To: <515924@nixpkgs.nixlore.dev>
-References: <515924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-pkgs-forge: init at 0.4.0
+Date: Sun, 03 May 2026 03:21:07 +0000
+Message-ID: <516023.rc3177561172@nixpkgs.nixlore.dev>
+In-Reply-To: <516023@nixpkgs.nixlore.dev>
+References: <516023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515924#issuecomment-4365292525
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516023#discussion_r3177561172
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+> diff --git a/pkgs/by-name/gi/git-pkgs-forge/package.nix b/pkgs/by-name/gi/git-pkgs-forge/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "forge";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-z3T/FzY+9D1156kRuiTzPX1S6ZidYnuqUWFdP5pNtMg=";
+> +  };
+> +  vendorHash = "sha256-iJ3igNOEbuMaW++yoNVHX29RlGneuFySZ/dm1F9+jec=";
+> +
+> +  meta = {
+> +    description = "Go library and CLI for working with git forges.";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```suggestion
+    description = "Go library and CLI for working with git forges";
+```
