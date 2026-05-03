@@ -1,17 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dosbox-x
-Date: Sun, 03 May 2026 22:03:55 +0000
-Message-ID: <516168.c4367284930@nixpkgs.nixlore.dev>
-In-Reply-To: <516168@nixpkgs.nixlore.dev>
-References: <516168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosbox-x: 2026.03.29 -> 2026.05.02
+Date: Sun, 03 May 2026 22:04:58 +0000
+Message-ID: <516201.c4367287209@nixpkgs.nixlore.dev>
+In-Reply-To: <516201@nixpkgs.nixlore.dev>
+References: <516201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516168#issuecomment-4367284930
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516201#issuecomment-4367287209
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking into this, and the PRs that bump past this issue.
-
-The only Apple machine that I regularly use currently is a PowerMac running Linux, so package maintenance on `-darwin` is not something that I can (or really, *want* to) do. If you depend on this package, and have some resources to spare, feel free to add yourself to `meta.maintainers`.
+@OPNA2608 I'll leave this PR as-is to just include the version bump and let you put that `updateScript` in a separate PR.
