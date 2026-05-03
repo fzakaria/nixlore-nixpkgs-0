@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ft2-clone: 2.17 -> 2.18
-Date: Sun, 03 May 2026 07:34:51 +0000
-Message-ID: <516052.patch.7eb8e76303a4@nixpkgs.nixlore.dev>
-In-Reply-To: <516052@nixpkgs.nixlore.dev>
-References: <516052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turingdb: 1.29 -> 1.30
+Date: Sun, 03 May 2026 07:39:26 +0000
+Message-ID: <516027.c4365671867@nixpkgs.nixlore.dev>
+In-Reply-To: <516027@nixpkgs.nixlore.dev>
+References: <516027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516052/commits/7eb8e76303a40609fb66850ce815ad78459d223b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516027#issuecomment-4365671867
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ft/ft2-clone/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ft/ft2-clone/package.nix b/pkgs/by-name/ft/ft2-clone/package.nix
-index 8f0f7fe7f004..8edaf3a8c53e 100644
---- a/pkgs/by-name/ft/ft2-clone/package.nix
-+++ b/pkgs/by-name/ft/ft2-clone/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ft2-clone";
--  version = "2.17";
-+  version = "2.18";
- 
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "ft2-clone";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ebyFMZV2LBtEbf7yjO9o9mp3UEoECHAHUQm4lwUS/Ws=";
-+    hash = "sha256-K2E6y8pbNmfb0l+qtsVSWSwkQPii+jAzIDYDsYplOBo=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516027`
+Commit: [`f79df7bc46956ad28c8cf2590cd5f76c60347403`](https://github.com/NixOS/nixpkgs/commit/f79df7bc46956ad28c8cf2590cd5f76c60347403) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f79df7bc46956ad28c8cf2590cd5f76c60347403..pull/516027/head))
+Merge: [`621dfd143040c07ce902390383d18ce09545a471`](https://github.com/NixOS/nixpkgs/commit/621dfd143040c07ce902390383d18ce09545a471)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/25272558626
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- turingdb
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- turingdb
