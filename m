@@ -1,12 +1,12 @@
 From: "teto" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] luaPackages.mega-logging: init at 1.1.6
-Date: Sun, 03 May 2026 19:16:14 +0000
-Message-ID: <516198.patch.58bd622688e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] luaPackages.mega-cmdparse: init at 1.2.1
+Date: Sun, 03 May 2026 19:16:15 +0000
+Message-ID: <516198.patch.37d80aeaeeba@nixpkgs.nixlore.dev>
 In-Reply-To: <516198@nixpkgs.nixlore.dev>
 References: <516198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516198/commits/58bd622688e74b239cd6a152d20e438a0073c94f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516198/commits/37d80aeaeebaf644fdccbdc90cecb9b5ee2293ef
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,56 +14,59 @@ Content-Transfer-Encoding: 8bit
 
 ---
  maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 27 +++++++++++++++++++
- 2 files changed, 28 insertions(+)
+ .../lua-modules/generated-packages.nix        | 30 +++++++++++++++++++
+ 2 files changed, 31 insertions(+)
 
 diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 30e305795d40..353a6c279e98 100644
+index 353a6c279e98..4488219ecf07 100644
 --- a/maintainers/scripts/luarocks-packages.csv
 +++ b/maintainers/scripts/luarocks-packages.csv
 @@ -123,6 +123,7 @@ magick,,,,,5.1,donovanglover
  markdown,,,,,,
  md5,,,,,,
  mediator_lua,,,,,,
-+mega.logging,,,,,,
++mega.cmdparse,,,,,,
+ mega.logging,,,,,,
  middleclass,,,,,,
  mimetypes,,,,,,
- mini.test,,,,,,
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 304cac321285..a96c12456764 100644
+index a96c12456764..ee057d7ddce9 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -4477,6 +4477,33 @@ final: prev: {
+@@ -4477,6 +4477,36 @@ final: prev: {
      }
    ) { };
  
-+  mega-logging = callPackage (
++  mega-cmdparse = callPackage (
 +    {
 +      buildLuarocksPackage,
 +      fetchurl,
 +      fetchzip,
++      mega-logging,
 +    }:
 +    buildLuarocksPackage {
-+      pname = "mega.logging";
-+      version = "1.1.6-1";
++      pname = "mega.cmdparse";
++      version = "1.2.1-1";
 +      knownRockspec =
 +        (fetchurl {
-+          url = "mirror://luarocks/mega.logging-1.1.6-1.rockspec";
-+          sha256 = "1va6vl4iqnc3ip2ws1ff65xavw1m6wgdrsal1gvqnjn0gh20vxbg";
++          url = "mirror://luarocks/mega.cmdparse-1.2.1-1.rockspec";
++          sha256 = "1766pqazkr3zfwaaj541m53y90n5zr0r7068hd67d9hgvd7za6sb";
 +        }).outPath;
 +      src = fetchzip {
-+        url = "https://github.com/ColinKennedy/mega.logging/archive/v1.1.6.zip";
-+        sha256 = "0sy7f42rbdanz9bi0kq6vzllykqcrp04bp7b5k3cqpml5ckywpl5";
++        url = "https://github.com/ColinKennedy/mega.cmdparse/archive/v1.2.1.zip";
++        sha256 = "1bf3rf80m65jc51dlv3vcs2jhzk5ni2kr7v5rsmb31k7wk3002qb";
 +      };
 +
++      propagatedBuildInputs = [ mega-logging ];
++
 +      meta = {
-+        homepage = "https://github.com/ColinKennedy/mega.logging";
++        homepage = "https://github.com/ColinKennedy/mega.cmdparse";
 +        license.fullName = "MIT";
-+        description = "A Neovim plugin for logging to Neovim or to disk";
++        description = "A Neovim command-mode parser. Similar to Python's argparse module";
 +      };
 +    }
 +  ) { };
 +
-   middleclass = callPackage (
+   mega-logging = callPackage (
      {
        buildLuarocksPackage,
