@@ -1,59 +1,93 @@
-From: "xiaot-evo" <xiaot-evo@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_ly_1.3.2_=E2=86=92_1.4.0?=
-Date: Sun, 03 May 2026 05:08:20 +0000
-Message-ID: <516036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edlin: 2.21 -> 2.24
+Date: Sun, 03 May 2026 05:08:29 +0000
+Message-ID: <516035.c4365442730@nixpkgs.nixlore.dev>
+In-Reply-To: <516035@nixpkgs.nixlore.dev>
+References: <516035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516036
-X-GitHub-Login: xiaot-evo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516035#issuecomment-4365442730
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 516035`
+Commit: [`f886041658c5dd5ab78726bd28eb98f571391500`](https://github.com/NixOS/nixpkgs/commit/f886041658c5dd5ab78726bd28eb98f571391500) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f886041658c5dd5ab78726bd28eb98f571391500..pull/516035/head))
+Merge: [`6a81bc0c2621315c03bbca500847f38f1cfafeab`](https://github.com/NixOS/nixpkgs/commit/6a81bc0c2621315c03bbca500847f38f1cfafeab)
 
-ly
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25270409641
 
-### Upstream version
+Download packages from cache:
 
-1.4.0
-
-### Nixpkgs version
-
-1.3.2
-
-### Changelog
-
-Without further ado, here is the list of all (other) changes included in this release:      Updated the Swedish, Bulgarian and French translations     Fixed a potential use-after-free error after crawling sessions     Updated termbox2     Added support for alignments and negative offsets in .dur animations     Added a Fairy Glade logo as the default .dur animation (massive thanks @hynak !!)     Credited Kawaii-Ash (now @AshAmetrine) in the README for all the work they've done in making Ly v1.0.0 possible     Added global log timestamp, severity & category     Improved authentication logging, there should now be more logs     Added a shell script (by default installed to /etc/ly/startup.sh) showing how to change TTY colors         Note that it is not installed if installing Ly with zig build installnoconf     Added basic KMSCON support         This allows for true 32-bit color (see what I did there? :D) support in the TTY! You can thus enjoy your animations in all of their colorful glory!         Currently, only a systemd service is offered as ly-kmsconvt@.service. The syntax is otherwise the same as for the traditional systemd service.         With that said, this is currently a WIP but it can be used to log in to most sessions (though X11 sessions may have some issues), the bulk of the issues are mostly cosmetic (e.g. numlock & capslock state not working).     The current used VT is now logged in the global log file     Removed a superfluous comma in custom-sessions/README     String lengths are now properly calculated in places where they weren't, particularly when using non-Latin alphabet locales     Screen resizes are now better and more quickly handled     More advanced keybindings are now supported (such as Ctrl+Alt+G)     Renamed config.min_refresh_delta to config.animation_frame_delay     Added Kurdish and Esperanto translations     Added widget display names in some logs in the global log file     Fixed incorrect animation deinitialisation when the timeout occurs     Improved README (a classic I must say...)     Added a keybind to toggle password visibility     The -quiet argument for the X.org server is now mentioned in the config     Added the Xauthority file as an argument when launching the X.org server     Added custom command & label support         Complete documentation on how to use this feature can be found in the config file, but in a nutshell, it allows adding custom keybinds that execute user-defined commands for the former, and for the latter, simply executing custom commands and showing its outputs in the UI     The config.waylandsessions and config.xsessions options can now be set to null if not used     Added config.show_tty to display the active TTY in the top-right corner of the UI     Added config.shell to toggle the visibility of the built-in shell session     Made logging in & out more reliable, particularly with X11 sessions
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@zacharyarnaise
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-516035-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/xl71is9zn6q7jgdivnzcbpgzgxbxs70m-edlin-2.24
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-516035-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/w37dfl6w6rf0cnsym50b3vpvi9acvq2m-edlin-2.24
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-516035-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/anmyn95ybscs1lmk0s9m8g1f9d7r17fs-edlin-2.24
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-516035-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/m8c0djr0973s2nky8ypzqfsdbylw545n-edlin-2.24
+```
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- edlin
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/516036
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- edlin
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- edlin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- edlin
