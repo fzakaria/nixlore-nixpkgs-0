@@ -1,38 +1,37 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osdlyrics: 0.5.15 -> 0.5.16
-Date: Sun, 03 May 2026 17:57:25 +0000
-Message-ID: <516174.patch.d5cbd11e03fd@nixpkgs.nixlore.dev>
-In-Reply-To: <516174@nixpkgs.nixlore.dev>
-References: <516174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gappa: 1.6.1 -> 1.8.0
+Date: Sun, 03 May 2026 17:57:51 +0000
+Message-ID: <516175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516174/commits/d5cbd11e03fd34b08b58ea610f04e4f0140015d3
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516175
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osdlyrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update to 1.8.0
 
-diff --git a/pkgs/by-name/os/osdlyrics/package.nix b/pkgs/by-name/os/osdlyrics/package.nix
-index 9892e8b8639c..053898c30cf1 100644
---- a/pkgs/by-name/os/osdlyrics/package.nix
-+++ b/pkgs/by-name/os/osdlyrics/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "osdlyrics";
--  version = "0.5.15";
-+  version = "0.5.16";
- 
-   src = fetchFromGitHub {
-     owner = "osdlyrics";
-     repo = "osdlyrics";
-     rev = finalAttrs.version;
--    hash = "sha256-4jEF1LdMwaLNF6zvzAuGW8Iu4dzhrFLutX69LwSjTAI=";
-+    hash = "sha256-GvvFtpiuWuHh1dxd7Hd9F9M0WyVOtN0LxZJzGGB0mVA=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516175
+base-commit: 722903c533644f8b36345fb9a1f931570739d075
