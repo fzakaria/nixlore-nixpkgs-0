@@ -1,33 +1,45 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/22] python3Packages.google-cloud-bigquery-storage: update homepage and changelog
-Date: Sun, 03 May 2026 19:00:12 +0000
-Message-ID: <516195.patch.057033a1f08f@nixpkgs.nixlore.dev>
-In-Reply-To: <516195@nixpkgs.nixlore.dev>
-References: <516195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osmo: fix build with gcc15
+Date: Sun, 03 May 2026 19:00:13 +0000
+Message-ID: <516189.c4366922358@nixpkgs.nixlore.dev>
+In-Reply-To: <516189@nixpkgs.nixlore.dev>
+References: <516189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516195/commits/057033a1f08fbcbf10ffdae40c0cdab8c3161a43
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516189#issuecomment-4366922358
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-bigquery-storage/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery-storage/default.nix b/pkgs/development/python-modules/google-cloud-bigquery-storage/default.nix
-index 4e7dcfbe00cd..923acd291434 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery-storage/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery-storage/default.nix
-@@ -63,8 +63,8 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "BigQuery Storage API API client library";
--    homepage = "https://github.com/googleapis/python-bigquery-storage";
--    changelog = "https://github.com/googleapis/python-bigquery-storage/blob/v${version}/CHANGELOG.md";
-+    homepage = "https://docs.cloud.google.com/bigquery/docs/reference/storage";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-bigquery-storage-v${version}/packages/google-cloud-bigquery-storage/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = [ ];
-     mainProgram = "fixup_bigquery_storage_v1_keywords.py";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516189`
+Commit: [`b50d82042a594b20e1f2c385ac48e7c1636bb27e`](https://github.com/NixOS/nixpkgs/commit/b50d82042a594b20e1f2c385ac48e7c1636bb27e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b50d82042a594b20e1f2c385ac48e7c1636bb27e..pull/516189/head))
+Merge: [`727f0bf9fa8dba92384268c53379006679c33270`](https://github.com/NixOS/nixpkgs/commit/727f0bf9fa8dba92384268c53379006679c33270)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25287732359
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- osmo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- osmo
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
