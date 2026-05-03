@@ -1,72 +1,108 @@
-From: "Makuru" <Makuru@Makuru.org>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tidb: removal
-Date: Sun, 03 May 2026 22:13:48 +0000
-Message-ID: <516256.patch.f641f8c16dfc@nixpkgs.nixlore.dev>
-In-Reply-To: <516256@nixpkgs.nixlore.dev>
-References: <516256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reapply "{ci,workflows}: allow multiple blocking reviews"
+Date: Sun, 03 May 2026 22:14:55 +0000
+Message-ID: <516161.c4367305538@nixpkgs.nixlore.dev>
+In-Reply-To: <516161@nixpkgs.nixlore.dev>
+References: <516161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516256/commits/f641f8c16dfc375efb4309614100c07d94859046
-X-GitHub-Login: makuru-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516161#issuecomment-4367305538
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tidb/package.nix | 34 --------------------------------
- pkgs/top-level/aliases.nix       |  1 +
- 2 files changed, 1 insertion(+), 34 deletions(-)
- delete mode 100644 pkgs/by-name/ti/tidb/package.nix
+```diff
+% git range-diff 636fc13366919d6441b26a14ed7a4395e835e0b1~1..636fc13366919d6441b26a14ed7a4395e835e0b1 HEAD~1..HEAD -p
+1:  636fc1336691 ! 1:  1c3e1495465d {ci,workflows}: allow multiple blocking reviews
+@@ Metadata
+  Author: Michael Daniels <mdaniels5757@gmail.com>
 
-diff --git a/pkgs/by-name/ti/tidb/package.nix b/pkgs/by-name/ti/tidb/package.nix
-deleted file mode 100644
-index db4bd01300e2..000000000000
---- a/pkgs/by-name/ti/tidb/package.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{
--  lib,
--  buildGo125Module,
--  fetchFromGitHub,
--}:
--
--buildGo125Module (finalAttrs: {
--  pname = "tidb";
--  version = "8.5.6";
--
--  src = fetchFromGitHub {
--    owner = "pingcap";
--    repo = "tidb";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-sQ5hialileLC/ZpXoy5zfSnLZAL1I4aiiQf+y5LPIK8=";
--  };
--
--  vendorHash = "sha256-YJ47tC1pp+hDMIiKyzROypk+zX76r+c5O9qD2OkVmgw=";
--
--  ldflags = [
--    "-X github.com/pingcap/tidb/pkg/parser/mysql.TiDBReleaseVersion=${finalAttrs.version}"
--    "-X github.com/pingcap/tidb/pkg/util/versioninfo.TiDBEdition=Community"
--  ];
--
--  subPackages = [ "cmd/tidb-server" ];
--
--  meta = {
--    description = "Open-source, cloud-native, distributed, MySQL-Compatible database for elastic scale and real-time analytics";
--    homepage = "https://pingcap.com";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ Makuru ];
--    mainProgram = "tidb-server";
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 2e8656dbd5d0..2592889f63ea 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2036,6 +2036,7 @@ mapAliases {
-   thunderbird-128 = throw "Thunderbird 128 support ended in August 2025"; # Added 2025-09-30
-   thunderbird-128-unwrapped = throw "Thunderbird 128 support ended in August 2025"; # Added 2025-09-30
-   ticpp = throw "'ticpp' has been removed due to being unmaintained"; # Added 2025-09-10
-+  tidb = throw "TiDB has been removed because of hard dependency on TiKV which is challenging to package"; # Added 2026-05-03
-   timescaledb = throw "'timescaledb' has been removed. Use 'postgresqlPackages.timescaledb' instead."; # Added 2025-07-19
-   tinyxml2 = throw "The 'tinyxml2' alias has been removed, use 'tinyxml' for https://sourceforge.net/projects/tinyxml/ or 'tinyxml-2' for https://github.com/leethomason/tinyxml2"; # Added 2025-10-11
-   tkcvs = throw "'tkcvs' has been renamed to/replaced by 'tkrev'"; # Converted to throw 2025-10-27
+  ## Commit message ##
+-    {ci,workflows}: allow multiple blocking reviews
++    Reapply {ci,workflows}: allow multiple blocking reviews"
++
++    A couple of bugfixes, but the problem was that the apps weren't installed.
+
+  ## .github/workflows/check.yml ##
+  @@ .github/workflows/check.yml: on:
+@@ .github/workflows/check.yml: jobs:
+        - name: Install dependencies
+          run: npm install bottleneck@2.19.5
+
+-+      # It's fine to reuse this app in the 'pull-request-target / prepare' job,
+-+      # because that job has to run before this one.
+  +      - uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
+  +        if: github.event_name != 'pull_request' && vars.NIXPKGS_COMMIT_CHECK_CLIENT_ID
+  +        id: app-token
+@@ .github/workflows/eval.yml: jobs:
+  +          private-key: ${{ secrets.NIXPKGS_BRANCH_CHECK_APP_PRIVATE_KEY }}
+  +          permission-pull-requests: write
+  +
+++      # It's fine to reuse this app in the 'pull-request-target / prepare' job,
+++      # because that job has to run before this one.
+        - name: Request changes if PR is against an inappropriate branch
+          if: ${{ github.event_name == 'pull_request_target' }}
+          uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+@@ .github/workflows/pull-request-target.yml: on:
+        NIXPKGS_CI_APP_PRIVATE_KEY:
+          required: true
+  +      NIXPKGS_BRANCH_CHECK_APP_PRIVATE_KEY:
+-+        required: false
+++        required: true
+  +      NIXPKGS_COMMIT_CHECK_APP_PRIVATE_KEY:
+-+        required: false
+++        required: true
+  +      NIXPKGS_MANUAL_EDIT_CHECK_APP_PRIVATE_KEY:
+-+        required: false
+++        required: true
+
+  concurrency:
+    group: pr-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+@@ .github/workflows/pull-request-target.yml: jobs:
+            sparse-checkout: |
+              ci/github-script
+  +
+-+      # It's fine to reuse this app in the 'check / commits' job,
+++      # It's fine to reuse this app in the 'eval / compare' job,
+  +      # because this job has to run before that one.
+  +      - uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
+-+        if: vars.NIXPKGS_COMMIT_CHECK_CLIENT_ID
+++        if: vars.NIXPKGS_BRANCH_CHECK_CLIENT_ID
+  +        id: app-token
+  +        with:
+-+          client-id: ${{ vars.NIXPKGS_COMMIT_CHECK_CLIENT_ID }}
+-+          private-key: ${{ secrets.NIXPKGS_COMMIT_CHECK_APP_PRIVATE_KEY }}
+++          client-id: ${{ vars.NIXPKGS_BRANCH_CHECK_CLIENT_ID }}
+++          private-key: ${{ secrets.NIXPKGS_BRANCH_CHECK_APP_PRIVATE_KEY }}
+  +          permission-pull-requests: write
+  +
+        - id: prepare
+          uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+          with:
+++          github-token: ${{ steps.app-token.outputs.token || github.token }}
++           retries: 10
++           # The default for this includes code 422, which happens regularly for us when comparing commits:
++           #   422 - Server Error: Sorry, this diff is taking too long to generate.
+  @@ .github/workflows/pull-request-target.yml: jobs:
+      permissions:
+        # cherry-picks
+@@ .github/workflows/pull-request-target.yml: jobs:
+        artifact-prefix: ${{ inputs.artifact-prefix }}
+        mergedSha: ${{ needs.prepare.outputs.mergedSha }}
+
++ ## .github/workflows/test.yml ##
++@@ .github/workflows/test.yml: jobs:
++       statuses: write # unused on pull_request, required by PR workflow
++     secrets:
++       NIXPKGS_CI_APP_PRIVATE_KEY: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
+++      NIXPKGS_BRANCH_CHECK_APP_PRIVATE_KEY: ${{ secrets.NIXPKGS_BRANCH_CHECK_APP_PRIVATE_KEY }}
+++      NIXPKGS_COMMIT_CHECK_APP_PRIVATE_KEY: ${{ secrets.NIXPKGS_COMMIT_CHECK_APP_PRIVATE_KEY }}
+++      NIXPKGS_MANUAL_EDIT_CHECK_APP_PRIVATE_KEY: ${{ secrets.NIXPKGS_MANUAL_EDIT_CHECK_APP_PRIVATE_KEY }}
++     with:
++       artifact-prefix: pr-
++
+  ## ci/github-script/check-target-branch.js ##
+  @@ ci/github-script/check-target-branch.js: async function checkTargetBranch({ github, context, core, dry }) {
+        core,
+```
