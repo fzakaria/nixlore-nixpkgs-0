@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] python3Packages.dateparser: 1.2.2 -> 1.4.0
-Date: Sun, 03 May 2026 00:04:06 +0000
-Message-ID: <511480.merged.1777766646@nixpkgs.nixlore.dev>
-In-Reply-To: <511480@nixpkgs.nixlore.dev>
-References: <511480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add shadow and shadowtools (local discrete-event network simulator)
+Date: Sun, 03 May 2026 02:15:33 +0000
+Message-ID: <511525.rc3177502021@nixpkgs.nixlore.dev>
+In-Reply-To: <511525.rc3112727630@nixpkgs.nixlore.dev>
+References: <511525@nixpkgs.nixlore.dev> <511525.rc3112727630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511480
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511525#discussion_r3177502021
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as dcfe6655ecdd44dcb5c4cc278476b71ebdf74610.
+> diff --git a/pkgs/by-name/sh/shadow-network-simulator/package.nix b/pkgs/by-name/sh/shadow-network-simulator/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    description = "Discrete-event network simulator that runs real application code";
+> +    homepage = "https://shadow.github.io/";
+> +    changelog = "https://github.com/shadow/shadow/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.bsd3;
+> +    mainProgram = "shadow";
+> +    maintainers = with lib.maintainers; [ starius ];
+> +    platforms = [ "x86_64-linux" ];
+> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
+
+Fixed. Thank you!
