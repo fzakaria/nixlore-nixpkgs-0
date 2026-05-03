@@ -1,48 +1,63 @@
-From: "Gaulent" <Gaulent@users.noreply.github.com>
+From: "Gaulent" <jose.saucod@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.cap32: init at 4.5.4
-Date: Sun, 03 May 2026 21:33:59 +0000
-Message-ID: <516245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.cap32: init at 4.5.4
+Date: Sun, 03 May 2026 21:34:00 +0000
+Message-ID: <516245.patch.7dd5dbf37b83@nixpkgs.nixlore.dev>
+In-Reply-To: <516245@nixpkgs.nixlore.dev>
+References: <516245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516245/commits/7dd5dbf37b83622712800f4b5e5432eab981b172
 X-GitHub-Login: Gaulent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `libretro.cap32`, a libretro core that ports [Caprice32](https://github.com/libretro/libretro-cap32), an Amstrad CPC emulator.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516245
-base-commit: 6f173c330b0fe1a22fd15cf5528538103f0b0a08
+ .../li/libretroPackages/cores/cap32.nix       | 24 +++++++++++++++++++
+ pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/cap32.nix
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/cap32.nix b/pkgs/by-name/li/libretroPackages/cores/cap32.nix
+new file mode 100644
+index 000000000000..442cc03fdfbe
+--- /dev/null
++++ b/pkgs/by-name/li/libretroPackages/cores/cap32.nix
+@@ -0,0 +1,24 @@
++{
++  lib,
++  fetchFromGitHub,
++  mkLibretroCore,
++}:
++mkLibretroCore {
++  core = "cap32";
++  version = "4.5.4";
++
++  src = fetchFromGitHub {
++    owner = "libretro";
++    repo = "libretro-cap32";
++    rev = "8e13eb69b46ad231f181391e5f7a775a635b3a63";
++    hash = "sha256-GTHnjLktb7ks9ZiuIQ0X89P5bpach/lfDsPUXgDejSA=";
++  };
++
++  makefile = "Makefile";
++
++  meta = {
++    description = "Caprice32 libretro port (Amstrad CPC emulator)";
++    homepage = "https://github.com/libretro/libretro-cap32";
++    license = lib.licenses.gpl2Only;
++  };
++}
+diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
+index 9ed768142245..e43ee1a11f71 100644
+--- a/pkgs/by-name/li/libretroPackages/packages.nix
++++ b/pkgs/by-name/li/libretroPackages/packages.nix
+@@ -48,6 +48,8 @@ lib.makeScope newScope (self: {
+ 
+   bsnes-mercury-performance = self.bsnes-mercury.override { withProfile = "performance"; };
+ 
++  cap32 = self.callPackage ./cores/cap32.nix { };
++
+   citra = self.callPackage ./cores/citra.nix { };
+ 
+   desmume = self.callPackage ./cores/desmume.nix { };
