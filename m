@@ -1,70 +1,44 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "Xiangyan Sun" <wishstudio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ntttcp: fix build with gcc15
-Date: Sun, 03 May 2026 22:28:05 +0000
-Message-ID: <516263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntttcp: fix build with gcc15
+Date: Sun, 03 May 2026 22:28:06 +0000
+Message-ID: <516263.patch.ac5aba834046@nixpkgs.nixlore.dev>
+In-Reply-To: <516263@nixpkgs.nixlore.dev>
+References: <516263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516263/commits/ac5aba8340465725923d38c883f20155e5935dec
 X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #475479 
-- https://hydra.nixos.org/build/326836212
-
-```
-multithreading.c:92:29: error: passing argument 2 of 'signal' from incompatible pointer type [-Wincompatible-pointer-types]
-   92 |         if (signal(SIGALRM, timer_fired) == SIG_ERR) {
-      |                             ^~~~~~~~~~~
-      |                             |
-      |                             void (*)(void)
-In file included from multithreading.h:13,
-                 from multithreading.c:7:
-/nix/store/fbbw928argckfii0j322346ihmllg7a7-glibc-2.42-61-dev/include/signal.h:88:57: note: expected '__sighandler_t' {aka 'void (*)(int)'} but argument is of type 'void (*)(void)'
-   88 | extern __sighandler_t signal (int __sig, __sighandler_t __handler)
-      |                                          ~~~~~~~~~~~~~~~^~~~~~~~~
-multithreading.c:78:6: note: 'timer_fired' declared here
-   78 | void timer_fired()
-      |      ^~~~~~~~~~~
-/nix/store/fbbw928argckfii0j322346ihmllg7a7-glibc-2.42-61-dev/include/signal.h:72:16: note: '__sighandler_t' declared here
-   72 | typedef void (*__sighandler_t) (int);
-      |                ^~~~~~~~~~~~~~
-```
-
-Fetched an upstream commit to fix the problem.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516263
-base-commit: 1fbb2fa8b42368c0bc931fedaa0e9d8c17d89491
+ pkgs/by-name/nt/ntttcp/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/nt/ntttcp/package.nix b/pkgs/by-name/nt/ntttcp/package.nix
+index b70b308b26b2..1eb94fec9dca 100644
+--- a/pkgs/by-name/nt/ntttcp/package.nix
++++ b/pkgs/by-name/nt/ntttcp/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -15,6 +16,13 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-6O7qSrR6EFr7k9lHQHGs/scZxJJ5DBNDxlSL5hzlRf4=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/microsoft/ntttcp-for-linux/commit/e18597c05e3d4b439849ce0e149cb701ff5a36c2.patch";
++      hash = "sha256-FOgjKseMDL1O1f+lgmmreGus4YRTZMwIJinh/7MT2Xk=";
++    })
++  ];
++
+   preBuild = "cd src";
+ 
+   installPhase = ''
