@@ -1,101 +1,31 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] doc/python: drop python2 references from manual section
-Date: Sun, 03 May 2026 21:30:32 +0000
-Message-ID: <516241.patch.aab86321db40@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] nixos/doc: note python2 removal in 26.11 release notes
+Date: Sun, 03 May 2026 21:30:33 +0000
+Message-ID: <516241.patch.e28fcb5f8788@nixpkgs.nixlore.dev>
 In-Reply-To: <516241@nixpkgs.nixlore.dev>
 References: <516241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516241/commits/aab86321db4056d983eb2bec72450e125f60f269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516241/commits/e28fcb5f87883f3ffb6c1d395b1f36713d823480
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove python27Packages, python2Packages, and pythonPackages alias
-mentions; drop the "python refers to CPython 2.7" sentence and the
-Python 2 namespace-collision note; strip Python-2-only inline comments
-from the venvShellHook example.
-
-Keep all pypy2/pypy27 references — pypy27 stays defined inside
-pythonInterpreters as the bootstrap for pypy3.
 ---
- doc/languages-frameworks/python.section.md | 22 +++++-----------------
- 1 file changed, 5 insertions(+), 17 deletions(-)
+ nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index eeecb640d966..957037b95f4f 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -48,7 +48,6 @@ Based on the packages defined in `pkgs/top-level/python-packages.nix` an
- attribute set is created for each available Python interpreter. The available
- sets are
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index f029f3e9032f..798e204a578d 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -18,6 +18,8 @@
  
--* `pkgs.python27Packages`
- * `pkgs.python3Packages`
- * `pkgs.python311Packages`
- * `pkgs.python312Packages`
-@@ -60,9 +59,7 @@ sets are
+ - `boot.vesa` has been removed. It was deprecated in 2020 because Xorg now works better with kernel modesetting. If you still need the legacy VESA 800x600 fallback, set `boot.kernelParams = [ "vga=0x317" "nomodeset" ];` directly.
  
- and the aliases
++- Python 2 has been removed from the top-level package set, as it is long past end-of-life. The `python2`, `python27`, `python2Full`, `python27Full`, `python2Packages`, and `python27Packages` attributes, along with the legacy `python`, `pythonFull`, and `pythonPackages` aliases, now throw an error directing you to `python3`. The `isPy2` and `isPy27` package flags have been removed accordingly. The only remaining Python 2 interpreter is vendored inside the `resholve` package for its `oil` dependency and is not exposed for general use.
++
+ ## Other Notable Changes {#sec-release-26.11-notable-changes}
  
--* `pkgs.python2Packages` pointing to `pkgs.python27Packages`
- * `pkgs.python3Packages` pointing to `pkgs.python313Packages`
--* `pkgs.pythonPackages` pointing to `pkgs.python2Packages`
- * `pkgs.pypy2Packages` pointing to `pkgs.pypy27Packages`
- * `pkgs.pypy3Packages` pointing to `pkgs.pypy310Packages`
- * `pkgs.pypyPackages` pointing to `pkgs.pypy2Packages`
-@@ -573,9 +570,6 @@ In contrast to [`python.buildEnv`](#python.buildenv-function), [`python.withPack
- more advanced options such as `ignoreCollisions = true` or `postBuild`. If you
- need them, you have to use [`python.buildEnv`](#python.buildenv-function).
- 
--Python 2 namespace packages may provide `__init__.py` that collide. In that case
--[`python.buildEnv`](#python.buildenv-function) should be used with `ignoreCollisions = true`.
--
- #### Setup hooks {#setup-hooks}
- 
- The following are setup hooks specifically for Python packages. Most of these
-@@ -627,10 +621,9 @@ buildPythonPackage.override { stdenv = customStdenv; } {
- 
- Several versions of the Python interpreter are available on Nix, as well as a
- high amount of packages. The attribute `python3` refers to the default
--interpreter, which is currently CPython 3.13. The attribute `python` refers to
--CPython 2.7 for backwards compatibility. It is also possible to refer to
--specific versions, e.g., `python313` refers to CPython 3.13, and `pypy` refers to
--the default PyPy interpreter.
-+interpreter, which is currently CPython 3.13. It is also possible to refer to
-+specific versions, e.g., `python313` refers to CPython 3.13, and `pypy` refers
-+to the default PyPy interpreter.
- 
- Python is used a lot, and in different ways. This affects also how it is
- packaged. In the case of Python on Nix, an important distinction is made between
-@@ -1910,9 +1903,8 @@ pkgs.mkShell rec {
- }
- ```
- 
--In case the supplied venvShellHook is insufficient, or when Python 2 support is
--needed, you can define your own shell hook and adapt to your needs like in the
--following example:
-+In case the supplied venvShellHook is insufficient, you can define your own
-+shell hook and adapt to your needs like in the following example:
- 
- ```nix
- with import <nixpkgs> { };
-@@ -1925,8 +1917,6 @@ pkgs.mkShell rec {
-   name = "impurePythonEnv";
-   buildInputs = [
-     pythonPackages.python
--    # Needed when using python 2.7
--    # pythonPackages.virtualenv
-     # ...
-   ];
- 
-@@ -1939,8 +1929,6 @@ pkgs.mkShell rec {
-       echo "Skipping venv creation, '${venvDir}' already exists"
-     else
-       echo "Creating new venv environment in path: '${venvDir}'"
--      # Note that the module venv was only introduced in python 3, so for 2.7
--      # this needs to be replaced with a call to virtualenv
-       ${pythonPackages.python.interpreter} -m venv "${venvDir}"
-     fi
- 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
