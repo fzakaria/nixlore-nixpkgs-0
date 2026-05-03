@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "M0NsTeRRR" <M0NsTeRRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-bibtex: fix tests broken by docutils 0.22
-Date: Sun, 03 May 2026 20:02:17 +0000
-Message-ID: <516126.c4367041779@nixpkgs.nixlore.dev>
-In-Reply-To: <516126@nixpkgs.nixlore.dev>
-References: <516126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-azuretools.vscode-containers: 2.4.2 -> 2.4.5
+Date: Sun, 03 May 2026 20:03:43 +0000
+Message-ID: <516194.r4216764392@nixpkgs.nixlore.dev>
+In-Reply-To: <516194@nixpkgs.nixlore.dev>
+References: <516194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516126#issuecomment-4367041779
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516194#pullrequestreview-4216764392
+X-GitHub-Login: M0NsTeRRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6848
+Reviewed-by: M0NsTeRRR <M0NsTeRRR@users.noreply.github.com>
