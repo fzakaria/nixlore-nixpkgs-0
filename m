@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] euphonica: 0.99.2-beta -> 0.99.3-beta
-Date: Sun, 03 May 2026 08:09:51 +0000
-Message-ID: <516055.patch.091d319703aa@nixpkgs.nixlore.dev>
-In-Reply-To: <516055@nixpkgs.nixlore.dev>
-References: <516055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.14.31 -> 1.14.33
+Date: Sun, 03 May 2026 08:21:04 +0000
+Message-ID: <515954.c4365740167@nixpkgs.nixlore.dev>
+In-Reply-To: <515954@nixpkgs.nixlore.dev>
+References: <515954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516055/commits/091d319703aa987d9674edf981da2ad04d487d49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515954#issuecomment-4365740167
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/eu/euphonica/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/eu/euphonica/package.nix b/pkgs/by-name/eu/euphonica/package.nix
-index d784e0bc5c3a..082f18ae7e09 100644
---- a/pkgs/by-name/eu/euphonica/package.nix
-+++ b/pkgs/by-name/eu/euphonica/package.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "euphonica";
--  version = "0.99.2-beta";
-+  version = "0.99.3-beta";
- 
-   src = fetchFromGitHub {
-     owner = "htkhiem";
-     repo = "euphonica";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AlS3bxoF64AsYwFkMSFR5/LXjTMXww+DNmx9KXJr3FE=";
-+    hash = "sha256-C9OX8RzgUMdStBFq43sSl5vG7XccXTJjFvn0E2WQDuo=";
-     fetchSubmodules = true;
-   };
- 
-@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-f/9C0RDrRLI0E/1ffajT9YxAyh0ZMCqjWni1cQFNxBc=";
-+    hash = "sha256-3m0ObaRR/HlxPF9Z5Zg5fMQ17YVRCx6W3drI8XVwZP8=";
-   };
- 
-   mesonBuildType = "release";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 515954`
+Commit: [`1b31087ac11ac1d2634ed938dd4761a917288938`](https://github.com/NixOS/nixpkgs/commit/1b31087ac11ac1d2634ed938dd4761a917288938) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b31087ac11ac1d2634ed938dd4761a917288938..pull/515954/head))
+Merge: [`a9019cbf160c9d00078aa9eaac08c0ed3cdb89d6`](https://github.com/NixOS/nixpkgs/commit/a9019cbf160c9d00078aa9eaac08c0ed3cdb89d6)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/25273806545
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
