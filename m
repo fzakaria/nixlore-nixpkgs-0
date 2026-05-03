@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/grocy: enforce data directory presence
-Date: Sun, 03 May 2026 03:33:02 +0000
-Message-ID: <506041.merged.1777779182@nixpkgs.nixlore.dev>
-In-Reply-To: <506041@nixpkgs.nixlore.dev>
-References: <506041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchmail: 6.6.2 -> 6.6.3
+Date: Sun, 03 May 2026 18:26:43 +0000
+Message-ID: <505868.merged.1777832803@nixpkgs.nixlore.dev>
+In-Reply-To: <505868@nixpkgs.nixlore.dev>
+References: <505868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506041
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505868
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 4e94586c7fa4d6e7ffcf9bb42536d3f3c28d5681.
+Merged into master as 9297024944de912166586cffb7151b838fbb9955.
