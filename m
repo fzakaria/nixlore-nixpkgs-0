@@ -1,48 +1,43 @@
-From: "David Mkhitaryan" <davtot111@icloud.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] legcord: fix app wmclass
-Date: Sun, 03 May 2026 17:47:39 +0000
-Message-ID: <516171.patch.30aa193a563e@nixpkgs.nixlore.dev>
-In-Reply-To: <516171@nixpkgs.nixlore.dev>
-References: <516171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven: provide access to finalPackage via finalAttrs
+Date: Sun, 03 May 2026 17:47:50 +0000
+Message-ID: <516099.rc3178517605@nixpkgs.nixlore.dev>
+In-Reply-To: <516099.rc3178347200@nixpkgs.nixlore.dev>
+References: <516099@nixpkgs.nixlore.dev> <516099.rc3178347200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516171/commits/30aa193a563ebaef64c14ffb3cfc4c5d44b584fd
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516099#discussion_r3178517605
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/legcord/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/by-name/ma/maven/build-maven-package.nix b/pkgs/by-name/ma/maven/build-maven-package.nix
+> @@ -155,10 +155,14 @@ let
+> [...]
+> -  buildMavenPackage finalAttrs
+> +let
+> +  finalPackage =
+> +    if !lib.isFunction fnOrAttrs then
+> +      buildMavenPackage fnOrAttrs
+> +    else
+> +      let
+> +        finalAttrs = fnOrAttrs (finalAttrs // { inherit finalPackage; });
 
-diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
-index 7cb1c674808d..ecf9979aac6d 100644
---- a/pkgs/by-name/le/legcord/package.nix
-+++ b/pkgs/by-name/le/legcord/package.nix
-@@ -14,6 +14,8 @@
-   pipewire,
-   libpulseaudio,
-   nix-update-script,
-+  jq,
-+  moreutils,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "legcord";
-@@ -37,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
-     # legcord uses venmic, which is a shipped as a prebuilt node module
-     # and needs to be patched
-     autoPatchelfHook
-+    jq
-+    moreutils
-   ];
- 
-   buildInputs = [
-@@ -55,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildPhase = ''
-     runHook preBuild
- 
-+    jq '.desktopName = "Legcord"' package.json | sponge package.json
-     pnpm build
- 
-     # Replicating the build step to copy venmic from the vendored node module manually,
+This works due to the fact that nix is lazy evaluated. As long as you don't access an attribute in an attrSet, nix will not evaluate that attribute. For that reason we can have tricks like `stdenv.mkDerivation(finalAttrs: ...)` where we access finalAttrs to define other attributes (e.g. we often define `src.tag` based on `finalAttrs.version`.
+
+In the case of `finalPackage` this works because when we build `finalPackage`, as long as we do not access `finalPackage` the evaluation will not end up in infinite recursion.
+
+Most of the time we will use `finalPackage` to define a test, e.g.
+
+```nix
+passthru.tests.version = testers.version {
+	package = finalAttrs.finalPackage;
+};
+```
+
+In this case when nix evaluates `nix-build -A some-package.tests.version` it will find `finalPackage` when evaluating `package = finalAttrs.finalPackage`, which will cause it to evaluate `finalPackage`, which will cause building the derivation that produces `finalPackage`.
+
+It's difficult to wrap one's head around it, but it works :)
+
+`lib/fixed-points.nix` has more about this.
