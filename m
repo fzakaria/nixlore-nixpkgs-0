@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libkqueue: 2.6.4 -> 2.7.0
-Date: Sun, 03 May 2026 13:49:09 +0000
-Message-ID: <516116.patch.416db37dde17@nixpkgs.nixlore.dev>
-In-Reply-To: <516116@nixpkgs.nixlore.dev>
-References: <516116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden: 1.35.8 -> 1.36.0
+Date: Sun, 03 May 2026 13:52:51 +0000
+Message-ID: <516109.rc3178207376@nixpkgs.nixlore.dev>
+In-Reply-To: <516109.rc3178201707@nixpkgs.nixlore.dev>
+References: <516109@nixpkgs.nixlore.dev> <516109.rc3178201707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516116/commits/416db37dde172793338b9a2b780e089f5fdf8f5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516109#discussion_r3178207376
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libkqueue/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
+> @@ -10,16 +10,16 @@
+> [...]
+>      owner = "vaultwarden";
+>      repo = "vw_web_builds";
+>      tag = "v${version}";
+> -    hash = "sha256-nUhSoqf655eOs+rKqAZB0XzPD6ePL6CIxVAnB5dmJAs=";
+> +    hash = "sha256-CIKhdCQwx1zS8rkOtZoG9WDxtweSmrCNL6HfZXi+mM8=";
+>    };
+>  
+> -  npmDepsHash = "sha256-dlYN2aiv6XbDXQVstfI6XIe+X5Q1lqs62eNalGTGx7k=";
 
-diff --git a/pkgs/by-name/li/libkqueue/package.nix b/pkgs/by-name/li/libkqueue/package.nix
-index b27042b57dbe..1daad1b02e93 100644
---- a/pkgs/by-name/li/libkqueue/package.nix
-+++ b/pkgs/by-name/li/libkqueue/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libkqueue";
--  version = "2.6.4";
-+  version = "2.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "mheily";
-     repo = "libkqueue";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-Lex/EmVMESScungJ6r/Br7TaoC4fcDHvDBJpryoe84E=";
-+    sha256 = "sha256-hT7/0Cy4UCKN16Rlwyjj1AAYC4/n1+170xsnYrjiglQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Tried that already.
+
+We also enable legacy peer deps, make the cache writable, so all recommended workarounds are exhausted.
