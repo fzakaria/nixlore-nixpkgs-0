@@ -1,32 +1,22 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.pysdl3: allow update script to update docfiles
-Date: Sun, 03 May 2026 23:39:20 +0000
-Message-ID: <516273.c4367462149@nixpkgs.nixlore.dev>
-In-Reply-To: <516273@nixpkgs.nixlore.dev>
-References: <516273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm: unpin nodejs
+Date: Sun, 03 May 2026 23:40:32 +0000
+Message-ID: <516267.rc3178946906@nixpkgs.nixlore.dev>
+In-Reply-To: <516267.patch.0124424bcf88@nixpkgs.nixlore.dev>
+References: <516267@nixpkgs.nixlore.dev> <516267.patch.0124424bcf88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516273#issuecomment-4367462149
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516267#discussion_r3178946906
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
+> @@ -2,7 +2,7 @@
+>    pkgs,
+>    lib,
+>    makeWrapper,
+> -  nodejs ? pkgs.nodejs_20,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 516273`
-Commit: `0671fec0f45df9764fb39de9612752b57aef2bad`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.pysdl3
-- python313Packages.pysdl3.dist
-- python314Packages.pysdl3
-- python314Packages.pysdl3.dist
-- tauon
-- tauon.dist
+It seems unlikely that this ever did anything: callPackage would always provide nodejs, so it would never be null (triggering the default).
