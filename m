@@ -1,49 +1,69 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "teto" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] luaPackages.mega-logging: init at 1.1.6
-Date: Sun, 03 May 2026 19:16:13 +0000
-Message-ID: <516198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luaPackages.mega-logging: init at 1.1.6
+Date: Sun, 03 May 2026 19:16:14 +0000
+Message-ID: <516198.patch.58bd622688e7@nixpkgs.nixlore.dev>
+In-Reply-To: <516198@nixpkgs.nixlore.dev>
+References: <516198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516198/commits/58bd622688e74b239cd6a152d20e438a0073c94f
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-mega.cmdparse is a great library that I hope will get used more. I use in one of my vim plugins.
-mega.logging is just a dependency, not sure how good it is.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516198
-base-commit: 83b2dfe6abf9095d97da909f25d8010451c97c69
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 27 +++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 30e305795d40..353a6c279e98 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -123,6 +123,7 @@ magick,,,,,5.1,donovanglover
+ markdown,,,,,,
+ md5,,,,,,
+ mediator_lua,,,,,,
++mega.logging,,,,,,
+ middleclass,,,,,,
+ mimetypes,,,,,,
+ mini.test,,,,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 304cac321285..a96c12456764 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -4477,6 +4477,33 @@ final: prev: {
+     }
+   ) { };
+ 
++  mega-logging = callPackage (
++    {
++      buildLuarocksPackage,
++      fetchurl,
++      fetchzip,
++    }:
++    buildLuarocksPackage {
++      pname = "mega.logging";
++      version = "1.1.6-1";
++      knownRockspec =
++        (fetchurl {
++          url = "mirror://luarocks/mega.logging-1.1.6-1.rockspec";
++          sha256 = "1va6vl4iqnc3ip2ws1ff65xavw1m6wgdrsal1gvqnjn0gh20vxbg";
++        }).outPath;
++      src = fetchzip {
++        url = "https://github.com/ColinKennedy/mega.logging/archive/v1.1.6.zip";
++        sha256 = "0sy7f42rbdanz9bi0kq6vzllykqcrp04bp7b5k3cqpml5ckywpl5";
++      };
++
++      meta = {
++        homepage = "https://github.com/ColinKennedy/mega.logging";
++        license.fullName = "MIT";
++        description = "A Neovim plugin for logging to Neovim or to disk";
++      };
++    }
++  ) { };
++
+   middleclass = callPackage (
+     {
+       buildLuarocksPackage,
