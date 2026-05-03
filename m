@@ -1,29 +1,29 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-tube: 1.6.2 -> 1.6.4
-Date: Sun, 03 May 2026 11:31:59 +0000
-Message-ID: <516061.c4366061757@nixpkgs.nixlore.dev>
-In-Reply-To: <516061@nixpkgs.nixlore.dev>
-References: <516061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] process-viewer: 0.5.8 -> 0.5.11, adopt, `__structuredAttrs`
+Date: Sun, 03 May 2026 11:32:00 +0000
+Message-ID: <516076.c4366061832@nixpkgs.nixlore.dev>
+In-Reply-To: <516076@nixpkgs.nixlore.dev>
+References: <516076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516061#issuecomment-4366061757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516076#issuecomment-4366061832
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@theCapypara wants to merge this PR.
+@matthiasbeyer wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
 - :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
 - :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: theCapypara is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: theCapypara is a maintainer of all touched packages on the master branch.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
