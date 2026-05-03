@@ -1,15 +1,15 @@
-From: "gileri" <gileri@users.noreply.github.com>
+From: "Seercat3160" <Seercat3160@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/*: remove unused let bindings
-Date: Sun, 03 May 2026 20:50:21 +0000
-Message-ID: <515686.c4367145080@nixpkgs.nixlore.dev>
-In-Reply-To: <515686@nixpkgs.nixlore.dev>
-References: <515686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.7.13 -> 2.7.14
+Date: Sun, 03 May 2026 20:52:35 +0000
+Message-ID: <515766.c4367149204@nixpkgs.nixlore.dev>
+In-Reply-To: <515766@nixpkgs.nixlore.dev>
+References: <515766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515686#issuecomment-4367145080
-X-GitHub-Login: gileri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515766#issuecomment-4367149204
+X-GitHub-Login: Seercat3160
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK for bitmagnet (nixos/modules/services/torrent/bitmagnet.nix). See also https://github.com/NixOS/nixpkgs/pull/483029
+Ah, I didn't realize that was preexisting. In that case, no objection from me. Thanks.
