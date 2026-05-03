@@ -1,18 +1,19 @@
-From: "just1602" <just1602@users.noreply.github.com>
+From: "Justin !" <just1602@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mtail: 3.2.26 -> 3.2.48
-Date: Sun, 03 May 2026 21:13:24 +0000
-Message-ID: <516238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mtail: 3.2.26 -> 3.2.48
+Date: Sun, 03 May 2026 21:13:25 +0000
+Message-ID: <516238.patch.2ae17d535362@nixpkgs.nixlore.dev>
+In-Reply-To: <516238@nixpkgs.nixlore.dev>
+References: <516238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516238/commits/2ae17d535362a4760b2d41fda7fa1cf7cab46282
 X-GitHub-Login: just1602
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update the mtail package from `3.2.26` to `3.2.48`, but I was having a weird `go mod vendor` error, and even when trying to update the `vendorHash` it was still failling until I added the `proxyVensor = true` attribute (thanks @isabelroses  for the suggestion).
+I was having the following error when trying to update the package:
 
-The error I was getting:
 ```
 go: inconsistent vendoring in /build/source:
         contrib.go.opencensus.io/exporter/jaeger@v0.2.1: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
@@ -90,37 +91,37 @@ error: builder for '/nix/store/d2d1q8r50mb64f20xqf362scw8azfk7l-mtail-3.2.37-go-
                nix log /nix/store/d2d1q8r50mb64f20xqf362scw8azfk7l-mtail-3.2.37-go-modules.drv
 error: 1 dependencies of derivation '/nix/store/ns6lyw3zmapsx7fh0ghhwrq199vpa911-mtail-3.2.37.drv' failed to build
 ```
-## Things done
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+And trying to update the `vendorHash` value wasn't working until I added
+the `proxyVendor = true`.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: isabel <isabel@isabelroses.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516238
-base-commit: 92d0fce356e19949595f6c31716263bf0a457190
+ pkgs/by-name/mt/mtail/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mt/mtail/package.nix b/pkgs/by-name/mt/mtail/package.nix
+index 989dda376f0d..f04976bdfe02 100644
+--- a/pkgs/by-name/mt/mtail/package.nix
++++ b/pkgs/by-name/mt/mtail/package.nix
+@@ -8,16 +8,17 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "mtail";
+-  version = "3.2.26";
++  version = "3.2.48";
+ 
+   src = fetchFromGitHub {
+     owner = "jaqx0r";
+     repo = "mtail";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-L+kRRAP74n8OJVQhbDjDGNc8IYp/11a6sKbGa1/UdNY=";
++    hash = "sha256-dZ0fjBpQ1hS1AxuD5A3gSTmimhP6PbiyxGs8XaYdo64=";
+   };
+ 
+-  vendorHash = "sha256-kdPj9XjjvDMNCP8K8RBFoHCd1G2NqVq6UR1XykZEdkQ=";
++  proxyVendor = true;
++  vendorHash = "sha256-ZZcVtZBG0Erh/NmYbw0aOVCg2AGZeHMFRfRbwNFTCks=";
+ 
+   nativeBuildInputs = [
+     gotools # goyacc
