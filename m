@@ -1,17 +1,37 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: build with CGO_ENABLED=0 to match upstream
-Date: Sun, 03 May 2026 04:59:17 +0000
-Message-ID: <515746.r4215897394@nixpkgs.nixlore.dev>
-In-Reply-To: <515746@nixpkgs.nixlore.dev>
-References: <515746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] edlin: 2.21 -> 2.24
+Date: Sun, 03 May 2026 05:00:43 +0000
+Message-ID: <516035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515746#pullrequestreview-4215897394
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516035
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Update to 2.24 and fix post install
 
-Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516035
+base-commit: f2add98a4f20bdaf06056077f0db72112cdbff33
