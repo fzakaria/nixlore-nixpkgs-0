@@ -1,27 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "rohan-datar" <rohan-datar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level: remove unused let bindings
-Date: Sun, 03 May 2026 03:23:17 +0000
-Message-ID: <515627.rc3177562961@nixpkgs.nixlore.dev>
-In-Reply-To: <515627.rc3176585218@nixpkgs.nixlore.dev>
-References: <515627@nixpkgs.nixlore.dev> <515627.rc3176585218@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: emacsPackages.ghostel
+Date: Sun, 03 May 2026 03:23:28 +0000
+Message-ID: <515993.c4365296116@nixpkgs.nixlore.dev>
+In-Reply-To: <515993@nixpkgs.nixlore.dev>
+References: <515993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515627#discussion_r3177562961
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515993#issuecomment-4365296116
+X-GitHub-Login: rohan-datar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/variants.nix b/pkgs/top-level/variants.nix
-> @@ -11,16 +11,6 @@
-> [...]
-> -  makeLLVMParsedPlatform =
-> -    parsed:
-> -    (
-> -      parsed
-> -      // {
-> -        abi = lib.systems.parse.abis.llvm;
-> -      }
-> -    );
-
-Yes in #375330
+I'm not familiar enough with zig's build system to diagnose the error here, but ghostel does have a method of downloading a pre-compiled module from their github releases. Perhaps we can do that in macos instead of trying to build the zig module directly? This would mirror how nixpkgs manages ghostty, with the `ghostty` package for linux, and the `ghostty-bin` package for darwin.
