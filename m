@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxmaxima: 26.01.0 -> 26.05.0
-Date: Sun, 03 May 2026 14:08:55 +0000
-Message-ID: <516106.merged.1777817335@nixpkgs.nixlore.dev>
-In-Reply-To: <516106@nixpkgs.nixlore.dev>
-References: <516106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden: 1.35.8 -> 1.36.0
+Date: Sun, 03 May 2026 14:12:38 +0000
+Message-ID: <516109.rc3178232755@nixpkgs.nixlore.dev>
+In-Reply-To: <516109.rc3178201707@nixpkgs.nixlore.dev>
+References: <516109@nixpkgs.nixlore.dev> <516109.rc3178201707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516106
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516109#discussion_r3178232755
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba11c4dde76d2deff1d79b4c959f5ea0edec8371.
+> diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
+> @@ -10,16 +10,16 @@
+> [...]
+>      owner = "vaultwarden";
+>      repo = "vw_web_builds";
+>      tag = "v${version}";
+> -    hash = "sha256-nUhSoqf655eOs+rKqAZB0XzPD6ePL6CIxVAnB5dmJAs=";
+> +    hash = "sha256-CIKhdCQwx1zS8rkOtZoG9WDxtweSmrCNL6HfZXi+mM8=";
+>    };
+>  
+> -  npmDepsHash = "sha256-dlYN2aiv6XbDXQVstfI6XIe+X5Q1lqs62eNalGTGx7k=";
+
+Might be an upstream issue: https://github.com/bitwarden/clients/pull/20480
+
+npm is a weird piece of software...
