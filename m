@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "deade1e" <deade1e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud32: 32.0.8 -> 32.0.9, nextcloud33: 33.0.2 -> 33.0.3
-Date: Sun, 03 May 2026 11:03:20 +0000
-Message-ID: <515733.c4366010104@nixpkgs.nixlore.dev>
-In-Reply-To: <515733@nixpkgs.nixlore.dev>
-References: <515733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
+Date: Sun, 03 May 2026 11:09:06 +0000
+Message-ID: <515904.rc3178014659@nixpkgs.nixlore.dev>
+In-Reply-To: <515904.rc3177398114@nixpkgs.nixlore.dev>
+References: <515904@nixpkgs.nixlore.dev> <515904.rc3177398114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515733#issuecomment-4366010104
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#discussion_r3178014659
+X-GitHub-Login: deade1e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/networking/tor.nix b/nixos/modules/services/networking/tor.nix
+> @@ -0,0 +1,309 @@
+> [...]
+> +
+> +  meta.maintainers = with lib.maintainers; [ deade1e ];
+> +
+> +  options = {
+> +
+> +    networking.tor = {
+> +
+> +      VirtualAddrNetworkIPv4 = lib.mkOption {
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-515733-to-release-25.11 origin/release-25.11
-cd .worktree/backport-515733-to-release-25.11
-git switch --create backport-515733-to-release-25.11
-git cherry-pick -x 7223dd494e416b2927c369976e896794d7181ffd a7277b1bc9eed225029c752fe30dd8eddd44ae49 f2c13acf38a40cc4a65059fded28e4e43c8df925 4e798b9e350a6ae60d052cbe60b41647b971ef1a
-```
+I left it this way to offer continuity over the `services.tor.settings` options
