@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libeufin, taldir, taler-*: switch to new git repository
-Date: Sun, 03 May 2026 13:54:47 +0000
-Message-ID: <515761.merged.1777816487@nixpkgs.nixlore.dev>
-In-Reply-To: <515761@nixpkgs.nixlore.dev>
-References: <515761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nethack: 3.6.7 -> 5.0.0
+Date: Sun, 03 May 2026 14:00:44 +0000
+Message-ID: <516017.c4366340607@nixpkgs.nixlore.dev>
+In-Reply-To: <516017@nixpkgs.nixlore.dev>
+References: <516017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515761
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516017#issuecomment-4366340607
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 558f7315788d65e9e8fa1dfaf480400b4187d6b2.
+Were you able to actually play the game without `ENHANCED_SYMBOLS`? I was just stuck on a black screen and I needed to revert the change to actually play the game (on a macOS system running XQuartz, which would not run into the aforementioned font issue).
