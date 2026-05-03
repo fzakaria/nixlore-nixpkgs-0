@@ -1,50 +1,156 @@
-From: "NaN-git" <NaN-git@users.noreply.github.com>
+From: "Philipp Otterbein" <potterbein@blockstream.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.makeDerivation: build less temporary lists
-Date: Sun, 03 May 2026 22:21:27 +0000
-Message-ID: <516258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.makeDerivation: build less temporary lists
+Date: Sun, 03 May 2026 22:21:28 +0000
+Message-ID: <516258.patch.5338254a2892@nixpkgs.nixlore.dev>
+In-Reply-To: <516258@nixpkgs.nixlore.dev>
+References: <516258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516258/commits/5338254a289236620596555c13d4bb305c364bff
 X-GitHub-Login: NaN-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove chained usage of the list concatenation operator because this creates unnecessary temporary lists.
-- `noNonNativeDeps` evaluation time is constant now.
-- further optimization of #515116
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516258
-base-commit: 32d3c525589208b07f4b4631dfb33728d9e46a58
+ pkgs/stdenv/generic/make-derivation.nix | 91 ++++++++++++++-----------
+ 1 file changed, 50 insertions(+), 41 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 12a6dffb426f..49c6239b7034 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -13,6 +13,7 @@ stdenv:
+ let
+   # Lib attributes are inherited to the lexical scope for performance reasons.
+   inherit (lib)
++    all
+     assertMsg
+     attrNames
+     concatLists
+@@ -398,17 +399,16 @@ let
+           actualValue;
+       outputs' = outputs ++ optional separateDebugInfo' "debug";
+ 
+-      noNonNativeDeps =
+-        (
+-          depsBuildTarget
+-          ++ depsBuildTargetPropagated
+-          ++ depsHostHost
+-          ++ depsHostHostPropagated
+-          ++ buildInputs
+-          ++ propagatedBuildInputs
+-          ++ depsTargetTarget
+-          ++ depsTargetTargetPropagated
+-        ) == [ ];
++      noNonNativeDeps = all (list: list == [ ]) [
++        depsBuildTarget
++        depsBuildTargetPropagated
++        depsHostHost
++        depsHostHostPropagated
++        buildInputs
++        propagatedBuildInputs
++        depsTargetTarget
++        depsTargetTargetPropagated
++      ];
+       dontAddHostSuffix = attrs ? outputHash && !noNonNativeDeps || !stdenvHasCC;
+ 
+       concretizeFlagImplications =
+@@ -466,14 +466,18 @@ let
+       let
+         doCheck = doCheck';
+         doInstallCheck = doInstallCheck';
+-        buildInputs' =
+-          buildInputs ++ optionals doCheck checkInputs ++ optionals doInstallCheck installCheckInputs;
+-        nativeBuildInputs' =
++        buildInputs' = concatLists [
++          buildInputs
++          (optionals doCheck checkInputs)
++          (optionals doInstallCheck installCheckInputs)
++        ];
++        nativeBuildInputs' = concatLists [
+           nativeBuildInputs
+-          ++ optional separateDebugInfo' ../../build-support/setup-hooks/separate-debug-info.sh
+-          ++ optional isWindows ../../build-support/setup-hooks/win-dll-link.sh
+-          ++ optionals doCheck nativeCheckInputs
+-          ++ optionals doInstallCheck nativeInstallCheckInputs;
++          (optional separateDebugInfo' ../../build-support/setup-hooks/separate-debug-info.sh)
++          (optional isWindows ../../build-support/setup-hooks/win-dll-link.sh)
++          (optionals doCheck nativeCheckInputs)
++          (optionals doInstallCheck nativeInstallCheckInputs)
++        ];
+ 
+         outputs = outputs';
+ 
+@@ -649,14 +653,16 @@ let
+               computedPropagatedSandboxProfile = concatMap (
+                 input: input.__propagatedSandboxProfile or [ ]
+               ) allPropagatedDependencies;
+-              profiles = [
+-                extraSandboxProfile
+-              ]
+-              ++ computedSandboxProfile
+-              ++ computedPropagatedSandboxProfile
+-              ++ [
+-                propagatedSandboxProfile
+-                sandboxProfile
++              profiles = concatLists [
++                [
++                  extraSandboxProfile
++                ]
++                computedSandboxProfile
++                computedPropagatedSandboxProfile
++                [
++                  propagatedSandboxProfile
++                  sandboxProfile
++                ]
+               ];
+             in
+             # TODO: remove `unique` once nix has a list canonicalization primitive
+@@ -679,16 +685,18 @@ let
+                 concatMap (input: input.__propagatedImpureHostDeps or [ ]) allPropagatedDependencies
+               );
+             in
+-            computedImpureHostDeps
+-            ++ computedPropagatedImpureHostDeps
+-            ++ __propagatedImpureHostDeps
+-            ++ __impureHostDeps
+-            ++ __extraImpureHostDeps
+-            ++ [
+-              "/dev/zero"
+-              "/dev/random"
+-              "/dev/urandom"
+-              "/bin/sh"
++            concatLists [
++              computedImpureHostDeps
++              computedPropagatedImpureHostDeps
++              __propagatedImpureHostDeps
++              __impureHostDeps
++              __extraImpureHostDeps
++              [
++                "/dev/zero"
++                "/dev/random"
++                "/dev/urandom"
++                "/bin/sh"
++              ]
+             ];
+           ${if buildIsDarwin then "__propagatedImpureHostDeps" else null} =
+             let
+@@ -826,11 +834,12 @@ let
+ 
+       meta = checkMeta.commonMeta {
+         inherit validity attrs pos;
+-        references =
+-          attrs.nativeBuildInputs or [ ]
+-          ++ attrs.buildInputs or [ ]
+-          ++ attrs.propagatedNativeBuildInputs or [ ]
+-          ++ attrs.propagatedBuildInputs or [ ];
++        references = concatLists [
++          (attrs.nativeBuildInputs or [ ])
++          (attrs.buildInputs or [ ])
++          (attrs.propagatedNativeBuildInputs or [ ])
++          (attrs.propagatedBuildInputs or [ ])
++        ];
+       };
+       validity = checkMeta.assertValidity { inherit meta attrs; };
+ 
