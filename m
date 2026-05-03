@@ -1,36 +1,17 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
-Date: Sun, 03 May 2026 09:55:26 +0000
-Message-ID: <515904.rc3177937935@nixpkgs.nixlore.dev>
-In-Reply-To: <515904.rc3177400897@nixpkgs.nixlore.dev>
-References: <515904@nixpkgs.nixlore.dev> <515904.rc3177400897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixfmt-rs: init at 0.1.4
+Date: Sun, 03 May 2026 09:55:59 +0000
+Message-ID: <515926.r4216154811@nixpkgs.nixlore.dev>
+In-Reply-To: <515926@nixpkgs.nixlore.dev>
+References: <515926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#discussion_r3177937935
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515926#pullrequestreview-4216154811
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tor.nix b/nixos/modules/services/networking/tor.nix
-> @@ -0,0 +1,309 @@
-> [...]
-> +            default = 3128;
-> +            example = 8080;
-> +            description = "Port used for the squid proxy.";
-> +          };
-> +
-> +        };
-> +
-> +        allowedDestinations = lib.mkOption {
+Approved.
 
-:shrug: 
-
-- `destinationsNotToRoute`
-- `unroutedDestinations`
-- `ignoredDestinations`
-- `ignoreDestinations`
-- `unhandledDestinations`
-- `vanillaDestinations`
-- `untouchedDestinations`
-- `excludeDestinations`
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
