@@ -1,42 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rseichter" <rseichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitoxide: 0.52.1 -> 0.53.0
-Date: Sun, 03 May 2026 10:01:01 +0000
-Message-ID: <516069.patch.7b27780780a7@nixpkgs.nixlore.dev>
-In-Reply-To: <516069@nixpkgs.nixlore.dev>
-References: <516069@nixpkgs.nixlore.dev>
+Subject: Build failure: incus
+Date: Sun, 03 May 2026 10:10:40 +0000
+Message-ID: <516070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516069/commits/7b27780780a780c5f4c2461983f961d63edcb35e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516070
+X-GitHub-Login: rseichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitoxide/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gi/gitoxide/package.nix b/pkgs/by-name/gi/gitoxide/package.nix
-index 3ad33e30d2da..6988a6080c37 100644
---- a/pkgs/by-name/gi/gitoxide/package.nix
-+++ b/pkgs/by-name/gi/gitoxide/package.nix
-@@ -18,16 +18,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gitoxide";
--  version = "0.52.1";
-+  version = "0.53.0";
- 
-   src = fetchFromGitHub {
-     owner = "GitoxideLabs";
-     repo = "gitoxide";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PcRX5k4rqi61VnEpbKR2avChLBhPNSEsUjvul2myWOY=";
-+    hash = "sha256-fg5Y2WYlDqcV2OIVHUWMMP2e/gz2FNBUd0AmZzKUVx8=";
-   };
- 
--  cargoHash = "sha256-zeT+2gIJbRqVtAiulccRoczd+xdYBkcWWYzbk/bRtXA=";
-+  cargoHash = "sha256-i48mE6PJTDeT+xOwljKxXZiSDvHPON+ysMptm8obIUU=";
- 
-   nativeBuildInputs = [
-     cmake
+- Unstable (26.05)
+
+### Steps to reproduce
+
+Incus fails to build with the error message `A definition for option `virtualisation.incus.bucketSupport' is not of type `boolean'.` I have been using Incus on this particular machine for many weeks without problems, and I have verified that there is ample free space for nix-build. The build failed during a routine update.
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+error: A definition for option `virtualisation.incus.bucketSupport' is not of type `boolean'. Definition values:
+       - In `/nix/store/wjfxdzblindbl9sp2hbwhi4iyh5jh348-source/nixos/modules/virtualisation/incus.nix': null
+Command 'nix --extra-experimental-features 'nix-command flakes' build --print-out-paths '.#nixosConfigurations."MyHostname".config.system.build.toplevel' --no-link --option build-dir /stuff/nixbuild --impure' returned non-zero exit status 1.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.83, NixOS, 26.05 (Yarara), 26.05.20260427.1c3fe55`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.6`
+ - nixpkgs: `/nix/store/l61vfkyy0qrnz9bmgx84fa7z3bjzhyp4-source`
+
+### Notify maintainers
+
+@adamcstephens @aanderse @herbetom @megheaiulian
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/516070
