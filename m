@@ -1,15 +1,29 @@
-From: "rohan-datar" <rohan-datar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: emacsPackages.ghostel
-Date: Sun, 03 May 2026 04:29:13 +0000
-Message-ID: <515993.c4365387943@nixpkgs.nixlore.dev>
-In-Reply-To: <515993@nixpkgs.nixlore.dev>
-References: <515993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] somo: 1.3.2 -> 1.3.3
+Date: Sun, 03 May 2026 04:42:43 +0000
+Message-ID: <515941.c4365407047@nixpkgs.nixlore.dev>
+In-Reply-To: <515941@nixpkgs.nixlore.dev>
+References: <515941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515993#issuecomment-4365387943
-X-GitHub-Login: rohan-datar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515941#issuecomment-4365407047
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure I have the time and knowledge to make it work on darwin, but I think the package should at least be marked as broken or unavailable for darwin, if only so that others don't run into the same issue.
+@kachick wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
