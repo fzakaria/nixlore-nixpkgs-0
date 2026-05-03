@@ -1,27 +1,29 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
-Date: Sun, 03 May 2026 11:28:56 +0000
-Message-ID: <515904.rc3178035490@nixpkgs.nixlore.dev>
-In-Reply-To: <515904.rc3177398114@nixpkgs.nixlore.dev>
-References: <515904@nixpkgs.nixlore.dev> <515904.rc3177398114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 1.43.0 -> 1.44.0
+Date: Sun, 03 May 2026 11:31:58 +0000
+Message-ID: <515690.c4366061712@nixpkgs.nixlore.dev>
+In-Reply-To: <515690@nixpkgs.nixlore.dev>
+References: <515690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#discussion_r3178035490
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515690#issuecomment-4366061712
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tor.nix b/nixos/modules/services/networking/tor.nix
-> @@ -0,0 +1,309 @@
-> [...]
-> +
-> +  meta.maintainers = with lib.maintainers; [ deade1e ];
-> +
-> +  options = {
-> +
-> +    networking.tor = {
-> +
-> +      VirtualAddrNetworkIPv4 = lib.mkOption {
+@kashw2 wants to merge this PR.
 
-The `services.tor.settings` option is probably the contents of tor's config file. `security.networking.tor` is not.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
