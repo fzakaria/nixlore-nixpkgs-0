@@ -1,15 +1,19 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli-extensions.confcom: update maintainer
-Date: Sun, 03 May 2026 14:06:46 +0000
-Message-ID: <515343.merged.1777817206@nixpkgs.nixlore.dev>
-In-Reply-To: <515343@nixpkgs.nixlore.dev>
-References: <515343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .gitattributes: update lock file attributes
+Date: Sun, 03 May 2026 15:33:56 +0000
+Message-ID: <515379.r4216482324@nixpkgs.nixlore.dev>
+In-Reply-To: <515379@nixpkgs.nixlore.dev>
+References: <515379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515343
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515379#pullrequestreview-4216482324
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0834e5bead2a7b89c85e72f37956030f9280ffd.
+Approved.
+
+I've fine with it too, i just wanted to bring this to the discussion :)
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
