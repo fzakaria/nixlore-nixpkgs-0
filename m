@@ -1,24 +1,48 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.35.8 -> 1.36.0
-Date: Sun, 03 May 2026 14:56:44 +0000
-Message-ID: <516109.c4366450891@nixpkgs.nixlore.dev>
-In-Reply-To: <516109@nixpkgs.nixlore.dev>
-References: <516109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sphinxcontrib-bibtex: fix tests broken by docutils 0.22
+Date: Sun, 03 May 2026 14:57:10 +0000
+Message-ID: <516126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516109#issuecomment-4366450891
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516126
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS tests pass on x86_64-linux:
+Fix Hydra failures related to sphinxcontrib-bibtex
 
-```
-/nix/store/mjblpsbqsxhzgdixxxbb11ymxdx18mqy-vm-test-run-sqlite
-/nix/store/w4glm61qpab1pwpbqifj2lab93hshpmi-vm-test-run-sqlite-backup
-/nix/store/vxk1r4ac7yxzq4zsjymlzn5x8gw9xn37-vm-test-run-postgresql
-/nix/store/r6zw41q8mw3ygx5awdnahnlhz3k92dk9-vm-test-run-mysql
-```
+## Things done
 
-aarch64-linux fails with `selenium.common.exceptions.NoSuchDriverException: Unable to obtain driver for firefox` before vaultwarden is exercised - pre-existing selenium/geckodriver discovery issue on aarch64, unrelated to this PR.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516126
+base-commit: 84bfdd4fddf98ea7abe5a6c9053425640b0ff118
