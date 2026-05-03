@@ -1,29 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "coolGi69" <coolGi69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: build from source and 0.14.2 -> 0.14.3
-Date: Sun, 03 May 2026 17:41:51 +0000
-Message-ID: <515962.rc3178510185@nixpkgs.nixlore.dev>
-In-Reply-To: <515962.patch.8b6f1f024b15@nixpkgs.nixlore.dev>
-References: <515962@nixpkgs.nixlore.dev> <515962.patch.8b6f1f024b15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envision{,-unwrapped}: mark as broken, remove pandapip1 and add coolGi as maintainer
+Date: Sun, 03 May 2026 17:50:52 +0000
+Message-ID: <515666.c4366789476@nixpkgs.nixlore.dev>
+In-Reply-To: <515666@nixpkgs.nixlore.dev>
+References: <515666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515962#discussion_r3178510185
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515666#issuecomment-4366789476
+X-GitHub-Login: coolGi69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/signal-cli/package.nix b/pkgs/by-name/si/signal-cli/package.nix
-> @@ -1,66 +1,100 @@
-> [...]
-> +    mkdir -p $out/lib $out/bin
-> +
-> +    cp build/install/signal-cli/lib/* $out/lib/
-> +    cp ${libsignal-jni}/lib/* $out/lib/
->    ''
->    + (
-> -    if stdenvNoCC.hostPlatform.isLinux then
-> +    if stdenv.hostPlatform.isLinux then
+I'm happy to maintain this ^^
 
-```suggestion
-    lib.optionalString stdenv.hostPlatform.isLinux ''
-```
+I would like to do more testing with Envision (mainly due to me being a maintainer of the LVRA Wiki), however as the package was very out-of-date, so I honestly haven't touched it it much. I'm happy to step in and maintain the Envision package.
