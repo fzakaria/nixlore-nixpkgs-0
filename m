@@ -1,64 +1,56 @@
-From: "boredsquirrel" <boredsquirrel@users.noreply.github.com>
+From: "kitlangton" <kitlangton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module Request: nixos/AutoUpgrade: run arbitrary commands
-Date: Sun, 03 May 2026 20:45:17 +0000
-Message-ID: <516224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ghui: init at 0.4.6
+Date: Sun, 03 May 2026 20:47:01 +0000
+Message-ID: <516225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516224
-X-GitHub-Login: boredsquirrel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516225
+X-GitHub-Login: kitlangton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Adds ghui, a terminal UI for GitHub pull requests.
 
-- Unstable (26.05)
+## Things done
 
-### Describe the proposed module
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-The `autoUpgrade` module is very useful and well integrated, in comparison to a self-made systemd service.
+Tested with:
+```sh
+nix-build -E 'let pkgs = import <nixpkgs> {}; in pkgs.callPackage ./pkgs/by-name/gh/ghui/package.nix {}'
+./result/bin/ghui --version
+./result/bin/ghui --help
+git diff --check
+nixfmt --check pkgs/by-name/gh/ghui/package.nix maintainers/maintainer-list.nix
+```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-It could be used to run arbitrary commands after or before the upgrade.
-
-So, adding custom `ExecPre` and `ExecPost` commands, and also editing the main `ExecStart` command.
-
-This would avoid needing to solve any custom use case, as users could just use shell script to implement them.
-
-### Additional context
-
-For example, using a tool to check the current system and depending on the output, building it.
-
-it could also include an if clause, like
-- "if toolxyz says my system has a vulnerable kernel, reboot"
-- "if nix-log-check says hydra has all packages I require cached, build the system, else give an error messag to the user"
-
-This would be tremendously useful for all kinds of operations, like [following use case](https://discourse.nixos.org/t/any-way-to-prevent-local-compilation/10272)
-
-### Alternatives
-
-Alternatively, users might be able to add additions to `/etc/systemd/system/nixos-upgrade.service.d/override.conf`, which would of course be a hassle, but might preserve the rest of the service and work that way.
-
-### Notify maintainers
-
-@K900 @r-vdp @herbetom @Stunkymonkey @raboof (sorry for tagging, maybe you can help)
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/516224
+GitHub: https://github.com/NixOS/nixpkgs/pull/516225
+base-commit: 92d0fce356e19949595f6c31716263bf0a457190
