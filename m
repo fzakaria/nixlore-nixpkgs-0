@@ -1,34 +1,15 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ophcrack: fix darwin build
-Date: Sun, 03 May 2026 17:51:08 +0000
-Message-ID: <516172.patch.a689c61315d4@nixpkgs.nixlore.dev>
-In-Reply-To: <516172@nixpkgs.nixlore.dev>
-References: <516172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixfmt-rs: 0.2.0 -> 0.3.0
+Date: Sun, 03 May 2026 17:51:55 +0000
+Message-ID: <516165.merged.1777830715@nixpkgs.nixlore.dev>
+In-Reply-To: <516165@nixpkgs.nixlore.dev>
+References: <516165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516172/commits/a689c61315d45ec7f7785503dd3a8e6602323741
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516165
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/ophcrack/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/op/ophcrack/package.nix b/pkgs/by-name/op/ophcrack/package.nix
-index 4a6c6b79ccd6..31b341415cc0 100644
---- a/pkgs/by-name/op/ophcrack/package.nix
-+++ b/pkgs/by-name/op/ophcrack/package.nix
-@@ -50,6 +50,11 @@ stdenv.mkDerivation (finalAttrs: {
-       [ "--disable-gui" ]
-   );
- 
-+  installPhase = lib.optional (stdenv.hostPlatform.isDarwin && enableGui) ''
-+    mkdir -p $out/Applications
-+    cp -R src/ophcrack.app $out/Applications/ophcrack.app
-+  '';
-+
-   meta = {
-     description = "Free Windows password cracker based on rainbow tables";
-     homepage = "https://ophcrack.sourceforge.io";
+Merged into master as 423508075b73e2085a51b29c9e7d96d4dea1c32f.
