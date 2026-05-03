@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "eMPee584" <eMPee584@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mystmd: 1.3.18 -> 1.8.3
-Date: Sun, 03 May 2026 16:41:23 +0000
-Message-ID: <511992.merged.1777826483@nixpkgs.nixlore.dev>
-In-Reply-To: <511992@nixpkgs.nixlore.dev>
-References: <511992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eget: drop
+Date: Sun, 03 May 2026 17:02:57 +0000
+Message-ID: <511984.c4366696440@nixpkgs.nixlore.dev>
+In-Reply-To: <511984@nixpkgs.nixlore.dev>
+References: <511984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511992
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511984#issuecomment-4366696440
+X-GitHub-Login: eMPee584
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73c703c22422b8951895a960959dbbaca7296492.
+https://github.com/marcosnils/bin (used f.e. as `bin i [REPO] .`) is an option I liked better by the way, after trying `ghgrab`, `fetch`, `dra` etc..
