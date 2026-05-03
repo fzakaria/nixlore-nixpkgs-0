@@ -1,198 +1,111 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] resholve: move python27 into its own file
-Date: Sun, 03 May 2026 21:30:26 +0000
-Message-ID: <516241.patch.a86349645374@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python2: remove from top-level
+Date: Sun, 03 May 2026 21:30:27 +0000
+Message-ID: <516241.patch.c510450a30dc@nixpkgs.nixlore.dev>
 In-Reply-To: <516241@nixpkgs.nixlore.dev>
 References: <516241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516241/commits/a86349645374aba9d6772057af03fa9fe94e4d32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516241/commits/c510450a30dca8cabf6f6ed480d066f9a4c797a7
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/misc/resholve/default.nix  | 28 +------------
- pkgs/development/misc/resholve/deps.nix     |  6 +--
- pkgs/development/misc/resholve/oildev.nix   |  4 +-
- pkgs/development/misc/resholve/python27.nix | 45 +++++++++++++++++++++
- pkgs/development/misc/resholve/resholve.nix |  5 ++-
- pkgs/development/misc/resholve/test.nix     |  1 -
- 6 files changed, 55 insertions(+), 34 deletions(-)
- create mode 100644 pkgs/development/misc/resholve/python27.nix
+ pkgs/development/misc/resholve/python27.nix |  2 +-
+ pkgs/top-level/aliases.nix                  | 12 +++++++++---
+ pkgs/top-level/all-packages.nix             | 14 --------------
+ 3 files changed, 10 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/misc/resholve/default.nix b/pkgs/development/misc/resholve/default.nix
-index a8061d19fe0d..3e790cb3983b 100644
---- a/pkgs/development/misc/resholve/default.nix
-+++ b/pkgs/development/misc/resholve/default.nix
-@@ -12,33 +12,7 @@ let
-         knownVulnerabilities = [ ];
-       };
-     });
--  # We are removing `meta.knownVulnerabilities` from `python27`,
--  # and setting it in `resholve` itself.
--  python27' = (removeKnownVulnerabilities pkgsBuildHost.python27).override {
--    self = python27';
--    pkgsBuildHost = pkgsBuildHost // {
--      python27 = python27';
--    };
--    # strip down that python version as much as possible
--    openssl = null;
--    bzip2 = null;
--    readline = null;
--    ncurses = null;
--    gdbm = null;
--    sqlite = null;
--    rebuildBytecode = false;
--    stripBytecode = true;
--    strip2to3 = true;
--    stripConfig = true;
--    stripIdlelib = true;
--    stripTests = true;
--    enableOptimizations = false;
--    packageOverrides = final: prev: {
--      pip = removeKnownVulnerabilities prev.pip;
--      setuptools = removeKnownVulnerabilities prev.setuptools;
--    };
--  };
--  callPackage = lib.callPackageWith (pkgsBuildHost // { python27 = python27'; });
-+  callPackage = lib.callPackageWith pkgsBuildHost;
-   source = callPackage ./source.nix { };
-   deps = callPackage ./deps.nix { };
-   # not exposed in all-packages
-diff --git a/pkgs/development/misc/resholve/deps.nix b/pkgs/development/misc/resholve/deps.nix
-index e96e049528c1..24749d8f6063 100644
---- a/pkgs/development/misc/resholve/deps.nix
-+++ b/pkgs/development/misc/resholve/deps.nix
-@@ -2,11 +2,12 @@
-   lib,
-   callPackage,
-   fetchFromGitHub,
--  python27,
-   fetchPypi,
-   ...
- }:
--
-+let
-+  python27 = callPackage ./python27.nix { };
-+in
- /*
-   Notes on specific dependencies:
-   - if/when python2.7 is removed from nixpkgs, this may need to figure
-@@ -15,7 +16,6 @@
- 
- rec {
-   oil = callPackage ./oildev.nix {
--    inherit python27;
-     inherit six;
-     inherit typing;
-   };
-diff --git a/pkgs/development/misc/resholve/oildev.nix b/pkgs/development/misc/resholve/oildev.nix
-index 7eb6314a2edc..9fe3b8ffeff2 100644
---- a/pkgs/development/misc/resholve/oildev.nix
-+++ b/pkgs/development/misc/resholve/oildev.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   stdenv,
--  python27,
-   callPackage,
-   fetchFromGitHub,
-   makeWrapper,
-@@ -12,6 +11,9 @@
-   six,
-   typing,
- }:
-+let
-+  python27 = callPackage ./python27.nix { };
-+in
- 
- {
-   /*
 diff --git a/pkgs/development/misc/resholve/python27.nix b/pkgs/development/misc/resholve/python27.nix
-new file mode 100644
-index 000000000000..fd3aa80bcbe7
---- /dev/null
+index fd3aa80bcbe7..06b138655b4c 100644
+--- a/pkgs/development/misc/resholve/python27.nix
 +++ b/pkgs/development/misc/resholve/python27.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  pkgsBuildHost,
-+}:
-+
-+let
-+  removeKnownVulnerabilities =
-+    pkg:
-+    pkg.overrideAttrs (old: {
-+      meta = (old.meta or { }) // {
-+        knownVulnerabilities = [ ];
-+      };
-+    });
-+  # We are removing `meta.knownVulnerabilities` from `python27`,
-+  # and setting it in `resholve` itself.
-+  python27 = (removeKnownVulnerabilities pkgsBuildHost.python27).override {
-+    self = python27;
-+    pkgsBuildHost = pkgsBuildHost // {
-+      inherit python27;
-+    };
-+    # python2-only overrides for bootstrapped-pip/pip/setuptools/wheel
-+    # (no longer applied globally — kept local to resholve)
-+    packageOverrides = lib.composeExtensions (import ./python2-packages.nix) (
-+      _self: super: {
-+        pip = removeKnownVulnerabilities super.pip;
-+        setuptools = removeKnownVulnerabilities super.setuptools;
-+      }
-+    );
-+    # strip down that python version as much as possible
-+    openssl = null;
-+    bzip2 = null;
-+    readline = null;
-+    ncurses = null;
-+    gdbm = null;
-+    sqlite = null;
-+    rebuildBytecode = false;
-+    stripBytecode = true;
-+    strip2to3 = true;
-+    stripConfig = true;
-+    stripIdlelib = true;
-+    stripTests = true;
-+    enableOptimizations = false;
-+  };
-+in
-+python27
-diff --git a/pkgs/development/misc/resholve/resholve.nix b/pkgs/development/misc/resholve/resholve.nix
-index 16c9924510e3..823216ba800a 100644
---- a/pkgs/development/misc/resholve/resholve.nix
-+++ b/pkgs/development/misc/resholve/resholve.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   callPackage,
--  python27,
-   fetchFromGitHub,
-   installShellFiles,
-   rSrc,
-@@ -13,7 +12,9 @@
-   resholve,
-   resholve-utils,
- }:
--
-+let
-+  python27 = callPackage ./python27.nix { };
-+in
- let
-   sedparse = python27.pkgs.buildPythonPackage {
-     pname = "sedparse";
-diff --git a/pkgs/development/misc/resholve/test.nix b/pkgs/development/misc/resholve/test.nix
-index 75b13b7c1900..a2cc8aaffe69 100644
---- a/pkgs/development/misc/resholve/test.nix
-+++ b/pkgs/development/misc/resholve/test.nix
-@@ -13,7 +13,6 @@
-   bats,
-   libressl,
-   openssl,
--  python27,
-   file,
-   gettext,
-   rSrc,
+@@ -13,7 +13,7 @@ let
+     });
+   # We are removing `meta.knownVulnerabilities` from `python27`,
+   # and setting it in `resholve` itself.
+-  python27 = (removeKnownVulnerabilities pkgsBuildHost.python27).override {
++  python27 = (removeKnownVulnerabilities pkgsBuildHost.pythonInterpreters.python27).override {
+     self = python27;
+     pkgsBuildHost = pkgsBuildHost // {
+       inherit python27;
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index e1690f5858a1..33291f2d7943 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1816,15 +1816,21 @@ mapAliases {
+   pyo3-pack = throw "'pyo3-pack' has been renamed to/replaced by 'maturin'"; # Converted to throw 2025-10-27
+   pyotherside = warnAlias "'pyotherside' has been renamed to 'libsForQt5.pyotherside'. A Qt6 build is available at 'qt6Packages.pyotherside'."; # Added 2026-03-27
+   pypolicyd-spf = throw "'pypolicyd-spf' has been renamed to/replaced by 'spf-engine'"; # Converted to throw 2025-10-27
++  python2 = throw "python2 has been removed; Python 2 is end-of-life. Use `python3` instead."; # Added 2026-05-03
++  python2Full = throw "python2Full has been removed; Python 2 is end-of-life. Use `python3` instead."; # Added 2026-05-03
++  python2Packages = throw "python2Packages has been removed; Python 2 is end-of-life. Use `python3Packages` instead."; # Added 2026-05-03
+   python3Full = throw "python3Full has been removed. Bluetooth support is now enabled by default. The tkinter package is available within the package set."; # Added 2025-08-30
++  python27 = throw "python27 has been removed from the top-level package set; Python 2 is end-of-life. Use `python3` instead."; # Added 2026-05-03
++  python27Full = throw "python27Full has been removed; Python 2 is end-of-life. Use `python3` instead."; # Added 2026-05-03
++  python27Packages = throw "python27Packages has been removed; Python 2 is end-of-life. Use `python3Packages` instead."; # Added 2026-05-03
+   python311Full = throw "python311Full has been removed. Bluetooth support is now enabled by default. The tkinter package is available within the package set."; # Added 2025-08-30
+   python312Full = throw "python312Full has been removed. Bluetooth support is now enabled by default. The tkinter package is available within the package set."; # Added 2025-08-30
+   python313Full = throw "python313Full has been removed. Bluetooth support is now enabled by default. The tkinter package is available within the package set."; # Added 2025-08-30
+   python314Full = throw "python314Full has been removed. Bluetooth support is now enabled by default. The tkinter package is available within the package set."; # Added 2025-08-30
+-  python = throw "`python` previously pointed to Python 2; use `python3` or `python2` if necessary"; # Converted to throw 2025-10-27
++  python = throw "`python` previously pointed to Python 2; use `python3` instead"; # Converted to throw 2025-10-27
+   python-qt = throw "python-qt has been removed, because hard to maintain and not required by anything"; # Added 2025-01-14
+-  pythonFull = throw "'pythonFull' previously pointed to Python 2; use `python3` or `python2Full` if necessary"; # Converted to throw 2025-10-27
+-  pythonPackages = throw "`pythonPackages` previously pointed to Python 2; use `python3Packages` or `python2.pkgs` if necessary"; # Converted to throw 2025-10-27
++  pythonFull = throw "'pythonFull' previously pointed to Python 2; use `python3` instead"; # Converted to throw 2025-10-27
++  pythonPackages = throw "`pythonPackages` previously pointed to Python 2; use `python3Packages` instead"; # Converted to throw 2025-10-27
+   pywal = pywal16; # Added 2026-02-01
+   q2pro = throw "'q2pro' has been removed as upstream repository was deleted and no direct active forks were available."; # Added 2025-12-27
+   qcachegrind = throw "'qcachegrind' has been removed, as it depends on KDE Gear 5, which has reached EOL"; # Added 2025-08-20
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b8e2d1280902..86308d9d5a25 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4855,11 +4855,9 @@ with pkgs;
+   # Python interpreters. All standard library modules are included except for tkinter, which is
+   # available as `pythonPackages.tkinter` and can be used as any other Python package.
+   # When switching these sets, please update docs at ../../doc/languages-frameworks/python.md
+-  python2 = python27;
+   python3 = python313;
+ 
+   # pythonPackages further below, but assigned here because they need to be in sync
+-  python2Packages = dontRecurseIntoAttrs python27Packages;
+   python3Packages = dontRecurseIntoAttrs python313Packages;
+ 
+   pypy = pypy2;
+@@ -4868,16 +4866,6 @@ with pkgs;
+ 
+   # Python interpreter that is build with all modules, including tkinter.
+   # These are for compatibility and should not be used inside Nixpkgs.
+-  python2Full = python2.override {
+-    self = python2Full;
+-    pythonAttr = "python2Full";
+-    x11Support = true;
+-  };
+-  python27Full = python27.override {
+-    self = python27Full;
+-    pythonAttr = "python27Full";
+-    x11Support = true;
+-  };
+ 
+   # https://py-free-threading.github.io
+   python313FreeThreading = python313.override {
+@@ -4898,7 +4886,6 @@ with pkgs;
+ 
+   pythonInterpreters = callPackage ./../development/interpreters/python { };
+   inherit (pythonInterpreters)
+-    python27
+     python311
+     python312
+     python313
+@@ -4914,7 +4901,6 @@ with pkgs;
+   pythonPackagesExtensions = [ ];
+ 
+   # Python package sets.
+-  python27Packages = python27.pkgs;
+   python311Packages = python311.pkgs;
+   python312Packages = python312.pkgs;
+   python313Packages = recurseIntoAttrs python313.pkgs;
