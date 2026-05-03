@@ -1,39 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] various: move netbox plugins to package set
-Date: Sun, 03 May 2026 20:46:50 +0000
-Message-ID: <515498.rc3178745670@nixpkgs.nixlore.dev>
-In-Reply-To: <515498.patch.b6d8e841f9e7@nixpkgs.nixlore.dev>
-References: <515498@nixpkgs.nixlore.dev> <515498.patch.b6d8e841f9e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gcc-unwrapped: enable static-pie by default for static builds
+Date: Sun, 03 May 2026 20:58:08 +0000
+Message-ID: <515233.rc3178761014@nixpkgs.nixlore.dev>
+In-Reply-To: <515233.rc3177995616@nixpkgs.nixlore.dev>
+References: <515233@nixpkgs.nixlore.dev> <515233.rc3177995616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515498#discussion_r3178745670
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515233#discussion_r3178761014
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netbox_4_5/package.nix b/pkgs/by-name/ne/netbox_4_5/package.nix
-> @@ -115,6 +115,24 @@ py.pkgs.buildPythonApplication rec {
-> [...]
-> +          { };
-> +      netbox-napalm-plugin = py.pkgs.callPackage ./plugins/netbox-napalm-plugin.nix { };
-> +      netbox-plugin-prometheus-sd = py.pkgs.callPackage ./plugins/netbox-plugin-prometheus-sd.nix { };
-> +      netbox-qrcode = py.pkgs.callPackage ./plugins/netbox-qrcode.nix { };
-> +      netbox-reorder-rack = py.pkgs.callPackage ./plugins/netbox-reorder-rack.nix { };
-> +      netbox-routing = py.pkgs.callPackage ./plugins/netbox-routing.nix { };
-> +      netbox-topology-views = py.pkgs.callPackage ./plugins/netbox-topology-views.nix { };
-> +    };
+> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+> @@ -286,6 +287,11 @@ let
+>      ++ lib.optionals enableDefaultPie [
+>        "--enable-default-pie"
+>      ]
+> +    ++ lib.optionals enableDefaultStaticPie [
+> +      # Conceptually similar to setting --enable-default-pie; converts -static to -static-pie.
+> +      # Skips when the link is -shared or -r which conflict with -static-pie
+> +      "--with-specs=%{shared|r:%<static} %{!shared:%{!r:%{static:%<static -static-pie}}}"
 
-How about going for autocalling instead? Requires moving all plugins into a directory with a package.nix instead.
-
-```suggestion
-    plugins = recurseIntoAttrs (
-      lib.makeExtensible (
-        self:
-        lib.packagesFromDirectoryRecursive {
-          inherit (py.pkgs) callPackage;
-          directory = ./plugins;
-        }
-      )
-    );
-```
+We don't. I also forgot to check for no-pie so there was no way to force it off.
+Corrected both.
