@@ -1,57 +1,48 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-x: 2026.03.29 -> 2026.05.02
-Date: Sun, 03 May 2026 21:57:04 +0000
-Message-ID: <516201.c4367272625@nixpkgs.nixlore.dev>
-In-Reply-To: <516201@nixpkgs.nixlore.dev>
-References: <516201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vimPlugins: update on 2026-05-03
+Date: Sun, 03 May 2026 22:01:12 +0000
+Message-ID: <516250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516201#issuecomment-4367272625
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516250
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> should this package's `updateScript` be configured to avoid the main-osfree branch?
+Created while testing https://github.com/NixOS/nixpkgs/pull/516215
 
-That would be nice, yes.
+## Things done
 
-I'm noticing that this doesn't *have* a `passthru.updateScript`… If you would be so kind and add:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```diff
-diff --git a/pkgs/by-name/do/dosbox-x/package.nix b/pkgs/by-name/do/dosbox-x/package.nix
-index 11e401c74bee..752eef136871 100644
---- a/pkgs/by-name/do/dosbox-x/package.nix
-+++ b/pkgs/by-name/do/dosbox-x/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  gitUpdater,
-   alsa-lib,
-   autoreconfHook,
-   ffmpeg,
-@@ -110,10 +111,16 @@ stdenv.mkDerivation (finalAttrs: {
-       makeWrapper $out/Applications/dosbox-x.app/Contents/MacOS/dosbox-x $out/bin/dosbox-x
-     '';
- 
--  passthru.tests.version = testers.testVersion {
--    package = finalAttrs.finalPackage;
--    # Version output on stderr, program returns status code 1
--    command = "${lib.getExe finalAttrs.finalPackage} -version 2>&1 || true";
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+      # Version output on stderr, program returns status code 1
-+      command = "${lib.getExe finalAttrs.finalPackage} -version 2>&1 || true";
-+    };
-+    updateScript = gitUpdater {
-+      rev-prefix = "dosbox-x-v";
-+      ignoredVersions = "-osfree$";
-+    };
-   };
- 
-   meta = {
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-That should take care of such releases.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516250
+base-commit: 375adc8aada870d69267dd7ba3815c6928e1c38b
