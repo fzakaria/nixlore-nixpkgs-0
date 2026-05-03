@@ -1,47 +1,48 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "David Mkhitaryan" <davtot111@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] legcord: fix app wmclass
-Date: Sun, 03 May 2026 17:47:38 +0000
-Message-ID: <516171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] legcord: fix app wmclass
+Date: Sun, 03 May 2026 17:47:39 +0000
+Message-ID: <516171.patch.30aa193a563e@nixpkgs.nixlore.dev>
+In-Reply-To: <516171@nixpkgs.nixlore.dev>
+References: <516171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516171/commits/30aa193a563ebaef64c14ffb3cfc4c5d44b584fd
 X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change adds `desktopName` entry to the package. Legcord's startupwmclass will now properly appear as **Legcord** instead of the generic **electron**. This, in turn, will properly display app's icon and name (e.g., in overview or dock).
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516171
-base-commit: 6ca0f794b5af5b688af9615efecf3fd47e6063e9
+ pkgs/by-name/le/legcord/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
+index 7cb1c674808d..ecf9979aac6d 100644
+--- a/pkgs/by-name/le/legcord/package.nix
++++ b/pkgs/by-name/le/legcord/package.nix
+@@ -14,6 +14,8 @@
+   pipewire,
+   libpulseaudio,
+   nix-update-script,
++  jq,
++  moreutils,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "legcord";
+@@ -37,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
+     # legcord uses venmic, which is a shipped as a prebuilt node module
+     # and needs to be patched
+     autoPatchelfHook
++    jq
++    moreutils
+   ];
+ 
+   buildInputs = [
+@@ -55,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildPhase = ''
+     runHook preBuild
+ 
++    jq '.desktopName = "Legcord"' package.json | sponge package.json
+     pnpm build
+ 
+     # Replicating the build step to copy venmic from the vendored node module manually,
