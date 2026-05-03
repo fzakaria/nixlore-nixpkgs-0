@@ -1,47 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "x7c2d" <x7c2d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rancher: 2.14.0 -> 2.14.1
-Date: Sun, 03 May 2026 10:18:08 +0000
-Message-ID: <516072.patch.e5983870cd15@nixpkgs.nixlore.dev>
-In-Reply-To: <516072@nixpkgs.nixlore.dev>
-References: <516072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/modemmanager: new systemd-networkd integration
+Date: Sun, 03 May 2026 10:18:42 +0000
+Message-ID: <516073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516072/commits/e5983870cd15bc0d850fc9d10b6d3c8c51be7d19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516073
+X-GitHub-Login: x7c2d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rancher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The systemd v260 release has a new ModemManager integration for systemd-networkd. I've had a PR (https://github.com/NixOS/nixpkgs/pull/513521) merged for configuring the networkd side of things but found the following are needed in the `nixos/modemmanager` module:
 
-diff --git a/pkgs/by-name/ra/rancher/package.nix b/pkgs/by-name/ra/rancher/package.nix
-index 5e4458d81e87..95def8ed13e3 100644
---- a/pkgs/by-name/ra/rancher/package.nix
-+++ b/pkgs/by-name/ra/rancher/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "rancher";
--  version = "2.14.0";
-+  version = "2.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "rancher";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rFOIimXgcbC0WMr/6pqendsMD0NvkClP+r+tP4oo1ws=";
-+    hash = "sha256-EbcO5JJ8Ny3HwCUchiQaJd7wy2FzxAsZZldfe5/xnB4=";
-   };
- 
-   env.CGO_ENABLED = 0;
-@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
-     "-static"
-   ];
- 
--  vendorHash = "sha256-3TUIpa5bA54j0aabmQGZRQCA+oqcDlBHBMbpLL+sK9w=";
-+  vendorHash = "sha256-X7osjginDVz4a+fx0gXrFm+0DP6hbObOlByFJOOs3is=";
- 
-   postInstall = ''
-     mv $out/bin/cli $out/bin/rancher
+1. a new Polkit rule to allow systemd-networkd to communicate with ModemManager
+2. a way to start `ModemManager.service` automatically
+   + (see also: https://github.com/NixOS/nixpkgs/issues/270809)
+
+In testing this I've also found that the ModemManager.service does not stop cleanly and that changing the service `KillMode=mixed` fixes this (see [`man systemd.kill`](https://www.freedesktop.org/software/systemd/man/latest/systemd.kill.html)).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+## NixOS test results
+
+- `nixosTests.networking.networkd` fails with `AssertionError: fou1 exists`
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516073`
+Commit: `cabcc3873e5ac62ad64a0c82dff1630d9143440c`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516073
+base-commit: 9b0e5bb104df3977a005d3a0f3cce6fad0708c96
