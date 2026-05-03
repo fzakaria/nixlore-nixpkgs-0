@@ -1,47 +1,17 @@
-From: "flashonfire" <flashonfire@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxicloud: init module
-Date: Sun, 03 May 2026 15:27:46 +0000
-Message-ID: <516113.c4366512297@nixpkgs.nixlore.dev>
-In-Reply-To: <516113@nixpkgs.nixlore.dev>
-References: <516113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] various: switch from deprecated --replace #2
+Date: Sun, 03 May 2026 15:28:14 +0000
+Message-ID: <516135.r4216472172@nixpkgs.nixlore.dev>
+In-Reply-To: <516135@nixpkgs.nixlore.dev>
+References: <516135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516113#issuecomment-4366512297
-X-GitHub-Login: flashonfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516135#pullrequestreview-4216472172
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 516113`
-Commit: [`739df6f3e12665c33c6184c50c8712fd72906367`](https://github.com/NixOS/nixpkgs/commit/739df6f3e12665c33c6184c50c8712fd72906367) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/739df6f3e12665c33c6184c50c8712fd72906367..pull/516113/head))
-Merge: [`62112263353a141d30321d7ffacad03a6698e41c`](https://github.com/NixOS/nixpkgs/commit/62112263353a141d30321d7ffacad03a6698e41c)
-
-Logs: https://github.com/flashonfire/nixpkgs-review-gha/actions/runs/25282392947
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+The PR's base branch is set to `master`, but this PR causes 52189 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
