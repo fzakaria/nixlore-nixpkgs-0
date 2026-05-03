@@ -1,17 +1,17 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: fix a lot of failures with Darwin sandbox
-Date: Sun, 03 May 2026 15:33:45 +0000
-Message-ID: <513476.c4366524911@nixpkgs.nixlore.dev>
-In-Reply-To: <513476@nixpkgs.nixlore.dev>
-References: <513476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages.*: enable packages that build on aarch64-darwin
+Date: Sun, 03 May 2026 15:35:35 +0000
+Message-ID: <513246.c4366528548@nixpkgs.nixlore.dev>
+In-Reply-To: <513246@nixpkgs.nixlore.dev>
+References: <513246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513476#issuecomment-4366524911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513246#issuecomment-4366528548
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oooooh I get it now. Huuuuh, maybe locally add a `dontCheck` to warp?
+> Do you prefer I target master? Same for #513476 ?
 
-That would work, and make it a lot simpler already. But I still couldn't just `nixpkgs-review` a PR like yours. I'd have to check it out and build *on that branch*, which also is a different kind of validation compared to nixpkgs-review which operates on the temporary merge with the target branch.
+Yes and yes. Otherwise we will only know in a few weeks whether any of that regressed, before any of that is built for darwin again on staging-next.
