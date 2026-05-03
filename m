@@ -1,48 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lrcget: 2.0.1 -> 2.1.0
-Date: Sun, 03 May 2026 17:36:33 +0000
-Message-ID: <516164.patch.8a94eae6f3c1@nixpkgs.nixlore.dev>
-In-Reply-To: <516164@nixpkgs.nixlore.dev>
-References: <516164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixfmt-rs: 0.2.0 -> 0.3.0
+Date: Sun, 03 May 2026 17:36:41 +0000
+Message-ID: <516165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516164/commits/8a94eae6f3c1f7e11af6fa7497d2ef250a8c787f
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516165
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c5747c49a56c8b3ee177c669a4b54a0dd7798735)
----
- pkgs/by-name/lr/lrcget/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/Mic92/nixfmt-rs/compare/0.2.0...0.3.0
 
-diff --git a/pkgs/by-name/lr/lrcget/package.nix b/pkgs/by-name/lr/lrcget/package.nix
-index 35432d837000..c0a18cde9735 100644
---- a/pkgs/by-name/lr/lrcget/package.nix
-+++ b/pkgs/by-name/lr/lrcget/package.nix
-@@ -22,13 +22,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lrcget";
--  version = "2.0.1";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "tranxuanthang";
-     repo = "lrcget";
-     tag = version;
--    hash = "sha256-3dqE64IVvsrY33v3LoLUDJ+g6T5CvePIINWdqidDPdQ=";
-+    hash = "sha256-cxQpCuyFsJeujcL2TPMH7n+Q6l4h+P1HvsrMoFmbWMI=";
-   };
- 
-   patches = [
-@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage rec {
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = "src-tauri";
- 
--  cargoHash = "sha256-YRPMzFChmk5laah8yyRtMaUYH/uSOLUIAtl7wTl/qU0=";
-+  cargoHash = "sha256-9vyvRJsR4o7kWSLJyGIoiM/13ABWWTrRXVdyU2HfJ+E=";
- 
-   # FIXME: This is a workaround, because we have a git dependency node_modules/lrc-kit contains install scripts
-   # but has no lockfile, which is something that will probably break.
+Changelog: https://github.com/Mic92/nixfmt-rs/releases/tag/0.3.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516165
+base-commit: ff7579709b688785409de4a951027093fd00dc93
