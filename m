@@ -1,24 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped: 150.0-1 -> 150.0.1-1
-Date: Sun, 03 May 2026 08:31:51 +0000
-Message-ID: <516058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-unwrapped: 150.0-1 -> 150.0.1-1
+Date: Sun, 03 May 2026 08:31:52 +0000
+Message-ID: <516058.patch.99f9aa41fb6c@nixpkgs.nixlore.dev>
+In-Reply-To: <516058@nixpkgs.nixlore.dev>
+References: <516058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516058/commits/99f9aa41fb6cdbc7bfd7d1feb8718f4762e47d79
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #514646.
+diff: https://codeberg.org/librewolf/source/compare/150.0-1...150.0.1-1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+mfsa: https://www.mozilla.org/en-US/security/advisories/mfsa2026-35/
+(cherry picked from commit 9ca02a9a62db9e1153840c2f40d3688f2ceb78ce)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516058
-base-commit: 2135e713f9a84120cf51f7cddfc946fbe2aca41d
+ pkgs/by-name/li/librewolf-unwrapped/librewolf.nix |  4 ++--
+ pkgs/by-name/li/librewolf-unwrapped/src.json      | 10 +++++-----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
+index 91e767db281e..86f8e1260ecd 100644
+--- a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
++++ b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
+@@ -33,8 +33,8 @@ rec {
+     sed -i '/# This must remain last./i gkrust_features += ["glean_disable_upload"]\'$'\n' toolkit/library/rust/gkrust-features.mozbuild
+ 
+     # Temporary fix used with patches/rust-build.patch
+-    sed -i 's/9456ca46168ef86c98399a2536f577ef7be3cdde90c0c51392d8ac48519d3fae/b9432f9ed39742015f4bb4c3e75c89a2b9a9eef943dd0fd7cd889fddd1e6d39c/g' third_party/rust/encoding_rs/.cargo-checksum.json
+-
++    sed -i 's/9456ca46168ef86c98399a2536f577ef7be3cdde90c0c51392d8ac48519d3fae/60cd124908737068ab21c7773b3df71d00e186cd605f15bad9977232830aabc0/g' third_party/rust/encoding_rs/.cargo-checksum.json
++    sed -i 's/d7405d2bcf99cf9729075473c45f677630f4c1947c8ba9757db607f2025a7da2/a066ad881d5a74386e666fc844f7fecbbd70021d0330c1b08a2d7a2a67437ccf/g' third_party/rust/encoding_rs/.cargo-checksum.json
+ 
+     cp ${source}/patches/pref-pane/category-librewolf.svg browser/themes/shared/preferences
+     cp ${source}/patches/pref-pane/librewolf.css browser/themes/shared/preferences
+diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.json b/pkgs/by-name/li/librewolf-unwrapped/src.json
+index 813b8a65ef5d..c4e33d934e6c 100644
+--- a/pkgs/by-name/li/librewolf-unwrapped/src.json
++++ b/pkgs/by-name/li/librewolf-unwrapped/src.json
+@@ -1,11 +1,11 @@
+ {
+-  "packageVersion": "150.0-1",
++  "packageVersion": "150.0.1-1",
+   "source": {
+-    "rev": "150.0-1",
+-    "hash": "sha256-udoXrll3sQnG8Jp6AZtd9V2vela4Uej9SKy7wP7YiUc="
++    "rev": "150.0.1-1",
++    "hash": "sha256-9+NiNv6uAxdj3zFurH3dBDWk4SJxdgJaHAm67aOmJAk="
+   },
+   "firefox": {
+-    "version": "150.0",
+-    "hash": "sha512-d+jq6G57F8M5M/3qbTtfvnPmYTlJ5iwT2e0+WT57oLUHAfqX/H1WoniWHS4c2ykCJEwwoQIHkAkbCuLwyxtOcQ=="
++    "version": "150.0.1",
++    "hash": "sha512-s3EOGzUAIxK/JI6CJoEDm3XsEZb40BTIiwN3ybBvNHgEaRUqmK2WdEClGkoMpFQYumI5Q4+GmuVkzILAI2RReQ=="
+   }
+ }
