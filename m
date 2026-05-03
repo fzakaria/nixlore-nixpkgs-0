@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "koffydrop" <koffydrop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: 0.26.1 -> 0.28.0
-Date: Sun, 03 May 2026 23:33:47 +0000
-Message-ID: <516247.merged.1777851227@nixpkgs.nixlore.dev>
-In-Reply-To: <516247@nixpkgs.nixlore.dev>
-References: <516247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.semver: 0.11.15 -> 0.11.16
+Date: Sun, 03 May 2026 23:34:18 +0000
+Message-ID: <516205.c4367453411@nixpkgs.nixlore.dev>
+In-Reply-To: <516205@nixpkgs.nixlore.dev>
+References: <516205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516247
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516205#issuecomment-4367453411
+X-GitHub-Login: koffydrop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8895afd005e22c2309d4437a211088fadf4bcad4.
+@NixOS/nixpkgs-merge-bot merge
