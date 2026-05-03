@@ -1,27 +1,17 @@
-From: "deade1e" <deade1e@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
-Date: Sun, 03 May 2026 09:30:27 +0000
-Message-ID: <515904.rc3177912066@nixpkgs.nixlore.dev>
-In-Reply-To: <515904.rc3177411716@nixpkgs.nixlore.dev>
-References: <515904@nixpkgs.nixlore.dev> <515904.rc3177411716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.writers: fix toml test
+Date: Sun, 03 May 2026 09:38:22 +0000
+Message-ID: <515921.r4216139941@nixpkgs.nixlore.dev>
+In-Reply-To: <515921@nixpkgs.nixlore.dev>
+References: <515921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#discussion_r3177912066
-X-GitHub-Login: deade1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515921#pullrequestreview-4216139941
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tor.nix b/nixos/modules/services/networking/tor.nix
-> @@ -0,0 +1,309 @@
-> [...]
-> +      config.networking.tor.client.enable || config.networking.tor.router.enable
-> +    ) true;
-> +
-> +    # Patch rules before checking them as they would simply fail as both "tor"
-> +    # and "squid" users aren't available during build.
-> +    networking.nftables.preCheckRuleset = ''
-> +      sed -i 's/skuid tor/skuid 1/' ruleset.conf
-> +      sed -i 's/skuid squid/skuid 2/' ruleset.conf
+Approved.
 
-I assumed that by having it in the test environment we were fine, but this may be wrong
+Reviewed-by: Jappie3 <Jappie3@users.noreply.github.com>
