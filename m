@@ -1,49 +1,48 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "ArtifyCZ" <ArtifyCZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pacparser: add version
-Date: Sun, 03 May 2026 17:02:28 +0000
-Message-ID: <516156.patch.c637a7d61a45@nixpkgs.nixlore.dev>
-In-Reply-To: <516156@nixpkgs.nixlore.dev>
-References: <516156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openttd-jgrpp: 0.69.2 -> 0.72.0
+Date: Sun, 03 May 2026 17:03:51 +0000
+Message-ID: <516157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516156/commits/c637a7d61a450b360c5613f772652d3014016873
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516157
+X-GitHub-Login: ArtifyCZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pacparser/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Updated the openttd-jgrpp package from `0.69.2` to `0.72.0`.
 
-diff --git a/pkgs/by-name/pa/pacparser/package.nix b/pkgs/by-name/pa/pacparser/package.nix
-index 0f06292a97a5..314a0c6b7839 100644
---- a/pkgs/by-name/pa/pacparser/package.nix
-+++ b/pkgs/by-name/pa/pacparser/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  versionCheckHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -18,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-   makeFlags = [
-     "NO_INTERNET=1"
-     "PREFIX=${placeholder "out"}"
-+    "VERSION=v${finalAttrs.version}"
-   ];
- 
-   enableParallelBuilding = true;
-@@ -29,6 +31,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   hardeningDisable = [ "format" ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "-v";
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "Library to parse proxy auto-config (PAC) files";
-     homepage = "https://pacparser.manugarg.com/";
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516157
+base-commit: 73c703c22422b8951895a960959dbbaca7296492
