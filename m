@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shotcut: 26.2.26 -> 26.4.30
-Date: Sun, 03 May 2026 21:44:16 +0000
-Message-ID: <516246.patch.f8ca3825af4f@nixpkgs.nixlore.dev>
-In-Reply-To: <516246@nixpkgs.nixlore.dev>
-References: <516246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-enum: 0.9.7 -> 0.9.8
+Date: Sun, 03 May 2026 21:45:00 +0000
+Message-ID: <516243.c4367245317@nixpkgs.nixlore.dev>
+In-Reply-To: <516243@nixpkgs.nixlore.dev>
+References: <516243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516246/commits/f8ca3825af4ff31a0606158f480e34a5748b5cc8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516243#issuecomment-4367245317
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shotcut/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sh/shotcut/package.nix b/pkgs/by-name/sh/shotcut/package.nix
-index da37008fa74b..9c6d5d96d8e9 100644
---- a/pkgs/by-name/sh/shotcut/package.nix
-+++ b/pkgs/by-name/sh/shotcut/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shotcut";
--  version = "26.2.26";
-+  version = "26.4.30";
- 
-   src = fetchFromGitHub {
-     owner = "mltframework";
-     repo = "shotcut";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dOkk2LGFtuCvec8NGoSIjAXQsCZcnx2fB3h6KWFeHj4=";
-+    hash = "sha256-qDW7d0pWYd8ZofXKCEfXl4/XQ9tfEjhJf8avf4tM0q8=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516243`
+Commit: `be851d670f2192550b46194b34aca86e75cbaf9a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- basalt-monado
+- kemai
+- magic-enum
+- shadps4
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- basalt-monado
+- kemai
+- magic-enum
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- magic-enum
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- magic-enum
