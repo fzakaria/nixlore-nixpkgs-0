@@ -1,27 +1,45 @@
-From: "shaunren" <shaunren@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tinyauth: add enableUnixSocket option
-Date: Sun, 03 May 2026 21:10:44 +0000
-Message-ID: <516128.rc3178777784@nixpkgs.nixlore.dev>
-In-Reply-To: <516128.patch.cdeb027c6969@nixpkgs.nixlore.dev>
-References: <516128@nixpkgs.nixlore.dev> <516128.patch.cdeb027c6969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osdlyrics: 0.5.15 -> 0.5.16
+Date: Sun, 03 May 2026 21:11:27 +0000
+Message-ID: <516174.c4367184627@nixpkgs.nixlore.dev>
+In-Reply-To: <516174@nixpkgs.nixlore.dev>
+References: <516174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516128#discussion_r3178777784
-X-GitHub-Login: shaunren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516174#issuecomment-4367184627
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/tinyauth.nix b/nixos/modules/services/security/tinyauth.nix
-> @@ -70,6 +71,15 @@ in
-> [...]
-> +            type = types.str;
-> +            description = ''
-> +              The path to the Unix socket.
-> +            '';
-> +            default = if cfg.enableUnixSocket then "/run/tinyauth/tinyauth.sock" else "";
-> +            defaultText = literalExpression ''if cfg.enableUnixSocket then "/run/tinyauth/tinyauth.sock" else ""'';
-> +          };
-> +
+## `nixpkgs-review` result
 
-I think you should define this environment var directly below, under `systemd.services.tinyauth.environment`, since you are keeping the socket path fixed.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516174`
+Commit: [`d4fa9ba6d3c060761976eb45304e45e1568f1a91`](https://github.com/NixOS/nixpkgs/commit/d4fa9ba6d3c060761976eb45304e45e1568f1a91) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4fa9ba6d3c060761976eb45304e45e1568f1a91..pull/516174/head))
+Merge: [`23c08416425f680e8d9c110c09042c2eec12a970`](https://github.com/NixOS/nixpkgs/commit/23c08416425f680e8d9c110c09042c2eec12a970)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25290707665
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- osdlyrics
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- osdlyrics
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
