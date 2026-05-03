@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "deade1e" <deade1e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtwebengine: fix build on Darwin
-Date: Sun, 03 May 2026 08:50:51 +0000
-Message-ID: <515997.c4365792764@nixpkgs.nixlore.dev>
-In-Reply-To: <515997@nixpkgs.nixlore.dev>
-References: <515997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
+Date: Sun, 03 May 2026 08:58:20 +0000
+Message-ID: <515904.rc3177878341@nixpkgs.nixlore.dev>
+In-Reply-To: <515904.rc3177392305@nixpkgs.nixlore.dev>
+References: <515904@nixpkgs.nixlore.dev> <515904.rc3177392305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515997#issuecomment-4365792764
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#discussion_r3177878341
+X-GitHub-Login: deade1e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qtwebengine being broken on Darwin is a fairly significant deal, and it is not on the release critical package list, and it is _fixing a build_, which means it can't possibly be a regression.
+> diff --git a/nixos/modules/services/networking/tor.nix b/nixos/modules/services/networking/tor.nix
+> @@ -0,0 +1,309 @@
+> [...]
+> +    "240.0.0.0/4"
+> +  ];
+> +
+> +  # Helper to build a nftables set.
+> +  buildSet = type: flags: name: elements: ''
+> +    set ${name} {
+> +      type ${type}
+> +      ${if flags != null then "flags ${flags}" else ""}
+
+Agree
