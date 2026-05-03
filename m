@@ -1,31 +1,32 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] python3Packages.authheaders: fix missing slash in changelog
-Date: Sun, 03 May 2026 09:51:09 +0000
-Message-ID: <516067.patch.5545e16de720@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/20] python3Packages.backports-entry-points-selectable: fix changelog
+Date: Sun, 03 May 2026 09:51:10 +0000
+Message-ID: <516067.patch.e03ce9a4ba52@nixpkgs.nixlore.dev>
 In-Reply-To: <516067@nixpkgs.nixlore.dev>
 References: <516067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516067/commits/5545e16de72047b8fd5e52df3bc753b9cfe39ce5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516067/commits/e03ce9a4ba5264b2ac954dd0d0128e936c1d23a5
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+new file name
 ---
- pkgs/development/python-modules/authheaders/default.nix | 2 +-
+ .../backports-entry-points-selectable/default.nix               | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/authheaders/default.nix b/pkgs/development/python-modules/authheaders/default.nix
-index e3aad5cdd1f2..60ea50fba451 100644
---- a/pkgs/development/python-modules/authheaders/default.nix
-+++ b/pkgs/development/python-modules/authheaders/default.nix
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
+index 2f561f4ef4df..93b09204b51c 100644
+--- a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
++++ b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   pythonNamespaces = [ "backports" ];
+ 
    meta = {
-     description = "Python library for the generation of email authentication headers";
-     homepage = "https://github.com/ValiMail/authentication-headers";
--    changelog = "https://github.com/ValiMail/authentication-headers/blob${version}/CHANGES";
-+    changelog = "https://github.com/ValiMail/authentication-headers/blob/${version}/CHANGES";
+-    changelog = "https://github.com/jaraco/backports.entry_points_selectable/blob/v${version}/CHANGES.rst";
++    changelog = "https://github.com/jaraco/backports.entry_points_selectable/blob/v${version}/NEWS.rst";
+     description = "Compatibility shim providing selectable entry points for older implementations";
+     homepage = "https://github.com/jaraco/backports.entry_points_selectable";
      license = lib.licenses.mit;
-     maintainers = [ ];
-     mainProgram = "dmarc-policy-find";
