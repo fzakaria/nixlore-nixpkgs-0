@@ -1,54 +1,46 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cutter: fix build with shiboken 6.11
-Date: Sun, 03 May 2026 16:55:36 +0000
-Message-ID: <516154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cutter: fix build with shiboken 6.11
+Date: Sun, 03 May 2026 16:55:37 +0000
+Message-ID: <516154.patch.8545e0c21332@nixpkgs.nixlore.dev>
+In-Reply-To: <516154@nixpkgs.nixlore.dev>
+References: <516154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516154/commits/8545e0c2133286b56c57c5f6fea6aee877d1cddb
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix https://github.com/NixOS/nixpkgs/issues/514250
-Hydra build failure
-https://hydra.nixos.org/build/326787764
-
-Got patch from https://github.com/rizinorg/cutter/pull/3606
-
-ZHF: #516381
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516154
-base-commit: bc57abace07689cfd34203aa5fb4027514895987
+ pkgs/development/tools/analysis/rizin/cutter.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/analysis/rizin/cutter.nix b/pkgs/development/tools/analysis/rizin/cutter.nix
+index d44b307c51e0..448ff92f6288 100644
+--- a/pkgs/development/tools/analysis/rizin/cutter.nix
++++ b/pkgs/development/tools/analysis/rizin/cutter.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  fetchpatch,
++  fetchpatch2,
+   stdenv,
+   # for passthru.plugins
+   pkgs,
+@@ -35,6 +35,14 @@ let
+       fetchSubmodules = true;
+     };
+ 
++    patches = [
++      (fetchpatch2 {
++        name = "fix-shiboken6-type-index-case.patch";
++        url = "https://github.com/rizinorg/cutter/commit/07fea9c772dc573588dc2e5771f0740ee1883738.patch?full_index=1";
++        hash = "sha256-/C/s+Ui5F7MCxbzbChQ5Tv/oUHUQxXmk9xOnNI80xwQ=";
++      })
++    ];
++
+     nativeBuildInputs = [
+       cmake
+       pkg-config
