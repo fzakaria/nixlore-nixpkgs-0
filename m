@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vacuum-tube: 1.6.2 -> 1.6.4
-Date: Sun, 03 May 2026 08:44:35 +0000
-Message-ID: <516061.patch.ac75097c545f@nixpkgs.nixlore.dev>
-In-Reply-To: <516061@nixpkgs.nixlore.dev>
-References: <516061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgbadger: 12.4 -> 13.2
+Date: Sun, 03 May 2026 08:51:09 +0000
+Message-ID: <516057.c4365793194@nixpkgs.nixlore.dev>
+In-Reply-To: <516057@nixpkgs.nixlore.dev>
+References: <516057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516061/commits/ac75097c545fefee780f5ab5a04b87cae26e987d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516057#issuecomment-4365793194
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vacuum-tube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/vacuum-tube/package.nix b/pkgs/by-name/va/vacuum-tube/package.nix
-index 67cfd8060aa5..1a10c0de8bb5 100644
---- a/pkgs/by-name/va/vacuum-tube/package.nix
-+++ b/pkgs/by-name/va/vacuum-tube/package.nix
-@@ -10,16 +10,16 @@
- 
- buildNpmPackage rec {
-   pname = "vacuum-tube";
--  version = "1.6.2";
-+  version = "1.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "shy1132";
-     repo = "VacuumTube";
-     tag = "v${version}";
--    hash = "sha256-M12JonxOnY0JM7JghGAhs2cV/EsDNMpD9PBNRYp6Q8o=";
-+    hash = "sha256-YTgVJ+vX5SLXtPee1Fp/Jr84o5wjbP+P4/Bly3GZxpc=";
-   };
- 
--  npmDepsHash = "sha256-Zud3I8rdl9ILK2uQZQ3GqYEIE7CZkiYHB/P/ryLEMvk=";
-+  npmDepsHash = "sha256-9Eu6GO8mhn5/1EPPInv4ImWrIkQxVjLjJ/IZ8nHkWII=";
-   makeCacheWritable = true;
- 
-   env = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516057`
+Commit: [`13746b7d0d94068e693a3e805dbdb79f8a3f4221`](https://github.com/NixOS/nixpkgs/commit/13746b7d0d94068e693a3e805dbdb79f8a3f4221) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/13746b7d0d94068e693a3e805dbdb79f8a3f4221..pull/516057/head))
+Merge: [`e33211ae68b9a28ee868c3b12bd0e1d32625c389`](https://github.com/NixOS/nixpkgs/commit/e33211ae68b9a28ee868c3b12bd0e1d32625c389)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25274337260
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgbadger
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgbadger
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pgbadger
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pgbadger
