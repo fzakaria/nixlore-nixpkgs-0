@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] process-viewer: 0.5.8 -> 0.5.11, adopt, `__structuredAttrs`
-Date: Sun, 03 May 2026 11:08:10 +0000
-Message-ID: <516076.r4216217120@nixpkgs.nixlore.dev>
-In-Reply-To: <516076@nixpkgs.nixlore.dev>
-References: <516076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-neb: drop
+Date: Sun, 03 May 2026 11:08:24 +0000
+Message-ID: <516079.c4366020476@nixpkgs.nixlore.dev>
+In-Reply-To: <516079@nixpkgs.nixlore.dev>
+References: <516079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516076#pullrequestreview-4216217120
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516079#issuecomment-4366020476
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+#342663
