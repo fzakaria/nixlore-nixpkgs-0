@@ -1,16 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "michaelvanstraten" <michaelvanstraten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dawarich: 1.6.1 -> 1.7.5
-Date: Sat, 02 May 2026 23:53:31 +0000
-Message-ID: <514714.c4364979847@nixpkgs.nixlore.dev>
-In-Reply-To: <514714@nixpkgs.nixlore.dev>
-References: <514714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.17.1 -> 1.18.3
+Date: Sun, 03 May 2026 06:03:14 +0000
+Message-ID: <514694.c4365518517@nixpkgs.nixlore.dev>
+In-Reply-To: <514694@nixpkgs.nixlore.dev>
+References: <514694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514714#issuecomment-4364979847
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514694#issuecomment-4365518517
+X-GitHub-Login: michaelvanstraten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dawarich 1.7.3 was released with security fixes, but new installations are broken: https://github.com/Freika/dawarich/issues/2593
-Not updating this PR until there is a fix upstream.
+Maybe we have to re-trigger the action
