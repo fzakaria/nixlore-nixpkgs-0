@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.claude-agent-sdk: 0.1.68 -> 0.1.72
-Date: Sun, 03 May 2026 00:09:49 +0000
-Message-ID: <516000.patch.1b2113784617@nixpkgs.nixlore.dev>
-In-Reply-To: <516000@nixpkgs.nixlore.dev>
-References: <516000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-cuda: add cudaCapabilities argument
+Date: Sun, 03 May 2026 00:09:52 +0000
+Message-ID: <515928.c4365003875@nixpkgs.nixlore.dev>
+In-Reply-To: <515928@nixpkgs.nixlore.dev>
+References: <515928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516000/commits/1b21137846179de214396dfa632504dcdce3a72c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515928#issuecomment-4365003875
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/claude-agent-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- I was hoping to modify release-lib to support a matrix of (e.g.) `cudaCapabilities` sets.
+- That would be a lot more convenient after moving `cuda*` config to the elaborated `system`/`hostPlatform`.
+- Note that `nix-community` no longer hosts any `cuda` jobsets. Cf. nixos-cuda.org
+- Also, kindly, confirm the PR description is human-written
 
-diff --git a/pkgs/development/python-modules/claude-agent-sdk/default.nix b/pkgs/development/python-modules/claude-agent-sdk/default.nix
-index 17da75bd68f7..64e121f02c6a 100644
---- a/pkgs/development/python-modules/claude-agent-sdk/default.nix
-+++ b/pkgs/development/python-modules/claude-agent-sdk/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "claude-agent-sdk";
--  version = "0.1.68";
-+  version = "0.1.72";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "anthropics";
-     repo = "claude-agent-sdk-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m42AYi9OkII9NOSNV9D9M7GMamh2Qncpz21s7BS1E70=";
-+    hash = "sha256-F8V1BUC0jeGWWFBS1GE931bycm0xJlAmoH1kPpxkk9o=";
-   };
- 
-   build-system = [ hatchling ];
+Thanks!
