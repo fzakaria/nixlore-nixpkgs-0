@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.insteon-frontend-home-assistant: 0.6.1 -> 0.6.2
-Date: Sun, 03 May 2026 15:56:18 +0000
-Message-ID: <515975.merged.1777823778@nixpkgs.nixlore.dev>
-In-Reply-To: <515975@nixpkgs.nixlore.dev>
-References: <515975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] statix: use molybdenumsoftware fork
+Date: Sun, 03 May 2026 16:07:01 +0000
+Message-ID: <516044.r4216513285@nixpkgs.nixlore.dev>
+In-Reply-To: <516044@nixpkgs.nixlore.dev>
+References: <516044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515975
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516044#pullrequestreview-4216513285
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9844c7ef6d408ead1776e8e6f19124176084329.
+Approved.
+
+Manually built and tested. Thanks!
+
+Was wondering why the version check was removed and found the answer in https://github.com/molybdenumsoftware/statix/commit/dd6e004126587376bbf378abf7fc77c7732b4002:
+
+> Even though some releases were made, no more are intended. Instead, this project is meant to be used from HEAD.
+
+Reviewed-by: ThinkChaos <ThinkChaos@users.noreply.github.com>
