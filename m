@@ -1,61 +1,59 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nexusd: init at 3.3.0
-Date: Sun, 03 May 2026 11:51:12 +0000
-Message-ID: <516083.patch.2a20600f69a6@nixpkgs.nixlore.dev>
-In-Reply-To: <516083@nixpkgs.nixlore.dev>
-References: <516083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtorrent: 0.16.8 -> 0.16.11
+Date: Sun, 03 May 2026 11:51:25 +0000
+Message-ID: <516077.c4366101709@nixpkgs.nixlore.dev>
+In-Reply-To: <516077@nixpkgs.nixlore.dev>
+References: <516077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516083/commits/2a20600f69a6d9bf0937774ebed845765c5a87c8
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516077#issuecomment-4366101709
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [nexusd](https://github.com/gammazero/nexus),
-a WAMP v2 router written in Go.
-While the upstream repo also offers a (client) library,
-this package is scoped to just the router daemon.
+## `nixpkgs-review` result
 
-Signed-off-by: cinereal <cinereal@riseup.net>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516077`
+Commit: [`57ba67b144bbc83662f8b4667de4b3c590be67c1`](https://github.com/NixOS/nixpkgs/commit/57ba67b144bbc83662f8b4667de4b3c590be67c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/57ba67b144bbc83662f8b4667de4b3c590be67c1..pull/516077/head))
+Merge: [`19d9a391ca303906a5c3fd400615ae04546792d8`](https://github.com/NixOS/nixpkgs/commit/19d9a391ca303906a5c3fd400615ae04546792d8)
+
+Logs: https://github.com/thiagokokada/nixpkgs-review-gha/actions/runs/25278150792
+
 ---
- pkgs/by-name/ne/nexusd/package.nix | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/ne/nexusd/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ne/nexusd/package.nix b/pkgs/by-name/ne/nexusd/package.nix
-new file mode 100644
-index 000000000000..d21465dac0d7
---- /dev/null
-+++ b/pkgs/by-name/ne/nexusd/package.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "nexusd";
-+  version = "3.3.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "gammazero";
-+    repo = "nexus";
-+    rev = "v${finalAttrs.version}";
-+    sha256 = "sha256-c9y1NplODCIz+IZlZAyzm3G75D1wawTwbB6SZXZqjXc=";
-+  };
-+
-+  vendorHash = "sha256-1sZDoDcX/9upTZ8bL7l+ldsouBZVT+61RFSRaeB6Dm8=";
-+
-+  subPackages = [ "nexusd" ];
-+
-+  meta = {
-+    description = "Full-feature WAMP v2 router written in Go";
-+    homepage = "https://github.com/gammazero/nexus";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kiara ];
-+    mainProgram = "nexusd";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+  :white_check_mark: 3 packages built:
+
+- libtorrent-rakshasa
+- rtorrent
+- rtorrent.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- libtorrent-rakshasa
+- rtorrent
+- rtorrent.man
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- libtorrent-rakshasa
+- rtorrent
+- rtorrent.man
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- libtorrent-rakshasa
+- rtorrent
+- rtorrent.man
