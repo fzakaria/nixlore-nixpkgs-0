@@ -1,42 +1,43 @@
-From: "x7c2d" <me@x7c2d.net>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/modemmanager: refactor to use lib.mkMerge
-Date: Sun, 03 May 2026 10:18:46 +0000
-Message-ID: <516073.patch.f56b5918665b@nixpkgs.nixlore.dev>
-In-Reply-To: <516073@nixpkgs.nixlore.dev>
-References: <516073@nixpkgs.nixlore.dev>
+Subject: NULL Pointer Dereference in Wireshark
+Date: Sun, 03 May 2026 10:20:39 +0000
+Message-ID: <516074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516073/commits/f56b5918665b57279603657c0c37c56bc8001dec
-X-GitHub-Login: x7c2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516074
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/modemmanager.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2026-6525](https://nvd.nist.gov/vuln/detail/CVE-2026-6525)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1368)
 
-diff --git a/nixos/modules/services/networking/modemmanager.nix b/nixos/modules/services/networking/modemmanager.nix
-index 599c57da9b3f..04ef8409115d 100644
---- a/nixos/modules/services/networking/modemmanager.nix
-+++ b/nixos/modules/services/networking/modemmanager.nix
-@@ -85,8 +85,8 @@ in
-       ResultActive=yes
-     */
-     security.polkit.enable = true;
--    security.polkit.extraConfig = lib.concatStrings [
--      (lib.optionalString useNetworkManager ''
-+    security.polkit.extraConfig = lib.mkMerge [
-+      (lib.mkIf useNetworkManager ''
-         polkit.addRule(function(action, subject) {
-           if (
-             subject.isInGroup("networkmanager")
-@@ -95,7 +95,7 @@ in
-               { return polkit.Result.YES; }
-         });
-       '')
--      (lib.optionalString useNetworkd ''
-+      (lib.mkIf useNetworkd ''
-         polkit.addRule(function(action, subject) {
-           if (
-             subject.isInGroup("systemd-network")
+## Description
+
+IEEE 802.11 protocol dissector crash in Wireshark 4.6.0 to 4.6.4
+
+## References
+
+- https://www.wireshark.org/security/wnpa-sec-2026-36.html
+- https://gitlab.com/wireshark/wireshark/-/work_items/21008
+
+**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+
+Affected packages
+- `tshark` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
+- `wireshark` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
+- `wireshark-qt` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
+- `wireshark-cli` (4.6.4@nixos-25.11, 4.6.4@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/516074
