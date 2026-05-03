@@ -1,12 +1,12 @@
 From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: 0.14.5 -> 0.15.6
-Date: Sun, 03 May 2026 04:53:04 +0000
-Message-ID: <513825.c4365421084@nixpkgs.nixlore.dev>
-In-Reply-To: <513825@nixpkgs.nixlore.dev>
-References: <513825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 0.28.2 -> 0.34.1
+Date: Sun, 03 May 2026 04:57:30 +0000
+Message-ID: <513830.c4365426908@nixpkgs.nixlore.dev>
+In-Reply-To: <513830@nixpkgs.nixlore.dev>
+References: <513830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513825#issuecomment-4365421084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513830#issuecomment-4365426908
 X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 513825`
-Commit: [`6da43e33e18502028f820c21dc5a627845032c15`](https://github.com/NixOS/nixpkgs/commit/6da43e33e18502028f820c21dc5a627845032c15) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6da43e33e18502028f820c21dc5a627845032c15..pull/513825/head))
-Merge: [`7e9f792496cd712d27b325b9c31e4c29dbff38e1`](https://github.com/NixOS/nixpkgs/commit/7e9f792496cd712d27b325b9c31e4c29dbff38e1)
+Command: `nixpkgs-review pr 513830`
+Commit: [`d78ff68454c8904352f2ec0ee00b2aee7da45b28`](https://github.com/NixOS/nixpkgs/commit/d78ff68454c8904352f2ec0ee00b2aee7da45b28) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d78ff68454c8904352f2ec0ee00b2aee7da45b28..pull/513830/head))
+Merge: [`05ab74941997e9d3480978b9ac594e8fc4dfdca6`](https://github.com/NixOS/nixpkgs/commit/05ab74941997e9d3480978b9ac594e8fc4dfdca6)
 
-Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/25270149875
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/25270183643
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- qwen-code
+- resterm
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- qwen-code
+- resterm
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 1 package built:
 
-- qwen-code
+- resterm
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 1 package built:
 
-- qwen-code
+- resterm
