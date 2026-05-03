@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libqmi: fix cross compiling
-Date: Sun, 03 May 2026 21:29:49 +0000
-Message-ID: <516136.closed.1777843789@nixpkgs.nixlore.dev>
+Date: Sun, 03 May 2026 21:29:50 +0000
+Message-ID: <516136.reopened.1777843790@nixpkgs.nixlore.dev>
 In-Reply-To: <516136@nixpkgs.nixlore.dev>
 References: <516136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
