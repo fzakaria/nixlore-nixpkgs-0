@@ -1,15 +1,15 @@
-From: "eiis1000" <eiis1000@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] marimo: 0.21.1 -> 0.23.4
-Date: Sun, 03 May 2026 22:12:56 +0000
-Message-ID: <511368.c4367302095@nixpkgs.nixlore.dev>
-In-Reply-To: <511368@nixpkgs.nixlore.dev>
-References: <511368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] google-fonts: split into individual font packages
+Date: Sun, 03 May 2026 22:19:05 +0000
+Message-ID: <511127.c4367313355@nixpkgs.nixlore.dev>
+In-Reply-To: <511127@nixpkgs.nixlore.dev>
+References: <511127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511368#issuecomment-4367302095
-X-GitHub-Login: eiis1000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511127#issuecomment-4367313355
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note 23.4 is out now, so could be updated before review
+I'd like to make sure both usage patterns are adequately supported, so I've added `google-fonts-full` to mimic the behavior of current `google-fonts` when `fonts` is not overridden.
