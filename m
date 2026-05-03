@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-datemath: disable failing test
-Date: Sun, 03 May 2026 23:06:52 +0000
-Message-ID: <515951.merged.1777849612@nixpkgs.nixlore.dev>
-In-Reply-To: <515951@nixpkgs.nixlore.dev>
-References: <515951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosbox-x: 2026.03.29 -> 2026.05.02-osfree
+Date: Sun, 03 May 2026 23:08:14 +0000
+Message-ID: <515929.c4367406249@nixpkgs.nixlore.dev>
+In-Reply-To: <515929@nixpkgs.nixlore.dev>
+References: <515929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515951
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515929#issuecomment-4367406249
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59f965b871615eb92dc4877252dfd9ee393b66b3.
+Bumped via #516201.
