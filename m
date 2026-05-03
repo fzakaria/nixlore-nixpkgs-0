@@ -1,48 +1,49 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typesense: 29.0 -> 30.2
-Date: Sun, 03 May 2026 12:39:59 +0000
-Message-ID: <516097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typesense: 29.0 -> 30.2
+Date: Sun, 03 May 2026 12:40:00 +0000
+Message-ID: <516097.patch.0c6786a5777a@nixpkgs.nixlore.dev>
+In-Reply-To: <516097@nixpkgs.nixlore.dev>
+References: <516097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516097/commits/0c6786a5777a13ab503a013929795b21cf050522
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #531281 for unstable
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516097
-base-commit: 7c08814e783acd2d8dd9c049687dbc55f7ff0365
+ pkgs/by-name/ty/typesense/sources.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ty/typesense/sources.json b/pkgs/by-name/ty/typesense/sources.json
+index 31bbf29f9a95..0adda0a47851 100644
+--- a/pkgs/by-name/ty/typesense/sources.json
++++ b/pkgs/by-name/ty/typesense/sources.json
+@@ -1,21 +1,21 @@
+ {
+-  "version": "29.0",
++  "version": "30.2",
+   "platforms": {
+     "aarch64-linux": {
+       "arch": "linux-arm64",
+-      "hash": "sha256-ztjCyK2378tg9yT9D6ProINlMT5GyUIEH8duHivCQ2E="
++      "hash": "sha256-qbnW4pJ8hjkAMGKQ6FMsF/Zr3/NO8q0EOyTtTM7Iprw="
+     },
+     "x86_64-linux": {
+       "arch": "linux-amd64",
+-      "hash": "sha256-BD0qE1dEVKVUPwO2fMO0SMXiwG9dD0RMnAzkVZitFKA="
++      "hash": "sha256-zXkWBefGzHvkV3lPU0zUufnTYXga2xDkACDvwihA68M="
+     },
+     "x86_64-darwin": {
+       "arch": "darwin-amd64",
+-      "hash": "sha256-9imHOPW8OkFczuNxXGn3bXFI49BIdUJ5GGh1mrvcMgE="
++      "hash": "sha256-aqTS2Fg44D/d6dzvS/FYSkb8GECiFeXL7SiLYzZernU="
+     },
+     "aarch64-darwin": {
+       "arch": "darwin-arm64",
+-      "hash": "sha256-yAOR/bGYBQGp8Mllhh0yKyqmItd2+IfLib3W+lIHwr0="
++      "hash": "sha256-fY1tDDOTCtIOoj3RhCUFR7FmFZRL6JGyB46KB1FS+n4="
+     }
+   }
+ }
