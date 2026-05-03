@@ -1,17 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: minio: package abandoned by upstream
-Date: Sat, 02 May 2026 20:24:47 +0000
-Message-ID: <490996.c4364651487@nixpkgs.nixlore.dev>
-In-Reply-To: <490996@nixpkgs.nixlore.dev>
-References: <490996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/home-assistant: migrate lovelace config to dashboards format
+Date: Sun, 03 May 2026 19:11:00 +0000
+Message-ID: <490587.r4216714383@nixpkgs.nixlore.dev>
+In-Reply-To: <490587@nixpkgs.nixlore.dev>
+References: <490587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490996#issuecomment-4364651487
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490587#pullrequestreview-4216714383
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following entry in the 26.05 Release Notes should probably be updated:
-
-https://github.com/NixOS/nixpkgs/blob/f7418c9beecba49340917c1cfea9c03ceaf1c86b/doc/release-notes/rl-2605.section.md?plain=1#L158
+tested on my instance of ha
