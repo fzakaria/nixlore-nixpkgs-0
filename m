@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podofo: 1.0.3 -> 1.1.0
-Date: Sun, 03 May 2026 01:19:04 +0000
-Message-ID: <515479.merged.1777771144@nixpkgs.nixlore.dev>
-In-Reply-To: <515479@nixpkgs.nixlore.dev>
-References: <515479@nixpkgs.nixlore.dev>
+Subject: Re: Drop `resholve` to unblock Python 2.7 removal
+Date: Sun, 03 May 2026 02:06:56 +0000
+Message-ID: <515180.c4365180618@nixpkgs.nixlore.dev>
+In-Reply-To: <515180@nixpkgs.nixlore.dev>
+References: <515180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515479
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515180#issuecomment-4365180618
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de9719fa6a762543c762014768db594d5aab1341.
+> Internalizing removes python2* from the public package set, but the cpython-2.7 derivation still has to be built and maintained as resholve's private dep, and that cost lands on the Python team.
+
+Why would that cost have to land on the Python team?
