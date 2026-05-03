@@ -1,31 +1,20 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geoclue2: enable separateDebugInfo
-Date: Sun, 03 May 2026 23:02:07 +0000
-Message-ID: <516269.patch.c739c8bd929a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoclue2: enable separateDebugInfo
+Date: Sun, 03 May 2026 23:06:55 +0000
+Message-ID: <516269.r4216960951@nixpkgs.nixlore.dev>
 In-Reply-To: <516269@nixpkgs.nixlore.dev>
 References: <516269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516269/commits/c739c8bd929a96743da724f9ae009eda847c39dd
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516269#pullrequestreview-4216960951
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/geoclue2/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/by-name/ge/geoclue2/package.nix b/pkgs/by-name/ge/geoclue2/package.nix
-index 95fb94098f4c..354321b2a9d2 100644
---- a/pkgs/by-name/ge/geoclue2/package.nix
-+++ b/pkgs/by-name/ge/geoclue2/package.nix
-@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ./add-option-for-installation-sysconfdir.patch
-   ];
- 
-+  separateDebugInfo = true;
-+
-   nativeBuildInputs = [
-     pkg-config
-     intltool
+The PR's base branch is set to `master`, and this PR causes 565 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
