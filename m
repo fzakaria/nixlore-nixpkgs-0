@@ -1,28 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dawarich: 1.6.1 -> 1.7.5
-Date: Sun, 03 May 2026 10:19:56 +0000
-Message-ID: <514714.r4216173277@nixpkgs.nixlore.dev>
-In-Reply-To: <514714@nixpkgs.nixlore.dev>
-References: <514714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psftools: 1.1.2 -> 1.1.3
+Date: Sun, 03 May 2026 16:42:35 +0000
+Message-ID: <514728.r4216553151@nixpkgs.nixlore.dev>
+In-Reply-To: <514728@nixpkgs.nixlore.dev>
+References: <514728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514714#pullrequestreview-4216173277
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514728#pullrequestreview-4216553151
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 514714 --additional-package dawarich.tests`
-Commit: `32a04b441c65d600b8ece7134ab17b275ff6ccbd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- dawarich
-- dawarich.tests.dawarich
+Reviewed-by: KAction <KAction@users.noreply.github.com>
