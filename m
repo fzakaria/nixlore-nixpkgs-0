@@ -1,27 +1,42 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.35.8 -> 1.36.0
+Subject: [PATCH 1/1] havn: 0.3.6 -> 0.3.7
 Date: Sun, 03 May 2026 13:57:17 +0000
-Message-ID: <516109.rc3178213463@nixpkgs.nixlore.dev>
-In-Reply-To: <516109.rc3178201707@nixpkgs.nixlore.dev>
-References: <516109@nixpkgs.nixlore.dev> <516109.rc3178201707@nixpkgs.nixlore.dev>
+Message-ID: <516117.patch.ef7c1bdbc3fe@nixpkgs.nixlore.dev>
+In-Reply-To: <516117@nixpkgs.nixlore.dev>
+References: <516117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516109#discussion_r3178213463
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516117/commits/ef7c1bdbc3fe60b4f99ae8d5411f0cd025f4b28b
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
-> @@ -10,16 +10,16 @@
-> [...]
->      owner = "vaultwarden";
->      repo = "vw_web_builds";
->      tag = "v${version}";
-> -    hash = "sha256-nUhSoqf655eOs+rKqAZB0XzPD6ePL6CIxVAnB5dmJAs=";
-> +    hash = "sha256-CIKhdCQwx1zS8rkOtZoG9WDxtweSmrCNL6HfZXi+mM8=";
->    };
->  
-> -  npmDepsHash = "sha256-dlYN2aiv6XbDXQVstfI6XIe+X5Q1lqs62eNalGTGx7k=";
+---
+ pkgs/by-name/ha/havn/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-I see, I have a look. I had to debug this issue a couple of times...
+diff --git a/pkgs/by-name/ha/havn/package.nix b/pkgs/by-name/ha/havn/package.nix
+index 589d72cb43b8..731ac2e94f52 100644
+--- a/pkgs/by-name/ha/havn/package.nix
++++ b/pkgs/by-name/ha/havn/package.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "havn";
+-  version = "0.3.6";
++  version = "0.3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "mrjackwills";
+     repo = "havn";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eQyWaAPDnfAXvqOVNI9luZIdLMSj1P779yiWOhZ5dsg=";
++    hash = "sha256-9xMrzRfnUA8GG+u255oBhdUWL7NACVtj50QwZuMM4yg=";
+   };
+ 
+-  cargoHash = "sha256-pnXPIEVzAn6ovNo7+3BNzFptleOPFDklSU/e44roahs=";
++  cargoHash = "sha256-Fu+AU46AY/96uwKqDQcQ9inp2VZAZnq0YxR8N6wcQ2M=";
+ 
+   checkFlags = [
+     # Skip tests that require network access
