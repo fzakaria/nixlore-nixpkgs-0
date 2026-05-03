@@ -1,38 +1,31 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/31] apbs: switch from replace to replace-fail
-Date: Sun, 03 May 2026 15:22:51 +0000
-Message-ID: <516135.patch.157869e10d84@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/31] apfs-fuse: switch from replace to replace-fail
+Date: Sun, 03 May 2026 15:22:52 +0000
+Message-ID: <516135.patch.0e4509220d81@nixpkgs.nixlore.dev>
 In-Reply-To: <516135@nixpkgs.nixlore.dev>
 References: <516135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516135/commits/157869e10d849498fca3abeaae14979b24d1df5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516135/commits/0e4509220d8182225f12a25e2642e20b4522328e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apbs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ap/apfs-fuse/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ap/apbs/package.nix b/pkgs/by-name/ap/apbs/package.nix
-index 4a7a06f18292..5a85304472e8 100644
---- a/pkgs/by-name/ap/apbs/package.nix
-+++ b/pkgs/by-name/ap/apbs/package.nix
-@@ -67,12 +67,12 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     # ImportFETK.cmake downloads source and builds fetk
-     substituteInPlace CMakeLists.txt \
--      --replace "include(ImportFETK)" "" \
--      --replace 'import_fetk(''${FETK_VERSION})' ""
-+      --replace-fail "include(ImportFETK)" "" \
-+      --replace-fail 'import_fetk(''${FETK_VERSION})' ""
+diff --git a/pkgs/by-name/ap/apfs-fuse/package.nix b/pkgs/by-name/ap/apfs-fuse/package.nix
+index abb952c9e6fe..e6e4c430801c 100644
+--- a/pkgs/by-name/ap/apfs-fuse/package.nix
++++ b/pkgs/by-name/ap/apfs-fuse/package.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation {
  
-     # U was removed in python 3.11 because it had no effect
-     substituteInPlace tools/manip/inputgen.py \
--      --replace '"rU"' '"r"'
-+      --replace-fail '"rU"' '"r"'
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace CMakeLists.txt \
+-      --replace "/usr/local/lib/libosxfuse.dylib" "fuse"
++      --replace-fail "/usr/local/lib/libosxfuse.dylib" "fuse"
    '';
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ cmake ];
