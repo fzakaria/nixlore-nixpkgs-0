@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-index-unwrapped: 0.1.9-unstable-2026-04-20 -> 0.1.10
-Date: Sun, 03 May 2026 20:01:42 +0000
-Message-ID: <516162.c4367040583@nixpkgs.nixlore.dev>
-In-Reply-To: <516162@nixpkgs.nixlore.dev>
-References: <516162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-bibtex: fix tests broken by docutils 0.22
+Date: Sun, 03 May 2026 20:02:17 +0000
+Message-ID: <516126.c4367041779@nixpkgs.nixlore.dev>
+In-Reply-To: <516126@nixpkgs.nixlore.dev>
+References: <516126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516162#issuecomment-4367040583
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516126#issuecomment-4367041779
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm, although there is already #507059 open which has some small issues
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6848
