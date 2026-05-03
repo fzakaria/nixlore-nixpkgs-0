@@ -1,17 +1,21 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Drop `resholve` to unblock Python 2.7 removal
-Date: Sun, 03 May 2026 02:06:56 +0000
-Message-ID: <515180.c4365180618@nixpkgs.nixlore.dev>
-In-Reply-To: <515180@nixpkgs.nixlore.dev>
-References: <515180@nixpkgs.nixlore.dev>
+Subject: Re: nixos/sddm: pam_zfs_key not rendered for SDDM after structured PAM conversion
+Date: Sun, 03 May 2026 02:08:11 +0000
+Message-ID: <515321.c4365182553@nixpkgs.nixlore.dev>
+In-Reply-To: <515321@nixpkgs.nixlore.dev>
+References: <515321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515180#issuecomment-4365180618
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515321#issuecomment-4365182553
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Internalizing removes python2* from the public package set, but the cpython-2.7 derivation still has to be built and maintained as resholve's private dep, and that cost lands on the Python team.
+> Could you share more of your config 
 
-Why would that cost have to land on the Python team?
+Yes. I uploaded my config with the workaround.
+
+workaround: https://github.com/mio-19/config-public/blob/860cc10c42d66e9e7fc0dd70f973f0e498410f3b/nixos/common.nix#L438
+
+config: https://github.com/mio-19/config-public/tree/main/nixos  `.#nixosConfigurations.ipc`
