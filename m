@@ -1,31 +1,31 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/22] python3Packages.flask-login: fix changelog
-Date: Sun, 03 May 2026 19:00:10 +0000
-Message-ID: <516195.patch.fd8afb4abc34@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/22] python3Packages.flask-mongoengine: fix changelog
+Date: Sun, 03 May 2026 19:00:11 +0000
+Message-ID: <516195.patch.d953dc0dbbb6@nixpkgs.nixlore.dev>
 In-Reply-To: <516195@nixpkgs.nixlore.dev>
 References: <516195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516195/commits/fd8afb4abc34806a582c1c25fa7697c362b3f848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516195/commits/d953dc0dbbb6971b1c0fd4861bef47988ec15d2f
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flask-login/default.nix | 2 +-
+ pkgs/development/python-modules/flask-mongoengine/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/flask-login/default.nix b/pkgs/development/python-modules/flask-login/default.nix
-index 96dfc323b171..11ae76d4c8a4 100644
---- a/pkgs/development/python-modules/flask-login/default.nix
-+++ b/pkgs/development/python-modules/flask-login/default.nix
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-   ];
- 
+diff --git a/pkgs/development/python-modules/flask-mongoengine/default.nix b/pkgs/development/python-modules/flask-mongoengine/default.nix
+index 10b3531a71d1..c5438209c007 100644
+--- a/pkgs/development/python-modules/flask-mongoengine/default.nix
++++ b/pkgs/development/python-modules/flask-mongoengine/default.nix
+@@ -58,7 +58,7 @@ buildPythonPackage rec {
    meta = {
--    changelog = "https://github.com/maxcountryman/flask-login/blob/${version}/CHANGES.md";
-+    changelog = "https://github.com/maxcountryman/flask-login/blob/${src.rev}/CHANGES.md";
-     description = "User session management for Flask";
-     homepage = "https://github.com/maxcountryman/flask-login";
-     license = lib.licenses.mit;
+     description = "Flask extension that provides integration with MongoEngine and WTF model forms";
+     homepage = "https://github.com/mongoengine/flask-mongoengine";
+-    changelog = "https://github.com/MongoEngine/flask-mongoengine/releases/tag/v${version}";
++    changelog = "https://github.com/MongoEngine/flask-mongoengine/blob/${src.rev}/docs/changelog.rst";
+     license = lib.licenses.bsd3;
+     maintainers = [ ];
+   };
