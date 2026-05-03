@@ -1,33 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.grafana-exploretraces-app: 2.0.2 -> 2.0.3
-Date: Sun, 03 May 2026 21:55:45 +0000
-Message-ID: <516249.patch.f4e432ff47ee@nixpkgs.nixlore.dev>
-In-Reply-To: <516249@nixpkgs.nixlore.dev>
-References: <516249@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/AutoUpgrade: run arbitrary commands
+Date: Sun, 03 May 2026 21:55:55 +0000
+Message-ID: <516224.c4367270618@nixpkgs.nixlore.dev>
+In-Reply-To: <516224@nixpkgs.nixlore.dev>
+References: <516224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516249/commits/f4e432ff47eed3f55a1ec7fe599cfe4a48301d48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516224#issuecomment-4367270618
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/grafana-exploretraces-app/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+You can already do this now by manipulating the generated systemd unit using the systemd nix options.
+Like this for instance: https://git.sr.ht/~r-vdp/nixos-config/tree/85a9902637b73d2dc03cec321fc759e49d294ae0/item/modules/system.nix#L1476
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix
-index 545de3184aef..770104c28b62 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "grafana-exploretraces-app";
--  version = "2.0.2";
--  zipHash = "sha256-e179Vm7RwSHWrUZuvhHOPWtFuGJkVM22GzPN/WenR/Q=";
-+  version = "2.0.3";
-+  zipHash = "sha256-tV0XINCucQZeDirXHBJovA+V2MQ1f0gx3Jo9VsPNqSc=";
-   meta = {
-     description = "Opinionated traces app";
-     license = lib.licenses.agpl3Only;
+I'm not sure that dedicated module options would really pull their weight here compared to doing this more directly.
