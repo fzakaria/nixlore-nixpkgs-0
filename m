@@ -1,27 +1,34 @@
-From: "deade1e" <deade1e@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
-Date: Sun, 03 May 2026 08:30:14 +0000
-Message-ID: <515904.rc3177846595@nixpkgs.nixlore.dev>
-In-Reply-To: <515904.rc3177394341@nixpkgs.nixlore.dev>
-References: <515904@nixpkgs.nixlore.dev> <515904.rc3177394341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgtui: init at 0.14.0
+Date: Sun, 03 May 2026 08:30:31 +0000
+Message-ID: <516053.c4365755547@nixpkgs.nixlore.dev>
+In-Reply-To: <516053@nixpkgs.nixlore.dev>
+References: <516053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#discussion_r3177846595
-X-GitHub-Login: deade1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516053#issuecomment-4365755547
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tor.nix b/nixos/modules/services/networking/tor.nix
-> @@ -0,0 +1,309 @@
-> [...]
-> +  # Helper to build a nftables set.
-> +  buildSet = type: flags: name: elements: ''
-> +    set ${name} {
-> +      type ${type}
-> +      ${if flags != null then "flags ${flags}" else ""}
-> +
-> +      ${lib.optionalString (elements != [ ])
-> +
+## `nixpkgs-review` result
 
-IIRC the template result was without spaces, but I can remove it, as it's purely aesthetic
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516053`
+Commit: `730ae94273ba1637d3cb0b7d53e74d1de31eaf62`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgtui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgtui
