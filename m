@@ -1,46 +1,48 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cutter: fix build with shiboken 6.11
-Date: Sun, 03 May 2026 17:55:56 +0000
-Message-ID: <516154.c4366798489@nixpkgs.nixlore.dev>
-In-Reply-To: <516154@nixpkgs.nixlore.dev>
-References: <516154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doc: clarify minio situation in release notes
+Date: Sun, 03 May 2026 17:56:56 +0000
+Message-ID: <516173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516154#issuecomment-4366798489
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516173
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Context: #490996
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 516154`
-Commit: [`a373158348da5b2dedfa10b6b4629bcabfad84b6`](https://github.com/NixOS/nixpkgs/commit/a373158348da5b2dedfa10b6b4629bcabfad84b6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a373158348da5b2dedfa10b6b4629bcabfad84b6..pull/516154/head))
-Merge: [`a8bd58ca72426efcf6004dfd5c1d3c43a6d1ae46`](https://github.com/NixOS/nixpkgs/commit/a8bd58ca72426efcf6004dfd5c1d3c43a6d1ae46)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/25286162976
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cutter
-- cutterPlugins.rz-ghidra
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cutter
-- cutterPlugins.rz-ghidra
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- cutter
+GitHub: https://github.com/NixOS/nixpkgs/pull/516173
+base-commit: 423508075b73e2085a51b29c9e7d96d4dea1c32f
