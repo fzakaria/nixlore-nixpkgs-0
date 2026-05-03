@@ -1,63 +1,50 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fut: 3.2.13 -> 3.3.1
-Date: Sun, 03 May 2026 06:22:18 +0000
-Message-ID: <516042.c4365548382@nixpkgs.nixlore.dev>
-In-Reply-To: <516042@nixpkgs.nixlore.dev>
-References: <516042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] statix: use molybdenumsoftware fork
+Date: Sun, 03 May 2026 06:23:48 +0000
+Message-ID: <516044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516042#issuecomment-4365548382
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516044
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#516042](https://github.com/NixOS/nixpkgs/pull/516042)
+My fork of statix under the molybdenumsoftware mob programming org has been receiving maintenance and fixes from me and others while the original has been stale.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I do hope to unfork, but until then, users should enjoy the benefits.
 
-Command: `nixpkgs-review pr 516042`
-Commit: [`275c66aec12f8fd0096ac9f42512df872991596e`](https://github.com/NixOS/nixpkgs/commit/275c66aec12f8fd0096ac9f42512df872991596e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/275c66aec12f8fd0096ac9f42512df872991596e..pull/516042/head))
-Merge: [`1253262d403cf1b8eb084ca3df94561f1d934d59`](https://github.com/NixOS/nixpkgs/commit/1253262d403cf1b8eb084ca3df94561f1d934d59)
+## Things done
 
-Logs: https://github.com/chillcicada/nixpkgs-review-gha/actions/runs/25271737074
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-516042-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
-  ' \
-  /nix/store/shy0ylwh0gw9yfc1k1adpqpy647iv7v4-fut-3.3.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-516042-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
-  ' \
-  /nix/store/khjnqxmlcva8dx9ljx104abh19hn6yr5-fut-3.3.1
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fut
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fut
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/516044
+base-commit: b904ce80a60d8c94ac867b0cc4429089696d9ded
