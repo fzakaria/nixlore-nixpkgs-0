@@ -1,10 +1,12 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Jeremy Fleischman" <jeremyfleischman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gscan2pdf: disable a failing test
-Date: Sun, 03 May 2026 09:19:03 +0000
-Message-ID: <516066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gscan2pdf: disable a failing test
+Date: Sun, 03 May 2026 09:19:04 +0000
+Message-ID: <516066.patch.29581302780f@nixpkgs.nixlore.dev>
+In-Reply-To: <516066@nixpkgs.nixlore.dev>
+References: <516066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516066/commits/29581302780f3be8c705b2560046fbe095c131bd
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,38 +17,34 @@ both gscan2pdf and ImageMagick:
 
 - https://sourceforge.net/p/gscan2pdf/bugs/442/
 - https://github.com/ImageMagick/ImageMagick/issues/8714
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516066
-base-commit: f36e9cf7defe7318858635ada7ce9bfcbfbf3573
+ pkgs/by-name/gs/gscan2pdf/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/gs/gscan2pdf/package.nix b/pkgs/by-name/gs/gscan2pdf/package.nix
+index fc62127f647b..a2097549a08b 100644
+--- a/pkgs/by-name/gs/gscan2pdf/package.nix
++++ b/pkgs/by-name/gs/gscan2pdf/package.nix
+@@ -123,15 +123,15 @@ perlPackages.buildPerlPackage rec {
+   ]);
+ 
+   checkPhase = ''
+-    # Temporarily disable a test failing because of a behavioural change in ImageMagick7
+-    # t/04_Page.t ................................... 1/12
+-    #   Failed test 'undefined'
+-    #   at t/04_Page.t line 114.
+-    #          got: '72'
+-    #     expected: '300'
+-    # Looks like you failed 1 test of 12.
++    # Skip a failing test, due to a change in ImageMagick:
++    # https://sourceforge.net/p/gscan2pdf/bugs/439/
+     rm t/04_Page.t
+ 
++    # Skip a failing test, due to a breaking change in ImageMagick:
++    # https://sourceforge.net/p/gscan2pdf/bugs/442/
++    # https://github.com/ImageMagick/ImageMagick/issues/8714
++    rm t/113_save_pdf_with_downsample.t
++
+     export XDG_CACHE_HOME="$(mktemp -d)"
+     xvfb-run -s '-screen 0 800x600x24' \
+       make test
