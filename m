@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] Reapply "{ci,workflows}: allow multiple blocking reviews"
-Date: Sun, 03 May 2026 23:06:59 +0000
-Message-ID: <516264.r4216961010@nixpkgs.nixlore.dev>
-In-Reply-To: <516264@nixpkgs.nixlore.dev>
-References: <516264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosbox-x: 2026.03.29 -> 2026.05.02
+Date: Sun, 03 May 2026 23:07:47 +0000
+Message-ID: <516201.merged.1777849667@nixpkgs.nixlore.dev>
+In-Reply-To: <516201@nixpkgs.nixlore.dev>
+References: <516201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516264#pullrequestreview-4216961010
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516201
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as eb96088490530736cbb69daaa495ba0f54521e0a.
