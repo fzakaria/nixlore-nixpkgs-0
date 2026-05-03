@@ -1,27 +1,26 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] statix: use molybdenumsoftware fork
-Date: Sun, 03 May 2026 06:30:20 +0000
-Message-ID: <516044.rc3177728472@nixpkgs.nixlore.dev>
-In-Reply-To: <516044.patch.17ae63697dd9@nixpkgs.nixlore.dev>
-References: <516044@nixpkgs.nixlore.dev> <516044.patch.17ae63697dd9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nethack: 3.6.7 -> 5.0.0
+Date: Sun, 03 May 2026 06:31:35 +0000
+Message-ID: <516017.rc3177729595@nixpkgs.nixlore.dev>
+In-Reply-To: <516017.rc3177714525@nixpkgs.nixlore.dev>
+References: <516017@nixpkgs.nixlore.dev> <516017.rc3177714525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516044#discussion_r3177728472
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516017#discussion_r3177729595
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/statix/package.nix b/pkgs/by-name/st/statix/package.nix
-> @@ -3,44 +3,35 @@
-> [...]
+> diff --git a/pkgs/by-name/ne/nethack/package.nix b/pkgs/by-name/ne/nethack/package.nix
+> @@ -164,8 +146,19 @@ stdenvUsed.mkDerivation (finalAttrs: {
+>      popd
+>    '';
 >  
-> -  cargoHash = "sha256-Pi1q2qNLjQYr3Wla7rqrktNm0StszB2klcfzwAnF3tE=";
-> +  cargoHash = "sha256-lODAnIGw8MncMT5xicWORSbCChn2HQXENsOStJYHepQ=";
->  
->    buildFeatures = lib.optional withJson "json";
->  
-> -  # tests are failing on darwin
-> -  doCheck = !stdenv.hostPlatform.isDarwin;
+> -  # https://github.com/NixOS/nixpkgs/issues/294751
+> -  enableParallelBuilding = false;
+> +  preBuild =
+> +    let
+> +      lua548 = fetchurl {
 
-Would be nice if someone could test this for me.
+In theory yes, but the fetching and building of Lua seems to be quite entangled with the rest of the NetHack-specific build—I think patching all that out would add unnecessary complexity, especially since it's unlikely the embedded Lua interpreter will ever run into issues due to not being "nix-aware".
