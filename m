@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.35.2 -> 0.35.4
-Date: Sun, 03 May 2026 23:56:33 +0000
-Message-ID: <516203.c4367493434@nixpkgs.nixlore.dev>
-In-Reply-To: <516203@nixpkgs.nixlore.dev>
-References: <516203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.semver: 0.11.15 -> 0.11.16
+Date: Sun, 03 May 2026 23:56:34 +0000
+Message-ID: <516205.c4367493466@nixpkgs.nixlore.dev>
+In-Reply-To: <516205@nixpkgs.nixlore.dev>
+References: <516205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516203#issuecomment-4367493434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516205#issuecomment-4367493466
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JarvisCraft wants to merge this PR.
+@koffydrop wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: JarvisCraft is a maintainer of all touched packages on the master branch.
+- :white_check_mark: koffydrop is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: koffydrop is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
