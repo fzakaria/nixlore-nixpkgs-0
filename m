@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envision{,-unwrapped}: mark as broken, remove pandapip1 and add coolGi as maintainer
-Date: Sun, 03 May 2026 23:24:37 +0000
-Message-ID: <515666.c4367435900@nixpkgs.nixlore.dev>
-In-Reply-To: <515666@nixpkgs.nixlore.dev>
-References: <515666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.zha: 1.1.2 -> 1.3.0
+Date: Sun, 03 May 2026 23:49:07 +0000
+Message-ID: <515610.c4367480198@nixpkgs.nixlore.dev>
+In-Reply-To: <515610@nixpkgs.nixlore.dev>
+References: <515610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515666#issuecomment-4367435900
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515610#issuecomment-4367480198
+X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay. I'll change it to broken for now, since I'm pretty sure it doesn't want to build the latest version of most things.
+@SuperSandro2000 thanks for dropping the mew commit for me, I hadnt felt like fixing that yet
