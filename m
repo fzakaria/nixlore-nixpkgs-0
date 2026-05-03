@@ -1,29 +1,37 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] incus: 6.23.0 -> 7.0.0; incus-lts: 6.0.6-unstable-2026-03-27 -> 7.0.0
-Date: Sun, 03 May 2026 15:29:46 +0000
-Message-ID: <515853.rc3178329662@nixpkgs.nixlore.dev>
-In-Reply-To: <515853.rc3176672328@nixpkgs.nixlore.dev>
-References: <515853@nixpkgs.nixlore.dev> <515853.rc3176672328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.21.1 -> 0.22.1
+Date: Sun, 03 May 2026 15:33:05 +0000
+Message-ID: <515791.c4366523428@nixpkgs.nixlore.dev>
+In-Reply-To: <515791@nixpkgs.nixlore.dev>
+References: <515791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515853#discussion_r3178329662
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515791#issuecomment-4366523428
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/incus/incus-tests-module.nix b/nixos/tests/incus/incus-tests-module.nix
-> @@ -142,11 +142,11 @@ in
-> [...]
-> -                      server.set_instance_config(instance_name, "limits.cpu 1", restart=True)
-> +                      server.set_instance_config(instance_name, "limits.cpu=1", restart=True)
->                        server.wait_instance_exec_success(instance_name, "nproc | grep '^1$'", timeout=90)
->  
->                    with subtest("[${image_id}] CPU limits can be hotplug changed"):
-> -                      server.set_instance_config(instance_name, "limits.cpu 2")
-> +                      server.set_instance_config(instance_name, "limits.cpu=2")
->                        server.wait_instance_exec_success(instance_name, "nproc | grep '^2$'", timeout=90)
+I don't get that on my system. If you are using ollama deployed via NixOS, have you made sure it point to a nixpkgs that include this commit?
 
-It's even worse then just hotplug not working in the first attempt. I don't seem to be able to start a VM with more then a single core.
+If you test it with "nix run" or the like, you will need to run "sudo systemctl stop ollama" then on another terminal run "ollama serve" with this update ollama version.
 
-You can work around it by starting it with one core and then running the hotplug operation twice, but that's probably more of a regression then we would want to accept since that's quite an operational impact.
+(or update the nixpkgs used by your NixOS to the latest Git and then switch to it)
+
+3 mai 2026 17:28:14 mikiadev ***@***.***>:
+
+> 
+>      [Image]*mikiadev* left a comment (NixOS/nixpkgs#515791)[https://github.com/NixOS/nixpkgs/pull/515791#issuecomment-4366512043]
+>     
+> 
+> Server version is still 0.21.1.
+> 
+> $ ollama --version
+> ollama version is 0.21.1
+> Warning: client version is 0.22.1
+> 
+> —
+> Reply to this email directly, view it on GitHub[https://github.com/NixOS/nixpkgs/pull/515791#issuecomment-4366512043], or unsubscribe[https://github.com/notifications/unsubscribe-auth/AFMKJZDZW3DTEFC4IN6QMIL4Y5QP7AVCNFSM6AAAAACYOFCSVKVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHM2DGNRWGUYTEMBUGM].
+> Triage notifications on the go with GitHub Mobile for iOS[https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675] or Android[https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub].
+> You are receiving this because you modified the open/close state.
+>
