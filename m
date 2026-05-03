@@ -1,17 +1,24 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: skip flaky syncreplication tests
-Date: Sun, 03 May 2026 04:48:50 +0000
-Message-ID: <515956.r4215891572@nixpkgs.nixlore.dev>
-In-Reply-To: <515956@nixpkgs.nixlore.dev>
-References: <515956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] somo: 1.3.2 -> 1.3.3
+Date: Sun, 03 May 2026 04:48:52 +0000
+Message-ID: <516031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515956#pullrequestreview-4215891572
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516031
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #515941.
 
-Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516031
+base-commit: 4e94586c7fa4d6e7ffcf9bb42536d3f3c28d5681
