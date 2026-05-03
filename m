@@ -1,39 +1,29 @@
-From: "Colin" <colin@uninsane.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/top-level/variants.nix: remove unused `makeLLVMParsedPlatform` binding
-Date: Sun, 03 May 2026 03:20:43 +0000
-Message-ID: <516026.patch.5366731ec9dd@nixpkgs.nixlore.dev>
-In-Reply-To: <516026@nixpkgs.nixlore.dev>
-References: <516026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magika-cli: 1.0.2 -> 1.1.0
+Date: Sun, 03 May 2026 03:20:52 +0000
+Message-ID: <515924.c4365292525@nixpkgs.nixlore.dev>
+In-Reply-To: <515924@nixpkgs.nixlore.dev>
+References: <515924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516026/commits/5366731ec9dd001ad4ffd883195d280133be799c
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515924#issuecomment-4365292525
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/variants.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/top-level/variants.nix b/pkgs/top-level/variants.nix
-index 2ade962e5d85..28b7ae323956 100644
---- a/pkgs/top-level/variants.nix
-+++ b/pkgs/top-level/variants.nix
-@@ -11,16 +11,6 @@
-   nixpkgsFun,
-   overlays,
- }:
--let
--  makeLLVMParsedPlatform =
--    parsed:
--    (
--      parsed
--      // {
--        abi = lib.systems.parse.abis.llvm;
--      }
--    );
--in
- self: super: {
-   pkgsLLVM = nixpkgsFun {
-     overlays = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
