@@ -1,38 +1,24 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgbadger: 12.4 -> 13.2
-Date: Sun, 03 May 2026 08:31:14 +0000
-Message-ID: <516057.patch.13746b7d0d94@nixpkgs.nixlore.dev>
-In-Reply-To: <516057@nixpkgs.nixlore.dev>
-References: <516057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped: 150.0-1 -> 150.0.1-1
+Date: Sun, 03 May 2026 08:31:51 +0000
+Message-ID: <516058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516057/commits/13746b7d0d94068e693a3e805dbdb79f8a3f4221
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516058
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pgbadger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #514646.
 
-diff --git a/pkgs/tools/misc/pgbadger/default.nix b/pkgs/tools/misc/pgbadger/default.nix
-index a40067490fa8..17de3ebf1f7a 100644
---- a/pkgs/tools/misc/pgbadger/default.nix
-+++ b/pkgs/tools/misc/pgbadger/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPerlPackage rec {
-   pname = "pgbadger";
--  version = "12.4";
-+  version = "13.2";
- 
-   src = fetchFromGitHub {
-     owner = "darold";
-     repo = "pgbadger";
-     tag = "v${version}";
--    hash = "sha256-an/BOkQsMkTXS0HywV1JWerS16HRbO1MHVleYhVqmBM=";
-+    hash = "sha256-i2EamGk+urwTQNaiphJw0QIjLq/OpRdQzsR6ytaZc7k=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516058
+base-commit: 2135e713f9a84120cf51f7cddfc946fbe2aca41d
