@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon-tweaks: 2.5.1 -> 2.5.2
-Date: Sun, 03 May 2026 14:50:57 +0000
-Message-ID: <516124.merged.1777819857@nixpkgs.nixlore.dev>
-In-Reply-To: <516124@nixpkgs.nixlore.dev>
-References: <516124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden: 1.35.8 -> 1.36.0
+Date: Sun, 03 May 2026 14:52:42 +0000
+Message-ID: <516109.c4366442995@nixpkgs.nixlore.dev>
+In-Reply-To: <516109@nixpkgs.nixlore.dev>
+References: <516109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516124
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516109#issuecomment-4366442995
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfd505f62ebd05e7a4ee198e79b12861dc183dce.
+Might as well https://github.com/dani-garcia/vaultwarden/pull/7057
+
+Going to explore that locally and report back in a few minutes.
