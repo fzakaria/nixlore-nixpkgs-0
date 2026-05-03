@@ -1,46 +1,42 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "pinpox" <git@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vaultwarden: 1.35.8 -> 1.36.0
-Date: Sun, 03 May 2026 13:23:41 +0000
-Message-ID: <516108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vaultwarden: 1.35.8 -> 1.36.0
+Date: Sun, 03 May 2026 13:23:42 +0000
+Message-ID: <516108.patch.c1274d390eec@nixpkgs.nixlore.dev>
+In-Reply-To: <516108@nixpkgs.nixlore.dev>
+References: <516108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516108/commits/c1274d390eecece8d55d1a8bf414d862a87c5d8b
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516108
-base-commit: 148ce17e84daa406caee7dc0e88b15acd767d0fe
+ pkgs/by-name/va/vaultwarden/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/va/vaultwarden/package.nix b/pkgs/by-name/va/vaultwarden/package.nix
+index 2e27f7c11164..78a4f46b0ef1 100644
+--- a/pkgs/by-name/va/vaultwarden/package.nix
++++ b/pkgs/by-name/va/vaultwarden/package.nix
+@@ -19,16 +19,16 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "vaultwarden";
+-  version = "1.35.8";
++  version = "1.36.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dani-garcia";
+     repo = "vaultwarden";
+     tag = finalAttrs.version;
+-    hash = "sha256-bEPwH0+b4cQTh1hNiiX2qvTNeRxxShm2JXNKNfn4xm8=";
++    hash = "sha256-jc2f7Ia2c+U1cQBXmyzfQAgFMFoAPexLejs6/FKaN9I=";
+   };
+ 
+-  cargoHash = "sha256-gcE3qfSVCk08haADyqOff4R0ekd9Q6RB59LUtow9Yi4=";
++  cargoHash = "sha256-sjWBM9SsI/7AQ8SuFiTR19l8kqp3rhy64Uh/1TatH6A=";
+ 
+   # used for "Server Installed" version in admin panel
+   env.VW_VERSION = finalAttrs.version;
