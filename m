@@ -1,52 +1,58 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unifi: LinkageError occurred while loading main class com.ubnt.ace.Launcher
-Date: Sun, 03 May 2026 18:47:12 +0000
-Message-ID: <516063.c4366897663@nixpkgs.nixlore.dev>
-In-Reply-To: <516063@nixpkgs.nixlore.dev>
-References: <516063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osmo: fix build with gcc15
+Date: Sun, 03 May 2026 18:52:18 +0000
+Message-ID: <516189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516063#issuecomment-4366897663
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516189
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we could use `passthru` for this?
+- #475479 
+- https://hydra.nixos.org/build/326843174
 
-```patch
-diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
-index 1e6236e6d47c..ef43916a084d 100644
---- a/nixos/modules/services/networking/unifi.nix
-+++ b/nixos/modules/services/networking/unifi.nix
-@@ -41,7 +41,7 @@ in
-     };
- 
-     services.unifi.jrePackage = lib.mkPackageOption pkgs "jdk" {
--      default = "jdk17_headless";
-+      default = cfg.unifiPackage.passthru.jre;
-       extraDescription = ''
-         Check the UniFi controller release notes to ensure it is supported.
-       '';
-diff --git a/pkgs/by-name/un/unifi/package.nix b/pkgs/by-name/un/unifi/package.nix
-index e05dd5ce4ecc..6ba29b1069ae 100644
---- a/pkgs/by-name/un/unifi/package.nix
-+++ b/pkgs/by-name/un/unifi/package.nix
-@@ -6,6 +6,7 @@
-   nixosTests,
-   systemd,
-   autoPatchelfHook,
-+  jdk25_headless,
- }:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -37,6 +38,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru.tests = { inherit (nixosTests) unifi; };
-+  passthru.jre = jdk25_headless;
- 
-   meta = {
-     homepage = "https://www.ui.com";
 ```
-cc @globin - whaddya think?
+calendar_notes.c: In function 'cal_notes_foreach':
+calendar_notes.c:79:30: error: too many arguments to function 'cnfunc'; expected 0, have 2
+   79 |                         if ((*cnfunc)(n, appGUI) == TRUE)
+      |                             ~^~~~~~~~ ~
+```
+
+Fetched debian patch: https://sources.debian.org/patches/osmo/0.4.4-3/gcc-15.patch/
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516189
+base-commit: 4306abb370f9adc3b7af5fc5876708f4fe2a96b1
