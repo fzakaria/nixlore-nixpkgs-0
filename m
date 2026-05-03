@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-pkgs: 0.15.3 -> 0.15.4
-Date: Sun, 03 May 2026 00:39:36 +0000
-Message-ID: <516004.patch.38388eff6648@nixpkgs.nixlore.dev>
-In-Reply-To: <516004@nixpkgs.nixlore.dev>
-References: <516004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openshell: 0.0.34 -> 0.0.36
+Date: Sun, 03 May 2026 00:40:15 +0000
+Message-ID: <515702.c4365050570@nixpkgs.nixlore.dev>
+In-Reply-To: <515702@nixpkgs.nixlore.dev>
+References: <515702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516004/commits/38388eff6648fe2e6339fa678c5295d0493cbdff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515702#issuecomment-4365050570
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-pkgs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gi/git-pkgs/package.nix b/pkgs/by-name/gi/git-pkgs/package.nix
-index 6f8dc3f6aa02..dbc10988424e 100644
---- a/pkgs/by-name/gi/git-pkgs/package.nix
-+++ b/pkgs/by-name/gi/git-pkgs/package.nix
-@@ -7,16 +7,16 @@
- }:
- buildGoModule rec {
-   pname = "git-pkgs";
--  version = "0.15.3";
-+  version = "0.15.4";
- 
-   src = fetchFromGitHub {
-     owner = "git-pkgs";
-     repo = "git-pkgs";
-     tag = "v${version}";
--    hash = "sha256-VYITWQfinKxDjShApjoN7h8JKbyW8ft09e6TSYtdjT8=";
-+    hash = "sha256-/egkYzrRtYy94fRDDEsFFTj+c0yorm8REaqedQSJyEw=";
-   };
- 
--  vendorHash = "sha256-0QddQURXTZV/nKhARA7PVu61Mr/VZojf5mrvZvd7uWQ=";
-+  vendorHash = "sha256-eVa2tNLy2Oul1Uqq5Bf1arvjvH9ic24rc6NBDPu1gvk=";
- 
-   subPackages = [ "." ];
- 
+@NixOS/nixpkgs-merge-bot merge
