@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mistralai: 2.3.2 -> 2.4.4
-Date: Sun, 03 May 2026 22:20:45 +0000
-Message-ID: <511208.merged.1777846845@nixpkgs.nixlore.dev>
-In-Reply-To: <511208@nixpkgs.nixlore.dev>
-References: <511208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yasr: fix build with gcc15
+Date: Sun, 03 May 2026 22:38:13 +0000
+Message-ID: <511186.c4367348367@nixpkgs.nixlore.dev>
+In-Reply-To: <511186@nixpkgs.nixlore.dev>
+References: <511186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511208
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511186#issuecomment-4367348367
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa01c30025812177ead3e8bb8693c48586a5c7de.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 511186 --package yasr`
+Commit: `a5789507f570e33977d0df2bfccd975db2133339`
+
+---
+### `loongarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yasr
