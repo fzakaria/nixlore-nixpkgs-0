@@ -1,15 +1,27 @@
-From: "twassman" <twassman@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-beta-unwrapped: 150.0b9 -> 151.0b5
-Date: Sun, 03 May 2026 08:07:52 +0000
-Message-ID: <515777.closed.1777795672@nixpkgs.nixlore.dev>
-In-Reply-To: <515777@nixpkgs.nixlore.dev>
-References: <515777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgtui: init at 0.14.0
+Date: Sun, 03 May 2026 08:09:00 +0000
+Message-ID: <516053.c4365719395@nixpkgs.nixlore.dev>
+In-Reply-To: <516053@nixpkgs.nixlore.dev>
+References: <516053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515777
-X-GitHub-Login: twassman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516053#issuecomment-4365719395
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516053`
+Commit: `730ae94273ba1637d3cb0b7d53e74d1de31eaf62`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- pgtui
