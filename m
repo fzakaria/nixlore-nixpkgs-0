@@ -1,109 +1,81 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] algol68g: 3.11.3 -> 3.12.0
-Date: Sun, 03 May 2026 17:57:14 +0000
-Message-ID: <516170.c4366800936@nixpkgs.nixlore.dev>
-In-Reply-To: <516170@nixpkgs.nixlore.dev>
-References: <516170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osdlyrics: 0.5.15 -> 0.5.16
+Date: Sun, 03 May 2026 17:57:24 +0000
+Message-ID: <516174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516170#issuecomment-4366800936
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516174
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 516170`
-Commit: [`e88e91036f89b0e62bdc6f0d1e3cd60f6cde9356`](https://github.com/NixOS/nixpkgs/commit/e88e91036f89b0e62bdc6f0d1e3cd60f6cde9356) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e88e91036f89b0e62bdc6f0d1e3cd60f6cde9356..pull/516170/head))
-Merge: [`2eab5ea35c75e69ee6989dab39da48beb75242d3`](https://github.com/NixOS/nixpkgs/commit/2eab5ea35c75e69ee6989dab39da48beb75242d3)
-
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25286311343
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-516170-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/z18s1n5wpmgqbvw8fn20r4w7j6g6gimv-algol68g-3.12.0 \
-  /nix/store/rnwq7y03li5lxhgwg3h4z23g1znbk318-algol68g-3.12.0-doc \
-  /nix/store/4b55jsyjsflfnih5zgy278x1vvpz3lxv-algol68g-3.12.0-man
+- #475479
+- https://hydra.nixos.org/build/324269266
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-516170-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/4mp0gmwm0mflihs5iz84z1q62kn9qs3m-algol68g-3.12.0 \
-  /nix/store/rdpzjsvgjwy81769l2rwz9c14vdlh2hs-algol68g-3.12.0-doc \
-  /nix/store/d5zndkja6qibi3nd5gxsc4kb3ykqpxa8-algol68g-3.12.0-man
+ol_keybindings.c: In function 'ol_keybinding_init':
+ol_keybindings.c:54:40: error: passing argument 2 of 'ol_keybinder_bind' from incompatible pointer type [-Wincompatible-pointer-types]
+   54 |   ol_keybinder_bind ("<Ctrl><Shift>H", ol_osd_switch_display, NULL);
+      |                                        ^~~~~~~~~~~~~~~~~~~~~
+      |                                        |
+      |                                        void (*)(void)
+In file included from ol_keybindings.c:21:
+ol_keybinder.h:36:45: note: expected 'OlBindkeyHandler' {aka 'void (*)(char *, void *)'} but argument is of type 'void (*)(void)'
+   36 |                           OlBindkeyHandler  handler,
+      |                           ~~~~~~~~~~~~~~~~~~^~~~~~~
+In file included from ol_keybindings.c:22:
+ol_commands.h:42:6: note: 'ol_osd_switch_display' declared here
+   42 | void ol_osd_switch_display ();
+      |      ^~~~~~~~~~~~~~~~~~~~~
+ol_keybinder.h:31:17: note: 'OlBindkeyHandler' declared here
+   31 | typedef void (* OlBindkeyHandler) (char *keystring, gpointer user_data);
+      |                 ^~~~~~~~~~~~~~~~
+ol_keybindings.c:55:40: error: passing argument 2 of 'ol_keybinder_bind' from incompatible pointer type [-Wincompatible-pointer-types]
+   55 |   ol_keybinder_bind ("<Ctrl><Shift>L", ol_osd_lock_unlock, NULL);
+      |                                        ^~~~~~~~~~~~~~~~~~
+      |                                        |
+      |                                        void (*)(void)
+ol_keybinder.h:36:45: note: expected 'OlBindkeyHandler' {aka 'void (*)(char *, void *)'} but argument is of type 'void (*)(void)'
+   36 |                           OlBindkeyHandler  handler,
+      |                           ~~~~~~~~~~~~~~~~~~^~~~~~~
+ol_commands.h:36:6: note: 'ol_osd_lock_unlock' declared here
+   36 | void ol_osd_lock_unlock ();
+      |      ^~~~~~~~~~~~~~~~~~
+ol_keybinder.h:31:17: note: 'OlBindkeyHandler' declared here
+   31 | typedef void (* OlBindkeyHandler) (char *keystring, gpointer user_data);
+      |                 ^~~~~~~~~~~~~~~~
 ```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-516170-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/ipqr7ciy4pzs33vdiqwgiy0qp42pspzj-algol68g-3.12.0 \
-  /nix/store/5zynzd5889apsl8dlc1wsqm4kg4f3g2p-algol68g-3.12.0-doc \
-  /nix/store/a8g01aywc1x9pfvwjchajpsrq8pb0lla-algol68g-3.12.0-man
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-516170-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/871c0llh0r01ghsw27bchjgs296kfyp1-algol68g-3.12.0 \
-  /nix/store/10vpg11al9rwn4h2z41axisvykmj0sjv-algol68g-3.12.0-doc \
-  /nix/store/6lgpc91p207g3nxqfi6nmrm6ljy95d7g-algol68g-3.12.0-man
-```
----
-### `x86_64-linux`
+## Things done
 
-  :white_check_mark: 3 packages built:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- algol68g
-- algol68g.doc
-- algol68g.man
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- algol68g
-- algol68g.doc
-- algol68g.man
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- algol68g
-- algol68g.doc
-- algol68g.man
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- algol68g
-- algol68g.doc
-- algol68g.man
+GitHub: https://github.com/NixOS/nixpkgs/pull/516174
+base-commit: 9753660c35968c96d1f8e1c25f04b08d547e9105
