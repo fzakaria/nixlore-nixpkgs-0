@@ -1,22 +1,31 @@
-From: "augustebaum" <augustebaum@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.django-mdeditor: drop
-Date: Sun, 03 May 2026 18:19:45 +0000
-Message-ID: <515503.rc3178555493@nixpkgs.nixlore.dev>
-In-Reply-To: <515503.rc3177132440@nixpkgs.nixlore.dev>
-References: <515503@nixpkgs.nixlore.dev> <515503.rc3177132440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] various: move netbox plugins to package set
+Date: Sun, 03 May 2026 18:29:50 +0000
+Message-ID: <515498.rc3178568220@nixpkgs.nixlore.dev>
+In-Reply-To: <515498.patch.b6d8e841f9e7@nixpkgs.nixlore.dev>
+References: <515498@nixpkgs.nixlore.dev> <515498.patch.b6d8e841f9e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515503#discussion_r3178555493
-X-GitHub-Login: augustebaum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515498#discussion_r3178568220
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-> @@ -191,6 +191,8 @@
->  
->  - `python3Packages.pikepdf` no longer builds with mupdf support by default, which may be nice in Jupyter and iPython. Build with `withMupdf = true` if this is required.
->  
-> +- `python3Packages.django-mdeditor` has been removed, as it was unmaintained and the subject of a [significant security vulnerability](https://github.com/NixOS/nixpkgs/issues/515462).
+> diff --git a/pkgs/by-name/ne/netbox_4_5/package.nix b/pkgs/by-name/ne/netbox_4_5/package.nix
+> @@ -115,6 +115,24 @@ py.pkgs.buildPythonApplication rec {
+>        inherit (nixosTests) netbox-upgrade;
+>      };
+>      updateScript = nix-update-script { };
+> +    plugins = {
+> +      netbox-attachments = py.pkgs.callPackage ./plugins/netbox-attachments.nix { };
 
-Done, apologies for the oversight
+I think
+```suggestion
+    plugins = let
+      inherit (py.pkgs) callPackage;
+    in
+    {
+      netbox-attachments = callPackage ./plugins/netbox-attachments.nix { };
+```
+would be a little nicer.
