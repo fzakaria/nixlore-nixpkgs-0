@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] debian-devscripts: Add missing dependencies
-Date: Sat, 02 May 2026 20:58:17 +0000
-Message-ID: <511906.c4364707808@nixpkgs.nixlore.dev>
-In-Reply-To: <511906@nixpkgs.nixlore.dev>
-References: <511906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igir: 4.3.2 -> 5.0.1
+Date: Sun, 03 May 2026 01:08:30 +0000
+Message-ID: <511670.c4365094083@nixpkgs.nixlore.dev>
+In-Reply-To: <511670@nixpkgs.nixlore.dev>
+References: <511670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511906#issuecomment-4364707808
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511670#issuecomment-4365094083
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6841
+@NixOS/nixpkgs-merge-bot merge
