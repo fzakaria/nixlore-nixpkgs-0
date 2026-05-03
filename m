@@ -1,33 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.github.vscode-pull-request-github: 0.138.0 -> 0.158.0
-Date: Sun, 03 May 2026 19:56:31 +0000
-Message-ID: <516210.patch.0e9dd5bd4a6d@nixpkgs.nixlore.dev>
-In-Reply-To: <516210@nixpkgs.nixlore.dev>
-References: <516210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] noriskclient-launcher-unwrapped: 0.6.19 -> 0.6.20
+Date: Sun, 03 May 2026 19:57:45 +0000
+Message-ID: <516211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516210/commits/0e9dd5bd4a6dfd62cc0232ded43f4850364c6e1b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516211
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #512905.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index ac47b8942152..914807f572c0 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2003,8 +2003,8 @@ let
-         mktplcRef = {
-           publisher = "github";
-           name = "vscode-pull-request-github";
--          version = "0.138.0";
--          hash = "sha256-tOqBBgA6HxBc5TT4/A3OWKxDvaoqw8zXCtMa+K3Ku1E=";
-+          version = "0.158.0";
-+          hash = "sha256-8wQRoWtVj3S/Dsc4IY1iThA4Jy96X3e0z/J8WzlliSQ=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516211
+base-commit: 126ad33009bbada8f126eaad4ca72d8db192bd90
