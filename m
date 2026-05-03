@@ -1,93 +1,51 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coroot: 1.17.9 -> 1.19.7
-Date: Sun, 03 May 2026 12:25:42 +0000
-Message-ID: <516084.c4366163675@nixpkgs.nixlore.dev>
-In-Reply-To: <516084@nixpkgs.nixlore.dev>
-References: <516084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] django-jsonform: init at 2.23.2
+Date: Sun, 03 May 2026 12:30:05 +0000
+Message-ID: <516091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516084#issuecomment-4366163675
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516091
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+[django-jsonform](https://github.com/bhch/django-jsonform) is a JSON editing form field for Django.
+As it is to be used in Django, there is no `/bin/` or `mainProgram`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+disclaimer i used a coding agent in the creation of this patch.
 
-Command: `nixpkgs-review pr 516084`
-Commit: [`bf083d3e2b99b78013aacbf79a19c719e6596f52`](https://github.com/NixOS/nixpkgs/commit/bf083d3e2b99b78013aacbf79a19c719e6596f52) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bf083d3e2b99b78013aacbf79a19c719e6596f52..pull/516084/head))
-Merge: [`b972f3d024a735269dd1ece015dba76ea691456b`](https://github.com/NixOS/nixpkgs/commit/b972f3d024a735269dd1ece015dba76ea691456b)
+## Things done
 
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25278447933
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-516084-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/pw52jld9zadklcix0i9qnyfi8gphjwlh-coroot-1.19.7
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-516084-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/qpkkwcda0cx8gb9h8i5lixlqpwgf4agy-coroot-1.19.7
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-516084-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/58iz71al3s4imfi3s1m515a65zjpw3fx-coroot-1.19.7
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-516084-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/glzf79y4h62hzjmq629shrz7im5ffpn7-coroot-1.19.7
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- coroot
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- coroot
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- coroot
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- coroot
+GitHub: https://github.com/NixOS/nixpkgs/pull/516091
+base-commit: 91dd512d2126be9414fb0aa14a8d482d6bdc0a1e
