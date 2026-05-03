@@ -1,17 +1,17 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop dit7ya
-Date: Sun, 03 May 2026 08:47:21 +0000
-Message-ID: <515947.r4216098057@nixpkgs.nixlore.dev>
-In-Reply-To: <515947@nixpkgs.nixlore.dev>
-References: <515947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtwebengine: fix build on Darwin
+Date: Sun, 03 May 2026 08:49:28 +0000
+Message-ID: <515997.c4365790619@nixpkgs.nixlore.dev>
+In-Reply-To: <515997@nixpkgs.nixlore.dev>
+References: <515997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515947#pullrequestreview-4216098057
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515997#issuecomment-4365790619
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it only makes sense. Life got busy and I don't have much time these days to contribute to nixpkgs. 
+We're already in a freeze period: https://github.com/NixOS/nixpkgs/issues/503391 - I now it's not really a breaking change, but given there's a lot of packages affected, maybe you can submit upstream now and then coming back to this change post-release? Maybe we'll be able to import an accepted upsteam commit at that point. There's no rush for this, right?
 
-It was an honor to be part of the community and still hope to contribute in future.
+(we can always backport to the release if it's good)
