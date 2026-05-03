@@ -1,22 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.systems: various small performance improvements
-Date: Sun, 03 May 2026 11:50:46 +0000
-Message-ID: <514493.rc3178065095@nixpkgs.nixlore.dev>
-In-Reply-To: <514493.patch.acd5585a3ba8@nixpkgs.nixlore.dev>
-References: <514493@nixpkgs.nixlore.dev> <514493.patch.acd5585a3ba8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] stdenv/check-meta: various performance cleanups
+Date: Sun, 03 May 2026 12:03:39 +0000
+Message-ID: <514492.rc3178080760@nixpkgs.nixlore.dev>
+In-Reply-To: <514492.patch.4da12f050a21@nixpkgs.nixlore.dev>
+References: <514492@nixpkgs.nixlore.dev> <514492.patch.4da12f050a21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514493#discussion_r3178065095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514492#discussion_r3178080760
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-> @@ -68,7 +69,7 @@ let
->      let
->        found = match "(.*)e?abi.*" x;
->      in
-> -    if found == null then x else elemAt found 0;
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -387,10 +387,13 @@ let
+> [...]
+>    checkOutputsToInstall =
+>      attrs:
+> -    let
+> -      actualOutputs = attrs.outputs or [ "out" ];
+> -    in
+> -    any (output: !elem output actualOutputs) (attrs.meta.outputsToInstall or [ ]);
+> +    attrs.meta ? outputsToInstall
+> +    && !(
 
-Commit message says "elemAt foo null", but should say "elemAt foo 0".
+I'd prefer to keep the negation after the `in`, so the gap between the negation and the `all` call isn't so big.
