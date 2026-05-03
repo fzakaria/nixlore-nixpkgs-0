@@ -1,15 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/sddm: pam_zfs_key not rendered for SDDM after structured PAM conversion
-Date: Sun, 03 May 2026 02:09:27 +0000
-Message-ID: <515321.c4365184417@nixpkgs.nixlore.dev>
-In-Reply-To: <515321@nixpkgs.nixlore.dev>
-References: <515321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podofo: 1.0.3 -> 1.1.0
+Date: Sun, 03 May 2026 02:21:21 +0000
+Message-ID: <515479.c4365207231@nixpkgs.nixlore.dev>
+In-Reply-To: <515479@nixpkgs.nixlore.dev>
+References: <515479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515321#issuecomment-4365184417
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515479#issuecomment-4365207231
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous working configuration might be obtained by pointing nixpkgs to 0726a0ecb6d4e08f6adced58726b95db924cef57 and remove that workaround
+Will update the attr tag in a future commit
