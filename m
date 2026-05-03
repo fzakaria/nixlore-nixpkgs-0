@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 1.43.0 -> 1.44.0
-Date: Sun, 03 May 2026 11:37:25 +0000
-Message-ID: <515690.merged.1777808245@nixpkgs.nixlore.dev>
-In-Reply-To: <515690@nixpkgs.nixlore.dev>
-References: <515690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: build from source and 0.14.2 -> 0.14.3
+Date: Sun, 03 May 2026 11:37:27 +0000
+Message-ID: <515962.c4366076968@nixpkgs.nixlore.dev>
+In-Reply-To: <515962@nixpkgs.nixlore.dev>
+References: <515962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515690
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515962#issuecomment-4366076968
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ac56daee8cb296c8f30312895052305eef1b687.
+@NixOS/nixpkgs-merge-bot merge
