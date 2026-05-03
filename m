@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CI rebuild guard should use a blocking review
-Date: Sun, 03 May 2026 17:15:28 +0000
-Message-ID: <506642.closed.1777828528@nixpkgs.nixlore.dev>
-In-Reply-To: <506642@nixpkgs.nixlore.dev>
-References: <506642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pricehist: move from 'pkgs/by-name'
+Date: Sun, 03 May 2026 18:19:46 +0000
+Message-ID: <506791.c4366844585@nixpkgs.nixlore.dev>
+In-Reply-To: <506791@nixpkgs.nixlore.dev>
+References: <506791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506642
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506791#issuecomment-4366844585
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+What's the reason for doing this?
