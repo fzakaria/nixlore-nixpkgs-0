@@ -1,29 +1,28 @@
-From: "agowa" <agowa@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unifi: LinkageError occurred while loading main class com.ubnt.ace.Launcher
-Date: Sun, 03 May 2026 09:21:41 +0000
-Message-ID: <516063.c4365843106@nixpkgs.nixlore.dev>
-In-Reply-To: <516063@nixpkgs.nixlore.dev>
-References: <516063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gscan2pdf: disable a failing test
+Date: Sun, 03 May 2026 09:30:43 +0000
+Message-ID: <516066.c4365856738@nixpkgs.nixlore.dev>
+In-Reply-To: <516066@nixpkgs.nixlore.dev>
+References: <516066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516063#issuecomment-4365843106
-X-GitHub-Login: agowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516066#issuecomment-4365856738
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, the required java runtime isn't pulled from the package but has to be specified separately. And because my main system is 25.11 it pulls the default value there instead of the one set in unstable. So I have to do:
+## `nixpkgs-review` result
 
-```
-  services.unifi = {
-    enable = true;
-    openFirewall = true;
-    initialJavaHeapSize = 4096;
-    unifiPackage = nixos-unstable.pkgs.unifi; # nixos-25.11's unifi package is marked as insecure
-    jrePackage = pkgs.jdk25_headless;
-  };
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-However I do feel like for best nix-ways that should be pulled from what the unifiPackage is built against by default though. So I'm going to leave this ticket open.
+Command: `nixpkgs-review pr 516066`
+Commit: `2d7bdb3dc49545e7dfc3dae32f37cfec3dc33f09`
 
-Edit: Feel free to close if it is just not possible for java.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gscan2pdf
+- gscan2pdf.man
