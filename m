@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jsonschema-path: 0.4.5 -> 0.4.6
-Date: Sun, 03 May 2026 16:10:22 +0000
-Message-ID: <515522.merged.1777824622@nixpkgs.nixlore.dev>
-In-Reply-To: <515522@nixpkgs.nixlore.dev>
-References: <515522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dashy-ui: 3.3.1 -> 4.0.3
+Date: Sun, 03 May 2026 16:23:50 +0000
+Message-ID: <515290.closed.1777825430@nixpkgs.nixlore.dev>
+In-Reply-To: <515290@nixpkgs.nixlore.dev>
+References: <515290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515522
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515290
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as eb74d8e595f2f012ded0e9bbb87ac2de0658d927.
+Closed without merging.
