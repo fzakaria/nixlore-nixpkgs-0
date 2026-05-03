@@ -1,75 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vaultwarden: 1.35.8 -> 1.36.0
-Date: Sun, 03 May 2026 16:00:26 +0000
-Message-ID: <516146.patch.b039a09a16c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vaultwarden.webvault: 2026.3.1+0 -> 2026.4.1+0
+Date: Sun, 03 May 2026 16:00:27 +0000
+Message-ID: <516146.patch.71f087d90319@nixpkgs.nixlore.dev>
 In-Reply-To: <516146@nixpkgs.nixlore.dev>
 References: <516146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516146/commits/b039a09a16c50a4ef627e914dac0f66b77ea4516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516146/commits/71f087d903191b30148128b3c8e6563b638c931a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dani-garcia/vaultwarden/releases/tag/1.36.0
-
-Fixes:
-- GHSA-pfp2-jhgq-6hg5
-- GHSA-w6h6-8r66-hcv7
-- GHSA-hxqh-ff5p-wfr3
-- GHSA-j4j8-gpvj-7fqr
-- GHSA-6x5c-84vm-5j56
-- GHSA-72vh-x5jq-m82g
-
-(cherry picked from commit 2e733c9abfe237a75b15b38c23042e322918dcd5)
+(cherry picked from commit 9711ace54523b15f791c4d60c6a4ae4981688088)
 ---
- pkgs/by-name/va/vaultwarden/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/va/vaultwarden/webvault.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/va/vaultwarden/package.nix b/pkgs/by-name/va/vaultwarden/package.nix
-index d6a79758bd58..480b80d34150 100644
---- a/pkgs/by-name/va/vaultwarden/package.nix
-+++ b/pkgs/by-name/va/vaultwarden/package.nix
-@@ -8,9 +8,10 @@
-   pkg-config,
-   openssl,
-   libiconv,
--  dbBackend ? "sqlite",
-+  dbBackend ? "sqlite_system",
-   libmysqlclient,
-   libpq,
-+  sqlite,
- }:
+diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
+index 208efdd0f7c1..5c6134b67037 100644
+--- a/pkgs/by-name/va/vaultwarden/webvault.nix
++++ b/pkgs/by-name/va/vaultwarden/webvault.nix
+@@ -10,16 +10,24 @@
  
- let
-@@ -19,16 +20,16 @@ in
- 
- rustPackages_1_94.rustPlatform.buildRustPackage rec {
-   pname = "vaultwarden";
--  version = "1.35.8";
-+  version = "1.36.0";
+ buildNpmPackage rec {
+   pname = "vaultwarden-webvault";
+-  version = "2026.3.1+0";
++  version = "2026.4.1+0";
  
    src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = "vaultwarden";
-     tag = version;
--    hash = "sha256-bEPwH0+b4cQTh1hNiiX2qvTNeRxxShm2JXNKNfn4xm8=";
-+    hash = "sha256-jc2f7Ia2c+U1cQBXmyzfQAgFMFoAPexLejs6/FKaN9I=";
+     owner = "vaultwarden";
+     repo = "vw_web_builds";
+     tag = "v${version}";
+-    hash = "sha256-nUhSoqf655eOs+rKqAZB0XzPD6ePL6CIxVAnB5dmJAs=";
++    hash = "sha256-CIKhdCQwx1zS8rkOtZoG9WDxtweSmrCNL6HfZXi+mM8=";
    };
  
--  cargoHash = "sha256-gcE3qfSVCk08haADyqOff4R0ekd9Q6RB59LUtow9Yi4=";
-+  cargoHash = "sha256-sjWBM9SsI/7AQ8SuFiTR19l8kqp3rhy64Uh/1TatH6A=";
+-  npmDepsHash = "sha256-dlYN2aiv6XbDXQVstfI6XIe+X5Q1lqs62eNalGTGx7k=";
++  # Upstream lockfile is out of sync for @napi-rs/cli (spec 3.5.1, resolved
++  # 3.2.0), which makes offline `npm ci` hit the registry. The desktop
++  # workspace is unused here. https://github.com/bitwarden/clients/pull/20480
++  postPatch = ''
++    substituteInPlace package-lock.json \
++      --replace-fail '"@napi-rs/cli": "3.5.1"' '"@napi-rs/cli": "3.2.0"'
++  '';
++
++  npmDepsHash = "sha256-uWAI7dEdjmX8oJragD6n4nhHW27nhL3ra/ifFtMQLmE=";
  
-   # used for "Server Installed" version in admin panel
-   env.VW_VERSION = version;
-@@ -41,7 +42,8 @@ rustPackages_1_94.rustPlatform.buildRustPackage rec {
-     libiconv
-   ]
-   ++ lib.optional (dbBackend == "mysql") libmysqlclient
--  ++ lib.optional (dbBackend == "postgresql") libpq;
-+  ++ lib.optional (dbBackend == "postgresql") libpq
-+  ++ lib.optional (dbBackend == "sqlite_system") sqlite;
- 
-   buildFeatures = dbBackend;
- 
+   nativeBuildInputs = [
+     python3
