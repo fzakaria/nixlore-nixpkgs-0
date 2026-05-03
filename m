@@ -1,19 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.django-mdeditor: drop
-Date: Sun, 03 May 2026 18:54:04 +0000
-Message-ID: <515503.c4366910646@nixpkgs.nixlore.dev>
-In-Reply-To: <515503@nixpkgs.nixlore.dev>
-References: <515503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libapparmor: 4.1.7 -> 5.0.0
+Date: Sun, 03 May 2026 19:35:11 +0000
+Message-ID: <515507.c4366989098@nixpkgs.nixlore.dev>
+In-Reply-To: <515507@nixpkgs.nixlore.dev>
+References: <515507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515503#issuecomment-4366910646
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515507#issuecomment-4366989098
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff LGTM now, thanks! Next steps:
-
-- Wait until breaking changes to `master` are permitted again (scheduled to happen on 5/18 according to the [release schedule](https://github.com/NixOS/nixpkgs/issues/503391))
-- Move release note to `rl2611.section.md`
-- Merge
+I don't want this in before 26.05, probably a bad idea.
