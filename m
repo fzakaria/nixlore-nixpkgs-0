@@ -1,15 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] codex-acp: 0.9.2 -> 0.12.0
-Date: Sat, 02 May 2026 14:18:24 +0000
-Message-ID: <510691.c4364009813@nixpkgs.nixlore.dev>
-In-Reply-To: <510691@nixpkgs.nixlore.dev>
-References: <510691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] haskellPackages: stackage LTS 24.36 -> LTS 24.38
+Date: Sun, 03 May 2026 10:28:00 +0000
+Message-ID: <510883.c4365950564@nixpkgs.nixlore.dev>
+In-Reply-To: <510883@nixpkgs.nixlore.dev>
+References: <510883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510691#issuecomment-4364009813
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510883#issuecomment-4365950564
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-considering @SuperSandro2000 has done all the hardwork review, I'll let him a window of opportunity for merging ;)
+> > bumping to Stackage Nightly.
+> 
+> That sounds like it could take a while to stabilize? I'm wondering if we should first do a round for these sweeping changes
+> 
+> * [haskellPackages.mkDerivation: prepare for structuredAttrs #502579](https://github.com/NixOS/nixpkgs/pull/502579)
+> 
+> * [haskellPackages: prepare for enabling strictDeps #511229](https://github.com/NixOS/nixpkgs/pull/511229)
+
+Assuming that the next iteration won't make it into the stable branch anyway, I feel like we can just do these together with the Nightly bump.
