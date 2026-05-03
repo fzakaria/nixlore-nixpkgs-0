@@ -1,63 +1,15 @@
-From: "Gaulent" <jose.saucod@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.cap32: init at 4.5.4
-Date: Sun, 03 May 2026 21:34:00 +0000
-Message-ID: <516245.patch.7dd5dbf37b83@nixpkgs.nixlore.dev>
-In-Reply-To: <516245@nixpkgs.nixlore.dev>
-References: <516245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] noriskclient-launcher-unwrapped: 0.6.19 -> 0.6.20
+Date: Sun, 03 May 2026 21:37:08 +0000
+Message-ID: <516211.merged.1777844228@nixpkgs.nixlore.dev>
+In-Reply-To: <516211@nixpkgs.nixlore.dev>
+References: <516211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516245/commits/7dd5dbf37b83622712800f4b5e5432eab981b172
-X-GitHub-Login: Gaulent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516211
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../li/libretroPackages/cores/cap32.nix       | 24 +++++++++++++++++++
- pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/li/libretroPackages/cores/cap32.nix
-
-diff --git a/pkgs/by-name/li/libretroPackages/cores/cap32.nix b/pkgs/by-name/li/libretroPackages/cores/cap32.nix
-new file mode 100644
-index 000000000000..442cc03fdfbe
---- /dev/null
-+++ b/pkgs/by-name/li/libretroPackages/cores/cap32.nix
-@@ -0,0 +1,24 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  mkLibretroCore,
-+}:
-+mkLibretroCore {
-+  core = "cap32";
-+  version = "4.5.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "libretro";
-+    repo = "libretro-cap32";
-+    rev = "8e13eb69b46ad231f181391e5f7a775a635b3a63";
-+    hash = "sha256-GTHnjLktb7ks9ZiuIQ0X89P5bpach/lfDsPUXgDejSA=";
-+  };
-+
-+  makefile = "Makefile";
-+
-+  meta = {
-+    description = "Caprice32 libretro port (Amstrad CPC emulator)";
-+    homepage = "https://github.com/libretro/libretro-cap32";
-+    license = lib.licenses.gpl2Only;
-+  };
-+}
-diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
-index 9ed768142245..e43ee1a11f71 100644
---- a/pkgs/by-name/li/libretroPackages/packages.nix
-+++ b/pkgs/by-name/li/libretroPackages/packages.nix
-@@ -48,6 +48,8 @@ lib.makeScope newScope (self: {
- 
-   bsnes-mercury-performance = self.bsnes-mercury.override { withProfile = "performance"; };
- 
-+  cap32 = self.callPackage ./cores/cap32.nix { };
-+
-   citra = self.callPackage ./cores/citra.nix { };
- 
-   desmume = self.callPackage ./cores/desmume.nix { };
+Merged into release-25.11 as e752ad656c1baafa35bc61bf5ddaa51714ca1163.
