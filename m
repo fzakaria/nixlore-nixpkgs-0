@@ -1,20 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.35.8 -> 1.36.0
-Date: Sun, 03 May 2026 14:37:18 +0000
-Message-ID: <516109.c4366412849@nixpkgs.nixlore.dev>
-In-Reply-To: <516109@nixpkgs.nixlore.dev>
-References: <516109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon-tweaks: 2.5.1 -> 2.5.2
+Date: Sun, 03 May 2026 14:38:53 +0000
+Message-ID: <516124.c4366415959@nixpkgs.nixlore.dev>
+In-Reply-To: <516124@nixpkgs.nixlore.dev>
+References: <516124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516109#issuecomment-4366412849
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516124#issuecomment-4366415959
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still waiting for rust, but we got past npm:
+https://github.com/user-attachments/assets/a1e9a350-702a-43c9-bda4-3adda1a0d24f
 
+To fix CI, you need to update the commit message as:
+```diff
+- pantheon-tweaks 2.5.1 -> 2.5.2
++ pantheon-tweaks: 2.5.1 -> 2.5.2
 ```
-┃ ┌─ ✔ vaultwarden-webvault-2026.4.1+0-x86_64-linux ⏱ 3m36s
-┃ ├─ ✔ vaultwarden-webvault-2026.4.1+0-aarch64-linux ⏱ 4m17s
-```
+(You did not have "Maintainers are allowed to edit this pull request" enabled so I assume you prefer to do this yourself :-) )
