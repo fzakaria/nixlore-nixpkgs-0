@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noriskclient-launcher-unwrapped: 0.6.19 -> 0.6.20
-Date: Sun, 03 May 2026 19:57:46 +0000
-Message-ID: <512905.c4367033048@nixpkgs.nixlore.dev>
-In-Reply-To: <512905@nixpkgs.nixlore.dev>
-References: <512905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] citrix-workspace: fix hdx webcam/mic, 25.08.10 -> 26.01.0
+Date: Sun, 03 May 2026 21:35:09 +0000
+Message-ID: <512848.merged.1777844109@nixpkgs.nixlore.dev>
+In-Reply-To: <512848@nixpkgs.nixlore.dev>
+References: <512848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512905#issuecomment-4367033048
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512848
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #516211
+Merged into master as 2c747dde3a773982f4b80a2a318e9e34caefa499.
