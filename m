@@ -1,50 +1,114 @@
-From: "epireyn" <epireyn@users.noreply.github.com>
+From: "Edgar Pireyn" <edgar@pireyn.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] frp: 0.66.0 -> 0.69.1
-Date: Sun, 03 May 2026 13:13:59 +0000
-Message-ID: <516105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] frp: 0.66.0 -> 0.69.1
+Date: Sun, 03 May 2026 13:14:00 +0000
+Message-ID: <516105.patch.1c02cdae7b15@nixpkgs.nixlore.dev>
+In-Reply-To: <516105@nixpkgs.nixlore.dev>
+References: <516105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516105/commits/1c02cdae7b1556b74e23f70d4c344d59f0fcf09c
 X-GitHub-Login: epireyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update refactors the packaging of the dashboard (now compiled using npm). It is therefore built in the dashboard.nix file and used in the package's preBuild phase.
-
-## Things done
-
-I tested the server dashboard, and it is showing correctly.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This update refactors the packaging of the dashboard (now compiled
+using npm). It is therefore built in the dashboard.nix file and
+used in the package's preBuild phase.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516105
-base-commit: ae383a4be91b18da374d18290dd74459eccf897f
+ pkgs/by-name/fr/frp/dashboard.nix | 34 +++++++++++++++++++++++++++++++
+ pkgs/by-name/fr/frp/package.nix   | 22 +++++++++++++-------
+ 2 files changed, 49 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/by-name/fr/frp/dashboard.nix
+
+diff --git a/pkgs/by-name/fr/frp/dashboard.nix b/pkgs/by-name/fr/frp/dashboard.nix
+new file mode 100644
+index 000000000000..facbdd467ea7
+--- /dev/null
++++ b/pkgs/by-name/fr/frp/dashboard.nix
+@@ -0,0 +1,34 @@
++{
++  buildNpmPackage,
++  frp,
++}:
++let
++  builder =
++    name:
++    buildNpmPackage {
++      pname = "${name}-dashboard";
++      inherit (frp) version src;
++
++      sourceRoot = "source/web";
++
++      preBuild = ''
++        pushd ${name}
++      '';
++
++      installPhase = ''
++        runHook preInstall
++        cp -r dist $out
++        runHook postInstall
++      '';
++
++      npmDepsHash = "sha256-XuqQPfywzK81anAD1pAl1TMQqb1+hH2QxLwuTn7zCPU=";
++
++      meta = frp.meta // {
++        description = "Dashboard for frp";
++      };
++    };
++in
++{
++  frpc = builder "frpc";
++  frps = builder "frps";
++}
+diff --git a/pkgs/by-name/fr/frp/package.nix b/pkgs/by-name/fr/frp/package.nix
+index a5e1ddbfb695..7766e6ce5ca6 100644
+--- a/pkgs/by-name/fr/frp/package.nix
++++ b/pkgs/by-name/fr/frp/package.nix
+@@ -1,22 +1,24 @@
+ {
+   buildGoModule,
++  callPackage,
+   lib,
+   fetchFromGitHub,
+   nixosTests,
+ }:
+-
++let
++  web = callPackage ./dashboard.nix { };
++in
+ buildGoModule (finalAttrs: {
+   pname = "frp";
+-  version = "0.66.0";
+-
++  version = "0.69.1";
+   src = fetchFromGitHub {
+     owner = "fatedier";
+     repo = "frp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GFvXdhX7kA43kppWWdL7KhummUCqpa1cQ7V2d9ISGfo=";
++    hash = "sha256-3tOOgnzZZ05En5NMLbp4UFNazX950Jbosvszmjf947c=";
+   };
+ 
+-  vendorHash = "sha256-m5ECF0cgp2LfsTKey02MHz5TfqfzOCT5cU5trUfrOjY=";
++  vendorHash = "sha256-JrkIztnmhEYAogr4pDWrPu9/j+C0VLpEyNbh2UK5UcY=";
+ 
+   doCheck = false;
+ 
+@@ -25,8 +27,14 @@ buildGoModule (finalAttrs: {
+     "cmd/frps"
+   ];
+ 
+-  passthru.tests = {
+-    frp = nixosTests.frp;
++  preBuild = ''
++    cp -r ${web.frpc} web/frpc/dist
++    cp -r ${web.frps} web/frps/dist
++  '';
++
++  passthru = {
++    tests.frp = nixosTests.frp;
++    inherit web;
+   };
+ 
+   meta = {
