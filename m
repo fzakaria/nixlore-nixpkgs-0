@@ -1,34 +1,46 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] deno: Stop setting `_LIBCPP_HARDENING_MODE` on rusty-v8
+Subject: [PATCH 1/1] dancing-script: use installFonts
 Date: Sun, 03 May 2026 20:55:37 +0000
-Message-ID: <516229.patch.0058564cb50b@nixpkgs.nixlore.dev>
-In-Reply-To: <516229@nixpkgs.nixlore.dev>
-References: <516229@nixpkgs.nixlore.dev>
+Message-ID: <516230.patch.a7a9e23c3633@nixpkgs.nixlore.dev>
+In-Reply-To: <516230@nixpkgs.nixlore.dev>
+References: <516230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516229/commits/0058564cb50b6e9403793d38df7bc3b8a850f5ef
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516230/commits/a7a9e23c3633701df00c7da4dde3eb0463cbc9eb
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And rely on the upstream project.
 ---
- pkgs/by-name/de/deno/rusty-v8/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/da/dancing-script/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/de/deno/rusty-v8/default.nix b/pkgs/by-name/de/deno/rusty-v8/default.nix
-index c93f2117b36b..b781960359c1 100644
---- a/pkgs/by-name/de/deno/rusty-v8/default.nix
-+++ b/pkgs/by-name/de/deno/rusty-v8/default.nix
-@@ -144,6 +144,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/da/dancing-script/package.nix b/pkgs/by-name/da/dancing-script/package.nix
+index fe1610a1b11a..adae86f52a25 100644
+--- a/pkgs/by-name/da/dancing-script/package.nix
++++ b/pkgs/by-name/da/dancing-script/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  installFonts,
+ }:
  
-   buildFeatures = [ "simdutf" ];
+ stdenvNoCC.mkDerivation {
+@@ -15,13 +16,9 @@ stdenvNoCC.mkDerivation {
+     hash = "sha256-B9oAZFPH3dG/Nt5FfKfFVJYtfUKGK0AXNkQHRC7IgdU=";
+   };
  
-+  # rusty-v8 has its own default hardening flags, which are "extensive" for release builds as long as `use_custom_libcxx` stays true.
-+  # Avoids many warnings about redefined macros (on build failures) and uses the upstream flag.
-+  hardeningDisable = [ "libcxxhardeningfast" ];
-+
-   checkFlags = [
-     # These tests probably fail due to a more recent rustc version (upstream: 1.89.0, here: 1.93.0)
-     "--skip=ui"
+-  installPhase = ''
+-    runHook preInstall
++  nativeBuildInputs = [ installFonts ];
+ 
+-    install -m444 -Dt $out/share/fonts/truetype fonts/ttf/*.ttf
+-
+-    runHook postInstall
+-  '';
++  preInstall = "rm -r legacy";
+ 
+   meta = {
+     description = "Dancing Script";
