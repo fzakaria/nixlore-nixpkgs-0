@@ -1,15 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix double xprofile sourcing
-Date: Sun, 03 May 2026 15:49:57 +0000
-Message-ID: <432404.r4216489485@nixpkgs.nixlore.dev>
-In-Reply-To: <432404@nixpkgs.nixlore.dev>
-References: <432404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] holesail: init at 1.10.1
+Date: Sun, 03 May 2026 22:24:58 +0000
+Message-ID: <432474.c4367324363@nixpkgs.nixlore.dev>
+In-Reply-To: <432474@nixpkgs.nixlore.dev>
+References: <432474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432404#pullrequestreview-4216489485
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432474#issuecomment-4367324363
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on this! One thing I don't understand, once resolved (which may just be you explaining it to me), this LGTM.
+@jjacke13 Just in case you didn't know, those changes are now merged and this can be updated.
