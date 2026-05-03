@@ -1,27 +1,17 @@
-From: "yamashitax" <yamashitax@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-pkgs-forge: init at 0.4.0
-Date: Sun, 03 May 2026 03:12:09 +0000
-Message-ID: <516023.c4365278765@nixpkgs.nixlore.dev>
-In-Reply-To: <516023@nixpkgs.nixlore.dev>
-References: <516023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rustical: init
+Date: Sun, 03 May 2026 03:20:11 +0000
+Message-ID: <516007.r4215819776@nixpkgs.nixlore.dev>
+In-Reply-To: <516007@nixpkgs.nixlore.dev>
+References: <516007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516023#issuecomment-4365278765
-X-GitHub-Login: yamashitax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516007#pullrequestreview-4215819776
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 516023`
-Commit: `0a41291ae82399e469f4ea137238778d8b0e0622`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- git-pkgs-forge
+Reviewed-by: poperigby <poperigby@users.noreply.github.com>
