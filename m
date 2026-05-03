@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "carlthome" <carlthome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] booklore: init at 1.18.5, nixos/booklore: init module, nixos/tests/booklore: init tests
-Date: Fri, 20 Mar 2026 00:22:03 +0000
-Message-ID: <425872.c4094568609@nixpkgs.nixlore.dev>
-In-Reply-To: <425872@nixpkgs.nixlore.dev>
-References: <425872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy-adapter: init at 1.3.0
+Date: Sun, 03 May 2026 15:37:56 +0000
+Message-ID: <425813.c4366532885@nixpkgs.nixlore.dev>
+In-Reply-To: <425813@nixpkgs.nixlore.dev>
+References: <425813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425872#issuecomment-4094568609
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425813#issuecomment-4366532885
+X-GitHub-Login: carlthome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There’s now a Grimmory release. https://github.com/grimmory-tools/grimmory/releases/tag/v2.2.2
+Closing as stale
