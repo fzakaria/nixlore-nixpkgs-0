@@ -1,15 +1,15 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kavita: 0.8.8.3 -> 0.9.0.2
-Date: Sun, 03 May 2026 13:11:14 +0000
-Message-ID: <515309.c4366247201@nixpkgs.nixlore.dev>
-In-Reply-To: <515309@nixpkgs.nixlore.dev>
-References: <515309@nixpkgs.nixlore.dev>
+Subject: Re: No e2fsprogs in ISO image
+Date: Sun, 03 May 2026 13:20:34 +0000
+Message-ID: <515555.c4366265210@nixpkgs.nixlore.dev>
+In-Reply-To: <515555@nixpkgs.nixlore.dev>
+References: <515555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515309#issuecomment-4366247201
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515555#issuecomment-4366265210
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test kavita
+Opened https://github.com/NixOS/nixpkgs/pull/516107
