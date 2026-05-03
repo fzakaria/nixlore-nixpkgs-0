@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level: remove unused let bindings
-Date: Sun, 03 May 2026 22:28:29 +0000
-Message-ID: <515627.merged.1777847309@nixpkgs.nixlore.dev>
-In-Reply-To: <515627@nixpkgs.nixlore.dev>
-References: <515627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.ecoflow_ble: init at 0.8.5
+Date: Sun, 03 May 2026 22:30:57 +0000
+Message-ID: <515950.rc3178868089@nixpkgs.nixlore.dev>
+In-Reply-To: <515950.patch.f03f1bfed0a3@nixpkgs.nixlore.dev>
+References: <515950@nixpkgs.nixlore.dev> <515950.patch.f03f1bfed0a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515627
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515950#discussion_r3178868089
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ae35c88aac0fbc101e8967cd3414e7971d2991c.
+> diff --git a/pkgs/servers/home-assistant/custom-components/ecoflow_ble/package.nix b/pkgs/servers/home-assistant/custom-components/ecoflow_ble/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    tag = "v${version}";
+> +    hash = "sha256-hqwsoG8BkB16zR5MX3NNltEQAZR0ZhVFNXSqDsvep+0=";
+> +  };
+> +
+> +  dependencies = [
+> +    bleak
+> +    bleak-retry-connector
+> +    ecdsa
+
+ecdsa is marked as insecure
