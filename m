@@ -1,15 +1,17 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] k3s: update all packages
-Date: Sun, 03 May 2026 22:06:27 +0000
-Message-ID: <515339.merged.1777845987@nixpkgs.nixlore.dev>
-In-Reply-To: <515339@nixpkgs.nixlore.dev>
-References: <515339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.125.0 -> 0.128.0
+Date: Sun, 03 May 2026 22:07:58 +0000
+Message-ID: <515153.c4367293087@nixpkgs.nixlore.dev>
+In-Reply-To: <515153@nixpkgs.nixlore.dev>
+References: <515153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515339
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515153#issuecomment-4367293087
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c23fa0ff46bbbfc4026e2f54cf4facf713dae7da.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2997
