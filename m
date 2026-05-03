@@ -1,42 +1,29 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] magic-enum: 0.9.7 -> 0.9.8
-Date: Sun, 03 May 2026 21:31:45 +0000
-Message-ID: <516243.patch.be851d670f21@nixpkgs.nixlore.dev>
-In-Reply-To: <516243@nixpkgs.nixlore.dev>
-References: <516243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] noriskclient-launcher-unwrapped: 0.6.19 -> 0.6.20
+Date: Sun, 03 May 2026 21:31:51 +0000
+Message-ID: <516211.c4367222053@nixpkgs.nixlore.dev>
+In-Reply-To: <516211@nixpkgs.nixlore.dev>
+References: <516211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516243/commits/be851d670f2192550b46194b34aca86e75cbaf9a
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516211#issuecomment-4367222053
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Neargye/magic_enum/compare/v0.9.7...v0.9.8
+@Hythera wants to merge this PR.
 
-Changelog: https://github.com/Neargye/magic_enum/releases/tag/v0.9.8
----
- pkgs/by-name/ma/magic-enum/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-25.11 branch.
 
-diff --git a/pkgs/by-name/ma/magic-enum/package.nix b/pkgs/by-name/ma/magic-enum/package.nix
-index c4bae5ef975f..357f19da444c 100644
---- a/pkgs/by-name/ma/magic-enum/package.nix
-+++ b/pkgs/by-name/ma/magic-enum/package.nix
-@@ -7,13 +7,14 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "magic-enum";
--  version = "0.9.7";
-+  version = "0.9.8";
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "Neargye";
-     repo = "magic_enum";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-P6fl/dcGOSE1lTJwZlimbvsTPelHwdQdZr18H4Zji20=";
-+    hash = "sha256-P26B9vEdvqmy8RO22EGbpKbuQTgosLJbdCJ5efTYA4U=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
