@@ -1,25 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.run-nvim: init at 2.0.0
-Date: Sun, 03 May 2026 14:42:01 +0000
-Message-ID: <515800.rc3178269266@nixpkgs.nixlore.dev>
-In-Reply-To: <515800.rc3178243014@nixpkgs.nixlore.dev>
-References: <515800@nixpkgs.nixlore.dev> <515800.rc3178243014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] simplelogin: init module and package
+Date: Sun, 03 May 2026 14:43:00 +0000
+Message-ID: <515907.rc3178270428@nixpkgs.nixlore.dev>
+In-Reply-To: <515907.rc3177303415@nixpkgs.nixlore.dev>
+References: <515907@nixpkgs.nixlore.dev> <515907.rc3177303415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515800#discussion_r3178269266
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515907#discussion_r3178270428
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -3899,6 +3899,13 @@ assertNoAdditions {
->      };
->    });
->  
-> +  run-nvim = super.run-nvim.overrideAttrs {
-> +    dependencies = [
-> +      self.telescope-nvim
-> +      self.plenary-nvim
+> diff --git a/pkgs/development/python-modules/aiospamc/default.nix b/pkgs/development/python-modules/aiospamc/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    mock
+> +    trustme
+> +  ];
+> +
+> +  pythonImportsCheck = [ "aiospamc" ];
+> +
+> +  disabledTestPaths = [
+> +    "tests/test_cli.py"
 
-we used to compute dependencies via bash but now it's done at evaltime via `p.plugin.requiredLuaModules` ( pkgs/applications/editors/neovim/plugin-submodule.nix). It should not be that hard to address.
+Add an inline comment
