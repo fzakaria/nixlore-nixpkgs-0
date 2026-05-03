@@ -1,21 +1,50 @@
-From: "DewJunkie" <DewJunkie@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Update citrix workspace version
-Date: Sun, 03 May 2026 12:44:43 +0000
-Message-ID: <516089.c4366198458@nixpkgs.nixlore.dev>
-In-Reply-To: <516089@nixpkgs.nixlore.dev>
-References: <516089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maven: provide access to finalPackage via finalAttrs
+Date: Sun, 03 May 2026 12:55:25 +0000
+Message-ID: <516099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516089#issuecomment-4366198458
-X-GitHub-Login: DewJunkie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516099
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure how to run nixpkgs-review and have it check things that are marked as broken, also I'm not yet confortable enough with nix to mark this package as not broken
+Follow up to #513696.
 
-I made this PR, because I was hoping that this version would enable super passthrough to the guest, which the release notes say it does, but I have not yet observed.
+The first commit adds a `finalPackage` attribute to `finalAttrs` in `buildMavenPackage` which is useful when writing tests.
 
-I do believe there is likely still broken functionality in this release
-https://github.com/NixOS/nixpkgs/pull/516089/changes#diff-bd010f3c43ff2cbd6b30824e2bd77e21ce2f8d11768ef57a594574e8794bcdf2R345
-however, I have not yet found it to be broken, it works for my use case
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516099
+base-commit: ff7579709b688785409de4a951027093fd00dc93
