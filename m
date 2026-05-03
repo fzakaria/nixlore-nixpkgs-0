@@ -1,47 +1,48 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "div72" <div72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filius: 2.9.4 -> 2.10.1
-Date: Sun, 03 May 2026 20:59:18 +0000
-Message-ID: <516231.patch.34e94c30c3a4@nixpkgs.nixlore.dev>
-In-Reply-To: <516231@nixpkgs.nixlore.dev>
-References: <516231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] gridcoin-research: 5.4.9.0 -> 5.5.0.0
+Date: Sun, 03 May 2026 20:59:21 +0000
+Message-ID: <516232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516231/commits/34e94c30c3a447fb90a22b30f8eff049ca50d774
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516232
+X-GitHub-Login: div72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.com/filius1/filius/-/blob/master/Changelog.md
+Backport of #506438, since this update is mandatory for the nodes to stay connected to the Gridcoin network.
 
-diff: 'https://gitlab.com/filius1/filius/-/compare/2.9.4...v2.10.1
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/fi/filius/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/fi/filius/package.nix b/pkgs/by-name/fi/filius/package.nix
-index b3fe6f99b635..4857cf44688f 100644
---- a/pkgs/by-name/fi/filius/package.nix
-+++ b/pkgs/by-name/fi/filius/package.nix
-@@ -10,17 +10,16 @@
- 
- maven.buildMavenPackage rec {
-   pname = "filius";
--  version = "2.9.4";
-+  version = "2.10.1";
- 
-   src = fetchFromGitLab {
-     owner = "filius1";
-     repo = "filius";
--    # they seem to have stopped using the "v" prefix since 2.9.3
--    tag = version;
--    hash = "sha256-nQyDPLDQe5kFH3PhCmLqAt8kVnitPwX5K3xLnyntF5k=";
-+    tag = "v${version}";
-+    hash = "sha256-q6A+S50n09DgwayylAWbUFQ/sqfCVEkIoWCRtZT80M8=";
-   };
- 
--  mvnHash = "sha256-6Qq/7vgA9bWQK+k66qORNwvLKMR1U5yb95DJMWaDq/k=";
-+  mvnHash = "sha256-R14EtImJJEC/DhKm7MKWzq9XEOqDGNPtLIaK3OKbyiQ=";
-   mvnParameters = "-Plinux";
- 
-   # tests want to create an X11 window which isn't often feasible
+GitHub: https://github.com/NixOS/nixpkgs/pull/516232
+base-commit: 126ad33009bbada8f126eaad4ca72d8db192bd90
