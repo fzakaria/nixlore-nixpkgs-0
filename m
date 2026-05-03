@@ -1,27 +1,29 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] statix: use molybdenumsoftware fork
-Date: Sun, 03 May 2026 13:25:01 +0000
-Message-ID: <516044.rc3178174605@nixpkgs.nixlore.dev>
-In-Reply-To: <516044.rc3178069980@nixpkgs.nixlore.dev>
-References: <516044@nixpkgs.nixlore.dev> <516044.rc3178069980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anchor: 1.0.1 -> 1.0.2
+Date: Sun, 03 May 2026 13:26:28 +0000
+Message-ID: <515944.c4366276028@nixpkgs.nixlore.dev>
+In-Reply-To: <515944@nixpkgs.nixlore.dev>
+References: <515944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516044#discussion_r3178174605
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515944#issuecomment-4366276028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/statix/package.nix b/pkgs/by-name/st/statix/package.nix
-> @@ -3,44 +3,35 @@
-> [...]
-> -  doInstallCheck = true;
-> -  nativeInstallCheckInputs = [ versionCheckHook ];
-> -  versionCheckProgramArg = "--version";
-> -
-> -  passthru.updateScript = nix-update-script { };
-> +  passthru.updateScript = unstableGitUpdater {
-> +    branch = "master";
-> +  };
+@0xgsvs wants to merge this PR.
 
-I'm trying out this versioning strategy where every rev on the default branch "should work". I hope that's okay here.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: 0xgsvs is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: 0xgsvs is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
