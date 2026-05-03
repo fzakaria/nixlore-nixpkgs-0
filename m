@@ -1,33 +1,129 @@
 From: "GiggleSquid" <jack.connors@gigglesquid.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gridcoin-research: 5.4.9.0 -> 5.5.0.0
-Date: Sun, 03 May 2026 20:59:22 +0000
-Message-ID: <516232.patch.2b78a311732e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gridcoin-research: migrate to pkgs by-name
+Date: Sun, 03 May 2026 20:59:23 +0000
+Message-ID: <516232.patch.5ca414228195@nixpkgs.nixlore.dev>
 In-Reply-To: <516232@nixpkgs.nixlore.dev>
 References: <516232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516232/commits/2b78a311732e9be01519e8dc2c1e8d9903217548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516232/commits/5ca414228195772dd7244095bfdf0481a2c70a89
 X-GitHub-Login: div72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6d61004e4dced6d1a1a636841f742a5711f6512f)
+(cherry picked from commit f6498328fca8e048bc57116bb670d56f9fc855e5)
 ---
- .../blockchains/gridcoin-research/default.nix | 79 +++++++++++--------
- pkgs/top-level/all-packages.nix               |  4 +-
- 2 files changed, 48 insertions(+), 35 deletions(-)
+ .../blockchains/gridcoin-research/default.nix | 88 ------------------
+ pkgs/by-name/gr/gridcoin-research/package.nix | 91 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 92 insertions(+), 89 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/gridcoin-research/default.nix
+ create mode 100644 pkgs/by-name/gr/gridcoin-research/package.nix
 
 diff --git a/pkgs/applications/blockchains/gridcoin-research/default.nix b/pkgs/applications/blockchains/gridcoin-research/default.nix
-index ba5a14a53845..09fb71603d77 100644
+deleted file mode 100644
+index 09fb71603d77..000000000000
 --- a/pkgs/applications/blockchains/gridcoin-research/default.nix
-+++ b/pkgs/applications/blockchains/gridcoin-research/default.nix
-@@ -1,63 +1,76 @@
- {
++++ /dev/null
+@@ -1,88 +0,0 @@
+-{
+-  stdenv,
+-  lib,
 -  fetchFromGitHub,
-   stdenv,
-   lib,
+-  qt6,
+-
+-  # nativeBuildInputs
+-  cmake,
+-  pkg-config,
+-
+-  # buildInputs
+-  boost,
+-  curl,
+-  libevent,
+-  libzip,
+-  miniupnpc,
 -  openssl,
+-  qrencode,
+-
+-  # options
+-  withGui ? true,
+-  withDbus ? withGui,
+-  withQrencode ? withGui,
+-  withUpnp ? false,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "gridcoin-research";
+-  version = "5.5.0.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "gridcoin-community";
+-    repo = "Gridcoin-Research";
+-    tag = "${finalAttrs.version}";
+-    hash = "sha256-PN0yDVHlty+4CcRfMWe4LG6wHXaTOyLo7lxtrVCSLHA=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ]
+-  ++ lib.optionals withGui [ qt6.wrapQtAppsHook ];
+-
+-  buildInputs = [
+-    boost
+-    curl
+-    libevent
+-    libzip
+-    openssl
+-  ]
+-  ++ lib.optionals withGui [
+-    qt6.qt5compat
+-    qt6.qtbase
+-    qt6.qtcharts
+-    qt6.qttools
+-  ]
+-  ++ lib.optionals withQrencode [
+-    qrencode
+-  ]
+-  ++ lib.optionals withUpnp [
+-    miniupnpc
+-  ];
+-
+-  cmakeFlags = [
+-    (lib.cmakeBool "ENABLE_PIE" true)
+-    (lib.cmakeBool "ENABLE_GUI" withGui)
+-    (lib.cmakeBool "USE_QT6" withGui)
+-    (lib.cmakeBool "USE_DBUS" withDbus)
+-    (lib.cmakeBool "ENABLE_QRENCODE" withQrencode)
+-    (lib.cmakeBool "ENABLE_UPNP" withUpnp)
+-    (lib.cmakeBool "DEFAULT_UPNP" withUpnp)
+-  ];
+-
+-  meta = {
+-    description = "POS-based cryptocurrency that rewards users for participating on the BOINC network";
+-    longDescription = ''
+-      A POS-based cryptocurrency that rewards users for participating on the BOINC network,
+-      using peer-to-peer technology to operate with no central authority - managing transactions,
+-      issuing money and contributing to scientific research are carried out collectively by the network
+-    '';
+-    homepage = "https://gridcoin.us/";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ gigglesquid ];
+-    platforms = lib.platforms.linux;
+-    changelog = "https://github.com/gridcoin-community/Gridcoin-Research/releases/tag/${finalAttrs.src.tag}";
+-    mainProgram = if withGui then "gridcoinresearch" else "gridcoinresearchd";
+-  };
+-})
+diff --git a/pkgs/by-name/gr/gridcoin-research/package.nix b/pkgs/by-name/gr/gridcoin-research/package.nix
+new file mode 100644
+index 000000000000..a8df0e918ff6
+--- /dev/null
++++ b/pkgs/by-name/gr/gridcoin-research/package.nix
+@@ -0,0 +1,91 @@
++{
++  stdenv,
++  lib,
 +  fetchFromGitHub,
 +  qt6,
 +
@@ -36,19 +132,11 @@ index ba5a14a53845..09fb71603d77 100644
 +  pkg-config,
 +
 +  # buildInputs
-   boost,
-   curl,
-   libevent,
-   libzip,
--  qrencode,
--  qtbase,
--  qttools,
--  wrapQtAppsHook,
--  autoreconfHook,
--  pkg-config,
--  libtool,
-   miniupnpc,
--  hexdump,
++  boost,
++  curl,
++  libevent,
++  libzip,
++  miniupnpc,
 +  openssl,
 +  qrencode,
 +
@@ -57,44 +145,34 @@ index ba5a14a53845..09fb71603d77 100644
 +  withDbus ? withGui,
 +  withQrencode ? withGui,
 +  withUpnp ? false,
- }:
- 
--stdenv.mkDerivation rec {
++}:
++
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "gridcoin-research";
--  version = "5.4.9.0";
++  pname = if withGui then "gridcoin-research" else "gridcoin-researchd";
 +  version = "5.5.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "gridcoin-community";
-     repo = "Gridcoin-Research";
--    rev = "${version}";
--    hash = "sha256-nupZB4nNbitpf5EBCNy0e+ovjayAszup/r7qxbxA5jI=";
++
++  src = fetchFromGitHub {
++    owner = "gridcoin-community";
++    repo = "Gridcoin-Research";
 +    tag = "${finalAttrs.version}";
 +    hash = "sha256-PN0yDVHlty+4CcRfMWe4LG6wHXaTOyLo7lxtrVCSLHA=";
-   };
- 
-   nativeBuildInputs = [
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
 +    cmake
-     pkg-config
--    wrapQtAppsHook
--    autoreconfHook
--    libtool
--    hexdump
--  ];
++    pkg-config
 +  ]
 +  ++ lib.optionals withGui [ qt6.wrapQtAppsHook ];
- 
-   buildInputs = [
--    qttools
--    qtbase
--    qrencode
++
++  buildInputs = [
 +    boost
 +    curl
-     libevent
-     libzip
-     openssl
--    boost
++    libevent
++    libzip
++    openssl
 +  ]
 +  ++ lib.optionals withGui [
 +    qt6.qt5compat
@@ -106,15 +184,9 @@ index ba5a14a53845..09fb71603d77 100644
 +    qrencode
 +  ]
 +  ++ lib.optionals withUpnp [
-     miniupnpc
--    curl
-   ];
- 
--  configureFlags = [
--    "--with-gui=qt5"
--    "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
--    "--with-qrencode"
--    "--with-boost-libdir=${boost.out}/lib"
++    miniupnpc
++  ];
++
 +  cmakeFlags = [
 +    (lib.cmakeBool "ENABLE_PIE" true)
 +    (lib.cmakeBool "ENABLE_GUI" withGui)
@@ -123,34 +195,33 @@ index ba5a14a53845..09fb71603d77 100644
 +    (lib.cmakeBool "ENABLE_QRENCODE" withQrencode)
 +    (lib.cmakeBool "ENABLE_UPNP" withUpnp)
 +    (lib.cmakeBool "DEFAULT_UPNP" withUpnp)
-   ];
- 
--  enableParallelBuilding = true;
--
-   meta = {
-     description = "POS-based cryptocurrency that rewards users for participating on the BOINC network";
-     longDescription = ''
-@@ -69,5 +82,7 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ gigglesquid ];
-     platforms = lib.platforms.linux;
++  ];
++
++  meta = {
++    description = "POS-based cryptocurrency that rewards users for participating on the BOINC network";
++    longDescription = ''
++      A POS-based cryptocurrency that rewards users for participating on the BOINC network,
++      using peer-to-peer technology to operate with no central authority - managing transactions,
++      issuing money and contributing to scientific research are carried out collectively by the network
++    '';
++    homepage = "https://gridcoin.us/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ gigglesquid ];
++    platforms = lib.platforms.linux;
 +    changelog = "https://github.com/gridcoin-community/Gridcoin-Research/releases/tag/${finalAttrs.src.tag}";
 +    mainProgram = if withGui then "gridcoinresearch" else "gridcoinresearchd";
-   };
--}
++  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2b7672760d4a..4b4ef586fbe6 100644
+index 4b4ef586fbe6..da216b62af90 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12825,9 +12825,7 @@ with pkgs;
+@@ -12825,7 +12825,7 @@ with pkgs;
      inherit (darwin) autoSignDarwinBinariesHook;
    };
  
--  gridcoin-research = libsForQt5.callPackage ../applications/blockchains/gridcoin-research {
--    boost = boost179;
--  };
-+  gridcoin-research = callPackage ../applications/blockchains/gridcoin-research { };
+-  gridcoin-research = callPackage ../applications/blockchains/gridcoin-research { };
++  gridcoin-researchd = gridcoin-research.override { withGui = false; };
  
    groestlcoin = libsForQt5.callPackage ../applications/blockchains/groestlcoin {
      withGui = true;
