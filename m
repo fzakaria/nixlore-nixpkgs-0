@@ -1,66 +1,86 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "Xiangyan Sun" <wishstudio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] speech-tools: fix build with gcc15; fix unrunnable scripts
-Date: Sun, 03 May 2026 18:43:27 +0000
-Message-ID: <516188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] speech-tools: fix build with gcc15
+Date: Sun, 03 May 2026 18:43:28 +0000
+Message-ID: <516188.patch.c0bbffa07160@nixpkgs.nixlore.dev>
+In-Reply-To: <516188@nixpkgs.nixlore.dev>
+References: <516188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516188/commits/c0bbffa0716092fbc94abd8d8316225d66fbc3f6
 X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #475479 
-- https://hydra.nixos.org/build/326906945
-- Fixes #484513
-
-```
-editline.c:227:18: error: conflicting types for 'getenv'; have 'char *(void)'
-  227 | extern char     *getenv();
-      |                  ^~~~~~
-In file included from editline.h:69,
-                 from editline.c:55:
-/nix/store/fbbw928argckfii0j322346ihmllg7a7-glibc-2.42-61-dev/include/stdlib.h:773:14: note: previous declaration of 'getenv' with type 'char *(const char *)'
-  773 | extern char *getenv (const char *__name) __THROW __nonnull ((1)) __wur;
-      |              ^~~~~~
-...
-```
-
-Aside from the compilation issue, many installed scripts are having shebang/path issues which prevent them to be used at all. This problem is also present in release-25.11.
-
-With this patch most should work out of the box.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516188
-base-commit: 4306abb370f9adc3b7af5fc5876708f4fe2a96b1
+ pkgs/by-name/sp/speech-tools/fix-c23.patch | 46 ++++++++++++++++++++++
+ pkgs/by-name/sp/speech-tools/package.nix   |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/sp/speech-tools/fix-c23.patch
+
+diff --git a/pkgs/by-name/sp/speech-tools/fix-c23.patch b/pkgs/by-name/sp/speech-tools/fix-c23.patch
+new file mode 100644
+index 000000000000..c3cb82512c90
+--- /dev/null
++++ b/pkgs/by-name/sp/speech-tools/fix-c23.patch
+@@ -0,0 +1,46 @@
++diff --git a/siod/editline.c b/siod/editline.c
++index 6a1b847..964fe5e 100644
++--- a/siod/editline.c
+++++ b/siod/editline.c
++@@ -176,7 +176,7 @@ STATIC STATUS h_next();
++ STATIC STATUS h_prev();
++ STATIC STATUS h_first();
++ STATIC STATUS h_last();
++-STATIC int substrcmp(char *text, char *pat, int len);
+++STATIC int substrcmp(const char *text, const char *pat, size_t len);
++ STATIC ECHAR *search_hist(ECHAR *search, ECHAR *(*move)());
++ STATIC STATUS h_search();
++ STATIC STATUS fd_char();
++@@ -224,10 +224,10 @@ int		rl_meta_chars = 0;
++ */
++ STATIC ECHAR	*editinput();
++ #if	defined(USE_TERMCAP)
++-extern char	*getenv();
++-extern char	*tgetstr();
++-extern int	tgetent();
++-extern int	tgetnum();
+++extern char	*getenv(const char *);
+++extern char	*tgetstr(char *, char **);
+++extern int	tgetent(char *, const char *);
+++extern int	tgetnum(char *);
++ #endif	/* defined(USE_TERMCAP) */
++
++ /*
++@@ -806,7 +806,7 @@ STATIC STATUS h_last()
++ /*
++ **  Return zero if pat appears as a substring in text.
++ */
++-STATIC int substrcmp(char *text, char *pat, int len)
+++STATIC int substrcmp(const char *text, const char *pat, size_t len)
++ {
++     ECHAR	c;
++
++@@ -823,7 +823,7 @@ STATIC ECHAR *search_hist(ECHAR *search, ECHAR *(*move)())
++     static ECHAR	*old_search;
++     int		len;
++     int		pos;
++-    int		(*match)();
+++    int		(*match)(const char *, const char *, size_t);
++     char	*pat;
++
++     /* Save or get remembered search pattern. */
+\ No newline at end of file
+diff --git a/pkgs/by-name/sp/speech-tools/package.nix b/pkgs/by-name/sp/speech-tools/package.nix
+index 0ca6112566f7..44cad0adedae 100644
+--- a/pkgs/by-name/sp/speech-tools/package.nix
++++ b/pkgs/by-name/sp/speech-tools/package.nix
+@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/festvox/speech_tools/commit/06141f69d21bf507a9becb5405265dc362edb0df.patch";
+       hash = "sha256-tRestCBuRhak+2ccsB6mvDxGm/TIYX4eZ3oppCOEP9s=";
+     })
++    # Fix C23 compatibility: https://github.com/festvox/speech_tools/pull/58
++    ./fix-c23.patch
+   ];
+ 
+   buildInputs = [
