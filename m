@@ -1,45 +1,33 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osmo: fix build with gcc15
+Subject: [PATCH 10/22] python3Packages.google-cloud-datastore: update homepage and changelog
 Date: Sun, 03 May 2026 19:00:13 +0000
-Message-ID: <516189.c4366922358@nixpkgs.nixlore.dev>
-In-Reply-To: <516189@nixpkgs.nixlore.dev>
-References: <516189@nixpkgs.nixlore.dev>
+Message-ID: <516195.patch.1bc8e0b3aee5@nixpkgs.nixlore.dev>
+In-Reply-To: <516195@nixpkgs.nixlore.dev>
+References: <516195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516189#issuecomment-4366922358
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516195/commits/1bc8e0b3aee57fa41b5bb2f2b0226f8263662925
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 516189`
-Commit: [`b50d82042a594b20e1f2c385ac48e7c1636bb27e`](https://github.com/NixOS/nixpkgs/commit/b50d82042a594b20e1f2c385ac48e7c1636bb27e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b50d82042a594b20e1f2c385ac48e7c1636bb27e..pull/516189/head))
-Merge: [`727f0bf9fa8dba92384268c53379006679c33270`](https://github.com/NixOS/nixpkgs/commit/727f0bf9fa8dba92384268c53379006679c33270)
-
-Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25287732359
-
 ---
-### `x86_64-linux`
+ .../python-modules/google-cloud-datastore/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- osmo
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- osmo
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+diff --git a/pkgs/development/python-modules/google-cloud-datastore/default.nix b/pkgs/development/python-modules/google-cloud-datastore/default.nix
+index 8d819a0764c2..296dfc38c9e5 100644
+--- a/pkgs/development/python-modules/google-cloud-datastore/default.nix
++++ b/pkgs/development/python-modules/google-cloud-datastore/default.nix
+@@ -71,8 +71,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   meta = {
+     description = "Google Cloud Datastore API client library";
+-    homepage = "https://github.com/googleapis/python-datastore";
+-    changelog = "https://github.com/googleapis/python-datastore/blob/v${finalAttrs.version}/CHANGELOG.md";
++    homepage = "https://cloud.google.com/datastore";
++    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-datastore-v${finalAttrs.version}/packages/google-cloud-datastore/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+   };
