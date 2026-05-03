@@ -1,38 +1,43 @@
 From: "chillcicada" <2210227279@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fut: 3.2.13 -> 3.3.1
-Date: Sun, 03 May 2026 06:00:46 +0000
-Message-ID: <516042.patch.0a80bcaa5836@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] fut: do install check; update platforms and updateScript
+Date: Sun, 03 May 2026 06:00:47 +0000
+Message-ID: <516042.patch.89149ddbbe1b@nixpkgs.nixlore.dev>
 In-Reply-To: <516042@nixpkgs.nixlore.dev>
 References: <516042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516042/commits/0a80bcaa5836a86fbf0a546bd422b744f8fb0a25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516042/commits/89149ddbbe1bf1d53945e05b0263c1ef86f6ba6e
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fu/fut/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fu/fut/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/fu/fut/package.nix b/pkgs/by-name/fu/fut/package.nix
-index 9ece645edce5..5f1e5b85fecc 100644
+index 5f1e5b85fecc..31e123e9ff3f 100644
 --- a/pkgs/by-name/fu/fut/package.nix
 +++ b/pkgs/by-name/fu/fut/package.nix
-@@ -8,13 +8,13 @@
+@@ -36,9 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fut";
--  version = "3.2.13";
-+  version = "3.3.1";
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
+-  doInstallCheck = false;
++  doInstallCheck = true;
  
-   src = fetchFromGitHub {
-     owner = "fusionlanguage";
-     repo = "fut";
-     tag = "fut-${finalAttrs.version}";
--    hash = "sha256-raYlY3HDL5+lv68IRVUXrpypmXfDkgWzHv/qZVECFhs=";
-+    hash = "sha256-IsGe8dGfE8npOZs3A/Y9gIRxkve93V7Aq/YuDBjVNb8=";
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
+ 
+   meta = {
+     description = "Fusion programming language";
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://fusion-lang.org";
+     changelog = "https://github.com/fusionlanguage/fut/releases/tag/fut-${finalAttrs.version}";
+     license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [ chillcicada ];
+     mainProgram = "fut";
    };
- 
-   buildPhase = ''
