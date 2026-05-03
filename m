@@ -1,13 +1,13 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "DewJunkie" <DewJunkie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] h2: use finalAttrs instead of rec
-Date: Sun, 03 May 2026 12:38:12 +0000
-Message-ID: <516075.c4366186791@nixpkgs.nixlore.dev>
-In-Reply-To: <516075@nixpkgs.nixlore.dev>
-References: <516075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Update citrix workspace version
+Date: Sun, 03 May 2026 12:38:51 +0000
+Message-ID: <516089.c4366187856@nixpkgs.nixlore.dev>
+In-Reply-To: <516089@nixpkgs.nixlore.dev>
+References: <516089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516075#issuecomment-4366186791
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516089#issuecomment-4366187856
+X-GitHub-Login: DewJunkie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,5 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 516075`
-Commit: `66807b7d5dfca92babd5a9799cb83bf5f789bdbd`
+Command: `nixpkgs-review pr 516089`
+Commit: `30000f206f5d77a97a32c2420e3b6e925abad96f`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- citrix_workspace
+- citrix_workspace_26_01_0
