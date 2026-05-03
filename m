@@ -1,110 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.jupyterhub: 5.4.4 -> 5.4.5
-Date: Sun, 03 May 2026 18:40:03 +0000
-Message-ID: <516186.patch.e51d56068267@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.batchspawner: cleanup, fix on darwin
+Date: Sun, 03 May 2026 18:40:04 +0000
+Message-ID: <516186.patch.b8b52d6c7390@nixpkgs.nixlore.dev>
 In-Reply-To: <516186@nixpkgs.nixlore.dev>
 References: <516186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516186/commits/e51d560682670eda28f1a1b72dc53ed29bfb6fec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516186/commits/b8b52d6c73904738672dbf43b3cec08e4e1ea270
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jupyterhub/default.nix     | 40 +++++++++----------
- 1 file changed, 20 insertions(+), 20 deletions(-)
+ .../python-modules/batchspawner/default.nix           | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyterhub/default.nix b/pkgs/development/python-modules/jupyterhub/default.nix
-index 6f6456e96af6..b7b9109a7278 100644
---- a/pkgs/development/python-modules/jupyterhub/default.nix
-+++ b/pkgs/development/python-modules/jupyterhub/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   fetchNpmDeps,
-@@ -44,22 +45,25 @@
-   requests-mock,
-   versionCheckHook,
-   virtualenv,
-+  # darwin-only
-+  writableTmpDirAsHomeHook,
+diff --git a/pkgs/development/python-modules/batchspawner/default.nix b/pkgs/development/python-modules/batchspawner/default.nix
+index a2b8d7cae909..d580f493c553 100644
+--- a/pkgs/development/python-modules/batchspawner/default.nix
++++ b/pkgs/development/python-modules/batchspawner/default.nix
+@@ -16,15 +16,16 @@
+   pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "jupyterhub";
--  version = "5.4.4";
-+  version = "5.4.5";
+   pname = "batchspawner";
+   version = "1.3.0";
    pyproject = true;
 +  __structuredAttrs = true;
  
    src = fetchFromGitHub {
      owner = "jupyterhub";
-     repo = "jupyterhub";
--    tag = version;
--    hash = "sha256-c7xbZvq43YT8EE3rnuJDotIsD/pEgnQvJX8U46q6yq0=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-MdwH9IAV12GqmWc0tfCUi2NA5sT0BFlwCr20JVRzduU=";
+     repo = "batchspawner";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Z7kB8b7s11wokTachLI/N+bdUV+FfCRTemL1KYQpzio=";
    };
  
-   npmDeps = fetchNpmDeps {
--    inherit src;
-+    inherit (finalAttrs) src;
-     hash = "sha256-64FRdLHBpnywpCLjsMoXmWp/tK00+QwNIR9yAoQFIbg=";
-   };
+@@ -54,12 +55,14 @@ buildPythonPackage rec {
  
-@@ -114,22 +118,16 @@ buildPythonPackage rec {
-     mock
-     nbclassic
-     playwright
--    # require pytest-asyncio<0.23
--    # https://github.com/jupyterhub/jupyterhub/pull/4663
--    (pytest-asyncio.overrideAttrs (
--      final: prev: {
--        version = "0.21.2";
--        src = fetchFromGitHub {
--          inherit (prev.src) owner repo;
--          tag = "v${final.version}";
--          hash = "sha256-AVVvdo/CDF9IU6l779sLc7wKz5h3kzMttdDNTPLYxtQ=";
--        };
--      }
--    ))
-+    pytest-asyncio
-     pytestCheckHook
-     requests-mock
-     versionCheckHook
-     virtualenv
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # PermissionError: [Errno 13] Permission denied:
-+    # '/private/tmp/temp_user_1/Library/Jupyter/runtime/jpserver-45402-open.html'
-+    writableTmpDirAsHomeHook
-   ];
- 
-   disabledTests = [
-@@ -165,15 +163,17 @@ buildPythonPackage rec {
-     "jupyterhub/tests/test_user.py"
-   ];
+   pythonImportsCheck = [ "batchspawner" ];
  
 +  __darwinAllowLocalNetworking = true;
 +
    meta = {
-     description = "Serves multiple Jupyter notebook instances";
-     homepage = "https://github.com/jupyterhub/jupyterhub";
--    changelog = "https://github.com/jupyterhub/jupyterhub/blob/${version}/docs/source/reference/changelog.md";
-+    changelog = "https://github.com/jupyterhub/jupyterhub/blob/${finalAttrs.src.tag}/docs/source/reference/changelog.md";
+     description = "Spawner for Jupyterhub to spawn notebooks using batch resource managers";
+     mainProgram = "batchspawner-singleuser";
+     homepage = "https://github.com/jupyterhub/batchspawner";
+-    changelog = "https://github.com/jupyterhub/batchspawner/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/jupyterhub/batchspawner/blob/${finalAttrs.src.tag}/CHANGELOG.md";
      license = lib.licenses.bsd3;
-     teams = [ lib.teams.jupyter ];
-     badPlatforms = [
-       # E   OSError: dlopen(/nix/store/43zml0mlr17r5jsagxr00xxx91hz9lky-openpam-20170430/lib/libpam.so, 6): image not found
--      lib.systems.inspect.patterns.isDarwin
-+      # lib.systems.inspect.patterns.isDarwin
-     ];
+     maintainers = [ ];
    };
 -}
 +})
