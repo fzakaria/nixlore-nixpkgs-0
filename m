@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] stdenv/check-meta: various performance cleanups
-Date: Sun, 03 May 2026 12:05:07 +0000
-Message-ID: <514492.rc3178082315@nixpkgs.nixlore.dev>
-In-Reply-To: <514492.patch.4da12f050a21@nixpkgs.nixlore.dev>
-References: <514492@nixpkgs.nixlore.dev> <514492.patch.4da12f050a21@nixpkgs.nixlore.dev>
+Date: Sun, 03 May 2026 12:16:16 +0000
+Message-ID: <514492.rc3178095053@nixpkgs.nixlore.dev>
+In-Reply-To: <514492.rc3178082315@nixpkgs.nixlore.dev>
+References: <514492@nixpkgs.nixlore.dev> <514492.rc3178082315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514492#discussion_r3178082315
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514492#discussion_r3178095053
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,33 @@ Content-Transfer-Encoding: 8bit
 > -        lib.licenses.containsLicenses list attrs.meta.license
 > +        containsListLicenses attrs.meta.license
 
-Why does this help?
+Pretty much just saves some function calls. `hasListedLicense` is called early with `allowlist` and `blocklist`, so caching the call means we're able to skip passing some params to `evaluateProperty` every single time within `containsLicenses`. Stats diff for this commit on `pkgs.hello`:
+```json
+{
+  "attrset": {
+    "lookups": "-0.3%",
+    "merges": null,
+    "mergeCopies": null
+  },
+  "list": {
+    "concats": null
+  },
+  "parser": {
+    "expressions": null
+  },
+  "memory": {
+    "envs": "-0.3%",
+    "list": null,
+    "sets": null,
+    "symbols": "+0.01%",
+    "values": false,
+    "total": "-0.02%"
+  },
+  "speed": {
+    "primops": null,
+    "functionCalls": "-0.43%",
+    "thunksMade": "-0.07%",
+    "thunksAvoided": "-0.2%"
+  }
+}
+```
