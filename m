@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roswell: 24.10.115 -> 26.02.116
-Date: Sun, 03 May 2026 03:17:24 +0000
-Message-ID: <512574.merged.1777778244@nixpkgs.nixlore.dev>
-In-Reply-To: <512574@nixpkgs.nixlore.dev>
-References: <512574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimalloc: 3.3.0 -> 3.3.2
+Date: Sun, 03 May 2026 03:46:53 +0000
+Message-ID: <512992.merged.1777780013@nixpkgs.nixlore.dev>
+In-Reply-To: <512992@nixpkgs.nixlore.dev>
+References: <512992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512574
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512992
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 143aa79ee8425f03c2c24cf0cc6c3c23eb18d529.
+Merged into staging as 33f401043dbba88368432c7b3e57cfc8821bd542.
