@@ -1,19 +1,34 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "OldUser101" <OldUser101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kanidmWithSecretProvisioning_1_9: Missing parameter '--from-environment'
-Date: Sun, 03 May 2026 11:57:58 +0000
-Message-ID: <515696.c4366113018@nixpkgs.nixlore.dev>
-In-Reply-To: <515696@nixpkgs.nixlore.dev>
-References: <515696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nethack: 3.6.7 -> 5.0.0
+Date: Sun, 03 May 2026 11:58:17 +0000
+Message-ID: <516017.rc3178073667@nixpkgs.nixlore.dev>
+In-Reply-To: <516017.patch.e074cce0cc53@nixpkgs.nixlore.dev>
+References: <516017@nixpkgs.nixlore.dev> <516017.patch.e074cce0cc53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515696#issuecomment-4366113018
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516017#discussion_r3178073667
+X-GitHub-Login: OldUser101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah got it now. The option does exist, but it is only available under the new scripting subcommand for machine readable output. Beginning with 1.9 the correct invocation is `kanidmd scripting recover-account ...` and not `kanidmd recover-account`. But when I made that update I did add that to the module:
+> diff --git a/pkgs/by-name/ne/nethack/package.nix b/pkgs/by-name/ne/nethack/package.nix
+> @@ -87,73 +72,70 @@ stdenvUsed.mkDerivation (finalAttrs: {
+> [...]
+> -      -i sys/unix/hints/macosx10.14
+> +      -e 's,^endif   # QTDIR,endif   # QTDIR \
+> +            QTDIR=${qt5.qtbase.dev},' \
+> +      -e 's,PKG_CONFIG_PATH=$(QTDIR)/lib/pkgconfig,,' \
+> +      -e 's,NHCFLAGS+=-DCOMPRESS[^ ]*,NHCFLAGS+=-DCOMPRESS=\\"${gzip}/bin/gzip\\" \\\
+> +        -DCOMPRESS_EXTENSION=\\".gz\\",' \
+> +      -i sys/unix/hints/macOS.500
+>      sed -e '/define CHDIR/d' -i include/config.h
 
-https://github.com/NixOS/nixpkgs/blob/15f4ee454b1dce334612fa6843b3e05cf546efab/nixos/modules/services/security/kanidm.nix#L154-L165
+Font issue under X11 seems to stem from https://github.com/NetHack/NetHack/pull/923, removing `ENHANCED_SYMBOLS` fixes this.
 
-Are you by any chance using an outdated module?
+```suggestion
+    sed \
+      -e '/define CHDIR/d' \
+      -e '/define ENHANCED_SYMBOLS/d' \
+      -i include/config.h
+```
