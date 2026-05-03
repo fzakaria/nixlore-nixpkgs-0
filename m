@@ -1,17 +1,25 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-binstall: 1.18.1 -> 1.19.0
-Date: Sun, 03 May 2026 14:30:44 +0000
-Message-ID: <516040.r4216417290@nixpkgs.nixlore.dev>
-In-Reply-To: <516040@nixpkgs.nixlore.dev>
-References: <516040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.run-nvim: init at 2.0.0
+Date: Sun, 03 May 2026 14:30:51 +0000
+Message-ID: <515800.rc3178255799@nixpkgs.nixlore.dev>
+In-Reply-To: <515800.rc3178243014@nixpkgs.nixlore.dev>
+References: <515800@nixpkgs.nixlore.dev> <515800.rc3178243014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516040#pullrequestreview-4216417290
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515800#discussion_r3178255799
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -3899,6 +3899,13 @@ assertNoAdditions {
+>      };
+>    });
+>  
+> +  run-nvim = super.run-nvim.overrideAttrs {
+> +    dependencies = [
+> +      self.telescope-nvim
+> +      self.plenary-nvim
 
-Does not seem to work, filed cargo-bins/cargo-binstall#2559
+@teto / @NixOS/neovim is this a known issue?
