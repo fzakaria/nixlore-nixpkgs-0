@@ -1,29 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traccar: 6.12.2 -> 6.13.0
-Date: Sun, 03 May 2026 18:48:54 +0000
-Message-ID: <516024.c4366900808@nixpkgs.nixlore.dev>
-In-Reply-To: <516024@nixpkgs.nixlore.dev>
-References: <516024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosbox-x: 2026.03.29 -> 2026.05.02-osfree
+Date: Sun, 03 May 2026 18:50:49 +0000
+Message-ID: <515929.rc3178594838@nixpkgs.nixlore.dev>
+In-Reply-To: <515929.patch.607d9a99b355@nixpkgs.nixlore.dev>
+References: <515929@nixpkgs.nixlore.dev> <515929.patch.607d9a99b355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516024#issuecomment-4366900808
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515929#discussion_r3178594838
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@frederictobiasc wants to merge this PR.
+> diff --git a/pkgs/by-name/do/dosbox-x/package.nix b/pkgs/by-name/do/dosbox-x/package.nix
+> @@ -27,13 +27,13 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "dosbox-x";
+> -  version = "2026.03.29";
+> +  version = "2026.05.02-osfree";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: frederictobiasc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: frederictobiasc is a maintainer of all touched packages on the master branch.
+I'm not sure whether this is what we want; here's [the portion of the `CHANGELOG` describing the difference between the two branches](https://github.com/joncampbell123/dosbox-x/blob/dosbox-x-v2026.05.02/CHANGELOG#L84-L90) as of version 2026.03.29:
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+> Code development now occurs across two primary branches: master for fully functional emulation, and main-osfree for versions of DOSBox-X where built-in MS-DOS OS emulation is disabled. The osfree branch can only boot a guest OS. main-osfree is for use in jurisdictions that enforce or wish to enforce OS level age verification, and therefore, may consider the MS-DOS emulation an OS that is subject to those laws. (joncampbell123).
