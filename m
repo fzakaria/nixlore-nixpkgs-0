@@ -1,17 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud32: 32.0.8 -> 32.0.9, nextcloud33: 33.0.2 -> 33.0.3
-Date: Sun, 03 May 2026 10:56:35 +0000
-Message-ID: <515733.r4216206428@nixpkgs.nixlore.dev>
-In-Reply-To: <515733@nixpkgs.nixlore.dev>
-References: <515733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rustical: init
+Date: Sun, 03 May 2026 10:57:21 +0000
+Message-ID: <516007.rc3178001690@nixpkgs.nixlore.dev>
+In-Reply-To: <516007.rc3177861392@nixpkgs.nixlore.dev>
+References: <516007@nixpkgs.nixlore.dev> <516007.rc3177861392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515733#pullrequestreview-4216206428
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516007#discussion_r3178001690
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/rustical.nix b/nixos/modules/services/web-apps/rustical.nix
+> @@ -0,0 +1,177 @@
+> [...]
+> +      description = "RustiCal CalDav/CardDav server";
+> +      documentation = [ "https://lennart-k.github.io/rustical/" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      restartTriggers = [ configFile ];
+> +
+> +      serviceConfig = {
+> +        DynamicUser = true;
+> +        ExecStart = lib.getExe cfg.package;
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Why?
