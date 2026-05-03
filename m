@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Lyndeno" <Lyndeno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-x: 2026.03.29 -> 2026.05.02-osfree
-Date: Sun, 03 May 2026 23:08:14 +0000
-Message-ID: <515929.closed.1777849694@nixpkgs.nixlore.dev>
-In-Reply-To: <515929@nixpkgs.nixlore.dev>
-References: <515929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lubelogger: 1.6.1 -> 1.6.4
+Date: Sun, 03 May 2026 23:10:35 +0000
+Message-ID: <516049.rc3178914693@nixpkgs.nixlore.dev>
+In-Reply-To: <516049.rc3178892794@nixpkgs.nixlore.dev>
+References: <516049@nixpkgs.nixlore.dev> <516049.rc3178892794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515929
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516049#discussion_r3178914693
+X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/lu/lubelogger/package.nix b/pkgs/by-name/lu/lubelogger/package.nix
+
+I'll remove this.
+
+If I remember correctly, it was marked as unfree until this change. The description just wasn't updated to reflect it.
