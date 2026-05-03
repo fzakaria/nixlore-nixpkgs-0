@@ -1,31 +1,34 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/22] python3Packages.hdbscan: fix changelog
-Date: Sun, 03 May 2026 19:00:17 +0000
-Message-ID: <516195.patch.8ce4c122d499@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/22] python3Packages.lazr-restfulclient: update homepage, remove changelog
+Date: Sun, 03 May 2026 19:00:18 +0000
+Message-ID: <516195.patch.13ef7cb44add@nixpkgs.nixlore.dev>
 In-Reply-To: <516195@nixpkgs.nixlore.dev>
 References: <516195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516195/commits/8ce4c122d4993196f748b079fa08654ed53cae2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516195/commits/13ef7cb44addff454e3ce80fd48cce6c7222dafb
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Pypi page is more verbose and also contains the changelog itself. The
+original git/bazaar repo is (at the moment of committing) unviewable.
 ---
- pkgs/development/python-modules/hdbscan/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/lazr-restfulclient/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
-index 70c165ddfd95..88fe1179b2ca 100644
---- a/pkgs/development/python-modules/hdbscan/default.nix
-+++ b/pkgs/development/python-modules/hdbscan/default.nix
-@@ -68,7 +68,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/lazr-restfulclient/default.nix b/pkgs/development/python-modules/lazr-restfulclient/default.nix
+index cd0b2508a4b5..e289ef57e847 100644
+--- a/pkgs/development/python-modules/lazr-restfulclient/default.nix
++++ b/pkgs/development/python-modules/lazr-restfulclient/default.nix
+@@ -51,8 +51,7 @@ buildPythonPackage rec {
+ 
    meta = {
-     description = "Hierarchical Density-Based Spatial Clustering of Applications with Noise, a clustering algorithm with a scikit-learn compatible API";
-     homepage = "https://github.com/scikit-learn-contrib/hdbscan";
--    changelog = "https://github.com/scikit-learn-contrib/hdbscan/releases/tag/release-${src.tag}";
-+    changelog = "https://github.com/scikit-learn-contrib/hdbscan/releases/tag/release-${version}";
-     license = lib.licenses.bsd3;
+     description = "Programmable client library that takes advantage of the commonalities among";
+-    homepage = "https://launchpad.net/lazr.restfulclient";
+-    changelog = "https://git.launchpad.net/lazr.restfulclient/tree/NEWS.rst?h=${version}";
++    homepage = "https://pypi.org/project/lazr.restfulclient";
+     license = lib.licenses.lgpl3Plus;
      maintainers = [ ];
    };
