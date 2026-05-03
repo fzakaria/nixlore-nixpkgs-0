@@ -1,51 +1,51 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-bird-exporter: 1.4.3 -> 1.4.5
-Date: Sun, 03 May 2026 11:47:43 +0000
-Message-ID: <516082.c4366095283@nixpkgs.nixlore.dev>
-In-Reply-To: <516082@nixpkgs.nixlore.dev>
-References: <516082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nexusd: init at 3.3.0
+Date: Sun, 03 May 2026 11:51:11 +0000
+Message-ID: <516083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516082#issuecomment-4366095283
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516083
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Add [nexusd](https://github.com/gammazero/nexus), a WAMP v2 router written in Go.
+Note that while the upstream repo also offers a (client) library, this package is scoped to just the router daemon.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+disclaimer i used a coding agent in the creation of this patch.
 
-Command: `nixpkgs-review pr 516082`
-Commit: [`c3a2ec2d913a623a8c1e4da57bce2a2645a1c441`](https://github.com/NixOS/nixpkgs/commit/c3a2ec2d913a623a8c1e4da57bce2a2645a1c441) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3a2ec2d913a623a8c1e4da57bce2a2645a1c441..pull/516082/head))
-Merge: [`c3cc5c8a6b24d54a28ff1b0505e4714b99c14451`](https://github.com/NixOS/nixpkgs/commit/c3cc5c8a6b24d54a28ff1b0505e4714b99c14451)
+## Things done
 
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/25278151524
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prometheus-bird-exporter
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prometheus-bird-exporter
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- prometheus-bird-exporter
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- prometheus-bird-exporter
+GitHub: https://github.com/NixOS/nixpkgs/pull/516083
+base-commit: 0eec7df66269d595db0b0bf5b379f6952833be62
