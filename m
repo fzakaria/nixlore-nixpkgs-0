@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c2patool: 0.26.50 -> 0.26.55
-Date: Sun, 03 May 2026 10:49:02 +0000
-Message-ID: <516078.patch.b53019057afd@nixpkgs.nixlore.dev>
-In-Reply-To: <516078@nixpkgs.nixlore.dev>
-References: <516078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] process-viewer: 0.5.8 -> 0.5.11, adopt, `__structuredAttrs`
+Date: Sun, 03 May 2026 10:52:55 +0000
+Message-ID: <516076.c4365991373@nixpkgs.nixlore.dev>
+In-Reply-To: <516076@nixpkgs.nixlore.dev>
+References: <516076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516078/commits/b53019057afd1e8c474d7ac1e84ce40a2addd6d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516076#issuecomment-4365991373
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/c2/c2patool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/c2/c2patool/package.nix b/pkgs/by-name/c2/c2patool/package.nix
-index 9c9ac59711a5..185dc7932140 100644
---- a/pkgs/by-name/c2/c2patool/package.nix
-+++ b/pkgs/by-name/c2/c2patool/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "c2patool";
--  version = "0.26.50";
-+  version = "0.26.55";
- 
-   src = fetchFromGitHub {
-     owner = "contentauth";
-     repo = "c2pa-rs";
-     tag = "c2patool-v${finalAttrs.version}";
--    hash = "sha256-4I+q+6gz+xNz+lhxyC14hZ8yyYG4qzT8TtkLxl8Y71g=";
-+    hash = "sha256-QsBS5J35R4/e6JzuurPo0WzHfDunu7mkdrBFLlY165g=";
-   };
- 
--  cargoHash = "sha256-Fp+EuxrPx817wjzzq8+f6vBzBe5vyhkXGRsaEqTa/Jo=";
-+  cargoHash = "sha256-3rRSFHtQVzXeK+k+A5XW+cMvrxamkxDy57PO6SG6E8E=";
- 
-   # use the non-vendored openssl
-   env.OPENSSL_NO_VENDOR = 1;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516076`
+Commit: [`814fe85dc2318e052943ea93e223884443d3b6c7`](https://github.com/NixOS/nixpkgs/commit/814fe85dc2318e052943ea93e223884443d3b6c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/814fe85dc2318e052943ea93e223884443d3b6c7..pull/516076/head))
+Merge: [`a7c86e8065a16ea9774c48f7f1ed7329ae94d85d`](https://github.com/NixOS/nixpkgs/commit/a7c86e8065a16ea9774c48f7f1ed7329ae94d85d)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/25276951876
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- process-viewer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- process-viewer
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- process-viewer
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- process-viewer
