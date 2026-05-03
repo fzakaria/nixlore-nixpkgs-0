@@ -1,28 +1,17 @@
 From: "Ratakor" <Ratakor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/borgmatic: improved repository options
-Date: Sun, 03 May 2026 01:36:56 +0000
-Message-ID: <498026.c4365135572@nixpkgs.nixlore.dev>
+Date: Sun, 03 May 2026 01:37:31 +0000
+Message-ID: <498026.r4215724709@nixpkgs.nixlore.dev>
 In-Reply-To: <498026@nixpkgs.nixlore.dev>
 References: <498026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498026#issuecomment-4365135572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498026#pullrequestreview-4215724709
 X-GitHub-Login: Ratakor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 498026`
-Commit: `427bfc9a209cd8c9559eea60574a468d68565ab5`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Reviewed-by: Ratakor <Ratakor@users.noreply.github.com>
