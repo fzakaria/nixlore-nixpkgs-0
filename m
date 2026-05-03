@@ -1,17 +1,18 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-x: 2026.03.29 -> 2026.05.02
-Date: Sun, 03 May 2026 23:11:26 +0000
-Message-ID: <516201.c4367411812@nixpkgs.nixlore.dev>
-In-Reply-To: <516201@nixpkgs.nixlore.dev>
-References: <516201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyopensprinkler: 0.7.15 -> 0.7.17
+Date: Sun, 03 May 2026 23:14:11 +0000
+Message-ID: <516176.c4367416684@nixpkgs.nixlore.dev>
+In-Reply-To: <516176@nixpkgs.nixlore.dev>
+References: <516176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516201#issuecomment-4367411812
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516176#issuecomment-4367416684
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll […] let you put that `updateScript` in a separate PR.
+> ❌ 1 package failed to build:
+> home-assistant-custom-components.opensprinkler
 
-#516271
+Failing due to https://github.com/vinteo/hass-opensprinkler/issues/360
