@@ -1,27 +1,22 @@
-From: "ssnoer" <ssnoer@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.run-nvim: init at 2.0.0
-Date: Sun, 03 May 2026 14:48:50 +0000
-Message-ID: <515800.c4366435649@nixpkgs.nixlore.dev>
-In-Reply-To: <515800@nixpkgs.nixlore.dev>
-References: <515800@nixpkgs.nixlore.dev>
+Date: Sun, 03 May 2026 14:51:53 +0000
+Message-ID: <515800.rc3178281746@nixpkgs.nixlore.dev>
+In-Reply-To: <515800.rc3178274829@nixpkgs.nixlore.dev>
+References: <515800@nixpkgs.nixlore.dev> <515800.rc3178274829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515800#issuecomment-4366435649
-X-GitHub-Login: ssnoer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515800#discussion_r3178281746
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+> @@ -1108,6 +1108,7 @@ https://github.com/rose-pine/neovim/,main,rose-pine
+>  https://github.com/seblyng/roslyn.nvim/,,
+>  https://github.com/keith/rspec.vim/,,
+>  https://github.com/ccarpita/rtorrent-syntax-file/,,
+> +https://codeberg.org/ssnoer/run.nvim,,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 515800 --package vimPlugins.run-nvim`
-Commit: `d2e22243954141a6680fc7eb4c631dcec19e2d9f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.run-nvim
+There are a few codeberg URLs in this file, so I hope yes?
