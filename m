@@ -1,21 +1,25 @@
-From: "illia-bobyr" <illia-bobyr@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomacs: 3.21.1 -> 3.22.0
-Date: Sun, 03 May 2026 09:11:41 +0000
-Message-ID: <513328.c4365827144@nixpkgs.nixlore.dev>
-In-Reply-To: <513328@nixpkgs.nixlore.dev>
-References: <513328@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_movim:_0.32.1_=E2=86=92_0.33.1;_nixos/movim:_ad?= =?utf-8?q?d_public/images?=
+Date: Sun, 03 May 2026 09:12:31 +0000
+Message-ID: <513278.rc3177893192@nixpkgs.nixlore.dev>
+In-Reply-To: <513278.rc3176294183@nixpkgs.nixlore.dev>
+References: <513278@nixpkgs.nixlore.dev> <513278.rc3176294183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513328#issuecomment-4365827144
-X-GitHub-Login: illia-bobyr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513278#discussion_r3177893192
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry, haven't been able to find time for this but I hope to find some next week. Diff looks good but would like to start it up once.
+> diff --git a/pkgs/by-name/mo/movim/package.nix b/pkgs/by-name/mo/movim/package.nix
+> @@ -110,6 +110,10 @@ php.buildComposerProject2 (finalAttrs: {
+>      substituteInPlace src/Movim/Image.php \
+>        --replace-fail "Imagick::ALPHACHANNEL_REMOVE" "Imagick::ALPHACHANNEL_OFF" \
+>        --replace-fail "Imagick::ALPHACHANNEL_ACTIVATE" "Imagick::ALPHACHANNEL_ON"
+> +
+> +    # Remove debug var_dump that was accidentally left in
+> +    substituteInPlace src/Movim/i18n/Locale.php \
+> +      --replace-fail "var_dump(LOCALES_PATH . \$language . '.po');" ""
 
-I ran it and checked basic functionality - opened a few images.
-Also double-checked that the plugin manager is listing all the expected plugins.
-Only on x86 Linux thought.
-
-Would not hurt if someone else will check it as well :)
+The patch has been merged, you can now use it.
