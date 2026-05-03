@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-gateway: 2.9.1 -> 2.11.0
-Date: Sun, 03 May 2026 14:22:53 +0000
-Message-ID: <516112.merged.1777818173@nixpkgs.nixlore.dev>
-In-Reply-To: <516112@nixpkgs.nixlore.dev>
-References: <516112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden: 1.35.8 -> 1.36.0
+Date: Sun, 03 May 2026 14:24:13 +0000
+Message-ID: <516109.rc3178247622@nixpkgs.nixlore.dev>
+In-Reply-To: <516109.patch.9711ace54523@nixpkgs.nixlore.dev>
+References: <516109@nixpkgs.nixlore.dev> <516109.patch.9711ace54523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516112
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516109#discussion_r3178247622
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e23fa5a45a432c4b540b851dfe8223cc9df13f59.
+> diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
+> @@ -10,16 +10,25 @@
+> [...]
+>  
+> -  npmDepsHash = "sha256-dlYN2aiv6XbDXQVstfI6XIe+X5Q1lqs62eNalGTGx7k=";
+> +  # Upstream lockfile is out of sync for @napi-rs/cli (spec 3.5.1, resolved
+> +  # 3.2.0), which makes offline `npm ci` hit the registry. The desktop
+> +  # workspace is unused here. https://github.com/bitwarden/clients/pull/20480
+> +  postPatch = ''
+> +    substituteInPlace package-lock.json \
+> +      --replace-fail '"@napi-rs/cli": "3.5.1"' '"@napi-rs/cli": "3.2.0"'
+
+@mweinelt I think we are good now. This is a dead-weight anyway.
