@@ -1,27 +1,27 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fscan: 2.0.2 -> 2.1.2
-Date: Sun, 03 May 2026 00:24:13 +0000
-Message-ID: <516001.rc3177411222@nixpkgs.nixlore.dev>
-In-Reply-To: <516001.patch.5b54c1e6a858@nixpkgs.nixlore.dev>
-References: <516001@nixpkgs.nixlore.dev> <516001.patch.5b54c1e6a858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
+Date: Sun, 03 May 2026 00:24:52 +0000
+Message-ID: <515904.rc3177411716@nixpkgs.nixlore.dev>
+In-Reply-To: <515904.patch.79d83d9b68d5@nixpkgs.nixlore.dev>
+References: <515904@nixpkgs.nixlore.dev> <515904.patch.79d83d9b68d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516001#discussion_r3177411222
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#discussion_r3177411716
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fs/fscan/package.nix b/pkgs/by-name/fs/fscan/package.nix
-> @@ -6,16 +6,18 @@
+> diff --git a/nixos/modules/services/networking/tor.nix b/nixos/modules/services/networking/tor.nix
+> @@ -0,0 +1,309 @@
 > [...]
-> -    hash = "sha256-wvtabfLoPKCmoWL083z1c3g0iOQRtTtgwZxozIaeiw0=";
-> +    hash = "sha256-Xc6SNmVPxBxcY7PH27562soejIrMXQtb09Djd0gONCo=";
->    };
->  
-> -  vendorHash = "sha256-hDe5IMvOUeAvst8mCWNMCRWcPyJ9Ufomv1Zpjxgcj/0=";
-> +  vendorHash = "sha256-ihaGbm4iLjwvTzM278wuwom8LrmHB3WgmbfcJxtkbYc=";
+> +      config.networking.tor.client.enable || config.networking.tor.router.enable
+> +    ) true;
 > +
-> +  subPackages = [ "." ];
+> +    # Patch rules before checking them as they would simply fail as both "tor"
+> +    # and "squid" users aren't available during build.
+> +    networking.nftables.preCheckRuleset = ''
+> +      sed -i 's/skuid tor/skuid 1/' ruleset.conf
+> +      sed -i 's/skuid squid/skuid 2/' ruleset.conf
 
-`subPackages = [ \".\" ];` is often the default for `buildGoModule`, so setting it explicitly can be redundant and adds maintenance noise. If this is required due to an upstream layout change, consider adding a short comment explaining why it’s needed; otherwise, it’s better to omit it.
+Is it okay to assume we have sed here?
