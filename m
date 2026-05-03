@@ -1,29 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] process-viewer: 0.5.8 -> 0.5.11, adopt, `__structuredAttrs`
-Date: Sun, 03 May 2026 11:32:00 +0000
-Message-ID: <516076.c4366061832@nixpkgs.nixlore.dev>
-In-Reply-To: <516076@nixpkgs.nixlore.dev>
-References: <516076@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: incus
+Date: Sun, 03 May 2026 11:34:19 +0000
+Message-ID: <516070.c4366068960@nixpkgs.nixlore.dev>
+In-Reply-To: <516070@nixpkgs.nixlore.dev>
+References: <516070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516076#issuecomment-4366061832
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516070#issuecomment-4366068960
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+Hmm, might've been better to do something like:
+```nix
+default =
+  if lib.versionAtLeast config.system.stateVersion "26.11" then
+    false
+  else
+    throw "Minio is marked as insecure, set `virtualisation.incus.bucketSupport` to `false` explicitly if you want to continue without Minio support in Incus, and to `true` if you want to continue using minio as-is, in which case you'd also need `nixpkgs.config.permittedInsecurePackages = [ \"${pkgs.minio.name}\" ];`";
+```
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+, but that's too late of course 😅 . I just also hit this on my weekly updates, but thanks for the hotfix at least!
