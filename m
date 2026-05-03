@@ -1,15 +1,15 @@
-From: "guttermonk" <guttermonk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bleamd: init at 0.1.0
-Date: Sun, 03 May 2026 15:05:46 +0000
-Message-ID: <515999.closed.1777820746@nixpkgs.nixlore.dev>
-In-Reply-To: <515999@nixpkgs.nixlore.dev>
-References: <515999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 2.11.4 -> 2.12.1
+Date: Sun, 03 May 2026 15:15:29 +0000
+Message-ID: <515656.merged.1777821329@nixpkgs.nixlore.dev>
+In-Reply-To: <515656@nixpkgs.nixlore.dev>
+References: <515656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515999
-X-GitHub-Login: guttermonk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515656
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3822462b941e026a19e65595ef4aae177e792b17.
