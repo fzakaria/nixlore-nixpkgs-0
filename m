@@ -1,43 +1,172 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-vault: 7.10.2 -> 7.10.4
-Date: Sun, 03 May 2026 22:05:40 +0000
-Message-ID: <516252.patch.4d0f32fa81be@nixpkgs.nixlore.dev>
-In-Reply-To: <516252@nixpkgs.nixlore.dev>
-References: <516252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.jupyterhub: 5.4.4 -> 5.4.5
+Date: Sun, 03 May 2026 22:05:51 +0000
+Message-ID: <516186.c4367288934@nixpkgs.nixlore.dev>
+In-Reply-To: <516186@nixpkgs.nixlore.dev>
+References: <516186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516252/commits/4d0f32fa81be89a9aa0786f1412767fb868c04f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516186#issuecomment-4367288934
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-vault/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/aw/aws-vault/package.nix b/pkgs/by-name/aw/aws-vault/package.nix
-index f45102a0947f..e81a44126884 100644
---- a/pkgs/by-name/aw/aws-vault/package.nix
-+++ b/pkgs/by-name/aw/aws-vault/package.nix
-@@ -10,17 +10,17 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "aws-vault";
--  version = "7.10.2";
-+  version = "7.10.4";
- 
-   src = fetchFromGitHub {
-     owner = "ByteNess";
-     repo = "aws-vault";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-d8Rk+Qkfv4fcQYt+U/QF1hF+c03dj2dWHRUtuxIi73U=";
-+    hash = "sha256-Feb/GFi5bpfZQcBW7ydNgCXZJZHeu7Iv352i9UwVgE8=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-dub/57nE3ERKJEsx5bjTWjJBwIeJcmNSYoG/7iZqe+0=";
-+  vendorHash = "sha256-ogAwkoOw/Toh1JtAjcZHxu2MzzDlv33tfoOYCeV0vN0=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516186`
+Commit: `b8b52d6c73904738672dbf43b3cec08e4e1ea270`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 32 packages built:
+
+- python313Packages.batchspawner
+- python313Packages.batchspawner.dist
+- python313Packages.dockerspawner
+- python313Packages.dockerspawner.dist
+- python313Packages.jupyterhub
+- python313Packages.jupyterhub-ldapauthenticator
+- python313Packages.jupyterhub-ldapauthenticator.dist
+- python313Packages.jupyterhub-systemdspawner
+- python313Packages.jupyterhub-systemdspawner.dist
+- python313Packages.jupyterhub-tmpauthenticator
+- python313Packages.jupyterhub-tmpauthenticator.dist
+- python313Packages.jupyterhub.dist
+- python313Packages.oauthenticator
+- python313Packages.oauthenticator.dist
+- python313Packages.pamela
+- python313Packages.pamela.dist
+- python314Packages.batchspawner
+- python314Packages.batchspawner.dist
+- python314Packages.dockerspawner
+- python314Packages.dockerspawner.dist
+- python314Packages.jupyterhub
+- python314Packages.jupyterhub-ldapauthenticator
+- python314Packages.jupyterhub-ldapauthenticator.dist
+- python314Packages.jupyterhub-systemdspawner
+- python314Packages.jupyterhub-systemdspawner.dist
+- python314Packages.jupyterhub-tmpauthenticator
+- python314Packages.jupyterhub-tmpauthenticator.dist
+- python314Packages.jupyterhub.dist
+- python314Packages.oauthenticator
+- python314Packages.oauthenticator.dist
+- python314Packages.pamela
+- python314Packages.pamela.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 32 packages built:
+
+- python313Packages.batchspawner
+- python313Packages.batchspawner.dist
+- python313Packages.dockerspawner
+- python313Packages.dockerspawner.dist
+- python313Packages.jupyterhub
+- python313Packages.jupyterhub-ldapauthenticator
+- python313Packages.jupyterhub-ldapauthenticator.dist
+- python313Packages.jupyterhub-systemdspawner
+- python313Packages.jupyterhub-systemdspawner.dist
+- python313Packages.jupyterhub-tmpauthenticator
+- python313Packages.jupyterhub-tmpauthenticator.dist
+- python313Packages.jupyterhub.dist
+- python313Packages.oauthenticator
+- python313Packages.oauthenticator.dist
+- python313Packages.pamela
+- python313Packages.pamela.dist
+- python314Packages.batchspawner
+- python314Packages.batchspawner.dist
+- python314Packages.dockerspawner
+- python314Packages.dockerspawner.dist
+- python314Packages.jupyterhub
+- python314Packages.jupyterhub-ldapauthenticator
+- python314Packages.jupyterhub-ldapauthenticator.dist
+- python314Packages.jupyterhub-systemdspawner
+- python314Packages.jupyterhub-systemdspawner.dist
+- python314Packages.jupyterhub-tmpauthenticator
+- python314Packages.jupyterhub-tmpauthenticator.dist
+- python314Packages.jupyterhub.dist
+- python314Packages.oauthenticator
+- python314Packages.oauthenticator.dist
+- python314Packages.pamela
+- python314Packages.pamela.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 32 packages built:
+
+- python313Packages.batchspawner
+- python313Packages.batchspawner.dist
+- python313Packages.dockerspawner
+- python313Packages.dockerspawner.dist
+- python313Packages.jupyterhub
+- python313Packages.jupyterhub-ldapauthenticator
+- python313Packages.jupyterhub-ldapauthenticator.dist
+- python313Packages.jupyterhub-systemdspawner
+- python313Packages.jupyterhub-systemdspawner.dist
+- python313Packages.jupyterhub-tmpauthenticator
+- python313Packages.jupyterhub-tmpauthenticator.dist
+- python313Packages.jupyterhub.dist
+- python313Packages.oauthenticator
+- python313Packages.oauthenticator.dist
+- python313Packages.pamela
+- python313Packages.pamela.dist
+- python314Packages.batchspawner
+- python314Packages.batchspawner.dist
+- python314Packages.dockerspawner
+- python314Packages.dockerspawner.dist
+- python314Packages.jupyterhub
+- python314Packages.jupyterhub-ldapauthenticator
+- python314Packages.jupyterhub-ldapauthenticator.dist
+- python314Packages.jupyterhub-systemdspawner
+- python314Packages.jupyterhub-systemdspawner.dist
+- python314Packages.jupyterhub-tmpauthenticator
+- python314Packages.jupyterhub-tmpauthenticator.dist
+- python314Packages.jupyterhub.dist
+- python314Packages.oauthenticator
+- python314Packages.oauthenticator.dist
+- python314Packages.pamela
+- python314Packages.pamela.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 32 packages built:
+
+- python313Packages.batchspawner
+- python313Packages.batchspawner.dist
+- python313Packages.dockerspawner
+- python313Packages.dockerspawner.dist
+- python313Packages.jupyterhub
+- python313Packages.jupyterhub-ldapauthenticator
+- python313Packages.jupyterhub-ldapauthenticator.dist
+- python313Packages.jupyterhub-systemdspawner
+- python313Packages.jupyterhub-systemdspawner.dist
+- python313Packages.jupyterhub-tmpauthenticator
+- python313Packages.jupyterhub-tmpauthenticator.dist
+- python313Packages.jupyterhub.dist
+- python313Packages.oauthenticator
+- python313Packages.oauthenticator.dist
+- python313Packages.pamela
+- python313Packages.pamela.dist
+- python314Packages.batchspawner
+- python314Packages.batchspawner.dist
+- python314Packages.dockerspawner
+- python314Packages.dockerspawner.dist
+- python314Packages.jupyterhub
+- python314Packages.jupyterhub-ldapauthenticator
+- python314Packages.jupyterhub-ldapauthenticator.dist
+- python314Packages.jupyterhub-systemdspawner
+- python314Packages.jupyterhub-systemdspawner.dist
+- python314Packages.jupyterhub-tmpauthenticator
+- python314Packages.jupyterhub-tmpauthenticator.dist
+- python314Packages.jupyterhub.dist
+- python314Packages.oauthenticator
+- python314Packages.oauthenticator.dist
+- python314Packages.pamela
+- python314Packages.pamela.dist
