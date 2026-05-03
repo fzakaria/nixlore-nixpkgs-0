@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysignalclirestapi: 0.3.24 -> 0.3.25
-Date: Sat, 02 May 2026 22:14:26 +0000
-Message-ID: <502270.c4364835134@nixpkgs.nixlore.dev>
-In-Reply-To: <502270@nixpkgs.nixlore.dev>
-References: <502270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] borgmatic: 2.1.3 -> 2.5.1; upstream fixes for tests using hardcoded /tmp/ paths
+Date: Sun, 03 May 2026 03:52:09 +0000
+Message-ID: <502188.c4365336838@nixpkgs.nixlore.dev>
+In-Reply-To: <502188@nixpkgs.nixlore.dev>
+References: <502188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502270#issuecomment-4364835134
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502188#issuecomment-4365336838
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,45 +16,74 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 502270`
-Commit: `e16bb4773a4bda15f5139fb3ad84273c53344ce3`
+Command: `nixpkgs-review pr 502188`
+Commit: `b19e9f48d4d50f55e04e3a70968113fadf4ae27d`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 4 packages built:
 
-- tests.home-assistant-components.signal_messenger
+- borgmatic
+- borgmatic.dist
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist
+
+---
+### `aarch64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.pysignalclirestapi
-- python313Packages.pysignalclirestapi.dist
-- python314Packages.pysignalclirestapi
-- python314Packages.pysignalclirestapi.dist
+- borgmatic
+- borgmatic.dist
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist
+
+  :white_check_mark: 2 packages built:
+
+- borgmatic
+- borgmatic.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- borgmatic
+- borgmatic.dist
+- prometheus-borgmatic-exporter
+- prometheus-borgmatic-exporter.dist
 
 ---
 
-Error logs: `x86_64-linux`
+Error logs: `x86_64-darwin`
 
-tests.home-assistant-components.signal_messenger
-<pre>ERROR tests/components/signal_messenger/test_notify.py::test_get_attachments_with_large_attachment_no_header - AssertionError: the test opens sockets
-ERROR tests/components/signal_messenger/test_notify.py::test_get_filenames_with_none_data - tests.conftest.HASocketBlockedError: A test tried to use socket.socket.
-ERROR tests/components/signal_messenger/test_notify.py::test_get_filenames_with_none_data - AssertionError: the test opens sockets
-ERROR tests/components/signal_messenger/test_notify.py::test_get_filenames_with_attachments_data - tests.conftest.HASocketBlockedError: A test tried to use socket.socket.
-ERROR tests/components/signal_messenger/test_notify.py::test_get_filenames_with_attachments_data - AssertionError: the test opens sockets
-ERROR tests/components/signal_messenger/test_notify.py::test_get_filenames_with_multiple_attachments_data - tests.conftest.HASocketBlockedError: A test tried to use socket.socket.
-ERROR tests/components/signal_messenger/test_notify.py::test_get_filenames_with_multiple_attachments_data - AssertionError: the test opens sockets
-ERROR tests/components/signal_messenger/test_notify.py::test_get_filenames_with_non_list_returns_none - tests.conftest.HASocketBlockedError: A test tried to use socket.socket.
-ERROR tests/components/signal_messenger/test_notify.py::test_get_filenames_with_non_list_returns_none - AssertionError: the test opens sockets
-ERROR tests/components/signal_messenger/test_notify.py::test_get_attachments_with_non_list_returns_none - tests.conftest.HASocketBlockedError: A test tried to use socket.socket.
-ERROR tests/components/signal_messenger/test_notify.py::test_get_attachments_with_non_list_returns_none - AssertionError: the test opens sockets
-ERROR tests/components/signal_messenger/test_notify.py::test_get_attachments_with_verify_unset - tests.conftest.HASocketBlockedError: A test tried to use socket.socket.
-ERROR tests/components/signal_messenger/test_notify.py::test_get_attachments_with_verify_unset - AssertionError: the test opens sockets
-ERROR tests/components/signal_messenger/test_notify.py::test_get_attachments_with_verify_set_true - tests.conftest.HASocketBlockedError: A test tried to use socket.socket.
-ERROR tests/components/signal_messenger/test_notify.py::test_get_attachments_with_verify_set_true - AssertionError: the test opens sockets
-ERROR tests/components/signal_messenger/test_notify.py::test_get_attachments_with_verify_set_false - tests.conftest.HASocketBlockedError: A test tried to use socket.socket.
-ERROR tests/components/signal_messenger/test_notify.py::test_get_attachments_with_verify_set_false - AssertionError: the test opens sockets
-ERROR tests/components/signal_messenger/test_notify.py::test_get_attachments_with_verify_set_garbage - tests.conftest.HASocketBlockedError: A test tried to use socket.socket.
-ERROR tests/components/signal_messenger/test_notify.py::test_get_attachments_with_verify_set_garbage - AssertionError: the test opens sockets
-=================== 1 failed, 2 warnings, 47 errors in 4.44s ===================</pre>
+prometheus-borgmatic-exporter
+<pre>      )
+    File &quot;/nix/store/dgr0qk6qxmh4ssxvl83hz1pcmz8a4iww-python3.13-waitress-3.0.2/lib/python3.13/site-packages/waitress/server.py&quot;, line 243, in __init__
+      self.bind_server_socket()
+      ~~~~~~~~~~~~~~~~~~~~~~~^^
+    File &quot;/nix/store/dgr0qk6qxmh4ssxvl83hz1pcmz8a4iww-python3.13-waitress-3.0.2/lib/python3.13/site-packages/waitress/server.py&quot;, line 364, in bind_server_socket
+      self.bind(sockaddr)
+      ~~~~~~~~~^^^^^^^^^^
+    File &quot;/nix/store/dgr0qk6qxmh4ssxvl83hz1pcmz8a4iww-python3.13-waitress-3.0.2/lib/python3.13/site-packages/waitress/wasyncore.py&quot;, line 374, in bind
+      return self.socket.bind(addr)
+             ~~~~~~~~~~~~~~~~^^^^^^
+  PermissionError: [Errno 1] Operation not permitted
+
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_http.py::test_metrics_endpoint - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, p...
+=================== 1 failed, 26 passed, 1 warning in 1.53s ====================</pre>
