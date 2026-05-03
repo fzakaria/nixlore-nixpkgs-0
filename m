@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chatlas: 0.15.2 -> 0.16.0
-Date: Sun, 03 May 2026 19:24:41 +0000
-Message-ID: <516141.r4216726730@nixpkgs.nixlore.dev>
-In-Reply-To: <516141@nixpkgs.nixlore.dev>
-References: <516141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] various: fix `meta.changelog` in orphaned packages, batch 2
+Date: Sun, 03 May 2026 19:26:34 +0000
+Message-ID: <516067.r4216728452@nixpkgs.nixlore.dev>
+In-Reply-To: <516067@nixpkgs.nixlore.dev>
+References: <516067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516141#pullrequestreview-4216726730
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516067#pullrequestreview-4216728452
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Checked all changelogs. Looks reasonable to me.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
