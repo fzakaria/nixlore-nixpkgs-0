@@ -1,17 +1,22 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: fix `import std` support with Clang + LLVM libc++
-Date: Sun, 03 May 2026 11:49:59 +0000
-Message-ID: <514323.rc3178064112@nixpkgs.nixlore.dev>
-In-Reply-To: <514323@nixpkgs.nixlore.dev>
-References: <514323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.systems: various small performance improvements
+Date: Sun, 03 May 2026 11:50:46 +0000
+Message-ID: <514493.rc3178065095@nixpkgs.nixlore.dev>
+In-Reply-To: <514493.patch.acd5585a3ba8@nixpkgs.nixlore.dev>
+References: <514493@nixpkgs.nixlore.dev> <514493.patch.acd5585a3ba8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514323#discussion_r3178064112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514493#discussion_r3178065095
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/clang-scan-deps-wrapper.sh b/pkgs/build-support/cc-wrapper/clang-scan-deps-wrapper.sh
+> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+> @@ -68,7 +69,7 @@ let
+>      let
+>        found = match "(.*)e?abi.*" x;
+>      in
+> -    if found == null then x else elemAt found 0;
 
-I think it would be a lot more maintainable if we could unify this with the wrapper for clangd.  We could use substitution to distinguish between different wrapped programs, for the minimal differences (like handling `--query-driver`.)
+Commit message says "elemAt foo null", but should say "elemAt foo 0".
