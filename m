@@ -1,13 +1,13 @@
-From: "augustebaum" <augustebaum@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3.pkgs.django-mdeditor: drop
-Date: Sun, 03 May 2026 10:54:33 +0000
-Message-ID: <515503.rc3177998644@nixpkgs.nixlore.dev>
+Date: Sun, 03 May 2026 12:04:55 +0000
+Message-ID: <515503.rc3178082149@nixpkgs.nixlore.dev>
 In-Reply-To: <515503.rc3177132440@nixpkgs.nixlore.dev>
 References: <515503@nixpkgs.nixlore.dev> <515503.rc3177132440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515503#discussion_r3177998644
-X-GitHub-Login: augustebaum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515503#discussion_r3178082149
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- `python3Packages.django-mdeditor` has been removed, as it was unmaintained and the subject of a [significant security vulnerability](https://github.com/NixOS/nixpkgs/issues/515462).
 
-Applied @thunze's suggestion
+Thanks, but this suggestion is for a different file: the release notes. Please apply this suggestion as well and squash your commits (CI is currently failing because of the commit message).
