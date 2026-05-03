@@ -1,21 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd/initrd: Check MODULES accurately
-Date: Sun, 03 May 2026 23:05:22 +0000
-Message-ID: <512636.r4216959600@nixpkgs.nixlore.dev>
-In-Reply-To: <512636@nixpkgs.nixlore.dev>
-References: <512636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thc-secure-delete: fix build with gcc15
+Date: Sun, 03 May 2026 23:21:41 +0000
+Message-ID: <512643.c4367430466@nixpkgs.nixlore.dev>
+In-Reply-To: <512643@nixpkgs.nixlore.dev>
+References: <512643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512636#pullrequestreview-4216959600
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512643#issuecomment-4367430466
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Makes sense. Thanks for the write up!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-@Ma27 is working on making the kernel derivations much nicer. I can image this would also solve the problem of asserting properties of the kernel at eval time.
+Command: `nixpkgs-review pr 512643 --package thc-secure-delete`
+Commit: `93148951d5e279035e38061bb47596da7a54a8d4`
 
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+---
+### `loongarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- thc-secure-delete
