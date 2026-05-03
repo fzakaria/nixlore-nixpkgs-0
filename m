@@ -1,17 +1,17 @@
-From: "lopter" <lopter@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtwebengine: fix build on Darwin
-Date: Sun, 03 May 2026 21:29:51 +0000
-Message-ID: <515997.c4367218434@nixpkgs.nixlore.dev>
-In-Reply-To: <515997@nixpkgs.nixlore.dev>
-References: <515997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymc: 5.28.4 -> 5.28.5
+Date: Sun, 03 May 2026 21:34:28 +0000
+Message-ID: <515620.r4216867918@nixpkgs.nixlore.dev>
+In-Reply-To: <515620@nixpkgs.nixlore.dev>
+References: <515620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515997#issuecomment-4367218434
-X-GitHub-Login: lopter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515620#pullrequestreview-4216867918
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi quick update, I am still going through the upstreaming process steps.
+Approved.
 
-I will submit the fix both for the 6.11 branch and the dev branch, either way I think we will need to carry the patch until it gets released.
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
