@@ -1,27 +1,15 @@
-From: "deade1e" <deade1e@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
-Date: Sun, 03 May 2026 08:59:26 +0000
-Message-ID: <515904.rc3177879582@nixpkgs.nixlore.dev>
-In-Reply-To: <515904.rc3177395955@nixpkgs.nixlore.dev>
-References: <515904@nixpkgs.nixlore.dev> <515904.rc3177395955@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_chroma:_2.24.0_=E2=86=92_2.24.1?=
+Date: Sun, 03 May 2026 09:00:43 +0000
+Message-ID: <515628.merged.1777798843@nixpkgs.nixlore.dev>
+In-Reply-To: <515628@nixpkgs.nixlore.dev>
+References: <515628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#discussion_r3177879582
-X-GitHub-Login: deade1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515628
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tor.nix b/nixos/modules/services/networking/tor.nix
-> @@ -0,0 +1,309 @@
-> [...]
-> +    "198.51.100.0/24"
-> +    "203.0.113.0/24"
-> +    "224.0.0.0/4"
-> +    "240.0.0.0/4"
-> +  ];
-> +
-> +  # Helper to build a nftables set.
-> +  buildSet = type: flags: name: elements: ''
-
-Agree
+Merged into master as 6c866ac5bcdad8903bc2f5a497af1f1f10bc795a.
