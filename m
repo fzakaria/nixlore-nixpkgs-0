@@ -1,17 +1,15 @@
-From: "koffydrop" <koffydrop@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.semver: 0.11.15 -> 0.11.16
-Date: Sun, 03 May 2026 23:30:49 +0000
-Message-ID: <516205.r4216981259@nixpkgs.nixlore.dev>
-In-Reply-To: <516205@nixpkgs.nixlore.dev>
-References: <516205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sidplayfp: 2.16.2 -> 3.1.0
+Date: Sun, 03 May 2026 23:32:53 +0000
+Message-ID: <516132.c4367450889@nixpkgs.nixlore.dev>
+In-Reply-To: <516132@nixpkgs.nixlore.dev>
+References: <516132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516205#pullrequestreview-4216981259
-X-GitHub-Login: koffydrop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516132#issuecomment-4367450889
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: koffydrop <koffydrop@users.noreply.github.com>
+Audio stuff got reworked, needs a closer look.
