@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-documentserver: 9.2.1 -> 9.3.0
-Date: Tue, 28 Apr 2026 15:27:28 +0000
-Message-ID: <493786.closed.1777390048@nixpkgs.nixlore.dev>
-In-Reply-To: <493786@nixpkgs.nixlore.dev>
-References: <493786@nixpkgs.nixlore.dev>
+Subject: Re: lib.hcl primitives for generating HCL-style configs (AST + renderer + expr helpers)
+Date: Sun, 03 May 2026 01:17:03 +0000
+Message-ID: <493947.c4365106194@nixpkgs.nixlore.dev>
+In-Reply-To: <493947@nixpkgs.nixlore.dev>
+References: <493947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493786
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493947#issuecomment-4365106194
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm interested in this. Why did you close the issue?
