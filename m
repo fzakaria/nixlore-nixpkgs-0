@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
-Date: Sun, 03 May 2026 22:16:22 +0000
-Message-ID: <514826.r4216910043@nixpkgs.nixlore.dev>
-In-Reply-To: <514826@nixpkgs.nixlore.dev>
-References: <514826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.172 -> 0.0.177
+Date: Sun, 03 May 2026 22:41:04 +0000
+Message-ID: <515025.r4216933304@nixpkgs.nixlore.dev>
+In-Reply-To: <515025@nixpkgs.nixlore.dev>
+References: <515025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#pullrequestreview-4216910043
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515025#pullrequestreview-4216933304
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
