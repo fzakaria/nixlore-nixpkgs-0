@@ -1,30 +1,20 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-pkgs-forge: init at 0.4.0
-Date: Sun, 03 May 2026 22:49:16 +0000
-Message-ID: <516028.rc3178891236@nixpkgs.nixlore.dev>
-In-Reply-To: <516028.patch.caaeb6519c94@nixpkgs.nixlore.dev>
-References: <516028@nixpkgs.nixlore.dev> <516028.patch.caaeb6519c94@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lubelogger: 1.6.1 -> 1.6.4
+Date: Sun, 03 May 2026 22:50:48 +0000
+Message-ID: <516049.rc3178892794@nixpkgs.nixlore.dev>
+In-Reply-To: <516049.patch.c353924813cf@nixpkgs.nixlore.dev>
+References: <516049@nixpkgs.nixlore.dev> <516049.patch.c353924813cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516028#discussion_r3178891236
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516049#discussion_r3178892794
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-pkgs-forge/package.nix b/pkgs/by-name/gi/git-pkgs-forge/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    hash = "sha256-z3T/FzY+9D1156kRuiTzPX1S6ZidYnuqUWFdP5pNtMg=";
-> +  };
-> +  vendorHash = "sha256-iJ3igNOEbuMaW++yoNVHX29RlGneuFySZ/dm1F9+jec=";
-> +
-> +  meta = {
-> +    description = "Go library and CLI for working with git forges";
-> +    mainProgram = "forge";
-> +    homepage = "https://github.com/git-pkgs/forge";
+> diff --git a/pkgs/by-name/lu/lubelogger/package.nix b/pkgs/by-name/lu/lubelogger/package.nix
+
+Per https://github.com/hargata/lubelog/commit/dbdd16ab89fe61522a1c4dc2959ccb142c011db3, the second paragraph can be removed. (Also, if this wasn't the case, the package would have needed to be marked `lib.licenses.unfree` : software with commercial use restrictions is not considered "free software".)
 
 ```suggestion
-    homepage = "https://github.com/git-pkgs/forge";
-    changelog = "https://github.com/git-pkgs/forge/releases/tag/${finalAttrs.src.tag}"
 ```
