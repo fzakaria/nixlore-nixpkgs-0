@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sdkmanager: 0.6.11 -> 0.7.0
-Date: Sun, 03 May 2026 14:00:30 +0000
-Message-ID: <516118.patch.54a4afd79c71@nixpkgs.nixlore.dev>
-In-Reply-To: <516118@nixpkgs.nixlore.dev>
-References: <516118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven: provide access to finalPackage via finalAttrs
+Date: Sun, 03 May 2026 14:03:04 +0000
+Message-ID: <516099.rc3178220756@nixpkgs.nixlore.dev>
+In-Reply-To: <516099@nixpkgs.nixlore.dev>
+References: <516099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516118/commits/54a4afd79c7142239b6f0a1122497345e724453c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516099#discussion_r3178220756
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sdkmanager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ch/checkstyle/package.nix b/pkgs/by-name/ch/checkstyle/package.nix
+> @@ -39,7 +40,17 @@ maven.buildMavenPackage (finalAttrs: {
+> [...]
+> +    tests = {
+> +      version = testers.testVersion {
+> +        package = finalAttrs.finalPackage;
+> +        command = ''
+> +          checkstyle --version
+> +        '';
+> +      };
+> +    };
 
-diff --git a/pkgs/development/python-modules/sdkmanager/default.nix b/pkgs/development/python-modules/sdkmanager/default.nix
-index 7b37dcaec005..f332e584477f 100644
---- a/pkgs/development/python-modules/sdkmanager/default.nix
-+++ b/pkgs/development/python-modules/sdkmanager/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "sdkmanager";
--  version = "0.6.11";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "fdroid";
-     repo = "sdkmanager";
-     tag = version;
--    hash = "sha256-UBBko5copc5y9kdUr8jqJgijxRLfpRuJmT1QSow/eVg=";
-+    hash = "sha256-/MrRCR6TJ64DiL4D1290jik1L+jITi4dH9Tj3cjF+ms=";
-   };
- 
-   pythonRelaxDeps = [ "urllib3" ];
+While I understand the intent (PoC), I would prefer this package change to **not** be merged since this is better served with `versionCheckHook`.
