@@ -1,15 +1,15 @@
-From: "eva-val" <eva-val@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wluma: install bundled udev rule and systemd user service
-Date: Sun, 03 May 2026 19:29:31 +0000
-Message-ID: <515637.c4366977535@nixpkgs.nixlore.dev>
-In-Reply-To: <515637@nixpkgs.nixlore.dev>
-References: <515637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: change `format = "pyproject"/"other";` to `pyproject = true/false;`
+Date: Sun, 03 May 2026 19:30:53 +0000
+Message-ID: <515980.merged.1777836653@nixpkgs.nixlore.dev>
+In-Reply-To: <515980@nixpkgs.nixlore.dev>
+References: <515980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515637#issuecomment-4366977535
-X-GitHub-Login: eva-val
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515980
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yay someone beat me to opening a pr for the asahi fix. I'm new to contributing to nix so the version bump would be another PR right? Having both of those merged /should/ allow for full auto screen brightness on macs
+Merged into master as ac3bc672c54dba04e740c6c50e1cf71ce306bf20.
