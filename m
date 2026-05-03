@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.mega-logging: init at 1.1.6
-Date: Sun, 03 May 2026 19:21:44 +0000
-Message-ID: <516198.c4366962905@nixpkgs.nixlore.dev>
-In-Reply-To: <516198@nixpkgs.nixlore.dev>
-References: <516198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chatlas: 0.15.2 -> 0.16.0
+Date: Sun, 03 May 2026 19:24:38 +0000
+Message-ID: <516141.c4366968239@nixpkgs.nixlore.dev>
+In-Reply-To: <516141@nixpkgs.nixlore.dev>
+References: <516141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516198#issuecomment-4366962905
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516141#issuecomment-4366968239
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,23 +16,45 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 516198`
-Commit: `37d80aeaeebaf644fdccbdc90cecb9b5ee2293ef`
+Command: `nixpkgs-review pr 516141`
+Commit: `68f1ee29d4cafdf93b5dfdc57bc7f98b89c48c32`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 4 packages built:
 
-- lua51Packages.mega-cmdparse
-- lua51Packages.mega-logging
-- luaPackages.mega-cmdparse (lua52Packages.mega-cmdparse)
-- luaPackages.mega-logging (lua52Packages.mega-logging)
-- lua53Packages.mega-cmdparse
-- lua53Packages.mega-logging
-- lua54Packages.mega-cmdparse
-- lua54Packages.mega-logging
-- lua55Packages.mega-cmdparse
-- lua55Packages.mega-logging
-- luajitPackages.mega-cmdparse
-- luajitPackages.mega-logging
+- python313Packages.chatlas
+- python313Packages.chatlas.dist
+- python314Packages.chatlas
+- python314Packages.chatlas.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.chatlas
+- python313Packages.chatlas.dist
+- python314Packages.chatlas
+- python314Packages.chatlas.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.chatlas
+- python313Packages.chatlas.dist
+- python314Packages.chatlas
+- python314Packages.chatlas.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.chatlas
+- python313Packages.chatlas.dist
+- python314Packages.chatlas
+- python314Packages.chatlas.dist
