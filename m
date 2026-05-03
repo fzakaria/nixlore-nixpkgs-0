@@ -1,12 +1,12 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] statix: use molybdenumsoftware fork
-Date: Sun, 03 May 2026 11:58:45 +0000
-Message-ID: <516044.c4366114492@nixpkgs.nixlore.dev>
-In-Reply-To: <516044@nixpkgs.nixlore.dev>
-References: <516044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.run-nvim: init at 2.0.0
+Date: Sun, 03 May 2026 12:01:32 +0000
+Message-ID: <515800.c4366119514@nixpkgs.nixlore.dev>
+In-Reply-To: <515800@nixpkgs.nixlore.dev>
+References: <515800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516044#issuecomment-4366114492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515800#issuecomment-4366119514
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,37 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 516044`
-Commit: `262cac3172dbf2f98afb00f762ceb2ff9835dd37`
+Command: `nixpkgs-review pr 515800 --package vimPlugins.run-nvim`
+Commit: `3f33614591cc78f11bb6ea53d35f30ac769b13b3`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- statix
-- vimPlugins.statix
+- vimPlugins.run-nvim
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- statix
-- vimPlugins.statix
+- vimPlugins.run-nvim
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- statix
-- vimPlugins.statix
+- vimPlugins.run-nvim
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- statix
-- vimPlugins.statix
+- vimPlugins.run-nvim
