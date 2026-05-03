@@ -1,37 +1,46 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edlin: 2.21 -> 2.24
-Date: Sun, 03 May 2026 05:00:43 +0000
-Message-ID: <516035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edlin: 2.21 -> 2.24
+Date: Sun, 03 May 2026 05:00:44 +0000
+Message-ID: <516035.patch.f886041658c5@nixpkgs.nixlore.dev>
+In-Reply-To: <516035@nixpkgs.nixlore.dev>
+References: <516035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516035/commits/f886041658c5dd5ab78726bd28eb98f571391500
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 2.24 and fix post install
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516035
-base-commit: f2add98a4f20bdaf06056077f0db72112cdbff33
+ pkgs/by-name/ed/edlin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ed/edlin/package.nix b/pkgs/by-name/ed/edlin/package.nix
+index f5400869a1bc..be7966dc5496 100644
+--- a/pkgs/by-name/ed/edlin/package.nix
++++ b/pkgs/by-name/ed/edlin/package.nix
+@@ -6,7 +6,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "edlin";
+-  version = "2.21";
++  version = "2.24";
+ 
+   src =
+     let
+@@ -14,12 +14,12 @@ stdenv.mkDerivation (finalAttrs: {
+     in
+     fetchurl {
+       url = "mirror://sourceforge/freedos-edlin/freedos-edlin/${version}/edlin-${version}.tar.bz2";
+-      hash = "sha256-lQ/tw8dvEKV81k5GV05o49glOmfYcEeJBmgPUmL3S2I=";
++      hash = "sha256-zj5kCDdEkjzDiun/5xL8yX2SVsnZc3hrzIAYUo4Vj+c=";
+     };
+ 
+   postInstall = ''
+     mkdir -p $out/share/doc/edlin-${finalAttrs.version}/
+-    cp AUTHORS ChangeLog README TODO edlin.htm $out/share/doc/edlin-${finalAttrs.version}/
++    cp AUTHORS ChangeLog README TODO edlin.html $out/share/doc/edlin-${finalAttrs.version}/
+   '';
+ 
+   meta = {
