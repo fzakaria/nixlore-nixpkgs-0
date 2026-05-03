@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "igor-ramazanov" <igor-ramazanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: build desktop_napi in release mode
-Date: Sun, 03 May 2026 15:10:46 +0000
-Message-ID: <514460.merged.1777821046@nixpkgs.nixlore.dev>
-In-Reply-To: <514460@nixpkgs.nixlore.dev>
-References: <514460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headplane-agent: 0.6.1 -> 0.6.2
+Date: Sun, 03 May 2026 16:43:32 +0000
+Message-ID: <514451.c4366659065@nixpkgs.nixlore.dev>
+In-Reply-To: <514451@nixpkgs.nixlore.dev>
+References: <514451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514460
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514451#issuecomment-4366659065
+X-GitHub-Login: igor-ramazanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f3918ca5b286b57b8ba3a4e832bc2757dd8bbd6.
+Duplicate of a proper update at: https://github.com/NixOS/nixpkgs/pull/515299
