@@ -1,46 +1,43 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "Mynacol" <git@mynacol.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dancing-script: use installFonts
-Date: Sun, 03 May 2026 20:55:37 +0000
-Message-ID: <516230.patch.a7a9e23c3633@nixpkgs.nixlore.dev>
-In-Reply-To: <516230@nixpkgs.nixlore.dev>
-References: <516230@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] deno: Disable _FORTIFY_SOURCE=3 on rusty-v8
+Date: Sun, 03 May 2026 20:55:38 +0000
+Message-ID: <516229.patch.40712b38c53e@nixpkgs.nixlore.dev>
+In-Reply-To: <516229@nixpkgs.nixlore.dev>
+References: <516229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516230/commits/a7a9e23c3633701df00c7da4dde3eb0463cbc9eb
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516229/commits/40712b38c53ea198038220928a3699cd3fecc798
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+According to Arch Linux, fortification level 3 is incompatible with some
+used functionality. Irrespective of that, the v8 build sets this as
+well, although on level 2 in our case.
 ---
- pkgs/by-name/da/dancing-script/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/de/deno/rusty-v8/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/da/dancing-script/package.nix b/pkgs/by-name/da/dancing-script/package.nix
-index fe1610a1b11a..adae86f52a25 100644
---- a/pkgs/by-name/da/dancing-script/package.nix
-+++ b/pkgs/by-name/da/dancing-script/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  installFonts,
- }:
+diff --git a/pkgs/by-name/de/deno/rusty-v8/default.nix b/pkgs/by-name/de/deno/rusty-v8/default.nix
+index b781960359c1..725ecebed0b3 100644
+--- a/pkgs/by-name/de/deno/rusty-v8/default.nix
++++ b/pkgs/by-name/de/deno/rusty-v8/default.nix
+@@ -144,9 +144,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
- stdenvNoCC.mkDerivation {
-@@ -15,13 +16,9 @@ stdenvNoCC.mkDerivation {
-     hash = "sha256-B9oAZFPH3dG/Nt5FfKfFVJYtfUKGK0AXNkQHRC7IgdU=";
-   };
+   buildFeatures = [ "simdutf" ];
  
--  installPhase = ''
--    runHook preInstall
-+  nativeBuildInputs = [ installFonts ];
+-  # rusty-v8 has its own default hardening flags, which are "extensive" for release builds as long as `use_custom_libcxx` stays true.
+-  # Avoids many warnings about redefined macros (on build failures) and uses the upstream flag.
+-  hardeningDisable = [ "libcxxhardeningfast" ];
++  hardeningDisable = [
++    # rusty-v8 has its own default hardening flags, which are "extensive" for release builds as long as `use_custom_libcxx` stays true.
++    # Avoids many warnings about redefined macros (on build failures) and uses the upstream flag.
++    "libcxxhardeningfast"
++    # from Arch Linux: this uses malloc_usable_size, which is incompatible with fortification level 3
++    # https://gitlab.archlinux.org/archlinux/packaging/packages/deno/-/blob/cd9bdf9e67381da413142413646bd8648807510a/PKGBUILD#L49
++    "fortify3"
++  ];
  
--    install -m444 -Dt $out/share/fonts/truetype fonts/ttf/*.ttf
--
--    runHook postInstall
--  '';
-+  preInstall = "rm -r legacy";
- 
-   meta = {
-     description = "Dancing Script";
+   checkFlags = [
+     # These tests probably fail due to a more recent rustc version (upstream: 1.89.0, here: 1.93.0)
