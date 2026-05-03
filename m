@@ -1,17 +1,27 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rustical: init
-Date: Sun, 03 May 2026 11:20:39 +0000
-Message-ID: <516007.r4216228345@nixpkgs.nixlore.dev>
-In-Reply-To: <516007@nixpkgs.nixlore.dev>
-References: <516007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
+Date: Sun, 03 May 2026 11:27:20 +0000
+Message-ID: <515904.rc3178033626@nixpkgs.nixlore.dev>
+In-Reply-To: <515904.rc3177411716@nixpkgs.nixlore.dev>
+References: <515904@nixpkgs.nixlore.dev> <515904.rc3177411716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516007#pullrequestreview-4216228345
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#discussion_r3178033626
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/tor.nix b/nixos/modules/services/networking/tor.nix
+> @@ -0,0 +1,309 @@
+> [...]
+> +      config.networking.tor.client.enable || config.networking.tor.router.enable
+> +    ) true;
+> +
+> +    # Patch rules before checking them as they would simply fail as both "tor"
+> +    # and "squid" users aren't available during build.
+> +    networking.nftables.preCheckRuleset = ''
+> +      sed -i 's/skuid tor/skuid 1/' ruleset.conf
+> +      sed -i 's/skuid squid/skuid 2/' ruleset.conf
 
-Reviewed-by: wrvsrx <wrvsrx@users.noreply.github.com>
+You can try to find out whether that script is guaranteed to have sed or you can `${lib.getExe pkgs.sed}`.
