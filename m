@@ -1,23 +1,45 @@
-From: "zaldnoay" <zaldnoay@users.noreply.github.com>
+From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/frp: add 'extraConfig' option
-Date: Sat, 02 May 2026 17:09:06 +0000
-Message-ID: <507312.r4215288829@nixpkgs.nixlore.dev>
-In-Reply-To: <507312@nixpkgs.nixlore.dev>
-References: <507312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kloak: init at 0.7.8-1
+Date: Sun, 03 May 2026 08:02:22 +0000
+Message-ID: <507060.c4365708123@nixpkgs.nixlore.dev>
+In-Reply-To: <507060@nixpkgs.nixlore.dev>
+References: <507060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507312#pullrequestreview-4215288829
-X-GitHub-Login: zaldnoay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507060#issuecomment-4365708123
+X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I ran the unit tests again, and they pass now.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Regarding the addition of assertions, I believe the new concatenation method is applicable to both the server and client sides, so there is no need to add `extraConfig` here.
+Command: `nixpkgs-review pr 507060`
+Commit: [`3460741a4c5fe041b478f280f6a990215b7ff0b8`](https://github.com/NixOS/nixpkgs/commit/3460741a4c5fe041b478f280f6a990215b7ff0b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3460741a4c5fe041b478f280f6a990215b7ff0b8..pull/507060/head))
+Merge: [`025d9433b0bbee7fff3443c122d983b4be1de909`](https://github.com/NixOS/nixpkgs/commit/025d9433b0bbee7fff3443c122d983b4be1de909)
 
-There should be no other issues, but I don't have permission to merge. You need to find another member with the necessary permissions to proceed with the next steps.
+Logs: https://github.com/sotormd/nixpkgs-review-gha/actions/runs/25273699791
 
-Reviewed-by: zaldnoay <zaldnoay@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kloak
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kloak
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
