@@ -1,15 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] citrix-workspace: fix hdx webcam/mic, 25.08.10 -> 26.01.0
-Date: Sun, 03 May 2026 21:35:09 +0000
-Message-ID: <512848.merged.1777844109@nixpkgs.nixlore.dev>
-In-Reply-To: <512848@nixpkgs.nixlore.dev>
-References: <512848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd/initrd: Check MODULES accurately
+Date: Sun, 03 May 2026 23:05:22 +0000
+Message-ID: <512636.r4216959600@nixpkgs.nixlore.dev>
+In-Reply-To: <512636@nixpkgs.nixlore.dev>
+References: <512636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512848
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512636#pullrequestreview-4216959600
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c747dde3a773982f4b80a2a318e9e34caefa499.
+Approved.
+
+Makes sense. Thanks for the write up!
+
+@Ma27 is working on making the kernel derivations much nicer. I can image this would also solve the problem of asserting properties of the kernel at eval time.
+
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>
