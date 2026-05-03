@@ -1,19 +1,15 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "HaoZeke" <HaoZeke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lubelogger: 1.6.1 -> 1.6.4
-Date: Sun, 03 May 2026 23:10:35 +0000
-Message-ID: <516049.rc3178914693@nixpkgs.nixlore.dev>
-In-Reply-To: <516049.rc3178892794@nixpkgs.nixlore.dev>
-References: <516049@nixpkgs.nixlore.dev> <516049.rc3178892794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop HaoZeke
+Date: Sun, 03 May 2026 23:11:39 +0000
+Message-ID: <515955.c4367412199@nixpkgs.nixlore.dev>
+In-Reply-To: <515955@nixpkgs.nixlore.dev>
+References: <515955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516049#discussion_r3178914693
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515955#issuecomment-4367412199
+X-GitHub-Login: HaoZeke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lubelogger/package.nix b/pkgs/by-name/lu/lubelogger/package.nix
-
-I'll remove this.
-
-If I remember correctly, it was marked as unfree until this change. The description just wasn't updated to reflect it.
+Sorry but yes that is a good idea at the moment I'm no longer running `nix` daily.
