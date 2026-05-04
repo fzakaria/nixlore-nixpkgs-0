@@ -1,15 +1,52 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "micash545" <micash545@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: 2.34.6 -> 2.34.7
-Date: Mon, 04 May 2026 20:19:42 +0000
-Message-ID: <516608.merged.1777925982@nixpkgs.nixlore.dev>
-In-Reply-To: <516608@nixpkgs.nixlore.dev>
-References: <516608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/immich: Make machine learning and server independent
+Date: Mon, 04 May 2026 20:21:53 +0000
+Message-ID: <516619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516608
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516619
+X-GitHub-Login: micash545
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 953496aecaa8b98f1c8be873d166c929ebea74d6.
+Make `immich.enable` independent on `immich.machine-learning.enable` which will allow users to run machine learning without server.
+
+closes https://github.com/NixOS/nixpkgs/issues/436487
+replaces outdated https://github.com/NixOS/nixpkgs/pull/480510
+
+## Things done
+The module has been separated into blocks which make it possible to run ML without server as Immich supports multiple ml instances.
+
+- Built on platform:
+  - [x ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516619
+base-commit: 1348a646808666f39553a45a8de3f65050f831f7
