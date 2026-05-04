@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lix=5F2=5F94:_repair_build_for_mdbook_=E2=89=A5?= =?utf-8?q?_0.5?=
-Date: Mon, 04 May 2026 19:13:04 +0000
-Message-ID: <516606.merged.1777921984@nixpkgs.nixlore.dev>
-In-Reply-To: <516606@nixpkgs.nixlore.dev>
-References: <516606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dephell: mark as broken on linux
+Date: Mon, 04 May 2026 19:13:52 +0000
+Message-ID: <516600.c4373787858@nixpkgs.nixlore.dev>
+In-Reply-To: <516600@nixpkgs.nixlore.dev>
+References: <516600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516606
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516600#issuecomment-4373787858
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f36e9cf7defe7318858635ada7ce9bfcbfbf3573.
+good catch, let me change it to `broken` on linux then
