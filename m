@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-pyroscope-app: 2.0.4 -> 2.0.5
+Subject: Re: [PATCH 0/1] lazycommit: 1.4.2 -> 1.5.3
 Date: Mon, 04 May 2026 19:37:50 +0000
-Message-ID: <515668.merged.1777923470@nixpkgs.nixlore.dev>
-In-Reply-To: <515668@nixpkgs.nixlore.dev>
-References: <515668@nixpkgs.nixlore.dev>
+Message-ID: <515672.merged.1777923470@nixpkgs.nixlore.dev>
+In-Reply-To: <515672@nixpkgs.nixlore.dev>
+References: <515672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515672
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 917814b82314a780712740ab8da2dabab6574fcf.
+Merged into master as 2a64f8a0feeadb2465ddfe59fdcb09656a9c1da5.
