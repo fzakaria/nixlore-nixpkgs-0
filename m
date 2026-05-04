@@ -1,15 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.14.31 -> 1.14.33
-Date: Mon, 04 May 2026 12:06:22 +0000
-Message-ID: <515954.c4370876596@nixpkgs.nixlore.dev>
-In-Reply-To: <515954@nixpkgs.nixlore.dev>
-References: <515954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n-task-runner-launcher: 1.4.4 -> 1.4.5
+Date: Mon, 04 May 2026 12:30:59 +0000
+Message-ID: <516016.r4220044262@nixpkgs.nixlore.dev>
+In-Reply-To: <516016@nixpkgs.nixlore.dev>
+References: <516016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515954#issuecomment-4370876596
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516016#pullrequestreview-4220044262
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it makes sense to revert the PR, it seems like they force pushed a tag upstream which is bad.
+Approved.
+
+Reviewed-by: sweenu <sweenu@users.noreply.github.com>
