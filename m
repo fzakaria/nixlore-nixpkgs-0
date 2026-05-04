@@ -1,15 +1,17 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yadm: allow omitting some dependencies
-Date: Mon, 04 May 2026 23:37:09 +0000
-Message-ID: <516675.c4375347012@nixpkgs.nixlore.dev>
-In-Reply-To: <516675@nixpkgs.nixlore.dev>
-References: <516675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sndpeek: 1.4 -> 1.41; fix build with gcc15
+Date: Mon, 04 May 2026 23:38:33 +0000
+Message-ID: <516646.r4224296321@nixpkgs.nixlore.dev>
+In-Reply-To: <516646@nixpkgs.nixlore.dev>
+References: <516646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516675#issuecomment-4375347012
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516646#pullrequestreview-4224296321
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropped the addition of `yadmMinimal` to please CI. Otherwise it complains that a new package does not set `__structuredAttrs` & `strictDeps`. Properly fixing that probably requires changes to `resholve.mkDerivation`
+Approved.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
