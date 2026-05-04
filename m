@@ -1,27 +1,27 @@
-From: "gamebeaker" <gamebeaker@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Modelio: init at 5.4.1
-Date: Mon, 04 May 2026 19:32:09 +0000
-Message-ID: <508042.rc3183990850@nixpkgs.nixlore.dev>
-In-Reply-To: <508042.rc3096857067@nixpkgs.nixlore.dev>
-References: <508042@nixpkgs.nixlore.dev> <508042.rc3096857067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: init at 0.8.3
+Date: Mon, 04 May 2026 21:00:14 +0000
+Message-ID: <507754.rc3184487794@nixpkgs.nixlore.dev>
+In-Reply-To: <507754.rc3183882824@nixpkgs.nixlore.dev>
+References: <507754@nixpkgs.nixlore.dev> <507754.rc3183882824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508042#discussion_r3183990850
-X-GitHub-Login: gamebeaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507754#discussion_r3184487794
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/modelio/package.nix b/pkgs/by-name/mo/modelio/package.nix
-> @@ -0,0 +1,127 @@
+> diff --git a/pkgs/by-name/ha/handy/package.nix b/pkgs/by-name/ha/handy/package.nix
+> @@ -0,0 +1,270 @@
 > [...]
-> +    rm -rf usr/lib/modelio-open-source5.4/jre
 > +
-> +    mkdir -p $out/opt/modelio $out/bin
-> +    cp -r usr/lib/modelio-open-source5.4/* $out/opt/modelio
-> +
-> +    # Remove upstream's blanket TLS error suppression
-> +    substituteInPlace $out/opt/modelio/modelio.ini \
-> +      --replace-fail "-Dorg.eclipse.swt.internal.webkitgtk.ignoretlserrors=true" ""
+> +  buildInputs = [
+> +    onnxruntime
+> +    openssl
+> +  ]
+> +  ++ gstPlugins
+> +  ++ lib.optionals stdenv.hostPlatform.isLinux [
+> +    webkitgtk_4_1
 
-@SuperSandro2000 is that the reason that this program won't get merged?
+Can't test this right now. @totoroot I brought us to 6_0_0 which is the next bump. Will you let us know if it all works?
