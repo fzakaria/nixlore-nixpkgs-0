@@ -1,23 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.opensnitch-ebpf: fix build with kernel >= 6.19
-Date: Mon, 04 May 2026 17:29:13 +0000
-Message-ID: <514928.rc3183288036@nixpkgs.nixlore.dev>
-In-Reply-To: <514928.rc3183122959@nixpkgs.nixlore.dev>
-References: <514928@nixpkgs.nixlore.dev> <514928.rc3183122959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file: 5.45 -> 5.47
+Date: Mon, 04 May 2026 17:57:27 +0000
+Message-ID: <514964.c4373252084@nixpkgs.nixlore.dev>
+In-Reply-To: <514964@nixpkgs.nixlore.dev>
+References: <514964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514928#discussion_r3183288036
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514964#issuecomment-4373252084
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/opensnitch-ebpf/default.nix b/pkgs/os-specific/linux/opensnitch-ebpf/default.nix
-> @@ -18,6 +19,17 @@ stdenv.mkDerivation rec {
->  
->    inherit (opensnitch) src;
->  
-> +  patches = [
-> +    (fetchpatch2 {
+> `python3Packages.python-magic`
 
-The main issue around hash instability is fixed by `?full_index=1` - included here. (Only works on GH afaik.)
+Could you post please the full log @trofi?
