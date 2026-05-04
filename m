@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gemini-cli-bin: 0.39.1 -> 0.40.1
-Date: Mon, 04 May 2026 08:59:04 +0000
-Message-ID: <516385.patch.07d7411ae596@nixpkgs.nixlore.dev>
-In-Reply-To: <516385@nixpkgs.nixlore.dev>
-References: <516385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] gnutls: 3.8.12 -> 3.8.13
+Date: Mon, 04 May 2026 08:59:19 +0000
+Message-ID: <516386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516385/commits/07d7411ae5962e0445076e6bfe2e4960472586b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516386
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-25.11`, triggered by a label in #515016.
 
-diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-index fe494f0316ef..06ec7a8a9ea2 100644
---- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-@@ -11,11 +11,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gemini-cli-bin";
--  version = "0.39.1";
-+  version = "0.40.1";
- 
-   src = fetchzip {
-     url = "https://github.com/google-gemini/gemini-cli/releases/download/v${finalAttrs.version}/gemini-cli-bundle.zip";
--    hash = "sha256-mDKBquxjdeIpNOFOrL2Nnsxwr9Fz8FH/Ulhpiwrv1TA=";
-+    hash = "sha256-lSwBnrPX9RjKs0HVR64BcAhgzD4hVMethgnwRErXpDQ=";
-     stripRoot = false;
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516386
+base-commit: 542d76447871220c906b6668f85ef1cb989d590b
