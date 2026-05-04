@@ -1,15 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pricehist: move from 'pkgs/by-name'
-Date: Mon, 04 May 2026 09:28:49 +0000
-Message-ID: <506791.c4369836111@nixpkgs.nixlore.dev>
-In-Reply-To: <506791@nixpkgs.nixlore.dev>
-References: <506791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] texlive.withPackages: use new buildEnv (finalAttrs: ...), init texliveFullWithDocs
+Date: Mon, 04 May 2026 18:18:29 +0000
+Message-ID: <506700.c4373393826@nixpkgs.nixlore.dev>
+In-Reply-To: <506700@nixpkgs.nixlore.dev>
+References: <506700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506791#issuecomment-4369836111
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506700#issuecomment-4373393826
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcin-serwin because the package is importable, notably as a price source in beancount ledgers.
+I'm trying to run nixpkgs-review, but it shows evaluation failures complaining failed `androidndkPkgs_27.clang` evaluation when attempting a string interpolation `"androidndkPkgs_${crossSystem.androidNdkVersion}"` while `crossSystem.androidNdkVersion` was `null`.
+
+https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/25305127629/job/74179364561
+
+I anticipate that the issue was result from the `master` branch commits when the CI generates the evaluation result comparison for this PR, so I'll re-run the evaluation jobs to see if it resolves the issue.
