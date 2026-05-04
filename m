@@ -1,72 +1,50 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.seq: don't override meta
-Date: Mon, 04 May 2026 14:13:06 +0000
-Message-ID: <516521.patch.1f9ac8fbbed8@nixpkgs.nixlore.dev>
-In-Reply-To: <516521@nixpkgs.nixlore.dev>
-References: <516521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.camlp4: set license
+Date: Mon, 04 May 2026 14:13:22 +0000
+Message-ID: <516522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516521/commits/1f9ac8fbbed88208745527e4a7e91752e54d8550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516522
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/ocaml-modules/seq/default.nix | 25 +++++++++++--------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+source: https://github.com/camlp4/camlp4/blob/trunk/LICENSE
 
-diff --git a/pkgs/development/ocaml-modules/seq/default.nix b/pkgs/development/ocaml-modules/seq/default.nix
-index 9a4a6db31ce8..a7074d16c717 100644
---- a/pkgs/development/ocaml-modules/seq/default.nix
-+++ b/pkgs/development/ocaml-modules/seq/default.nix
-@@ -7,18 +7,19 @@
-   ocamlbuild,
- }:
- 
-+let
-+  meta = {
-+    license = lib.licenses.lgpl21;
-+    maintainers = [ lib.maintainers.vbgl ];
-+    homepage = "https://github.com/c-cube/seq";
-+    inherit (ocaml.meta) platforms;
-+  };
-+
-+in
- stdenv.mkDerivation (
-   {
-     version = "0.1";
-     pname = "ocaml${ocaml.version}-seq";
--
--    meta = {
--      license = lib.licenses.lgpl21;
--      maintainers = [ lib.maintainers.vbgl ];
--      homepage = "https://github.com/c-cube/seq";
--      inherit (ocaml.meta) platforms;
--    };
--
-   }
-   // (
-     if lib.versionOlder ocaml.version "4.07" then
-@@ -40,7 +41,9 @@ stdenv.mkDerivation (
- 
-         createFindlibDestdir = true;
- 
--        meta.description = "Compatibility package for OCaml’s standard iterator type starting from 4.07";
-+        meta = meta // {
-+          description = "Compatibility package for OCaml’s standard iterator type starting from 4.07";
-+        };
- 
-       }
-     else
-@@ -55,7 +58,9 @@ stdenv.mkDerivation (
-           cp META $out/lib/ocaml/${ocaml.version}/site-lib/seq
-         '';
- 
--        meta.description = "Dummy backward-compatibility package for iterators";
-+        meta = {
-+          description = "Dummy backward-compatibility package for iterators";
-+        };
- 
-       }
-   )
+#43716
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516522
+base-commit: b8b8208c95fa8ec83bd3b82e0529def22f94ff7e
