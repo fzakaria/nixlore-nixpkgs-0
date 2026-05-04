@@ -1,8 +1,8 @@
 From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] azure-pipelines-agent: init at v4.272.0
-Date: Mon, 04 May 2026 13:24:26 +0000
-Message-ID: <426308.closed.1777901066@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2026 13:24:37 +0000
+Message-ID: <426308.reopened.1777901077@nixpkgs.nixlore.dev>
 In-Reply-To: <426308@nixpkgs.nixlore.dev>
 References: <426308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
