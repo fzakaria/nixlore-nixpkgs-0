@@ -1,44 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyrefly: 0.62.0 -> 0.63.1
-Date: Mon, 04 May 2026 11:09:48 +0000
-Message-ID: <516453.patch.73268d836e41@nixpkgs.nixlore.dev>
-In-Reply-To: <516453@nixpkgs.nixlore.dev>
-References: <516453@nixpkgs.nixlore.dev>
+Subject: janeczku Calibre-Web Endpoint kobo_auth.py generate_auth_token improper authorization
+Date: Mon, 04 May 2026 11:11:07 +0000
+Message-ID: <516454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516453/commits/73268d836e41916c799ab759d3a39cb032e87c6a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516454
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f155de1df00b31b7aea760504f015fa3b65964a8)
----
- pkgs/by-name/py/pyrefly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2026-7709](https://nvd.nist.gov/vuln/detail/CVE-2026-7709)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1369)
+- affected package maintainers: cc @pborzenkov
 
-diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-index 896d4a94bce0..7689d016264b 100644
---- a/pkgs/by-name/py/pyrefly/package.nix
-+++ b/pkgs/by-name/py/pyrefly/package.nix
-@@ -10,17 +10,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pyrefly";
--  version = "0.62.0";
-+  version = "0.63.1";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "pyrefly";
-     tag = finalAttrs.version;
--    hash = "sha256-5KGHm4dtpqeabv+Qw2FK4GvE5K6saUfyVInTrd3+MWI=";
-+    hash = "sha256-BP3I+/YUkgURIQBptHieuHPrdkiJ/H08arL2QZ3jhZ4=";
-   };
- 
-   buildAndTestSubdir = "pyrefly";
--  cargoHash = "sha256-MWnz6KGrKduC2CmLcojd7I6C3M8PR9k3FgCWU+X+KCo=";
-+  cargoHash = "sha256-41EaxJ2VsIkAe9OsV5zUfkxGBxACxmWoM1Imqoah8mI=";
- 
-   buildInputs = [ rust-jemalloc-sys ];
- 
+## Description
+
+A vulnerability was identified in janeczku Calibre-Web up to 0.6.26. The impacted element is the function generate_auth_token of the file cps/kobo_auth.py of the component Endpoint. Such manipulation of the argument user_id leads to improper authorization. The attack may be launched remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.
+
+## References
+
+- [VDB-360885 | janeczku Calibre-Web Endpoint kobo_auth.py generate_auth_token improper authorization](https://vuldb.com/vuln/360885) (`vdb-entry`, `technical-description`)
+- https://drive.google.com/drive/folders/1rosrcfxcHrQM7_GOiBwzY_GnCfXoFuVR?usp=drive_link (`exploit`)
+
+**6.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L/E:P/RL:X/RC:R
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): Low (L)
+- Exploit Code Maturity (E): Proof-of-Concept (P)
+- Remediation Level (RL): Not Defined (X)
+- Report Confidence (RC): Reasonable (R)
+
+Affected packages
+- `calibre-web` (0.6.25@nixos-25.11, 0.6.26-unstable-2026-03-01@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/516454
