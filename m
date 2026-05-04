@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.linode-metadata: 0.3.4 -> 0.3.5
-Date: Mon, 04 May 2026 21:17:48 +0000
-Message-ID: <516312.r4223587469@nixpkgs.nixlore.dev>
-In-Reply-To: <516312@nixpkgs.nixlore.dev>
-References: <516312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Add extra substitution for `bashcompletiondir` in M4 script
+Date: Mon, 04 May 2026 21:18:44 +0000
+Message-ID: <516228.c4374557001@nixpkgs.nixlore.dev>
+In-Reply-To: <516228@nixpkgs.nixlore.dev>
+References: <516228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516312#pullrequestreview-4223587469
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516228#issuecomment-4374557001
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Nobody else is experiencing this, and hydra is building it. So it seems to be unique to your configuration.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Can reproduce this using the stock nixos kernel and zfs? edit: i guess you answered yes to this?
