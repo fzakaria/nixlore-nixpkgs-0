@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/tetrd: remove CAP_DAC_OVERRIDE
-Date: Mon, 04 May 2026 12:16:07 +0000
-Message-ID: <516482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tetrd: remove CAP_DAC_OVERRIDE
+Date: Mon, 04 May 2026 12:16:08 +0000
+Message-ID: <516482.patch.df866b21b052@nixpkgs.nixlore.dev>
+In-Reply-To: <516482@nixpkgs.nixlore.dev>
+References: <516482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516482/commits/df866b21b052729901e79de47fa8a8507a0aeeae
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #516307.
+That's just a bonkers capability to hand out because a program uses
+stupid paths that it does not have permissions on.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b1732ebd4e638b52cdbae6af1f30cc9a325a4951)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516482
-base-commit: 5a843f4b898fc6a4be217d06bd46222640313af4
+ nixos/modules/services/networking/tetrd.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/networking/tetrd.nix b/nixos/modules/services/networking/tetrd.nix
+index 939c1227886f..2ee30badc1f8 100644
+--- a/nixos/modules/services/networking/tetrd.nix
++++ b/nixos/modules/services/networking/tetrd.nix
+@@ -86,17 +86,14 @@
+ 
+           BindPaths = [
+             "/etc/tetrd/resolv.conf:/etc/resolv.conf"
+-            "/run"
+-            "/var/log"
++            "/run/tetrd:/run"
+           ];
+ 
+           CapabilityBoundingSet = [
+-            "CAP_DAC_OVERRIDE"
+             "CAP_NET_ADMIN"
+           ];
+ 
+           AmbientCapabilities = [
+-            "CAP_DAC_OVERRIDE"
+             "CAP_NET_ADMIN"
+           ];
+         };
