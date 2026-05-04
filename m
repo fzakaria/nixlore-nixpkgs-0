@@ -1,32 +1,30 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] yadm: set `strictDeps` & `__structuredAttrs` to true
-Date: Mon, 04 May 2026 23:16:21 +0000
-Message-ID: <516675.patch.795bc3c27d10@nixpkgs.nixlore.dev>
-In-Reply-To: <516675@nixpkgs.nixlore.dev>
-References: <516675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.git: 2.35pre20260503 -> 2.35pre20260504
+Date: Mon, 04 May 2026 23:16:36 +0000
+Message-ID: <516666.c4375220182@nixpkgs.nixlore.dev>
+In-Reply-To: <516666@nixpkgs.nixlore.dev>
+References: <516666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516675/commits/795bc3c27d1060fbee3f1b1c2ff17bffaf2e7276
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516666#issuecomment-4375220182
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yadm/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yadm/package.nix b/pkgs/by-name/ya/yadm/package.nix
-index a3423c51e99b..09a35130fb86 100644
---- a/pkgs/by-name/ya/yadm/package.nix
-+++ b/pkgs/by-name/ya/yadm/package.nix
-@@ -43,6 +43,9 @@ resholve.mkDerivation (finalAttrs: {
-   pname = "yadm";
-   version = "3.5.0";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [ installShellFiles ];
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516666`
+Commit: `58b06ea575b03f82289f3347bacb34cbd08d832e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- nixVersions.git
+- nixVersions.git.dev
+- nixVersions.git.doc
+- nixVersions.git.man
