@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb-surrealkv: init at 2.6.1
-Date: Mon, 04 May 2026 11:56:53 +0000
-Message-ID: <510806.merged.1777895813@nixpkgs.nixlore.dev>
-In-Reply-To: <510806@nixpkgs.nixlore.dev>
-References: <510806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pngoptimizer: fix build with gcc15
+Date: Mon, 04 May 2026 12:29:18 +0000
+Message-ID: <510833.c4371037828@nixpkgs.nixlore.dev>
+In-Reply-To: <510833@nixpkgs.nixlore.dev>
+References: <510833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510806
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510833#issuecomment-4371037828
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a696c2de57c31425f5329ccaaf21d484e8aa0712.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 510833`
+Commit: `03f31c673735a3dea004d7b3a91fd2cced274898`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pngoptimizer
