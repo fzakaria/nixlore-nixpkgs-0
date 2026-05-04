@@ -1,39 +1,57 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mihem" <mihem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] reaction.plugins.reaction-plugin-nftables: init
-Date: Mon, 04 May 2026 20:25:43 +0000
-Message-ID: <516622.patch.af463e6ac3ee@nixpkgs.nixlore.dev>
-In-Reply-To: <516622@nixpkgs.nixlore.dev>
-References: <516622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.116 -> 1.118.1
+Date: Mon, 04 May 2026 20:26:19 +0000
+Message-ID: <516615.c4374235857@nixpkgs.nixlore.dev>
+In-Reply-To: <516615@nixpkgs.nixlore.dev>
+References: <516615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516622/commits/af463e6ac3eef4062c34abbb5a9f2ebab8a11da7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516615#issuecomment-4374235857
+X-GitHub-Login: mihem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../reaction/plugins/reaction-plugin-nftables.nix  | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
- create mode 100644 pkgs/by-name/re/reaction/plugins/reaction-plugin-nftables.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/reaction/plugins/reaction-plugin-nftables.nix b/pkgs/by-name/re/reaction/plugins/reaction-plugin-nftables.nix
-new file mode 100644
-index 000000000000..5fb7abb92d33
---- /dev/null
-+++ b/pkgs/by-name/re/reaction/plugins/reaction-plugin-nftables.nix
-@@ -0,0 +1,14 @@
-+{
-+  nftables,
-+  pkg-config,
-+  rustPlatform,
-+  reaction,
-+  ...
-+}:
-+reaction.mkReactionPlugin "reaction-plugin-nftables" {
-+  buildInputs = [ nftables ];
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+    pkg-config
-+  ];
-+}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516615`
+Commit: [`1708fa65980eafe592a98d0efa44332cfb980419`](https://github.com/NixOS/nixpkgs/commit/1708fa65980eafe592a98d0efa44332cfb980419) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1708fa65980eafe592a98d0efa44332cfb980419..pull/516615/head))
+Merge: [`0f51516892459dbf610e9b9ae820ba68d295b79f`](https://github.com/NixOS/nixpkgs/commit/0f51516892459dbf610e9b9ae820ba68d295b79f)
+
+Logs: https://github.com/mihem/nixpkgs-review-gha/actions/runs/25341412117
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode
+- vscode-fhs
+- vscode-with-extensions
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode
+- vscode-fhs
+- vscode-with-extensions
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- vscode
+- vscode-with-extensions
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- vscode
+- vscode-with-extensions
