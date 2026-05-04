@@ -1,63 +1,98 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-statemachine: init at 3.0.0
-Date: Mon, 04 May 2026 01:41:46 +0000
-Message-ID: <516292.c4367734219@nixpkgs.nixlore.dev>
-In-Reply-To: <516292@nixpkgs.nixlore.dev>
-References: <516292@nixpkgs.nixlore.dev>
+Subject: linuxKernel.kernels.*: `.override { version = ...; }` does not work
+Date: Mon, 04 May 2026 01:43:35 +0000
+Message-ID: <516301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516292#issuecomment-4367734219
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516301
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 516292`
-Commit: [`920f241cab5b13516434158efec1d998fa6b01b2`](https://github.com/NixOS/nixpkgs/commit/920f241cab5b13516434158efec1d998fa6b01b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/920f241cab5b13516434158efec1d998fa6b01b2..pull/516292/head))
-Merge: [`c808639646dd040c8336af9765dea6617623aea9`](https://github.com/NixOS/nixpkgs/commit/c808639646dd040c8336af9765dea6617623aea9)
+### Describe the bug
 
-Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/25296820183
+Attempting to do:
+
+```
+        mkRtKernel =
+          baseKernel:
+          baseKernel.override (originalArgs: {
+            version = "${originalArgs.version}-rt";
+            structuredExtraConfig = with lib.kernel; {
+              EXPERT = yes;
+              PREEMPT_RT = yes;
+              # Incompatible with PREEMPT_RT
+              DRM_I915_GVT = lib.mkForce unset;
+              DRM_I915_GVT_KVMGT = lib.mkForce unset;
+            };
+          });
+```
+
+Successfully enables PREEMPT_RT, but does *not* override the version. Neither did `.overrideAttrs`, nor did `structuredExtraConfig.LOCALVERSION`. 
+
+```
+nix eval .#kernels.linux_latest.version --show-trace
+warning: Git tree '/home/gavin/repos/nixos-linux-rt' is dirty
+"7.0.3"
+```
+
+### Steps to reproduce
+
+See above
+
+### Expected behaviour
+
+Version is overridden.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.0.1, NixOwOS, 26.05 (Yarara), 26.05.20260427.1c3fe55`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.6`
+ - nixpkgs: `/nix/store/l61vfkyy0qrnz9bmgx84fa7z3bjzhyp4-source`
+
+### Notify maintainers
+
+@NixOS/linux-kernel 
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- python313Packages.python-statemachine
-- python313Packages.python-statemachine.dist
-- python314Packages.python-statemachine
-- python314Packages.python-statemachine.dist
 
----
-### `aarch64-linux`
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 4 packages built:
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- python313Packages.python-statemachine
-- python313Packages.python-statemachine.dist
-- python314Packages.python-statemachine
-- python314Packages.python-statemachine.dist
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.python-statemachine
-- python313Packages.python-statemachine.dist
-- python314Packages.python-statemachine
-- python314Packages.python-statemachine.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.python-statemachine
-- python313Packages.python-statemachine.dist
-- python314Packages.python-statemachine
-- python314Packages.python-statemachine.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/516301
