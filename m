@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlever: 0.5.46 -> 0.5.47
-Date: Mon, 04 May 2026 13:36:30 +0000
-Message-ID: <516299.c4371490307@nixpkgs.nixlore.dev>
-In-Reply-To: <516299@nixpkgs.nixlore.dev>
-References: <516299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.39.1 -> 0.40.1
+Date: Mon, 04 May 2026 13:36:37 +0000
+Message-ID: <516385.c4371491045@nixpkgs.nixlore.dev>
+In-Reply-To: <516385@nixpkgs.nixlore.dev>
+References: <516385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516299#issuecomment-4371490307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516385#issuecomment-4371491045
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eljamm wants to merge this PR.
+@ljxfstorm wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: eljamm is a maintainer of all touched packages on the master branch.
+- :white_check_mark: ljxfstorm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ljxfstorm is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
