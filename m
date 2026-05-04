@@ -1,63 +1,50 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.neo: 0.14.3 -> 0.14.4; skip incompatible test
-Date: Mon, 04 May 2026 16:40:36 +0000
-Message-ID: <516564.c4372753014@nixpkgs.nixlore.dev>
-In-Reply-To: <516564@nixpkgs.nixlore.dev>
-References: <516564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pocket-tts: 2.0.0 -> 2.1.0
+Date: Mon, 04 May 2026 16:41:59 +0000
+Message-ID: <516570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516564#issuecomment-4372753014
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516570
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 516564`
-Commit: [`1a1e595cc53a9f7c17d629584c3ff00e869e65e9`](https://github.com/NixOS/nixpkgs/commit/1a1e595cc53a9f7c17d629584c3ff00e869e65e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1a1e595cc53a9f7c17d629584c3ff00e869e65e9..pull/516564/head))
-Merge: [`c4d85bdf6d55c8f7b0eb12610aa2dd6dbbcc93a5`](https://github.com/NixOS/nixpkgs/commit/c4d85bdf6d55c8f7b0eb12610aa2dd6dbbcc93a5)
+Diff: https://github.com/kyutai-labs/pocket-tts/compare/v2.0.0...v2.1.0
+Changelog: https://github.com/kyutai-labs/pocket-tts/releases/tag/v2.1.0
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25330487036
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 4 packages built:
-
-- python313Packages.neo
-- python313Packages.neo.dist
-- python314Packages.neo
-- python314Packages.neo.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.neo
-- python313Packages.neo.dist
-- python314Packages.neo
-- python314Packages.neo.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.neo
-- python313Packages.neo.dist
-- python314Packages.neo
-- python314Packages.neo.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.neo
-- python313Packages.neo.dist
-- python314Packages.neo
-- python314Packages.neo.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/516570
+base-commit: d899006c29e958476f23ce45e0043e1bf92102e7
