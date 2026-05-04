@@ -1,48 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.deezer-python: 7.2.0 -> 7.3.0
-Date: Mon, 04 May 2026 12:18:09 +0000
-Message-ID: <516485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.deezer-python: 7.2.0 -> 7.3.0
+Date: Mon, 04 May 2026 12:18:10 +0000
+Message-ID: <516485.patch.b61e03817c4f@nixpkgs.nixlore.dev>
+In-Reply-To: <516485@nixpkgs.nixlore.dev>
+References: <516485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516485/commits/b61e03817c4ff1d05bc75bbf59d62ee538560982
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/browniebroke/deezer-python/releases/tag/v7.3.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516485
-base-commit: b3008cd737719d099d10f6ed9826c6c1dcc76247
+ pkgs/development/python-modules/deezer-python/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/deezer-python/default.nix b/pkgs/development/python-modules/deezer-python/default.nix
+index f644f48ac660..61837637675d 100644
+--- a/pkgs/development/python-modules/deezer-python/default.nix
++++ b/pkgs/development/python-modules/deezer-python/default.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   httpx,
+   setuptools,
++  pytest-asyncio,
+   pytest-cov-stub,
+   pytest-mock,
+   pytest-vcr,
+@@ -14,14 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "deezer-python";
+-  version = "7.2.0";
++  version = "7.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "browniebroke";
+     repo = "deezer-python";
+     tag = "v${version}";
+-    hash = "sha256-j7FiZJX2YIYs03bKKu2e+ByElp5oYpmpUheVr8BVXZo=";
++    hash = "sha256-pCrPlEbt5Mx8qGjewR5+Z/W7rFEehqd7QRrtvPGyKJk=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -30,6 +31,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     environs
++    pytest-asyncio
+     pytest-cov-stub
+     pytest-mock
+     pytest-vcr
