@@ -1,52 +1,56 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hof: fix build with Go 1.26
-Date: Mon, 04 May 2026 10:16:53 +0000
-Message-ID: <516424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hof: fix build with Go 1.26
+Date: Mon, 04 May 2026 10:16:54 +0000
+Message-ID: <516424.patch.557b6ece8b23@nixpkgs.nixlore.dev>
+In-Reply-To: <516424@nixpkgs.nixlore.dev>
+References: <516424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516424/commits/557b6ece8b230a740e2deaf35444d73210fb0f3c
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra Failure (Click the banner to go to Hydra build report):
-
-[![](https://hydra-banner.harinn.dev/build/327015796)](https://hydra.nixos.org/build/327015796)
-
-ZHF: #516381 (Part of)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516424
-base-commit: 0b7edfa96a80213912f075c586bd01e0e48452dc
+ pkgs/by-name/ho/hof/go-testdeps-modulepath.patch | 14 ++++++++++++++
+ pkgs/by-name/ho/hof/package.nix                  |  5 +++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/by-name/ho/hof/go-testdeps-modulepath.patch
+
+diff --git a/pkgs/by-name/ho/hof/go-testdeps-modulepath.patch b/pkgs/by-name/ho/hof/go-testdeps-modulepath.patch
+new file mode 100644
+index 000000000000..a30d79f09458
+--- /dev/null
++++ b/pkgs/by-name/ho/hof/go-testdeps-modulepath.patch
+@@ -0,0 +1,14 @@
++diff --git a/script/runtime/exe.go b/script/runtime/exe.go
++index d15bf50f..66f784a4 100644
++--- a/script/runtime/exe.go
+++++ b/script/runtime/exe.go
++@@ -140,6 +140,9 @@ func (nopTestDeps) WriteProfileTo(name string, w io.Writer, debug int) error {
++ func (nopTestDeps) ImportPath() string {
++ 	return ""
++ }
+++func (nopTestDeps) ModulePath() string {
+++	return ""
+++}
++ func (nopTestDeps) StartTestLog(w io.Writer) {}
++ 
++ func (nopTestDeps) StopTestLog() error {
+diff --git a/pkgs/by-name/ho/hof/package.nix b/pkgs/by-name/ho/hof/package.nix
+index 75abe20896c5..f5884c8649ff 100644
+--- a/pkgs/by-name/ho/hof/package.nix
++++ b/pkgs/by-name/ho/hof/package.nix
+@@ -17,6 +17,11 @@ buildGoModule (finalAttrs: {
+     hash = "sha256-okc11mXqB/PaXd0vsRuIIL70qWSFprvsZJtE6PvCaIg=";
+   };
+ 
++  patches = [
++    # https://github.com/hofstadter-io/hof/pull/411
++    ./go-testdeps-modulepath.patch
++  ];
++
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   vendorHash = "sha256-mLOWnHzKw/B+jFNuswejEnYbPxFkk95I/BWeHRTH55I=";
