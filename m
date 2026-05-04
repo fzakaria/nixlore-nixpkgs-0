@@ -1,50 +1,30 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.obfsproxy: set license
-Date: Mon, 04 May 2026 11:34:56 +0000
-Message-ID: <516471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.obfsproxy: set license
+Date: Mon, 04 May 2026 11:34:57 +0000
+Message-ID: <516471.patch.7f2c301aa8c9@nixpkgs.nixlore.dev>
+In-Reply-To: <516471@nixpkgs.nixlore.dev>
+References: <516471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516471/commits/7f2c301aa8c96a0d38fd646322a534500c1dba37
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 source: $src/LICENSE
-
-#43716
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516471
-base-commit: 90aaa824628c78dd566f74b88c87f9ae12e715de
+ pkgs/development/python-modules/obfsproxy/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/obfsproxy/default.nix b/pkgs/development/python-modules/obfsproxy/default.nix
+index 523f625c44a8..3f262cb7ddd2 100644
+--- a/pkgs/development/python-modules/obfsproxy/default.nix
++++ b/pkgs/development/python-modules/obfsproxy/default.nix
+@@ -38,5 +38,6 @@ buildPythonPackage rec {
+     description = "Pluggable transport proxy";
+     homepage = "https://www.torproject.org/projects/obfsproxy";
+     maintainers = with lib.maintainers; [ thoughtpolice ];
++    license = lib.licenses.bsd3;
+   };
+ }
