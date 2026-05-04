@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvarlink: 24 -> 24.0.1
-Date: Mon, 04 May 2026 13:12:47 +0000
-Message-ID: <500379.merged.1777900367@nixpkgs.nixlore.dev>
-In-Reply-To: <500379@nixpkgs.nixlore.dev>
-References: <500379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookstack: 25.12.8 -> 26.03.3
+Date: Mon, 04 May 2026 17:06:06 +0000
+Message-ID: <500552.c4372923740@nixpkgs.nixlore.dev>
+In-Reply-To: <500552@nixpkgs.nixlore.dev>
+References: <500552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500379
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500552#issuecomment-4372923740
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bc9a0c48fc126b38822537d8292db7df022509d.
+@NixOS/nixpkgs-merge-bot merge
