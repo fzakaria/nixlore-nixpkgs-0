@@ -1,55 +1,30 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlever-control: 0.5.46 -> 0.5.47
-Date: Mon, 04 May 2026 09:58:07 +0000
-Message-ID: <516294.c4370104368@nixpkgs.nixlore.dev>
-In-Reply-To: <516294@nixpkgs.nixlore.dev>
-References: <516294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebm: allow static build
+Date: Mon, 04 May 2026 09:58:25 +0000
+Message-ID: <516400.c4370106767@nixpkgs.nixlore.dev>
+In-Reply-To: <516400@nixpkgs.nixlore.dev>
+References: <516400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516294#issuecomment-4370104368
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516400#issuecomment-4370106767
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#516294](https://github.com/NixOS/nixpkgs/pull/516294)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 516294`
-Commit: [`f09df215ef3572efb8b661d2dad2702052797414`](https://github.com/NixOS/nixpkgs/commit/f09df215ef3572efb8b661d2dad2702052797414) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f09df215ef3572efb8b661d2dad2702052797414..pull/516294/head))
-Merge: [`99de03b968489f963ed6c868893ec38de2ba7209`](https://github.com/NixOS/nixpkgs/commit/99de03b968489f963ed6c868893ec38de2ba7209)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/25309887958
+Command: `nixpkgs-review pr 516400`
+Commit: `e9a77a7cfeee23175726ab6e0b10abf2f5259e57`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 4 packages built:
 
-- qlever-control
-- qlever-control.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- qlever-control
-- qlever-control.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- qlever-control
-- qlever-control.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- qlever-control
-- qlever-control.dist
+- dash-mpd-cli
+- libwebm
+- libwebm.dev
+- shaka-packager
