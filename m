@@ -1,51 +1,50 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bpython: fix build
-Date: Mon, 04 May 2026 14:17:35 +0000
-Message-ID: <516519.c4371783479@nixpkgs.nixlore.dev>
-In-Reply-To: <516519@nixpkgs.nixlore.dev>
-References: <516519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop sbruder
+Date: Mon, 04 May 2026 14:21:10 +0000
+Message-ID: <516527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516519#issuecomment-4371783479
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516527
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+No [comments](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+commenter%3Asbruder) since September 2024 despite over 50 [review requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+created%3A%3E%3D2024-10-01+user-review-requested%3Asbruder). Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/33954594ec46166510795930ba8ebf0856249d4e/maintainers/README.md#losing-maintainer-status).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+@sbruder if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
 
-Command: `nixpkgs-review pr 516519`
-Commit: [`6fe81a7ff56bd1f78d69a0ea285300ff07a81f5c`](https://github.com/NixOS/nixpkgs/commit/6fe81a7ff56bd1f78d69a0ea285300ff07a81f5c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6fe81a7ff56bd1f78d69a0ea285300ff07a81f5c..pull/516519/head))
-Merge: [`6625284b140059f1e134e74b70088acaf909000e`](https://github.com/NixOS/nixpkgs/commit/6625284b140059f1e134e74b70088acaf909000e)
+## Things done
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25323909289
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.bpython
-- python313Packages.bpython.dist
-- python314Packages.bpython
-- python314Packages.bpython.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.bpython
-- python313Packages.bpython.dist
-- python314Packages.bpython
-- python314Packages.bpython.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/516527
+base-commit: 14d200fa0732321e4b0ff0c4b01c31f7d8aceef1
