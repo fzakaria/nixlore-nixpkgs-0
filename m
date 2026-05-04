@@ -1,41 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] solanum: mark broken on darwin
-Date: Mon, 04 May 2026 13:56:26 +0000
-Message-ID: <516517.patch.109fd88d0e51@nixpkgs.nixlore.dev>
-In-Reply-To: <516517@nixpkgs.nixlore.dev>
-References: <516517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mediawiki-langcodes: 0.2.21 -> 0.2.22
+Date: Mon, 04 May 2026 13:59:39 +0000
+Message-ID: <516466.merged.1777903179@nixpkgs.nixlore.dev>
+In-Reply-To: <516466@nixpkgs.nixlore.dev>
+References: <516466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516517/commits/109fd88d0e519e1508b7c2e6dfc7c9cedc4ac78c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516466
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Solanum is developed on Linux with glibc, but is currently portable
-> to most POSIX-compatible operating systems. However, this portability
-> is likely to be removed unless someone is willing to maintain it. If
-> you'd like to be that person, please let us know on IRC.
-
-But darwin apparently broke:
-
-In file included from librb/version.c:23:
-librb/../include/serno.h:1:10: fatal error: 'datecode.h' file not found
-    1 | #include "datecode.h"
-      |          ^~~~~~~~~~~~
----
- pkgs/by-name/so/solanum/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/so/solanum/package.nix b/pkgs/by-name/so/solanum/package.nix
-index 97c02654c93a..6807e5202869 100644
---- a/pkgs/by-name/so/solanum/package.nix
-+++ b/pkgs/by-name/so/solanum/package.nix
-@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   meta = {
-+    broken = stdenv.hostPlatform.isDarwin;
-     description = "IRCd for unified networks";
-     homepage = "https://github.com/solanum-ircd/solanum";
-     license = lib.licenses.gpl2Plus;
+Merged into master as b8b8208c95fa8ec83bd3b82e0529def22f94ff7e.
