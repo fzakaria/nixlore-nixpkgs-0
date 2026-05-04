@@ -1,15 +1,15 @@
-From: "blokyk" <blokyk@users.noreply.github.com>
+From: "zarins-zip" <zarins-zip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.modules: import attrsets with `.outPath` as paths
-Date: Mon, 04 May 2026 08:55:49 +0000
-Message-ID: <509749.c4369542620@nixpkgs.nixlore.dev>
-In-Reply-To: <509749@nixpkgs.nixlore.dev>
-References: <509749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cupsd: hide desktop entry if webInterface is disabled
+Date: Mon, 04 May 2026 10:17:56 +0000
+Message-ID: <509993.c4370236289@nixpkgs.nixlore.dev>
+In-Reply-To: <509993@nixpkgs.nixlore.dev>
+References: <509993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509749#issuecomment-4369542620
-X-GitHub-Login: blokyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509993#issuecomment-4370236289
+X-GitHub-Login: zarins-zip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey @roberth could you take a look at this PR again when you get some time? i've met yet another user who was confused by this when using npins, so i'm pretty confident this is an improvement for the module system
+Hello @SuperSandro2000, just checking in on the status of this PR. Please let me know if any further changes are required or if this change does not fit NixOS.
