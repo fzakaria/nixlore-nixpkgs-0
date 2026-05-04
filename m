@@ -1,58 +1,54 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ior: fix `gcc-15` build failure
-Date: Mon, 04 May 2026 10:54:05 +0000
-Message-ID: <516449.patch.84de183f602c@nixpkgs.nixlore.dev>
-In-Reply-To: <516449@nixpkgs.nixlore.dev>
-References: <516449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpu-burn: better cudaCapability selection
+Date: Mon, 04 May 2026 10:54:24 +0000
+Message-ID: <516450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516449/commits/84de183f602c26ab99281c24e52bf1067d240e9b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516450
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change thye build fails on `master` as
-https://hydra.nixos.org/build/327774029:
+## Things done
 
-```
-option.c: In function 'option_parse_token':
-option.c:325:19: error: too many arguments to function 'fp'; expected 0, have 1
-  325 |                   fp(arg);
-      |                   ^~ ~~~
-```
+Right now, when building with `cudaCapabilities = [ "9.0" "9.0a" ]`, gpu-burn is set to target `9.0a` which makes the resulting binary unnecessarily fragile.
 
-ZHF: #516381
+The `*a` suffix denotes an architecture-specific target: it unlocks Hopper-exclusive instructions and, in exchange, gives up forward compatibility and tightens the coupling between the PTX produced and the host driver's JIT compiler.
+Libraries like CUTLASS 3.x and FlashAttention-3 genuinely need `sm_90a`.
+gpu-burn does not: it's a plain stress loop with no Hopper-specific intrinsics, so building it against `sm_90a` provides zero performance benefit while introducing real failure modes.
+
+cc @NixOS/cuda-maintainers 
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/io/ior/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/by-name/io/ior/package.nix b/pkgs/by-name/io/ior/package.nix
-index 78a197edf480..9175f4017add 100644
---- a/pkgs/by-name/io/ior/package.nix
-+++ b/pkgs/by-name/io/ior/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   mpi,
-   perl,
-   autoreconfHook,
-@@ -19,6 +20,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-WsfJWHHfkiHZ+rPk6ck6mDErTXwt6Dhgm+yqOtw4Fvo=";
-   };
- 
-+  patches = [
-+    # Fix gcc-15 build:
-+    #   https://github.com/hpc/ior/pull/525
-+    (fetchpatch {
-+      name = "gcc-15.patch";
-+      url = "https://github.com/hpc/ior/commit/526c5ad06695a91a27163c520ce3305109f50bef.patch";
-+      hash = "sha256-HvbRMt2EcuO7kxLL9qKpozpNKEOmWuHkKQTSUhfU7/w=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
+GitHub: https://github.com/NixOS/nixpkgs/pull/516450
+base-commit: cd708efe554123c37deaa9d84bdcfeeca338b47c
