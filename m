@@ -1,19 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] palemoon-bin: 34.2.0 -> 34.2.2
-Date: Mon, 04 May 2026 11:00:02 +0000
-Message-ID: <516422.r4219407011@nixpkgs.nixlore.dev>
-In-Reply-To: <516422@nixpkgs.nixlore.dev>
-References: <516422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ior: fix `gcc-15` build failure
+Date: Mon, 04 May 2026 11:01:21 +0000
+Message-ID: <516449.c4370491393@nixpkgs.nixlore.dev>
+In-Reply-To: <516449@nixpkgs.nixlore.dev>
+References: <516449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516422#pullrequestreview-4219407011
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516449#issuecomment-4370491393
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested: Builds & runs.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Command: `nixpkgs-review pr 516449`
+Commit: `84de183f602c26ab99281c24e52bf1067d240e9b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ior
