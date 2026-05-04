@@ -1,19 +1,19 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencode: 1.14.31 -> 1.14.33
-Date: Mon, 04 May 2026 11:45:45 +0000
-Message-ID: <515954.c4370752889@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2026 11:47:36 +0000
+Message-ID: <515954.c4370763649@nixpkgs.nixlore.dev>
 In-Reply-To: <515954@nixpkgs.nixlore.dev>
 References: <515954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515954#issuecomment-4370752889
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515954#issuecomment-4370763649
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Let's revert the PR.
+> you can fix this line only, I think
 
-https://github.com/NixOS/nixpkgs/blob/3119ce605cdb5ce5f11c0767b866ef89a237021b/pkgs/by-name/op/opencode/package.nix#L78
+I know, but I haven't looked into what went wrong yet. And I don't have the time tackle this right now. Since I am not really available at the computer.
 
-you can fix this line only, I think
+(I may still update the package when I am back. It's just a matter of not rushing this.)
