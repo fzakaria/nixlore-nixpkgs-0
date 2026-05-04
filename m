@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport 25.11] knot-resolver_6: 6.2.0 -> 6.3.0
-Date: Mon, 04 May 2026 13:23:58 +0000
-Message-ID: <514715.merged.1777901038@nixpkgs.nixlore.dev>
-In-Reply-To: <514715@nixpkgs.nixlore.dev>
-References: <514715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/firefly-iii{,-data-importer}: don't run as nginx group
+Date: Mon, 04 May 2026 17:02:18 +0000
+Message-ID: <514719.r4221896602@nixpkgs.nixlore.dev>
+In-Reply-To: <514719@nixpkgs.nixlore.dev>
+References: <514719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514715
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514719#pullrequestreview-4221896602
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next-25.11 as e7c34e4c47efa8a805680fa0f58abf524fd46f47.
+Approved.
+
+Seems fine to me. I think I had originally written this because maybe some discussion had happened about making each php-fpm instance run as its own user at some point? I'm not sure if we want to go down that route or not, but the way the current implementation is structured, this should work well.
+
+Reviewed-by: savyajha <savyajha@users.noreply.github.com>
