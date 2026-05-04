@@ -1,23 +1,17 @@
-From: "Bad3r" <Bad3r@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.wfuzz: fix Python 3.13 plugin breakage and add netaddr runtime dep
-Date: Mon, 04 May 2026 19:57:05 +0000
-Message-ID: <516508.rc3184129827@nixpkgs.nixlore.dev>
-In-Reply-To: <516508.rc3182454999@nixpkgs.nixlore.dev>
-References: <516508@nixpkgs.nixlore.dev> <516508.rc3182454999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdk-aac-encoder: 1.0.6 -> 1.0.7
+Date: Mon, 04 May 2026 19:57:30 +0000
+Message-ID: <516142.r4223053342@nixpkgs.nixlore.dev>
+In-Reply-To: <516142@nixpkgs.nixlore.dev>
+References: <516142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516508#discussion_r3184129827
-X-GitHub-Login: Bad3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516142#pullrequestreview-4223053342
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wfuzz/default.nix b/pkgs/development/python-modules/wfuzz/default.nix
-> @@ -79,7 +79,7 @@ buildPythonPackage (finalAttrs: {
->    '';
->  
->    meta = {
-> -    changelog = "https://github.com/xmendez/wfuzz/releases/tag/${finalAttrs.src.tag}";
-> +    changelog = "https://github.com/xmendez/wfuzz/releases/tag/v${finalAttrs.version}";
+Approved.
 
-Done in [335d81bf74af](https://github.com/NixOS/nixpkgs/pull/516508/commits/335d81bf74af25114c97f5d003a466b91e2a84ac).
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
