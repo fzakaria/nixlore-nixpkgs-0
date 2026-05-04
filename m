@@ -1,44 +1,63 @@
-From: "K900" <me@0upti.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qtbase: backport crash fix for when freetype rendering fails
-Date: Mon, 04 May 2026 16:40:33 +0000
-Message-ID: <516569.patch.1ca5ef251d0e@nixpkgs.nixlore.dev>
-In-Reply-To: <516569@nixpkgs.nixlore.dev>
-References: <516569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.neo: 0.14.3 -> 0.14.4; skip incompatible test
+Date: Mon, 04 May 2026 16:40:36 +0000
+Message-ID: <516564.c4372753014@nixpkgs.nixlore.dev>
+In-Reply-To: <516564@nixpkgs.nixlore.dev>
+References: <516564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516569/commits/1ca5ef251d0e3945e4f092cb1d06cd026ee3d9c0
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516564#issuecomment-4372753014
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recommended by KDE upstream.
----
- pkgs/development/libraries/qt-6/modules/qtbase/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-index d195d42a6d56..7a44a498fe99 100644
---- a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
-@@ -88,6 +88,7 @@
-   wayland-scanner,
-   # options
-   qttranslations ? null,
-+  fetchpatch,
- }:
- 
- let
-@@ -244,6 +245,12 @@ stdenv.mkDerivation {
-     ./qmlimportscanner-import-path.patch
-     # don't pass qtbase's QML directory to qmlimportscanner if it's empty
-     ./skip-missing-qml-directory.patch
-+
-+    # backport crash fix
-+    (fetchpatch {
-+      url = "https://github.com/qt/qtbase/commit/1466f88633b2c29a6159a0c2eacd0c0d6601aa5e.diff";
-+      hash = "sha256-ubDAXF47SYagRAJ5SYyBxXl2PiHjAZo3xlYPDz1jRYM=";
-+    })
-   ];
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516564`
+Commit: [`1a1e595cc53a9f7c17d629584c3ff00e869e65e9`](https://github.com/NixOS/nixpkgs/commit/1a1e595cc53a9f7c17d629584c3ff00e869e65e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1a1e595cc53a9f7c17d629584c3ff00e869e65e9..pull/516564/head))
+Merge: [`c4d85bdf6d55c8f7b0eb12610aa2dd6dbbcc93a5`](https://github.com/NixOS/nixpkgs/commit/c4d85bdf6d55c8f7b0eb12610aa2dd6dbbcc93a5)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25330487036
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.neo
+- python313Packages.neo.dist
+- python314Packages.neo
+- python314Packages.neo.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.neo
+- python313Packages.neo.dist
+- python314Packages.neo
+- python314Packages.neo.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.neo
+- python313Packages.neo.dist
+- python314Packages.neo
+- python314Packages.neo.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.neo
+- python313Packages.neo.dist
+- python314Packages.neo
+- python314Packages.neo.dist
