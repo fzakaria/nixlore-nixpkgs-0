@@ -1,60 +1,52 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moon: 1.41.8 -> 2.2.3
-Date: Mon, 04 May 2026 12:22:28 +0000
-Message-ID: <516487.patch.84562da49f62@nixpkgs.nixlore.dev>
-In-Reply-To: <516487@nixpkgs.nixlore.dev>
-References: <516487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-04-24 -> 0-unstable-2026-05-02
+Date: Mon, 04 May 2026 12:22:49 +0000
+Message-ID: <516452.r4219979848@nixpkgs.nixlore.dev>
+In-Reply-To: <516452@nixpkgs.nixlore.dev>
+References: <516452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516487/commits/84562da49f622e3403656a7feb5777bb3f5dd00c
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516452#pullrequestreview-4219979848
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moon/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mo/moon/package.nix b/pkgs/by-name/mo/moon/package.nix
-index 42d00115174e..2420ebbfa9a4 100644
---- a/pkgs/by-name/mo/moon/package.nix
-+++ b/pkgs/by-name/mo/moon/package.nix
-@@ -4,6 +4,7 @@
-   rustPlatform,
-   fetchFromGitHub,
-   openssl,
-+  protobuf,
-   pkg-config,
-   versionCheckHook,
-   nix-update-script,
-@@ -14,24 +15,26 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "moon";
--  version = "1.41.8";
-+  version = "2.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = "moon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KPK1XE18A8vh5FlGIPizxWmEVPkJHcy6fvtFsOQlhok=";
-+    hash = "sha256-DLZ4JNz3NlcZtlEn6kHYRym85lxLQ7TsQAhisrjqk98=";
-   };
- 
--  cargoHash = "sha256-U3Hq5zy1dvG/sJA08bBi2mwMbTP2E5LLIpx0rMq2U1A=";
-+  cargoHash = "sha256-vWsUThZUzDD+K83DIou4xIsiSVp9FRm6dl8QrYD26Oc=";
- 
-   env = {
-     RUSTFLAGS = "-C strip=symbols";
-     OPENSSL_NO_VENDOR = 1;
-+    PROTOC = lib.getExe protobuf;
-   };
- 
-   buildInputs = [ openssl ];
-   nativeBuildInputs = [
-+    protobuf
-     pkg-config
-     installShellFiles
-     writableTmpDirAsHomeHook
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516452`
+Commit: `7ff055d3f3e99ed606c3ec74a723021664ee188d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
