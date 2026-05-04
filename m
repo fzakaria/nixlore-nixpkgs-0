@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typescript-go: 0-unstable-2026-04-24 -> 0-unstable-2026-05-02
-Date: Mon, 04 May 2026 11:08:32 +0000
-Message-ID: <516452.patch.7ff055d3f3e9@nixpkgs.nixlore.dev>
-In-Reply-To: <516452@nixpkgs.nixlore.dev>
-References: <516452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.62.0 -> 0.63.1
+Date: Mon, 04 May 2026 11:09:47 +0000
+Message-ID: <516453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516452/commits/7ff055d3f3e99ed606c3ec74a723021664ee188d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516453
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typescript-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #516216.
 
-diff --git a/pkgs/by-name/ty/typescript-go/package.nix b/pkgs/by-name/ty/typescript-go/package.nix
-index bb12b794d01b..ea3f8d7faf69 100644
---- a/pkgs/by-name/ty/typescript-go/package.nix
-+++ b/pkgs/by-name/ty/typescript-go/package.nix
-@@ -15,13 +15,13 @@ let
- in
- buildGoModule {
-   pname = "typescript-go";
--  version = "0-unstable-2026-04-24";
-+  version = "0-unstable-2026-05-02";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "typescript-go";
--    rev = "515d036f927aba8b468011098e2721335f0e2d00";
--    hash = "sha256-agEuOB7dnYZB6I5qA+/IdrGVSewg/8b74gRntwtaeaE=";
-+    rev = "2f6504c1b0efb1750abf948fe277981b50214093";
-+    hash = "sha256-PU4euqJAkBvzFzn0UemiFRfDciIi62KejRgcjbi5paQ=";
-     fetchSubmodules = false;
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516453
+base-commit: 5a843f4b898fc6a4be217d06bd46222640313af4
