@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: 1.21.3 -> 1.21.4
-Date: Mon, 04 May 2026 21:43:34 +0000
-Message-ID: <516613.merged.1777931014@nixpkgs.nixlore.dev>
-In-Reply-To: <516613@nixpkgs.nixlore.dev>
-References: <516613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] [measurement] disable nix in nixos tests
+Date: Mon, 04 May 2026 21:44:31 +0000
+Message-ID: <516645.c4374698113@nixpkgs.nixlore.dev>
+In-Reply-To: <516645@nixpkgs.nixlore.dev>
+References: <516645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516613
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516645#issuecomment-4374698113
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11bc09804e3a3a404395ac4df34fce88ed7432c9.
+The vast majority of NixOS tests shouldn't need Nix. I could even see us switching the default for external usage too, but it is better to start with just this first.
