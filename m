@@ -1,26 +1,30 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.pysdl3: allow update script to update docfiles
-Date: Mon, 04 May 2026 07:37:13 +0000
-Message-ID: <516273.rc3180010507@nixpkgs.nixlore.dev>
-In-Reply-To: <516273.patch.979abde7fb20@nixpkgs.nixlore.dev>
-References: <516273@nixpkgs.nixlore.dev> <516273.patch.979abde7fb20@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/blueman: remove duplicate `ExecStart`
+Date: Mon, 04 May 2026 07:38:43 +0000
+Message-ID: <516323.c4369104189@nixpkgs.nixlore.dev>
+In-Reply-To: <516323@nixpkgs.nixlore.dev>
+References: <516323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516273#discussion_r3180010507
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516323#issuecomment-4369104189
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysdl3/docfiles/darwin.nix b/pkgs/development/python-modules/pysdl3/docfiles/darwin.nix
-> @@ -0,0 +1,13 @@
-> +{ stdenv, fetchurl }:
-> +let
-> +  version = "0.9.11b0";
-> +in
-> +stdenv.mkDerivation {
-> +  pname = "Darwin-Docs.py";
-> +  inherit version;
-> +  # Needs to be accessible at ${attrPath}.src.url
+Right so in my approach I was trying to combine `mkIf cf.withApplet` with `systemd.user.services.blueman-applet.enable = cfg.withApplet;` and 
 
-Can you expand these comments a bit? It's not very clear what they are referring to.
+```nix
+systemd.user.services.blueman-applet = lib.mkIf cfg.withApplet {
+  serviceConfig = lib.mkIf cfg.withApplet {
+    ExecStart = "${pkgs.blueman}/bin/blueman-applet";
+    # OR
+    ExecStart = [ 
+      "" # Clears the existing ExecStart if I'm not wrong
+      "${pkgs.blueman}/bin/blueman-applet" # Define our own
+    ];
+  };
+};
+```
+
+But it was still a WIP. It would be nice if you could implement this, in case the user wants to enable/disable the applet. It's also fine with me if you want to completely remove the option :)
