@@ -1,15 +1,15 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: Add extra substitution for `bashcompletiondir` in M4 script
-Date: Mon, 04 May 2026 21:22:33 +0000
-Message-ID: <516228.c4374581268@nixpkgs.nixlore.dev>
-In-Reply-To: <516228@nixpkgs.nixlore.dev>
-References: <516228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxgw-neoxihei: 1.242 -> 1.300
+Date: Mon, 04 May 2026 21:23:05 +0000
+Message-ID: <516209.merged.1777929785@nixpkgs.nixlore.dev>
+In-Reply-To: <516209@nixpkgs.nixlore.dev>
+References: <516209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516228#issuecomment-4374581268
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516209
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can try and run an NixOS ISO in a VM, and see if I can still reproduce it, if that helps? That way its a clean environment, and has no lingering quirks of my config.
+Merged into master as c45673bf44e39853c4098bb49992ab833365f58d.
