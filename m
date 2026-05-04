@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luau: 0.718 -> 0.720
-Date: Mon, 04 May 2026 08:22:56 +0000
-Message-ID: <516374.patch.6bac182036c7@nixpkgs.nixlore.dev>
-In-Reply-To: <516374@nixpkgs.nixlore.dev>
-References: <516374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport 25.11] thunderbird-latest-unwrapped: 150.0 -> 150.0.1
+Date: Mon, 04 May 2026 08:24:04 +0000
+Message-ID: <516368.c4369351393@nixpkgs.nixlore.dev>
+In-Reply-To: <516368@nixpkgs.nixlore.dev>
+References: <516368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516374/commits/6bac182036c75712618c24b46d2578abf40bfaf2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516368#issuecomment-4369351393
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/luau/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/lu/luau/package.nix b/pkgs/by-name/lu/luau/package.nix
-index e94f1b447b26..cc2b70ce687c 100644
---- a/pkgs/by-name/lu/luau/package.nix
-+++ b/pkgs/by-name/lu/luau/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "luau";
--  version = "0.718";
-+  version = "0.720";
- 
-   src = fetchFromGitHub {
-     owner = "luau-lang";
-     repo = "luau";
-     tag = finalAttrs.version;
--    hash = "sha256-PB+sUCRmvz5ijdtPyDNxpP7asQAhe9GczEHx962GLKA=";
-+    hash = "sha256-OF0Zsy1O+9rCcOlWRiBmoets7dAZES4Yy6X4QJ3ZdvQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+I've switched to this on top of the finishing `staging-next-25.11`.
