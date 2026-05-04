@@ -1,19 +1,20 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file: 5.45 -> 5.47
-Date: Mon, 04 May 2026 22:24:52 +0000
-Message-ID: <514964.c4374947079@nixpkgs.nixlore.dev>
-In-Reply-To: <514964@nixpkgs.nixlore.dev>
-References: <514964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
+Date: Mon, 04 May 2026 23:55:59 +0000
+Message-ID: <514826.rc3185214542@nixpkgs.nixlore.dev>
+In-Reply-To: <514826.rc3178850327@nixpkgs.nixlore.dev>
+References: <514826@nixpkgs.nixlore.dev> <514826.rc3178850327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514964#issuecomment-4374947079
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#discussion_r3185214542
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Indeed this is `file`'s "fault":
-> 
-> * [`from_buffer()` issue with file-5.47 ahupp/python-magic#362](https://github.com/ahupp/python-magic/issues/362)
+> diff --git a/nixos/tests/yb.nix b/nixos/tests/yb.nix
 
-Magic would answer the resholve question as well. Glad there was another clue.
+from my comment in #504327 (pr was closed in favor of this one, idk why new pr tho)
+
+> While there are some tests for packages without a module in nixos/tests like aaaaxy, breitbandmessung and vscodium, there also seem to be inlined vm tests in packages like pulsemeter or lychee.
+> The contributing docs also don't say anything specific about vm tests for packages without a module, at least not as far as I can find.
