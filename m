@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koffan: 2.10.0 -> 2.11.0
-Date: Mon, 04 May 2026 21:25:48 +0000
-Message-ID: <516580.r4223634793@nixpkgs.nixlore.dev>
-In-Reply-To: <516580@nixpkgs.nixlore.dev>
-References: <516580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openfga-sdk: 0.10.2 -> 0.10.3
+Date: Mon, 04 May 2026 21:26:21 +0000
+Message-ID: <516584.r4223637955@nixpkgs.nixlore.dev>
+In-Reply-To: <516584@nixpkgs.nixlore.dev>
+References: <516584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516580#pullrequestreview-4223634793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516584#pullrequestreview-4223637955
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
