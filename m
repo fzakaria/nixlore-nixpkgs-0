@@ -1,79 +1,48 @@
-From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshp: init at 1.1.4
-Date: Mon, 04 May 2026 09:53:27 +0000
-Message-ID: <516412.patch.5e51996eaa2f@nixpkgs.nixlore.dev>
-In-Reply-To: <516412@nixpkgs.nixlore.dev>
-References: <516412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gwc: fix link to changelog
+Date: Mon, 04 May 2026 09:56:27 +0000
+Message-ID: <516413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516412/commits/5e51996eaa2f8264c89f908a0d219ad11de3838d
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516413
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-Co-authored-by: h7x4 <h7x4@nani.wtf>
----
- pkgs/by-name/ss/sshp/package.nix | 52 ++++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/ss/sshp/package.nix
+see issue https://github.com/NixOS/nixpkgs/issues/514132
 
-diff --git a/pkgs/by-name/ss/sshp/package.nix b/pkgs/by-name/ss/sshp/package.nix
-new file mode 100644
-index 000000000000..d0e0fea6110b
---- /dev/null
-+++ b/pkgs/by-name/ss/sshp/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  installShellFiles,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "sshp";
-+  version = "1.1.4";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "bahamas10";
-+    repo = "sshp";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4DrNGQQ1ETKuLiB3N+3KnRxx4BEhrCOgskpowbF/KWc=";
-+  };
-+
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -D sshp "$out/bin/sshp"
-+    installManPage man/sshp.1
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Parallel SSH Executor";
-+    mainProgram = "sshp";
-+    longDescription = ''
-+      sshp manages multiple ssh processes and handles coalescing the output to the terminal.
-+      By default, sshp will read a file of newline-separated hostnames or IPs and fork ssh
-+      subprocesses for them, redirecting the stdout and stderr streams of the child
-+      line-by-line to stdout of sshp itself.
-+    '';
-+    homepage = "https://github.com/bahamas10/sshp";
-+    license = lib.licenses.mit;
-+    platforms = with lib.platforms; linux ++ darwin ++ freebsd;
-+    maintainers = with lib.maintainers; [ theCapypara ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516413
+base-commit: fa72287967f343edb31d7e660db172234735a1a5
