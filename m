@@ -1,50 +1,31 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adoptopenjdk-icedtea-web: add licenses
-Date: Mon, 04 May 2026 09:01:32 +0000
-Message-ID: <516388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adoptopenjdk-icedtea-web: add licenses
+Date: Mon, 04 May 2026 09:01:33 +0000
+Message-ID: <516388.patch.291be73bd48b@nixpkgs.nixlore.dev>
+In-Reply-To: <516388@nixpkgs.nixlore.dev>
+References: <516388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516388/commits/291be73bd48b3cdd1cb3e66b171545950ee38f3e
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 source: https://github.com/adoptopenjdk/icedtea-web?tab=License-1-ov-file
-
-#43716
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516388
-base-commit: 914d25b1ea1846075526e1fb0fb593e9e149ac9d
+ pkgs/by-name/ad/adoptopenjdk-icedtea-web/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ad/adoptopenjdk-icedtea-web/package.nix b/pkgs/by-name/ad/adoptopenjdk-icedtea-web/package.nix
+index 6695557259d2..001e25a8ef7c 100644
+--- a/pkgs/by-name/ad/adoptopenjdk-icedtea-web/package.nix
++++ b/pkgs/by-name/ad/adoptopenjdk-icedtea-web/package.nix
+@@ -88,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
+       based on the NetX project.
+     '';
+     homepage = "https://github.com/adoptopenjdk/icedtea-web";
++    license = lib.licenses.WITH lib.licenses.gpl2Only lib.licenses.classpathException20;
+     platforms = lib.platforms.linux;
+   };
+ })
