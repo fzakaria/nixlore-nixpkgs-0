@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.marp-team.marp-vscode: 3.4.1 -> 3.5.0
-Date: Mon, 04 May 2026 00:49:27 +0000
-Message-ID: <516290.patch.d057035c767d@nixpkgs.nixlore.dev>
-In-Reply-To: <516290@nixpkgs.nixlore.dev>
-References: <516290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.makeDerivation: build less temporary lists
+Date: Mon, 04 May 2026 00:49:41 +0000
+Message-ID: <516258.r4217064936@nixpkgs.nixlore.dev>
+In-Reply-To: <516258@nixpkgs.nixlore.dev>
+References: <516258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516290/commits/d057035c767d725b18d951064896cd96de000e93
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516258#pullrequestreview-4217064936
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 2fd4eca2ca34..a948b4df1bfc 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2918,8 +2918,8 @@ let
-         mktplcRef = {
-           name = "marp-vscode";
-           publisher = "marp-team";
--          version = "3.4.1";
--          hash = "sha256-SS9GMib7ixL/KuMbavUVcOW6EBxxLN83ujg+clrTKrs=";
-+          version = "3.5.0";
-+          hash = "sha256-BH+9HK08+G2hZTanOuBplxl/cYpGrIqrapFGjNIX4QA=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+I was prepared to give an LGTM, but the eval report shows most stats actually regressing. I expected primops to regress, but not _everything_. I'd like to see a demonstration of a real time speedup from this, ideally from the profiler.
