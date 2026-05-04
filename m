@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsproxy: 0.81.2 -> 0.81.3
-Date: Mon, 04 May 2026 18:12:13 +0000
-Message-ID: <516589.patch.936419813891@nixpkgs.nixlore.dev>
-In-Reply-To: <516589@nixpkgs.nixlore.dev>
-References: <516589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lix_2_9{4,5}: 2.9{4,5}.1 -> 2.9{4,5}.2
+Date: Mon, 04 May 2026 18:12:29 +0000
+Message-ID: <516590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516589/commits/93641981389101837a6d922eab8535f252d51e0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516590
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dn/dnsproxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Address an exploitable integer overflow leading to privilege escalation.
+Read Lix release notes for more details.
 
-diff --git a/pkgs/by-name/dn/dnsproxy/package.nix b/pkgs/by-name/dn/dnsproxy/package.nix
-index c0aa3af4b213..9f7b1f063b15 100644
---- a/pkgs/by-name/dn/dnsproxy/package.nix
-+++ b/pkgs/by-name/dn/dnsproxy/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dnsproxy";
--  version = "0.81.2";
-+  version = "0.81.3";
- 
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = "dnsproxy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YjiLhfwuwuGvefySCi+eWSBj4hIOQTy4vGSifFcPDcA=";
-+    hash = "sha256-HEjwO9iKNKQj7XIJ7Me0Nt9H9AP6AVgm4Ox8VcfVgyQ=";
-   };
- 
-   vendorHash = "sha256-liX+AMxVBkxJSv1Ltt924Hjf10fho4G6tyt82tkzWZA=";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516590
+base-commit: 5d19301bdbce8761d4d4ecc303c5082b763b3f43
