@@ -1,18 +1,27 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python2Packages.pip: mark insecure
-Date: Mon, 04 May 2026 00:50:32 +0000
-Message-ID: <514922.r4217065846@nixpkgs.nixlore.dev>
-In-Reply-To: <514922@nixpkgs.nixlore.dev>
-References: <514922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
+Date: Mon, 04 May 2026 05:58:21 +0000
+Message-ID: <514826.rc3179612765@nixpkgs.nixlore.dev>
+In-Reply-To: <514826.rc3178848770@nixpkgs.nixlore.dev>
+References: <514826@nixpkgs.nixlore.dev> <514826.rc3178848770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514922#pullrequestreview-4217065846
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#discussion_r3179612765
+X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 560 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+> diff --git a/pkgs/by-name/yb/yb/package.nix b/pkgs/by-name/yb/yb/package.nix
+> @@ -1,97 +1,163 @@
+> [...]
+> +
+> +        LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
+> +        BINDGEN_EXTRA_CLANG_ARGS =
+> +          let
+> +            clangInclude = "${llvmPackages.libclang.lib}/lib/clang";
+> +            ver = lib.versions.major llvmPackages.release_version;
+> +          in
+> +          "-I${clangInclude}/${ver}/include";
+
+OK
