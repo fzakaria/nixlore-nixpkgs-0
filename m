@@ -1,50 +1,77 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "Benedikt Ritter" <beneritter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] motus: init at 0.4.0
-Date: Mon, 04 May 2026 09:46:14 +0000
-Message-ID: <516408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] motus: init at 0.4.0
+Date: Mon, 04 May 2026 09:46:15 +0000
+Message-ID: <516408.patch.8673085b0311@nixpkgs.nixlore.dev>
+In-Reply-To: <516408@nixpkgs.nixlore.dev>
+References: <516408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516408/commits/8673085b0311bbc2b7b37d53f89b170d883c4df9
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [motus](https://github.com/oleiade/motus), a dead simple password generator inspired by 1Password's password generator. It supports generating memorable passphrases, random passwords, and PIN codes, with optional clipboard integration.
-
-Note: there is a version mismatch between the `v0.4.0` release tag and the CLI crate version (`0.3.1`). This is a known upstream issue tracked at https://github.com/oleiade/motus/issues/58.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516408
-base-commit: 07b650446270ddb0601738538715475c958d6f6b
+ pkgs/by-name/mo/motus/package.nix | 52 +++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/mo/motus/package.nix
+
+diff --git a/pkgs/by-name/mo/motus/package.nix b/pkgs/by-name/mo/motus/package.nix
+new file mode 100644
+index 000000000000..62f652e17ce9
+--- /dev/null
++++ b/pkgs/by-name/mo/motus/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  rustPlatform,
++  stdenv,
++  libxcb,
++  versionCheckHook,
++  withClipboard ? true,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  __structuredAttrs = true;
++  pname = "motus";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "oleiade";
++    repo = "motus";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-lMNXg6YYTxAycxOiVtBGrSHpccLwerIQcY25K/NkqMo=";
++  };
++
++  cargoHash = "sha256-6MKEHnB2MJVB4cNvz3JYlhuzxhzsA+Pq5OkpLNoAEyU=";
++
++  buildAndTestSubdir = "crates/motus-cli";
++
++  # The CLI crate version was not bumped to match the v0.4.0 release tag:
++  # https://github.com/oleiade/motus/issues/58
++  postPatch = ''
++    substituteInPlace crates/motus-cli/src/main.rs \
++      --replace-fail '#[command(version = "0.3.1")]' '#[command(version = "${finalAttrs.version}")]'
++  '';
++
++  buildNoDefaultFeatures = !withClipboard;
++
++  buildInputs = lib.optionals (withClipboard && stdenv.hostPlatform.isLinux) [ libxcb ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Dead simple password generator";
++    homepage = "https://github.com/oleiade/motus";
++    changelog = "https://github.com/oleiade/motus/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ britter ];
++    mainProgram = "motus";
++  };
++})
