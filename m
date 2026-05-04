@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsimd: 13.2.0 -> 14.2.0
-Date: Sun, 03 May 2026 07:49:18 +0000
-Message-ID: <501953.closed.1777794558@nixpkgs.nixlore.dev>
-In-Reply-To: <501953@nixpkgs.nixlore.dev>
-References: <501953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireproxy: 1.1.2 -> 1.1.3
+Date: Mon, 04 May 2026 08:32:37 +0000
+Message-ID: <502008.c4369401003@nixpkgs.nixlore.dev>
+In-Reply-To: <502008@nixpkgs.nixlore.dev>
+References: <502008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501953
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502008#issuecomment-4369401003
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+fixed in https://github.com/NixOS/nixpkgs/pull/516379
