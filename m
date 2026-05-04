@@ -1,34 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.multiscale-spatial-image: fix build
-Date: Mon, 04 May 2026 10:44:12 +0000
-Message-ID: <516443.c4370387892@nixpkgs.nixlore.dev>
-In-Reply-To: <516443@nixpkgs.nixlore.dev>
-References: <516443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.zig-vim: move back to generated.nix
+Date: Mon, 04 May 2026 10:46:17 +0000
+Message-ID: <516410.merged.1777891577@nixpkgs.nixlore.dev>
+In-Reply-To: <516410@nixpkgs.nixlore.dev>
+References: <516410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516443#issuecomment-4370387892
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516410
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 516443`
-Commit: `fe5a63cd70a6c69f7d11dc066f7ae50de2584b85`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.itkwasm
-- python313Packages.itkwasm.dist
-- python313Packages.wasmtime
-- python313Packages.wasmtime.dist
-- python314Packages.itkwasm
-- python314Packages.itkwasm.dist
-- python314Packages.wasmtime
-- python314Packages.wasmtime.dist
+Merged into master as e7b6ff4aac6041bd0ddb759f59318305c17cf0b8.
