@@ -1,51 +1,30 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] complgen: 0.9.0 -> 0.9.1
-Date: Mon, 04 May 2026 18:44:16 +0000
-Message-ID: <516593.c4373576565@nixpkgs.nixlore.dev>
-In-Reply-To: <516593@nixpkgs.nixlore.dev>
-References: <516593@nixpkgs.nixlore.dev>
+Subject: Add to lib a helper function for composing / chaining overlays
+Date: Mon, 04 May 2026 18:46:20 +0000
+Message-ID: <516604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516593#issuecomment-4373576565
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516604
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This is more a PR-like issue, but I have actually no idea where such function would be correct to be added, so I want to open an issue about it first.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This is the function code I want to add:
+```nix
+# for formality: licensed under Unlicense, https://choosealicense.com/licenses/unlicense/
+{
+  chainOverlays =
+    overlays: final: prev:
+    builtins.foldl' (acc: elem: acc // elem final acc) prev overlays;
+}
+```
 
-Command: `nixpkgs-review pr 516593`
-Commit: [`4086e1233efe3463396dc1a51ffa5de783c70b81`](https://github.com/NixOS/nixpkgs/commit/4086e1233efe3463396dc1a51ffa5de783c70b81) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4086e1233efe3463396dc1a51ffa5de783c70b81..pull/516593/head))
-Merge: [`82083ea0820f89d36bd71de94cfb34cb57a6428d`](https://github.com/NixOS/nixpkgs/commit/82083ea0820f89d36bd71de94cfb34cb57a6428d)
+I want this function to be added because it took some time for me to figure that out, and because I think it is useful e.g. when publishing overlays via flakes. I esp. use it there to merge individual patching overlays of mine together so I can use them easier in other parts of my code. So I do not need to refer them one by one repeatedly, nor do I need to refer to them as a list at all those places.
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/25336256376
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- complgen
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- complgen
+When someone, esp. from the Nixpkgs maintainers, but not exclusively, knows a good place & wants to open a PR, feel free to do that. This code is not really worth it & I do not feel the need for a proper contribution on this one.
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- complgen
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- complgen
+GitHub: https://github.com/NixOS/nixpkgs/issues/516604
