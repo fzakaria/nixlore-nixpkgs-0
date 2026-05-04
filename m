@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zarins-zip" <zarins-zip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/cupsd: hide desktop entry if webInterface is disabled
-Date: Mon, 04 May 2026 14:46:09 +0000
-Message-ID: <509993.r4221030408@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2026 15:17:11 +0000
+Message-ID: <509993.c4372216140@nixpkgs.nixlore.dev>
 In-Reply-To: <509993@nixpkgs.nixlore.dev>
 References: <509993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509993#pullrequestreview-4221030408
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509993#issuecomment-4372216140
+X-GitHub-Login: zarins-zip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you squash the commits together and clean up the history? we do not want to preserve the review history. Otherwise LGTM
+Done, thank you for reviewing!
