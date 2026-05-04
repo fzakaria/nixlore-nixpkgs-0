@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202605021 -> 0.1.202605041
-Date: Mon, 04 May 2026 12:37:01 +0000
-Message-ID: <516488.c4371089143@nixpkgs.nixlore.dev>
-In-Reply-To: <516488@nixpkgs.nixlore.dev>
-References: <516488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.deezer-python: 7.2.0 -> 7.3.0
+Date: Mon, 04 May 2026 12:37:06 +0000
+Message-ID: <516485.c4371089657@nixpkgs.nixlore.dev>
+In-Reply-To: <516485@nixpkgs.nixlore.dev>
+References: <516485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516488#issuecomment-4371089143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516485#issuecomment-4371089657
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,21 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 516488`
-Commit: `f600b416d1ca7eaa286452f12df4a9e0a2d436f8`
+Command: `nixpkgs-review pr 516485`
+Commit: `65e935d9317703276c30122929e96860440154d4`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 4 packages built:
 
-- prowler
-- prowler.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
-- python314Packages.iamdata
-- python314Packages.iamdata.dist
-- python314Packages.py-iam-expand
-- python314Packages.py-iam-expand.dist
+- python313Packages.deezer-python
+- python313Packages.deezer-python.dist
+- python314Packages.deezer-python
+- python314Packages.deezer-python.dist
