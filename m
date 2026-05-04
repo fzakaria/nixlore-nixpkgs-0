@@ -1,15 +1,15 @@
-From: "hauskens" <hauskens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.41.90 -> 0.43.79
-Date: Mon, 04 May 2026 09:14:25 +0000
-Message-ID: <515909.c4369695257@nixpkgs.nixlore.dev>
-In-Reply-To: <515909@nixpkgs.nixlore.dev>
-References: <515909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repath-studio: 0.4.13 -> 0.4.14
+Date: Mon, 04 May 2026 09:14:41 +0000
+Message-ID: <516029.merged.1777886081@nixpkgs.nixlore.dev>
+In-Reply-To: <516029@nixpkgs.nixlore.dev>
+References: <516029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515909#issuecomment-4369695257
-X-GitHub-Login: hauskens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516029
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, PR for this already exist here: https://github.com/NixOS/nixpkgs/pull/495030
+Merged into master as 55d116f091e1ff1ba225e703f7f5c85b0db2c063.
