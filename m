@@ -1,95 +1,48 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] various: drop maintainership of some packges
-Date: Mon, 04 May 2026 18:50:14 +0000
-Message-ID: <516605.patch.2307b4032c3e@nixpkgs.nixlore.dev>
-In-Reply-To: <516605@nixpkgs.nixlore.dev>
-References: <516605@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_lix=5F2=5F94:_repair_build_for_mdbook_=E2=89=A5_0.5?=
+Date: Mon, 04 May 2026 18:50:22 +0000
+Message-ID: <516606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516605/commits/2307b4032c3e6d2b9850d34aeb853cfaa16e6927
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516606
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-cte/default.nix          | 2 +-
- pkgs/development/python-modules/django-pgactivity/default.nix   | 2 +-
- pkgs/development/python-modules/django-pglock/default.nix       | 2 +-
- pkgs/development/python-modules/django-tenants/default.nix      | 2 +-
- pkgs/development/python-modules/pytest-unmagic/default.nix      | 2 +-
- .../python-modules/tenant-schemas-celery/default.nix            | 2 +-
- 6 files changed, 6 insertions(+), 6 deletions(-)
+Oops, sorry. I dropped the patch in bb29bae6 as a mistake.
 
-diff --git a/pkgs/development/python-modules/django-cte/default.nix b/pkgs/development/python-modules/django-cte/default.nix
-index a12dc7f8b32a..d02b95fe402c 100644
---- a/pkgs/development/python-modules/django-cte/default.nix
-+++ b/pkgs/development/python-modules/django-cte/default.nix
-@@ -38,6 +38,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/dimagi/django-cte";
-     changelog = "https://github.com/dimagi/django-cte/blob/v${version}/CHANGELOG.md";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ jopejoe1 ];
-+    maintainers = [ ];
-   };
- }
-diff --git a/pkgs/development/python-modules/django-pgactivity/default.nix b/pkgs/development/python-modules/django-pgactivity/default.nix
-index facd4fca9050..54a0d9ade420 100644
---- a/pkgs/development/python-modules/django-pgactivity/default.nix
-+++ b/pkgs/development/python-modules/django-pgactivity/default.nix
-@@ -33,6 +33,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/AmbitionEng/django-pgactivity";
-     changelog = "https://github.com/AmbitionEng/django-pgactivity/blob/${version}/CHANGELOG.md";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ jopejoe1 ];
-+    maintainers = [ ];
-   };
- }
-diff --git a/pkgs/development/python-modules/django-pglock/default.nix b/pkgs/development/python-modules/django-pglock/default.nix
-index 41a321cfefb7..3e34403ba358 100644
---- a/pkgs/development/python-modules/django-pglock/default.nix
-+++ b/pkgs/development/python-modules/django-pglock/default.nix
-@@ -33,6 +33,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/AmbitionEng/django-pglock";
-     changelog = "https://github.com/AmbitionEng/django-pglock/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ jopejoe1 ];
-+    maintainers = [ ];
-   };
- }
-diff --git a/pkgs/development/python-modules/django-tenants/default.nix b/pkgs/development/python-modules/django-tenants/default.nix
-index 294fe6b6351c..aa54ea05527e 100644
---- a/pkgs/development/python-modules/django-tenants/default.nix
-+++ b/pkgs/development/python-modules/django-tenants/default.nix
-@@ -33,6 +33,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/django-tenants/django-tenants";
-     changelog = "https://github.com/django-tenants/django-tenants/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ jopejoe1 ];
-+    maintainers = [ ];
-   };
- }
-diff --git a/pkgs/development/python-modules/pytest-unmagic/default.nix b/pkgs/development/python-modules/pytest-unmagic/default.nix
-index 869bbfd65b03..07906b948ddc 100644
---- a/pkgs/development/python-modules/pytest-unmagic/default.nix
-+++ b/pkgs/development/python-modules/pytest-unmagic/default.nix
-@@ -37,6 +37,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/dimagi/pytest-unmagic";
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ jopejoe1 ];
-+    maintainers = [ ];
-   };
- }
-diff --git a/pkgs/development/python-modules/tenant-schemas-celery/default.nix b/pkgs/development/python-modules/tenant-schemas-celery/default.nix
-index ef3d528f1b05..6616ac04623a 100644
---- a/pkgs/development/python-modules/tenant-schemas-celery/default.nix
-+++ b/pkgs/development/python-modules/tenant-schemas-celery/default.nix
-@@ -29,6 +29,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/maciej-gol/tenant-schemas-celery";
-     changelog = "https://github.com/maciej-gol/tenant-schemas-celery/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ jopejoe1 ];
-+    maintainers = [ ];
-   };
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516606
+base-commit: 298ad96da1be5b450ef394ff2e07764cc249b9c2
