@@ -1,33 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
-Date: Mon, 04 May 2026 22:02:47 +0000
-Message-ID: <516655.patch.cf92b053db6c@nixpkgs.nixlore.dev>
-In-Reply-To: <516655@nixpkgs.nixlore.dev>
-References: <516655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bililiverecorder: Fix changelog URL
+Date: Mon, 04 May 2026 22:07:59 +0000
+Message-ID: <516578.r4223888920@nixpkgs.nixlore.dev>
+In-Reply-To: <516578@nixpkgs.nixlore.dev>
+References: <516578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516655/commits/cf92b053db6c1a31c9119a04bb1ac363908bbd46
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516578#pullrequestreview-4223888920
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/github-teams.json | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Approved.
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index e9fd10dbf1de..6296c340ca8b 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -40,9 +40,7 @@
-   "bazel": {
-     "description": "Maintenance of https://bazel.build/ and related packages",
-     "id": 5468470,
--    "maintainers": {
--      "Profpatsch": 3153638
--    },
-+    "maintainers": {},
-     "members": {
-       "aherrmann": 732652,
-       "avdv": 3471749,
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
