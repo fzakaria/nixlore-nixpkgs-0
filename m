@@ -1,61 +1,43 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "fsagbuya" <fa@m-labs.ph>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rt: fix "Wide character in subroutine entry" crash on every request
-Date: Mon, 04 May 2026 08:18:13 +0000
-Message-ID: <516372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rt: fix 'Wide character in subroutine entry' crash on every request
+Date: Mon, 04 May 2026 08:18:14 +0000
+Message-ID: <516372.patch.80178a907306@nixpkgs.nixlore.dev>
+In-Reply-To: <516372@nixpkgs.nixlore.dev>
+References: <516372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516372/commits/80178a9073062a303d4bfd019d34cf50ebcfcecb
 X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes recent web request crashes:
-```
-[1454831] Wide character in subroutine entry at /nix/store/0j8rr63sfnpfkfbjwmbix0qn2gvj562n-rt-5.0.8/bin/../lib/RT/Squish.pm line 85.
-                                         
-                                         Stack:
-                                           [/nix/store/0j8rr63sfnpfkfbjwmbix0qn2gvj562n-rt-5.0.8/bin/../lib/RT/Squish.pm:85]
-                                           [/nix/store/0j8rr63sfnpfkfbjwmbix0qn2gvj562n-rt-5.0.8/bin/../lib/RT/Interface/Web.pm:113]
-                                           [/nix/store/0j8rr63sfnpfkfbjwmbix0qn2gvj562n-rt-5.0.8/share/html/Elements/HeaderJavascript:72]
-                                           [/nix/store/0j8rr63sfnpfkfbjwmbix0qn2gvj562n-rt-5.0.8/share/html/Elements/Header:95]
-                                           [/nix/store/0j8rr63sfnpfkfbjwmbix0qn2gvj562n-rt-5.0.8/share/html/Elements/Login:49]
-                                           [/nix/store/0j8rr63sfnpfkfbjwmbix0qn2gvj562n-rt-5.0.8/share/html/NoAuth/Login.html:56]
-                                           [/nix/store/0j8rr63sfnpfkfbjwmbix0qn2gvj562n-rt-5.0.8/bin/../lib/RT/Interface/Web.pm:701]
-                                           [/nix/store/0j8rr63sfnpfkfbjwmbix0qn2gvj562n-rt-5.0.8/bin/../lib/RT/Interface/Web.pm:410]
-                                           [/nix/store/0j8rr63sfnpfkfbjwmbix0qn2gvj562n-rt-5.0.8/share/html/autohandler:53]
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516372
-base-commit: 8150c3151e32521ec66c371bac7fdafa41e77de1
+ pkgs/by-name/rt/rt/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/rt/rt/package.nix b/pkgs/by-name/rt/rt/package.nix
+index 71e4ab7b5841..cfeca25b7aa6 100644
+--- a/pkgs/by-name/rt/rt/package.nix
++++ b/pkgs/by-name/rt/rt/package.nix
+@@ -4,6 +4,7 @@
+   autoreconfHook,
+   buildEnv,
+   fetchFromGitHub,
++  fetchpatch,
+   perl,
+   perlPackages,
+   makeWrapper,
+@@ -25,6 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     ./dont-check-users_groups.patch # needed for "make testdeps" to work in the build
+     ./override-generated.patch
++    # Fix "Wide character in subroutine entry" crash on every request
++    # merged upstream
++    (fetchpatch {
++      url = "https://github.com/bestpractical/rt/commit/f8f03dd6e69dfbf4eb71e3ded0f793af4721a06d.patch";
++      hash = "sha256-Mk8ve8n5tgyyHT7RAt2o+QnUlcYNOu95lNjku6VgXS0=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
