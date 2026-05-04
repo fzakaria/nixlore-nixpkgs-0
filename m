@@ -1,15 +1,58 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] Merge branch nixos-unstable into nixosTests-no-nix-experiment
-Date: Mon, 04 May 2026 21:31:37 +0000
-Message-ID: <516645.patch.35ed05daf29b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] WIP, fixup: improve docs
+Date: Mon, 04 May 2026 21:31:38 +0000
+Message-ID: <516645.patch.a0143da1eaa6@nixpkgs.nixlore.dev>
 In-Reply-To: <516645@nixpkgs.nixlore.dev>
 References: <516645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516645/commits/35ed05daf29b0fb0f2199aa716acf386ab9cded3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516645/commits/a0143da1eaa64bf912a05c11f03e7cb9ce96d55f
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 35ed05daf29b0fb0f2199aa716acf386ab9cded3 is a merge and has no patch of its own.]
+---
+ nixos/doc/manual/development/writing-nixos-tests.section.md | 6 ++++++
+ nixos/tests/all-tests.nix                                   | 4 ++++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+index ef5dc6984c2d..a6c16f02077f 100644
+--- a/nixos/doc/manual/development/writing-nixos-tests.section.md
++++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
+@@ -92,6 +92,10 @@ cd /my/git/clone/of/nixpkgs
+ nix-build -A nixosTests.hostname
+ ```
+ 
++In-tree tests run with a few changes to defaults, notably
++- The `pkgs.*` are read only by default. You can opt out with `node.pkgsReadOnly = false;` at the test level.
++- `nix.enable` defaults to `false` to reduce build closure size; in particular the reverse build closure of `nix` and its dependencies.
++
+ ### Testing outside the NixOS project {#sec-call-nixos-test-outside-nixos}
+ 
+ Outside the `nixpkgs` repository, you can use the `runNixOSTest` function from
+@@ -110,6 +114,8 @@ pkgs.testers.runNixOSTest {
+ 
+ `runNixOSTest` returns a derivation that runs the test.
+ 
++Out-of-tree tests evaluate with a set of defaults that balances the principle of least surprise in the general case, but has a few differences from in-tree NixOS tests. See [Testing within NixOS](#sec-call-nixos-test-in-nixos).
++
+ ## Test machines {#ssec-nixos-test-machines}
+ 
+ A NixOS test usually consists of one or more test machines. Each machine is either a
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 8a56b63a89cd..86c05598be91 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -125,6 +125,10 @@ let
+       ];
+       extraBaseModules = {
+         _file = "nixpkgs/nixos/tests/all-tests.nix#localTestOverrides-extraBaseModules";
++        # tag(no-nix-by-default): we exclude nix from the tests *here* to keep a
++        #   small reverse closure for nix package updates among other things.
++        #   Out-of-tree usages get nix by default as usual.
++        #   See https://nixos.org/manual/nixos/unstable/#sec-call-nixos-test-outside-nixos
+         config.nix.enable = lib.mkDefault false;
+       };
+     };
