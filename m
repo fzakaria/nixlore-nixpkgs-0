@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: maintainers/maintainer-list.nix: deliberate adversarial content in a high-trust file
-Date: Mon, 04 May 2026 16:11:33 +0000
-Message-ID: <516544.c4372586541@nixpkgs.nixlore.dev>
-In-Reply-To: <516544@nixpkgs.nixlore.dev>
-References: <516544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-swift: 0.7.1 -> 0.7.2
+Date: Mon, 04 May 2026 16:11:42 +0000
+Message-ID: <516444.c4372587319@nixpkgs.nixlore.dev>
+In-Reply-To: <516444@nixpkgs.nixlore.dev>
+References: <516444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516544#issuecomment-4372586541
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516444#issuecomment-4372587319
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is such poor attempt I am not even going to engage further. Thanks for saving me the time.
+In the meantime, building on my own machine and will tag merge bot if it passes.
