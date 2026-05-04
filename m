@@ -1,74 +1,43 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ice-bar: uncloseable update prompt at startup
-Date: Mon, 04 May 2026 15:57:18 +0000
-Message-ID: <516554@nixpkgs.nixlore.dev>
+Subject: Re: maintainers/maintainer-list.nix: deliberate adversarial content in a high-trust file
+Date: Mon, 04 May 2026 15:57:22 +0000
+Message-ID: <516544.c4372503386@nixpkgs.nixlore.dev>
+In-Reply-To: <516544@nixpkgs.nixlore.dev>
+References: <516544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516554
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516544#issuecomment-4372503386
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
 
-- Unstable (26.05)
+> it is acceptable in my eyes that a committer---someone who has been entrusted with the right to merge PRs made to nixpkgs---submitting a PR to (trivially) sabotage LLM agents
 
-### Describe the bug
-
-Update prompt pops up, and all buttons do not work.
-
-### Steps to reproduce
-
-.
-
-### Expected behaviour
-
-no update prompt since it's useless anyway
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-aarch64-darwin
-
-### Are you using nix-darwin?
-
-Yes, I am using nix-darwin.
-
-### Notify maintainers
-
-@FlameFlag 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+This is exactly my issue. The examples listed above of supply chain attacks were made by "trusted' contributors. 
 
 
-### I assert that this issue is relevant for Nixpkgs
+> your entire point and wording sounds like someone who is upset that their LLM usage was hindered. Along the lines of "_they inconvenienced me, get them!_" I believe this, because your wording is carefully crafted to obscure the potential meaning of your issue and to put blame on people through a manufactured narrative
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+I intentionally avoided the issue with LLM/Agents because its not my concern. Recently there was an article in determinate nix blog talking about how Nix can be a good risk mitigation for supply chain attacks. This change and your acceptance of it clearly shows that nixpkgs is not immune and might even welcome it as long as it fits someone personal views. 
 
-### Is this issue important to you?
+Instead of attacking me directly and trying to dismiss my point by an unfounded claim, respond to the points and arguments I made about this being unprofessional and introduces unncesary risk.
 
-Add a :+1: [reaction] to [issues you find important].
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+> As a downstream consumer of Nixpkgs, I take its security seriously when it is in my hands. If this was a real security incident, my review would be harsh and loud. However, it was not a security incident and any attempt to frame it as such strikes me as deflection.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/516554
+In the issue body:
+
+> Framing this as a manifest-integrity / supply-chain-precedent matter rather than a vulnerability report, but those are the closest matches for the policy ask.
+
+In no where I mentioned that this is a real security incident. Again, your hate for AI is what makes you dismiss any valid argument. 
+
+> With that said, I agree with you on that there may _and probably should_ be a policy on the usage and maintenance of the maintainers list. However, I think this should come _after_ a solid LLM policy that prevents Nixpkgs from becoming training data against the wishes of its consumers. To me, LLM authored PRs are a higher security risk since they create an illusion of care. Also keep in mind that Antrophic keeps this magic string documented and alive. It appears to be _working as intended_.
+
+Thank you, I agree that a general/base LLM policy is more important. Again I intentionally don't want to scope this as support/rejection of AI issue. My concern is an injection string was allowed through. 
+
+
+> Please be honest about what you want. I have no regrets for my (meaningless) approval on a PR that everyone involved truly understood. Let's discuss it if you so wish, but I **will not** have words put into my mouth.
+
+What I want is to not lower the bar for what could be added to the project. Magic strings shouldn't be approved just because someone is upset or want to affect specific consumers that is justified for them to target.
