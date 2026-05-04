@@ -1,98 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python3Packages.multiscale-spatial-image: update build-system
-Date: Mon, 04 May 2026 10:38:14 +0000
-Message-ID: <516443.patch.b8b85bf6e77a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] python3Packages.multiscale-spatial-image: migrate to finalAttrs
+Date: Mon, 04 May 2026 10:38:15 +0000
+Message-ID: <516443.patch.9ef8398d1066@nixpkgs.nixlore.dev>
 In-Reply-To: <516443@nixpkgs.nixlore.dev>
 References: <516443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516443/commits/b8b85bf6e77a404504ada366302f4f8649a17018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516443/commits/9ef8398d10668ddb9f7afde9d6f1f0e4945a5e14
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add imssing inputs
 ---
- .../multiscale-spatial-image/default.nix      | 42 +++++++++----------
- 1 file changed, 19 insertions(+), 23 deletions(-)
+ .../python-modules/multiscale-spatial-image/default.nix   | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/multiscale-spatial-image/default.nix b/pkgs/development/python-modules/multiscale-spatial-image/default.nix
-index b946c4cfe038..4aa584e13df2 100644
+index 4aa584e13df2..3e9f6837875e 100644
 --- a/pkgs/development/python-modules/multiscale-spatial-image/default.nix
 +++ b/pkgs/development/python-modules/multiscale-spatial-image/default.nix
-@@ -1,23 +1,20 @@
- {
-   lib,
-   buildPythonPackage,
-+  dask-image,
-+  dask,
-   fetchFromGitHub,
-+  fsspec,
-+  hatch-vcs,
-   hatchling,
--  dask,
-+  ngff-zarr,
-   numpy,
-   python-dateutil,
-   spatial-image,
--  xarray,
-+  writableTmpDirAsHomeHook,
-   xarray-dataclass,
-+  xarray,
+@@ -17,7 +17,7 @@
    zarr,
--  dask-image,
--  fsspec,
--  jsonschema,
--  nbmake,
--  pooch,
--  pytestCheckHook,
--  pytest-mypy,
--  urllib3,
  }:
  
- buildPythonPackage rec {
-@@ -32,10 +29,20 @@ buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "multiscale-spatial-image";
+   version = "2.1.0";
+   pyproject = true;
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "spatial-image";
+     repo = "multiscale-spatial-image";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
      hash = "sha256-uF9ZccLvP1ref6qn3l6EpedsoK29Q8lAdr68JjsYMis=";
    };
  
--  build-system = [ hatchling ];
-+  pythonRelaxDeps = [
-+    "dask"
-+    "ngff-zarr"
-+    "xarray"
-+  ];
-+
-+  build-system = [
-+    hatch-vcs
-+    hatchling
-+  ];
- 
-   dependencies = [
-     dask
-+    ngff-zarr
-     numpy
-     python-dateutil
-     spatial-image
-@@ -49,20 +56,9 @@ buildPythonPackage rec {
-     #itk = [
-     #  itk-filtering # not in nixpkgs yet
-     #];
--    test = [
--      dask-image
--      fsspec
--      #ipfsspec # not in nixpkgs
--      #itk-filtering # not in nixpkgs
--      jsonschema
--      nbmake
--      pooch
--      pytest-mypy
--      urllib3
--    ];
+@@ -67,8 +67,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Generate a multiscale, chunked, multi-dimensional spatial image data structure that can serialized to OME-NGFF";
+     homepage = "https://github.com/spatial-image/multiscale-spatial-image";
+-    changelog = "https://github.com/spatial-image/multiscale-spatial-image/releases/tag/${src.tag}";
++    changelog = "https://github.com/spatial-image/multiscale-spatial-image/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ bcdarwin ];
    };
- 
--  nativeCheckInputs = [ pytestCheckHook ] ++ optional-dependencies.test;
-+  nativeBuildInputs = [ writableTmpDirAsHomeHook ];
- 
-   doCheck = false; # all test files try to download data
- 
+-}
++})
