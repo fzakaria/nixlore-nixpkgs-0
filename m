@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "singhc7" <singhc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.vancluever_acme: 2.48.0 -> 2.48.1
-Date: Mon, 04 May 2026 08:27:17 +0000
-Message-ID: <516375.patch.fe562eb7d35b@nixpkgs.nixlore.dev>
-In-Reply-To: <516375@nixpkgs.nixlore.dev>
-References: <516375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] visualvm: 2.2 -> 2.2.1
+Date: Mon, 04 May 2026 08:27:37 +0000
+Message-ID: <516376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516375/commits/fe562eb7d35b3a3ef27e4f52171e793753c32bdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516376
+X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Upstream release notes: https://visualvm.github.io/relnotes.html
+GitHub release: https://github.com/oracle/visualvm/releases/tag/2.2.1
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index ffd6d4b25789..79ae78e1a38d 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1418,13 +1418,13 @@
-     "vendorHash": null
-   },
-   "vancluever_acme": {
--    "hash": "sha256-8uMCtwldGlGqwyZXV4Q1g+9lHQqa952Sd+mywkt0weo=",
-+    "hash": "sha256-AlT7Qe4YGdPUhM1N4OiMyjbmupgqXcQ/6SLz/v+W8lI=",
-     "homepage": "https://registry.terraform.io/providers/vancluever/acme",
-     "owner": "vancluever",
-     "repo": "terraform-provider-acme",
--    "rev": "v2.48.0",
-+    "rev": "v2.48.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-i6Hw1hCr/LRhGjemGAzhZQYr/LsjBrT5aFVXAHDE85M="
-+    "vendorHash": "sha256-lWBMihP6oX7qPpTuPQQwQS3IDwdyb/rEYqtBsTozb7Q="
-   },
-   "venafi_venafi": {
-     "hash": "sha256-wpAckNRqZjSDt7KpCRpLSYkn6Gm+QPzn5sIJ90wRXjI=",
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is sandboxing enabled in `nix.conf`?
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
+- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review`
+- [x] Tested basic functionality of binary (`./result/bin/visualvm --help` runs and reports usage; full GUI not tested on headless aarch64)
+- [ ] Added release notes entry (not applicable — minor version bump, no breaking changes)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+###### nixpkgs-review
+
+Result of `nixpkgs-review wip` on `aarch64-linux`:
+
+```
+1 package built:
+  visualvm
+
+0 packages failed to build
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516376
+base-commit: a58377983fabe0a90da0d7ca3adb3e09522e56b5
