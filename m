@@ -1,15 +1,19 @@
-From: "boredsquirrel" <boredsquirrel@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_torrent7z_1.3_=E2=86=92_REMOVE?=
-Date: Mon, 04 May 2026 16:38:32 +0000
-Message-ID: <516555.c4372741112@nixpkgs.nixlore.dev>
-In-Reply-To: <516555@nixpkgs.nixlore.dev>
-References: <516555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/lint-commits: confirm Git names/emails are present
+Date: Mon, 04 May 2026 16:42:30 +0000
+Message-ID: <516199.c4372764876@nixpkgs.nixlore.dev>
+In-Reply-To: <516199@nixpkgs.nixlore.dev>
+References: <516199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516555#issuecomment-4372741112
-X-GitHub-Login: boredsquirrel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516199#issuecomment-4372764876
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated the original text
+Historically, maintainer entries have been validated using the module system.
+
+I won't grab links now from my phone, but there's a CI feature somewhere that evaluates the maintainer list as a list of `maintainer-module` submodules, surfacing any type errors (etc).
+
+One advantage of keeping requirements, etc, as part of the module definition is that one day we may also use the module for more than just CI, e.g. for the `meta.maintainers` NixOS option.
