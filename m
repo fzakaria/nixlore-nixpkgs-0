@@ -1,27 +1,22 @@
-From: "Mr-Stoneman" <Mr-Stoneman@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add zapp
-Date: Mon, 04 May 2026 13:28:51 +0000
-Message-ID: <515143.rc3181872731@nixpkgs.nixlore.dev>
-In-Reply-To: <515143.rc3180576675@nixpkgs.nixlore.dev>
-References: <515143@nixpkgs.nixlore.dev> <515143.rc3180576675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/using/configuration: document NIXPKGS_CONFIG lookup order
+Date: Mon, 04 May 2026 13:36:03 +0000
+Message-ID: <515272.rc3181915963@nixpkgs.nixlore.dev>
+In-Reply-To: <515272.rc3172725016@nixpkgs.nixlore.dev>
+References: <515272@nixpkgs.nixlore.dev> <515272.rc3172725016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515143#discussion_r3181872731
-X-GitHub-Login: Mr-Stoneman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515272#discussion_r3181915963
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/za/zapp/package.nix b/pkgs/by-name/za/zapp/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-0jmYOfuAfmq8vJvWww6WHjt1J5nRbDDFNFi/vN5ANk8=";
-> +
-> +  meta = {
-> +    description = "Flash ZSA keyboards from your terminal";
-> +    homepage = "https://github.com/zsa/zapp";
-> +    license = lib.licenses.mit;
+> diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
+> @@ -31,6 +31,8 @@ Unfree software is not tested or built in Nixpkgs continuous integration, and th
+>  Most unfree licenses prohibit either executing or distributing the software.
+>  :::
+> 
+> +The configuration file location can be overridden by setting `NIXPKGS_CONFIG` to a file path. Nixpkgs looks at `$NIXPKGS_CONFIG` first (only if it is set and points to an existing file), then `~/.config/nixpkgs/config.nix`, then the legacy `~/.nixpkgs/config.nix`, and finally falls back to an empty configuration. On NixOS, `NIXPKGS_CONFIG` is set system-wide to `/etc/nix/nixpkgs-config.nix` so that administrators can drop a single file there that user-level invocations of `nix-env`, `nix-shell`, etc. will pick up; the file is not generated automatically, and the [`nixpkgs.config`](https://nixos.org/manual/nixos/stable/options#opt-nixpkgs.config) NixOS option only affects the system Nixpkgs evaluation. This mechanism applies to non-flake usage (channels, `<nixpkgs>`); within a flake, configuration is passed directly when importing `nixpkgs`.
 
-Ah Ty, I was a bit confused by the license but now it makes sense.
+Implemented suggestion, added line for flakes
