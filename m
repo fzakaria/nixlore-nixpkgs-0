@@ -1,17 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/boot: add boot.loader.efi.firmwareTimeout option
-Date: Sun, 03 May 2026 21:06:20 +0000
-Message-ID: <504257.r4216838933@nixpkgs.nixlore.dev>
-In-Reply-To: <504257@nixpkgs.nixlore.dev>
-References: <504257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ttdl: 4.25.1 -> 6.1.1
+Date: Mon, 04 May 2026 08:43:31 +0000
+Message-ID: <504369.c4369465009@nixpkgs.nixlore.dev>
+In-Reply-To: <504369@nixpkgs.nixlore.dev>
+References: <504369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504257#pullrequestreview-4216838933
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504369#issuecomment-4369465009
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This desparately needs a NixOS test. Otherwise no reviewer will be able to tell whether this works.
+Can you bump to the latest version (6.1.1 as of writing)? I'll try ping'ing someone to check (and merge) this
