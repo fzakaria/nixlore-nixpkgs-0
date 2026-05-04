@@ -1,24 +1,59 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntsync: new module for improved wine/proton sync compat, enabled by default with Steam
-Date: Mon, 04 May 2026 06:18:34 +0000
-Message-ID: <516311.rc3179679399@nixpkgs.nixlore.dev>
-In-Reply-To: <516311.patch.ef01a62666e3@nixpkgs.nixlore.dev>
-References: <516311@nixpkgs.nixlore.dev> <516311.patch.ef01a62666e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ndn-cxx: fix build with gcc15
+Date: Mon, 04 May 2026 06:19:43 +0000
+Message-ID: <516340.c4368713502@nixpkgs.nixlore.dev>
+In-Reply-To: <516340@nixpkgs.nixlore.dev>
+References: <516340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516311#discussion_r3179679399
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516340#issuecomment-4368713502
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-> @@ -241,6 +241,11 @@ in
->  
->      hardware.steam-hardware.enable = true;
->  
-> +    # ntsync is enabled by default if the module is available in Proton 11 onwards.
-> +    hardware.ntsync.enable = lib.mkDefault (
-> +      lib.versionAtLeast config.boot.kernelPackages.kernel.version "6.14"
+## `nixpkgs-review` result
 
-Not a fan of duplicating the conditional here, but can't quickly think of a better way to do this...
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516340`
+Commit: [`9c5f19940dec2e7c80b0422b29c3a78a56cb99b2`](https://github.com/NixOS/nixpkgs/commit/9c5f19940dec2e7c80b0422b29c3a78a56cb99b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9c5f19940dec2e7c80b0422b29c3a78a56cb99b2..pull/516340/head))
+Merge: [`67186691c845b927bf2915aa42f63b8188772439`](https://github.com/NixOS/nixpkgs/commit/67186691c845b927bf2915aa42f63b8188772439)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25303373631
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ndn-cxx
+- ndn-tools
+- nfd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ndn-cxx
+- ndn-tools
+- nfd
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- ndn-cxx
+- ndn-tools
+- nfd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- ndn-cxx
+- ndn-tools
+- nfd
