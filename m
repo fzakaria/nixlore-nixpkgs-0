@@ -1,48 +1,40 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Bori?= <theobori@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mediawiki-langcodes: 0.2.21 -> 0.2.22
-Date: Mon, 04 May 2026 11:33:15 +0000
-Message-ID: <516466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mediawiki-langcodes: 0.2.21 -> 0.2.22
+Date: Mon, 04 May 2026 11:33:16 +0000
+Message-ID: <516466.patch.97a841d1bd57@nixpkgs.nixlore.dev>
+In-Reply-To: <516466@nixpkgs.nixlore.dev>
+References: <516466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516466/commits/97a841d1bd57440694fcf3b30e7a517d18bc5469
 X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/xxyzz/mediawiki_langcodes/compare/v0.2.21...v0.2.22
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516466
-base-commit: 90aaa824628c78dd566f74b88c87f9ae12e715de
+ .../python-modules/mediawiki-langcodes/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mediawiki-langcodes/default.nix b/pkgs/development/python-modules/mediawiki-langcodes/default.nix
+index dd351dbf8e69..3fd2a9c32630 100644
+--- a/pkgs/development/python-modules/mediawiki-langcodes/default.nix
++++ b/pkgs/development/python-modules/mediawiki-langcodes/default.nix
+@@ -8,7 +8,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "mediawiki-langcodes";
+-  version = "0.2.21";
++  version = "0.2.22";
+   pyproject = true;
+ 
+   # Using fetchPypi instead of fetching from source for technical reason.
+@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
+   src = fetchPypi {
+     pname = "mediawiki_langcodes";
+     inherit (finalAttrs) version;
+-    hash = "sha256-WUzxMJu2PYuuxEUlLQpuVvP1F3h6+NVgH8g4ohbjenI=";
++    hash = "sha256-8CGCPHT7I7FYlwTpt3hSONq6XToTowEZ0lkd7sN6+ao=";
+   };
+ 
+   build-system = [ setuptools ];
