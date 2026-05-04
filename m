@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: Fix wrapper for Gnome environments
-Date: Mon, 04 May 2026 15:55:47 +0000
-Message-ID: <516030.c4372493926@nixpkgs.nixlore.dev>
-In-Reply-To: <516030@nixpkgs.nixlore.dev>
-References: <516030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] simplelogin: init module and package
+Date: Mon, 04 May 2026 16:38:29 +0000
+Message-ID: <515907.c4372740856@nixpkgs.nixlore.dev>
+In-Reply-To: <515907@nixpkgs.nixlore.dev>
+References: <515907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516030#issuecomment-4372493926
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515907#issuecomment-4372740856
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just want to add that this is what many other Qt applications do as well and there's also a small code snippet in the NixOS wiki. https://wiki.nixos.org/wiki/Qt
+@dotlambda Fixed ALL of your review comments to my knowledge. Will break out the module if you think it's purely in a good place now?
