@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.maplibre-native-qt: fix build with gcc15
-Date: Sun, 03 May 2026 23:07:46 +0000
-Message-ID: <508915.merged.1777849666@nixpkgs.nixlore.dev>
-In-Reply-To: <508915@nixpkgs.nixlore.dev>
-References: <508915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dillo-plus: fix build with gcc15
+Date: Mon, 04 May 2026 00:08:41 +0000
+Message-ID: <508781.merged.1777853321@nixpkgs.nixlore.dev>
+In-Reply-To: <508781@nixpkgs.nixlore.dev>
+References: <508781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508781
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f28521a038a01a049886b01c6e14763a446cab2a.
+Merged into master as 788368c32738fb55e624de20e872987d3013cb2c.
