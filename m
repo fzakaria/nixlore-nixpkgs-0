@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_aws: 6.42.0 -> 6.43.0
-Date: Mon, 04 May 2026 21:31:04 +0000
-Message-ID: <516572.r4223664731@nixpkgs.nixlore.dev>
-In-Reply-To: <516572@nixpkgs.nixlore.dev>
-References: <516572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wappalyzergo: 0.2.77 -> 0.2.79
+Date: Mon, 04 May 2026 21:31:30 +0000
+Message-ID: <516574.r4223667351@nixpkgs.nixlore.dev>
+In-Reply-To: <516574@nixpkgs.nixlore.dev>
+References: <516574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516572#pullrequestreview-4223664731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516574#pullrequestreview-4223667351
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
