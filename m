@@ -1,19 +1,28 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dephell: mark as broken on linux
-Date: Mon, 04 May 2026 19:39:14 +0000
-Message-ID: <516600.r4222937065@nixpkgs.nixlore.dev>
-In-Reply-To: <516600@nixpkgs.nixlore.dev>
-References: <516600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcs2l: add shell completion + mainProgram
+Date: Mon, 04 May 2026 19:43:59 +0000
+Message-ID: <516577.c4373982002@nixpkgs.nixlore.dev>
+In-Reply-To: <516577@nixpkgs.nixlore.dev>
+References: <516577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516600#pullrequestreview-4222937065
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516577#issuecomment-4373982002
+X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Command: `nixpkgs-review pr 516577`
+Commit: `68fb2d7453590cddbc35413acaadc9c23ccc3dc3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vcs2l
+- vcs2l.dist
