@@ -1,41 +1,27 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installFonts: error about woff files being present
-Date: Mon, 04 May 2026 00:01:46 +0000
-Message-ID: <504978.c4367502850@nixpkgs.nixlore.dev>
-In-Reply-To: <504978@nixpkgs.nixlore.dev>
-References: <504978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scantpaper: init at 3.0.6
+Date: Mon, 04 May 2026 06:14:18 +0000
+Message-ID: <504660.rc3179665624@nixpkgs.nixlore.dev>
+In-Reply-To: <504660.patch.b59d920e2bec@nixpkgs.nixlore.dev>
+References: <504660@nixpkgs.nixlore.dev> <504660.patch.b59d920e2bec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504978#issuecomment-4367502850
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504660#discussion_r3179665624
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### `aarch64-darwin` (sandbox = relaxed)
+> diff --git a/pkgs/by-name/sc/scantpaper/package.nix b/pkgs/by-name/sc/scantpaper/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +    libtiff
+> +    qpdf
+> +  ];
+> +
+> +in
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "scantpaper";
+> +  version = "3.0.1";
 
-  :x: 21 packages failed to build:
-
-- alcarin-tengwar
-- aleo-fonts
-- atkinson-hyperlegible-mono
-- atkinson-hyperlegible-next
-- beedii
-- behdad-fonts
-- besley
-- blackout
-- bodoni-moda
-- cooper
-- dotcolon-fonts
-- hubot-sans
-- league-of-moveable-type
-- linden-hill
-- literata
-- lora
-- mona-sans
-- route159
-- satysfi
-- stix-two
-- sudo-font
-
-darwin results as to avoid having to build libreoffice.
+The latest version right now is 3.0.6.
