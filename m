@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] gridcoin-research: 5.4.9.0 -> 5.5.0.0
-Date: Mon, 04 May 2026 22:16:19 +0000
-Message-ID: <516232.merged.1777932979@nixpkgs.nixlore.dev>
-In-Reply-To: <516232@nixpkgs.nixlore.dev>
-References: <516232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gwc: fix link to changelog
+Date: Mon, 04 May 2026 22:18:46 +0000
+Message-ID: <516413.merged.1777933126@nixpkgs.nixlore.dev>
+In-Reply-To: <516413@nixpkgs.nixlore.dev>
+References: <516413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516232
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516413
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 46883b5c5e6576dc1005909ecb698f6d2e28c8fb.
+Merged into master as 0973ba59fb5131f7335a36aa2a6a4418fc006f41.
