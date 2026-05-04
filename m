@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gittype: init at 0.10.0
-Date: Mon, 04 May 2026 19:51:22 +0000
-Message-ID: <468893.rc3184097038@nixpkgs.nixlore.dev>
-In-Reply-To: <468893.patch.7537cb81ea0f@nixpkgs.nixlore.dev>
-References: <468893@nixpkgs.nixlore.dev> <468893.patch.7537cb81ea0f@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2026 20:35:03 +0000
+Message-ID: <468893.rc3184351140@nixpkgs.nixlore.dev>
+In-Reply-To: <468893.rc3184097038@nixpkgs.nixlore.dev>
+References: <468893@nixpkgs.nixlore.dev> <468893.rc3184097038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468893#discussion_r3184097038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468893#discussion_r3184351140
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "gittype";
 > +    broken = stdenvNoCC.hostPlatform.isAarch64;
 
-Any idea why the package is broken on aarch64-{linux,darwin}?
+Uh, the tests are indeed broken on my Raspberry Pi. On my MacBook, everything works fine though.
