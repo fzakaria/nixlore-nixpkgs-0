@@ -1,48 +1,58 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix: fix withMimalloc
-Date: Mon, 04 May 2026 06:26:26 +0000
-Message-ID: <516347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix: fix withMimalloc
+Date: Mon, 04 May 2026 06:26:27 +0000
+Message-ID: <516347.patch.8d35362651e9@nixpkgs.nixlore.dev>
+In-Reply-To: <516347@nixpkgs.nixlore.dev>
+References: <516347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516347/commits/8d35362651e9c08f57cac421e31756dc2c9c79f3
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fixes https://github.com/NixOS/nixpkgs/commit/d22a182395ccfc06d84b1b13a6ea660b0aeddb47
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516347
-base-commit: 2a66e9f9e6e8b3c49478367a8cfdee2705d595af
+ .../nix/modular/src/nix/package.nix                 | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix/modular/src/nix/package.nix b/pkgs/tools/package-management/nix/modular/src/nix/package.nix
+index deb49c9e7b4d..737b57f9433e 100644
+--- a/pkgs/tools/package-management/nix/modular/src/nix/package.nix
++++ b/pkgs/tools/package-management/nix/modular/src/nix/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   mkMesonExecutable,
++  stdenv,
+ 
+   nix-store,
+   nix-expr,
+@@ -12,6 +13,11 @@
+   # Configuration Options
+ 
+   version,
++
++  # Whether to link against mimalloc for malloc override.
++  # Significantly improves evaluation performance on allocation-heavy
++  # workloads (~10-15% on large evaluations).
++  withMimalloc ? !stdenv.hostPlatform.isWindows,
+ }:
+ 
+ mkMesonExecutable (finalAttrs: {
+@@ -25,10 +31,11 @@ mkMesonExecutable (finalAttrs: {
+     nix-expr
+     nix-main
+     nix-cmd
+-    mimalloc
+-  ];
++  ]
++  ++ lib.optional ((lib.versionAtLeast version "2.35pre") && withMimalloc) mimalloc;
+ 
+-  mesonFlags = [
++  mesonFlags = lib.optionals (lib.versionAtLeast version "2.35pre") [
++    (lib.mesonEnable "mimalloc" withMimalloc)
+   ];
+ 
+   meta = {
