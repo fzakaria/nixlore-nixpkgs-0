@@ -1,16 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "sesav" <sesav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Release_schedule?=
-Date: Mon, 04 May 2026 10:44:52 +0000
-Message-ID: <503391.c4370391898@nixpkgs.nixlore.dev>
-In-Reply-To: <503391@nixpkgs.nixlore.dev>
-References: <503391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.django-modern-rest: init at 0.17.0
+Date: Mon, 04 May 2026 12:57:23 +0000
+Message-ID: <503348.c4371223377@nixpkgs.nixlore.dev>
+In-Reply-To: <503348@nixpkgs.nixlore.dev>
+References: <503348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503391#issuecomment-4370391898
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503348#issuecomment-4371223377
+X-GitHub-Login: sesav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announced the Zero Hydra Failures campaign: #516381
-Let's bring the numbers down! :)
+@natsukium It's me again, hello. Could you look at this?
