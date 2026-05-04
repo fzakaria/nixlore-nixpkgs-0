@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastexcel: 0.20.1 -> 0.20.2
+Subject: Re: [PATCH 0/1] panicparse: 2.4.0 -> 2.5.0
 Date: Mon, 04 May 2026 21:07:08 +0000
-Message-ID: <516491.merged.1777928828@nixpkgs.nixlore.dev>
-In-Reply-To: <516491@nixpkgs.nixlore.dev>
-References: <516491@nixpkgs.nixlore.dev>
+Message-ID: <516493.r4223529073@nixpkgs.nixlore.dev>
+In-Reply-To: <516493@nixpkgs.nixlore.dev>
+References: <516493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516491
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516493#pullrequestreview-4223529073
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6df42a8bd60b443042545859e5d92994e08f28a8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
