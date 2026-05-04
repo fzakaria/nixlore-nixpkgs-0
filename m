@@ -1,15 +1,15 @@
-From: "wanderer" <wanderer@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diypresso-client: init at 1.0.1
-Date: Mon, 04 May 2026 11:19:04 +0000
-Message-ID: <516462.closed.1777893544@nixpkgs.nixlore.dev>
-In-Reply-To: <516462@nixpkgs.nixlore.dev>
-References: <516462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qlever: 0.5.46 -> 0.5.47
+Date: Mon, 04 May 2026 11:20:10 +0000
+Message-ID: <516299.reopened.1777893610@nixpkgs.nixlore.dev>
+In-Reply-To: <516299@nixpkgs.nixlore.dev>
+References: <516299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516462
-X-GitHub-Login: wanderer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516299
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
