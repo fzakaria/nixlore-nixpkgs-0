@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nim: deprecate and move os and cpu to stdenv.targetPlatform.nim
-Date: Mon, 04 May 2026 14:39:12 +0000
-Message-ID: <513302.rc3182322637@nixpkgs.nixlore.dev>
-In-Reply-To: <513302.patch.a8f0a992121d@nixpkgs.nixlore.dev>
-References: <513302@nixpkgs.nixlore.dev> <513302.patch.a8f0a992121d@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2026 14:42:52 +0000
+Message-ID: <513302.rc3182351300@nixpkgs.nixlore.dev>
+In-Reply-To: <513302.rc3182322637@nixpkgs.nixlore.dev>
+References: <513302@nixpkgs.nixlore.dev> <513302.rc3182322637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513302#discussion_r3182322637
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513302#discussion_r3182351300
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -    inherit nimHost nimTarget;
 > -  };
 
-This isn't a deprecation, it's a deletion.
+I wasn't able to do a warnAlias on this, what do you suggest?
