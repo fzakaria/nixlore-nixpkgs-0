@@ -1,48 +1,65 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cockpit: 360 -> 361
-Date: Mon, 04 May 2026 08:49:11 +0000
-Message-ID: <516382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cockpit: 360 -> 361
+Date: Mon, 04 May 2026 08:49:12 +0000
+Message-ID: <516382.patch.55fdd0392930@nixpkgs.nixlore.dev>
+In-Reply-To: <516382@nixpkgs.nixlore.dev>
+References: <516382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516382/commits/55fdd0392930496f10e047a6e04c5a1be6907e22
 X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: <https://github.com/cockpit-project/cockpit/releases/tag/361>
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516382
-base-commit: ba81fb35d79234478f740777bf9145fd91fb93ad
+ pkgs/by-name/co/cockpit/package.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
+index 14bfa8fe51d4..55d6fed592a4 100644
+--- a/pkgs/by-name/co/cockpit/package.nix
++++ b/pkgs/by-name/co/cockpit/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  asciidoc,
++  asciidoctor,
+   autoreconfHook,
+   bashInteractive,
+   cacert,
+@@ -53,18 +53,18 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cockpit";
+-  version = "360";
++  version = "361";
+ 
+   src = fetchFromGitHub {
+     owner = "cockpit-project";
+     repo = "cockpit";
+     tag = finalAttrs.version;
+-    hash = "sha256-nxucAln5iBRORgLtgslenBNxp6gCd7FauDbb3X7/3xQ=";
++    hash = "sha256-/OaFNUUz6W1du9b7esEz1VHtx7MEphbXhyybyWwPc2Y=";
+     fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [
+-    asciidoc
++    asciidoctor
+     autoreconfHook
+     makeWrapper
+     docbook_xml_dtd_43
+@@ -171,11 +171,6 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "/usr/lib/polkit-1/polkit-agent-helper-1" "/run/wrappers/bin/polkit-agent-helper-1"
+   '';
+ 
+-  preConfigure = ''
+-    # Make sure our Python comes before any other Python (e.g. from asciidoc)
+-    export PATH="${lib.makeBinPath [ python3Packages.python ]}:$PATH"
+-  '';
+-
+   configureFlags = [
+     "--enable-prefix-only=yes"
+     "--disable-pcp" # TODO: figure out how to package its dependency
