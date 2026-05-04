@@ -1,15 +1,15 @@
-From: "gileri" <gileri@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent-nox: 5.1.4 -> 5.2.0
-Date: Mon, 04 May 2026 18:04:56 +0000
-Message-ID: <516315.c4373301245@nixpkgs.nixlore.dev>
-In-Reply-To: <516315@nixpkgs.nixlore.dev>
-References: <516315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hors: drop
+Date: Mon, 04 May 2026 18:05:34 +0000
+Message-ID: <516439.merged.1777917934@nixpkgs.nixlore.dev>
+In-Reply-To: <516439@nixpkgs.nixlore.dev>
+References: <516439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516315#issuecomment-4373301245
-X-GitHub-Login: gileri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516439
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same, the `-nox` runs fine on x86_64 for me.
+Merged into master as 5d19301bdbce8761d4d4ecc303c5082b763b3f43.
