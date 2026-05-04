@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-ghostty: 1.3.0-unstable-2026-04-24 -> 1.3.1-unstable-2026-06-03
-Date: Mon, 04 May 2026 12:53:57 +0000
-Message-ID: <516163.c4371202087@nixpkgs.nixlore.dev>
-In-Reply-To: <516163@nixpkgs.nixlore.dev>
-References: <516163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-sshclientconfig: 2026.4.23 -> 2026.5.28
+Date: Mon, 04 May 2026 12:54:10 +0000
+Message-ID: <516401.c4371203507@nixpkgs.nixlore.dev>
+In-Reply-To: <516401@nixpkgs.nixlore.dev>
+References: <516401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516163#issuecomment-4371202087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516401#issuecomment-4371203507
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
