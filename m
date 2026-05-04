@@ -1,51 +1,36 @@
-From: "Leon Hubrich" <git@leon-hubrich.de>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] technitium-dns-server: add awildleon as maintainer
-Date: Mon, 04 May 2026 21:09:53 +0000
-Message-ID: <516638.patch.36a906e12189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] technitium-dns-server: add awildleon as maintainer
+Date: Mon, 04 May 2026 21:11:05 +0000
+Message-ID: <516638.r4223550465@nixpkgs.nixlore.dev>
 In-Reply-To: <516638@nixpkgs.nixlore.dev>
 References: <516638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516638/commits/36a906e12189fdc99601a16c4c9ed390d1ab4636
-X-GitHub-Login: AWildLeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516638#pullrequestreview-4223550465
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/technitium-dns-server-library/package.nix | 5 ++++-
- pkgs/by-name/te/technitium-dns-server/package.nix         | 5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/te/technitium-dns-server-library/package.nix b/pkgs/by-name/te/technitium-dns-server-library/package.nix
-index 185f1f4519c4..124e0fd357dd 100644
---- a/pkgs/by-name/te/technitium-dns-server-library/package.nix
-+++ b/pkgs/by-name/te/technitium-dns-server-library/package.nix
-@@ -35,7 +35,10 @@ buildDotnetModule rec {
-     homepage = "https://github.com/TechnitiumSoftware/DnsServer";
-     license = lib.licenses.gpl3Only;
-     mainProgram = "technitium-dns-server-library";
--    maintainers = with lib.maintainers; [ fabianrig ];
-+    maintainers = with lib.maintainers; [
-+      fabianrig
-+      awildleon
-+    ];
-     platforms = lib.platforms.linux;
-   };
- }
-diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
-index 4fabd1c7f8f3..0f803d22e309 100644
---- a/pkgs/by-name/te/technitium-dns-server/package.nix
-+++ b/pkgs/by-name/te/technitium-dns-server/package.nix
-@@ -53,7 +53,10 @@ buildDotnetModule rec {
-     homepage = "https://github.com/TechnitiumSoftware/DnsServer";
-     license = lib.licenses.gpl3Only;
-     mainProgram = "technitium-dns-server";
--    maintainers = with lib.maintainers; [ fabianrig ];
-+    maintainers = with lib.maintainers; [
-+      fabianrig
-+      awildleon
-+    ];
-     platforms = lib.platforms.linux;
-   };
- }
+This PR adds `awildleon` as a listed maintainer for the two Technitium packages and registers that maintainer in the central maintainer list. It fits the nixpkgs package metadata model by keeping package ownership information alongside the package definitions and maintainer registry.
+
+**Changes:**
+- Added a new maintainer entry `awildleon` to `maintainers/maintainer-list.nix`.
+- Updated `technitium-dns-server` metadata to include `awildleon` as a co-maintainer.
+- Updated `technitium-dns-server-library` metadata to include `awildleon` as a co-maintainer.
+
+### Reviewed changes
+
+Copilot reviewed 3 out of 3 changed files in this pull request and generated no comments.
+
+| File | Description |
+| ---- | ----------- |
+| `pkgs/by-name/te/technitium-dns-server/package.nix` | Adds `awildleon` to the package’s `meta.maintainers` list. |
+| `pkgs/by-name/te/technitium-dns-server-library/package.nix` | Adds `awildleon` to the library package’s `meta.maintainers` list. |
+| `maintainers/maintainer-list.nix` | Registers the new maintainer with name, GitHub handle, GitHub ID, and email. |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
