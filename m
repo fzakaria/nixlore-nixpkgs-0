@@ -1,27 +1,17 @@
-From: "deade1e" <deade1e@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
-Date: Mon, 04 May 2026 19:14:27 +0000
-Message-ID: <515904.rc3183892659@nixpkgs.nixlore.dev>
-In-Reply-To: <515904.rc3181864839@nixpkgs.nixlore.dev>
-References: <515904@nixpkgs.nixlore.dev> <515904.rc3181864839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpressPackages.plugins.so-clean-up-wp-seo: drop
+Date: Mon, 04 May 2026 19:15:32 +0000
+Message-ID: <515570.r4222785678@nixpkgs.nixlore.dev>
+In-Reply-To: <515570@nixpkgs.nixlore.dev>
+References: <515570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#discussion_r3183892659
-X-GitHub-Login: deade1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515570#pullrequestreview-4222785678
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tor.nix b/nixos/modules/services/networking/tor.nix
-> @@ -0,0 +1,306 @@
-> [...]
-> +            ip daddr @excluded_destinations accept
-> +          }
-> +        '';
-> +      };
-> +
-> +    };
-> +
-> +    boot.kernel.sysctl."net.ipv4.ip_forward" = lib.mkIf cfg.router.enable (lib.mkDefault 1);
+Approved.
 
-Removed it, as it was only needed on an old version
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
