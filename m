@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpunit: 13.1.7 -> 13.1.8
-Date: Mon, 04 May 2026 10:18:19 +0000
-Message-ID: <516429.patch.f13544d2f3c8@nixpkgs.nixlore.dev>
-In-Reply-To: <516429@nixpkgs.nixlore.dev>
-References: <516429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.args: set license
+Date: Mon, 04 May 2026 10:18:46 +0000
+Message-ID: <516430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516429/commits/f13544d2f3c8b98eb4401e39b9e1f6cf9420719d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516430
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpunit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+source: https://github.com/kennethreitz-archive/args/blob/master/LICENSE
 
-diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
-index 2e0c2e99c83c..9c6f0bbd2726 100644
---- a/pkgs/by-name/ph/phpunit/package.nix
-+++ b/pkgs/by-name/ph/phpunit/package.nix
-@@ -8,16 +8,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phpunit";
--  version = "13.1.7";
-+  version = "13.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "sebastianbergmann";
-     repo = "phpunit";
-     tag = finalAttrs.version;
--    hash = "sha256-MIHBxs4mRZp74fxEB0pMN/c/wIM3hFD6s1X2Tg2OalY=";
-+    hash = "sha256-+PQ/Xt0Y84QCbgparutNAKShHk+5eQspkZn9khpzfwY=";
-   };
- 
--  vendorHash = "sha256-nHO+wjK+AXvxHLp0CNHzpa3By8J5pn+HoZQ5UUHGwYk=";
-+  vendorHash = "sha256-9s2D3qMs1w+vLlOdge2noQc8rVj75Ya/WU1GEwRSG5w=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+#43716
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516430
+base-commit: 28cdcb8a0e85ea6e1435aad574db111e893fa676
