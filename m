@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moshi: use system oniguruma
-Date: Mon, 04 May 2026 08:36:17 +0000
-Message-ID: <516352.merged.1777883777@nixpkgs.nixlore.dev>
-In-Reply-To: <516352@nixpkgs.nixlore.dev>
-References: <516352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.vancluever_acme: 2.48.0 -> 2.48.1
+Date: Mon, 04 May 2026 08:38:55 +0000
+Message-ID: <516375.merged.1777883935@nixpkgs.nixlore.dev>
+In-Reply-To: <516375@nixpkgs.nixlore.dev>
+References: <516375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516352
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516375
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c721cf3b538071ebe83bd5bb242c30d6a2762728.
+Merged into master as ba81fb35d79234478f740777bf9145fd91fb93ad.
