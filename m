@@ -1,32 +1,54 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] haskellPackages.hs-opentelemetry-api: jailbreak
-Date: Mon, 04 May 2026 09:24:26 +0000
-Message-ID: <516396.patch.eca7764bd425@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] gdk-pixbuf: fixup after the last update
+Date: Mon, 04 May 2026 09:24:27 +0000
+Message-ID: <516396.patch.59dafcbd716f@nixpkgs.nixlore.dev>
 In-Reply-To: <516396@nixpkgs.nixlore.dev>
 References: <516396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516396/commits/eca7764bd42578071e03c8e5b13382d8dc4cf207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516396/commits/59dafcbd716f3ba6843842bb761c114069d08215
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/NixOS/nixpkgs/pull/507383#issuecomment-4328244662
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/gd/gdk-pixbuf/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index c8a7b1611737..968b7c36d34c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2986,6 +2986,9 @@ with haskellLib;
-   # Too strict bounds on hspec < 2.11
-   fuzzyset_0_2_4 = doJailbreak super.fuzzyset_0_2_4;
+diff --git a/pkgs/by-name/gd/gdk-pixbuf/package.nix b/pkgs/by-name/gd/gdk-pixbuf/package.nix
+index 196d9582cf80..0a1e32428806 100644
+--- a/pkgs/by-name/gd/gdk-pixbuf/package.nix
++++ b/pkgs/by-name/gd/gdk-pixbuf/package.nix
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   nixosTests,
+   fixDarwinDylibNames,
+   meson,
+@@ -46,6 +47,13 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # Move installed tests to a separate output
+     ./installed-tests-path.patch
++
++    # Fix loading of xpm module if built-in
++    # https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/merge_requests/267
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/commit/62b8f9fd0bb3b862823cd34afce4b389fbd27569.patch";
++      hash = "sha256-ECEIt8lq/jBtDdBetErKpap2PWGav10vqCXKCpIQSyA=";
++    })
+   ];
  
-+  # 2026-04-27 too strict bounds on thread-utils-context < 0.4
-+  # https://github.com/iand675/hs-opentelemetry/issues/218
-+  hs-opentelemetry-api = doJailbreak super.hs-opentelemetry-api;
-   # The following all have too strict bounds on hs-opentelemtry-api < 0.3
-   # https://github.com/iand675/hs-opentelemetry/issues/203
-   hs-opentelemetry-exporter-handle = doJailbreak super.hs-opentelemetry-exporter-handle;
+   # gdk-pixbuf-thumbnailer is not wrapped therefore strictDeps will work
+@@ -83,6 +91,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   mesonFlags = [
++    # https://gitlab.archlinux.org/archlinux/packaging/packages/gdk-pixbuf2/-/work_items/13
++    "-Dlegacy_xpm=enabled"
+     "-Dgio_sniffing=false"
+     "-Dandroid=disabled"
+     "-Dglycin=disabled"
