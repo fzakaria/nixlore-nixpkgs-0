@@ -1,49 +1,66 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] [measurement] disable nix in nixos tests
-Date: Mon, 04 May 2026 21:31:34 +0000
-Message-ID: <516645@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] WIP: disable nix in most tests
+Date: Mon, 04 May 2026 21:31:35 +0000
+Message-ID: <516645.patch.f53d8ac0bf92@nixpkgs.nixlore.dev>
+In-Reply-To: <516645@nixpkgs.nixlore.dev>
+References: <516645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516645/commits/f53d8ac0bf92b38d41235d150f1177325f581019
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For @Mic92 to configure a Hydra jobset.
-No review needed.
+Goal: reduce the reverse dependency closure of the `nix` package
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This commit breaks any tests that do. Run it on hydra to figure out
+which tests should enable it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516645
-base-commit: e5bdc4a41d4c072fe1e3787eaa0320a384741d44
+ nixos/tests/all-tests.nix | 26 +++++++++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 1283bb8bf3cd..1512887c1a30 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -105,6 +105,30 @@ let
+       ];
+     };
+ 
++  /**
++    The test framework as exposed through its [other entrypoints] has defaults
++    that are most suitable for external usage.
++
++    This module adjusts it for the particular, important use case of
++    NixOS *as packaged in the nixpkgs repo*.
++
++    [other entrypoints]: https://nixos.org/manual/nixos/stable/#sec-calling-nixos-tests
++  */
++  localTestOverrides =
++    { lib, ... }:
++    {
++      _class = "nixosTest";
++      # for error messages, pseudo-url in no particular format
++      _file = "nixpkgs/nixos/tests/all-tests.nix#localTestOverrides";
++      imports = [
++        ./read-only-pkgs.nix
++      ];
++      extraBaseModules = {
++        _file = "nixpkgs/nixos/tests/all-tests.nix#localTestOverrides-extraBaseModules";
++        config.nix.enable = lib.mkDefault false;
++      };
++    };
++
+   inherit
+     (rec {
+       doRunTest =
+@@ -112,7 +136,7 @@ let
+         ((import ../lib/testing-python.nix { inherit system pkgs; }).evalTest {
+           imports = [
+             arg
+-            ./read-only-pkgs.nix
++            localTestOverrides
+           ];
+         }).config.result;
+       findTests =
