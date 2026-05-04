@@ -1,28 +1,28 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] route159: fix missing webfont output
-Date: Mon, 04 May 2026 00:58:50 +0000
-Message-ID: <516291.patch.fc6b8b8c0fc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] stix-two: fix missing webfont output
+Date: Mon, 04 May 2026 00:58:51 +0000
+Message-ID: <516291.patch.9df1faea983a@nixpkgs.nixlore.dev>
 In-Reply-To: <516291@nixpkgs.nixlore.dev>
 References: <516291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516291/commits/fc6b8b8c0fc27fc69f746e029f3bb95681084942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516291/commits/9df1faea983a858e8a5e656377cce9aa1a34cdc8
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ro/route159/package.nix | 5 +++++
+ pkgs/by-name/st/stix-two/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/ro/route159/package.nix b/pkgs/by-name/ro/route159/package.nix
-index d9cfe49a31cc..3e4f7b38b5ff 100644
---- a/pkgs/by-name/ro/route159/package.nix
-+++ b/pkgs/by-name/ro/route159/package.nix
-@@ -13,6 +13,11 @@ stdenvNoCC.mkDerivation {
-   pname = "route159";
-   version = "${majorVersion}.${minorVersion}";
+diff --git a/pkgs/by-name/st/stix-two/package.nix b/pkgs/by-name/st/stix-two/package.nix
+index b21a7b98ceff..4af776424d53 100644
+--- a/pkgs/by-name/st/stix-two/package.nix
++++ b/pkgs/by-name/st/stix-two/package.nix
+@@ -9,6 +9,11 @@ stdenvNoCC.mkDerivation rec {
+   pname = "stix-two";
+   version = "2.13";
  
 +  outputs = [
 +    "out"
@@ -30,5 +30,5 @@ index d9cfe49a31cc..3e4f7b38b5ff 100644
 +  ];
 +
    src = fetchzip {
-     url = "https://dotcolon.net/files/fonts/route159_${majorVersion}${minorVersion}.zip";
-     hash = "sha256-1InyBW1LGbp/IU/ql9mvT14W3MTxJdWThFwRH6VHpTU=";
+     url = "https://github.com/stipub/stixfonts/raw/v${version}/zipfiles/STIX${
+       builtins.replaceStrings [ "." ] [ "_" ] version
