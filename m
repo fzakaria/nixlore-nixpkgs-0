@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xskat: fix build with gcc15
-Date: Sun, 03 May 2026 22:46:54 +0000
-Message-ID: <511881.merged.1777848414@nixpkgs.nixlore.dev>
-In-Reply-To: <511881@nixpkgs.nixlore.dev>
-References: <511881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oslotest: 6.1.0 -> 6.1.1
+Date: Mon, 04 May 2026 12:39:22 +0000
+Message-ID: <511954.merged.1777898362@nixpkgs.nixlore.dev>
+In-Reply-To: <511954@nixpkgs.nixlore.dev>
+References: <511954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511881
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511954
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d874c0cb1d53fea126e101f8723c0af7210395f.
+Merged into master as dd1ceb5697e62690ebc349942155b643cd93f10d.
