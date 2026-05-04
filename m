@@ -1,28 +1,24 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebm: allow static build
-Date: Mon, 04 May 2026 10:10:32 +0000
-Message-ID: <516400.c4370190269@nixpkgs.nixlore.dev>
-In-Reply-To: <516400@nixpkgs.nixlore.dev>
-References: <516400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] palemoon-bin: 34.2.0 -> 34.2.2
+Date: Mon, 04 May 2026 10:10:47 +0000
+Message-ID: <516422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516400#issuecomment-4370190269
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516422
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #516283.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 516400 --package pkgsStatic.libwebm`
-Commit: `e9a77a7cfeee23175726ab6e0b10abf2f5259e57`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pkgsStatic.libwebm
-- pkgsStatic.libwebm.dev (pkgsStatic.libwebm.dev.dev)
+GitHub: https://github.com/NixOS/nixpkgs/pull/516422
+base-commit: 643497ac2ea06829c9e0be2b1a0d552b99c90753
