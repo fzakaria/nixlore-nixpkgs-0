@@ -1,39 +1,33 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3.pkgs.matplotlib: 3.10.8 -> 3.10.9
-Date: Mon, 04 May 2026 09:23:24 +0000
-Message-ID: <516396.patch.7777887803aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] jemalloc: fix src hash after 5.3.1 re-tag
+Date: Mon, 04 May 2026 09:23:25 +0000
+Message-ID: <516396.patch.7cbfe3026975@nixpkgs.nixlore.dev>
 In-Reply-To: <516396@nixpkgs.nixlore.dev>
 References: <516396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516396/commits/7777887803aab7a109fa43b126ea4202568a854e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516396/commits/7cbfe3026975549a5f27ce370474ec17c24aba1d
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/matplotlib/matplotlib/releases/tag/v3.10.9
+The original tarball is not in my store anymore, so I was unable to find
+out what changed.
 ---
- pkgs/development/python-modules/matplotlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/je/jemalloc/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index 3f737f14eef7..ff7fb38852a5 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -76,13 +76,13 @@ let
- in
- 
- buildPythonPackage rec {
--  version = "3.10.8";
-+  version = "3.10.9";
-   pname = "matplotlib";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Ipk3LBnVa801zwWic4MIdY0yuertI3GJjY9b0z8ISqM=";
-+    hash = "sha256-/WZQjoxod9mOWGZUtgigRW241+ilRuseJgDv2VcwI1g=";
+diff --git a/pkgs/by-name/je/jemalloc/package.nix b/pkgs/by-name/je/jemalloc/package.nix
+index 6a3820b08388..880e776d2dc0 100644
+--- a/pkgs/by-name/je/jemalloc/package.nix
++++ b/pkgs/by-name/je/jemalloc/package.nix
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "jemalloc";
+     repo = "jemalloc";
+     tag = finalAttrs.version;
+-    hash = "sha256-krm4ACTTYg8AltmxItWwECZuMGmpXQ7VVM3f4OqMMxc=";
++    hash = "sha256-uGQppR2LS/Hhx4eWnavPDW3tzMyI1Df4XYrWEMQwBuw=";
    };
  
-   env.XDG_RUNTIME_DIR = "/tmp";
+   patches = [
