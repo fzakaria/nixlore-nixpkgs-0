@@ -1,39 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.zig-vim: 0-unstable-2026-04-13 -> 0-unstable-2026-05-02
-Date: Mon, 04 May 2026 08:09:45 +0000
-Message-ID: <516370.patch.231942f7bd97@nixpkgs.nixlore.dev>
-In-Reply-To: <516370@nixpkgs.nixlore.dev>
-References: <516370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earlybird: 4.0.0 -> 4.6.0
+Date: Mon, 04 May 2026 08:12:14 +0000
+Message-ID: <516358.c4369285428@nixpkgs.nixlore.dev>
+In-Reply-To: <516358@nixpkgs.nixlore.dev>
+References: <516358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516370/commits/231942f7bd97657c0f4cdf9d161913080014460a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516358#issuecomment-4369285428
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vim/plugins/non-generated/zig-vim/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/zig-vim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/zig-vim/default.nix
-index bc2b9148b1a3..58b5646e987e 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/zig-vim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/zig-vim/default.nix
-@@ -6,13 +6,13 @@
- }:
- vimUtils.buildVimPlugin {
-   pname = "zig.vim";
--  version = "0-unstable-2026-04-13";
-+  version = "0-unstable-2026-05-02";
- 
-   src = fetchFromCodeberg {
-     owner = "ziglang";
-     repo = "zig.vim";
--    rev = "30a1634b3a4193290dc3aad8f84c53b353b1d80f";
--    hash = "sha256-2nr6csxVNDI/fRf0bsYcFKHWhvJe0vMkOT/J+4+EJaU=";
-+    rev = "73f6856496aee1d94884f072dfad18df7977d4e3";
-+    hash = "sha256-I+nPSItC/0M8QTs1mVX7F+KjtezYpq9GFpUdsFl6bTE=";
-   };
- 
-   passthru.updateScript = nix-update-script {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516358`
+Commit: [`71909374816222bc9810dfb79d58e563d2e5d38a`](https://github.com/NixOS/nixpkgs/commit/71909374816222bc9810dfb79d58e563d2e5d38a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/71909374816222bc9810dfb79d58e563d2e5d38a..pull/516358/head))
+Merge: [`8a7cd24e4d84b4c0e431c1b4591138841be4e0c9`](https://github.com/NixOS/nixpkgs/commit/8a7cd24e4d84b4c0e431c1b4591138841be4e0c9)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25307873663
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-516358-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/6b05n44d9kshszgw5dsqyg5za4ndvxk0-earlybird-4.6.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-516358-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/0mmlg80f9ys2fdcj4wr8np78g17yz3mc-earlybird-4.6.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-516358-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/5v13fza495g3d4za1z491gny5asfyrcn-earlybird-4.6.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-516358-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/q060v8lghvqw4nfafwd86pa8n5yai1h3-earlybird-4.6.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- earlybird
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- earlybird
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- earlybird
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- earlybird
