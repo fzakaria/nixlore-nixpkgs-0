@@ -1,37 +1,49 @@
 From: "Bad3r" <25513724+Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.wfuzz: add netaddr to runtime dependencies
-Date: Mon, 04 May 2026 13:08:45 +0000
-Message-ID: <516508.patch.ba1de2fadb5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.wfuzz: tidy style nits
+Date: Mon, 04 May 2026 13:08:46 +0000
+Message-ID: <516508.patch.335d81bf74af@nixpkgs.nixlore.dev>
 In-Reply-To: <516508@nixpkgs.nixlore.dev>
 References: <516508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516508/commits/ba1de2fadb5a557b27d1dbcb6c475779dcece7d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516508/commits/335d81bf74af25114c97f5d003a466b91e2a84ac
 X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The iprange and ipnet payload plugins (src/wfuzz/plugins/payloads/
-{iprange,ipnet}.py) lazily import netaddr and, on ImportError, raise
-FuzzExceptBadInstall("...requires netaddr module. Please install it
-using pip."). Without this dep, `wfuzz -z iprange,192.168.1.1-...` and
-`-z ipnet,...` fail on a Nix-built wfuzz with a misleading pip-install
-message. netaddr stays in nativeCheckInputs since tests/api/test_payload.py
-also exercises the ipranges payload.
+- Sort dependencies alphabetically (pyparsing/setuptools/six were out of
+  order relative to nixpkgs Python convention).
+- Note that the imp -> importlib patch is needed for Python >= 3.12, not
+  just 3.12, since imp stays removed in 3.13+.
+- Use the canonical "v\${version}" form for the changelog URL instead of
+  reaching through finalAttrs.src.tag.
 ---
- pkgs/development/python-modules/wfuzz/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/wfuzz/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/wfuzz/default.nix b/pkgs/development/python-modules/wfuzz/default.nix
-index 63ea5c81adcf..20ef5a087fb5 100644
+index 20ef5a087fb5..1dd7d4cd39ae 100644
 --- a/pkgs/development/python-modules/wfuzz/default.nix
 +++ b/pkgs/development/python-modules/wfuzz/default.nix
-@@ -46,6 +46,7 @@ buildPythonPackage (finalAttrs: {
-     chardet
-     distutils # src/wfuzz/plugin_api/base.py
+@@ -29,7 +29,7 @@ buildPythonPackage (finalAttrs: {
+   };
+ 
+   patches = [
+-    # replace use of imp module for Python 3.12
++    # replace use of imp module for Python >= 3.12
+     # https://github.com/xmendez/wfuzz/pull/365
+     (fetchpatch2 {
+       url = "https://github.com/xmendez/wfuzz/commit/f4c028b9ada4c36dabf3bc752f69f6ddc110920f.patch?full_index=1";
+@@ -48,9 +48,9 @@ buildPythonPackage (finalAttrs: {
      legacy-cgi
-+    netaddr # src/wfuzz/plugins/payloads/{iprange,ipnet}.py
+     netaddr # src/wfuzz/plugins/payloads/{iprange,ipnet}.py
      pycurl
-     six
-     setuptools
+-    six
+-    setuptools
+     pyparsing
++    setuptools
++    six
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isWindows [ colorama ];
+ 
