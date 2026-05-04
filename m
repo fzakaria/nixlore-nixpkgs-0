@@ -1,19 +1,29 @@
-From: "djds" <djds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] traefik: 3.7.0-ea.2 -> 3.7.1
-Date: Mon, 04 May 2026 14:57:51 +0000
-Message-ID: <513508.r4221117288@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2026 15:20:46 +0000
+Message-ID: <513508.c4372244529@nixpkgs.nixlore.dev>
 In-Reply-To: <513508@nixpkgs.nixlore.dev>
 References: <513508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513508#pullrequestreview-4221117288
-X-GitHub-Login: djds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513508#issuecomment-4372244529
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@djds wants to merge this PR.
 
-@NixOS/nixpkgs-merge-bot merge
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :x: PR is not a draft
+- :white_check_mark: djds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: djds is a maintainer of all touched packages on the master branch.
 
-Reviewed-by: djds <djds@users.noreply.github.com>
+:x: Pull Request could not be merged (#305350)
