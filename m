@@ -1,66 +1,40 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] WIP: disable nix in most tests
-Date: Mon, 04 May 2026 21:31:35 +0000
-Message-ID: <516645.patch.f53d8ac0bf92@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] DO NOT MERGE
+Date: Mon, 04 May 2026 21:31:36 +0000
+Message-ID: <516645.patch.01343dac2397@nixpkgs.nixlore.dev>
 In-Reply-To: <516645@nixpkgs.nixlore.dev>
 References: <516645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516645/commits/f53d8ac0bf92b38d41235d150f1177325f581019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516645/commits/01343dac23972624788b0c46f3e2d1d5592b1550
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Goal: reduce the reverse dependency closure of the `nix` package
+This disables nix for all tests including out-of-tree ones.
+This is *NOT ACCEPTABLE*.
 
-This commit breaks any tests that do. Run it on hydra to figure out
-which tests should enable it.
+Goal:
+find out which of the few tests invoked through `handleTest*`
+need `nix.enable = true;`.
+
+These two commits were parented by
+commit c3590535fb85011b75ca0fab81ada53191a09787
+Hydra job https://hydra.nixos.org/eval/1825029#tabs-inputs
 ---
- nixos/tests/all-tests.nix | 26 +++++++++++++++++++++++++-
- 1 file changed, 25 insertions(+), 1 deletion(-)
+ nixos/lib/testing/nodes.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1283bb8bf3cd..1512887c1a30 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -105,6 +105,30 @@ let
-       ];
-     };
- 
-+  /**
-+    The test framework as exposed through its [other entrypoints] has defaults
-+    that are most suitable for external usage.
-+
-+    This module adjusts it for the particular, important use case of
-+    NixOS *as packaged in the nixpkgs repo*.
-+
-+    [other entrypoints]: https://nixos.org/manual/nixos/stable/#sec-calling-nixos-tests
-+  */
-+  localTestOverrides =
-+    { lib, ... }:
-+    {
-+      _class = "nixosTest";
-+      # for error messages, pseudo-url in no particular format
-+      _file = "nixpkgs/nixos/tests/all-tests.nix#localTestOverrides";
-+      imports = [
-+        ./read-only-pkgs.nix
-+      ];
-+      extraBaseModules = {
-+        _file = "nixpkgs/nixos/tests/all-tests.nix#localTestOverrides-extraBaseModules";
-+        config.nix.enable = lib.mkDefault false;
-+      };
-+    };
-+
-   inherit
-     (rec {
-       doRunTest =
-@@ -112,7 +136,7 @@ let
-         ((import ../lib/testing-python.nix { inherit system pkgs; }).evalTest {
-           imports = [
-             arg
--            ./read-only-pkgs.nix
-+            localTestOverrides
-           ];
-         }).config.result;
-       findTests =
+diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
+index dfd7a7278277..e9ad57b0514b 100644
+--- a/nixos/lib/testing/nodes.nix
++++ b/nixos/lib/testing/nodes.nix
+@@ -50,6 +50,7 @@ let
+           inherit (config) containers;
+           nodes = config.nodesCompat;
+         };
++        nix.enable = lib.mkDefault false;
+       }
+       (
+         { options, ... }:
