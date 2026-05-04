@@ -1,21 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.11] lix_2_9{3,4,5}: 2.9{3,4,5}.{3,1} -> 2.9{3,4,5}.{4,2}
-Date: Mon, 04 May 2026 19:09:15 +0000
-Message-ID: <516597.r4222742745@nixpkgs.nixlore.dev>
-In-Reply-To: <516597@nixpkgs.nixlore.dev>
-References: <516597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: 2.34.6 -> 2.34.7
+Date: Mon, 04 May 2026 19:09:43 +0000
+Message-ID: <516608.c4373759374@nixpkgs.nixlore.dev>
+In-Reply-To: <516608@nixpkgs.nixlore.dev>
+References: <516608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516597#pullrequestreview-4222742745
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516608#issuecomment-4373759374
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Confirmed some part of the builds. No more capacity for tonight.
-
-Lix maintainers: please feel free to merge.
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+https://discourse.nixos.org/t/security-advisory-local-privilege-escalation-in-lix-and-nix/77407/1
