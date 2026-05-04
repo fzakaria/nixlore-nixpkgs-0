@@ -1,27 +1,28 @@
-From: "deade1e" <deade1e@users.noreply.github.com>
+From: "implr" <implr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
-Date: Mon, 04 May 2026 17:33:28 +0000
-Message-ID: <515904.rc3183312464@nixpkgs.nixlore.dev>
-In-Reply-To: <515904.rc3181855200@nixpkgs.nixlore.dev>
-References: <515904@nixpkgs.nixlore.dev> <515904.rc3181855200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.ecoflow_ble: init at 0.8.5
+Date: Mon, 04 May 2026 17:44:01 +0000
+Message-ID: <515950.rc3183371719@nixpkgs.nixlore.dev>
+In-Reply-To: <515950.rc3178868089@nixpkgs.nixlore.dev>
+References: <515950@nixpkgs.nixlore.dev> <515950.rc3178868089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#discussion_r3183312464
-X-GitHub-Login: deade1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515950#discussion_r3183371719
+X-GitHub-Login: implr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tor.nix b/nixos/modules/services/networking/tor.nix
-> @@ -0,0 +1,306 @@
+> diff --git a/pkgs/servers/home-assistant/custom-components/ecoflow_ble/package.nix b/pkgs/servers/home-assistant/custom-components/ecoflow_ble/package.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +            type nat hook prerouting priority ${toString cfg.natPriority}
+> +    tag = "v${version}";
+> +    hash = "sha256-hqwsoG8BkB16zR5MX3NNltEQAZR0ZhVFNXSqDsvep+0=";
+> +  };
 > +
-> +            ip daddr @reserved_subnets ip daddr != ${cfg.virtualAddrNetworkIPv4} return
-> +            ip saddr @excluded_sources return
-> +            ip daddr @excluded_destinations return
-> +
-> +            ip protocol udp udp dport 53 redirect to :9053
-> +            ip protocol tcp tcp flags syn redirect to :9040
+> +  dependencies = [
+> +    bleak
+> +    bleak-retry-connector
+> +    ecdsa
 
-Now ports are parameters
+I know, but that's what upstream uses. From a cursory look it's just used to run ECDH to establish an ephemeral session key with the local BLE device, which should be pretty low risk. \
+Regardless, I'll try to propose a replacement upstream, but that might take time. Would this be acceptable in nixpkgs as-is in the meantime?
