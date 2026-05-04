@@ -1,88 +1,51 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esh: 0.1.1 -> 0.3.2
-Date: Mon, 04 May 2026 05:18:09 +0000
-Message-ID: <516334.patch.c93d5e8a49d1@nixpkgs.nixlore.dev>
-In-Reply-To: <516334@nixpkgs.nixlore.dev>
-References: <516334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] claude-agent-acp: 0.31.4 -> 0.32.0
+Date: Mon, 04 May 2026 05:18:36 +0000
+Message-ID: <516333.c4368452826@nixpkgs.nixlore.dev>
+In-Reply-To: <516333@nixpkgs.nixlore.dev>
+References: <516333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516334/commits/c93d5e8a49d1be61a01096af632082a0884fb699
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516333#issuecomment-4368452826
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/es/esh/package.nix | 33 ++++++++++++++++++++++-----------
- 1 file changed, 22 insertions(+), 11 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/es/esh/package.nix b/pkgs/by-name/es/esh/package.nix
-index ec15fc45fa59..b6a1703ca54b 100644
---- a/pkgs/by-name/es/esh/package.nix
-+++ b/pkgs/by-name/es/esh/package.nix
-@@ -9,11 +9,14 @@
-   runtimeShell,
-   binlore,
-   versionCheckHook,
-+  esh,
-+  coreutils,
-+  util-linux,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "esh";
--  version = "0.1.1";
-+  version = "0.3.2";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -22,31 +25,39 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "jirutka";
-     repo = "esh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3EhavdwqyHw9GFtCxzDzSrZSkZcY5vm2b8HRa0uUqrU=";
-+    hash = "sha256-suwbUT8miOYMdTMw+vJm2URiDInhEczn0JG9K5KpEto=";
-   };
- 
-   nativeBuildInputs = [ asciidoctor ];
- 
--  buildInputs = [
--    gawk
--    gnused
--  ];
--
-   makeFlags = [
-     "prefix=$(out)"
-     "DESTDIR="
-   ];
- 
-   postPatch = ''
--    patchShebangs .
-+    substituteInPlace tests/run-tests \
-+        --replace-fail 'set -eu' "set -eu;export ESH_SHELL=${runtimeShell}"
-     substituteInPlace esh \
-         --replace-fail '"/bin/sh"' '"${runtimeShell}"' \
-         --replace-fail '"awk"' '"${gawk}/bin/awk"' \
-         --replace-fail 'sed' '${gnused}/bin/sed' \
-         --replace-fail 'cat' '${coreutils}/bin/cat'
--    substituteInPlace tests/test-dump.exp \
--        --replace-fail '#!/bin/sh' '#!${runtimeShell}'
--  '';
-+        --replace-fail 'sed -' '${gnused}/bin/sed -'
-+    substituteInPlace tests/test-cli-no-args.exp2 \
-+        --replace-fail '"/bin/sh"' '"${runtimeShell}"' \
-+        --replace-fail '"awk"' '"${gawk}/bin/awk"'
-+    substituteInPlace tests/test-cli-help.exp \
-+        --replace-fail '"/bin/sh"' '"${runtimeShell}"' \
-+        --replace-fail '"awk"' '"${gawk}/bin/awk"'
-+    substituteInPlace tests/test-cli-dump.exp \
-+        --replace-fail '!/bin/sh' '!${runtimeShell}'
-+    substituteInPlace tests/test-eval-error.t \
-+        --replace-fail 'cut' '${coreutils}/bin/cut' \
-+        --replace-fail ' rev' ' ${util-linux}/bin/rev'
-+    substituteInPlace tests/test-eval-error-nested.t \
-+        --replace-fail 'cut' '${coreutils}/bin/cut' \
-+        --replace-fail ' rev' ' ${util-linux}/bin/rev'
- 
-   doCheck = true;
-   checkTarget = "test";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516333`
+Commit: [`4f7fcfb5bdf52c0732ff80d3b3b53c491e18548c`](https://github.com/NixOS/nixpkgs/commit/4f7fcfb5bdf52c0732ff80d3b3b53c491e18548c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4f7fcfb5bdf52c0732ff80d3b3b53c491e18548c..pull/516333/head))
+Merge: [`eca560913c1e5ea9842fc34b0b020e1d7cffa64a`](https://github.com/NixOS/nixpkgs/commit/eca560913c1e5ea9842fc34b0b020e1d7cffa64a)
+
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/25302165042
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
