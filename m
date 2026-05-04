@@ -1,40 +1,50 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iowait: set license
-Date: Mon, 04 May 2026 11:33:57 +0000
-Message-ID: <516467.patch.0a1ce689eab8@nixpkgs.nixlore.dev>
-In-Reply-To: <516467@nixpkgs.nixlore.dev>
-References: <516467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.plyfile: set license
+Date: Mon, 04 May 2026 11:34:11 +0000
+Message-ID: <516468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516467/commits/0a1ce689eab8a4477f7a20266ef2faf7ec081a59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516468
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-source: https://launchpad.net/python-iowait
----
- pkgs/development/python-modules/iowait/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+source: https://github.com/dranjan/python-plyfile/blob/master/COPYING
 
-diff --git a/pkgs/development/python-modules/iowait/default.nix b/pkgs/development/python-modules/iowait/default.nix
-index fe0a6a5f709a..d5be45de2e26 100644
---- a/pkgs/development/python-modules/iowait/default.nix
-+++ b/pkgs/development/python-modules/iowait/default.nix
-@@ -1,4 +1,8 @@
--{ buildPythonPackage, fetchPypi }:
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+}:
- 
- buildPythonPackage rec {
-   pname = "iowait";
-@@ -13,5 +17,6 @@ buildPythonPackage rec {
-   meta = {
-     description = "Platform-independent module for I/O completion events";
-     homepage = "https://launchpad.net/python-iowait";
-+    license = lib.licenses.lgpl3Only;
-   };
- }
+#43716
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516468
+base-commit: 90aaa824628c78dd566f74b88c87f9ae12e715de
