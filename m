@@ -1,15 +1,17 @@
-From: "korken89" <korken89@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: Workaround for #515658
-Date: Mon, 04 May 2026 19:17:03 +0000
-Message-ID: <515763.closed.1777922223@nixpkgs.nixlore.dev>
-In-Reply-To: <515763@nixpkgs.nixlore.dev>
-References: <515763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkarr: 5.0.2 -> 5.0.5
+Date: Mon, 04 May 2026 19:19:30 +0000
+Message-ID: <515752.r4222811238@nixpkgs.nixlore.dev>
+In-Reply-To: <515752@nixpkgs.nixlore.dev>
+References: <515752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515763
-X-GitHub-Login: korken89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515752#pullrequestreview-4222811238
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
