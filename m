@@ -1,28 +1,38 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] ffmpeg: sign Darwin binaries
-Date: Mon, 04 May 2026 09:22:54 +0000
-Message-ID: <516396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lazysql: 0.4.8 -> 0.4.9
+Date: Mon, 04 May 2026 09:22:55 +0000
+Message-ID: <516395.patch.c5da5b7b502a@nixpkgs.nixlore.dev>
+In-Reply-To: <516395@nixpkgs.nixlore.dev>
+References: <516395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516396
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516395/commits/c5da5b7b502a7ae50b6c38c2b673c08623fb0679
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-- Add `autoSignDarwinBinariesHook` to ffmpeg native build inputs on Darwin.
-- Fix invalid Mach-O signatures left after fixup, which caused macOS to kill ffmpeg at exec time.
-- Keep the change scoped to Darwin; Linux evaluation does not include the hook.
-
-## Testing
-- Built `.#ffmpeg-headless` on aarch64-darwin.
-- Verified `ffmpeg -version` runs.
-- Verified `codesign --verify --verbose=4` passes for the ffmpeg binary and `libavcodec.62.dylib`.
-- Verified a minimal sandboxed ffmpeg mandelbrot derivation passes.
-- Verified `nix build .#kvazaar --no-link -L` passes with 13/13 tests.
-- Skipped `nixpkgs-review` here because maintainer is running it now.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516396
-base-commit: 78210370493566ed41cb0ef1c8ab150367214911
+ pkgs/by-name/la/lazysql/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/la/lazysql/package.nix b/pkgs/by-name/la/lazysql/package.nix
+index 0d2b23c0df68..2fc64bee779c 100644
+--- a/pkgs/by-name/la/lazysql/package.nix
++++ b/pkgs/by-name/la/lazysql/package.nix
+@@ -11,13 +11,13 @@
+ 
+ buildGoModule rec {
+   pname = "lazysql";
+-  version = "0.4.8";
++  version = "0.4.9";
+ 
+   src = fetchFromGitHub {
+     owner = "jorgerojas26";
+     repo = "lazysql";
+     rev = "v${version}";
+-    hash = "sha256-/qNtrR316hOlSRfbBS4V2gRnYLgQlZsou9WqTQPtiIM=";
++    hash = "sha256-KRyR4MZK9/gXj3EaAN/JGtzcou8SR+JJ8ZMWGKBu9mU=";
+   };
+ 
+   vendorHash = "sha256-FbAt/HsjoxqAKWQqqWN2xuyyTG2Ic4DcyEU4O0rjpQE=";
