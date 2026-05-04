@@ -1,34 +1,19 @@
-From: "handdara" <handdara@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python313Packages.arxiv
-Date: Mon, 04 May 2026 01:46:40 +0000
-Message-ID: <516190.c4367745334@nixpkgs.nixlore.dev>
-In-Reply-To: <516190@nixpkgs.nixlore.dev>
-References: <516190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-statemachine: init at 3.0.0
+Date: Mon, 04 May 2026 01:54:31 +0000
+Message-ID: <516292.c4367762413@nixpkgs.nixlore.dev>
+In-Reply-To: <516292@nixpkgs.nixlore.dev>
+References: <516292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516190#issuecomment-4367745334
-X-GitHub-Login: handdara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516292#issuecomment-4367762413
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also had this issue, here was my workaround for the moment in flakes where I'm using papis.
-```nix
-{
-  inputs = {
-    # ...
-    papis.url = "github:papis/papis";
-  };
-  outputs = { self }@inputs:
-    flake-utils.lib.eachDefaultSystem (system:
-      # ...
-      {
-        # ...
-        packages = [
-          # ...
-          # pkgs.papis <-- used to be thisv
-          inputs.papis.packages.${system}.papis
-        ];
-      });
-}
-```
+A small handful of async tests were failing on darwin, so I disabled those
+
+As I don't have a darwin machine to test on, I can't investigate much. But as the vast majority of tests pass, I didn't set `broken = isDarwin` or similar and just left a TODO comment.
+
+LMK if that's acceptable
