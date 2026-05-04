@@ -1,116 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawy: 1.0.0-alpha -> 1.0.0
-Date: Mon, 04 May 2026 19:12:30 +0000
-Message-ID: <516610.patch.574a4f241d9b@nixpkgs.nixlore.dev>
-In-Reply-To: <516610@nixpkgs.nixlore.dev>
-References: <516610@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lix=5F2=5F94:_repair_build_for_mdbook_=E2=89=A5?= =?utf-8?q?_0.5?=
+Date: Mon, 04 May 2026 19:13:04 +0000
+Message-ID: <516606.merged.1777921984@nixpkgs.nixlore.dev>
+In-Reply-To: <516606@nixpkgs.nixlore.dev>
+References: <516606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516610/commits/574a4f241d9bdcf2c4810ea7069b34b8c5b5470d
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516606
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drawy has been adopted as a KDE project, so it's now
-significantly less of a pain to build.
----
- pkgs/by-name/dr/drawy/package.nix | 58 ++++++++++++++++---------------
- 1 file changed, 30 insertions(+), 28 deletions(-)
-
-diff --git a/pkgs/by-name/dr/drawy/package.nix b/pkgs/by-name/dr/drawy/package.nix
-index dffa47955ffe..c743c0cf6a91 100644
---- a/pkgs/by-name/dr/drawy/package.nix
-+++ b/pkgs/by-name/dr/drawy/package.nix
-@@ -1,56 +1,58 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitHub,
-+  fetchFromGitLab,
-   cmake,
-+  pkg-config,
-   qt6,
-+  shared-mime-info,
-+  kdePackages,
-   nix-update-script,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "drawy";
--  version = "1.0.0-alpha-unstable-2025-11-17";
-+  version = "1.0.0";
- 
--  src = fetchFromGitHub {
--    owner = "Prayag2";
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "graphics";
-     repo = "drawy";
--    rev = "ca02b66a9615c45c78f2e29839a40c1e5bf8f71c";
--    hash = "sha256-PzIeyhF/1wKD6JyybNRzruuxzSKJZvIq+L7X0rrcQUY=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-K070SiIf2bj1r44tixUZbsLYDxT65lEW0g68ENg3ZiE=";
-   };
- 
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-     cmake
-+    pkg-config
-     qt6.wrapQtAppsHook
-+    shared-mime-info
-   ];
- 
--  buildInputs = with qt6; [
--    qtbase
--    qttools
--  ];
--
--  postInstall = ''
--    for size in 16 32 256 512; do
--      install -D --mode=644 \
--        "$src"/assets/logo-$size.png \
--        "$out/share/icons/hicolor/''${size}x''${size}/apps/drawy.png"
--    done
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qttools
- 
--    install -D --mode=644 \
--      "$src"/assets/logo.svg \
--      "$out"/share/icons/hicolor/scalable/apps/drawy.svg
--
--    install -D --mode=644 \
--      "$src"/deploy/appimage/AppDir/usr/share/applications/drawy.desktop \
--      --target-directory="$out"/share/applications
--  '';
-+    kdePackages.extra-cmake-modules
-+    kdePackages.kconfig
-+    kdePackages.kconfigwidgets
-+    kdePackages.kcoreaddons
-+    kdePackages.kcrash
-+    kdePackages.kdoctools
-+    kdePackages.ki18n
-+    kdePackages.kiconthemes
-+    kdePackages.kwidgetsaddons
-+    kdePackages.kxmlgui
-+    kdePackages.syntax-highlighting
-+  ];
- 
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "Handy and infinite brainstorming tool";
--    homepage = "https://github.com/Prayag2/drawy";
-+    homepage = "https://apps.kde.org/drawy/";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [
-       yiyu
-@@ -59,4 +61,4 @@ stdenv.mkDerivation {
-     mainProgram = "drawy";
-     platforms = lib.platforms.all;
-   };
--}
-+})
+Merged into master as f36e9cf7defe7318858635ada7ce9bfcbfbf3573.
