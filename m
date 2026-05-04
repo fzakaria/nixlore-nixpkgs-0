@@ -1,35 +1,50 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] writeTextFile: simplify meta.mainProgram
-Date: Mon, 04 May 2026 09:23:30 +0000
-Message-ID: <516396.patch.55f0cfdc928e@nixpkgs.nixlore.dev>
-In-Reply-To: <516396@nixpkgs.nixlore.dev>
-References: <516396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit: 360 -> 361
+Date: Mon, 04 May 2026 09:23:31 +0000
+Message-ID: <516382.c4369782007@nixpkgs.nixlore.dev>
+In-Reply-To: <516382@nixpkgs.nixlore.dev>
+References: <516382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516396/commits/55f0cfdc928ee4866cc44a44444433e4ed9d2243
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516382#issuecomment-4369782007
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/trivial-builders/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 813d9cadbe22..4102719a639b 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -135,9 +135,10 @@ rec {
-           meta =
-             let
-               matches = builtins.match "/bin/([^/]+)" destination;
-+              isProgram = executable && matches != null;
-             in
--            lib.optionalAttrs (executable && matches != null) {
--              mainProgram = lib.head matches;
-+            {
-+              ${if isProgram then "mainProgram" else null} = lib.head matches;
-             }
-             // meta
-             // derivationArgs.meta or { };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516382 --package nixosTests.cockpit --package cockpit-machines --package cockpit-zfs --package cockpit-files --package cockpit --package cockpit-podman`
+Commit: `55fdd0392930496f10e047a6e04c5a1be6907e22`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.cockpit
+
+  :white_check_mark: 5 packages built:
+
+- cockpit
+- cockpit-files
+- cockpit-machines
+- cockpit-podman
+- cockpit-zfs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.cockpit
+
+  :white_check_mark: 5 packages built:
+
+- cockpit
+- cockpit-files
+- cockpit-machines
+- cockpit-podman
+- cockpit-zfs
