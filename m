@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] encrypted-dns-server: 0.9.19 -> 0.9.20
-Date: Mon, 04 May 2026 09:59:09 +0000
-Message-ID: <516414.patch.82cc9972cec9@nixpkgs.nixlore.dev>
-In-Reply-To: <516414@nixpkgs.nixlore.dev>
-References: <516414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebm: allow static build
+Date: Mon, 04 May 2026 09:59:10 +0000
+Message-ID: <516400.c4370112480@nixpkgs.nixlore.dev>
+In-Reply-To: <516400@nixpkgs.nixlore.dev>
+References: <516400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516414/commits/82cc9972cec9714495d808f47202dfd19a351525
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516400#issuecomment-4370112480
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/encrypted-dns-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/en/encrypted-dns-server/package.nix b/pkgs/by-name/en/encrypted-dns-server/package.nix
-index ca1f51c65128..c03a42609541 100644
---- a/pkgs/by-name/en/encrypted-dns-server/package.nix
-+++ b/pkgs/by-name/en/encrypted-dns-server/package.nix
-@@ -9,16 +9,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "encrypted-dns-server";
--  version = "0.9.19";
-+  version = "0.9.20";
- 
-   src = fetchFromGitHub {
-     owner = "DNSCrypt";
-     repo = "encrypted-dns-server";
-     tag = finalAttrs.version;
--    hash = "sha256-c1QamH+MiB4uDbRQx/uzh8HNyQ9npBeMUprM4V8VKLo=";
-+    hash = "sha256-tyNyIgfOVTSuDiBUILdcNsHt0aRcn7cxiS0CND6FUS4=";
-   };
- 
--  cargoHash = "sha256-io8ejF7ShSDJVadp7cPdkCfZy/mv0v4wwuvrCtkxnTE=";
-+  cargoHash = "sha256-u8u6doAf8PjkaVqZN2JCdp6wXjilGGzlloePH0DNrt4=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516400 --package pkgsStatic.libwebm`
+Commit: `e9a77a7cfeee23175726ab6e0b10abf2f5259e57`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- pkgsStatic.libwebm
+- pkgsStatic.libwebm.dev (pkgsStatic.libwebm.dev.dev)
