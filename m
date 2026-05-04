@@ -1,50 +1,30 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.chai: set license
-Date: Mon, 04 May 2026 10:19:05 +0000
-Message-ID: <516431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.chai: set license
+Date: Mon, 04 May 2026 10:19:06 +0000
+Message-ID: <516431.patch.48a9b6027134@nixpkgs.nixlore.dev>
+In-Reply-To: <516431@nixpkgs.nixlore.dev>
+References: <516431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516431/commits/48a9b6027134d4fb402ce3d4dbe634e216bc0f07
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 source: https://github.com/WB-Games/chai/blob/main/LICENSE.txt
-
-#43716
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516431
-base-commit: 28cdcb8a0e85ea6e1435aad574db111e893fa676
+ pkgs/development/python-modules/chai/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/chai/default.nix b/pkgs/development/python-modules/chai/default.nix
+index a45bff2e2654..907de8a8cdc9 100644
+--- a/pkgs/development/python-modules/chai/default.nix
++++ b/pkgs/development/python-modules/chai/default.nix
+@@ -24,5 +24,6 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Mocking, stubbing and spying framework for python";
++    license = lib.licenses.bsd3;
+   };
+ }
