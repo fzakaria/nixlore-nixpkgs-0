@@ -1,59 +1,52 @@
 From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3.pkgs.{numpy,numpy_1}: remove unused xcbuild dependency
-Date: Mon, 04 May 2026 09:23:35 +0000
-Message-ID: <516396.patch.7cd8f438a286@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] dolphin-emu: replace xcbuild with the specific re-plistbuddy
+Date: Mon, 04 May 2026 09:23:36 +0000
+Message-ID: <516396.patch.c7f9da02abdc@nixpkgs.nixlore.dev>
 In-Reply-To: <516396@nixpkgs.nixlore.dev>
 References: <516396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516396/commits/7cd8f438a286c18974b4c8ac3e7a5433052732f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516396/commits/c7f9da02abdce029981a33a9e9c803236e031605
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numpy/1.nix | 2 --
- pkgs/development/python-modules/numpy/2.nix | 2 --
- 2 files changed, 4 deletions(-)
+ pkgs/by-name/do/dolphin-emu/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numpy/1.nix b/pkgs/development/python-modules/numpy/1.nix
-index 3e6b5a712564..4fc274257916 100644
---- a/pkgs/development/python-modules/numpy/1.nix
-+++ b/pkgs/development/python-modules/numpy/1.nix
-@@ -13,7 +13,6 @@
-   meson-python,
-   mesonEmulatorHook,
-   pkg-config,
+diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
+index ba9dd9f99663..8a7d9041abde 100644
+--- a/pkgs/by-name/do/dolphin-emu/package.nix
++++ b/pkgs/by-name/do/dolphin-emu/package.nix
+@@ -9,7 +9,7 @@
+   qt6,
+   wrapGAppsHook3,
+   # darwin-only
 -  xcbuild,
++  re-plistbuddy,
  
-   # native dependencies
-   blas,
-@@ -79,7 +78,6 @@ buildPythonPackage (finalAttrs: {
-     meson-python
-     pkg-config
+   # buildInputs
+   bzip2,
+@@ -72,6 +72,11 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+   };
+ 
++  postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin) ''
++    substituteInPlace CMake/DolphinInjectVersionInfo.cmake \
++      --replace-fail "/usr/libexec/PlistBuddy" "PlistBuddy"
++  '';
++
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+@@ -81,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+     wrapGAppsHook3
    ]
--  ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ xcbuild.xcrun ]
-   ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [ mesonEmulatorHook ];
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    xcbuild # for plutil
++    re-plistbuddy # for plutil as well
+   ];
  
    buildInputs = [
-diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
-index bee037126c99..f336a573ca13 100644
---- a/pkgs/development/python-modules/numpy/2.nix
-+++ b/pkgs/development/python-modules/numpy/2.nix
-@@ -13,7 +13,6 @@
-   meson-python,
-   mesonEmulatorHook,
-   pkg-config,
--  xcbuild,
- 
-   # native dependencies
-   blas,
-@@ -85,7 +84,6 @@ buildPythonPackage (finalAttrs: {
-     meson-python
-     pkg-config
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcbuild.xcrun ]
-   ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [ mesonEmulatorHook ];
- 
-   # we default openblas to build with 64 threads
