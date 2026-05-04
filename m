@@ -1,32 +1,19 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: set IPV6_SIT=m
-Date: Mon, 04 May 2026 14:56:57 +0000
-Message-ID: <516537.patch.8b2d523d2399@nixpkgs.nixlore.dev>
-In-Reply-To: <516537@nixpkgs.nixlore.dev>
-References: <516537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] various: move updateScript to passthru
+Date: Mon, 04 May 2026 14:57:08 +0000
+Message-ID: <516531.r4221112693@nixpkgs.nixlore.dev>
+In-Reply-To: <516531@nixpkgs.nixlore.dev>
+References: <516531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516537/commits/8b2d523d23994c6c826eab75f45fd2f9aa0294b3
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516531#pullrequestreview-4221112693
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, this is y on aarch64 with Linux 7.1-rc1, causing an
-unwanted sit0 device at boot.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index b35c04259335..d16b25fd3dbf 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -323,6 +323,7 @@ let
-       IPV6_SEG6_LWTUNNEL = yes;
-       IPV6_SEG6_HMAC = yes;
-       IPV6_SEG6_BPF = yes;
-+      IPV6_SIT = module;
-       NET_CLS_ACT = yes;
-       NET_CLS_BPF = module;
-       NET_ACT_BPF = module;
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
