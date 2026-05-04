@@ -1,16 +1,15 @@
-From: "SeeDborg" <SeeDborg@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenBoard : QT bug
-Date: Mon, 04 May 2026 20:39:50 +0000
-Message-ID: <516071.c4374318642@nixpkgs.nixlore.dev>
-In-Reply-To: <516071@nixpkgs.nixlore.dev>
-References: <516071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.divyanshuagrawal.competitive-programming-helper: 2026.4.1776958969 -> 2026.5.1777808848
+Date: Mon, 04 May 2026 20:42:36 +0000
+Message-ID: <516088.merged.1777927356@nixpkgs.nixlore.dev>
+In-Reply-To: <516088@nixpkgs.nixlore.dev>
+References: <516088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516071#issuecomment-4374318642
-X-GitHub-Login: SeeDborg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516088
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me nothing launches after the error.
-I'm on GNOME.
+Merged into master as bf977c5327fd5334a8f2ba4110339410da0525b8.
