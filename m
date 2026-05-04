@@ -1,35 +1,50 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bean-add: add license
-Date: Mon, 04 May 2026 09:42:15 +0000
-Message-ID: <516406.patch.8659d3826e86@nixpkgs.nixlore.dev>
-In-Reply-To: <516406@nixpkgs.nixlore.dev>
-References: <516406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bsh: set license
+Date: Mon, 04 May 2026 09:42:40 +0000
+Message-ID: <516407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516406/commits/8659d3826e866dde044d5565ef5dcd0e4bbdf00f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516407
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-source: https://github.com/simon-v/bean-add/blob/master/LICENSE
----
- pkgs/applications/office/beancount/bean-add.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+source: https://github.com/beanshell/beanshell/blob/master/LICENSE
 
-diff --git a/pkgs/applications/office/beancount/bean-add.nix b/pkgs/applications/office/beancount/bean-add.nix
-index 913ac85fcf0f..e3e80e2cbef5 100644
---- a/pkgs/applications/office/beancount/bean-add.nix
-+++ b/pkgs/applications/office/beancount/bean-add.nix
-@@ -28,10 +28,7 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/simon-v/bean-add/";
-     description = "Beancount transaction entry assistant";
-     mainProgram = "bean-add";
--
--    # The (only) source file states:
--    #   License: "Do what you feel is right, but don't be a jerk" public license.
--
-+    license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ matthiasbeyer ];
-   };
- }
+#43716
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516407
+base-commit: f44ccefbf8e6c01bc8aa9b07cc72af8cfa3d7f9d
