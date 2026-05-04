@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "teatwig" <teatwig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {coq,rocq}Packages.mk{Coq,Rocq}Derivation: move env variables into env for structuredAttrs
-Date: Mon, 04 May 2026 09:58:35 +0000
-Message-ID: <492142.c4370108226@nixpkgs.nixlore.dev>
-In-Reply-To: <492142@nixpkgs.nixlore.dev>
-References: <492142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayfire: update ecosystem to 0.11.0
+Date: Mon, 04 May 2026 17:21:33 +0000
+Message-ID: <492535.rc3183246774@nixpkgs.nixlore.dev>
+In-Reply-To: <492535.patch.c4412d5c82d1@nixpkgs.nixlore.dev>
+References: <492535@nixpkgs.nixlore.dev> <492535.patch.c4412d5c82d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492142#issuecomment-4370108226
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492535#discussion_r3183246774
+X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on top of the pinned nixpkgs commit in [coq-nix-toolbox](https://github.com/rocq-community/coq-nix-toolbox?tab=readme-ov-file#standalone) for easier testing. @vbgl Could you take a look at https://github.com/rocq-community/coq-nix-toolbox/pull/460 ?
+> diff --git a/pkgs/applications/window-managers/wayfire/wf-config.nix b/pkgs/applications/window-managers/wayfire/wf-config.nix
+
+We can remove `cmake`.
