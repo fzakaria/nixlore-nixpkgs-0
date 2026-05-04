@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport 25.11] nix: bump all versions to latest patch releases
-Date: Mon, 04 May 2026 22:16:19 +0000
-Message-ID: <516633.merged.1777932979@nixpkgs.nixlore.dev>
-In-Reply-To: <516633@nixpkgs.nixlore.dev>
-References: <516633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 04 May 2026 22:16:49 +0000
+Message-ID: <516655.merged.1777933009@nixpkgs.nixlore.dev>
+In-Reply-To: <516655@nixpkgs.nixlore.dev>
+References: <516655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516633
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516655
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 1eb042a6415b25b0f0f625d8e39e4eeb09a9e485.
+Merged into master as c6acb1235fbf76182ed5785202b6c88a4c964610.
