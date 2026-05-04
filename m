@@ -1,19 +1,33 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/github-teams.json: Automated sync
-Date: Mon, 04 May 2026 22:02:46 +0000
-Message-ID: <516655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 04 May 2026 22:02:47 +0000
+Message-ID: <516655.patch.cf92b053db6c@nixpkgs.nixlore.dev>
+In-Reply-To: <516655@nixpkgs.nixlore.dev>
+References: <516655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516655/commits/cf92b053db6c1a31c9119a04bb1ac363908bbd46
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an automated PR to sync the GitHub teams with access to this repository to the `lib.teams` list.
-
-This PR can be merged without taking any further action.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516655
-base-commit: 48613c78a85f85cbcbd8984072baeb63f0d34042
+ maintainers/github-teams.json | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+index e9fd10dbf1de..6296c340ca8b 100644
+--- a/maintainers/github-teams.json
++++ b/maintainers/github-teams.json
+@@ -40,9 +40,7 @@
+   "bazel": {
+     "description": "Maintenance of https://bazel.build/ and related packages",
+     "id": 5468470,
+-    "maintainers": {
+-      "Profpatsch": 3153638
+-    },
++    "maintainers": {},
+     "members": {
+       "aherrmann": 732652,
+       "avdv": 3471749,
