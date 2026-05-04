@@ -1,17 +1,50 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] deno: cleanups, potential infrequent build failure fix
-Date: Mon, 04 May 2026 10:31:55 +0000
-Message-ID: <516229.c4370315939@nixpkgs.nixlore.dev>
-In-Reply-To: <516229@nixpkgs.nixlore.dev>
-References: <516229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx/tailscale-auth: drop Content-Length header
+Date: Mon, 04 May 2026 10:33:38 +0000
+Message-ID: <516441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516229#issuecomment-4370315939
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516441
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hrngh, this doesn't fix at least some of the failures I wanted to prevent: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/25308556360/job/74189928289#step:6:641
+When a request has no body but Content-Length does have a value, the request can hang waiting for the body.
 
-Nonetheless, these hardening disable flags are IMO helpful, as they avoid compiler warnings on redefined variables and upstream already sets these to some sensible value.
+We should clear out the Content-Length header when forwarding the request without the body.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516441
+base-commit: f26a9fa10b7160e22dfc00b6d091352b79c88ba7
