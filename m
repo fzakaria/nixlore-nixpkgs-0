@@ -1,17 +1,25 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loadwatch: 1.1-4-g868bd29 -> 1.1-unstable-2026-05-04
-Date: Mon, 04 May 2026 14:29:47 +0000
-Message-ID: <516512.c4371873213@nixpkgs.nixlore.dev>
-In-Reply-To: <516512@nixpkgs.nixlore.dev>
-References: <516512@nixpkgs.nixlore.dev>
+Subject: It's almost impossible to override the gcc version without patching nixpkgs.
+Date: Mon, 04 May 2026 14:29:49 +0000
+Message-ID: <516528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516512#issuecomment-4371873213
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516528
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not the author, only the stepfather, but I'll do it (and set the author of the commit to @MiniHarinn if he's ok with this)
+The way that `versions.nix` is imported into `gcc/default.nix`, it is almost impossible to override the version that gets injected into `gcc/default.nix`. `majorMinorVersion` *needs* to be part of the map in `versions.nix`.
+I think this should just be an argument to `default.nix`
 
-I'm fine with that, thanks for porting this upstream!
+i.e. 
+```nix
+{
+... 
+, gccVersions ? import versions.nix 
+, version ? gccVersions.fromMajorMinor majorMinorVersion
+}```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/516528
