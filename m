@@ -1,43 +1,24 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: use nodejs 22
+Subject: [PATCH 0/1] [Backport release-25.11] liferea: 1.16.8 -> 1.16.9
 Date: Mon, 04 May 2026 06:49:27 +0000
-Message-ID: <516353.patch.4dfaa1cf8a60@nixpkgs.nixlore.dev>
-In-Reply-To: <516353@nixpkgs.nixlore.dev>
-References: <516353@nixpkgs.nixlore.dev>
+Message-ID: <516354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516353/commits/4dfaa1cf8a6059c7e5cffef2140461602061205f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516354
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NodeJS 20 is EOL and they use 22 themself: https://gitlab.com/gitlab-org/gitlab/-/blob/v18.11.2-ee/.tool-versions?ref_type=tags
+Bot-based backport to `release-25.11`, triggered by a label in #515964.
 
-(cherry picked from commit a9a11d2959a86584af8fe30f8a4fb1d77d24e3bd)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/gi/gitlab/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gi/gitlab/package.nix b/pkgs/by-name/gi/gitlab/package.nix
-index 12c45e509614..97183c0ba3de 100644
---- a/pkgs/by-name/gi/gitlab/package.nix
-+++ b/pkgs/by-name/gi/gitlab/package.nix
-@@ -11,7 +11,7 @@
-   makeWrapper,
-   net-tools,
-   nixosTests,
--  nodejs_20,
-+  nodejs_22,
-   replace,
-   ruby_3_3,
-   stdenv,
-@@ -266,7 +266,7 @@ let
-     nativeBuildInputs = [
-       rubyEnv.wrappedRuby
-       rubyEnv.bundler
--      nodejs_20
-+      nodejs_22
-       git
-       cacert
-       yarnConfigHook
+GitHub: https://github.com/NixOS/nixpkgs/pull/516354
+base-commit: 04bfce097e6f6ea6020494f997f8212f34259055
