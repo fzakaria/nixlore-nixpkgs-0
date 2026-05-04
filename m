@@ -1,27 +1,17 @@
-From: "podocarp" <podocarp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add siebenmann/zfs_exporter package and related module
-Date: Mon, 04 May 2026 04:06:55 +0000
-Message-ID: <514423.c4368153533@nixpkgs.nixlore.dev>
-In-Reply-To: <514423@nixpkgs.nixlore.dev>
-References: <514423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nawk: 20251225 -> 20260426; add nix-update-script
+Date: Mon, 04 May 2026 07:28:35 +0000
+Message-ID: <514469.c4369051202@nixpkgs.nixlore.dev>
+In-Reply-To: <514469@nixpkgs.nixlore.dev>
+References: <514469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514423#issuecomment-4368153533
-X-GitHub-Login: podocarp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514469#issuecomment-4369051202
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 514423`
-Commit: `c81f00020376fbbb40fc723e0f393363b9ee0b82`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- prometheus-siebenmann-zfs-exporter
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6850
