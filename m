@@ -1,17 +1,15 @@
-From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nim: huge refactor of packages
-Date: Mon, 04 May 2026 17:03:59 +0000
-Message-ID: <496960.rc3183147759@nixpkgs.nixlore.dev>
-In-Reply-To: <496960.rc3172778276@nixpkgs.nixlore.dev>
-References: <496960@nixpkgs.nixlore.dev> <496960.rc3172778276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openbao: Allow openbao service sockets to be accessed by other services
+Date: Mon, 04 May 2026 21:33:19 +0000
+Message-ID: <496820.merged.1777930399@nixpkgs.nixlore.dev>
+In-Reply-To: <496820@nixpkgs.nixlore.dev>
+References: <496820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496960#discussion_r3183147759
-X-GitHub-Login: daylinmorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496820
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nimlsp/package.nix b/pkgs/by-name/ni/nimlsp/package.nix
-
-I take it back I found the [original issue](https://github.com/NixOS/nixpkgs/issues/350913#issue-2611168310), which is related to `nimsuggest` zombie processes...I don't think this specific to `nixos` and I don't think it rises to the level of "broken" so much (folks are welcome to fix it there or switch to nim-lang/langserver if it is still happening.)
+Merged into master as a4a7f9e51978631cee7cc83613731f938ab8921e.
