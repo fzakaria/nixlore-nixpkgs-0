@@ -1,33 +1,17 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dracut: 059 -> 111
-Date: Mon, 04 May 2026 10:43:12 +0000
-Message-ID: <512485.c4370381629@nixpkgs.nixlore.dev>
-In-Reply-To: <512485@nixpkgs.nixlore.dev>
-References: <512485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guitarix-vst: init at 0.5
+Date: Mon, 04 May 2026 12:03:58 +0000
+Message-ID: <512511.c4370861354@nixpkgs.nixlore.dev>
+In-Reply-To: <512511@nixpkgs.nixlore.dev>
+References: <512511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512485#issuecomment-4370381629
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512511#issuecomment-4370861354
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 512485`
-Commit: `fe46f311a562e131bbb3682b834f401a8fe0d1c6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- blivet-gui
-- blivet-gui.dist
-- dracut
-- python313Packages.blivet
-- python313Packages.blivet.dist
-- python314Packages.blivet
-- python314Packages.blivet.dist
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6853
