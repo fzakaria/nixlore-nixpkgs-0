@@ -1,47 +1,29 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_lix=5F2=5F94:_repair_build_for_mdbook_=E2=89=A5_0.5?=
-Date: Mon, 04 May 2026 18:50:23 +0000
-Message-ID: <516606.patch.978725b29ecb@nixpkgs.nixlore.dev>
-In-Reply-To: <516606@nixpkgs.nixlore.dev>
-References: <516606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] complgen: 0.9.0 -> 0.9.1
+Date: Mon, 04 May 2026 18:54:51 +0000
+Message-ID: <516593.c4373660128@nixpkgs.nixlore.dev>
+In-Reply-To: <516593@nixpkgs.nixlore.dev>
+References: <516593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516606/commits/978725b29ecb9438982f0a6da5617b99c39de7a4
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516593#issuecomment-4373660128
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, sorry. I dropped the patch in bb29bae6 as a mistake.
+@Hythera wants to merge this PR.
 
-Change-Id: If3d7b6b0364e8b203a9c1156930d59b84b169705
-Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
----
- pkgs/tools/package-management/lix/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-index dcf3f21e07c7..68c40f33e17f 100644
---- a/pkgs/tools/package-management/lix/default.nix
-+++ b/pkgs/tools/package-management/lix/default.nix
-@@ -35,6 +35,12 @@
-   confDir ? "/etc",
- }:
- let
-+  lixMdbookPatch = fetchpatch2 {
-+    name = "lix-mdbook-0.5-support.patch";
-+    url = "https://git.lix.systems/lix-project/lix/commit/54df89f601b3b4502a5c99173c9563495265d7e7.patch";
-+    excludes = [ "package.nix" ];
-+    hash = "sha256-uu/SIG8fgVVWhsGxmszTPHwe4SQtLgbxdShOMKbeg2w=";
-+  };
-   makeLixScope =
-     {
-       attrName,
-@@ -191,6 +197,7 @@ lib.makeExtensible (
-         };
- 
-         patches = [
-+          lixMdbookPatch
-         ];
-       };
-     };
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
