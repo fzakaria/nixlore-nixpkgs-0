@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lavacli: 2.7 -> 2.8
-Date: Mon, 04 May 2026 14:34:25 +0000
-Message-ID: <515482.merged.1777905265@nixpkgs.nixlore.dev>
-In-Reply-To: <515482@nixpkgs.nixlore.dev>
-References: <515482@nixpkgs.nixlore.dev>
+Subject: Re: Drop `resholve` to unblock Python 2.7 removal
+Date: Mon, 04 May 2026 14:37:48 +0000
+Message-ID: <515180.c4371932875@nixpkgs.nixlore.dev>
+In-Reply-To: <515180@nixpkgs.nixlore.dev>
+References: <515180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515482
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515180#issuecomment-4371932875
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b5a4446011a6ec96fd6ae007f4132aa0095e3ab.
+@abathur well, as I see  @qweered used brush-parser from brush project, which claims to have ~1700 tests. So I expect their parser relative stable. I briefly looked on his implementation, and it looks promising
