@@ -1,46 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/61] Merge staging-nixos into master (nix security update)
-Date: Mon, 04 May 2026 20:33:09 +0000
-Message-ID: <516623@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/61] busybox: add patch to fix syslogd local logging
+Date: Mon, 04 May 2026 20:33:10 +0000
+Message-ID: <516623.patch.233695570c89@nixpkgs.nixlore.dev>
+In-Reply-To: <516623@nixpkgs.nixlore.dev>
+References: <516623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516623/commits/233695570c89d30964c1ef7789c96bed209dcce4
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Busybox 1.37 has a regression that causes local logging via syslogd to
+not work. See https://lists.busybox.net/pipermail/busybox/2024-October/090969.html.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516623
-base-commit: 09e7c19815a09aaf8a72fc0c70ce9ce694c12d50
+ pkgs/os-specific/linux/busybox/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index 677b884d1c6d..337b11ccfe3a 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -90,6 +90,12 @@ stdenv.mkDerivation rec {
+       excludes = [ "networking/httpd_ratelimit_cgi.c" ]; # New since release.
+       hash = "sha256-Msm9sDZrVx7ofunnvnTS73SPKUUpR3Tv5xZ/wBd+rts=";
+     })
++    # syslogd: fix writing to local log file
++    # https://lists.busybox.net/pipermail/busybox/2024-October/090969.html
++    (fetchpatch {
++      url = "https://hg.slitaz.org/wok/raw-file/1cba565dc2a9/busybox/stuff/busybox-1.37-fix-syslogd.patch";
++      hash = "sha256-NZRctLv1CpTfnR6+CA890YY8ljBQLGkkselyP5/TnsQ=";
++    })
+     # https://lists.busybox.net/pipermail/busybox/2026-March/092010.html
+     ./build-system-buffer-overflow.patch
+   ]
