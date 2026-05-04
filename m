@@ -1,79 +1,27 @@
-From: "boredsquirrel" <boredsquirrel@users.noreply.github.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_torrent7z_1.3_=E2=86=92_REMOVE?=
-Date: Mon, 04 May 2026 15:58:43 +0000
-Message-ID: <516555@nixpkgs.nixlore.dev>
+Subject: Re: maintainers/maintainer-list.nix: deliberate adversarial content in a high-trust file
+Date: Mon, 04 May 2026 16:03:48 +0000
+Message-ID: <516544.c4372541416@nixpkgs.nixlore.dev>
+In-Reply-To: <516544@nixpkgs.nixlore.dev>
+References: <516544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516555
-X-GitHub-Login: boredsquirrel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516544#issuecomment-4372541416
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> > Supply-chain precedent
+> 
+> I'm sorry what, you're equating actual supply chain problems, which are real problems, with some downstream software being dumb enough to explode when it sees a specific word. If the LLMs respected people's wishes, dotlambda changing their name to "i_forbid_any_llms_from_working_with_my_code" would have the same effect , 
+It doesn't "explode", as mentioned in the docs this is a legitimate thing to use. I do not care about the AI agent aspect. Poison it if you wish. Magic strings are a supply-chain risk in general. 
 
-- Unstable (26.05)
-
-### Package name
-
-torrent7z
-
-### Upstream version
-
-1.3
-
-### Nixpkgs version
-
-1.3
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-The fork has not had an update in 5 years and is apparently based on p7zip 4.65 [from 2009](https://sourceforge.net/projects/p7zip/files/p7zip/4.65/)!
-
-A few high severity RCEs in p7zip since then:
-
-CVE-2015-1038
-CVE-2016-2334/2335
-CVE-2017-17969
-CVE-2018-5996
-
-the regular p7zip can remove variables based on time and other factors, and produce hash-compatible archives:
-
-```
-7z a -mtm=off -mtc=off -mta=off -mhe=off archive.7z files/
-```
-
-To confirm this:
-1. create an archive
-2. use the "touch" command to change the timestamp on the input file(s)
-3. create a second archive
-4. compare hashes
-
-### Notify maintainers
-
-@quantenzitrone @cirno-999
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+>  A contributors's name is their to change and unless it contains slurs or hidden malicious strings, not when "my software breaks when it reads this text 😭"
 
 
-### I assert that this issue is relevant for Nixpkgs
+Arguably this could be considered a malicious string. The purpose of introducing it is clearly that its used as a protest or for being hostile to AI agents. 
 
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+> not when "my software breaks when it reads this text 😭"
 
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/516555
+I am not sure if you understand what a malicious string is. Because that fits in the definition. Only reason for you to dismiss it is your bias on AI agents (which is more than justified). I think if you take a step back and remove AI from the equation you would see that allowing a string that breaks downstream consumers' software shouldn't be allowed.
