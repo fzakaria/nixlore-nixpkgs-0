@@ -1,27 +1,15 @@
-From: "deade1e" <deade1e@users.noreply.github.com>
+From: "hauskens" <hauskens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
-Date: Mon, 04 May 2026 09:09:54 +0000
-Message-ID: <515904.rc3180468342@nixpkgs.nixlore.dev>
-In-Reply-To: <515904.rc3177393429@nixpkgs.nixlore.dev>
-References: <515904@nixpkgs.nixlore.dev> <515904.rc3177393429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.41.90 -> 0.43.79
+Date: Mon, 04 May 2026 09:14:25 +0000
+Message-ID: <515909.c4369695257@nixpkgs.nixlore.dev>
+In-Reply-To: <515909@nixpkgs.nixlore.dev>
+References: <515909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#discussion_r3180468342
-X-GitHub-Login: deade1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515909#issuecomment-4369695257
+X-GitHub-Login: hauskens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tor.nix b/nixos/modules/services/networking/tor.nix
-> @@ -0,0 +1,309 @@
-> [...]
-> +    "192.0.2.0/24"
-> +    "192.88.99.0/24"
-> +    "192.168.0.0/16"
-> +    "198.18.0.0/15"
-> +    "198.51.100.0/24"
-> +    "203.0.113.0/24"
-> +    "224.0.0.0/4"
-> +    "240.0.0.0/4"
-
-Yes, this one is included in 224.0.0.0/4
+Hi, PR for this already exist here: https://github.com/NixOS/nixpkgs/pull/495030
