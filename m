@@ -1,42 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cog: 0.1.9 -> 0.1.11
-Date: Mon, 04 May 2026 05:51:39 +0000
-Message-ID: <516339.patch.08c549b334fe@nixpkgs.nixlore.dev>
-In-Reply-To: <516339@nixpkgs.nixlore.dev>
-References: <516339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ndn-cxx: fix build with gcc15
+Date: Mon, 04 May 2026 05:52:50 +0000
+Message-ID: <516340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516339/commits/08c549b334fe1998cafbd36cb7f6136a203c95b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516340
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cog/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- #475479
+- https://hydra.nixos.org/build/326834491
+```
+In file included from ../ndn-cxx/interest.hpp:25,
+                 from ../ndn-cxx/security/key-chain.hpp:25,
+                 from ./../tools/ndnsec/util.hpp:25,
+                 from ./../tools/ndnsec/ndnsec-pch.hpp:25,
+                 from <command-line>:
+../ndn-cxx/detail/packet-base.hpp:36:3: error: ‘uint64_t’ does not name a type
+   36 |   uint64_t
+      |   ^~~~~~~~
+../ndn-cxx/detail/packet-base.hpp:26:1: note: ‘uint64_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+   25 | #include "ndn-cxx/detail/tag-host.hpp"
+  +++ |+#include <cstdint>
+   26 | 
+../ndn-cxx/detail/packet-base.hpp:42:21: error: ‘uint64_t’ has not been declared
+   42 |   setCongestionMark(uint64_t mark);
+      |                     ^~~~~~~~
+../ndn-cxx/detail/packet-base.hpp:42:21: note: ‘uint64_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+```
+Only verified compilation.
 
-diff --git a/pkgs/by-name/co/cog/package.nix b/pkgs/by-name/co/cog/package.nix
-index 772f501586ef..b53772303623 100644
---- a/pkgs/by-name/co/cog/package.nix
-+++ b/pkgs/by-name/co/cog/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cog";
--  version = "0.1.9";
-+  version = "0.1.11";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "cog";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AFR9D776MRXmSR/hvXJd7xorHEl1VAio/crEvUU8kuY=";
-+    hash = "sha256-ruJxlpem++V7Q39QenvGG7LUuyn3Oqlb3v10H8rdAxA=";
-   };
- 
--  vendorHash = "sha256-UVcsstCSY3OZkvaujrlnGHKI3BTMcb3UN3lwOMPKLdw=";
-+  vendorHash = "sha256-WR/dfwNBduRokPGAljnXNgA2ZKoYRGtZ3+tKBzCuXI4=";
- 
-   subPackages = [ "cmd/cli" ];
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516340
+base-commit: b904ce80a60d8c94ac867b0cc4429089696d9ded
