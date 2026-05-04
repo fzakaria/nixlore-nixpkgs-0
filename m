@@ -1,15 +1,27 @@
-From: "fliiiix" <fliiiix@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] grpc: 1.78.1 -> 1.80.0
-Date: Mon, 04 May 2026 12:29:59 +0000
-Message-ID: <505044.c4371042887@nixpkgs.nixlore.dev>
-In-Reply-To: <505044@nixpkgs.nixlore.dev>
-References: <505044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scantpaper: init at 3.0.6
+Date: Mon, 04 May 2026 13:08:21 +0000
+Message-ID: <504660.rc3181743401@nixpkgs.nixlore.dev>
+In-Reply-To: <504660.rc3179665624@nixpkgs.nixlore.dev>
+References: <504660@nixpkgs.nixlore.dev> <504660.rc3179665624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505044#issuecomment-4371042887
-X-GitHub-Login: fliiiix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504660#discussion_r3181743401
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok i created an issue to track it -> https://github.com/NixOS/nixpkgs/issues/516490 i unfortunatly still need it 32bit for an old application :(
+> diff --git a/pkgs/by-name/sc/scantpaper/package.nix b/pkgs/by-name/sc/scantpaper/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +    libtiff
+> +    qpdf
+> +  ];
+> +
+> +in
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "scantpaper";
+> +  version = "3.0.1";
+
+Updated and amended.
