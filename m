@@ -1,54 +1,60 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moon: 1.41.8 -> 2.2.3
-Date: Mon, 04 May 2026 12:22:27 +0000
-Message-ID: <516487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moon: 1.41.8 -> 2.2.3
+Date: Mon, 04 May 2026 12:22:28 +0000
+Message-ID: <516487.patch.84562da49f62@nixpkgs.nixlore.dev>
+In-Reply-To: <516487@nixpkgs.nixlore.dev>
+References: <516487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516487/commits/84562da49f622e3403656a7feb5777bb3f5dd00c
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/moonrepo/moon/releases/tag/v2.2.3
-Diff: https://github.com/moonrepo/moon/compare/v1.41.8...v2.2.3
-
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/327045213)](https://hydra.nixos.org/build/327045213)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516487
-base-commit: b3008cd737719d099d10f6ed9826c6c1dcc76247
+ pkgs/by-name/mo/moon/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mo/moon/package.nix b/pkgs/by-name/mo/moon/package.nix
+index 42d00115174e..2420ebbfa9a4 100644
+--- a/pkgs/by-name/mo/moon/package.nix
++++ b/pkgs/by-name/mo/moon/package.nix
+@@ -4,6 +4,7 @@
+   rustPlatform,
+   fetchFromGitHub,
+   openssl,
++  protobuf,
+   pkg-config,
+   versionCheckHook,
+   nix-update-script,
+@@ -14,24 +15,26 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "moon";
+-  version = "1.41.8";
++  version = "2.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "moonrepo";
+     repo = "moon";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KPK1XE18A8vh5FlGIPizxWmEVPkJHcy6fvtFsOQlhok=";
++    hash = "sha256-DLZ4JNz3NlcZtlEn6kHYRym85lxLQ7TsQAhisrjqk98=";
+   };
+ 
+-  cargoHash = "sha256-U3Hq5zy1dvG/sJA08bBi2mwMbTP2E5LLIpx0rMq2U1A=";
++  cargoHash = "sha256-vWsUThZUzDD+K83DIou4xIsiSVp9FRm6dl8QrYD26Oc=";
+ 
+   env = {
+     RUSTFLAGS = "-C strip=symbols";
+     OPENSSL_NO_VENDOR = 1;
++    PROTOC = lib.getExe protobuf;
+   };
+ 
+   buildInputs = [ openssl ];
+   nativeBuildInputs = [
++    protobuf
+     pkg-config
+     installShellFiles
+     writableTmpDirAsHomeHook
