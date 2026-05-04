@@ -1,50 +1,35 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "Bouke van der Bijl" <i@bou.ke>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx/tailscale-auth: drop Content-Length header
-Date: Mon, 04 May 2026 10:33:38 +0000
-Message-ID: <516441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx/tailscale-auth: drop Content-Length header
+Date: Mon, 04 May 2026 10:33:39 +0000
+Message-ID: <516441.patch.71e18ef931f1@nixpkgs.nixlore.dev>
+In-Reply-To: <516441@nixpkgs.nixlore.dev>
+References: <516441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516441/commits/71e18ef931f19fa8d2c76042fc5656986c06db24
 X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When a request has no body but Content-Length does have a value, the request can hang waiting for the body.
+When a request has no body but Content-Length does have a value, the
+request can hang waiting for the body.
 
-We should clear out the Content-Length header when forwarding the request without the body.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+We should clear out the Content-Length header when forwarding the
+request without the body.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516441
-base-commit: f26a9fa10b7160e22dfc00b6d091352b79c88ba7
+ nixos/modules/services/web-servers/nginx/tailscale-auth.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/web-servers/nginx/tailscale-auth.nix b/nixos/modules/services/web-servers/nginx/tailscale-auth.nix
+index 09ddc3fffc56..527654add0b5 100644
+--- a/nixos/modules/services/web-servers/nginx/tailscale-auth.nix
++++ b/nixos/modules/services/web-servers/nginx/tailscale-auth.nix
+@@ -73,6 +73,7 @@ in
+ 
+           proxy_pass http://unix:${cfgAuth.socketPath};
+           proxy_pass_request_body off;
++          proxy_set_header Content-Length "";
+ 
+           # Upstream uses $http_host here, but we are using gixy to check nginx configurations
+           # gixy wants us to use $host: https://github.com/yandex/gixy/blob/master/docs/en/plugins/hostspoofing.md
