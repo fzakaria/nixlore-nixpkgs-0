@@ -1,15 +1,25 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/lasuite-docs: admin improvements
-Date: Mon, 04 May 2026 07:57:14 +0000
-Message-ID: <482329.r4218283904@nixpkgs.nixlore.dev>
-In-Reply-To: <482329@nixpkgs.nixlore.dev>
-References: <482329@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2026 14:18:20 +0000
+Message-ID: <482329.rc3182183121@nixpkgs.nixlore.dev>
+In-Reply-To: <482329.rc3180100503@nixpkgs.nixlore.dev>
+References: <482329@nixpkgs.nixlore.dev> <482329.rc3180100503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482329#pullrequestreview-4218283904
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482329#discussion_r3182183121
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/web-apps/lasuite-docs.nix b/nixos/modules/services/web-apps/lasuite-docs.nix
+> @@ -534,6 +545,10 @@ in
+>            recommendedProxySettings = true;
+>          };
+>  
+> +        locations."/static/admin" = {
+> +          root = "${cfg.backendPackage}/share/static";
+> +        };
+> +
+
+Done.
