@@ -1,18 +1,16 @@
 From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/networking: add tor transparent proxy option
-Date: Mon, 04 May 2026 08:59:21 +0000
-Message-ID: <515902.r4218659122@nixpkgs.nixlore.dev>
-In-Reply-To: <515902@nixpkgs.nixlore.dev>
-References: <515902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
+Date: Mon, 04 May 2026 08:59:55 +0000
+Message-ID: <515904.r4218662563@nixpkgs.nixlore.dev>
+In-Reply-To: <515904@nixpkgs.nixlore.dev>
+References: <515904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515902#pullrequestreview-4218659122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#pullrequestreview-4218662563
 X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Changes requested.
 
 The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
