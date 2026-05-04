@@ -1,30 +1,50 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.atomicwrites: set license
-Date: Mon, 04 May 2026 10:19:31 +0000
-Message-ID: <516432.patch.5467414ec631@nixpkgs.nixlore.dev>
-In-Reply-To: <516432@nixpkgs.nixlore.dev>
-References: <516432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.htseq: set license
+Date: Mon, 04 May 2026 10:19:44 +0000
+Message-ID: <516433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516432/commits/5467414ec631951fde647a16b5129bc89f763618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516433
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-source: https://github.com/untitaker/python-atomicwrites/blob/master/LICENSE
----
- pkgs/development/python-modules/atomicwrites/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+source: https://htseq.readthedocs.io/en/latest/
 
-diff --git a/pkgs/development/python-modules/atomicwrites/default.nix b/pkgs/development/python-modules/atomicwrites/default.nix
-index 2aabd0107f53..7ff5c7719bd1 100644
---- a/pkgs/development/python-modules/atomicwrites/default.nix
-+++ b/pkgs/development/python-modules/atomicwrites/default.nix
-@@ -23,5 +23,6 @@ buildPythonPackage rec {
-     description = "Atomic file writes on POSIX";
-     homepage = "https://pypi.python.org/pypi/atomicwrites";
-     maintainers = with lib.maintainers; [ matthiasbeyer ];
-+    license = lib.licenses.mit;
-   };
- }
+#43716
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516433
+base-commit: 28cdcb8a0e85ea6e1435aad574db111e893fa676
