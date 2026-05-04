@@ -1,51 +1,24 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moshi: use system oniguruma
-Date: Mon, 04 May 2026 06:48:48 +0000
-Message-ID: <516352.patch.42c128c83a5b@nixpkgs.nixlore.dev>
-In-Reply-To: <516352@nixpkgs.nixlore.dev>
-References: <516352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gitlab: use nodejs 22
+Date: Mon, 04 May 2026 06:49:26 +0000
+Message-ID: <516353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516352/commits/42c128c83a5b29cffaea0c3f62fe44bace2c698a
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516353
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moshi/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #515348.
 
-diff --git a/pkgs/by-name/mo/moshi/package.nix b/pkgs/by-name/mo/moshi/package.nix
-index 90adc5a25dbd..9b4b90df7da5 100644
---- a/pkgs/by-name/mo/moshi/package.nix
-+++ b/pkgs/by-name/mo/moshi/package.nix
-@@ -12,6 +12,7 @@
- 
-   # buildInputs
-   libopus,
-+  oniguruma,
-   openssl,
-   sentencepiece,
-   alsa-lib,
-@@ -74,6 +75,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = [
-     libopus
-+    oniguruma
-     openssl
-     sentencepiece
-   ]
-@@ -92,7 +94,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     lib.optionals stdenv.hostPlatform.isDarwin [ "metal" ]
-     ++ lib.optionals config.cudaSupport [ "cuda" ];
- 
--  env = lib.optionalAttrs config.cudaSupport {
-+  env = {
-+    # use system oniguruma
-+    RUSTONIG_SYSTEM_LIBONIG = true;
-+  }
-+  // lib.optionalAttrs config.cudaSupport {
-     CUDA_COMPUTE_CAP = cudaCapability';
- 
-     # We already list CUDA dependencies in buildInputs
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516353
+base-commit: 04bfce097e6f6ea6020494f997f8212f34259055
