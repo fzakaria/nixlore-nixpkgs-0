@@ -1,51 +1,24 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moshi: use system oniguruma
-Date: Mon, 04 May 2026 08:16:43 +0000
-Message-ID: <516352.c4369310708@nixpkgs.nixlore.dev>
-In-Reply-To: <516352@nixpkgs.nixlore.dev>
-References: <516352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] llvmPackages_git: 23.0.0-unstable-2026-04-19 -> 23.0.0-unstable-2026-05-03
+Date: Mon, 04 May 2026 08:17:07 +0000
+Message-ID: <516371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516352#issuecomment-4369310708
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516371
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #513861.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 516352`
-Commit: [`42c128c83a5b29cffaea0c3f62fe44bace2c698a`](https://github.com/NixOS/nixpkgs/commit/42c128c83a5b29cffaea0c3f62fe44bace2c698a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/42c128c83a5b29cffaea0c3f62fe44bace2c698a..pull/516352/head))
-Merge: [`88f5b44b7cedfaf7eed9f87f74e7fa63592aea09`](https://github.com/NixOS/nixpkgs/commit/88f5b44b7cedfaf7eed9f87f74e7fa63592aea09)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25306524010
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- moshi
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- moshi
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- moshi
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- moshi
+GitHub: https://github.com/NixOS/nixpkgs/pull/516371
+base-commit: 94a14d8d0c2796928e734cd53662572e95a2877a
