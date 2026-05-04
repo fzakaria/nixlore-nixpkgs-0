@@ -1,26 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moshi: use system oniguruma
-Date: Mon, 04 May 2026 07:18:51 +0000
-Message-ID: <516352.rc3179919425@nixpkgs.nixlore.dev>
-In-Reply-To: <516352.patch.42c128c83a5b@nixpkgs.nixlore.dev>
-References: <516352@nixpkgs.nixlore.dev> <516352.patch.42c128c83a5b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/blueman: remove duplicate `ExecStart`
+Date: Mon, 04 May 2026 07:18:52 +0000
+Message-ID: <516323.c4368998115@nixpkgs.nixlore.dev>
+In-Reply-To: <516323@nixpkgs.nixlore.dev>
+References: <516323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516352#discussion_r3179919425
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516323#issuecomment-4368998115
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/moshi/package.nix b/pkgs/by-name/mo/moshi/package.nix
-> @@ -76,6 +77,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      libopus
->      openssl
->      sentencepiece
-> +    oniguruma
+> @2hexed, you added `services.blueman.withApplet`. Does it work for you?
 
-```suggestion
-oniguruma
-openssl
-sentencepiece
-```
+Hello, Its been a while since I've PRed that, I don't use it anymore but in that PR I was trying to expose an option to let the user handle the enabling and disabling of the applet, I had another commit to add to it but I had stopped using it by the time it was merged and after I never received any notification about the PR so I sort of forgot about it until now
