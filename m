@@ -1,16 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxKernel.kernels.*: `.override { version = ...; }` does not work
-Date: Mon, 04 May 2026 14:41:55 +0000
-Message-ID: <516301.c4371964681@nixpkgs.nixlore.dev>
-In-Reply-To: <516301@nixpkgs.nixlore.dev>
-References: <516301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loadwatch: 1.1-4-g868bd29 -> 1.1-unstable-2026-05-04
+Date: Mon, 04 May 2026 14:41:56 +0000
+Message-ID: <516512.c4371964883@nixpkgs.nixlore.dev>
+In-Reply-To: <516512@nixpkgs.nixlore.dev>
+References: <516512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516301#issuecomment-4371964681
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516512#issuecomment-4371964883
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm inclined to close this, because...
-https://wiki.nixos.org/wiki/Linux_kernel#Pinning_a_kernel_version
+Thanks for reporting and ZHFing this! I have missed to look after some of my packages.
