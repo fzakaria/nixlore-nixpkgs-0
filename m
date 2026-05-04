@@ -1,38 +1,48 @@
-From: "Mariappan Ramasamy" <1221719+nappairam@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ubootRock3C: enable strictDeps
-Date: Mon, 04 May 2026 13:56:03 +0000
-Message-ID: <516516.patch.7c97a31684be@nixpkgs.nixlore.dev>
-In-Reply-To: <516516@nixpkgs.nixlore.dev>
-References: <516516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] solanum: guard sctp support; mark broken on darwin
+Date: Mon, 04 May 2026 13:56:24 +0000
+Message-ID: <516517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516516/commits/7c97a31684befa0cc98672e664ca1a88680d0534
-X-GitHub-Login: nappairam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516517
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added for fixing failing CI: nixpkgs-vet (NPV-164)
+Check commits for details.
 
-buildUBoot does not enable strictDeps by default and the
-existing ubootRock* packages predate the rule, so the new ubootRock3C
-attribute trips the lint.
+## Things done
 
-Set strictDeps = true on the ubootRock3C derivation only to keep blast
-radius minimal.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/misc/uboot/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index f4557ab8dd3e..00d3e68107a3 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -794,6 +794,7 @@ in
-   ubootRock3C = buildUBoot {
-     defconfig = "rock-3c-rk3566_defconfig";
-     extraMeta.platforms = [ "aarch64-linux" ];
-+    strictDeps = true;
-     env = {
-       BL31 = "${armTrustedFirmwareRK3568}/bl31.elf";
-       ROCKCHIP_TPL = rkbin.TPL_RK3566;
+GitHub: https://github.com/NixOS/nixpkgs/pull/516517
+base-commit: c2da743d4de193343916e81a835ad056755a2e1b
