@@ -1,42 +1,31 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] hledger-web: drop upstreamed patch
-Date: Mon, 04 May 2026 09:24:23 +0000
-Message-ID: <516396.patch.eb612333aa37@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] git-annex: update sha256 for 10.20260421
+Date: Mon, 04 May 2026 09:24:24 +0000
+Message-ID: <516396.patch.3edcad645d02@nixpkgs.nixlore.dev>
 In-Reply-To: <516396@nixpkgs.nixlore.dev>
 References: <516396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516396/commits/eb612333aa378cd344472e2456b4b22bc5ec9ab3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516396/commits/3edcad645d025ea87439fdfc15c18344d9d91988
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix        | 13 -------------
- 1 file changed, 13 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 87b468c59ea9..74b7468a225b 100644
+index 74b7468a225b..e3ff003b80c2 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1683,19 +1683,6 @@ with haskellLib;
-     '';
-   }) super.hledger-flow;
- 
--  # hledger-web abuses the regular bounds to exclude yesod-static 1.6.1.2 since
--  # it builds to fail in some build plans. This doesn't affect us at all.
--  hledger-web = appendPatches [
--    (pkgs.fetchpatch {
--      name = "hledger-allow-yesod-static-1.6.1.2.patch";
--      url = "https://github.com/simonmichael/hledger/commit/b06eb8b68222f48024cf02d0718039a20e070201.patch";
--      hash = "sha256-IzDyAqaiqnH3d8d+ikkEpJJufgMB+ZF/1ntUJVyQyws=";
--      revert = true;
--      relative = "hledger-web";
--      excludes = [ "package.yaml" ];
--    })
--  ] super.hledger-web;
--
-   # Chart-tests needs and compiles some modules from Chart itself
-   Chart-tests = overrideCabal (old: {
-     # 2025-02-13: Too strict bounds on lens < 5.3 and vector < 0.13
+@@ -679,7 +679,7 @@ with haskellLib;
+         name = "git-annex-${super.git-annex.version}-src";
+         url = "git://git-annex.branchable.com/";
+         tag = super.git-annex.version;
+-        sha256 = "sha256-/IfPJx3k2U7+vUnQ2IJlT5BxAr+G3yNEQU3w+afQ2aQ=";
++        sha256 = "sha256-9DHaOZplSGuUQufra/hMdpykztbKKjDfu1Rp9zUs+tg=";
+         # delete android and Android directories which cause issues on
+         # darwin (case insensitive directory). Since we don't need them
+         # during the build process, we can delete it to prevent a hash
