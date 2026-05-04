@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bluez: fix btctl noninteractive regression
-Date: Mon, 04 May 2026 13:45:20 +0000
-Message-ID: <513361.rc3181972783@nixpkgs.nixlore.dev>
-In-Reply-To: <513361.patch.54b0b6031c7c@nixpkgs.nixlore.dev>
-References: <513361@nixpkgs.nixlore.dev> <513361.patch.54b0b6031c7c@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2026 13:56:27 +0000
+Message-ID: <513361.rc3182048734@nixpkgs.nixlore.dev>
+In-Reply-To: <513361.rc3181972783@nixpkgs.nixlore.dev>
+References: <513361@nixpkgs.nixlore.dev> <513361.rc3181972783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513361#discussion_r3181972783
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513361#discussion_r3182048734
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # Remove in the next release
 > +    (fetchpatch2 {
 
-Do we also need https://github.com/bluez/bluez/commit/21e13976f2e375d701b8b7032ba5c1b2e56c305f ?
+doesn't look like it because it references a different issue in the commit. i could include it which would need to adjust the first patch as they are conflicting. probably would need then to be merged into a single patch.
+
+gonna try to do it tho whenever i got time.
