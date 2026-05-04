@@ -1,19 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "shaunren" <shaunren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm-ostree: 2024.8 -> 2026.1
-Date: Mon, 04 May 2026 14:50:09 +0000
-Message-ID: <516518.r4221063375@nixpkgs.nixlore.dev>
-In-Reply-To: <516518@nixpkgs.nixlore.dev>
-References: <516518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tinyauth: add enableUnixSocket option
+Date: Mon, 04 May 2026 14:50:41 +0000
+Message-ID: <516128.c4372031767@nixpkgs.nixlore.dev>
+In-Reply-To: <516128@nixpkgs.nixlore.dev>
+References: <516128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516518#pullrequestreview-4221063375
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516128#issuecomment-4372031767
+X-GitHub-Login: shaunren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Command: `nixpkgs-review pr 516128`
+Commit: `7df4ae3e2e58a2fca6600f4f89ccf2c837f12334`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
