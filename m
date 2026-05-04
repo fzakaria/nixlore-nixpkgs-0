@@ -1,28 +1,17 @@
 From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vcs2l: add shell completion + mainProgram
-Date: Mon, 04 May 2026 19:43:59 +0000
-Message-ID: <516577.c4373982002@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2026 19:44:06 +0000
+Message-ID: <516577.r4222967938@nixpkgs.nixlore.dev>
 In-Reply-To: <516577@nixpkgs.nixlore.dev>
 References: <516577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516577#issuecomment-4373982002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516577#pullrequestreview-4222967938
 X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 516577`
-Commit: `68fb2d7453590cddbc35413acaadc9c23ccc3dc3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vcs2l
-- vcs2l.dist
+Reviewed-by: esteve <esteve@users.noreply.github.com>
