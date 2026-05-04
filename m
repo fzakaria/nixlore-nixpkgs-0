@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.wfuzz: fix Python 3.13 plugin breakage and add netaddr runtime dep
+Subject: Re: [PATCH 0/1] python3Packages.mockfs: fix build
 Date: Mon, 04 May 2026 22:11:14 +0000
-Message-ID: <516508.merged.1777932674@nixpkgs.nixlore.dev>
-In-Reply-To: <516508@nixpkgs.nixlore.dev>
-References: <516508@nixpkgs.nixlore.dev>
+Message-ID: <516509.merged.1777932674@nixpkgs.nixlore.dev>
+In-Reply-To: <516509@nixpkgs.nixlore.dev>
+References: <516509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516508
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516509
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 996f063b2cd676af63f0f625ca66c9f7fe68ba98.
+Merged into master as 09eca8c6b5f4de0bee2c469c82a78ae05f619ed2.
