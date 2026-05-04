@@ -1,17 +1,15 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: clarify minio situation in release notes
-Date: Mon, 04 May 2026 06:54:22 +0000
-Message-ID: <516173.r4217936751@nixpkgs.nixlore.dev>
-In-Reply-To: <516173@nixpkgs.nixlore.dev>
-References: <516173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow: 0.311.0 -> 0.312.0
+Date: Mon, 04 May 2026 06:59:27 +0000
+Message-ID: <516306.merged.1777877967@nixpkgs.nixlore.dev>
+In-Reply-To: <516306@nixpkgs.nixlore.dev>
+References: <516306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516173#pullrequestreview-4217936751
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516306
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Jappie3 <Jappie3@users.noreply.github.com>
+Merged into master as cc698b1fff67e3afbbc43c158efaa8ce410245e4.
