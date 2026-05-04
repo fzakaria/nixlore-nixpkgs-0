@@ -1,31 +1,34 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/19] stix-two: only install woff from otf source
-Date: Mon, 04 May 2026 00:58:52 +0000
-Message-ID: <516291.patch.69d5c18bfa1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/19] sudo-font: fix missing webfont output
+Date: Mon, 04 May 2026 00:58:53 +0000
+Message-ID: <516291.patch.b5e85a04d9ce@nixpkgs.nixlore.dev>
 In-Reply-To: <516291@nixpkgs.nixlore.dev>
 References: <516291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516291/commits/69d5c18bfa1fce28ccd10067e0806175ad1808f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516291/commits/b5e85a04d9ce8d6517092c55a8255a18438c22ba
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stix-two/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/su/sudo-font/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/st/stix-two/package.nix b/pkgs/by-name/st/stix-two/package.nix
-index 4af776424d53..0cc8be8d4923 100644
---- a/pkgs/by-name/st/stix-two/package.nix
-+++ b/pkgs/by-name/st/stix-two/package.nix
-@@ -14,6 +14,8 @@ stdenvNoCC.mkDerivation rec {
-     "webfont"
-   ];
+diff --git a/pkgs/by-name/su/sudo-font/package.nix b/pkgs/by-name/su/sudo-font/package.nix
+index 1e9a37a05894..c9fe099f0f41 100644
+--- a/pkgs/by-name/su/sudo-font/package.nix
++++ b/pkgs/by-name/su/sudo-font/package.nix
+@@ -9,6 +9,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "sudo-font";
+   version = "3.4";
  
-+  preInstall = "rm -r static_ttf_woff2/";
++  outputs = [
++    "out"
++    "webfont"
++  ];
 +
    src = fetchzip {
-     url = "https://github.com/stipub/stixfonts/raw/v${version}/zipfiles/STIX${
-       builtins.replaceStrings [ "." ] [ "_" ] version
+     url = "https://github.com/jenskutilek/sudo-font/releases/download/v${finalAttrs.version}/sudo.zip";
+     hash = "sha256-sSLY94wY9+AYAqWDq+Xy+KctUfJVS0jeS3baF8mLO9I=";
