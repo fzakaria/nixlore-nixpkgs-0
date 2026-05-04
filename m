@@ -1,50 +1,34 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.peppercorn: set license
-Date: Mon, 04 May 2026 11:36:28 +0000
-Message-ID: <516474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.licenses: add bsd3Modification
+Date: Mon, 04 May 2026 11:36:29 +0000
+Message-ID: <516474.patch.6821c758f59a@nixpkgs.nixlore.dev>
+In-Reply-To: <516474@nixpkgs.nixlore.dev>
+References: <516474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516474/commits/6821c758f59aa0453ae186b52334d5898a26d744
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-source: https://github.com/Pylons/peppercorn/blob/master/LICENSE.txt
-
-#43716
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516474
-base-commit: 5b87c859a05c7726eb882fa24f09b748617d1dc5
+ lib/licenses/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+index 12301021e9c8..5d86e5f90ac2 100644
+--- a/lib/licenses/licenses.nix
++++ b/lib/licenses/licenses.nix
+@@ -263,6 +263,11 @@ lib.mapAttrs mkLicense (
+       fullName = "Lawrence Berkeley National Labs BSD variant license";
+     };
+ 
++    bsd3Modification = {
++      spdxId = "BSD-3-Clause-Modification";
++      fullName = "BSD 3-Clause Modification";
++    };
++
+     bsd3ClauseTso = {
+       spdxId = "BSD-3-Clause-Tso";
+       fullName = "BSD 3-Clause Tso variant";
