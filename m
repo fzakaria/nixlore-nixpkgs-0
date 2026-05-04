@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.solax_modbus: 2026.04.4 -> 2026.04.5
-Date: Mon, 04 May 2026 10:15:10 +0000
-Message-ID: <516423.patch.bd6dfceb7905@nixpkgs.nixlore.dev>
-In-Reply-To: <516423@nixpkgs.nixlore.dev>
-References: <516423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hof: fix build with Go 1.26
+Date: Mon, 04 May 2026 10:16:53 +0000
+Message-ID: <516424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516423/commits/bd6dfceb790525b34aa10c338fada4f86b36e767
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516424
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/solax_modbus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hydra Failure (Click the banner to go to Hydra build report):
 
-diff --git a/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix b/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
-index 1e397d40a129..1ae0a0204e23 100644
---- a/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "wills106";
-   domain = "solax_modbus";
--  version = "2026.04.4";
-+  version = "2026.04.5";
- 
-   src = fetchFromGitHub {
-     owner = "wills106";
-     repo = "homeassistant-solax-modbus";
-     tag = version;
--    hash = "sha256-OH3RCm6QnqDdeIA3w0Z9GqSF8NyigoMaJeDNqR3OcIc=";
-+    hash = "sha256-HsitTtf0CQFjF4Xq3pcGrPQzQtcCgE9sr4S4kwRM6ko=";
-   };
- 
-   dependencies = [ pymodbus ];
+[![](https://hydra-banner.harinn.dev/build/327015796)](https://hydra.nixos.org/build/327015796)
+
+ZHF: #516381 (Part of)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516424
+base-commit: 0b7edfa96a80213912f075c586bd01e0e48452dc
