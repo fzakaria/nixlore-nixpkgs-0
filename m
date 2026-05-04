@@ -1,15 +1,15 @@
-From: "Notarin" <Notarin@users.noreply.github.com>
+From: "dantefromhell" <dantefromhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.zha: 1.1.2 -> 1.3.0
-Date: Sun, 03 May 2026 23:49:07 +0000
-Message-ID: <515610.c4367480198@nixpkgs.nixlore.dev>
-In-Reply-To: <515610@nixpkgs.nixlore.dev>
-References: <515610@nixpkgs.nixlore.dev>
+Subject: Re: kanidmWithSecretProvisioning_1_9: Missing parameter '--from-environment'
+Date: Mon, 04 May 2026 00:56:05 +0000
+Message-ID: <515696.c4367628773@nixpkgs.nixlore.dev>
+In-Reply-To: <515696@nixpkgs.nixlore.dev>
+References: <515696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515610#issuecomment-4367480198
-X-GitHub-Login: Notarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515696#issuecomment-4367628773
+X-GitHub-Login: dantefromhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks for dropping the mew commit for me, I hadnt felt like fixing that yet
+@oddlama Thanks that was it - stale pinned input.
