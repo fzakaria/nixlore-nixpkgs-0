@@ -1,29 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cog: 0.1.9 -> 0.1.11
-Date: Mon, 04 May 2026 09:59:58 +0000
-Message-ID: <516339.c4370118189@nixpkgs.nixlore.dev>
-In-Reply-To: <516339@nixpkgs.nixlore.dev>
-References: <516339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebm: allow static build
+Date: Mon, 04 May 2026 10:00:48 +0000
+Message-ID: <516400.c4370124159@nixpkgs.nixlore.dev>
+In-Reply-To: <516400@nixpkgs.nixlore.dev>
+References: <516400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516339#issuecomment-4370118189
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516400#issuecomment-4370124159
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Zebradil wants to merge this PR.
+(`pkgsStatic.shaka-packager` only fails because python3 protobuf is broken for static builds, so irrelevant)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Zebradil is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Zebradil is a maintainer of all touched packages on the master branch.
+## `nixpkgs-review` result
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516400 --additional-package pkgsStatic.shaka-packager`
+Commit: `e9a77a7cfeee23175726ab6e0b10abf2f5259e57`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- pkgsStatic.shaka-packager
+
+  :white_check_mark: 4 packages built:
+
+- dash-mpd-cli
+- libwebm
+- libwebm.dev
+- shaka-packager
