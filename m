@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guitarix-vst: init at 0.5
-Date: Mon, 04 May 2026 12:03:58 +0000
-Message-ID: <512511.c4370861354@nixpkgs.nixlore.dev>
-In-Reply-To: <512511@nixpkgs.nixlore.dev>
-References: <512511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonplus: 0.5.19 -> 0.5.20
+Date: Mon, 04 May 2026 13:22:15 +0000
+Message-ID: <512281.r4220397321@nixpkgs.nixlore.dev>
+In-Reply-To: <512281@nixpkgs.nixlore.dev>
+References: <512281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512511#issuecomment-4370861354
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512281#pullrequestreview-4220397321
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6853
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
