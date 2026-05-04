@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: update on 2026-05-03
-Date: Mon, 04 May 2026 02:01:28 +0000
-Message-ID: <515163.merged.1777860088@nixpkgs.nixlore.dev>
-In-Reply-To: <515163@nixpkgs.nixlore.dev>
-References: <515163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcpuid: enable building on ARM
+Date: Mon, 04 May 2026 02:14:58 +0000
+Message-ID: <515294.c4367811336@nixpkgs.nixlore.dev>
+In-Reply-To: <515294@nixpkgs.nixlore.dev>
+References: <515294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515163
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515294#issuecomment-4367811336
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f471d36a6aa9d21339308e26e4ce95917a19afa.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/please-fix-libcpuid-for-aarch64/77399/3
