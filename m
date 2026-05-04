@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pastadudes" <pastadudes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongosh: 2.8.2 -> 2.8.3
-Date: Mon, 04 May 2026 16:07:46 +0000
-Message-ID: <516557.patch.c9539e3c2034@nixpkgs.nixlore.dev>
-In-Reply-To: <516557@nixpkgs.nixlore.dev>
-References: <516557@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_clojure-lsp_2025.11.28-12.47.43_=E2=86=92_2026.?= =?utf-8?q?02.20-16.08.58?=
+Date: Mon, 04 May 2026 16:09:02 +0000
+Message-ID: <516558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516557/commits/c9539e3c203455325702ce2ef13023b9536a66b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516558
+X-GitHub-Login: pastadudes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongosh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/mo/mongosh/package.nix b/pkgs/by-name/mo/mongosh/package.nix
-index 03223a13b03b..fea7fd4338a7 100644
---- a/pkgs/by-name/mo/mongosh/package.nix
-+++ b/pkgs/by-name/mo/mongosh/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage.override { nodejs = nodejs_22; } (finalAttrs: {
-   pname = "mongosh";
--  version = "2.8.2";
-+  version = "2.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb-js";
-     repo = "mongosh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GgXFbT0cgoo3wSe5jyE4sU977q4/xTOiEYILN0Kyl+4=";
-+    hash = "sha256-CHHGQYJBv1sVo2LT9jxx+c15TU8ecG9R5DVQOA9yG+A=";
-   };
- 
--  npmDepsHash = "sha256-7o9UGK06wLAWDad6Xqq8o9cvJFSIkI2j8uHQxt77r9c=";
-+  npmDepsHash = "sha256-FlVKJqXiDW3FdBrm2lN2vw+xFkvm7J1FgCEI6rFfR4o=";
- 
-   patches = [
-     ./disable-telemetry.patch
+- Unstable (26.05)
+
+### Package name
+
+clojure-lsp
+
+### Upstream version
+
+2026.02.20-16.08.58
+
+### Nixpkgs version
+
+2025.11.28-12.47.43
+
+### Changelog
+
+https://github.com/clojure-lsp/clojure-lsp/releases/tag/2026.02.20-16.08.58
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@ericdallo 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/516558
