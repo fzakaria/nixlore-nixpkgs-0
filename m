@@ -1,10 +1,12 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] polychromatic: 0.9.3 -> 0.9.7
-Date: Mon, 04 May 2026 21:30:16 +0000
-Message-ID: <516643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] polychromatic: 0.9.3 -> 0.9.7
+Date: Mon, 04 May 2026 21:30:17 +0000
+Message-ID: <516643.patch.0416c05f98de@nixpkgs.nixlore.dev>
+In-Reply-To: <516643@nixpkgs.nixlore.dev>
+References: <516643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516643/commits/0416c05f98deb8484358a9c3ac8b9e92c96a1491
 X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,39 +23,65 @@ Done:
 
 - build-styles.sh and thus sassc is no longer used, so removed both.
 - Added changelogs link.
-- added myself to maintainers
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516643
-base-commit: fd69e01924b62f5bf572309bb32d0e6cd66a1c66
+ pkgs/by-name/po/polychromatic/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/po/polychromatic/package.nix b/pkgs/by-name/po/polychromatic/package.nix
+index ddf6499988ad..4ab49d3f54c7 100644
+--- a/pkgs/by-name/po/polychromatic/package.nix
++++ b/pkgs/by-name/po/polychromatic/package.nix
+@@ -4,7 +4,6 @@
+   gettext,
+   ninja,
+   meson,
+-  sassc,
+   python3Packages,
+   gobject-introspection,
+   wrapGAppsHook3,
+@@ -18,35 +17,27 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "polychromatic";
+-  version = "0.9.3";
++  version = "0.9.7";
+   pyproject = false;
+ 
+   src = fetchFromGitHub {
+     owner = "polychromatic";
+     repo = "polychromatic";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fw4XLaivf8kRkNaemHvd9zcVKn87ZZhP+ZDJsCJHv/4=";
++    hash = "sha256-2Uo6/74o+cSQQsYsE+7nVDsetnaYjQzL8xkJhUN3E2o=";
+   };
+ 
+   postPatch = ''
+     patchShebangs scripts
+-    substituteInPlace scripts/build-styles.sh \
+-      --replace-fail '$(which sassc 2>/dev/null)' '${sassc}/bin/sassc' \
+-      --replace-fail '$(which sass 2>/dev/null)' '${sassc}/bin/sass'
+     substituteInPlace polychromatic/paths.py \
+       --replace-fail "/usr/share/polychromatic" "$out/share/polychromatic"
+   '';
+ 
+-  preConfigure = ''
+-    scripts/build-styles.sh
+-  '';
+-
+   nativeBuildInputs = [
+     gettext
+     gobject-introspection
+     meson
+     ninja
+-    sassc
+     wrapGAppsHook3
+     qt6.wrapQtAppsHook
+     qt6.qtbase
+@@ -89,6 +80,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       Polychromatic is a frontend for OpenRazer that enables Razer devices
+       to control lighting effects and more on GNU/Linux.
+     '';
++    changelog = "https://github.com/polychromatic/polychromatic/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ evanjs ];
