@@ -1,48 +1,63 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libsystemtap: 5.3 -> 5.5
-Date: Mon, 04 May 2026 05:18:57 +0000
-Message-ID: <516335.patch.ea774ba3fa66@nixpkgs.nixlore.dev>
-In-Reply-To: <516335@nixpkgs.nixlore.dev>
-References: <516335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musly: fix build with gcc15
+Date: Mon, 04 May 2026 05:19:18 +0000
+Message-ID: <516327.c4368454918@nixpkgs.nixlore.dev>
+In-Reply-To: <516327@nixpkgs.nixlore.dev>
+References: <516327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516335/commits/ea774ba3fa66d616f779b1e21cc9ccef4b6cdbd3
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516327#issuecomment-4368454918
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Log: https://sourceware.org/git/?p=systemtap.git;a=shortlog;h=refs/tags/release-5.5
----
- pkgs/by-name/li/libsystemtap/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libsystemtap/package.nix b/pkgs/by-name/li/libsystemtap/package.nix
-index 4fc1b26b34b0..21be558c3915 100644
---- a/pkgs/by-name/li/libsystemtap/package.nix
-+++ b/pkgs/by-name/li/libsystemtap/package.nix
-@@ -7,14 +7,14 @@
-   elfutils,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libsystemtap";
--  version = "5.3";
-+  version = "5.5";
- 
-   src = fetchgit {
-     url = "git://sourceware.org/git/systemtap.git";
--    rev = "release-5.3";
--    hash = "sha256-W9iJ+hyowqgeq1hGcNQbvPfHpqY0Yt2W/Ng/4p6asxc=";
-+    rev = "release-${finalAttrs.version}";
-+    hash = "sha256-olN98hjIYZmQvI7Fn1v5ZwRl7yaCAPRGr2g33oMq7VQ=";
-   };
- 
-   dontBuild = true;
-@@ -43,4 +43,4 @@ stdenv.mkDerivation {
-     badPlatforms = elfutils.meta.badPlatforms or [ ];
-     maintainers = [ lib.maintainers.workflow ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516327`
+Commit: [`7b08c4572f97e322d727832ff6b7cf953709d006`](https://github.com/NixOS/nixpkgs/commit/7b08c4572f97e322d727832ff6b7cf953709d006) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b08c4572f97e322d727832ff6b7cf953709d006..pull/516327/head))
+Merge: [`e3c293a448ad89dfdc62a6ce1433820a1572fbfa`](https://github.com/NixOS/nixpkgs/commit/e3c293a448ad89dfdc62a6ce1433820a1572fbfa)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25301000049
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- musly
+- musly.bin
+- musly.dev
+- musly.doc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- musly
+- musly.bin
+- musly.dev
+- musly.doc
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- musly
+- musly.bin
+- musly.dev
+- musly.doc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- musly
+- musly.bin
+- musly.dev
+- musly.doc
