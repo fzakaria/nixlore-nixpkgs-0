@@ -1,31 +1,33 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] git-annex: update sha256 for 10.20260421
-Date: Mon, 04 May 2026 09:24:24 +0000
-Message-ID: <516396.patch.3edcad645d02@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] haskellPackages.kdl-hs: skip broken test suite
+Date: Mon, 04 May 2026 09:24:25 +0000
+Message-ID: <516396.patch.b84c4e5221e8@nixpkgs.nixlore.dev>
 In-Reply-To: <516396@nixpkgs.nixlore.dev>
 References: <516396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516396/commits/3edcad645d025ea87439fdfc15c18344d9d91988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516396/commits/b84c4e5221e8c983d27cc2594c1ffb27ef325da5
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 74b7468a225b..e3ff003b80c2 100644
+index e3ff003b80c2..c8a7b1611737 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -679,7 +679,7 @@ with haskellLib;
-         name = "git-annex-${super.git-annex.version}-src";
-         url = "git://git-annex.branchable.com/";
-         tag = super.git-annex.version;
--        sha256 = "sha256-/IfPJx3k2U7+vUnQ2IJlT5BxAr+G3yNEQU3w+afQ2aQ=";
-+        sha256 = "sha256-9DHaOZplSGuUQufra/hMdpykztbKKjDfu1Rp9zUs+tg=";
-         # delete android and Android directories which cause issues on
-         # darwin (case insensitive directory). Since we don't need them
-         # during the build process, we can delete it to prevent a hash
+@@ -422,6 +422,10 @@ with haskellLib;
+       dontCheck
+       super.bloomfilter-blocked;
+ 
++  # Missing files necessary for test suite compilation
++  # https://github.com/brandonchinn178/kdl-hs/issues/33
++  kdl-hs = dontCheck super.kdl-hs;
++
+   # support for transformers >= 0.6
+   lifted-base = appendPatch (fetchpatch {
+     url = "https://github.com/basvandijk/lifted-base/commit/6b61483ec7fd0d5d5d56ccb967860d42740781e8.patch";
