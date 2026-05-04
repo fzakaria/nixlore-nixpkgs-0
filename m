@@ -1,54 +1,55 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] claude-agent-acp: 0.31.4 -> 0.32.0
-Date: Mon, 04 May 2026 05:09:26 +0000
-Message-ID: <516333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] claude-agent-acp: 0.21.0 -> 0.31.4
+Date: Mon, 04 May 2026 05:09:27 +0000
+Message-ID: <516333.patch.0f0e372591e3@nixpkgs.nixlore.dev>
+In-Reply-To: <516333@nixpkgs.nixlore.dev>
+References: <516333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516333/commits/0f0e372591e318d674ce7902d5f626293e8708f4
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds on top of #515145 (currently 0.31.4). Bumps to the latest release 0.32.0, adds `passthru.updateScript = nix-update-script { }` so future bumps can be automated, and adds @caniko as a co-maintainer.
-
-Changelog: https://github.com/agentclientprotocol/claude-agent-acp/blob/main/CHANGELOG.md
-Supersedes: #515145
-Resolves: #510435
-
-`nixpkgs-review-gha` run: https://github.com/caniko/nixpkgs-review-gha/actions/runs/25302165042
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516333
-base-commit: fd9eef1943dc81f2877bd3e4e2ac132edd0027cc
+ pkgs/by-name/cl/claude-agent-acp/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cl/claude-agent-acp/package.nix b/pkgs/by-name/cl/claude-agent-acp/package.nix
+index d8633b21a70a..38cdbe0eb8ca 100644
+--- a/pkgs/by-name/cl/claude-agent-acp/package.nix
++++ b/pkgs/by-name/cl/claude-agent-acp/package.nix
+@@ -2,20 +2,29 @@
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
++  makeWrapper,
++  claude-code,
+ }:
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "claude-agent-acp";
+-  version = "0.21.0";
++  version = "0.31.4";
+ 
+   src = fetchFromGitHub {
+     owner = "zed-industries";
+     repo = "claude-agent-acp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6c6bHuso3diW5ZfHiM2xcxGDTNG0LIL0TZd0MFVpW/E=";
++    hash = "sha256-cXTtDekC0+n1NCgTzIyGSqHEgpgdHP6EVI23L4nCbWE=";
+   };
+ 
+-  npmDepsHash = "sha256-UtiIcjgNCYMFrRpO5AlUbOyutJ3ipwIbcpMi2BqawEk=";
++  npmDepsHash = "sha256-PmcE99h303iOH5OJ4wCwxgR+0zVJM8O5A3ZyBgPxJeM=";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    wrapProgram $out/bin/claude-agent-acp \
++      --prefix CLAUDE_CODE_EXECUTABLE ${lib.getExe claude-code}
++  '';
+ 
+   meta = {
+     description = "ACP-compatible coding agent powered by the Claude Agent SDK";
