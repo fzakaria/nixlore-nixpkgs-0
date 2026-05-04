@@ -1,24 +1,19 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "djds" <djds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim: deprecate and move os and cpu to stdenv.targetPlatform.nim
-Date: Mon, 04 May 2026 14:42:52 +0000
-Message-ID: <513302.rc3182351300@nixpkgs.nixlore.dev>
-In-Reply-To: <513302.rc3182322637@nixpkgs.nixlore.dev>
-References: <513302@nixpkgs.nixlore.dev> <513302.rc3182322637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.7.0-ea.2 -> 3.7.1
+Date: Mon, 04 May 2026 14:57:51 +0000
+Message-ID: <513508.r4221117288@nixpkgs.nixlore.dev>
+In-Reply-To: <513508@nixpkgs.nixlore.dev>
+References: <513508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513302#discussion_r3182351300
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513508#pullrequestreview-4221117288
+X-GitHub-Login: djds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nim-unwrapped-2_2/package.nix b/pkgs/by-name/ni/nim-unwrapped-2_2/package.nix
-> @@ -167,10 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
->      runHook postInstall
->    '';
->  
-> -  passthru = {
-> -    inherit nimHost nimTarget;
-> -  };
+Approved.
 
-I wasn't able to do a warnAlias on this, what do you suggest?
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: djds <djds@users.noreply.github.com>
