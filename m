@@ -1,25 +1,29 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Drop `resholve` to unblock Python 2.7 removal
-Date: Mon, 04 May 2026 13:48:37 +0000
-Message-ID: <515180.c4371578584@nixpkgs.nixlore.dev>
-In-Reply-To: <515180@nixpkgs.nixlore.dev>
-References: <515180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lavacli: 2.7 -> 2.8
+Date: Mon, 04 May 2026 14:29:13 +0000
+Message-ID: <515482.c4371869438@nixpkgs.nixlore.dev>
+In-Reply-To: <515482@nixpkgs.nixlore.dev>
+References: <515482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515180#issuecomment-4371578584
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515482#issuecomment-4371869438
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This looks like a vibecoded POSIX-facing shell with a specific kind of "Comprehensive" test suite. I'd be astonished if it's fit for purpose.
-> 
-> Only reason why I mentioned it, because it export sh parser/ast as a library. I feel is enough good for PoC. Would do some research on it as well, unless [@qweered](https://github.com/qweered) would be faster
+@snue wants to merge this PR.
 
-I understand, and I'm just mentioning the strong negative quality signals I see. 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: snue is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: snue is a maintainer of all touched packages on the master branch.
 
-A PoC of the simplest behavior against a trivial script is easy.  I think I wrote that fraction of resholve in an evening. I don't recall it taking long for Figsoda to write a rust "inspired by" project on the treesitter parser in late 2022. 
-
-POSIX shell and bash are both hard to get right, and most large real world shell programs/libraries tend to have at least something out in the tail of weird dynamic behavior and valid syntax patterns that are rare in trivial scripts. 
-
-Oil/osh has a few thousand syntax tests and is regularly tested on over a million lines of wild shell. The rush repo says the word Comprehensive a lot, but the test suite's pretty thin.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
