@@ -1,15 +1,28 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "LuckShiba" <LuckShiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mockfs: fix build
-Date: Mon, 04 May 2026 17:31:39 +0000
-Message-ID: <516509.c4373090712@nixpkgs.nixlore.dev>
-In-Reply-To: <516509@nixpkgs.nixlore.dev>
-References: <516509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpptrace: enable libunwind support
+Date: Mon, 04 May 2026 17:34:17 +0000
+Message-ID: <516418.c4373107364@nixpkgs.nixlore.dev>
+In-Reply-To: <516418@nixpkgs.nixlore.dev>
+References: <516418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516509#issuecomment-4373090712
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516418#issuecomment-4373107364
+X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We currently don't have a strict policy for when to drop packages, so I'll leave this up to the next reviewer / committer. In the past, I've seen both approaches put into practice for different packages.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516418`
+Commit: `b8025a61dc8d66963a4b3ae755c3b5acefa8a45e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cpptrace
+- odamex
