@@ -1,33 +1,49 @@
 From: "Henrik Lievonen" <henrik.lievonen@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cc-wrapper: Add a test case with a tab, a greek letter, a space and a quotation
-Date: Mon, 04 May 2026 17:14:03 +0000
-Message-ID: <516579.patch.1a67b4207e22@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cc-wrapper: Use array substitution
+Date: Mon, 04 May 2026 17:14:04 +0000
+Message-ID: <516579.patch.a0f43a02ddbf@nixpkgs.nixlore.dev>
 In-Reply-To: <516579@nixpkgs.nixlore.dev>
 References: <516579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516579/commits/1a67b4207e22b1ab01d4f2b56c04f7bd0648ec51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516579/commits/a0f43a02ddbfb0c58149c24bab633c03bad0e8e7
 X-GitHub-Login: henkkuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: andersk@mit.edu
 ---
- pkgs/test/cc-wrapper/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/build-support/wrapper-common/utils.bash | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/test/cc-wrapper/default.nix b/pkgs/test/cc-wrapper/default.nix
-index ed3a57abd6ff..d1ab18aba3d3 100644
---- a/pkgs/test/cc-wrapper/default.nix
-+++ b/pkgs/test/cc-wrapper/default.nix
-@@ -235,6 +235,10 @@ stdenv.mkDerivation {
-     echo "Check whether CC and LD with NIX_X_USE_RESPONSE_FILE hardcodes all required binaries..." >&2
-     NIX_CC_USE_RESPONSE_FILE=1 NIX_LD_USE_RESPONSE_FILE=1 ${CC} -v
+diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
+index 98a800918f93..63b097c392f4 100644
+--- a/pkgs/build-support/wrapper-common/utils.bash
++++ b/pkgs/build-support/wrapper-common/utils.bash
+@@ -212,18 +212,17 @@ resolveLibDir() {
+ }
  
-+    echo "Check that non-ascii characters and spaces are passed through correctly" >&2
-+    # https://github.com/NixOS/nixpkgs/issues/419771
-+    LC_ALL=C NIX_CC_USE_RESPONSE_FILE=1 ${CC} -E -dM - -D "FOO=aλ\"	b\" c" < /dev/null | grep "FOO aλ"'"'"	b"'"'" c" -B 2 -A 2
-+
-     touch $out
-   '';
+ # Wrap the argument in double quotes and escape all backslashes and double
+-# quotes. This is used by CC wrappers to construct a response file to pass
+-# many arguments to the compiler.
++# quotes. This is used by CC and LD wrappers to construct a response file to
++# pass many arguments to the compiler.
+ #
+-# The conversion is done manually instead of `printf "%q\n"` or alike as
+-# they tend to produce locale-dependent output while the argument parsing of
+-# CC binaries is locale-independent (Clang and GCC checked).
++# The conversion is done using string replacement instead of `printf "%q\n"` or
++# alike as they tend to produce locale-dependent output while the argument
++# parsing of CC binaries is locale-independent (Clang and GCC checked).
+ # E.g. with LC_ALL=C, `printf "%q\n"` escapes non-ascii characters using
+ # octal notation, but the CC binaries do not correctly de-escape them.
+ function escapeResponseArgs() {
+-    for i in "$@"; do
+-        echo '"'"${i//[\\\"]/\\&}"'"'
+-    done
++  local LC_ALL=C
++  (( $# == 0 )) || printf '"%s"\n' "${@//[\\\"]/\\&}"
+ }
  
+ checkLinkType() {
