@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: fix btctl noninteractive regression
-Date: Mon, 04 May 2026 11:06:28 +0000
-Message-ID: <513361.c4370523681@nixpkgs.nixlore.dev>
-In-Reply-To: <513361@nixpkgs.nixlore.dev>
-References: <513361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-25.11 iteration 6 - 2026-04-24
+Date: Mon, 04 May 2026 12:49:09 +0000
+Message-ID: <513189.c4371170545@nixpkgs.nixlore.dev>
+In-Reply-To: <513189@nixpkgs.nixlore.dev>
+References: <513189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513361#issuecomment-4370523681
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513189#issuecomment-4371170545
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6852
+Pushed a fix directly to `staging-next-25.11` with 5 commits cherry picked as are from `master`. Tested the change on `aarch64-{darwin,linux}` and `x86_64-linux`.
