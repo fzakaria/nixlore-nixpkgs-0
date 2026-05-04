@@ -1,48 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "aiwao" <aiwao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/meta: Propagate nonTeamMaintainers if possible
-Date: Mon, 04 May 2026 16:25:02 +0000
-Message-ID: <516366.rc3182932676@nixpkgs.nixlore.dev>
-In-Reply-To: <516366.patch.c7bbefcc6c00@nixpkgs.nixlore.dev>
-References: <516366@nixpkgs.nixlore.dev> <516366.patch.c7bbefcc6c00@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cssmodules-language-server: init at 1.5.2
+Date: Mon, 04 May 2026 16:25:15 +0000
+Message-ID: <516551.c4372665674@nixpkgs.nixlore.dev>
+In-Reply-To: <516551@nixpkgs.nixlore.dev>
+References: <516551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516366#discussion_r3182932676
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516551#issuecomment-4372665674
+X-GitHub-Login: aiwao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -571,8 +571,9 @@ let
->        );
->  
->        # Needed for CI to be able to avoid requesting reviews from individual
-> -      # team members
-> -      nonTeamMaintainers = attrs.meta.maintainers or [ ];
-> +      # team members.
-> +      # Prefer nonTeamMaintainers in case meta is copied from another package
-> +      nonTeamMaintainers = attrs.meta.nonTeamMaintainers or attrs.meta.maintainers or [ ];
+## `nixpkgs-review` result
 
-I agree this is better. But for the record it's still not foolproof.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-For example, if a package does something like:
-```nix
-meta = foo.meta // {
-  maintainers = foo.meta.maintainers ++ [
-    lib.maintainers.bar
-  ];
-};
-```
-then `bar` will not be seen in `nonTeamMaintainers`.
+Command: `nixpkgs-review pr 516551`
+Commit: `4e3e6085d00d31f8ef0975acffbf32192a4b10aa`
 
-In a similar example where maintainers are overridden instead of extended:
-```nix
-meta = foo.meta // {
-  maintainers = [
-    lib.maintainers.bar
-  ];
-};
-```
-the result is even more incorrect.
+---
+### `x86_64-linux`
 
-Without looking at the wider impl, I'm also unsure what edge cases exist with overriding _team_ maintainers.
+  :white_check_mark: 1 package built:
+
+- cssmodules-language-server
