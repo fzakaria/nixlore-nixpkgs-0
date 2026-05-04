@@ -1,48 +1,32 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "Oliver Schmidt" <os@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dhparams: fix module name typo in warning
-Date: Mon, 04 May 2026 13:02:28 +0000
-Message-ID: <516502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dhparams: fix module name typo in warning
+Date: Mon, 04 May 2026 13:02:29 +0000
+Message-ID: <516502.patch.fa11a7841cec@nixpkgs.nixlore.dev>
+In-Reply-To: <516502@nixpkgs.nixlore.dev>
+References: <516502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516502/commits/fa11a7841cecc8f0c2f96a7024cc48c2b90f0b9c
 X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Follow-up to #513396
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516502
-base-commit: af9e80a749b50273f089ecf5077a04a8675d5244
+ nixos/modules/security/dhparams.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/dhparams.nix b/nixos/modules/security/dhparams.nix
+index a2a5cb366850..a18af9f85ae7 100644
+--- a/nixos/modules/security/dhparams.nix
++++ b/nixos/modules/security/dhparams.nix
+@@ -147,7 +147,7 @@ in
+     (lib.mkIf cfg.enable {
+       warnings = [
+         ''
+-          The `security.dhparam` module is deprecated and scheduled for removal in NixOS 26.11.
++          The `security.dhparams` module is deprecated and scheduled for removal in NixOS 26.11.
+           Generating your own params has been shown to be problematic in RFC 7919 (2016).
+ 
+           Remove any uses of DHE and migrate to ECDHE (RFC 8422, 2018) and
