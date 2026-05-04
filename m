@@ -1,37 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] types.attrList: init
-Date: Mon, 04 May 2026 15:30:00 +0000
-Message-ID: <510698.c4372316896@nixpkgs.nixlore.dev>
-In-Reply-To: <510698@nixpkgs.nixlore.dev>
-References: <510698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] daed: 1.0.0 -> 1.27.0, add nixos module and test
+Date: Mon, 04 May 2026 16:55:25 +0000
+Message-ID: <510895.rc3183094413@nixpkgs.nixlore.dev>
+In-Reply-To: <510895.rc3180850540@nixpkgs.nixlore.dev>
+References: <510895@nixpkgs.nixlore.dev> <510895.rc3180850540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510698#issuecomment-4372316896
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510895#discussion_r3183094413
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lassulus The last two commits should help with that, giving you access to some generated definitions, and a function to transform them.
+> diff --git a/nixos/modules/services/networking/daed.nix b/nixos/modules/services/networking/daed.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +          Port to be opened. Consist with field `tproxy_port` in config file.
+> +        '';
+> +      };
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
 
-Example:
-```nix
-      config.process.argv = lib.modules.mapDefinitionValue (
-        attr: lib.cli.toCommandLineGNU { } attr
-      ) (lib.mkMerge options.process.flags.valueMeta.definitions);
-```
-
-I've also had to change your `argv` definitions to:
-```nix
-  config.process.argv = lib.mkMerge [
-    [ "nix" ]
-    (mkOrder 1100 [ "flake" ])
-    (mkOrder 1101 [ "show" ])
-  ];
-```
-
-Otherwise, `listOf` wouldn't pick up the ordering. This could perhaps be fixed too, in a separate PR.
-
-Then only one issue remains: flags without explicit mkOrder default to priority 1000 (same as plain argv elements). If flags should generally sort after subcommands, users would need to use `mkBefore`/`mkAfter`/`mkOrder` explicitly.
-*Maybe* something could be done by relying on module ordering (order of `evalModules` `modules`, submodule modules, `imports`, that kind of thing), but relying on that is a bit risky because of `reverseList`.
-It might also make sense to pull out argv0 so that we can put `mkBefore` or something to that effect, so that users don't have to think about that, and `mkBefore` becomes the first argument, not the executable.
+The `daed resetpass` command is used to reset the password.
