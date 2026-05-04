@@ -1,26 +1,15 @@
-From: "zaldnoay" <zaldnoay@users.noreply.github.com>
+From: "misaelaguayo" <misaelaguayo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frp: 0.66.0 -> 0.69.1
-Date: Mon, 04 May 2026 17:07:16 +0000
-Message-ID: <516105.r4221934164@nixpkgs.nixlore.dev>
-In-Reply-To: <516105@nixpkgs.nixlore.dev>
-References: <516105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet sdk_10_0_2xx: 10.0.202 -> 10.0.203
+Date: Mon, 04 May 2026 17:07:29 +0000
+Message-ID: <516265.c4372932983@nixpkgs.nixlore.dev>
+In-Reply-To: <516265@nixpkgs.nixlore.dev>
+References: <516265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516105#pullrequestreview-4221934164
-X-GitHub-Login: zaldnoay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516265#issuecomment-4372932983
+X-GitHub-Login: misaelaguayo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. No issues with building and running.
-
----
-### `x86_64-linux`
-
-:white_check_mark: 1 package built:
-
-- frp
-
-Reviewed-by: zaldnoay <zaldnoay@users.noreply.github.com>
+Sweet! If i want to help with updating in the future, is this the command i should be using instead? As mentioned in the description, i just ran the two `update.sh` scripts
