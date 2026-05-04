@@ -1,17 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] css-variables-language-server: init at 2.8.4
-Date: Mon, 04 May 2026 10:48:19 +0000
-Message-ID: <512618.c4370413601@nixpkgs.nixlore.dev>
-In-Reply-To: <512618@nixpkgs.nixlore.dev>
-References: <512618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-04-15 -> 0-unstable-2026-04-30
+Date: Mon, 04 May 2026 11:22:42 +0000
+Message-ID: <512970.c4370621158@nixpkgs.nixlore.dev>
+In-Reply-To: <512970@nixpkgs.nixlore.dev>
+References: <512970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512618#issuecomment-4370413601
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512970#issuecomment-4370621158
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah sorry, you'll need to add back the `maintainers: add ....` commit. I meant squash the 2 `css-variables-language-server: ...` commits into 1. I should have been clearer. 
-
-This PR should have 2 commits, first the `maintainers: add ....`, and then `css-variables-language-server: init at 2.8.4`. Sorry for the hassle!
+@NixOS/nixpkgs-merge-bot merge
