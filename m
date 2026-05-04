@@ -1,43 +1,39 @@
-From: "singhc7" <singhc7@users.noreply.github.com>
+From: "Chahatpreet Singh" <c@chahat.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] visualvm: 2.2 -> 2.2.1
-Date: Mon, 04 May 2026 08:27:37 +0000
-Message-ID: <516376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] visualvm: 2.2 -> 2.2.1
+Date: Mon, 04 May 2026 08:27:38 +0000
+Message-ID: <516376.patch.dd432cefc37d@nixpkgs.nixlore.dev>
+In-Reply-To: <516376@nixpkgs.nixlore.dev>
+References: <516376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516376/commits/dd432cefc37d1020964a93f3d803a9ad8dd935af
 X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream release notes: https://visualvm.github.io/relnotes.html
-GitHub release: https://github.com/oracle/visualvm/releases/tag/2.2.1
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is sandboxing enabled in `nix.conf`?
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
-- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review`
-- [x] Tested basic functionality of binary (`./result/bin/visualvm --help` runs and reports usage; full GUI not tested on headless aarch64)
-- [ ] Added release notes entry (not applicable — minor version bump, no breaking changes)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
-
-###### nixpkgs-review
-
-Result of `nixpkgs-review wip` on `aarch64-linux`:
-
-```
-1 package built:
-  visualvm
-
-0 packages failed to build
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516376
-base-commit: a58377983fabe0a90da0d7ca3adb3e09522e56b5
+ pkgs/by-name/vi/visualvm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/visualvm/package.nix b/pkgs/by-name/vi/visualvm/package.nix
+index 67772e68ed9a..d0a368acf71e 100644
+--- a/pkgs/by-name/vi/visualvm/package.nix
++++ b/pkgs/by-name/vi/visualvm/package.nix
+@@ -8,14 +8,14 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "2.2";
++  version = "2.2.1";
+   pname = "visualvm";
+ 
+   src = fetchzip {
+     url = "https://github.com/visualvm/visualvm.src/releases/download/${finalAttrs.version}/visualvm_${
+       builtins.replaceStrings [ "." ] [ "" ] finalAttrs.version
+     }.zip";
+-    sha256 = "sha256-xEqzSNM5Mkt9SQ+23Edb2NMN/o8koBjhQWTGuyZ/0m4=";
++    sha256 = "sha256-4Ub14FKOp2toMMuIaWJZ2pvE34UJ4m++Psoh8KdCe2M=";
+   };
+ 
+   desktopItem = makeDesktopItem {
