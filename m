@@ -1,19 +1,23 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] statix: use molybdenumsoftware fork
-Date: Mon, 04 May 2026 21:59:00 +0000
-Message-ID: <516044.r4223840560@nixpkgs.nixlore.dev>
-In-Reply-To: <516044@nixpkgs.nixlore.dev>
-References: <516044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine{64, Wow}Packages.*: add aarch64 support
+Date: Mon, 04 May 2026 22:08:15 +0000
+Message-ID: <515625.c4374851197@nixpkgs.nixlore.dev>
+In-Reply-To: <515625@nixpkgs.nixlore.dev>
+References: <515625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516044#pullrequestreview-4223840560
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515625#issuecomment-4374851197
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Generally looks good, although I couldn't test -- I have no aarch64 builder available nor any aarch64 windows app to test.
+> 
+> Also regarding llvm-mingw -- using prebuilts generally acceptable, but I didn't like it much. Could we (probably later) switch to source build?
 
-Still would prefer it having explicit versioning, but do not consider that as a hard blocker
+Hi,
 
-Reviewed-by: JarvisCraft <JarvisCraft@users.noreply.github.com>
+Have test directly on aarch64 builder & test wine.
+
+Best Regards
