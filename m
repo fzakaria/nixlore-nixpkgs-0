@@ -1,27 +1,17 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshp: init at 1.1.4
-Date: Mon, 04 May 2026 13:03:42 +0000
-Message-ID: <516412.rc3181716706@nixpkgs.nixlore.dev>
-In-Reply-To: <516412.rc3181696024@nixpkgs.nixlore.dev>
-References: <516412@nixpkgs.nixlore.dev> <516412.rc3181696024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coc-cmake: set license
+Date: Mon, 04 May 2026 13:04:29 +0000
+Message-ID: <516405.r4220271105@nixpkgs.nixlore.dev>
+In-Reply-To: <516405@nixpkgs.nixlore.dev>
+References: <516405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516412#discussion_r3181716706
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516405#pullrequestreview-4220271105
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sshp/package.nix b/pkgs/by-name/ss/sshp/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    owner = "bahamas10";
-> +    repo = "sshp";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-E7nt+t1CS51YG16371LEPtQxHTJ54Ak+r0LP0erC9Mk=";
-> +  };
-> +
-> +  preBuild = ''
-> +    mkdir -p $out/man $out/bin
+Approved.
 
-Though I just noticed there's two `mkdir -p`'s right before - but it didn't work when I tried it?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
