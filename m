@@ -1,88 +1,71 @@
-From: "Ryan Brewster" <rpb@anthropic.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perf: add withPython option
-Date: Mon, 04 May 2026 14:54:04 +0000
-Message-ID: <516536.patch.a7ac06d6c61c@nixpkgs.nixlore.dev>
-In-Reply-To: <516536@nixpkgs.nixlore.dev>
-References: <516536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sambamba: fix build on Linux
+Date: Mon, 04 May 2026 14:54:40 +0000
+Message-ID: <516532.c4372059704@nixpkgs.nixlore.dev>
+In-Reply-To: <516532@nixpkgs.nixlore.dev>
+References: <516532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516536/commits/a7ac06d6c61cf093e700a8931243b7e2bb46cc27
-X-GitHub-Login: rpb-ant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516532#issuecomment-4372059704
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows building perf without the embedded Python scripting engine,
-matching the existing withGtk/withZstd/withLibcap toggles. python3
-remains in nativeBuildInputs unconditionally since pmu-events/jevents.py
-needs it at build time. With withPython = false, NO_LIBPYTHON=1 is
-passed, python3/setuptools drop from buildInputs, and the wrapper PATH
-omits python3 (binutils-unwrapped stays for `perf annotate`).
+## `nixpkgs-review` result
 
-Useful for minimal containers that only need record/script/data: closure
-shrinks from ~280 MB to ~159 MB.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516532`
+Commit: [`5d9ad169c3cd028376e2dde13fd73c0514512c60`](https://github.com/NixOS/nixpkgs/commit/5d9ad169c3cd028376e2dde13fd73c0514512c60) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d9ad169c3cd028376e2dde13fd73c0514512c60..pull/516532/head))
+Merge: [`5f8c7fcbd9ee12ec4a3e38381740e4b55331a460`](https://github.com/NixOS/nixpkgs/commit/5f8c7fcbd9ee12ec4a3e38381740e4b55331a460)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25325715551
+
 ---
- pkgs/by-name/pe/perf/package.nix | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/pe/perf/package.nix b/pkgs/by-name/pe/perf/package.nix
-index 9f7e7bfeef2e..2bd4953a7231 100644
---- a/pkgs/by-name/pe/perf/package.nix
-+++ b/pkgs/by-name/pe/perf/package.nix
-@@ -34,6 +34,7 @@
-   zstd,
-   withLibcap ? true,
-   libcap,
-+  withPython ? true,
-   buildPackages,
- }:
- let
-@@ -88,7 +89,8 @@ stdenv.mkDerivation {
-   ]
-   ++ lib.optional (!withGtk) "NO_GTK2=1"
-   ++ lib.optional (!withZstd) "NO_LIBZSTD=1"
--  ++ lib.optional (!withLibcap) "NO_LIBCAP=1";
-+  ++ lib.optional (!withLibcap) "NO_LIBCAP=1"
-+  ++ lib.optional (!withPython) "NO_LIBPYTHON=1";
- 
-   hardeningDisable = [ "format" ];
- 
-@@ -117,16 +119,18 @@ stdenv.mkDerivation {
-     zlib
-     openssl
-     numactl
--    python3
-     babeltrace
-     libopcodes
-     libpfm
--    python3.pkgs.setuptools
-   ]
-   ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform systemtap-unwrapped) systemtap-unwrapped
-   ++ lib.optional withGtk gtk2
-   ++ lib.optional withZstd zstd
--  ++ lib.optional withLibcap libcap;
-+  ++ lib.optional withLibcap libcap
-+  ++ lib.optionals withPython [
-+    python3
-+    python3.pkgs.setuptools
-+  ];
- 
-   env.NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=cpp"
-@@ -156,10 +160,12 @@ stdenv.mkDerivation {
-     # Add python.interpreter to PATH for now.
-     wrapProgram $out/bin/perf \
-       --prefix PATH : ${
--        lib.makeBinPath [
--          binutils-unwrapped
--          python3
--        ]
-+        lib.makeBinPath (
-+          [
-+            binutils-unwrapped
-+          ]
-+          ++ lib.optional withPython python3
-+        )
-       }
-   '';
- 
+  :white_check_mark: 1 package built:
+
+- sambamba
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- sambamba
+
+---
+
+Error logs: `x86_64-darwin`
+
+sambamba
+<pre>  void write(cdouble x) { writeExact(&amp;x, x.sizeof); }
+                     ^
+BioD/contrib/undead/stream.d(1121): Deprecation: use of complex type `creal` is deprecated, use `std.complex.Complex!(real)` instead
+  void write(creal x) { writeExact(&amp;x, x.sizeof); }
+                   ^
+BioD/contrib/undead/doformat.d(494): Deprecation: use of complex type `creal` is deprecated, use `std.complex.Complex!(real)` instead
+        creal vcreal;
+              ^
+BioD/contrib/undead/doformat.d(449): Deprecation: use of complex type `cfloat` is deprecated, use `std.complex.Complex!(float)` instead
+        return *cast(T*)skipArg(typeid(T));
+                                ^
+19 deprecation warnings omitted, use `-verrors=0` to show all
+linking...
+ldc2 -wi -I. -I./BioD:./BioD/contrib/msgpack-d/src -g -J. -O3 -release -enable-inlining -boundscheck=off -L=-flto=full -of=bin/sambamba-1.0.1 bin/sambamba-1.0.1.o  -L-lz -L-llz4
+Warning: supplying the --target x86_64-apple-macos14.0 != x86_64-apple-darwin argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
+ld: warning: directory not found for option &#x27;-L/nix/store/hcmmm9ia881f1a0gpdfcnc0z9r40sm88-llvm-18.1.8-lib/lib/clang/18/lib/darwin&#x27;
+ld: unknown option: -flto=full
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+Error: /nix/store/b27wqif15k5b2k7j13ajh401d2g4a9m6-clang-wrapper-21.1.8/bin/cc failed with status: 1
+make: *** [Makefile:103: bin/sambamba-1.0.1] Error 1</pre>
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
