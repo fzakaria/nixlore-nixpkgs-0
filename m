@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] infrastructure-agent: 1.74.1 -> 1.74.2
-Date: Mon, 04 May 2026 09:15:40 +0000
-Message-ID: <516393.patch.89b61401a0c4@nixpkgs.nixlore.dev>
-In-Reply-To: <516393@nixpkgs.nixlore.dev>
-References: <516393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] py-spy: support darwin
+Date: Mon, 04 May 2026 09:16:23 +0000
+Message-ID: <516390.c4369713268@nixpkgs.nixlore.dev>
+In-Reply-To: <516390@nixpkgs.nixlore.dev>
+References: <516390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516393/commits/89b61401a0c425cad45a106b00508faed5ff6d17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516390#issuecomment-4369713268
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/infrastructure-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/infrastructure-agent/package.nix b/pkgs/by-name/in/infrastructure-agent/package.nix
-index 38babc30309b..9412baefe3ee 100644
---- a/pkgs/by-name/in/infrastructure-agent/package.nix
-+++ b/pkgs/by-name/in/infrastructure-agent/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "infrastructure-agent";
--  version = "1.74.1";
-+  version = "1.74.2";
- 
-   src = fetchFromGitHub {
-     owner = "newrelic";
-     repo = "infrastructure-agent";
-     rev = finalAttrs.version;
--    hash = "sha256-btvhrVt6xU1IMEyjs873EeErtRKzoD/PvfTRHzBw0UI=";
-+    hash = "sha256-8viB1wHkoPF1WSEcfay3KHGgakW6coCP4jHtJTGFAAs=";
-   };
- 
-   vendorHash = "sha256-xkoNVXRm8OkVd2f3cSFE1QIF6EHhh8AQh/YZYt22+MU=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516390`
+Commit: `3a3f7358ed3799c795ab7faf9f32ddb5962d65b3`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- py-spy
