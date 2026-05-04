@@ -1,15 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "tophcodes" <tophcodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-swift: 0.7.1 -> 0.7.2
-Date: Mon, 04 May 2026 16:31:15 +0000
-Message-ID: <516444.c4372699674@nixpkgs.nixlore.dev>
-In-Reply-To: <516444@nixpkgs.nixlore.dev>
-References: <516444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.licenses.commons-clause: mark as redistributable
+Date: Mon, 04 May 2026 16:33:47 +0000
+Message-ID: <516411.closed.1777912427@nixpkgs.nixlore.dev>
+In-Reply-To: <516411@nixpkgs.nixlore.dev>
+References: <516411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516444#issuecomment-4372699674
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516411
+X-GitHub-Login: tophcodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
