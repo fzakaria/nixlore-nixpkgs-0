@@ -1,17 +1,27 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "Mr-Stoneman" <Mr-Stoneman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: don't leak occ commands to journal
-Date: Mon, 04 May 2026 12:04:19 +0000
-Message-ID: <515392.c4370863845@nixpkgs.nixlore.dev>
-In-Reply-To: <515392@nixpkgs.nixlore.dev>
-References: <515392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add zapp
+Date: Mon, 04 May 2026 13:28:51 +0000
+Message-ID: <515143.rc3181872731@nixpkgs.nixlore.dev>
+In-Reply-To: <515143.rc3180576675@nixpkgs.nixlore.dev>
+References: <515143@nixpkgs.nixlore.dev> <515143.rc3180576675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515392#issuecomment-4370863845
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515143#discussion_r3181872731
+X-GitHub-Login: Mr-Stoneman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm beginning to wonder if there's much left we can do except for adding this to the manual. wdyt?
+> diff --git a/pkgs/by-name/za/zapp/package.nix b/pkgs/by-name/za/zapp/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-0jmYOfuAfmq8vJvWww6WHjt1J5nRbDDFNFi/vN5ANk8=";
+> +
+> +  meta = {
+> +    description = "Flash ZSA keyboards from your terminal";
+> +    homepage = "https://github.com/zsa/zapp";
+> +    license = lib.licenses.mit;
 
-Sounds good, but I still wonder what I should do then. I have some occ invocations to set a few app configs and I don't see how I should do it in a different way that would prevent this leak.
+Ah Ty, I was a bit confused by the license but now it makes sense.
