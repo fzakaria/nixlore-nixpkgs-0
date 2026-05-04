@@ -1,39 +1,43 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cli53: 0.8.22 -> 0.9.0
-Date: Mon, 04 May 2026 11:35:18 +0000
-Message-ID: <516473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cli53: 0.8.22 -> 0.9.0
+Date: Mon, 04 May 2026 11:35:19 +0000
+Message-ID: <516473.patch.c28707dd5b6c@nixpkgs.nixlore.dev>
+In-Reply-To: <516473@nixpkgs.nixlore.dev>
+References: <516473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516473/commits/c28707dd5b6c57b54317028f7adb98c870a915f3
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 0.9.0
-
-That tag format changed from $version to v$version in the upstream repo.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516473
-base-commit: 90aaa824628c78dd566f74b88c87f9ae12e715de
+ pkgs/by-name/cl/cli53/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/cl/cli53/package.nix b/pkgs/by-name/cl/cli53/package.nix
+index fa58e37e73c6..f181f8d3e83b 100644
+--- a/pkgs/by-name/cl/cli53/package.nix
++++ b/pkgs/by-name/cl/cli53/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "cli53";
+-  version = "0.8.22";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "barnybug";
+     repo = "cli53";
+-    rev = finalAttrs.version;
+-    sha256 = "sha256-wfb3lK/WB/B8gd4BOqh+Ol10cNZdsoCoQ+hM33+goM8=";
++    tag = "v${finalAttrs.version}";
++    sha256 = "sha256-ojLqveOZ8IIJXNd6PdXbqWYcwXqAjjEpKiquqXwcZt8=";
+   };
+ 
+-  vendorHash = "sha256-LKJXoXZS866UfJ+Edwf6AkAZmTV2Q1OI1mZfbsxHb3s=";
++  vendorHash = "sha256-OpBeuIyyFOliVtN1z9Ll9ji2qNS41NvZBjL7vJvRe6E=";
+ 
+   ldflags = [
+     "-s"
