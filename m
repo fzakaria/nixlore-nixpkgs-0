@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brush: 0.3.0 -> 0.4.0
-Date: Mon, 04 May 2026 03:48:02 +0000
-Message-ID: <516321.patch.0067603565e6@nixpkgs.nixlore.dev>
-In-Reply-To: <516321@nixpkgs.nixlore.dev>
-References: <516321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.makeDerivation: build less temporary lists
+Date: Mon, 04 May 2026 03:48:33 +0000
+Message-ID: <516258.rc3179294834@nixpkgs.nixlore.dev>
+In-Reply-To: <516258.rc3179113382@nixpkgs.nixlore.dev>
+References: <516258@nixpkgs.nixlore.dev> <516258.rc3179113382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516321/commits/0067603565e666853986ede3305f72d358b8d145
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516258#discussion_r3179294834
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brush/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -398,17 +399,16 @@ let
+> [...]
+> +        depsBuildTargetPropagated
+> +        depsHostHost
+> +        depsHostHostPropagated
+> +        buildInputs
+> +        propagatedBuildInputs
+> +        depsTargetTarget
+> +        depsTargetTargetPropagated
+> +      ];
 
-diff --git a/pkgs/by-name/br/brush/package.nix b/pkgs/by-name/br/brush/package.nix
-index af7a07604e18..ff9a4ccf2326 100644
---- a/pkgs/by-name/br/brush/package.nix
-+++ b/pkgs/by-name/br/brush/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "brush";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "reubeno";
-     repo = "brush";
-     tag = "brush-shell-v${finalAttrs.version}";
--    hash = "sha256-Ib7IRjehcftCETUAT1+otXRdTFFOOwMN4mjnArYLP7Y=";
-+    hash = "sha256-zG6ho/QECzLC/evOUdo9mYXoh4xA2PF+BQvnCsLZiNg=";
-   };
- 
--  cargoHash = "sha256-mD6zrYX5xlEfV56syb0jqxE3jUO28asugOHKz27hTC4=";
-+  cargoHash = "sha256-NSvlLiLp0kdnWNUSIateGkscL5as+b00d54CP3sEakI=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+This is what's done in my PR [here](https://github.com/NixOS/nixpkgs/pull/513858), and it gives a nice diff. Honestly, dropping this hunk from this PR might be preferable, to avoid a rebase and focus on the `concatLists`.
