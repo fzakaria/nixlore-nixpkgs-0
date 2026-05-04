@@ -1,27 +1,17 @@
-From: "deade1e" <deade1e@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
-Date: Mon, 04 May 2026 19:51:42 +0000
-Message-ID: <515904.rc3184099020@nixpkgs.nixlore.dev>
-In-Reply-To: <515904.rc3181837747@nixpkgs.nixlore.dev>
-References: <515904@nixpkgs.nixlore.dev> <515904.rc3181837747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] video-compare: 20260308 -> 20260502
+Date: Mon, 04 May 2026 19:52:21 +0000
+Message-ID: <515832.r4223021199@nixpkgs.nixlore.dev>
+In-Reply-To: <515832@nixpkgs.nixlore.dev>
+References: <515832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#discussion_r3184099020
-X-GitHub-Login: deade1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515832#pullrequestreview-4223021199
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tor.nix b/nixos/modules/services/networking/tor.nix
-> @@ -0,0 +1,306 @@
-> [...]
-> +
-> +    networking.nftables.enable = lib.mkIf (cfg.client.enable || cfg.router.enable) true;
-> +
-> +    # Patch rules before checking them as they would simply fail as both "tor"
-> +    # and "squid" users aren't available during build.
-> +    networking.nftables.preCheckRuleset = ''
-> +      ${lib.getExe pkgs.gnused} -i 's/skuid tor/skuid 1/' ruleset.conf
-> +      ${lib.getExe pkgs.gnused} -i 's/skuid squid/skuid 2/' ruleset.conf
+Approved.
 
-Now it's --in-place instead of -i
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
