@@ -1,51 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.deezer-python: migrate to finalAttrs
-Date: Mon, 04 May 2026 12:18:11 +0000
-Message-ID: <516485.patch.65e935d93177@nixpkgs.nixlore.dev>
-In-Reply-To: <516485@nixpkgs.nixlore.dev>
-References: <516485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.62.0 -> 0.63.1
+Date: Mon, 04 May 2026 12:20:00 +0000
+Message-ID: <516453.c4370971664@nixpkgs.nixlore.dev>
+In-Reply-To: <516453@nixpkgs.nixlore.dev>
+References: <516453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516485/commits/65e935d9317703276c30122929e96860440154d4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516453#issuecomment-4370971664
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/deezer-python/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/deezer-python/default.nix b/pkgs/development/python-modules/deezer-python/default.nix
-index 61837637675d..339925f900b8 100644
---- a/pkgs/development/python-modules/deezer-python/default.nix
-+++ b/pkgs/development/python-modules/deezer-python/default.nix
-@@ -13,7 +13,7 @@
-   tornado,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "deezer-python";
-   version = "7.3.0";
-   pyproject = true;
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "browniebroke";
-     repo = "deezer-python";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-pCrPlEbt5Mx8qGjewR5+Z/W7rFEehqd7QRrtvPGyKJk=";
-   };
- 
-@@ -50,8 +50,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python wrapper around the Deezer API";
-     homepage = "https://github.com/browniebroke/deezer-python";
--    changelog = "https://github.com/browniebroke/deezer-python/releases/tag/v${version}";
-+    changelog = "https://github.com/browniebroke/deezer-python/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516453`
+Commit: [`73268d836e41916c799ab759d3a39cb032e87c6a`](https://github.com/NixOS/nixpkgs/commit/73268d836e41916c799ab759d3a39cb032e87c6a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/73268d836e41916c799ab759d3a39cb032e87c6a..pull/516453/head))
+Merge: [`89eb8ccf580aebf6462c4ff7204df7f1bbac5cc7`](https://github.com/NixOS/nixpkgs/commit/89eb8ccf580aebf6462c4ff7204df7f1bbac5cc7)
+
+Logs: https://github.com/cybardev/nixpkgs-review-action/actions/runs/25315692871
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
