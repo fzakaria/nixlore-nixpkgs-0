@@ -1,19 +1,28 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] outline: 1.7.0 -> 1.7.1
-Date: Mon, 04 May 2026 13:01:54 +0000
-Message-ID: <516383.r4220255642@nixpkgs.nixlore.dev>
-In-Reply-To: <516383@nixpkgs.nixlore.dev>
-References: <516383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshp: init at 1.1.4
+Date: Mon, 04 May 2026 13:02:18 +0000
+Message-ID: <516412.rc3181709338@nixpkgs.nixlore.dev>
+In-Reply-To: <516412.rc3181696024@nixpkgs.nixlore.dev>
+References: <516412@nixpkgs.nixlore.dev> <516412.rc3181696024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516383#pullrequestreview-4220255642
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516412#discussion_r3181709338
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ss/sshp/package.nix b/pkgs/by-name/ss/sshp/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    owner = "bahamas10";
+> +    repo = "sshp";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-E7nt+t1CS51YG16371LEPtQxHTJ54Ak+r0LP0erC9Mk=";
+> +  };
+> +
+> +  preBuild = ''
+> +    mkdir -p $out/man $out/bin
 
-NixOS tests pass
-
-Reviewed-by: e1mo <e1mo@users.noreply.github.com>
+hm okay, it's where sshp is trying to write to:
+https://github.com/bahamas10/sshp/blob/main/Makefile#L57
