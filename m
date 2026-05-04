@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aktau" <aktau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zk: 0.15.1 -> 0.15.3
-Date: Mon, 04 May 2026 08:02:06 +0000
-Message-ID: <468441.merged.1777881726@nixpkgs.nixlore.dev>
-In-Reply-To: <468441@nixpkgs.nixlore.dev>
-References: <468441@nixpkgs.nixlore.dev>
+Subject: Re: cage: fails to start mythtv
+Date: Mon, 04 May 2026 08:42:46 +0000
+Message-ID: <468366.c4369460381@nixpkgs.nixlore.dev>
+In-Reply-To: <468366@nixpkgs.nixlore.dev>
+References: <468366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468441
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468366#issuecomment-4369460381
+X-GitHub-Login: aktau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec4c4cf0e1dafe63a8f1019daba89320445265e3.
+cage v0.3 was released recently. Perhaps its fixes the issue.
