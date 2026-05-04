@@ -1,17 +1,15 @@
-From: "gg-plato" <gg-plato@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fluxer-desktop: init at 0.0.8-unstable-2026-04-09
-Date: Sun, 03 May 2026 17:01:52 +0000
-Message-ID: <497870.c4366693866@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2026 07:37:02 +0000
+Message-ID: <497870.c4369095128@nixpkgs.nixlore.dev>
 In-Reply-To: <497870@nixpkgs.nixlore.dev>
 References: <497870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497870#issuecomment-4366693866
-X-GitHub-Login: gg-plato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497870#issuecomment-4369095128
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> getting this in to 26.05 would be huge.
-
-It would be nice, but for now, the app is available on flathub for now so it's easy to use.
+PR updated to latest commit affecting fluxer-desktop and fixed aarch64-linux
