@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rc-9front: 0-unstable-2025-06-14 -> 0-unstable-2026-05-01
-Date: Mon, 04 May 2026 10:01:07 +0000
-Message-ID: <516417.patch.00258ebc5ebc@nixpkgs.nixlore.dev>
-In-Reply-To: <516417@nixpkgs.nixlore.dev>
-References: <516417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add awildleon
+Date: Mon, 04 May 2026 10:01:26 +0000
+Message-ID: <516416.r4219048664@nixpkgs.nixlore.dev>
+In-Reply-To: <516416@nixpkgs.nixlore.dev>
+References: <516416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516417/commits/00258ebc5ebc995b80c80fab2308158ea81630f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516416#pullrequestreview-4219048664
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rc/rc-9front/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/rc/rc-9front/package.nix b/pkgs/by-name/rc/rc-9front/package.nix
-index 5267ca133582..c1bc3744cac2 100644
---- a/pkgs/by-name/rc/rc-9front/package.nix
-+++ b/pkgs/by-name/rc/rc-9front/package.nix
-@@ -14,14 +14,14 @@
- 
- stdenv.mkDerivation {
-   pname = "rc-9front";
--  version = "0-unstable-2025-06-14";
-+  version = "0-unstable-2026-05-01";
- 
-   src = fetchFrom9Front {
-     domain = "shithub.us";
-     owner = "cinap_lenrek";
-     repo = "rc";
--    rev = "3e907e648d7263c159c604dc51aa8ca5d5fcd7f8";
--    hash = "sha256-XucMQXlGdMcs3piMKRgmQNhuirSQP9mKmXbfTWbuePg=";
-+    rev = "1884d8fe62c22b3bb0676f570c25473faa340c3c";
-+    hash = "sha256-+WxkK0iWqDk2ySLeI3BQsUbKqwsqULJtv61+0Sch9MQ=";
-   };
- 
-   strictDeps = true;
+This PR adds a new entry to the Nixpkgs maintainer registry so the author can be referenced in `meta.maintainers` across packages/modules.
+
+**Changes:**
+- Add a new maintainer record for `awildleon` (name, GitHub handle, GitHub numeric ID, and email) in `maintainers/maintainer-list.nix`.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
