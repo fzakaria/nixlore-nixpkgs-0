@@ -1,20 +1,19 @@
-From: "Bad3r" <Bad3r@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.wfuzz: fix Python 3.13 plugin breakage and add netaddr runtime dep
-Date: Mon, 04 May 2026 14:47:03 +0000
-Message-ID: <516508.c4372002990@nixpkgs.nixlore.dev>
-In-Reply-To: <516508@nixpkgs.nixlore.dev>
-References: <516508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven_4: init at 4.0.0-rc5
+Date: Mon, 04 May 2026 14:47:31 +0000
+Message-ID: <516100.r4221041804@nixpkgs.nixlore.dev>
+In-Reply-To: <516100@nixpkgs.nixlore.dev>
+References: <516100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516508#issuecomment-4372002990
-X-GitHub-Login: Bad3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516100#pullrequestreview-4221041804
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tagging recent contributors to `pkgs/development/python-modules/wfuzz/`, please review when convenient:
+Approved.
 
-- @mjoerg 
-- @mweinelt
-- @dotlambda
-- @pbsds
+confirmed I can build some code from `$job` with this.
+
+Reviewed-by: jerith666 <jerith666@users.noreply.github.com>
