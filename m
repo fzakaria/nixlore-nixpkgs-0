@@ -1,50 +1,31 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] various: move updateScript to passthru
-Date: Mon, 04 May 2026 14:38:04 +0000
-Message-ID: <516531@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] chirpstack-concentratord: move updateScript to passthru
+Date: Mon, 04 May 2026 14:38:05 +0000
+Message-ID: <516531.patch.0a2d1f0e8bf8@nixpkgs.nixlore.dev>
+In-Reply-To: <516531@nixpkgs.nixlore.dev>
+References: <516531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516531/commits/0a2d1f0e8bf87dbc1b5de08fa39b5961fec9b596
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this only covers the ones that use `nix-update-script`, since it makes them depend on `nix-update` and causes unnecessary rebuilds: #516483
-
-the other ones should also be changed, but i decided not to include them in this pr since they are not as impactful
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516531
-base-commit: 1ea41bb741031b0dc07f5af2121d38687b980450
+ pkgs/by-name/ch/chirpstack-concentratord/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ch/chirpstack-concentratord/package.nix b/pkgs/by-name/ch/chirpstack-concentratord/package.nix
+index f3bbe247be4a..a41039fb00cc 100644
+--- a/pkgs/by-name/ch/chirpstack-concentratord/package.nix
++++ b/pkgs/by-name/ch/chirpstack-concentratord/package.nix
+@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     rustPlatform.bindgenHook
+   ];
+ 
+-  updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Concentrator HAL daemon for LoRa gateways";
