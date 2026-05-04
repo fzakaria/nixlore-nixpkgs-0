@@ -1,15 +1,27 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "deade1e" <deade1e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] simplelogin: init module and package
-Date: Mon, 04 May 2026 16:38:29 +0000
-Message-ID: <515907.c4372740856@nixpkgs.nixlore.dev>
-In-Reply-To: <515907@nixpkgs.nixlore.dev>
-References: <515907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
+Date: Mon, 04 May 2026 17:32:51 +0000
+Message-ID: <515904.rc3183309282@nixpkgs.nixlore.dev>
+In-Reply-To: <515904.rc3181823207@nixpkgs.nixlore.dev>
+References: <515904@nixpkgs.nixlore.dev> <515904.rc3181823207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515907#issuecomment-4372740856
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#discussion_r3183309282
+X-GitHub-Login: deade1e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Fixed ALL of your review comments to my knowledge. Will break out the module if you think it's purely in a good place now?
+> diff --git a/nixos/modules/services/networking/tor.nix b/nixos/modules/services/networking/tor.nix
+> @@ -0,0 +1,306 @@
+> [...]
+> +      };
+> +
+> +    };
+> +
+> +    # Open ports on firewall.
+> +    networking.firewall.allowedTCPPorts = lib.mkIf cfg.router.enable [ 9040 ];
+> +
+> +    networking.firewall.allowedUDPPorts = lib.mkIf cfg.router.enable [ 9053 ];
+
+They are now configurable with networking.tor.dnsPort and transPort
