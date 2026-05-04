@@ -1,34 +1,38 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] alcarin-tengwar: fix missing webfont output
-Date: Mon, 04 May 2026 00:58:35 +0000
-Message-ID: <516291.patch.627f4675ebd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] aleo-fonts: fix missing webfont output
+Date: Mon, 04 May 2026 00:58:36 +0000
+Message-ID: <516291.patch.7d813c317d44@nixpkgs.nixlore.dev>
 In-Reply-To: <516291@nixpkgs.nixlore.dev>
 References: <516291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516291/commits/627f4675ebd3a1e3084c8f0933d9f2c2509cde32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516291/commits/7d813c317d4474fbfb6ef5987df8b2daff658919
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alcarin-tengwar/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/al/aleo-fonts/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/al/alcarin-tengwar/package.nix b/pkgs/by-name/al/alcarin-tengwar/package.nix
-index d792aaf678a4..6abb297caf20 100644
---- a/pkgs/by-name/al/alcarin-tengwar/package.nix
-+++ b/pkgs/by-name/al/alcarin-tengwar/package.nix
-@@ -9,6 +9,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "alcarin-tengwar";
-   version = "0.83";
+diff --git a/pkgs/by-name/al/aleo-fonts/package.nix b/pkgs/by-name/al/aleo-fonts/package.nix
+index d5bfadced1fa..2f2b4143567c 100644
+--- a/pkgs/by-name/al/aleo-fonts/package.nix
++++ b/pkgs/by-name/al/aleo-fonts/package.nix
+@@ -16,8 +16,15 @@ stdenvNoCC.mkDerivation {
+     hash = "sha256-HSxP5/sLHQTujBVt1u93625EXEc42lxpt8W1//6ngWM=";
+   };
  
 +  outputs = [
 +    "out"
 +    "webfont"
 +  ];
 +
-   src = fetchFromGitHub {
-     owner = "Tosche";
-     repo = "Alcarin-Tengwar";
+   nativeBuildInputs = [ installFonts ];
+ 
++  preInstall = "rm -r fonts/old";
++
+   meta = {
+     description = "Slab serif typeface designed by Alessio Laiso";
+     homepage = "https://github.com/AlessioLaiso/aleo";
