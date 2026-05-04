@@ -1,15 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctx7: init at 0.3.9
-Date: Sun, 03 May 2026 18:23:28 +0000
-Message-ID: <501343.merged.1777832608@nixpkgs.nixlore.dev>
-In-Reply-To: <501343@nixpkgs.nixlore.dev>
-References: <501343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libplacebo: 7.351.0 -> 7.360.1
+Date: Mon, 04 May 2026 11:15:54 +0000
+Message-ID: <501547.rc3181110737@nixpkgs.nixlore.dev>
+In-Reply-To: <501547.rc3124699134@nixpkgs.nixlore.dev>
+References: <501547@nixpkgs.nixlore.dev> <501547.rc3124699134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501343
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501547#discussion_r3181110737
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cd64cea9ed10d58be0f4fa7f55f7c67fdd30c63.
+> diff --git a/pkgs/by-name/li/libplacebo/package.nix b/pkgs/by-name/li/libplacebo/package.nix
+
+Yes, I can do it.
