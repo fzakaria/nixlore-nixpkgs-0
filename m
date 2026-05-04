@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytensor: 2.38.3 -> 3.0.0
-Date: Mon, 04 May 2026 13:03:21 +0000
-Message-ID: <516498.c4371260594@nixpkgs.nixlore.dev>
-In-Reply-To: <516498@nixpkgs.nixlore.dev>
-References: <516498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshp: init at 1.1.4
+Date: Mon, 04 May 2026 13:03:42 +0000
+Message-ID: <516412.rc3181716706@nixpkgs.nixlore.dev>
+In-Reply-To: <516412.rc3181696024@nixpkgs.nixlore.dev>
+References: <516412@nixpkgs.nixlore.dev> <516412.rc3181696024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516498#issuecomment-4371260594
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516412#discussion_r3181716706
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for a compatible `pymc` release.
+> diff --git a/pkgs/by-name/ss/sshp/package.nix b/pkgs/by-name/ss/sshp/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    owner = "bahamas10";
+> +    repo = "sshp";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-E7nt+t1CS51YG16371LEPtQxHTJ54Ak+r0LP0erC9Mk=";
+> +  };
+> +
+> +  preBuild = ''
+> +    mkdir -p $out/man $out/bin
+
+Though I just noticed there's two `mkdir -p`'s right before - but it didn't work when I tried it?
