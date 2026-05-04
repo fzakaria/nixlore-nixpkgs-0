@@ -1,59 +1,49 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ndn-cxx: fix build with gcc15
-Date: Mon, 04 May 2026 06:19:43 +0000
-Message-ID: <516340.c4368713502@nixpkgs.nixlore.dev>
-In-Reply-To: <516340@nixpkgs.nixlore.dev>
-References: <516340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixVersions.git: 2.35pre20260407 -> 2.35pre20260503
+Date: Mon, 04 May 2026 06:24:27 +0000
+Message-ID: <516346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516340#issuecomment-4368713502
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516346
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I think this is everything?
 
-Command: `nixpkgs-review pr 516340`
-Commit: [`9c5f19940dec2e7c80b0422b29c3a78a56cb99b2`](https://github.com/NixOS/nixpkgs/commit/9c5f19940dec2e7c80b0422b29c3a78a56cb99b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9c5f19940dec2e7c80b0422b29c3a78a56cb99b2..pull/516340/head))
-Merge: [`67186691c845b927bf2915aa42f63b8188772439`](https://github.com/NixOS/nixpkgs/commit/67186691c845b927bf2915aa42f63b8188772439)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+  - [x] pkgsCross.x86_64-freebsd
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25303373631
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ndn-cxx
-- ndn-tools
-- nfd
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ndn-cxx
-- ndn-tools
-- nfd
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- ndn-cxx
-- ndn-tools
-- nfd
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- ndn-cxx
-- ndn-tools
-- nfd
+GitHub: https://github.com/NixOS/nixpkgs/pull/516346
+base-commit: e3bb47489ca545f05add3683a8a5d028ac1fb91a
