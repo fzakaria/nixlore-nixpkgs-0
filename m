@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.openimageio: 3.1.12.0 -> 3.1.13.1
-Date: Mon, 04 May 2026 15:36:14 +0000
-Message-ID: <516550.patch.566427ddd8af@nixpkgs.nixlore.dev>
-In-Reply-To: <516550@nixpkgs.nixlore.dev>
-References: <516550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_graphql: 1.5.12 -> 1.6.0
+Date: Mon, 04 May 2026 15:40:18 +0000
+Message-ID: <516280.c4372388718@nixpkgs.nixlore.dev>
+In-Reply-To: <516280@nixpkgs.nixlore.dev>
+References: <516280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516550/commits/566427ddd8af162051403cdd10a78ef934e0b527
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516280#issuecomment-4372388718
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openimageio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openimageio/package.nix b/pkgs/by-name/op/openimageio/package.nix
-index cbfb202275cb..0b05357e6412 100644
---- a/pkgs/by-name/op/openimageio/package.nix
-+++ b/pkgs/by-name/op/openimageio/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openimageio";
--  version = "3.1.12.0";
-+  version = "3.1.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "OpenImageIO";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+5X2gR2WE6rO1OkhlTe0ptfCEKRxJVjw8v73lMTzURc=";
-+    hash = "sha256-GlQ4e0YGHqQxlwcyC8SVf4y0mKZiEyaT4jtxw0Pva4U=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516280`
+Commit: `3c5279afdbc48fb0d22e76bdd2881778f3b14a02`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.pg_graphql
+- postgresql15Packages.pg_graphql
+- postgresql16Packages.pg_graphql
+- postgresqlPackages.pg_graphql (postgresql17Packages.pg_graphql)
+- postgresql18Packages.pg_graphql
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.pg_graphql
+- postgresql15Packages.pg_graphql
+- postgresql16Packages.pg_graphql
+- postgresqlPackages.pg_graphql (postgresql17Packages.pg_graphql)
+- postgresql18Packages.pg_graphql
