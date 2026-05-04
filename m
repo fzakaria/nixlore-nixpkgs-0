@@ -1,77 +1,54 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/turn-rs: fix
-Date: Mon, 04 May 2026 11:12:34 +0000
-Message-ID: <516459.patch.72336f2367bd@nixpkgs.nixlore.dev>
-In-Reply-To: <516459@nixpkgs.nixlore.dev>
-References: <516459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mew: 1.0-unstable-2025-06-20 -> 1.0-unstable-2026-03-18; fix build
+Date: Mon, 04 May 2026 11:12:35 +0000
+Message-ID: <516460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516459/commits/72336f2367bd6a7c0b4ab1ca7968ba81b8358d6b
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516460
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/turn-rs.nix | 25 +++++++++++++++----------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+Diff: https://codeberg.org/sewn/mew/compare/af6440da8fe6683cf0b873e0a98c293bf02c3447...98dea211e634ccc2f75b4dae09fc2705666c6322
+ZHF: #516381 (Part of)
 
-diff --git a/nixos/tests/turn-rs.nix b/nixos/tests/turn-rs.nix
-index 4404a50f52d9..a7237c87cd7b 100644
---- a/nixos/tests/turn-rs.nix
-+++ b/nixos/tests/turn-rs.nix
-@@ -23,23 +23,23 @@
-           USER_1_CREDS="foobar"
-         '';
-         settings = {
--          turn = {
-+          server = {
-             realm = "localhost";
-             interfaces = [
-               {
-                 transport = "udp";
--                bind = "127.0.0.1:3478";
-+                listen = "127.0.0.1:3478";
-                 external = "127.0.0.1:3478";
-               }
-               {
-                 transport = "tcp";
--                bind = "127.0.0.1:3478";
-+                listen = "127.0.0.1:3478";
-                 external = "127.0.0.1:3478";
-               }
-             ];
-           };
- 
--          auth.static_credentials.user1 = "$USER_1_CREDS";
-+          auth."static-credentials".user1 = "$USER_1_CREDS";
-         };
-       };
-     };
-@@ -47,15 +47,20 @@
- 
-   testScript = # python
-     ''
--      import json
--
-       start_all()
-       server.wait_for_unit('turn-rs.service')
--      server.wait_for_open_port(3000, "127.0.0.1")
-+      server.wait_for_open_port(3478, "127.0.0.1")
- 
--      info = server.succeed('curl http://localhost:3000/info')
--      jsonInfo = json.loads(info)
--      assert len(jsonInfo['interfaces']) == 2, f'Interfaces doesn\'t contain two entries:\n{json.dumps(jsonInfo, indent=2)}'
-+      base = (
-+          "${pkgs.coturn}/bin/turnutils_uclient"
-+          " -L 127.0.0.1 -e 127.0.0.1 -u user1 -w foobar -X -y -t"
-+      )
-+      for extra in ["", "-s", "-t", "-t -s"]:
-+          out = server.succeed(f"{base} {extra} 127.0.0.1")
-+          assert "ERROR" not in out, f"turnutils_uclient errors:\n{out}"
-+          assert "Total lost packets 0 (0.000000%)" in out, (
-+              f"turnutils_uclient reported packet loss or did not finish:\n{out}"
-+          )
- 
-       config = server.succeed('cat /run/turn-rs/config.toml')
-       assert 'foobar' in config, f'Secrets are not properly injected:\n{config}'
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/327043956)](https://hydra.nixos.org/build/327043956)
+
+Closes: #515581
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516460
+base-commit: 78210370493566ed41cb0ef1c8ab150367214911
