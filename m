@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.39.1 -> 0.40.1
+Subject: Re: [PATCH 0/1] pyhon3Packages.duet: set license
 Date: Mon, 04 May 2026 13:41:54 +0000
-Message-ID: <516385.merged.1777902114@nixpkgs.nixlore.dev>
-In-Reply-To: <516385@nixpkgs.nixlore.dev>
-References: <516385@nixpkgs.nixlore.dev>
+Message-ID: <516434.merged.1777902114@nixpkgs.nixlore.dev>
+In-Reply-To: <516434@nixpkgs.nixlore.dev>
+References: <516434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516385
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516434
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9bf1105886453ac16668857edfe17ee965137cb.
+Merged into master as 8d1b42686c785dd937dd566fe363f0483a8fb263.
