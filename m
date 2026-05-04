@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "panicrune" <panicrune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/doc-support/options-doc: use resolveDefaultNix in declStr
-Date: Mon, 04 May 2026 10:56:17 +0000
-Message-ID: <486662.c4370462407@nixpkgs.nixlore.dev>
-In-Reply-To: <486662@nixpkgs.nixlore.dev>
-References: <486662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anki-sync-server: fix custom baseDirectory
+Date: Mon, 04 May 2026 14:08:51 +0000
+Message-ID: <487050.c4371722773@nixpkgs.nixlore.dev>
+In-Reply-To: <487050@nixpkgs.nixlore.dev>
+References: <487050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486662#issuecomment-4370462407
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487050#issuecomment-4371722773
+X-GitHub-Login: panicrune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I had deliberately posted it here instead of making a second PR later, as this only modifies and in my opinion enhances the contribution made within this PR (by adding documentation and a test case)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6851
+I also don't like the fact that a static group and user is allocated for no reason if the default dir is used and dynamic user is active.
+
+Please consider adding these changes to your PR, personally i think this will make it more rounded in general and easier to merge since it will not change the default behavior of the module this way.
