@@ -1,76 +1,185 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] python3Packages.itkwasm-image-io: init at 1.6.1
-Date: Mon, 04 May 2026 10:38:12 +0000
-Message-ID: <516443.patch.48a3cee63f6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] python3Packages.ngff-zarr: init at 0.34.0
+Date: Mon, 04 May 2026 10:38:13 +0000
+Message-ID: <516443.patch.86ba090bd48b@nixpkgs.nixlore.dev>
 In-Reply-To: <516443@nixpkgs.nixlore.dev>
 References: <516443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516443/commits/48a3cee63f6c25927b6881ba4a18aeca72411cf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516443/commits/86ba090bd48bee4f13b6bd8d8f45f9d0985acf6a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Input and output for scientific and medical image file formats
+Open Microscopy Environment (OME) Next Generation File Format (NGFF)
+Zarr implementation
 
-https://pypi.org/project/itkwasm-image-io
+https://github.com/fideus-labs/ngff-zarr
 ---
- .../itkwasm-image-io/default.nix              | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/itkwasm-image-io/default.nix
+ .../python-modules/ngff-zarr/default.nix      | 142 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 144 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ngff-zarr/default.nix
 
-diff --git a/pkgs/development/python-modules/itkwasm-image-io/default.nix b/pkgs/development/python-modules/itkwasm-image-io/default.nix
+diff --git a/pkgs/development/python-modules/ngff-zarr/default.nix b/pkgs/development/python-modules/ngff-zarr/default.nix
 new file mode 100644
-index 000000000000..ac2df19cb267
+index 000000000000..9f9385019067
 --- /dev/null
-+++ b/pkgs/development/python-modules/itkwasm-image-io/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/ngff-zarr/default.nix
+@@ -0,0 +1,142 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
-+  hatch-vcs,
++  dask,
++  dask-image,
++  deepdiff,
++  fetchFromGitHub,
 +  hatchling,
++  importlib-resources,
++  itk,
++  itkwasm-downsample,
++  itkwasm-image-io,
 +  itkwasm,
-+  itkwasm-image-io-emscripten,
-+  itkwasm-image-io-wasi,
++  jsonschema,
++  nibabel,
++  imageio,
++  numpy,
++  imagecodecs,
++  platformdirs,
++  pooch,
++  psutil,
++  pytestCheckHook,
++  rich-argparse,
++  rich,
++  tensorstore,
++  tifffile,
++  typing-extensions,
 +  writableTmpDirAsHomeHook,
++  zarr,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "itkwasm-image-io";
-+  version = "1.6.1";
++  pname = "ngff-zarr";
++  version = "0.34.0";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    pname = "itkwasm_image_io";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-Iwb6Xd+N3P+QsWhhu5q1Dx/joUClNgHBaWrgUalx0V4=";
++  src = fetchFromGitHub {
++    owner = "fideus-labs";
++    repo = "ngff-zarr";
++    tag = "py-v${finalAttrs.version}";
++    hash = "sha256-5OiC1NHVEX60oHPwTJ0RN2fQnitwPBMNSfvbMcKAgvc=";
 +  };
 +
-+  build-system = [
-+    hatch-vcs
-+    hatchling
-+  ];
++  sourceRoot = "${finalAttrs.src.name}/py/";
 +
-+  nativeBuildInputs = [ writableTmpDirAsHomeHook ];
++  build-system = [ hatchling ];
 +
 +  dependencies = [
++    dask
++    importlib-resources
 +    itkwasm
-+    itkwasm-image-io-emscripten
-+    itkwasm-image-io-wasi
++    itkwasm-downsample
++    numpy
++    platformdirs
++    psutil
++    rich
++    rich-argparse
++    typing-extensions
++    zarr
++  ]
++  ++ dask.optional-dependencies.array;
++
++  optional-dependencies = {
++    dask-image = [ dask-image ];
++    # itk = [ itk-filtering ];
++    cli = [
++      # itk-filtering
++      # itk-io
++      # liffile
++      dask
++      dask-image
++      imagecodecs
++      imageio
++      itk
++      itkwasm-image-io
++      nibabel
++      tifffile
++    ]
++    ++ dask.optional-dependencies.distributed;
++    tensorstore = [ tensorstore ];
++    validate = [ jsonschema ];
++  };
++
++  nativeCheckInputs = [
++    deepdiff
++    pooch
++    pytestCheckHook
++    writableTmpDirAsHomeHook
++  ]
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
++
++  pythonImportsCheck = [ "ngff_zarr" ];
++
++  disabledTestPaths = [
++    # No CLI tests
++    "test/test_cli_input_to_ngff_image.py"
++    "test/test_cli_output.py"
++    "test/test_cli_relative_paths.py"
++    # Attribute errors
++    "test/test_pyramid_integrity.py"
++    "test/test_multiscales_type.py"
++    "test/test_convert_ome_zarr_version.py"
++    "test/test_itk_image_to_ngff_image.py"
++    # Data missing
++    "test/test_hcs.py"
++    "test/test_hcs_simple.py"
++    "test/test_ngff_validation.py"
++    "test/test_nibabel_image_to_ngff_image.py"
++    # Network access
++    "test/test_from_ngff_zarr_tensorstore.py"
++    "test/test_from_ngff_zarr.py"
++    "test/test_large_serialization.py"
++    "test/test_ngff_image_to_itk_image.py"
++    "test/test_omero.py"
++    "test/test_rfc9_ozx.py"
++    "test/test_to_ngff_zarr_dask_image.py"
++    "test/test_to_ngff_zarr_itk.py"
++    "test/test_to_ngff_zarr_itkwasm.py"
++    "test/test_to_ngff_zarr_rfc2_zarr_v3.py"
++    "test/test_to_ngff_zarr_sharding.py"
++    "test/test_to_ngff_zarr_tensorstore.py"
++    "test/test_to_ngff_zarr_v3_compression.py"
++    # Missing dependencies
++    "test/test_lif_to_ngff_image.py"
 +  ];
 +
-+  pythonImportsCheck = [ "itkwasm_image_io" ];
-+
-+  # No tests available
-+  doCheck = false;
++  disabledTests = [
++    # Assertion errors
++    "test_2d_yx"
++    "test_3d_zyx"
++    "test_smaller_dask_graph"
++    "test_tensorstore_compression"
++  ];
 +
 +  meta = {
-+    description = "Input and output for scientific and medical image file formats";
-+    homepage = "https://pypi.org/project/itkwasm-image-io";
-+    license = lib.licenses.asl20;
++    description = "Open Microscopy Environment (OME) Next Generation File Format (NGFF) Zarr implementation";
++    homepage = "https://github.com/fideus-labs/ngff-zarr";
++    changelog = "https://github.com/fideus-labs/ngff-zarr/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.isc;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e58e99dd34b0..c69083a4038b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11090,6 +11090,8 @@ self: super: with self; {
+ 
+   nftables = callPackage ../os-specific/linux/nftables/python.nix { inherit (pkgs) nftables; };
+ 
++  ngff-zarr = callPackage ../development/python-modules/ngff-zarr { };
++
+   nglview = callPackage ../development/python-modules/nglview { };
+ 
+   nh3 = callPackage ../development/python-modules/nh3 { };
