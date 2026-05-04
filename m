@@ -1,30 +1,17 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aesfix: set licenses
-Date: Mon, 04 May 2026 09:02:57 +0000
-Message-ID: <516389.patch.1765eca5a321@nixpkgs.nixlore.dev>
-In-Reply-To: <516389@nixpkgs.nixlore.dev>
-References: <516389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: clarify minio situation in release notes
+Date: Mon, 04 May 2026 09:03:28 +0000
+Message-ID: <516173.r4218684974@nixpkgs.nixlore.dev>
+In-Reply-To: <516173@nixpkgs.nixlore.dev>
+References: <516173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516389/commits/1765eca5a3211027441bb70d76d066929600e7c9
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516173#pullrequestreview-4218684974
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-source: $src.aesfix/LICENSE
----
- pkgs/by-name/ae/aesfix/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/ae/aesfix/package.nix b/pkgs/by-name/ae/aesfix/package.nix
-index aede73905fe2..5c0a7dd3b315 100644
---- a/pkgs/by-name/ae/aesfix/package.nix
-+++ b/pkgs/by-name/ae/aesfix/package.nix
-@@ -24,5 +24,6 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "aesfix";
-     homepage = "https://citp.princeton.edu/our-work/memory/";
-     maintainers = with lib.maintainers; [ fedx-sudo ];
-+    license = lib.licenses.bsd3;
-   };
- })
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
