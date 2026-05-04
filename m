@@ -1,27 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gittype: init at 0.10.0
-Date: Mon, 04 May 2026 20:35:03 +0000
-Message-ID: <468893.rc3184351140@nixpkgs.nixlore.dev>
-In-Reply-To: <468893.rc3184097038@nixpkgs.nixlore.dev>
-References: <468893@nixpkgs.nixlore.dev> <468893.rc3184097038@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2026 20:48:35 +0000
+Message-ID: <468893.c4374374828@nixpkgs.nixlore.dev>
+In-Reply-To: <468893@nixpkgs.nixlore.dev>
+References: <468893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468893#discussion_r3184351140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468893#issuecomment-4374374828
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gittype/package.nix b/pkgs/by-name/gi/gittype/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  meta = {
-> +    description = "CLI code-typing game that turns your source code into typing challenges";
-> +    homepage = "https://github.com/unhappychoice/gittype";
-> +    changelog = "https://github.com/unhappychoice/gittype/releases/tag/${finalAttrs.src.tag}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ chillcicada ];
-> +    mainProgram = "gittype";
-> +    broken = stdenvNoCC.hostPlatform.isAarch64;
+## `nixpkgs-review` result
 
-Uh, the tests are indeed broken on my Raspberry Pi. On my MacBook, everything works fine though.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468893 --package gittype`
+Commit: `7537cb81ea0f0e3a6c29e57604574810141bfb6f`
+
+---
+### `loongarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gittype
