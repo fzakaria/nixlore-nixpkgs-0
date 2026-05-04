@@ -1,17 +1,15 @@
-From: "AkosSeres" <AkosSeres@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: build from source and 0.14.2 -> 0.14.3
-Date: Mon, 04 May 2026 18:31:19 +0000
-Message-ID: <515962.c4373478025@nixpkgs.nixlore.dev>
-In-Reply-To: <515962@nixpkgs.nixlore.dev>
-References: <515962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 595.44.05 -> 595.44.06
+Date: Mon, 04 May 2026 18:31:25 +0000
+Message-ID: <515823.merged.1777919485@nixpkgs.nixlore.dev>
+In-Reply-To: <515823@nixpkgs.nixlore.dev>
+References: <515823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515962#issuecomment-4373478025
-X-GitHub-Login: AkosSeres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515823
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol thanks for the review, fixed most findings.
-
-I amended the changes, as far as I can tell, that's the preferred way
+Merged into master as 17ef77a91f356d69047fa8252e569318edec3a87.
