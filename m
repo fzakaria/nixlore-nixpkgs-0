@@ -1,26 +1,33 @@
-From: "emilioziniades" <emilioziniades@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teams-for-linux: Appears as electron after launch
-Date: Mon, 04 May 2026 08:45:08 +0000
-Message-ID: <512444.c4369474795@nixpkgs.nixlore.dev>
-In-Reply-To: <512444@nixpkgs.nixlore.dev>
-References: <512444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracut: 059 -> 111
+Date: Mon, 04 May 2026 10:43:12 +0000
+Message-ID: <512485.c4370381629@nixpkgs.nixlore.dev>
+In-Reply-To: <512485@nixpkgs.nixlore.dev>
+References: <512485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512444#issuecomment-4369474795
-X-GitHub-Login: emilioziniades
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512485#issuecomment-4370381629
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I ended up doing something similar with a local patch:
+## `nixpkgs-review` result
 
-```nix
-(pkgs.teams-for-linux.overrideAttrs (old: {
-  nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.yq-go ];
-  postPatch = (old.postPatch or "") + ''
-    yq -iP '.desktopName = "teams-for-linux.desktop"' package.json
-  '';
-}))
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-In terms of a more permanent fix, I opened (and then closed lol) an upstream PR into teams-for-linux. I closed it because I came across this PR electron/electron#51424 which seems to revert to the old behaviour of deriving `desktopName` from `name` in `package.json`.
+Command: `nixpkgs-review pr 512485`
+Commit: `fe46f311a562e131bbb3682b834f401a8fe0d1c6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- blivet-gui
+- blivet-gui.dist
+- dracut
+- python313Packages.blivet
+- python313Packages.blivet.dist
+- python314Packages.blivet
+- python314Packages.blivet.dist
