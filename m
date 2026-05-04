@@ -1,27 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scantpaper: init at 3.0.6
-Date: Mon, 04 May 2026 11:04:32 +0000
-Message-ID: <504660.rc3181057380@nixpkgs.nixlore.dev>
-In-Reply-To: <504660.rc3179826653@nixpkgs.nixlore.dev>
-References: <504660@nixpkgs.nixlore.dev> <504660.rc3179826653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] grpc: 1.78.1 -> 1.80.0
+Date: Mon, 04 May 2026 11:52:48 +0000
+Message-ID: <505044.c4370795109@nixpkgs.nixlore.dev>
+In-Reply-To: <505044@nixpkgs.nixlore.dev>
+References: <505044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504660#discussion_r3181057380
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505044#issuecomment-4370795109
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scantpaper/package.nix b/pkgs/by-name/sc/scantpaper/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +      pytest-timeout
-> +    ])
-> +    ++ [
-> +      xvfb
-> +      imagemagickBig # "big" version needed for text rendering in tests
-> +      poppler-utils
-> +      ghostscript
-> +      tesseract
-
-Specifically tesseract
+Did anyone already test the `pkgsi686Linux.grpc` 32bit version of this version? (it seems not to build for me but im not sure yet if im holding it wrong)
