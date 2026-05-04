@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osdlyrics: 0.5.15 -> 0.5.16
-Date: Mon, 04 May 2026 14:49:59 +0000
-Message-ID: <516534.patch.2d5b1b6b4d04@nixpkgs.nixlore.dev>
-In-Reply-To: <516534@nixpkgs.nixlore.dev>
-References: <516534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm-ostree: 2024.8 -> 2026.1
+Date: Mon, 04 May 2026 14:50:09 +0000
+Message-ID: <516518.r4221063375@nixpkgs.nixlore.dev>
+In-Reply-To: <516518@nixpkgs.nixlore.dev>
+References: <516518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516534/commits/2d5b1b6b4d0403df2b9e86cdd01a51febe72fff9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516518#pullrequestreview-4221063375
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osdlyrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/os/osdlyrics/package.nix b/pkgs/by-name/os/osdlyrics/package.nix
-index 9892e8b8639c..053898c30cf1 100644
---- a/pkgs/by-name/os/osdlyrics/package.nix
-+++ b/pkgs/by-name/os/osdlyrics/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "osdlyrics";
--  version = "0.5.15";
-+  version = "0.5.16";
- 
-   src = fetchFromGitHub {
-     owner = "osdlyrics";
-     repo = "osdlyrics";
-     rev = finalAttrs.version;
--    hash = "sha256-4jEF1LdMwaLNF6zvzAuGW8Iu4dzhrFLutX69LwSjTAI=";
-+    hash = "sha256-GvvFtpiuWuHh1dxd7Hd9F9M0WyVOtN0LxZJzGGB0mVA=";
-   };
- 
-   nativeBuildInputs = [
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
