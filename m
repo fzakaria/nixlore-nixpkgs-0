@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-tts: 2.0.0 -> 2.1.0
+Subject: Re: [PATCH 00/61] Merge staging-nixos into master (nix security update)
 Date: Mon, 04 May 2026 21:07:07 +0000
-Message-ID: <516570.merged.1777928827@nixpkgs.nixlore.dev>
-In-Reply-To: <516570@nixpkgs.nixlore.dev>
-References: <516570@nixpkgs.nixlore.dev>
+Message-ID: <516623.merged.1777928827@nixpkgs.nixlore.dev>
+In-Reply-To: <516623@nixpkgs.nixlore.dev>
+References: <516623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516570
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516623
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 084648b251e8bf386402acea803f4ad4931a0493.
+Merged into master as aa5599e6fad313cb016ede290992aa62372c1af1.
