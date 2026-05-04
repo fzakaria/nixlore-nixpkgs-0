@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.04.22.01 -> 26.05.03.05
-Date: Mon, 04 May 2026 04:03:32 +0000
-Message-ID: <516322.c4368144051@nixpkgs.nixlore.dev>
-In-Reply-To: <516322@nixpkgs.nixlore.dev>
-References: <516322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tinyauth: add enableUnixSocket option
+Date: Mon, 04 May 2026 04:05:24 +0000
+Message-ID: <516128.rc3179336991@nixpkgs.nixlore.dev>
+In-Reply-To: <516128.rc3178777784@nixpkgs.nixlore.dev>
+References: <516128@nixpkgs.nixlore.dev> <516128.rc3178777784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516322#issuecomment-4368144051
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516128#discussion_r3179336991
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@UlyssesZh wants to merge this PR.
+> diff --git a/nixos/modules/services/security/tinyauth.nix b/nixos/modules/services/security/tinyauth.nix
+> @@ -70,6 +71,15 @@ in
+> [...]
+> +            type = types.str;
+> +            description = ''
+> +              The path to the Unix socket.
+> +            '';
+> +            default = if cfg.enableUnixSocket then "/run/tinyauth/tinyauth.sock" else "";
+> +            defaultText = literalExpression ''if cfg.enableUnixSocket then "/run/tinyauth/tinyauth.sock" else ""'';
+> +          };
+> +
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Thanks, fixed.
