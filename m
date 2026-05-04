@@ -1,42 +1,34 @@
 From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python3Packages.cadwyn: 6.0.1 -> 6.2.0
-Date: Mon, 04 May 2026 09:24:10 +0000
-Message-ID: <516396.patch.8dfab6210ae0@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages.charset-normalizer: relax mypy dependency
+Date: Mon, 04 May 2026 09:24:11 +0000
+Message-ID: <516396.patch.1d0e07d56b13@nixpkgs.nixlore.dev>
 In-Reply-To: <516396@nixpkgs.nixlore.dev>
 References: <516396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516396/commits/8dfab6210ae01b5fe34b57978f28b1dddec71e0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516396/commits/1d0e07d56b130928b9b2ff1a3d87fd0d10b00b08
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zmievsa/cadwyn/compare/6.0.1...6.2.0
-
-Changelog: https://github.com/zmievsa/cadwyn/releases/tag/6.2.0
 ---
- pkgs/development/python-modules/cadwyn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/charset-normalizer/default.nix            | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cadwyn/default.nix b/pkgs/development/python-modules/cadwyn/default.nix
-index fcf64ad1879d..48146c35e02f 100644
---- a/pkgs/development/python-modules/cadwyn/default.nix
-+++ b/pkgs/development/python-modules/cadwyn/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cadwyn";
--  version = "6.0.1";
-+  version = "6.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zmievsa";
-     repo = "cadwyn";
-     tag = finalAttrs.version;
--    hash = "sha256-wvwR4JCPvWoWSdkK61oDmQWNq2UnDZMRlWxo1GLznjk=";
-+    hash = "sha256-vkW3ZSIRuIDVQCHMsZrBEs+VBW55kn0dE2nMXqL5XmU=";
+diff --git a/pkgs/development/python-modules/charset-normalizer/default.nix b/pkgs/development/python-modules/charset-normalizer/default.nix
+index 74d55c5045e5..5137ceb0e83f 100644
+--- a/pkgs/development/python-modules/charset-normalizer/default.nix
++++ b/pkgs/development/python-modules/charset-normalizer/default.nix
+@@ -22,6 +22,11 @@ buildPythonPackage rec {
+     hash = "sha256-dOdJ4f98smCYdskp3BwtQG6aOyK+2a73+x580FKRWDk=";
    };
  
-   disabled = pythonAtLeast "3.14";
++  postPatch = ''
++    substituteInPlace _mypyc_hook/backend.py \
++      --replace-fail "mypy>=1.4.1,<=1.20" "mypy"
++  '';
++
+   build-system = [
+     setuptools
+   ]
