@@ -1,13 +1,13 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] midicsv: fix build with gcc15
-Date: Tue, 05 May 2026 07:45:28 +0000
-Message-ID: <516767.c4377405223@nixpkgs.nixlore.dev>
-In-Reply-To: <516767@nixpkgs.nixlore.dev>
-References: <516767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.123 -> 2.1.128
+Date: Tue, 05 May 2026 07:47:21 +0000
+Message-ID: <516768.c4377415414@nixpkgs.nixlore.dev>
+In-Reply-To: <516768@nixpkgs.nixlore.dev>
+References: <516768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516767#issuecomment-4377405223
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516768#issuecomment-4377415414
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,53 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 516767`
-Commit: [`ede34871808a6fcf816207224f91a9c2b3b1ee7f`](https://github.com/NixOS/nixpkgs/commit/ede34871808a6fcf816207224f91a9c2b3b1ee7f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ede34871808a6fcf816207224f91a9c2b3b1ee7f..pull/516767/head))
-Merge: [`a7fdf74b5268c5ad4669a5f4a7389d2615a0c174`](https://github.com/NixOS/nixpkgs/commit/a7fdf74b5268c5ad4669a5f4a7389d2615a0c174)
+Command: `nixpkgs-review pr 516768`
+Commit: [`89928036a3e48fec49e38302c7ce0c6c0f0ab0ae`](https://github.com/NixOS/nixpkgs/commit/89928036a3e48fec49e38302c7ce0c6c0f0ab0ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/89928036a3e48fec49e38302c7ce0c6c0f0ab0ae..pull/516768/head))
+Merge: [`84ea201e2e5ba9a440c8f66401f76fdbe4a13260`](https://github.com/NixOS/nixpkgs/commit/84ea201e2e5ba9a440c8f66401f76fdbe4a13260)
 
-Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25363630201
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/25363884747
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- midicsv
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- midicsv
+- vscode-extensions.anthropic.claude-code
+
+  :white_check_mark: 2 packages built:
+
+- claude-agent-acp
+- claude-code
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- midicsv
+- vscode-extensions.anthropic.claude-code
+
+  :white_check_mark: 2 packages built:
+
+- claude-agent-acp
+- claude-code
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- midicsv
+- vscode-extensions.anthropic.claude-code
+
+  :white_check_mark: 2 packages built:
+
+- claude-agent-acp
+- claude-code
