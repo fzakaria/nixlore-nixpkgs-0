@@ -1,65 +1,55 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "singhc7" <singhc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiounifi: 89 -> 90
-Date: Tue, 05 May 2026 04:50:36 +0000
-Message-ID: <516736.patch.1fa85eef71ec@nixpkgs.nixlore.dev>
-In-Reply-To: <516736@nixpkgs.nixlore.dev>
-References: <516736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vale: 3.13.0 -> 3.14.1
+Date: Tue, 05 May 2026 04:55:33 +0000
+Message-ID: <516733.c4376634240@nixpkgs.nixlore.dev>
+In-Reply-To: <516733@nixpkgs.nixlore.dev>
+References: <516733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516736/commits/1fa85eef71ecbcbfebc13981af89700602639909
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516733#issuecomment-4376634240
+X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kane610/aiounifi/compare/v89...v90
+## `nixpkgs-review` result
 
-Changelog: https://github.com/Kane610/aiounifi/releases/tag/v90
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516733`
+Commit: [`523d3df751bd37f090af43d5e8ec193588a76e58`](https://github.com/NixOS/nixpkgs/commit/523d3df751bd37f090af43d5e8ec193588a76e58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/523d3df751bd37f090af43d5e8ec193588a76e58..pull/516733/head))
+Merge: [`9cf9de924be88a38a9a56dd957f2d592c7864c6f`](https://github.com/NixOS/nixpkgs/commit/9cf9de924be88a38a9a56dd957f2d592c7864c6f)
+
+Logs: https://github.com/singhc7/nixpkgs-review-gha/actions/runs/25358219562
+
 ---
- pkgs/development/python-modules/aiounifi/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
-index 7f45f74dbd60..a174d203266a 100644
---- a/pkgs/development/python-modules/aiounifi/default.nix
-+++ b/pkgs/development/python-modules/aiounifi/default.nix
-@@ -5,6 +5,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   orjson,
-+  pyotp,
-   pytest-aiohttp,
-   pytest-asyncio,
-   pytest-cov-stub,
-@@ -17,7 +18,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiounifi";
--  version = "89";
-+  version = "90";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -26,12 +27,12 @@ buildPythonPackage (finalAttrs: {
-     owner = "Kane610";
-     repo = "aiounifi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SkvT2rwKbdQkuKunWzp439k4sTTBSLjEtYbR1cHhLKc=";
-+    hash = "sha256-xM2x4SwVav2gsuG0G1hJjg4AcdsuCYf3O1fma++EYow=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools==82.0.0" "setuptools" \
-+      --replace-fail "setuptools==82.0.1" "setuptools" \
-       --replace-fail "wheel==0.46.3" "wheel"
-   '';
- 
-@@ -40,6 +41,7 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     aiohttp
-     orjson
-+    pyotp
-     segno
-   ];
- 
+  :white_check_mark: 2 packages built:
+
+- vale
+- vale-ls
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vale
+- vale-ls
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- vale
+- vale-ls
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- vale
+- vale-ls
