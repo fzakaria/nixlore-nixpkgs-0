@@ -1,15 +1,28 @@
-From: "SolidEva" <SolidEva@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: add option to prune all volumes when auto pruning
-Date: Mon, 04 May 2026 16:02:33 +0000
-Message-ID: <508604.c4372534291@nixpkgs.nixlore.dev>
-In-Reply-To: <508604@nixpkgs.nixlore.dev>
-References: <508604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 2.9.0 -> 2.10.3
+Date: Tue, 05 May 2026 00:09:51 +0000
+Message-ID: <508784.c4375524027@nixpkgs.nixlore.dev>
+In-Reply-To: <508784@nixpkgs.nixlore.dev>
+References: <508784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508604#issuecomment-4372534291
-X-GitHub-Login: SolidEva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508784#issuecomment-4375524027
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 i added a test case for the volume clean up, and a base test case for the autoPrune feature. let me know what you think!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508784`
+Commit: `98bc594e01ccbca10466c2d75a3d38853e50ba3d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- netdata
+- netdataCloud
