@@ -1,21 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handy: init at 0.8.3
-Date: Tue, 05 May 2026 07:57:07 +0000
-Message-ID: <507754.r4226211774@nixpkgs.nixlore.dev>
-In-Reply-To: <507754@nixpkgs.nixlore.dev>
-References: <507754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/etc: clear stale opaque markers from mutable overlay upperdir
+Date: Tue, 05 May 2026 20:42:33 +0000
+Message-ID: <507963.r4231481470@nixpkgs.nixlore.dev>
+In-Reply-To: <507963@nixpkgs.nixlore.dev>
+References: <507963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507754#pullrequestreview-4226211774
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507963#pullrequestreview-4231481470
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-I wouldn't have bothered you with that if the PR was in perfect state, but currently it fails with:
+Nice & readable, thank you! LGTM, but I think we should wait until after 26.05 branch off with this?
 
-```
-substituteInPlace called without any files to operate on (files must come before options!)
-```
+Reviewed-by: phaer <phaer@users.noreply.github.com>
