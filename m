@@ -1,29 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcp: 0.23.2 -> 0.23.4
-Date: Tue, 05 May 2026 15:47:32 +0000
-Message-ID: <516910.c4380850679@nixpkgs.nixlore.dev>
-In-Reply-To: <516910@nixpkgs.nixlore.dev>
-References: <516910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgbadger: 12.4 -> 13.2
+Date: Tue, 05 May 2026 15:47:42 +0000
+Message-ID: <516916.c4380851666@nixpkgs.nixlore.dev>
+In-Reply-To: <516916@nixpkgs.nixlore.dev>
+References: <516916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516910#issuecomment-4380850679
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516916#issuecomment-4380851666
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schonfinkel wants to merge this PR.
+The changelog for 13.0 reports the following breaking change:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: schonfinkel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: schonfinkel is a maintainer of all touched packages on the master branch.
+  - Change the way LOG level events reported in the Events reports are
+    stored. Some of them was still reported and counted as errors instead
+    as LOG level entries. The fix is to stored and report them as EVENTLOG
+    to differentiate them from queries. This change introduce a backward
+    compatibility break when pgbadger is used in incremental mode. You will
+    just have the double behavior during the week of the upgrade.
+    Thanks to Matti Linnanvuori for the report.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I don't think this requires an update to the release notes.
