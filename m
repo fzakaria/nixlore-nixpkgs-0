@@ -1,26 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] autokey: fix package metadata and enable tests
-Date: Tue, 05 May 2026 21:55:44 +0000
-Message-ID: <514936.rc3191814399@nixpkgs.nixlore.dev>
-In-Reply-To: <514936.patch.332d9470c800@nixpkgs.nixlore.dev>
-References: <514936@nixpkgs.nixlore.dev> <514936.patch.332d9470c800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vespa-cli: init at 8.679.50
+Date: Tue, 05 May 2026 23:02:07 +0000
+Message-ID: <514932.rc3192053247@nixpkgs.nixlore.dev>
+In-Reply-To: <514932.patch.af3f97a3d616@nixpkgs.nixlore.dev>
+References: <514932@nixpkgs.nixlore.dev> <514932.patch.af3f97a3d616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514936#discussion_r3191814399
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514932#discussion_r3192053247
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autokey/package.nix b/pkgs/by-name/au/autokey/package.nix
-> @@ -44,6 +48,22 @@ python3Packages.buildPythonApplication (finalAttrs: {
->      setuptools
->    ];
->  
-> +  nativeCheckInputs = with python3Packages; [
-> +    pyqt5
-> +    pyhamcrest
-> +    pytestCheckHook
-> +    pytest-cov
+> diff --git a/pkgs/by-name/ve/vespa-cli/package.nix b/pkgs/by-name/ve/vespa-cli/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +
+> +  vendorHash = "sha256-qC/8pIhsVbt9uUyLDiAW18tCUWDw3Agvmcx/CIUsCKQ=";
+> +
+> +  env.CGO_ENABLED = 0;
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
 
-does pytest-cov-stub work?
+```suggestion
+```
+Redundant (https://tip.golang.org/doc/go1.22#linker)
