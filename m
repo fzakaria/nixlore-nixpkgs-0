@@ -1,51 +1,29 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loadwatch: 1.1-4-g868bd29 -> 1.1-unstable-2026-05-04
-Date: Tue, 05 May 2026 15:41:31 +0000
-Message-ID: <516512.c4380807000@nixpkgs.nixlore.dev>
-In-Reply-To: <516512@nixpkgs.nixlore.dev>
-References: <516512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Add extra substitution for `bashcompletiondir` in M4 script
+Date: Tue, 05 May 2026 15:55:10 +0000
+Message-ID: <516228.c4380902147@nixpkgs.nixlore.dev>
+In-Reply-To: <516228@nixpkgs.nixlore.dev>
+References: <516228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516512#issuecomment-4380807000
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516228#issuecomment-4380902147
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#516512](https://github.com/NixOS/nixpkgs/pull/516512)
+I just want to explain that I found the issue.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+In my `nixfigs-common` Nix daemon configuration, I tested with Determinate Nix, and Vanilla Nix. The issue persisted.
 
-Command: `nixpkgs-review pr 516512`
-Commit: [`c08c337fa7de4a271eaa77427c2e9d5981b0a04a`](https://github.com/NixOS/nixpkgs/commit/c08c337fa7de4a271eaa77427c2e9d5981b0a04a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c08c337fa7de4a271eaa77427c2e9d5981b0a04a..pull/516512/head))
-Merge: [`9ad95a1cdfff570573f71c192a2abdcb67751fe3`](https://github.com/NixOS/nixpkgs/commit/9ad95a1cdfff570573f71c192a2abdcb67751fe3)
+However, the `sandbox` attribute was set by the OR boolean result of my two helper functions, that determine if the system is running on a foreign disto, or is NixOS. For some reason, this was returning `false`. I've had this bug for the last two years (at an estimate), and it seems the sandbox has been disabled for that time. I didn't realise until I checked `/etc/nix/nix.conf`.
 
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/25385702150
+I also note the build worked when it used `nixbuild.net`, which presumably has the sandbox enabled. Upon running on my work laptop, it failed, as it doesn't use remote builders.
 
----
-### `x86_64-linux`
+I'm in the process of refactoring my NixOS config, so this has been a useful learning experience!
 
-  :white_check_mark: 1 package built:
+I set `sandbox = true;`, and rebuilt. Now ZFS builds perfectly, so it was my config all along.
 
-- loadwatch
+I want to apologise for the noise, and will close the linked issue too with a link to this comment.
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- loadwatch
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- loadwatch
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- loadwatch
+Thank you for your help and insight on helping me debug this failure.
