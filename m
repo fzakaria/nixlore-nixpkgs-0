@@ -1,21 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove hamburger1984
-Date: Tue, 05 May 2026 13:42:12 +0000
-Message-ID: <516850.c4379824023@nixpkgs.nixlore.dev>
-In-Reply-To: <516850@nixpkgs.nixlore.dev>
-References: <516850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nomachine-client: 9.2.18_3 -> 9.4.14_1
+Date: Tue, 05 May 2026 13:42:23 +0000
+Message-ID: <516865.merged.1777988543@nixpkgs.nixlore.dev>
+In-Reply-To: <516865@nixpkgs.nixlore.dev>
+References: <516865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516850#issuecomment-4379824023
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516865
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Pinging @hamburger1984 as they don't seem to be in the NixOS org anymore.
-> 
-> Hey!
-> 
-> I'm not sure, I ever was part of the org. And I am no longer using hwatch. So it might be good to remove me from the maintainer status of that package.
-
-Am I interpreting this correctly that you still want to be in the `maintainer-list` but not maintaining the package, or can I drop you completely for now (you can always add yourself back when needed)?
+Merged into release-25.11 as 9483ad9000f211fc69b6cd2723e5de3d397a2e9c.
