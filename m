@@ -1,18 +1,18 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wf-config
-Date: Tue, 05 May 2026 09:46:36 +0000
-Message-ID: <516641.c4378153115@nixpkgs.nixlore.dev>
-In-Reply-To: <516641@nixpkgs.nixlore.dev>
-References: <516641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jsoncpp: fix build with secure memory
+Date: Tue, 05 May 2026 09:46:44 +0000
+Message-ID: <516800.r4226919956@nixpkgs.nixlore.dev>
+In-Reply-To: <516800@nixpkgs.nixlore.dev>
+References: <516800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516641#issuecomment-4378153115
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516800#pullrequestreview-4226919956
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the code block cancels the ping, so pinging 
-@teatwig 
-@wucke13 
-@wineee
+The PR's base branch is set to `master`, and this PR causes 856 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
