@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.ecoflow_cloud: set license
-Date: Tue, 05 May 2026 15:57:49 +0000
-Message-ID: <516893.r4229669196@nixpkgs.nixlore.dev>
-In-Reply-To: <516893@nixpkgs.nixlore.dev>
-References: <516893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade-unstable: 3.2.12-unstable-2026-02-21 -> 3.2.12-unstable-2026-04-27
+Date: Tue, 05 May 2026 15:57:52 +0000
+Message-ID: <516838.c4380920164@nixpkgs.nixlore.dev>
+In-Reply-To: <516838@nixpkgs.nixlore.dev>
+References: <516838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516893#pullrequestreview-4229669196
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516838#issuecomment-4380920164
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
