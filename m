@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lixPackageSets: add nixos-anywhere
-Date: Tue, 05 May 2026 21:42:18 +0000
-Message-ID: <516218.merged.1778017338@nixpkgs.nixlore.dev>
-In-Reply-To: <516218@nixpkgs.nixlore.dev>
-References: <516218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutter: fix build with shiboken 6.11
+Date: Tue, 05 May 2026 21:42:38 +0000
+Message-ID: <516154.r4231802449@nixpkgs.nixlore.dev>
+In-Reply-To: <516154@nixpkgs.nixlore.dev>
+References: <516154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516218
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516154#pullrequestreview-4231802449
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c628e5e32fc8ac61251c8ac8ee4480764a714daa.
+Approved.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
