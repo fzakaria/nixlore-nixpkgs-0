@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apex: init at 25.09
-Date: Tue, 05 May 2026 00:00:03 +0000
-Message-ID: <516546.c4375469562@nixpkgs.nixlore.dev>
-In-Reply-To: <516546@nixpkgs.nixlore.dev>
-References: <516546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sss_code: fix build
+Date: Tue, 05 May 2026 00:06:29 +0000
+Message-ID: <516538.c4375503733@nixpkgs.nixlore.dev>
+In-Reply-To: <516538@nixpkgs.nixlore.dev>
+References: <516538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516546#issuecomment-4375469562
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516538#issuecomment-4375503733
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 516546 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python314Packages.apex.gpuCheck --package python3Packages.apex.gpuCheck`
-Commit: `ae21b3713de84d897b42a22068de0281fd89d540`
+Command: `nixpkgs-review pr 516538`
+Commit: `f501d1d46247f2b14a93c55a0bd8acc51d952699`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python314Packages.apex.gpuCheck
-- python314Packages.apex.gpuCheck.dist (python314Packages.apex.gpuCheck.dist.dist)
-- python3Packages.apex.gpuCheck
-- python3Packages.apex.gpuCheck.dist (python3Packages.apex.gpuCheck.dist.dist)
+- sss_code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sss_code
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sss_code
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sss_code
