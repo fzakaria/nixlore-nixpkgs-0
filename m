@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: playwright-driver.browsers: runtime error when running playwright tests against webkit
-Date: Mon, 27 Apr 2026 19:46:39 +0000
-Message-ID: <429629.closed.1777319199@nixpkgs.nixlore.dev>
-In-Reply-To: <429629@nixpkgs.nixlore.dev>
-References: <429629@nixpkgs.nixlore.dev>
+Subject: Re: julia-bin: remove upstream tests in installCheck
+Date: Tue, 05 May 2026 11:42:54 +0000
+Message-ID: <429669.c4378871962@nixpkgs.nixlore.dev>
+In-Reply-To: <429669@nixpkgs.nixlore.dev>
+References: <429669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429629
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/429669#issuecomment-4378871962
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@jesseylin can we consider this as resolved?
