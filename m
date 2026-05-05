@@ -1,22 +1,29 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeHaskell: allow providing function for libraries
-Date: Tue, 05 May 2026 17:50:05 +0000
-Message-ID: <516955.rc3190474102@nixpkgs.nixlore.dev>
-In-Reply-To: <516955.patch.7a72b3ecb54c@nixpkgs.nixlore.dev>
-References: <516955@nixpkgs.nixlore.dev> <516955.patch.7a72b3ecb54c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 29.10.0 -> 29.12.0
+Date: Tue, 05 May 2026 17:50:43 +0000
+Message-ID: <516831.c4381693858@nixpkgs.nixlore.dev>
+In-Reply-To: <516831@nixpkgs.nixlore.dev>
+References: <516831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516955#discussion_r3190474102
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516831#issuecomment-4381693858
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-> @@ -17,6 +17,7 @@ let
->      last
->      optionalString
->      strings
-> +    toFunction
+@olillin wants to merge this PR.
 
-Let-bind this function here because it will be useful in the future when we make similar changes for more writers such as ruby, lua and perl.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: olillin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: olillin is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
