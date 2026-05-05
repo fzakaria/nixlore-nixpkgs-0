@@ -1,48 +1,27 @@
-From: "daddykotex" <daddykotex@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [25.11] direnv: build failure on darwin due to test-fish failure
-Date: Tue, 05 May 2026 17:50:19 +0000
-Message-ID: <507531.c4381691392@nixpkgs.nixlore.dev>
-In-Reply-To: <507531@nixpkgs.nixlore.dev>
-References: <507531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-index: 0.1.9-unstable-2026-04-20 -> 0.1.10
+Date: Tue, 05 May 2026 20:24:06 +0000
+Message-ID: <507059.rc3191346249@nixpkgs.nixlore.dev>
+In-Reply-To: <507059.rc3178684455@nixpkgs.nixlore.dev>
+References: <507059@nixpkgs.nixlore.dev> <507059.rc3178684455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507531#issuecomment-4381691392
-X-GitHub-Login: daddykotex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507059#discussion_r3191346249
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EDIT: After re-reading I think my post is unclear, I just wanted to highlight that I think the failure in the fish test for `direnv` is genuine and that something is broken with the `fish` package in the recent nixpkgs.
+> diff --git a/pkgs/by-name/ni/nix-index-unwrapped/package.nix b/pkgs/by-name/ni/nix-index-unwrapped/package.nix
+> @@ -6,22 +6,26 @@
+> [...]
+>  
+> -  cargoHash = "sha256-2Ar7mj9r5eKdbXDC4+jSWG7HvGFTeowEPt2SBM6a6e4=";
+> +  cargoHash = "sha256-9xzC5PE2nyEtbhWGagCX2yZ0/tfo2v3fatnNU+GdVH8=";
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    versionCheckHook
 
-I'm not entirely sure if this is related or not. But for me too, `direnv` check fail phase, but if I disable it, my configuration will build, but then I can't run `fish`. I assume this is why `direnv` fails.
-
-I use `home-manager` on a Mac. For everything to work again, I had to pin my nixpkgs to an older sha (suggested by @puppe , thanks for that!). Here is the diff of my `flake.lock`:
-
-```diff
-diff --git a/flake.lock b/flake.lock
-index 5edcc90..5ebf5a1 100644
---- a/flake.lock
-+++ b/flake.lock
-@@ -911,17 +911,17 @@
-     },
-     "nixpkgs_3": {
-       "locked": {
--        "lastModified": 1776946615,
--        "narHash": "sha256-Q4SmvLr7PxHm9BLCcsKf4iH3IzIZgqFxV/bk5j4H6AM=",
-+        "lastModified": 1775286898,
-+        "narHash": "sha256-w9ij48PxqWzLa6wfo9eWGAvIl0gEPCsW/FEwzKZ0hfI=",
-         "owner": "NixOS",
-         "repo": "nixpkgs",
--        "rev": "6ea81a59ced133851d02042d2ba8c2911fd54546",
-+        "rev": "9b8e6819224551756919099c1fce6e347f5a3803",
-         "type": "github"
-       },
-       "original": {
-         "owner": "NixOS",
--        "ref": "release-25.11",
-         "repo": "nixpkgs",
-+        "rev": "9b8e6819224551756919099c1fce6e347f5a3803",
-         "type": "github"
-       }
-     },
-```
+Fixed, thank you!  I've also corrected it in `nix-index`, where the hook wasn't actually being run at all.
