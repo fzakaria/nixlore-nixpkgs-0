@@ -1,81 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.osprofiler: 4.3.0 -> 4.4.0
-Date: Tue, 05 May 2026 20:27:23 +0000
-Message-ID: <517019.patch.3830532deb9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.python-mistralclient: fix unit test failure caused by osprofiler 4.4.0
+Date: Tue, 05 May 2026 20:27:24 +0000
+Message-ID: <517019.patch.1d0c2f13783d@nixpkgs.nixlore.dev>
 In-Reply-To: <517019@nixpkgs.nixlore.dev>
 References: <517019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517019/commits/3830532deb9de5fd1d6a4893613f60ca6718ba49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517019/commits/1d0c2f13783db0d0ace3bd2cf7ccb726fd297d5e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/osprofiler/default.nix     | 27 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ .../python-modules/python-mistralclient/default.nix   | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/osprofiler/default.nix b/pkgs/development/python-modules/osprofiler/default.nix
-index f4eb83ef4c3c..8e480eabcc73 100644
---- a/pkgs/development/python-modules/osprofiler/default.nix
-+++ b/pkgs/development/python-modules/osprofiler/default.nix
-@@ -1,26 +1,34 @@
- {
-   lib,
+diff --git a/pkgs/development/python-modules/python-mistralclient/default.nix b/pkgs/development/python-modules/python-mistralclient/default.nix
+index 51ea1a97ce52..4ec57797a9bf 100644
+--- a/pkgs/development/python-modules/python-mistralclient/default.nix
++++ b/pkgs/development/python-modules/python-mistralclient/default.nix
+@@ -3,6 +3,7 @@
    buildPythonPackage,
-+  ddt,
-+  docutils,
-+  elasticsearch,
-   fetchPypi,
-   netaddr,
-+  opentelemetry-exporter-otlp,
-+  opentelemetry-sdk,
-   oslo-concurrency,
-   oslo-config,
-   oslo-serialization,
-   oslo-utils,
-   prettytable,
-+  pymongo,
-+  redis,
-   requests,
-   setuptools,
-+  stestrCheckHook,
-   webob,
- }:
- 
- buildPythonPackage rec {
-   pname = "osprofiler";
--  version = "4.3.0";
-+  version = "4.4.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-d6jaKyO7X5BIBUvVzMRdCshFdMqKiO8SC4+sbohk4kw=";
-+    hash = "sha256-bgjffu9q/A0tAngT1A5DyyKPDrPrNEHWFJXCgA6/oyA=";
+   cliff,
+   fetchFromGitHub,
++  fetchpatch,
+   keystoneauth1,
+   openstackdocstheme,
+   openstacksdk,
+@@ -36,6 +37,14 @@ buildPythonPackage rec {
+     hash = "sha256-FNfee7d8gTcsTdv7lxqDbniUiKQvUXHRSkAlNOCn/k4=";
    };
  
-   build-system = [ setuptools ];
-@@ -36,11 +44,16 @@ buildPythonPackage rec {
-     webob
-   ];
- 
--  # NOTE(vinetos): OSProfiler depends on jeager-client which use opentracing
--  # Opentracing and jeager-client are archived since 2022.
--  # As this package is made only to support old OpenStack clients and bindings,
--  # We do not really care
--  doCheck = false;
-+  nativeCheckInputs = [
-+    ddt
-+    docutils
-+    elasticsearch
-+    opentelemetry-exporter-otlp
-+    opentelemetry-sdk
-+    pymongo
-+    redis
-+    stestrCheckHook
++  patches = [
++    # Fix unit test failure caused by osprofiler 4.4.0
++    (fetchpatch {
++      url = "https://github.com/openstack/python-mistralclient/commit/4cee2bb25a4d15e7dd1802f3e7e75520177446db.patch";
++      hash = "sha256-H8JSvPFcHZJsnIWpV0WPvkqyvmg8SBbpsUzqcZeFBwA=";
++    })
 +  ];
++
+   env.PBR_VERSION = version;
  
-   pythonImportsCheck = [ "osprofiler" ];
+   nativeBuildInputs = [
+@@ -83,7 +92,7 @@ buildPythonPackage rec {
  
+   meta = {
+     description = "OpenStack Mistral Command-line Client";
+-    homepage = "https://opendev.org/openstack/python-mistralclient/";
++    homepage = "https://github.com/openstack/python-mistralclient";
+     license = lib.licenses.asl20;
+     mainProgram = "mistral";
+     teams = [ lib.teams.openstack ];
