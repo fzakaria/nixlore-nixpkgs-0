@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddns-updater: 2.9.0 -> 2.10.0
-Date: Tue, 05 May 2026 14:17:47 +0000
-Message-ID: <516326.merged.1777990667@nixpkgs.nixlore.dev>
-In-Reply-To: <516326@nixpkgs.nixlore.dev>
-References: <516326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutter: fix build with shiboken 6.11
+Date: Tue, 05 May 2026 14:21:42 +0000
+Message-ID: <516154.c4380191985@nixpkgs.nixlore.dev>
+In-Reply-To: <516154@nixpkgs.nixlore.dev>
+References: <516154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516326
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516154#issuecomment-4380191985
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a03b11fe793b7c20df3b3da74cf1a117f28456a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516154`
+Commit: `8545e0c2133286b56c57c5f6fea6aee877d1cddb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cutter
+- cutterPlugins.rz-ghidra
