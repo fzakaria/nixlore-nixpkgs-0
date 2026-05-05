@@ -1,15 +1,15 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitterentropy-rngd: 1.2.8 -> 1.3.0
-Date: Tue, 05 May 2026 08:39:49 +0000
-Message-ID: <516548.closed.1777970389@nixpkgs.nixlore.dev>
-In-Reply-To: <516548@nixpkgs.nixlore.dev>
-References: <516548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.steam-controller: set license
+Date: Tue, 05 May 2026 09:18:50 +0000
+Message-ID: <516541.c4377974377@nixpkgs.nixlore.dev>
+In-Reply-To: <516541@nixpkgs.nixlore.dev>
+References: <516541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516548
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516541#issuecomment-4377974377
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+thank you!
