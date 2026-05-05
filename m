@@ -1,15 +1,18 @@
-From: "pacaroha" <pacaroha@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: revise which tests we skip
-Date: Tue, 05 May 2026 23:00:20 +0000
-Message-ID: <517047.c4383767541@nixpkgs.nixlore.dev>
-In-Reply-To: <517047@nixpkgs.nixlore.dev>
-References: <517047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reaction: 2.3.0 -> 2.3.1; reaction-plugin-nftables: init
+Date: Tue, 05 May 2026 23:03:42 +0000
+Message-ID: <516622.c4383780866@nixpkgs.nixlore.dev>
+In-Reply-To: <516622@nixpkgs.nixlore.dev>
+References: <516622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517047#issuecomment-4383767541
-X-GitHub-Login: pacaroha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516622#issuecomment-4383780866
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yayayayaka Thanks. I was able to re-enable one more test, and also fixed the formatter on my last push. It takes me like 40 minutes to build for every platform and run every test for all platforms, so I'm technically still waiting on builds again on my end, but I did test that change as well. (Just haven't built again following the formatting changes and dropping the version bump.)
+Waow, okay, that's unexpected. It should be more light on resource consumption!
+I'll investigate, but that will take more time. I suggest editing this PR to take the last commit, and we'll make another one when this will be addressed, in a new release.
+
+edit: I just saw that you made just that. I'll aprove the changes.
