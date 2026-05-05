@@ -1,25 +1,56 @@
-From: "ProxyVT" <ProxyVT@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmplay2-qt6: resolve audio patch missing dependency
-Date: Tue, 05 May 2026 18:08:33 +0000
-Message-ID: <516690.r4230523901@nixpkgs.nixlore.dev>
-In-Reply-To: <516690@nixpkgs.nixlore.dev>
-References: <516690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.openwakeword: init at 0.6.0
+Date: Tue, 05 May 2026 18:11:06 +0000
+Message-ID: <516731.rc3190590991@nixpkgs.nixlore.dev>
+In-Reply-To: <516731@nixpkgs.nixlore.dev>
+References: <516731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516690#pullrequestreview-4230523901
-X-GitHub-Login: ProxyVT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516731#discussion_r3190590991
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/openwakeword/default.nix b/pkgs/development/python-modules/openwakeword/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    dest="$out/lib/python3.13/site-packages/openwakeword/resources/models"
+> +    mkdir -p "$dest"
+> +    cp ${embeddingTflite}      "$dest/embedding_model.tflite"
+> +    cp ${embeddingOnnx}        "$dest/embedding_model.onnx"
+> +    cp ${melspectrogramTflite} "$dest/melspectrogram.tflite"
+> +    cp ${melspectrogramOnnx}   "$dest/melspectrogram.onnx"
+> +    cp ${sileroVad}            "$dest/silero_vad.onnx"
+> +  '';
 
-Tested on my side. LGTM.
+```suggestion
+  postInstall = ''
+    dest="$out/${python.sitePackages}/openwakeword/resources/models"
+    install -Dm644 ${embeddingTflite}      "$dest/embedding_model.tflite"
+    install -Dm644 ${embeddingOnnx}        "$dest/embedding_model.onnx"
+    install -Dm644 ${melspectrogramTflite} "$dest/melspectrogram.tflite"
+    install -Dm644 ${melspectrogramOnnx}   "$dest/melspectrogram.onnx"
+    install -Dm644 ${sileroVad}            "$dest/silero_vad.onnx"
+  '';
+```
+1. do not hardcode site-packages path, your original way won't work on python314 or 312
+2. `install` already sorta combines `mkdir -p` and `cp`
 
-fixed package
-https://github.com/user-attachments/assets/e74264e5-0ae6-4560-91d5-aa72864ae880
+---
 
-default package
-https://github.com/user-attachments/assets/9b8f7f35-47d6-4675-aebf-bbac31ca859b
-
-Reviewed-by: ProxyVT <ProxyVT@users.noreply.github.com>
+alternative code using concatenation:
+```suggestion
+  postInstall =
+    lib.concatMapStrings
+      (file: ''
+        install -Dm644 ${file} $out/${python.sitePackages}/openwakeword/resources/models/${file.name}
+      '')
+      [
+        embeddingTflite
+        embeddingOnnx
+        melspectrogramTflite
+        melspectrogramOnnx
+        sileroVad
+      ];
+```
