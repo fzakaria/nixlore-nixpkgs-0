@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: 1.477.0 -> 1.480.0
-Date: Tue, 05 May 2026 19:43:35 +0000
-Message-ID: <516948.c4382442219@nixpkgs.nixlore.dev>
-In-Reply-To: <516948@nixpkgs.nixlore.dev>
-References: <516948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owmods-cli: 0.15.4 -> 0.15.5
+Date: Tue, 05 May 2026 19:43:38 +0000
+Message-ID: <516975.c4382442517@nixpkgs.nixlore.dev>
+In-Reply-To: <516975@nixpkgs.nixlore.dev>
+References: <516975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516948#issuecomment-4382442219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516975#issuecomment-4382442517
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arunoruto wants to merge this PR.
+@loco-choco wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: arunoruto is a maintainer of all touched packages on the master branch.
+- :white_check_mark: loco-choco is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: loco-choco is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
