@@ -1,27 +1,17 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.tomlua: init at 1.1.5
-Date: Tue, 05 May 2026 14:08:56 +0000
-Message-ID: <516854.rc3189080373@nixpkgs.nixlore.dev>
-In-Reply-To: <516854.rc3189036801@nixpkgs.nixlore.dev>
-References: <516854@nixpkgs.nixlore.dev> <516854.rc3189036801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plotnine: 0.15.3 -> 0.15.4
+Date: Tue, 05 May 2026 14:09:28 +0000
+Message-ID: <516863.r4228785109@nixpkgs.nixlore.dev>
+In-Reply-To: <516863@nixpkgs.nixlore.dev>
+References: <516863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516854#discussion_r3189080373
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516863#pullrequestreview-4228785109
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -1240,6 +1240,39 @@ in
-> [...]
-> +        LIBDIR = placeholder "out" + "/lib/lua/" + (finalAttrs.passthru.luaModule or lua).luaversion;
-> +        LUADIR = placeholder "out" + "/share/lua/" + (finalAttrs.passthru.luaModule or lua).luaversion;
-> +        LIBFLAG =
-> +          if (finalAttrs.passthru.luaModule or lua).stdenv.isDarwin then
-> +            "-bundle -undefined dynamic_lookup"
-> +          else
-> +            "-shared";
-> +      };
+Approved.
 
-Neither are no.
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
