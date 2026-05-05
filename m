@@ -1,36 +1,36 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/93] brscan4: remove superflous usage of pname
-Date: Tue, 05 May 2026 18:04:22 +0000
-Message-ID: <516961.patch.6424aad71555@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/93] brscan5: remove superflous usage of pname
+Date: Tue, 05 May 2026 18:04:23 +0000
+Message-ID: <516961.patch.f93930250e35@nixpkgs.nixlore.dev>
 In-Reply-To: <516961@nixpkgs.nixlore.dev>
 References: <516961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516961/commits/6424aad715554c5f541adc11c06dff537b0d3079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516961/commits/f93930250e355b270fe867a7ffafe49fa421ab85
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/br/brscan4/package.nix | 4 ++--
+ pkgs/by-name/br/brscan5/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/br/brscan4/package.nix b/pkgs/by-name/br/brscan4/package.nix
-index 009232d7b969..da99b763a2d9 100644
---- a/pkgs/by-name/br/brscan4/package.nix
-+++ b/pkgs/by-name/br/brscan4/package.nix
-@@ -23,11 +23,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/by-name/br/brscan5/package.nix b/pkgs/by-name/br/brscan5/package.nix
+index 688d12caa454..ecd5191801a6 100644
+--- a/pkgs/by-name/br/brscan5/package.nix
++++ b/pkgs/by-name/br/brscan5/package.nix
+@@ -26,11 +26,11 @@ stdenv.mkDerivation rec {
    src =
      {
        "i686-linux" = fetchurl {
--        url = "http://download.brother.com/welcome/dlf006646/${pname}-${version}.i386.deb";
-+        url = "http://download.brother.com/welcome/dlf006646/brscan4-${version}.i386.deb";
-         sha256 = "sha256-ymIAg+rfSYP5uzsAM1hUYZacJ0PXmKEoljNtb0pgGMw=";
+-        url = "https://download.brother.com/welcome/dlf104034/${pname}-${version}.i386.deb";
++        url = "https://download.brother.com/welcome/dlf104034/brscan5-${version}.i386.deb";
+         hash = "sha256-BgS64vwsKESJBDz9H2MDwcGiresROSNFP1b+7+zlE5c=";
        };
        "x86_64-linux" = fetchurl {
--        url = "https://download.brother.com/welcome/dlf006645/${pname}-${version}.amd64.deb";
-+        url = "https://download.brother.com/welcome/dlf006645/brscan4-${version}.amd64.deb";
-         sha256 = "sha256-Gpr5456MCNpyam3g2qPo7S3aEZFMaUGR8bu7YmRY8xk=";
+-        url = "https://download.brother.com/welcome/dlf104033/${pname}-${version}.amd64.deb";
++        url = "https://download.brother.com/welcome/dlf104033/brscan5-${version}.amd64.deb";
+         hash = "sha256-0UMbXMBlyiZI90WG5FWEP2mIZEBsxXd11dtgtyuSDnY=";
        };
      }
