@@ -1,27 +1,19 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "stealthybox" <stealthybox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] incus: 6.23.0 -> 7.0.0; incus-lts: 6.0.6-unstable-2026-03-27 -> 7.0.0
-Date: Tue, 05 May 2026 06:42:08 +0000
-Message-ID: <515853.rc3186485795@nixpkgs.nixlore.dev>
-In-Reply-To: <515853.rc3176672328@nixpkgs.nixlore.dev>
-References: <515853@nixpkgs.nixlore.dev> <515853.rc3176672328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [25.11] fluxcd: 2.7.5 -> 2.8.6
+Date: Tue, 05 May 2026 06:58:07 +0000
+Message-ID: <515651.c4377138944@nixpkgs.nixlore.dev>
+In-Reply-To: <515651@nixpkgs.nixlore.dev>
+References: <515651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515853#discussion_r3186485795
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515651#issuecomment-4377138944
+X-GitHub-Login: stealthybox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/incus/incus-tests-module.nix b/nixos/tests/incus/incus-tests-module.nix
-> @@ -142,11 +142,11 @@ in
-> [...]
-> -                      server.set_instance_config(instance_name, "limits.cpu 1", restart=True)
-> +                      server.set_instance_config(instance_name, "limits.cpu=1", restart=True)
->                        server.wait_instance_exec_success(instance_name, "nproc | grep '^1$'", timeout=90)
->  
->                    with subtest("[${image_id}] CPU limits can be hotplug changed"):
-> -                      server.set_instance_config(instance_name, "limits.cpu 2")
-> +                      server.set_instance_config(instance_name, "limits.cpu=2")
->                        server.wait_instance_exec_success(instance_name, "nproc | grep '^2$'", timeout=90)
+@Scrumplex  good ideas.
+The version bump now contains the tmpdir hook via  (f71788b & 255249f).
+There's now basically no diff between this patch and master (at the time i opened this backport) aside from the go version.
 
-resolved in https://github.com/lxc/incus/commit/1e6ce18e8cd92b5b3eb4346e7bd27fd4a7d1fb9b
+The flux-operator-mcp maintainer backport from https://github.com/NixOS/nixpkgs/pull/515072 is now stacked on top as well.
