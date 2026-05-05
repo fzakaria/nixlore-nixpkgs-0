@@ -1,29 +1,27 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ultrastar-creator: 2019-04-23 -> 1.3.1
-Date: Tue, 05 May 2026 12:23:41 +0000
-Message-ID: <513789.rc3188354563@nixpkgs.nixlore.dev>
-In-Reply-To: <513789.patch.cf4caa0ae2bc@nixpkgs.nixlore.dev>
-References: <513789@nixpkgs.nixlore.dev> <513789.patch.cf4caa0ae2bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picocrypt-ng: 2.00 -> 2.08
+Date: Tue, 05 May 2026 12:25:23 +0000
+Message-ID: <513779.c4379173353@nixpkgs.nixlore.dev>
+In-Reply-To: <513779@nixpkgs.nixlore.dev>
+References: <513779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513789#discussion_r3188354563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513779#issuecomment-4379173353
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ultrastar-creator/default.nix b/pkgs/tools/misc/ultrastar-creator/default.nix
-> @@ -2,64 +2,109 @@
-> [...]
-> +  version = "1.3.1";
->  
->    src = fetchFromGitHub {
->      owner = "UltraStar-Deluxe";
->      repo = "UltraStar-Creator";
-> -    rev = "36583b4e482b68f6aa949e77ef2744776aa587b1";
-> -    sha256 = "1rzz04l7s7pxj74xam0cxlq569lfpgig35kpbsplq531d4007pc9";
-> +    rev = version;
+## `nixpkgs-review` result
 
-```suggestion
-    tag = version;
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513779`
+Commit: `fdfb485e21ff8507626302459d3a6857cb4ff915`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- picocrypt-ng
