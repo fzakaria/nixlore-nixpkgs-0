@@ -1,39 +1,21 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "Arthur-Ficial" <Arthur-Ficial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-runner: 1.8.1 -> 1.9.0
-Date: Tue, 05 May 2026 21:26:34 +0000
-Message-ID: <517017.c4383229522@nixpkgs.nixlore.dev>
-In-Reply-To: <517017@nixpkgs.nixlore.dev>
-References: <517017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] apfel-llm: 1.0.5 -> 1.3.3
+Date: Tue, 05 May 2026 21:26:42 +0000
+Message-ID: <517031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517017#issuecomment-4383229522
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517031
+X-GitHub-Login: Arthur-Ficial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bumps apfel-llm to 1.3.3.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Release: https://github.com/Arthur-Ficial/apfel/releases/tag/v1.3.3
 
-Command: `nixpkgs-review pr 517017`
-Commit: [`d92ba487910908e0df9434be5051bf875adbe326`](https://github.com/NixOS/nixpkgs/commit/d92ba487910908e0df9434be5051bf875adbe326) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d92ba487910908e0df9434be5051bf875adbe326..pull/517017/head))
-Merge: [`b992e96d9e7c889b2a1ef09dbacf2315df544e3e`](https://github.com/NixOS/nixpkgs/commit/b992e96d9e7c889b2a1ef09dbacf2315df544e3e)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25403129125
+This PR was opened automatically by `scripts/publish-nixpkgs-bump.sh` as a step of the apfel release flow. The package's `passthru.updateScript` (`nix-update-script`) would produce the same diff.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vscode-runner
-- vscode-runner.pubcache
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vscode-runner
-- vscode-runner.pubcache
+GitHub: https://github.com/NixOS/nixpkgs/pull/517031
+base-commit: a63e5e0b476b9e56c661b2f88909d3d68f478bc8
