@@ -1,45 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jupyter-book: 2.1.4 -> 2.1.5
-Date: Tue, 05 May 2026 14:12:47 +0000
-Message-ID: <516878.patch.59fdb9c2a894@nixpkgs.nixlore.dev>
-In-Reply-To: <516878@nixpkgs.nixlore.dev>
-References: <516878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pywalfox-native: 2.7.4 -> 2.9.0
+Date: Tue, 05 May 2026 14:13:04 +0000
+Message-ID: <516855.c4380114741@nixpkgs.nixlore.dev>
+In-Reply-To: <516855@nixpkgs.nixlore.dev>
+References: <516855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516878/commits/59fdb9c2a894a3d6a88df4d2b24b2c3af3b35170
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516855#issuecomment-4380114741
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyter-book/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@tsandrini wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/jupyter-book/default.nix b/pkgs/development/python-modules/jupyter-book/default.nix
-index 6ad6697d0993..81b8ecacaa8d 100644
---- a/pkgs/development/python-modules/jupyter-book/default.nix
-+++ b/pkgs/development/python-modules/jupyter-book/default.nix
-@@ -26,19 +26,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "jupyter-book";
--  version = "2.1.4";
-+  version = "2.1.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jupyter-book";
-     repo = "jupyter-book";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iKdrwqNQBiWMxibqAHaQla8DLE6jgafVCK+cnNm82V4=";
-+    hash = "sha256-0osykGqNr16il67ubfglTchTl3anQWrjlaySxBWh/yk=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-DM8YjA5z9u9CjKIvHuV2wuFrAIxggcXDqTwt80+I0dk=";
-+    hash = "sha256-H7ZsDMNXU9u0jvmbrcWzUoFjD+y1OlmNVLK9WEfDJyU=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: tsandrini is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tsandrini is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
