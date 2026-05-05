@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ph4n70m-nuk3r" <ph4n70m-nuk3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.heudiconv: 1.3.4 -> 1.4.0
-Date: Tue, 05 May 2026 20:09:17 +0000
-Message-ID: <516869.merged.1778011757@nixpkgs.nixlore.dev>
-In-Reply-To: <516869@nixpkgs.nixlore.dev>
-References: <516869@nixpkgs.nixlore.dev>
+Subject: Re: nixos/config: networking.resolvconf.enable default not ideal for WSL2 users.
+Date: Tue, 05 May 2026 20:09:35 +0000
+Message-ID: <516868.c4382636347@nixpkgs.nixlore.dev>
+In-Reply-To: <516868@nixpkgs.nixlore.dev>
+References: <516868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516869
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516868#issuecomment-4382636347
+X-GitHub-Login: ph4n70m-nuk3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3393f3e6b28002a9418620a84c1186fc1206f191.
+Ah nice, I didn't receive it yet because I'm using `release-25.11` branch of `NixOS-WSL` and it's not in there yet.
+Thank you for the prompt response!
