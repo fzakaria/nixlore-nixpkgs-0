@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libev: Add `meta.homepage`
-Date: Tue, 05 May 2026 06:02:04 +0000
-Message-ID: <515394.merged.1777960924@nixpkgs.nixlore.dev>
-In-Reply-To: <515394@nixpkgs.nixlore.dev>
-References: <515394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka-unwrapped: 1.12.217 -> 1.12.218; migrate to by-name
+Date: Tue, 05 May 2026 06:54:51 +0000
+Message-ID: <515535.c4377123852@nixpkgs.nixlore.dev>
+In-Reply-To: <515535@nixpkgs.nixlore.dev>
+References: <515535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515394
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515535#issuecomment-4377123852
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e964e8a9d5bb8bfe5cea4fbe330fbd825a4ca085.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6856
