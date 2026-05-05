@@ -1,29 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.38 -> 0.1.39
-Date: Tue, 05 May 2026 02:57:38 +0000
-Message-ID: <516702.c4376229882@nixpkgs.nixlore.dev>
-In-Reply-To: <516702@nixpkgs.nixlore.dev>
-References: <516702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbmate: 2.32.0 -> 2.33.0
+Date: Tue, 05 May 2026 03:00:59 +0000
+Message-ID: <516684.c4376242407@nixpkgs.nixlore.dev>
+In-Reply-To: <516684@nixpkgs.nixlore.dev>
+References: <516684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516702#issuecomment-4376229882
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516684#issuecomment-4376242407
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@EpicEric wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: EpicEric is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: EpicEric is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 516684`
+Commit: `9eb536e2a2ea7749151f8fe3f45fb64574b789f1`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- dbmate
+- ncps
