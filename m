@@ -1,15 +1,25 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kamailio Core: TCP Data Processing Vulnerability
-Date: Tue, 05 May 2026 15:06:28 +0000
-Message-ID: <508237.c4380542303@nixpkgs.nixlore.dev>
-In-Reply-To: <508237@nixpkgs.nixlore.dev>
-References: <508237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 4.0.8 -> 33.0.2
+Date: Tue, 05 May 2026 18:40:03 +0000
+Message-ID: <508389.rc3190753207@nixpkgs.nixlore.dev>
+In-Reply-To: <508389.patch.5d764796028a@nixpkgs.nixlore.dev>
+References: <508389@nixpkgs.nixlore.dev> <508389.patch.5d764796028a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508237#issuecomment-4380542303
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508389#discussion_r3190753207
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed by mistake. GitHub decided to close this when a PR in a private repo was merged. Not entirely sure why it happened but it did.
+> diff --git a/pkgs/by-name/ne/nextcloud-client/package.nix b/pkgs/by-name/ne/nextcloud-client/package.nix
+> @@ -23,7 +24,7 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "nextcloud-client";
+> -  version = "4.0.8";
+> +  version = "33.0.2";
+
+```suggestion
+  version = "33.0.4";
+```
