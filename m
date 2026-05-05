@@ -1,48 +1,56 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ecl: 26.3.27 -> 26.5.5
-Date: Tue, 05 May 2026 11:06:37 +0000
-Message-ID: <516817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ecl: 26.3.27 -> 26.5.5
+Date: Tue, 05 May 2026 11:06:38 +0000
+Message-ID: <516817.patch.8135c22b3352@nixpkgs.nixlore.dev>
+In-Reply-To: <516817@nixpkgs.nixlore.dev>
+References: <516817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516817/commits/8135c22b335279ea6c2e5230d22afe618d911f59
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://ecl.common-lisp.dev/posts/ECL-2655-release.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516817
-base-commit: f38cad0f7e58e461f36c6b0d51032a38f7782ad7
+ pkgs/development/compilers/ecl/default.nix | 21 ++-------------------
+ 1 file changed, 2 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
+index 12f086072b2a..e1abbcf34c4c 100644
+--- a/pkgs/development/compilers/ecl/default.nix
++++ b/pkgs/development/compilers/ecl/default.nix
+@@ -24,30 +24,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "ecl";
+-  version = "26.3.27";
++  version = "26.5.5";
+ 
+   src = fetchurl {
+     url = "https://common-lisp.net/project/ecl/static/files/release/ecl-${version}.tgz";
+-    hash = "sha256-QW1XB78R0rPY0z1nkUGaeG5MxZrAzD7FBe5ZtRqfXJo=";
++    hash = "sha256-oBpbzajFtz5Z3aNJT9E+X+xdtqodrXgsPMO7V/FjNDU=";
+   };
+ 
+-  patches = [
+-    # https://gitlab.com/embeddable-common-lisp/ecl/-/merge_requests/370
+-    (fetchpatch {
+-      name = "allocate-first_env-dynamically.patch";
+-      url = "https://gitlab.com/embeddable-common-lisp/ecl/-/commit/61a14dfc6681f674ae5673856c0749fdf4af6564.patch";
+-      hash = "sha256-DOn0mtlW1Bl59LxqEQiE90ZJlXDSbTbxL0s8NNL882o=";
+-      includes = [ "src/c/main.d" ];
+-    })
+-
+-    # https://gitlab.com/embeddable-common-lisp/ecl/-/work_items/838
+-    (fetchpatch {
+-      name = "clang-miscompilation.patch";
+-      url = "https://gitlab.com/embeddable-common-lisp/ecl/-/commit/d39cc449f770c52cc4c8b297cf600d7bd53d172a.patch";
+-      hash = "sha256-C+zVjAY/+hQ4Te62DQxIQsHu0AqewygmSEQpcmrA5EU=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     libtool
+     autoconf
