@@ -1,53 +1,80 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-instafix: fix build by using system oniguruma; cleanup; use finalAttrs
-Date: Tue, 05 May 2026 09:15:07 +0000
-Message-ID: <516795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-instafix: cleanup; use finalAttrs
+Date: Tue, 05 May 2026 09:15:08 +0000
+Message-ID: <516795.patch.1796f9967932@nixpkgs.nixlore.dev>
+In-Reply-To: <516795@nixpkgs.nixlore.dev>
+References: <516795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516795/commits/1796f99679328a353658f340b393e669f970fb26
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel that the package is a little messy, so I took this chance to migrate it to use `finalAttrs` and switch `git` to `gitMinimal` in `nativeCheckInputs`.
-
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/326978189)](https://hydra.nixos.org/build/326978189)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516795
-base-commit: 212df2b6d324b3913692b1dff40feb9c507a6257
+ pkgs/by-name/gi/git-instafix/package.nix | 26 ++++++++----------------
+ 1 file changed, 9 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/gi/git-instafix/package.nix b/pkgs/by-name/gi/git-instafix/package.nix
+index d3977dd29219..3df04ce4e9a3 100644
+--- a/pkgs/by-name/gi/git-instafix/package.nix
++++ b/pkgs/by-name/gi/git-instafix/package.nix
+@@ -1,48 +1,40 @@
+ {
+-  git,
++  gitMinimal,
+   lib,
+   libgit2,
+   rustPlatform,
+   stdenv,
+   fetchFromGitHub,
+ }:
+-let
+-  inherit (lib)
+-    licenses
+-    maintainers
+-    ;
+-
+-  version = "0.2.7";
+-in
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "git-instafix";
+-  inherit version;
++  version = "0.2.7";
+ 
+   src = fetchFromGitHub {
+     owner = "quodlibetor";
+     repo = "git-instafix";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Uz+KQ8cQT3v97EtmbAv2II30dUrFD0hMo/GhnqcdBOs=";
+   };
+ 
+   cargoHash = "sha256-B0XTk0KxA60AuaS6eO3zF/eA/cTcLwA31ipG4VjvO8Q=";
+ 
+   buildInputs = [ libgit2 ];
+-  nativeCheckInputs = [ git ];
++  nativeCheckInputs = [ gitMinimal ];
+ 
+   meta = {
+     description = "Quickly fix up an old commit using your currently-staged changes";
+     mainProgram = "git-instafix";
+     homepage = "https://github.com/quodlibetor/git-instafix";
+-    license = with licenses; [
++    changelog = "https://github.com/quodlibetor/git-instafix/releases/tag/v${finalAttrs.version}";
++    license = with lib.licenses; [
+       mit
+       asl20
+     ];
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       mightyiam
+       quodlibetor
+     ];
+-    changelog = "https://github.com/quodlibetor/git-instafix/releases/tag/v${version}";
+     broken = stdenv.hostPlatform.isDarwin;
+   };
+-}
++})
