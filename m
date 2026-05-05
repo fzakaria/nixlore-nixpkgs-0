@@ -1,39 +1,33 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wdt: 1.27.1612021-unstable-2026-01-28 -> 1.27.1612021-unstable-2026-02-26
-Date: Tue, 05 May 2026 07:03:49 +0000
-Message-ID: <516761.patch.47db4dc080f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wdt: fix build with newer boost
+Date: Tue, 05 May 2026 07:03:50 +0000
+Message-ID: <516761.patch.21a96776700d@nixpkgs.nixlore.dev>
 In-Reply-To: <516761@nixpkgs.nixlore.dev>
 References: <516761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516761/commits/47db4dc080f28747fe4e67e982a8f26bedfab824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516761/commits/21a96776700ddf43a22262cf132036120e8bfffb
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wd/wdt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/wd/wdt/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/wd/wdt/package.nix b/pkgs/by-name/wd/wdt/package.nix
-index 8f8f1927f7f5..893a15a3f87e 100644
+index 893a15a3f87e..1ee08b3aef53 100644
 --- a/pkgs/by-name/wd/wdt/package.nix
 +++ b/pkgs/by-name/wd/wdt/package.nix
-@@ -13,13 +13,13 @@
+@@ -53,7 +53,9 @@ stdenv.mkDerivation {
  
- stdenv.mkDerivation {
-   pname = "wdt";
--  version = "1.27.1612021-unstable-2026-01-28";
-+  version = "1.27.1612021-unstable-2026-02-26";
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+-      --replace-fail "cmake_minimum_required(VERSION 3.2)" "cmake_minimum_required(VERSION 3.10)"
++      --replace-fail "cmake_minimum_required(VERSION 3.2)" "cmake_minimum_required(VERSION 3.10)" \
++      --replace-fail "find_package(Boost COMPONENTS system filesystem REQUIRED)" \
++        "find_package(Boost COMPONENTS filesystem REQUIRED)"
+   '';
  
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "wdt";
--    rev = "8529231cd0906876f5ed5902d026bf313fa2ef98";
--    sha256 = "sha256-ylmzw5LRc7b8GfvO0HiK77fDp4k5gumDd8uvnZ/pvxs=";
-+    rev = "8e72c3f16ef471919f93815e9518ae2c4e81cc15";
-+    hash = "sha256-6xTxcJzvtCbVllU5d/fgF+LYZmkIbXq4+3XP01ooggE=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+   meta = {
