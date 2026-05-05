@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onedrivegui: 1.3.0 -> 1.3.1
-Date: Tue, 05 May 2026 21:39:30 +0000
-Message-ID: <517034.patch.6b452fca1de6@nixpkgs.nixlore.dev>
-In-Reply-To: <517034@nixpkgs.nixlore.dev>
-References: <517034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wasmer: 5.0.4 -> 7.1.0, add v8 support
+Date: Tue, 05 May 2026 21:42:21 +0000
+Message-ID: <516705.rc3191756233@nixpkgs.nixlore.dev>
+In-Reply-To: <516705.rc3191140994@nixpkgs.nixlore.dev>
+References: <516705@nixpkgs.nixlore.dev> <516705.rc3191140994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517034/commits/6b452fca1de6e4c6e81f9fb77a444fe49060c82e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516705#discussion_r3191756233
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/on/onedrivegui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/wa/wasmer/package.nix b/pkgs/by-name/wa/wasmer/package.nix
+> @@ -2,30 +2,77 @@
+> [...]
+> +          "v8-linux-amd64.tar.xz"
+> +        else if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 then
+> +          "v8-darwin-arm64.tar.xz"
+> +        else
+> +          throw "withV8 = true is not supported on ${stdenv.hostPlatform.system}";
+> +    in
+> +    stdenv.mkDerivation {
+> +      name = "wasmer-v8-prebuilt-${v8Version}";
 
-diff --git a/pkgs/by-name/on/onedrivegui/package.nix b/pkgs/by-name/on/onedrivegui/package.nix
-index 5fb289db7f84..38de95965ed4 100644
---- a/pkgs/by-name/on/onedrivegui/package.nix
-+++ b/pkgs/by-name/on/onedrivegui/package.nix
-@@ -13,7 +13,7 @@
- }:
- 
- let
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   setupPy = writeText "setup.py" ''
-     from setuptools import setup
-@@ -36,7 +36,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "bpozdena";
-     repo = "OneDriveGUI";
-     tag = "v${version}";
--    hash = "sha256-Y2+5f8/v4SPO6uUnjVTaHrHcGGPEhzm2WExJvmF9M1A=";
-+    hash = "sha256-hqo3e9YjfPpR4hLRfqozxEFN0LnEcgigleROOZqY6WY=";
-   };
- 
-   build-system = with python3Packages; [
+We do have one: `nodejs-slim.libv8`, give it a try?
