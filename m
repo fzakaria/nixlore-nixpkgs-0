@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] varnish77: drop
-Date: Tue, 05 May 2026 15:01:35 +0000
-Message-ID: <515349.merged.1777993295@nixpkgs.nixlore.dev>
-In-Reply-To: <515349@nixpkgs.nixlore.dev>
-References: <515349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper: drop
+Date: Tue, 05 May 2026 15:03:40 +0000
+Message-ID: <515512.merged.1777993420@nixpkgs.nixlore.dev>
+In-Reply-To: <515512@nixpkgs.nixlore.dev>
+References: <515512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515349
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515512
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 976fa6ff48a1ca35a654fc5f7e2080fe8770692c.
+Merged into master as 308cbd8e97760afcabcbc4d480e40c50da0a752a.
