@@ -1,49 +1,46 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hdbscan: unbreak, remove merged patch
-Date: Tue, 05 May 2026 23:25:25 +0000
-Message-ID: <517060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hdbscan: unbreak, remove merged patch
+Date: Tue, 05 May 2026 23:25:26 +0000
+Message-ID: <517060.patch.63d871626a52@nixpkgs.nixlore.dev>
+In-Reply-To: <517060@nixpkgs.nixlore.dev>
+References: <517060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517060/commits/63d871626a52baded8e685b9b27d48e726ec15d9
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zhf https://github.com/NixOS/nixpkgs/issues/516381
-fixes https://hydra.nixos.org/build/326863608
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517060
-base-commit: f190076a93a614d627ee4a897ebfcea4a462d5c5
+ pkgs/development/python-modules/hdbscan/default.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
+index a712625fa08f..70c165ddfd95 100644
+--- a/pkgs/development/python-modules/hdbscan/default.nix
++++ b/pkgs/development/python-modules/hdbscan/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+ 
+   cython,
+   numpy,
+@@ -27,15 +26,6 @@ buildPythonPackage rec {
+     hash = "sha256-4uwWoNkrdLB2KzDAksPupdgkIFBgTahzravOtu1WYws=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # Replace obsolete use of assert_raises with pytest.raises
+-      name = "replace-assert_raises";
+-      url = "https://github.com/scikit-learn-contrib/hdbscan/pull/667/commits/04d6a4dcdcd2bb2597419b8aa981d7620765809f.patch";
+-      hash = "sha256-z/u5b2rNPKOCe+3/GVE8rMB5ajeU5PrvLVesjEgj9TA=";
+-    })
+-  ];
+-
+   pythonRemoveDeps = [ "cython" ];
+ 
+   nativeBuildInputs = [
