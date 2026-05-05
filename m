@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.prefab-ui: init at 0.19.1
-Date: Mon, 04 May 2026 23:48:27 +0000
-Message-ID: <510123.rc3185191850@nixpkgs.nixlore.dev>
-In-Reply-To: <510123@nixpkgs.nixlore.dev>
-References: <510123@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2026 00:07:53 +0000
+Message-ID: <510123.rc3185251372@nixpkgs.nixlore.dev>
+In-Reply-To: <510123.rc3185191850@nixpkgs.nixlore.dev>
+References: <510123@nixpkgs.nixlore.dev> <510123.rc3185191850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510123#discussion_r3185191850
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510123#discussion_r3185251372
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mv version.txt bookmarks/version.txt
 > +  '';
 
-This is really really annoying... It will surely be a nighmare to maintain.
+agh... I'm sorry, this was yet another mistake on my part. I'm working on several different packages in my local checkout of nixpkgs and I accidentally committed an unrelated package to this branch. Sorry about that @GaetanLepage
