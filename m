@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.22.1 -> 0.23.0
-Date: Tue, 05 May 2026 10:50:11 +0000
-Message-ID: <516774.merged.1777978211@nixpkgs.nixlore.dev>
-In-Reply-To: <516774@nixpkgs.nixlore.dev>
-References: <516774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.rider: 2026.1.0.1 -> 2026.1.2
+Date: Tue, 05 May 2026 10:51:01 +0000
+Message-ID: <516735.c4378555600@nixpkgs.nixlore.dev>
+In-Reply-To: <516735@nixpkgs.nixlore.dev>
+References: <516735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516774
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516735#issuecomment-4378555600
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f88215e1511c346ce5606ff87499be5d1e87ae71.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516735`
+Commit: `ecb2971fef8b651a8c76dbc7e09b63f08b28f0fc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.rider
