@@ -1,27 +1,39 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vuetorrent: 2.32.1 -> 2.33.0
-Date: Tue, 05 May 2026 06:37:50 +0000
-Message-ID: <516754.c4377021476@nixpkgs.nixlore.dev>
-In-Reply-To: <516754@nixpkgs.nixlore.dev>
-References: <516754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdfried: 0.15.0 -> 0.20.1
+Date: Tue, 05 May 2026 06:38:51 +0000
+Message-ID: <516756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516754#issuecomment-4377021476
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516756
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update to 0.19.7
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Add build dependencies: pkg-config, chafa, glib
 
-Command: `nixpkgs-review pr 516754`
-Commit: `b6ff3879b577533020ff8311a7edb7523a694578`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vuetorrent
+GitHub: https://github.com/NixOS/nixpkgs/pull/516756
+base-commit: 5ac0a36fccd5755da3a1f4f9851320288bedb1ca
