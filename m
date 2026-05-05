@@ -1,51 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zellij: 0.44.1 -> 0.44.2
-Date: Tue, 05 May 2026 08:04:37 +0000
-Message-ID: <516771.patch.265473c9181f@nixpkgs.nixlore.dev>
-In-Reply-To: <516771@nixpkgs.nixlore.dev>
-References: <516771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vcmi: fix build with GCC 15; libsquish: fix build on aarch64-linux
+Date: Tue, 05 May 2026 08:07:16 +0000
+Message-ID: <516751.c4377523481@nixpkgs.nixlore.dev>
+In-Reply-To: <516751@nixpkgs.nixlore.dev>
+References: <516751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516771/commits/265473c9181f3b18295d634c844bdf7761a18594
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516751#issuecomment-4377523481
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zellij-org/zellij/compare/v0.44.1...v0.44.2
+## `nixpkgs-review` result
 
-Changelog: https://github.com/zellij-org/zellij/blob/v0.44.2/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516751`
+Commit: [`c229b36494ab0a3c224a62f0a83194423f37af52`](https://github.com/NixOS/nixpkgs/commit/c229b36494ab0a3c224a62f0a83194423f37af52) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c229b36494ab0a3c224a62f0a83194423f37af52..pull/516751/head))
+Merge: [`ce1c906caa2f440aa8953cd0dcab966a0acb1956`](https://github.com/NixOS/nixpkgs/commit/ce1c906caa2f440aa8953cd0dcab966a0acb1956)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25363494748
+
 ---
- pkgs/by-name/ze/zellij/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ze/zellij/package.nix b/pkgs/by-name/ze/zellij/package.nix
-index f54f3a324eb9..97ab690ff600 100644
---- a/pkgs/by-name/ze/zellij/package.nix
-+++ b/pkgs/by-name/ze/zellij/package.nix
-@@ -15,13 +15,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zellij";
--  version = "0.44.1";
-+  version = "0.44.2";
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KHpVUjuOmMtkt8qBaCozD3M44eEtDwFmdDfszKAz0bM=";
-+    hash = "sha256-7z/Q0Jzh1C07im68BMQ+h2ir+mwUGNPhuSCZ+eU4hKg=";
-   };
- 
-   # Remove the `vendored_curl` feature in order to link against the libcurl from nixpkgs instead of
-@@ -31,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail ', "vendored_curl"' ""
-   '';
- 
--  cargoHash = "sha256-D3nZBXoGNf5z85iT7Xhj9Xwwwam/5m3X5hLPVoCzSPM=";
-+  cargoHash = "sha256-WvcyDQYQ0gB1u8NRihekbtJK+wA62OC1awNI8+plfPQ=";
- 
-   env.OPENSSL_NO_VENDOR = 1;
- 
+  :white_check_mark: 1 package built:
+
+- vcmi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- libsquish
+- vcmi
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- libsquish
