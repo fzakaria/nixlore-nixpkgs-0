@@ -1,19 +1,27 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] projectable: add nix-update-script
-Date: Tue, 05 May 2026 12:16:23 +0000
-Message-ID: <513725.r4227822188@nixpkgs.nixlore.dev>
-In-Reply-To: <513725@nixpkgs.nixlore.dev>
-References: <513725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keyscope: 1.4.0 -> 1.4.2
+Date: Tue, 05 May 2026 12:18:07 +0000
+Message-ID: <513767.c4379116026@nixpkgs.nixlore.dev>
+In-Reply-To: <513767@nixpkgs.nixlore.dev>
+References: <513767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513725#pullrequestreview-4227822188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513767#issuecomment-4379116026
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
+Command: `nixpkgs-review pr 513767`
+Commit: `f2b6601479f301d69bd79f76d5ac37985832a0f9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- keyscope
