@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] speech-tools: fix build with gcc15; fix unrunnable scripts
-Date: Tue, 05 May 2026 06:00:50 +0000
-Message-ID: <516188.merged.1777960850@nixpkgs.nixlore.dev>
-In-Reply-To: <516188@nixpkgs.nixlore.dev>
-References: <516188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copacetic: 0.11.1 -> 0.13.0
+Date: Tue, 05 May 2026 06:25:47 +0000
+Message-ID: <516494.c4376967855@nixpkgs.nixlore.dev>
+In-Reply-To: <516494@nixpkgs.nixlore.dev>
+References: <516494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516188
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516494#issuecomment-4376967855
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3e3c6aac6383bd2dd576ee13565f258f0dd2c7f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516494`
+Commit: `5e6ee11b06c0221302c34bd4a024bbaf73f45fed`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- copacetic
