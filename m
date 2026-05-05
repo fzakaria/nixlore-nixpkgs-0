@@ -1,15 +1,17 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wml: 2.32.0 -> 2.32.0-unstable-2025-12-23
-Date: Tue, 05 May 2026 00:29:56 +0000
-Message-ID: <512017.r4224484551@nixpkgs.nixlore.dev>
-In-Reply-To: <512017@nixpkgs.nixlore.dev>
-References: <512017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikits-odes{,-daepack}: fix build
+Date: Tue, 05 May 2026 00:32:24 +0000
+Message-ID: <511691.r4224491120@nixpkgs.nixlore.dev>
+In-Reply-To: <511691@nixpkgs.nixlore.dev>
+References: <511691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512017#pullrequestreview-4224484551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511691#pullrequestreview-4224491120
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
