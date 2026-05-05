@@ -1,15 +1,17 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: enable libkrun support when applicable
-Date: Tue, 05 May 2026 13:45:32 +0000
-Message-ID: <504644.c4379855679@nixpkgs.nixlore.dev>
-In-Reply-To: <504644@nixpkgs.nixlore.dev>
-References: <504644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cdb: 0.75 -> 20251021, modernize
+Date: Tue, 05 May 2026 14:24:24 +0000
+Message-ID: <504781.r4228911733@nixpkgs.nixlore.dev>
+In-Reply-To: <504781@nixpkgs.nixlore.dev>
+References: <504781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504644#issuecomment-4379855679
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504781#pullrequestreview-4228911733
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very cool, thanks @TerrorJack!
+Approved.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
