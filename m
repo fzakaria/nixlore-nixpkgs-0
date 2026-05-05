@@ -1,17 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: pgbackrest: project was archived
-Date: Tue, 05 May 2026 14:59:01 +0000
-Message-ID: <514043.c4380486298@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2026 18:15:48 +0000
+Message-ID: <514043.c4381850558@nixpkgs.nixlore.dev>
 In-Reply-To: <514043@nixpkgs.nixlore.dev>
 References: <514043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514043#issuecomment-4380486298
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514043#issuecomment-4381850558
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Substitute is available. Reference: https://thebuild.com/blog/2026/05/01/pgxbackup-continuity-support-for-pgbackrest/
+The README in the official repo says:
 
-I'd not consider that a proper substitute given the number of LLM-assisted commits that have been made already, and given the clear message from the pgbackrest maintainer himself - there will be no substitute needed, I'm sure.
+> I expect to make a more definitive announcement by the end of the week. Until then, please hold tight and know that we are actively working to revive pgBackRest.
+
+I'd suggest simply waiting for more news there. I believe it's beneficial for the package in nixpkgs to follow upstream as much as possible, and potentially package forks separately (if ever needed).
