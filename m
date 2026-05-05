@@ -1,32 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.geocoder: remove future
-Date: Tue, 05 May 2026 07:05:17 +0000
-Message-ID: <516760.c4377172464@nixpkgs.nixlore.dev>
-In-Reply-To: <516760@nixpkgs.nixlore.dev>
-References: <516760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.leanclient: 0.9.4 -> 0.10.0
+Date: Tue, 05 May 2026 07:08:10 +0000
+Message-ID: <516710.merged.1777964890@nixpkgs.nixlore.dev>
+In-Reply-To: <516710@nixpkgs.nixlore.dev>
+References: <516710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516760#issuecomment-4377172464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516710
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 516760`
-Commit: `9c9b2d4df2aaab3e14f72479df75706e886badde`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- malwoverview
-- malwoverview.dist
-- python313Packages.geocoder
-- python313Packages.geocoder.dist
-- python314Packages.geocoder
-- python314Packages.geocoder.dist
+Merged into master as d192ecd46f119885291c6d9f62092f6fda26d2b9.
