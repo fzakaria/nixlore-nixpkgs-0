@@ -1,86 +1,55 @@
-From: "sigasigasiga" <sigasigasiga@users.noreply.github.com>
+From: "dbeecham" <dbeecham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: github-copilot-cli: broken keychain support
-Date: Tue, 05 May 2026 14:58:46 +0000
-Message-ID: <516899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.age: 1.6.0 -> 1.7.0
+Date: Tue, 05 May 2026 14:58:47 +0000
+Message-ID: <516900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516899
-X-GitHub-Login: sigasigasiga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516900
+X-GitHub-Login: dbeecham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+[Release v1.7.0 for PG17](https://github.com/apache/age/releases/tag/PG17%2Fv1.7.0-rc0)
+[Release v1.7.0 for PG18](https://github.com/apache/age/releases/tag/PG18%2Fv1.7.0-rc0)
 
-- Unstable (26.05)
+I have not updated PG14/PG15, as there seem to be a breaking change between 1.5.0 -> 1.6.0 (see [Release v1.6.0 for PG14](https://github.com/apache/age/releases/tag/PG14%2Fv1.6.0-rc0)). Version 1.6.0 is still latest for PG16.
 
-### Describe the bug
+Please double-check this MR before merging. Thank you.
 
-After `/login`, this message is shown to the user:
-```
- The system vault (keychain, keyring, password manager, etc.) is not available. You may need to install one.
- Would you like to store the token in the plain text config file instead?
-```
+## Things done
 
-### Steps to reproduce
+I built the package against PostgreSQL 18 and ran `CREATE EXTENSION age`. I have not built the package against PostgreSQL 17, only prefetched the hash. There should be no changes for PG16 and below.
 
-```nix
-services.gnome.gnome-keyring.enable = true;
-environment.systemPackages = with pkgs; [
-  github-copilot-cli
-  libsecret
-]
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Expected behaviour
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-The error message is not shown and the credentials are stored in the GNOME Keyring
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.0.3, NixOS, 26.05 (Yarara), 26.05.20260430.15f4ee4`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.6`
- - channels(root): `"nixos-25.11"`
- - nixpkgs: `/nix/store/wjfxdzblindbl9sp2hbwhi4iyh5jh348-source`
-
-### Notify maintainers
-
-@dbreyfogle 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/516899
+GitHub: https://github.com/NixOS/nixpkgs/pull/516900
+base-commit: b80a785a1e84b60af767cc6cabc48857da0c0c5d
