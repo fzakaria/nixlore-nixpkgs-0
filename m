@@ -1,17 +1,27 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guac: init at 0.0.2
-Date: Tue, 05 May 2026 11:56:20 +0000
-Message-ID: <513459.r4227687359@nixpkgs.nixlore.dev>
-In-Reply-To: <513459@nixpkgs.nixlore.dev>
-References: <513459@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.35.0_=E2=86=92_2.36.0?=
+Date: Tue, 05 May 2026 12:05:29 +0000
+Message-ID: <513478.c4379013545@nixpkgs.nixlore.dev>
+In-Reply-To: <513478@nixpkgs.nixlore.dev>
+References: <513478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513459#pullrequestreview-4227687359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513478#issuecomment-4379013545
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Thank you for your contribution to nixpkgs. Unfortunately, we do not accept new packages that do not have a maintainer. If you would like to add and maintain this yourself, please do! If you're not sure what that means, see the [nixpkgs maintainer documentation](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#nixpkgs-maintainers). If you have any questions, feel free to reach out.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513478`
+Commit: `248d497547398dd866c2e9a748095974f23cfe59`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mozillavpn
