@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.steam-controller: set license
-Date: Tue, 05 May 2026 09:24:12 +0000
-Message-ID: <516541.merged.1777973052@nixpkgs.nixlore.dev>
-In-Reply-To: <516541@nixpkgs.nixlore.dev>
-References: <516541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] deno: cleanups, potential infrequent build failure fix
+Date: Tue, 05 May 2026 09:36:43 +0000
+Message-ID: <516229.r4226848378@nixpkgs.nixlore.dev>
+In-Reply-To: <516229@nixpkgs.nixlore.dev>
+References: <516229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516541
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516229#pullrequestreview-4226848378
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f814e3dbc2c659cf3d9058c8b323eaf970622e17.
+Approved.
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
