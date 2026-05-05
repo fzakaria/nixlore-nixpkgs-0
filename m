@@ -1,48 +1,37 @@
-From: "Tombert" <Tombert@users.noreply.github.com>
+From: "Thomas Gebert" <thomas@gebert.app>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bigpemu: 1.21 -> 1.22
-Date: Tue, 05 May 2026 00:25:19 +0000
-Message-ID: <516688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bigpemu: 1.21 -> 1.22
+Date: Tue, 05 May 2026 00:25:20 +0000
+Message-ID: <516688.patch.b1491fd77654@nixpkgs.nixlore.dev>
+In-Reply-To: <516688@nixpkgs.nixlore.dev>
+References: <516688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516688/commits/b1491fd776548624a1ea70e64b2452c4d923c758
 X-GitHub-Login: Tombert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Bumped version of bigpemu to 1.22
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516688
-base-commit: 9753660c35968c96d1f8e1c25f04b08d547e9105
+ pkgs/by-name/bi/bigpemu/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bigpemu/package.nix b/pkgs/by-name/bi/bigpemu/package.nix
+index f6ca7b38f407..cb270a44c39d 100644
+--- a/pkgs/by-name/bi/bigpemu/package.nix
++++ b/pkgs/by-name/bi/bigpemu/package.nix
+@@ -11,12 +11,12 @@
+ let
+   bigpemu-unwrapped = stdenv.mkDerivation rec {
+     pname = "BigPEmu";
+-    version = "1.21";
++    version = "1.22";
+     src = fetchurl {
+       url = "https://www.richwhitehouse.com/jaguar/builds/BigPEmu_Linux64_v${
+         builtins.replaceStrings [ "." ] [ "" ] version
+       }.tar.gz";
+-      hash = "sha256-DCHgGZMmi2R0PFhAgxNh/jzuT1ONjrofFgO04cgacrA=";
++      hash = "sha256-z1r04qdZ6LNqGb3HwpCMeyKP6vYJz2hAVsIyHAfJsbU=";
+     };
+ 
+     installPhase = ''
