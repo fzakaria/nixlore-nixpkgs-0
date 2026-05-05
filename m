@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.jobspy: 1.1.79 -> 1.1.82
-Date: Tue, 05 May 2026 16:12:02 +0000
-Message-ID: <475234.closed.1777997522@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2026 16:12:07 +0000
+Message-ID: <475234.reopened.1777997527@nixpkgs.nixlore.dev>
 In-Reply-To: <475234@nixpkgs.nixlore.dev>
 References: <475234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
