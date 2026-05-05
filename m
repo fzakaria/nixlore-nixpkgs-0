@@ -1,53 +1,24 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paml: fix build with GCC 15
-Date: Tue, 05 May 2026 14:54:21 +0000
-Message-ID: <516895.patch.658cb5ee7638@nixpkgs.nixlore.dev>
-In-Reply-To: <516895@nixpkgs.nixlore.dev>
-References: <516895@nixpkgs.nixlore.dev>
+Subject: ci/eval/compare: mass rebuids will ping non-relevant maintainers
+Date: Tue, 05 May 2026 14:56:23 +0000
+Message-ID: <516896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516895/commits/658cb5ee7638a146333e7d9424a9a2df85286408
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516896
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../paml/fix-ProcessNodeAnnotation-declaration.patch  | 11 +++++++++++
- pkgs/by-name/pa/paml/package.nix                      |  5 +++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/by-name/pa/paml/fix-ProcessNodeAnnotation-declaration.patch
+Because of the way [ci/eval/compare/maintainers.nix](https://github.com/NixOS/nixpkgs/blob/master/ci/eval/compare/maintainers.nix) is implemented, if a mass-rebuild PR edits `all-packages.nix`, maintainers for a bunch of non-relevant packages will get pinged. Specifically, it will be packages which have their `description`, `longDescription`, `maintainers`, or `teams` set in `all-packages.nix`.
 
-diff --git a/pkgs/by-name/pa/paml/fix-ProcessNodeAnnotation-declaration.patch b/pkgs/by-name/pa/paml/fix-ProcessNodeAnnotation-declaration.patch
-new file mode 100644
-index 000000000000..ffe065566ec0
---- /dev/null
-+++ b/pkgs/by-name/pa/paml/fix-ProcessNodeAnnotation-declaration.patch
-@@ -0,0 +1,11 @@
-+--- a/src/mcmctree.c
-++++ b/src/mcmctree.c
-+@@ -42,7 +42,7 @@ extern double PjumpOptimum;
-+
-+ int GetOptions(char *ctlf);
-+ int ReadTreeSeqs(FILE*fout);
-+-int ProcessNodeAnnotation();
-++int ProcessNodeAnnotation(int* haslabel);
-+ int ReadBlengthGH(char infile[]);
-+ int GenerateBlengthGH(char infile[]);
-+ int GetMem(void);
-diff --git a/pkgs/by-name/pa/paml/package.nix b/pkgs/by-name/pa/paml/package.nix
-index 5de83b4b243a..2910b1f3f966 100644
---- a/pkgs/by-name/pa/paml/package.nix
-+++ b/pkgs/by-name/pa/paml/package.nix
-@@ -15,6 +15,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-P/oHaLxoQzjFuvmHyRdShHv1ayruy6O/I9w8aTyya2s=";
-   };
- 
-+  patches = [
-+    # https://github.com/abacus-gene/paml/pull/78
-+    ./fix-ProcessNodeAnnotation-declaration.patch
-+  ];
-+
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-D_POSIX_C_SOURCE";
- 
-   preBuild = ''
+As a particular example, the @NixOS/security-review team was pinged in #431131 because it's listed as a team maintainer of `git-doc`, which was among the packages rebuilt _and_ has its `description` set in `all-packages.nix`.
+
+I see three ways to avoid/mitigate this:
+
+1. Add an exception in `maintainers.nix` for `all-packages.nix`,
+2. Move all `description`/`longDescription`/`maintainers`/`teams` settings out of `all-packages.nix`,
+3. Change the "changed files" logic into a "changed file ranges" logic, to gracefully and correctly handle cases like this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/516896
