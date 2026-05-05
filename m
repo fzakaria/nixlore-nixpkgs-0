@@ -1,26 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] malwoverview: 6.1.1 -> 8.0.1
-Date: Tue, 05 May 2026 07:08:34 +0000
-Message-ID: <515976.rc3186617604@nixpkgs.nixlore.dev>
-In-Reply-To: <515976.patch.ad333221a5e1@nixpkgs.nixlore.dev>
-References: <515976@nixpkgs.nixlore.dev> <515976.patch.ad333221a5e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [25.11] fluxcd: 2.7.5 -> 2.8.6
+Date: Tue, 05 May 2026 07:10:01 +0000
+Message-ID: <515651.c4377195090@nixpkgs.nixlore.dev>
+In-Reply-To: <515651@nixpkgs.nixlore.dev>
+References: <515651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515976#discussion_r3186617604
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515651#issuecomment-4377195090
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/malwoverview/package.nix b/pkgs/by-name/ma/malwoverview/package.nix
-> @@ -1,30 +1,34 @@
->  {
->    lib,
->    fetchFromGitHub,
-> -  python3,
-> +  # Pinned to Python 3.12 because future-1.0.0 is not supported for Python 3.13:
-> +  # error: future-1.0.0 not supported for interpreter python3.13
-> +  python312Packages,
->  }:
+> If we want to also add #515726 and #515746 which are new and have now merged, I also have those prepped and can push them here. Let me know if I should :)
 
-`geocoder` (https://github.com/NixOS/nixpkgs/pull/516760) is the issue here. I fixed that.
+Go ahead :D
+
+Once we have all these changes in 25.11 we can just continue using the automatic backport workflow.
