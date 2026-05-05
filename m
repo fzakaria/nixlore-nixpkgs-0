@@ -1,50 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.music-assistant-client: 1.3.3 -> 1.3.5
-Date: Tue, 05 May 2026 17:51:50 +0000
-Message-ID: <516957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.music-assistant-models: 1.1.89 -> 1.1.115
+Date: Tue, 05 May 2026 17:51:51 +0000
+Message-ID: <516957.patch.2369d6bafb17@nixpkgs.nixlore.dev>
+In-Reply-To: <516957@nixpkgs.nixlore.dev>
+References: <516957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516957/commits/2369d6bafb171c2332f825466d1e9138aa2427d5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/music-assistant/client/compare/1.3.3...1.3.5
+Diff: https://github.com/music-assistant/models/compare/1.1.89...1.1.115
 
-Changelog: https://github.com/music-assistant/client/releases/tag/1.3.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/music-assistant/models/releases/tag/1.1.115
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516957
-base-commit: 81d04d21c83b7924c75ae22699b009a98d4785e6
+ .../python-modules/music-assistant-models/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/music-assistant-models/default.nix b/pkgs/development/python-modules/music-assistant-models/default.nix
+index 74607350c725..7f2b91bb4c1d 100644
+--- a/pkgs/development/python-modules/music-assistant-models/default.nix
++++ b/pkgs/development/python-modules/music-assistant-models/default.nix
+@@ -23,14 +23,14 @@ buildPythonPackage (finalAttrs: {
+   pname = "music-assistant-models";
+   # Must be compatible with music-assistant-client package
+   # nixpkgs-update: no auto update
+-  version = "1.1.89";
++  version = "1.1.115";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "music-assistant";
+     repo = "models";
+     tag = finalAttrs.version;
+-    hash = "sha256-/eNCgAB5G8g1r2fcW27lySEqg+q/1bJvwwyntigGWjo=";
++    hash = "sha256-oEXL0B8JNH4PcltpES375ov7QGs+gtYKlMGr1B7BlKY=";
+   };
+ 
+   postPatch = ''
