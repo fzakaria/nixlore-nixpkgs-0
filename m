@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deezer-desktop: 7.1.170 -> 7.1.180
-Date: Tue, 05 May 2026 15:08:11 +0000
-Message-ID: <516447.c4380554582@nixpkgs.nixlore.dev>
-In-Reply-To: <516447@nixpkgs.nixlore.dev>
-References: <516447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Add extra substitution for `bashcompletiondir` in M4 script
+Date: Tue, 05 May 2026 15:15:25 +0000
+Message-ID: <516228.c4380608244@nixpkgs.nixlore.dev>
+In-Reply-To: <516228@nixpkgs.nixlore.dev>
+References: <516228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516447#issuecomment-4380554582
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516228#issuecomment-4380608244
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #516904
+Since this is a config issue, and not a packaging issue, I'm going to close it.
