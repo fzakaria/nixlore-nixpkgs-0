@@ -1,13 +1,13 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lely-core: fix build with gcc15
-Date: Tue, 05 May 2026 21:58:35 +0000
-Message-ID: <510807.rc3191826152@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2026 22:45:07 +0000
+Message-ID: <510807.rc3191995557@nixpkgs.nixlore.dev>
 In-Reply-To: <510807.rc3130245289@nixpkgs.nixlore.dev>
 References: <510807@nixpkgs.nixlore.dev> <510807.rc3130245289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510807#discussion_r3191826152
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510807#discussion_r3191995557
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-Could you kindly share why you think applying a upstream commit as patch is a bad idea?
-This package has been broken for several months and release-26.05 is imminent.
-Looking at the commits since last upstream release they are mostly compiler fixes so I think it's better to fetch the specific commit for us instead of updating to the last commit (unless upstream make a release, of course).
+I don't think it is a bad idea.
+I had just hoped upstream would respond by a release.
+But it's been two weeks now; I think we tried not deviating from upstream.
