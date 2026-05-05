@@ -1,13 +1,13 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/lasuite-docs: admin improvements
-Date: Mon, 04 May 2026 14:18:20 +0000
-Message-ID: <482329.rc3182183121@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2026 07:55:18 +0000
+Message-ID: <482329.rc3186837183@nixpkgs.nixlore.dev>
 In-Reply-To: <482329.rc3180100503@nixpkgs.nixlore.dev>
 References: <482329@nixpkgs.nixlore.dev> <482329.rc3180100503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482329#discussion_r3182183121
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482329#discussion_r3186837183
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        };
 > +
 
-Done.
+The location part is still wrong.
