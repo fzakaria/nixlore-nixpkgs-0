@@ -1,15 +1,20 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpredict-unstable: 2.2.1-unstable-2025-09-20 -> 2.5.1-unstable-2026-04-09
-Date: Fri, 01 May 2026 23:59:20 +0000
-Message-ID: <475281.closed.1777679960@nixpkgs.nixlore.dev>
-In-Reply-To: <475281@nixpkgs.nixlore.dev>
-References: <475281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/blueman: Add option to enable Blueman tray applet
+Date: Tue, 05 May 2026 10:54:08 +0000
+Message-ID: <475107.c4378573571@nixpkgs.nixlore.dev>
+In-Reply-To: <475107@nixpkgs.nixlore.dev>
+References: <475107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475281
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475107#issuecomment-4378573571
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@2hexed @SuperSandro2000 Please revert as this directly conflicts with the included systemd unit files (see #514705), at least on unstable:
+```
+blueman-applet.service: Service has more than one ExecStart= setting, which is only allowed for Type=oneshot services. Refusing.
+```
+
+Was this tested at all?
