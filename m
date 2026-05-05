@@ -1,26 +1,48 @@
-From: "dbeecham" <dbeecham@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.age: 1.6.0 -> 1.7.0
-Date: Tue, 05 May 2026 15:36:29 +0000
-Message-ID: <516900.rc3189705510@nixpkgs.nixlore.dev>
-In-Reply-To: <516900.rc3189656251@nixpkgs.nixlore.dev>
-References: <516900@nixpkgs.nixlore.dev> <516900.rc3189656251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.switchboard-plug-sound: 8.0.2 -> 8.0.3
+Date: Tue, 05 May 2026 15:36:58 +0000
+Message-ID: <516915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516900#discussion_r3189705510
-X-GitHub-Login: dbeecham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516915
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/age.nix b/pkgs/servers/sql/postgresql/ext/age.nix
-> @@ -11,9 +11,8 @@
->  
->  let
->    hashes = {
-> -    # Issue tracking PostgreSQL 18 support: https://github.com/apache/age/issues/2164
-> -    # "18" = "";
-> -    "17" = "sha256-gqoAhVqQaDhe5CIcTc//1HonQLP1zoBIGuCQuXsJy+A=";
-> +    "18" = "sha256-Hqjg62YLTLEa6wRA5S4MAIED7Hobtiih4E55cSzVTqE";
-> +    "17" = "sha256-azniOvaX+ceAbKdsjRJH4wkbtSIMjVY0wii/PB+OGIw=";
+https://github.com/elementary/settings-sound/compare/8.0.2...8.0.3
 
-Resolved. Thank you.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516915
+base-commit: b80a785a1e84b60af767cc6cabc48857da0c0c5d
