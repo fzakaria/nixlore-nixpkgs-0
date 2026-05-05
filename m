@@ -1,19 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.heudiconv: 1.3.4 -> 1.4.0
-Date: Tue, 05 May 2026 14:08:09 +0000
-Message-ID: <516869.r4228774217@nixpkgs.nixlore.dev>
-In-Reply-To: <516869@nixpkgs.nixlore.dev>
-References: <516869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.tomlua: init at 1.1.5
+Date: Tue, 05 May 2026 14:08:56 +0000
+Message-ID: <516854.rc3189080373@nixpkgs.nixlore.dev>
+In-Reply-To: <516854.rc3189036801@nixpkgs.nixlore.dev>
+References: <516854@nixpkgs.nixlore.dev> <516854.rc3189036801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516869#pullrequestreview-4228774217
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516854#discussion_r3189080373
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -1240,6 +1240,39 @@ in
+> [...]
+> +        LIBDIR = placeholder "out" + "/lib/lua/" + (finalAttrs.passthru.luaModule or lua).luaversion;
+> +        LUADIR = placeholder "out" + "/share/lua/" + (finalAttrs.passthru.luaModule or lua).luaversion;
+> +        LIBFLAG =
+> +          if (finalAttrs.passthru.luaModule or lua).stdenv.isDarwin then
+> +            "-bundle -undefined dynamic_lookup"
+> +          else
+> +            "-shared";
+> +      };
 
-[diff](https://github.com/nipy/heudiconv/compare/v1.3.4...v1.4.0)
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Neither are no.
