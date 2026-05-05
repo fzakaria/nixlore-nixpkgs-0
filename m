@@ -1,33 +1,32 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wdt: fix build with newer boost
-Date: Tue, 05 May 2026 07:03:50 +0000
-Message-ID: <516761.patch.21a96776700d@nixpkgs.nixlore.dev>
-In-Reply-To: <516761@nixpkgs.nixlore.dev>
-References: <516761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.geocoder: remove future
+Date: Tue, 05 May 2026 07:05:17 +0000
+Message-ID: <516760.c4377172464@nixpkgs.nixlore.dev>
+In-Reply-To: <516760@nixpkgs.nixlore.dev>
+References: <516760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516761/commits/21a96776700ddf43a22262cf132036120e8bfffb
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516760#issuecomment-4377172464
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wd/wdt/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wd/wdt/package.nix b/pkgs/by-name/wd/wdt/package.nix
-index 893a15a3f87e..1ee08b3aef53 100644
---- a/pkgs/by-name/wd/wdt/package.nix
-+++ b/pkgs/by-name/wd/wdt/package.nix
-@@ -53,7 +53,9 @@ stdenv.mkDerivation {
- 
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
--      --replace-fail "cmake_minimum_required(VERSION 3.2)" "cmake_minimum_required(VERSION 3.10)"
-+      --replace-fail "cmake_minimum_required(VERSION 3.2)" "cmake_minimum_required(VERSION 3.10)" \
-+      --replace-fail "find_package(Boost COMPONENTS system filesystem REQUIRED)" \
-+        "find_package(Boost COMPONENTS filesystem REQUIRED)"
-   '';
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516760`
+Commit: `9c9b2d4df2aaab3e14f72479df75706e886badde`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- malwoverview
+- malwoverview.dist
+- python313Packages.geocoder
+- python313Packages.geocoder.dist
+- python314Packages.geocoder
+- python314Packages.geocoder.dist
