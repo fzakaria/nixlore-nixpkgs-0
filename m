@@ -1,31 +1,36 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.tomlua: init at 1.1.5
-Date: Tue, 05 May 2026 13:53:06 +0000
-Message-ID: <516854.rc3188964824@nixpkgs.nixlore.dev>
-In-Reply-To: <516854@nixpkgs.nixlore.dev>
-References: <516854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nutpie: skip failing tests
+Date: Tue, 05 May 2026 13:53:20 +0000
+Message-ID: <516866.c4379919604@nixpkgs.nixlore.dev>
+In-Reply-To: <516866@nixpkgs.nixlore.dev>
+References: <516866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516854#discussion_r3188964824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516866#issuecomment-4379919604
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/tomlua/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/tomlua/default.nix
-> @@ -0,0 +1,7 @@
-> +{ vimUtils, neovim-unwrapped, ... }:
-> +vimUtils.toVimPlugin (
-> +  neovim-unwrapped.lua.pkgs.tomlua.overrideAttrs rec {
-> +    LUADIR = placeholder "out" + "/lua";
-> +    LIBDIR = LUADIR;
-> +  }
+## `nixpkgs-review` result
 
-```suggestion
-  neovim-unwrapped.lua.pkgs.tomlua.overrideAttrs (old: {
-    env = (old.env or {}) // (rec {
-      LUADIR = placeholder "out" + "/lua";
-      LIBDIR = LUADIR;
-    });
-  })
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516866`
+Commit: `3e50e5c674a89377b4a7ca60423ad00dc22033c6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.nutpie
+- python313Packages.nutpie.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.nutpie
+- python313Packages.nutpie.dist
