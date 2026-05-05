@@ -1,15 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slade-unstable: 3.2.12-unstable-2026-02-21 -> 3.2.12-unstable-2026-04-27
-Date: Tue, 05 May 2026 15:57:52 +0000
-Message-ID: <516838.c4380920164@nixpkgs.nixlore.dev>
-In-Reply-To: <516838@nixpkgs.nixlore.dev>
-References: <516838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.age: 1.6.0 -> 1.7.0
+Date: Tue, 05 May 2026 15:58:08 +0000
+Message-ID: <516900.merged.1777996688@nixpkgs.nixlore.dev>
+In-Reply-To: <516900@nixpkgs.nixlore.dev>
+References: <516900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516838#issuecomment-4380920164
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516900
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 98ec6a679f9cebeb6335158ed5ab0ca47397c511.
