@@ -1,17 +1,15 @@
-From: "illia-bobyr" <illia-bobyr@users.noreply.github.com>
+From: "ssnoer" <ssnoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomacs: 3.21.1 -> 3.22.0
-Date: Tue, 05 May 2026 06:56:47 +0000
-Message-ID: <513328.c4377132639@nixpkgs.nixlore.dev>
-In-Reply-To: <513328@nixpkgs.nixlore.dev>
-References: <513328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcitx5-sitelen-pona: init at 1.1.0
+Date: Tue, 05 May 2026 08:10:08 +0000
+Message-ID: <513522.c4377538839@nixpkgs.nixlore.dev>
+In-Reply-To: <513522@nixpkgs.nixlore.dev>
+References: <513522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513328#issuecomment-4377132639
-X-GitHub-Login: illia-bobyr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513522#issuecomment-4377538839
+X-GitHub-Login: ssnoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the new release is indeed happening soon it probably is OK to leave it as is.
-I just noticed a considerable number of `backport-xxx-to-release-25.11` branches when I was running `git pull` just now.
-AFAIU, NixOS releases become deprecated as soon as the next one comes out, so the gain seems rather minimal.
+I am asking kindly, if anyone with experience with fcitx5 has the time to review this pr. (@berberman, @GovanifY)
