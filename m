@@ -1,36 +1,31 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 73/93] comic-relief: remove superflous usage of pname
-Date: Tue, 05 May 2026 18:04:59 +0000
-Message-ID: <516961.patch.3277a961cb86@nixpkgs.nixlore.dev>
+Subject: [PATCH 74/93] convertx: remove superflous usage of pname
+Date: Tue, 05 May 2026 18:05:00 +0000
+Message-ID: <516961.patch.15ff9a43a716@nixpkgs.nixlore.dev>
 In-Reply-To: <516961@nixpkgs.nixlore.dev>
 References: <516961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516961/commits/3277a961cb86deffe4ae0e538e327e94d3ace253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516961/commits/15ff9a43a71694175f92d704d5818cc254d2cd53
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/comic-relief/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/convertx/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/comic-relief/package.nix b/pkgs/by-name/co/comic-relief/package.nix
-index 1d36c8a80d61..09a8195818cb 100644
---- a/pkgs/by-name/co/comic-relief/package.nix
-+++ b/pkgs/by-name/co/comic-relief/package.nix
-@@ -18,11 +18,11 @@ stdenvNoCC.mkDerivation rec {
-     runHook preInstall
+diff --git a/pkgs/by-name/co/convertx/package.nix b/pkgs/by-name/co/convertx/package.nix
+index 153ab012903a..88aa2c981a9e 100644
+--- a/pkgs/by-name/co/convertx/package.nix
++++ b/pkgs/by-name/co/convertx/package.nix
+@@ -44,7 +44,7 @@ let
+   };
  
-     mkdir -p $out/etc/fonts/conf.d
--    mkdir -p $out/share/doc/${pname}-${version}
-+    mkdir -p $out/share/doc/comic-relief-${version}
-     mkdir -p $out/share/fonts/truetype
-     cp -v ${./comic-sans-ms-alias.conf}     $out/etc/fonts/conf.d/30-comic-sans-ms.conf
-     cp *.ttf      -d $out/share/fonts/truetype
--    cp FONTLOG.txt -d $out/share/doc/${pname}-${version}
-+    cp FONTLOG.txt -d $out/share/doc/comic-relief-${version}
+   node_modules = stdenv.mkDerivation (finalAttrs: {
+-    pname = "${pname}-node_modules";
++    pname = "convertx-node_modules";
+     inherit version src;
  
-     runHook postInstall
-   '';
+     dontConfigure = true;
