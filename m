@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlflow: 3.3.1 -> 3.6.0
-Date: Tue, 28 Apr 2026 16:28:27 +0000
-Message-ID: <465040.closed.1777393707@nixpkgs.nixlore.dev>
-In-Reply-To: <465040@nixpkgs.nixlore.dev>
-References: <465040@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `python3.withPackages (ps: [ ps.spacy ])`
+Date: Tue, 05 May 2026 15:15:55 +0000
+Message-ID: <464762.closed.1777994155@nixpkgs.nixlore.dev>
+In-Reply-To: <464762@nixpkgs.nixlore.dev>
+References: <464762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465040
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464762
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
