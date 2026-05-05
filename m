@@ -1,27 +1,17 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python313Packages.celery
+Subject: Re: [PATCH 0/2] supermodel: 0-unstable-2025-04-17 -> 0-unstable-2026-03-01; fix build with GCC 15
 Date: Tue, 05 May 2026 07:13:10 +0000
-Message-ID: <516582.c4377209906@nixpkgs.nixlore.dev>
-In-Reply-To: <516582@nixpkgs.nixlore.dev>
-References: <516582@nixpkgs.nixlore.dev>
+Message-ID: <516741.r4225976032@nixpkgs.nixlore.dev>
+In-Reply-To: <516741@nixpkgs.nixlore.dev>
+References: <516741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516582#issuecomment-4377209906
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516741#pullrequestreview-4225976032
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On each build I am seeing different tests fail. In one run it's:
-```
-FAILED t/unit/backends/test_database.py::test_DatabaseBackend::test_mark_as_done - sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: ...
-FAILED t/unit/backends/test_database.py::test_DatabaseBackend::test_mark_as_started - AssertionError: assert 'PENDING' == 'STARTED'
-FAILED t/unit/backends/test_database.py::test_DatabaseBackend::test_mark_as_revoked - sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: ...
-FAILED t/unit/backends/test_database.py::test_DatabaseBackend::test_cleanup - sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: ...
-```
-while on the next it is:
-```
-FAILED t/unit/backends/test_database.py::test_DatabaseBackend::test_mark_as_done - sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: ...
-```
+Approved.
 
-In two different runs, git bisect identified two different commits. Unless I'm holding it wrong, this appears to be an issue of reproducability.
+Reviewed-by: msanft <msanft@users.noreply.github.com>
