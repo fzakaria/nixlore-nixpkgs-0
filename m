@@ -1,50 +1,81 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] passless: init at 0.11.2
-Date: Tue, 05 May 2026 14:18:16 +0000
-Message-ID: <516879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] passless: init at 0.12.0
+Date: Tue, 05 May 2026 14:18:17 +0000
+Message-ID: <516879.patch.97ad497ca18f@nixpkgs.nixlore.dev>
+In-Reply-To: <516879@nixpkgs.nixlore.dev>
+References: <516879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516879/commits/97ad497ca18f4896740632759e983f56f47e5855
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A neat utility for using Webauthn Passkeys with password-store
-
-https://github.com/pando85/passless
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516879
-base-commit: adaba46e080fbc8a3ddc2852b61d075fa01e7726
+ pkgs/by-name/pa/passless/package.nix | 56 ++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/pa/passless/package.nix
+
+diff --git a/pkgs/by-name/pa/passless/package.nix b/pkgs/by-name/pa/passless/package.nix
+new file mode 100644
+index 000000000000..844a9ba6652d
+--- /dev/null
++++ b/pkgs/by-name/pa/passless/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  installShellFiles,
++  udev,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "passless";
++  version = "0.12.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "pando85";
++    repo = "passless";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-tPlCiXokONUswwEDB2e23gR/NU6G+VYHgqfE+RyRsxw=";
++  };
++
++  cargoHash = "sha256-cNVmzK/W1jER6eK33JgFVnAN/6vGY4gw3GHB/H5DbIQ=";
++
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++  ];
++
++  buildInputs = [
++    udev
++  ];
++
++  postInstall = ''
++    install -Dm644 contrib/udev/* $out/etc/udev/rules.d
++
++    export COMPLETIONS="target/${stdenv.targetPlatform.config}/$cargoBuildType/build/passless-rs-*/out/completions"
++
++    installShellCompletion --cmd passless \
++      --bash $COMPLETIONS/passless.bash \
++      --fish $COMPLETIONS/passless.fish \
++      --zsh $COMPLETIONS/_passless
++  '';
++
++  meta = {
++    homepage = "https://github.com/pando85/passless";
++    description = "Virtual FIDO2 device and client FIDO 2 utility";
++    changelog = "https://github.com/pando85/passless/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "passless";
++    maintainers = [ lib.maintainers.erictapen ];
++    platforms = lib.platforms.linux;
++  };
++
++})
