@@ -1,17 +1,25 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: 13.3.0 -> 14.0rc1
-Date: Mon, 04 May 2026 23:52:03 +0000
-Message-ID: <507424.c4375428915@nixpkgs.nixlore.dev>
-In-Reply-To: <507424@nixpkgs.nixlore.dev>
-References: <507424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asyncinotify: 4.4.0 -> 4.4.4
+Date: Tue, 05 May 2026 04:54:19 +0000
+Message-ID: <507537.r4225353737@nixpkgs.nixlore.dev>
+In-Reply-To: <507537@nixpkgs.nixlore.dev>
+References: <507537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507424#issuecomment-4375428915
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507537#pullrequestreview-4225353737
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed on portals. My first foray into Wayland was with Sway years ago, and I gave up on it then because I couldn't get portals work for screencasting. I'm convinced at this point that explicitly providing `config` for those is a must for better results, unless you use the giants like GNOME or KDE. Something like the above snippet might be of use, I prefer setting portals through a NixOS module.
+Approved.
 
-That said, I'll take another look at the packaging when I can and see if and how it causes those issues for certain setups. Certainly would be good to address this sooner than later.
+> ❌ 2 packages failed to build:
+> 
+>   * tests.home-assistant-components.otbr
+> 
+>   * tests.home-assistant-components.shelly
+
+They also fail on master
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
