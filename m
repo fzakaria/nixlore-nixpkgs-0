@@ -1,27 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copacetic: 0.11.1 -> 0.13.0
-Date: Tue, 05 May 2026 06:25:47 +0000
-Message-ID: <516494.c4376967855@nixpkgs.nixlore.dev>
-In-Reply-To: <516494@nixpkgs.nixlore.dev>
-References: <516494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/lint-commits: confirm Git names/emails are present
+Date: Tue, 05 May 2026 06:31:18 +0000
+Message-ID: <516199.rc3186445275@nixpkgs.nixlore.dev>
+In-Reply-To: <516199.patch.4d776b467032@nixpkgs.nixlore.dev>
+References: <516199@nixpkgs.nixlore.dev> <516199.patch.4d776b467032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516494#issuecomment-4376967855
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516199#discussion_r3186445275
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/ci/github-script/lint-commits.js b/ci/github-script/lint-commits.js
+> @@ -152,4 +165,59 @@ async function checkCommitMessages({ github, context, core, repoPath }) {
+> [...]
+> -module.exports = checkCommitMessages
+> +/**
+> + * @param {{
+> + *  commits: Commit[],
+> + *  core: import('@actions/core'),
+> + * }} CheckGitFieldsProps
+> + */
+> +async function checkGitFields({ commits, core }) {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Would 
+```suggestion
+async function checkCommitFields({ commits, core }) {
+```
+or
 
-Command: `nixpkgs-review pr 516494`
-Commit: `5e6ee11b06c0221302c34bd4a024bbaf73f45fed`
+```suggestion
+async function checkCommitMetadata({ commits, core }) {
+```
+make more sense?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- copacetic
+Either is more consistent with `checkCommitMessages`
