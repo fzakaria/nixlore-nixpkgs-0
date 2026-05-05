@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiounifi: 89 -> 90
-Date: Tue, 05 May 2026 04:50:35 +0000
-Message-ID: <516736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiounifi: 89 -> 90
+Date: Tue, 05 May 2026 04:50:36 +0000
+Message-ID: <516736.patch.1fa85eef71ec@nixpkgs.nixlore.dev>
+In-Reply-To: <516736@nixpkgs.nixlore.dev>
+References: <516736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516736/commits/1fa85eef71ecbcbfebc13981af89700602639909
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,51 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Kane610/aiounifi/compare/v89...v90
 
 Changelog: https://github.com/Kane610/aiounifi/releases/tag/v90
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516736
-base-commit: 549bd84d6279f9852cae6225e372cc67fb91a4c1
+ pkgs/development/python-modules/aiounifi/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
+index 7f45f74dbd60..a174d203266a 100644
+--- a/pkgs/development/python-modules/aiounifi/default.nix
++++ b/pkgs/development/python-modules/aiounifi/default.nix
+@@ -5,6 +5,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   orjson,
++  pyotp,
+   pytest-aiohttp,
+   pytest-asyncio,
+   pytest-cov-stub,
+@@ -17,7 +18,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aiounifi";
+-  version = "89";
++  version = "90";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.13";
+@@ -26,12 +27,12 @@ buildPythonPackage (finalAttrs: {
+     owner = "Kane610";
+     repo = "aiounifi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-SkvT2rwKbdQkuKunWzp439k4sTTBSLjEtYbR1cHhLKc=";
++    hash = "sha256-xM2x4SwVav2gsuG0G1hJjg4AcdsuCYf3O1fma++EYow=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools==82.0.0" "setuptools" \
++      --replace-fail "setuptools==82.0.1" "setuptools" \
+       --replace-fail "wheel==0.46.3" "wheel"
+   '';
+ 
+@@ -40,6 +41,7 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     aiohttp
+     orjson
++    pyotp
+     segno
+   ];
+ 
