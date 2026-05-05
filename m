@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paml: fix build with GCC 15
-Date: Tue, 05 May 2026 21:23:04 +0000
-Message-ID: <516895.merged.1778016184@nixpkgs.nixlore.dev>
-In-Reply-To: <516895@nixpkgs.nixlore.dev>
-References: <516895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-runner: 1.8.1 -> 1.9.0
+Date: Tue, 05 May 2026 21:24:15 +0000
+Message-ID: <517017.r4231699148@nixpkgs.nixlore.dev>
+In-Reply-To: <517017@nixpkgs.nixlore.dev>
+References: <517017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516895
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517017#pullrequestreview-4231699148
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 498abf6aa4328cbab35486cb3b29d7a8681e6d0f.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
