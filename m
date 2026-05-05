@@ -1,52 +1,39 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wdt: 1.27.1612021-unstable-2026-01-28 -> 1.27.1612021-unstable-2026-02-26; fix build with newer boost
-Date: Tue, 05 May 2026 07:03:48 +0000
-Message-ID: <516761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wdt: 1.27.1612021-unstable-2026-01-28 -> 1.27.1612021-unstable-2026-02-26
+Date: Tue, 05 May 2026 07:03:49 +0000
+Message-ID: <516761.patch.47db4dc080f2@nixpkgs.nixlore.dev>
+In-Reply-To: <516761@nixpkgs.nixlore.dev>
+References: <516761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516761/commits/47db4dc080f28747fe4e67e982a8f26bedfab824
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebook/wdt/compare/8529231cd0906876f5ed5902d026bf313fa2ef98...8e72c3f16ef471919f93815e9518ae2c4e81cc15
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/327225816)](https://hydra.nixos.org/build/327225816)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516761
-base-commit: 6346ca6ec977d7aabb623e3cf1347f1796539451
+ pkgs/by-name/wd/wdt/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wd/wdt/package.nix b/pkgs/by-name/wd/wdt/package.nix
+index 8f8f1927f7f5..893a15a3f87e 100644
+--- a/pkgs/by-name/wd/wdt/package.nix
++++ b/pkgs/by-name/wd/wdt/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "wdt";
+-  version = "1.27.1612021-unstable-2026-01-28";
++  version = "1.27.1612021-unstable-2026-02-26";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "wdt";
+-    rev = "8529231cd0906876f5ed5902d026bf313fa2ef98";
+-    sha256 = "sha256-ylmzw5LRc7b8GfvO0HiK77fDp4k5gumDd8uvnZ/pvxs=";
++    rev = "8e72c3f16ef471919f93815e9518ae2c4e81cc15";
++    hash = "sha256-6xTxcJzvtCbVllU5d/fgF+LYZmkIbXq4+3XP01ooggE=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
