@@ -1,15 +1,15 @@
-From: "asakura" <asakura@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell-plugin-bson: 26.1100.0 -> 26.1121.1
-Date: Tue, 05 May 2026 04:23:32 +0000
-Message-ID: <511701.closed.1777955012@nixpkgs.nixlore.dev>
-In-Reply-To: <511701@nixpkgs.nixlore.dev>
-References: <511701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocqPackages.mathcomp: rename fingroup -> finite-group and character -> group-representation
+Date: Tue, 05 May 2026 13:18:01 +0000
+Message-ID: <511996.c4379608761@nixpkgs.nixlore.dev>
+In-Reply-To: <511996@nixpkgs.nixlore.dev>
+References: <511996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511701
-X-GitHub-Login: asakura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511996#issuecomment-4379608761
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/461
