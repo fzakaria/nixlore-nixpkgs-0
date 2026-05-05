@@ -1,62 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.dataspell: 2026.1 -> 2026.1.2
-Date: Tue, 05 May 2026 00:02:13 +0000
-Message-ID: <516681.patch.53a5ed78877f@nixpkgs.nixlore.dev>
-In-Reply-To: <516681@nixpkgs.nixlore.dev>
-References: <516681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] logseq_2: init at 2.0.2
+Date: Tue, 05 May 2026 00:03:01 +0000
+Message-ID: <516682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516681/commits/53a5ed78877f78e2a655324810ffc1b235e26102
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516682
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/jetbrains/ides/dataspell.nix      | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+This is the new db based Logseq!
+The OG markdown based Logseq has been split off from the main package: see https://github.com/NixOS/nixpkgs/pull/590003
 
-diff --git a/pkgs/applications/editors/jetbrains/ides/dataspell.nix b/pkgs/applications/editors/jetbrains/ides/dataspell.nix
-index 858715bde3e2..18dd09b48cf9 100644
---- a/pkgs/applications/editors/jetbrains/ides/dataspell.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/dataspell.nix
-@@ -14,20 +14,20 @@ let
-   # update-script-start: urls
-   urls = {
-     x86_64-linux = {
--      url = "https://download.jetbrains.com/python/dataspell-2026.1.tar.gz";
--      hash = "sha256-FcbflBzHsSWvkXVtrlltvb3PjihP91s0gm3wmV3zuRA=";
-+      url = "https://download.jetbrains.com/python/dataspell-2026.1.2.tar.gz";
-+      hash = "sha256-D5eONrO+5EL1cuskUU4cRYLgcbG7RCvlucnmw9t2COM=";
-     };
-     aarch64-linux = {
--      url = "https://download.jetbrains.com/python/dataspell-2026.1-aarch64.tar.gz";
--      hash = "sha256-JKAW0YtwNDjk3Un4e/cWipreAI8pJaJgLNvx7oOw4RQ=";
-+      url = "https://download.jetbrains.com/python/dataspell-2026.1.2-aarch64.tar.gz";
-+      hash = "sha256-SSmIPF0pDMolxeXL21UaHMbZdtYbChWVxTKZOsPhH+I=";
-     };
-     x86_64-darwin = {
--      url = "https://download.jetbrains.com/python/dataspell-2026.1.dmg";
--      hash = "sha256-w/nFLddHi/l7VqQKngxhYm/LL49eiawXhK+xGBU6Ej0=";
-+      url = "https://download.jetbrains.com/python/dataspell-2026.1.2.dmg";
-+      hash = "sha256-2qzwzGMYuy1qEuTprxwNa5gOPgCZq2MadSKN8FT8w8c=";
-     };
-     aarch64-darwin = {
--      url = "https://download.jetbrains.com/python/dataspell-2026.1-aarch64.dmg";
--      hash = "sha256-/yZpE2aY07AedubVG6yarO4uObdaIZ4KCtKl9DaRU4c=";
-+      url = "https://download.jetbrains.com/python/dataspell-2026.1.2-aarch64.dmg";
-+      hash = "sha256-MGWufS0nlswdqhACNQWtlXJwfPiYw8wUx7olIxPS15k=";
-     };
-   };
-   # update-script-end: urls
-@@ -41,8 +41,8 @@ mkJetBrainsProduct {
-   product = "DataSpell";
- 
-   # update-script-start: version
--  version = "2026.1";
--  buildNumber = "261.22158.332";
-+  version = "2026.1.2";
-+  buildNumber = "261.25134.18";
-   # update-script-end: version
- 
-   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+Things have changed in the packaging as compared to the OG version.
+
+First, we're using pnpm now, so the tooling had to be switched up. Using pnpm is a bit cleaner than yarn, but both have their pros and cons.
+
+Second, the number of git repo based clojure dependencies have increased significantly, so instead of manually patching in each git repo source, I opted to dive into the source code of the clojure CLI to figure out how to trick it into using prefetched git dependencies.
+The main trick was just letting it first clone everything into it's normal location and then strip down the bare repos into the smallest form that the CLI still thinks is valid.
+(For the record, while this PR was waiting, the `repath-studio` also got changed to use this technique)
+
+Third, there is a new cli tool, which would be installed to the PATH upon running the desktop app, but I patched it out and added it into $out/bin. Though, this means that I had to rename the desktop app's executable name to something else.
+
+This CLI app is generated from OCaml, so I had to add some unpackaged OCaml packages to passthru.
+
+maybe TODO: figure out how to circumvent the `venv` logic inside the package (it's darwin only AFAICT, so I can't test it).
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516682
+base-commit: 0bff4e3fa5015c63da8da99c9e90b18387a88242
