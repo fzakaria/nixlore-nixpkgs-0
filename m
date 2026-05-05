@@ -1,29 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mikeBoterf" <mikeBoterf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 4.2.770 -> 4.2.785
-Date: Tue, 05 May 2026 05:24:53 +0000
-Message-ID: <516706.c4376732545@nixpkgs.nixlore.dev>
-In-Reply-To: <516706@nixpkgs.nixlore.dev>
-References: <516706@nixpkgs.nixlore.dev>
+Subject: libcamera: add IMX471 sensor helper and properties for ThinkPad X9 webcam
+Date: Tue, 05 May 2026 05:25:00 +0000
+Message-ID: <516743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516706#issuecomment-4376732545
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516743
+X-GitHub-Login: mikeBoterf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zh4ngx wants to merge this PR.
+The Sony IMX471 sensor (used in Lenovo ThinkPad X9-14 Gen 1 and other laptops with Intel IPU7) works with libcamera's simple pipeline handler but requires a sensor helper and static properties entry.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: zh4ngx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: zh4ngx is a maintainer of all touched packages on the master branch.
+Without these, libcamerasrc fails with `Internal data stream error` because the SoftISP AGC cannot convert between gain codes and real gain values.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+**Patches needed (~15 lines total):**
+
+`src/ipa/libipa/camera_sensor_helper.cpp` — Add `CameraSensorHelperImx471` with `AnalogueGainLinear{ 0, 1024, -1, 1024 }`
+
+`src/libcamera/sensor/camera_sensor_properties.cpp` — Add imx471 entry with `unitCellSize { 1000, 1000 }`
+
+Gain formula derived from community testing. Unit cell size confirmed at 1.0µm per Sony spec.
+
+**References:**
+- Community branch: https://github.com/gdamjan/libcamera/tree/thinkpad-x9
+- Intel ipu6-drivers discussion: https://github.com/intel/ipu6-drivers/issues/346
+- ArchWiki: https://wiki.archlinux.org/title/Lenovo_Thinkpad_X9
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/516743
