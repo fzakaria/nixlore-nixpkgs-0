@@ -1,91 +1,52 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Centzilius" <Centzilius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnet: april 2026 releases part 2
-Date: Tue, 05 May 2026 11:57:56 +0000
-Message-ID: <516571.c4378963811@nixpkgs.nixlore.dev>
-In-Reply-To: <516571@nixpkgs.nixlore.dev>
-References: <516571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opentelemetry-collector: 0.124.0 -> 0.151.0
+Date: Tue, 05 May 2026 11:59:30 +0000
+Message-ID: <516835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516571#issuecomment-4378963811
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516835
+X-GitHub-Login: Centzilius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+As detailed in #510912, the current version of opentelemtry-collector-* in nixpkgs is neither 0.135.0 nor 0.144.0 as only the builder was updated but not the collector distributions themselves. Right now 0.151.0 is the current version.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/open-telemetry/opentelemetry-collector/blob/main/CHANGELOG.md
+https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/CHANGELOG.md
+https://github.com/open-telemetry/opentelemetry-collector-releases/blob/main/CHANGELOG.md
 
-Command: `nixpkgs-review pr 516571`
-Commit: `24fc2a4b9c795eb463ed32398ff3bf595c99387b`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking. (at least the Changelog mentions breaking changes)
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 65 packages built:
-
-- archisteamfarm
-- assetripper
-- azure-functions-core-tools
-- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0, dotnetCorePackages.dotnet_10_0_2xx.aspnetcore)
-- dotnet-aspnetcore_10.man (dotnetCorePackages.aspnetcore_10_0.man, dotnetCorePackages.dotnet_10_0_2xx.aspnetcore.man)
-- dotnet-ef
-- dotnet-outdated
-- dotnet-runtime_10 (dotnetCorePackages.dotnet_10_0_2xx.runtime, dotnetCorePackages.runtime_10_0)
-- dotnet-runtime_10.man (dotnetCorePackages.dotnet_10_0_2xx.runtime.man, dotnetCorePackages.runtime_10_0.man)
-- dotnet-sdk_10 (dotnetCorePackages.dotnet_10_0_2xx.sdk, dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0-source, dotnetCorePackages.sdk_10_0_2xx)
-- dotnet-sdk_10.man (dotnetCorePackages.dotnet_10_0_2xx.sdk.man, dotnetCorePackages.sdk_10_0-source.man, dotnetCorePackages.sdk_10_0.man, dotnetCorePackages.sdk_10_0_2xx.man)
-- dotnetCorePackages.aspnetcore_10_0-bin
-- dotnetCorePackages.dotnet_10.aspnetcore
-- dotnetCorePackages.dotnet_10.aspnetcore.man
-- dotnetCorePackages.dotnet_10.packages.Microsoft-AspNetCore-App-Ref
-- dotnetCorePackages.dotnet_10.packages.Microsoft-AspNetCore-App-Runtime-osx-arm64
-- dotnetCorePackages.dotnet_10.packages.Microsoft-DotNet-ILCompiler
-- dotnetCorePackages.dotnet_10.packages.Microsoft-NET-ILLink-Tasks
-- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Crossgen2-osx-arm64
-- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Host-osx-arm64
-- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Ref
-- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Runtime-NativeAOT-osx-arm64
-- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Runtime-osx-arm64
-- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-DotNetAppHost
-- dotnetCorePackages.dotnet_10.packages.runtime-osx-arm64-Microsoft-DotNet-ILCompiler
-- dotnetCorePackages.dotnet_10.packages.runtime-osx-arm64-Microsoft-NETCore-DotNetAppHost
-- dotnetCorePackages.dotnet_10.runtime
-- dotnetCorePackages.dotnet_10.runtime.man
-- dotnetCorePackages.sdk_10_0_1xx (dotnetCorePackages.dotnet_10.sdk)
-- dotnetCorePackages.sdk_10_0_1xx.man (dotnetCorePackages.dotnet_10.sdk.man)
-- dotnetCorePackages.dotnet_10.vmr
-- dotnetCorePackages.dotnet_10.vmr.man
-- dotnetCorePackages.dotnet_10_0_2xx.packages.Microsoft-AspNetCore-App-Ref
-- dotnetCorePackages.dotnet_10_0_2xx.packages.Microsoft-AspNetCore-App-Runtime-osx-arm64
-- dotnetCorePackages.dotnet_10_0_2xx.packages.Microsoft-DotNet-ILCompiler
-- dotnetCorePackages.dotnet_10_0_2xx.packages.Microsoft-NET-ILLink-Tasks
-- dotnetCorePackages.dotnet_10_0_2xx.packages.Microsoft-NETCore-App-Crossgen2-osx-arm64
-- dotnetCorePackages.dotnet_10_0_2xx.packages.Microsoft-NETCore-App-Host-osx-arm64
-- dotnetCorePackages.dotnet_10_0_2xx.packages.Microsoft-NETCore-App-Ref
-- dotnetCorePackages.dotnet_10_0_2xx.packages.Microsoft-NETCore-App-Runtime-NativeAOT-osx-arm64
-- dotnetCorePackages.dotnet_10_0_2xx.packages.Microsoft-NETCore-App-Runtime-osx-arm64
-- dotnetCorePackages.dotnet_10_0_2xx.packages.Microsoft-NETCore-DotNetAppHost
-- dotnetCorePackages.dotnet_10_0_2xx.packages.runtime-osx-arm64-Microsoft-DotNet-ILCompiler
-- dotnetCorePackages.dotnet_10_0_2xx.packages.runtime-osx-arm64-Microsoft-NETCore-DotNetAppHost
-- dotnetCorePackages.dotnet_10_0_2xx.vmr
-- dotnetCorePackages.dotnet_10_0_2xx.vmr.man
-- dotnetCorePackages.runtime_10_0-bin
-- dotnetCorePackages.sdk_10_0-bin (dotnetCorePackages.sdk_10_0_2xx-bin)
-- dotnetCorePackages.sdk_10_0_1xx-bin
-- duplicati
-- ersatztv
-- garnet
-- libation
-- lubelogger
-- nbxplorer
-- netcoredbg
-- python313Packages.clr-loader
-- python313Packages.clr-loader.dist
-- python313Packages.pythonnet
-- python313Packages.pythonnet.dist
-- recyclarr
-- roslyn-ls
-- slsk-batchdl
-- sourcegit
-- tests.dotnet.cross-target.sdk_10_0
+GitHub: https://github.com/NixOS/nixpkgs/pull/516835
+base-commit: b32d125658d4b145229075d85462bd0fe0afa2d0
