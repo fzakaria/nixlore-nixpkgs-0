@@ -1,40 +1,103 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.coapthon3: 1.0.2 -> 1.01
-Date: Tue, 05 May 2026 01:01:00 +0000
-Message-ID: <516697.patch.15fdc99f4a09@nixpkgs.nixlore.dev>
-In-Reply-To: <516697@nixpkgs.nixlore.dev>
-References: <516697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reaction: 2.3.0 -> 2.3.1; reaction-plugin-nftables: init
+Date: Tue, 05 May 2026 01:01:36 +0000
+Message-ID: <516622.c4375741344@nixpkgs.nixlore.dev>
+In-Reply-To: <516622@nixpkgs.nixlore.dev>
+References: <516622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516697/commits/15fdc99f4a09c4ba1296aefceec3d055870e0d1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516622#issuecomment-4375741344
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/coapthon3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Running reaction with this config
 
-diff --git a/pkgs/development/python-modules/coapthon3/default.nix b/pkgs/development/python-modules/coapthon3/default.nix
-index 283633f6d04f..b859c974f68d 100644
---- a/pkgs/development/python-modules/coapthon3/default.nix
-+++ b/pkgs/development/python-modules/coapthon3/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "coapthon3";
--  version = "1.0.2";
-+  version = "1.01";
-   format = "setuptools";
-   disabled = isPy27;
- 
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "Tanganelli";
-     repo = "CoAPthon3";
-     rev = version;
--    hash = "sha256-9QApoPUu3XFZY/lgjAsf5r2StFiRtUd1UXWDrzYUh6w=";
-+    hash = "sha256-t49e3vJMIkq8Vs5AFABcZgr3iE8sWS7QEEfz21vv5NY=";
-   };
- 
-   propagatedBuildInputs = [ cachetools ];
+```nix
+  services.reaction = {
+    enable = true;
+    runAsRoot = true;
+    loglevel = "WARN";
+    settings = {
+      plugins = lib.mkForce {
+        nftables = {
+          enable = true;
+          systemd = false;
+        };
+      };
+```
+
+and with these actions
+
+```
+    ban4 = {
+      ipv4only = true;
+      type = "nftables";
+      options = {
+        action = "add";
+        set = "ipv4blocks";
+        version = "ipv4";
+      };
+    };
+    ban6 = {
+      ipv6only = true;
+      type = "nftables";
+      options = {
+        action = "add";
+        set = "ipv6blocks";
+        version = "ipv6";
+      };
+    };
+    unban4 = {
+      after = duration;
+      type = "nftables";
+      options = {
+        action = "delete";
+        set = "ipv4blocks";
+      };
+    };
+    unban6 = {
+      after = duration;
+      type = "nftables";
+      options = {
+        action = "delete";
+        set = "ipv6blocks";
+      };
+    };
+```
+
+spams me with
+
+```
+reaction[442522]: ERROR nginx-bots.bots.ban4: communication with plugin failed: send error: send error: remote endpoint closed channel
+```
+
+and if I enable `systemd` I get
+
+```
+reaction[443135]: ERROR plugin nftables: could not init communication with plugin: chmux error: end of receive stream. `plugins.nftables.systemd` is set to true, so this may be an issue with systemd's run0. please make sure `sudo run0 ls /` returns the same thing as `sudo ls /` as a test. if run0 can't be found or doesn't output anything, set `plugins.nftables.systemd` to false.]
+```
+
+```
+# sudo run0 ls /
+
+# sudo ls /
+bin  boot  dev	etc  home  lib	lib64  lost+found  nix	proc  root  run  srv  sys  tmp	usr  var
+```
+
+Then I enabled polkit to fix run0 and now I'm getting spammed again. But in between I see
+
+```
+ERROR plugin nftables: action ko Add 103.166.226.0/24: error (rc = -1: internal:0:0-0: Error: Could not resolve hostname: Name or service not known
+ERROR plugin nftables:
+ERROR plugin nftables: )
+ERROR plugin nftables: action ko Add 1.158.58.0/24: error (rc = -1: internal:0:0-0: Error: Could not resolve hostname: Name or service not known
+ERROR plugin nftables:
+ERROR plugin nftables: )
+ERROR nginx-bots.bots.ban4: communication with plugin failed: send error: send error: remote endpoint closed channel
+ERROR plugin nftables: action ko Add 2001:18c0:226::/48: error (rc = -1: internal:0:0-0: Error: Could not resolve hostname: Name or service not known
+ERROR plugin nftables:
+ERROR plugin nftables: )
+ERROR nginx-bots.bots.ban4: communication with plugin failed: send error: send error: remote endpoint closed channel
+```
