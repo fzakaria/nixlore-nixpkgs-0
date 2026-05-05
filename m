@@ -1,33 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "StarrFox" <StarrFox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clouddrive2: 1.0.5 -> 1.0.6
-Date: Tue, 05 May 2026 14:12:18 +0000
-Message-ID: <512751.c4380105219@nixpkgs.nixlore.dev>
-In-Reply-To: <512751@nixpkgs.nixlore.dev>
-References: <512751@nixpkgs.nixlore.dev>
+Subject: Re: discord: gifs only play once
+Date: Tue, 05 May 2026 14:20:52 +0000
+Message-ID: <512585.closed.1777990852@nixpkgs.nixlore.dev>
+In-Reply-To: <512585@nixpkgs.nixlore.dev>
+References: <512585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512751#issuecomment-4380105219
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512585
+X-GitHub-Login: StarrFox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@journey19 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :x: journey19 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: journey19 is a maintainer of all touched packages on the master branch.
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - L-Trump
-
-:x: Pull Request could not be merged (#305350)
+Closed.
