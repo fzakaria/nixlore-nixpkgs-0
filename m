@@ -1,13 +1,13 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "shgew" <shgew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] net-news-wire: 6.2 -> 7.0.5
-Date: Tue, 05 May 2026 08:45:01 +0000
-Message-ID: <485395.rc3187098012@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2026 08:48:41 +0000
+Message-ID: <485395.rc3187119254@nixpkgs.nixlore.dev>
 In-Reply-To: <485395.rc3187092444@nixpkgs.nixlore.dev>
 References: <485395@nixpkgs.nixlore.dev> <485395.rc3187092444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485395#discussion_r3187098012
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485395#discussion_r3187119254
+X-GitHub-Login: shgew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- `net-news-wire` has been updated from 6.x to 7.x, which now requires macOS 15 (Sequoia) or newer. The previous version supported macOS 13 and newer.
 
-The correct file is https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2605.section.md
+Thanks for the quick reply. Fixed. Also bumped the package to 7.0.5.
