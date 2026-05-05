@@ -1,40 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/93] bakoma_ttf: remove superflous usage of pname
-Date: Tue, 05 May 2026 18:04:14 +0000
-Message-ID: <516961.patch.f2f0049b69d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/93] bazarr: remove superflous usage of pname
+Date: Tue, 05 May 2026 18:04:15 +0000
+Message-ID: <516961.patch.817a9e9475c2@nixpkgs.nixlore.dev>
 In-Reply-To: <516961@nixpkgs.nixlore.dev>
 References: <516961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516961/commits/f2f0049b69d6d5c3bc4e77686f64f2283ddc3650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516961/commits/817a9e9475c2a2eb2c5a224ad2d51fd3fbf4227b
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/bakoma_ttf/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/ba/bazarr/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ba/bakoma_ttf/package.nix b/pkgs/by-name/ba/bakoma_ttf/package.nix
-index f941343fb170..99ec72d93720 100644
---- a/pkgs/by-name/ba/bakoma_ttf/package.nix
-+++ b/pkgs/by-name/ba/bakoma_ttf/package.nix
-@@ -1,11 +1,14 @@
--{ stdenvNoCC, fetchurl }:
-+{
-+  stdenvNoCC,
-+  fetchurl,
-+}:
+diff --git a/pkgs/by-name/ba/bazarr/package.nix b/pkgs/by-name/ba/bazarr/package.nix
+index f029fa8f1453..f43208c77658 100644
+--- a/pkgs/by-name/ba/bazarr/package.nix
++++ b/pkgs/by-name/ba/bazarr/package.nix
+@@ -44,15 +44,15 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
  
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation {
-   pname = "bakoma-ttf";
-   version = "2.2";
+-    mkdir -p "$out"/{bin,share/${pname}}
+-    cp -r * "$out/share/${pname}"
++    mkdir -p "$out"/{bin,share/bazarr}
++    cp -r * "$out/share/bazarr"
  
-   src = fetchurl {
--    name = "${pname}.tar.bz2";
-+    name = "bakoma-ttf.tar.bz2";
-     url = "http://tarballs.nixos.org/sha256/1j1y3cq6ys30m734axc0brdm2q9n2as4h32jws15r7w5fwr991km";
-     hash = "sha256-dYaUMneFn1yC5lIMSLQSNmFRW16AdUXGqWBobzAbPsg=";
-   };
+     # Add missing shebang and execute perms so that patchShebangs can do its
+     # thing.
+-    sed -i "1i #!/usr/bin/env python3" "$out/share/${pname}/bazarr.py"
+-    chmod +x "$out/share/${pname}/bazarr.py"
++    sed -i "1i #!/usr/bin/env python3" "$out/share/bazarr/bazarr.py"
++    chmod +x "$out/share/bazarr/bazarr.py"
+ 
+-    makeWrapper "$out/share/${pname}/bazarr.py" \
++    makeWrapper "$out/share/bazarr/bazarr.py" \
+         "$out/bin/bazarr" \
+         --suffix PATH : ${lib.makeBinPath runtimeProgDeps}
+ 
