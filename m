@@ -1,13 +1,13 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminal-rain: init at 0-unstable-2026-04-30
-Date: Tue, 05 May 2026 23:43:23 +0000
-Message-ID: <517059.c4384002110@nixpkgs.nixlore.dev>
-In-Reply-To: <517059@nixpkgs.nixlore.dev>
-References: <517059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hdbscan: unbreak, remove merged patch
+Date: Tue, 05 May 2026 23:45:41 +0000
+Message-ID: <517060.c4384012911@nixpkgs.nixlore.dev>
+In-Reply-To: <517060@nixpkgs.nixlore.dev>
+References: <517060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517059#issuecomment-4384002110
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517060#issuecomment-4384012911
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 517059`
-Commit: `efe2b49cb3e8dbe83e1b7d1cfb16d5afcf7ad2d1`
+Command: `nixpkgs-review pr 517060 --extra-nixpkgs-config '{  }'`
+Commit: `63d871626a52baded8e685b9b27d48e726ec15d9`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 4 packages built:
 
-- terminal-rain-lightning
-- terminal-rain-lightning.dist
+- python313Packages.hdbscan
+- python313Packages.hdbscan.dist
+- python314Packages.hdbscan
+- python314Packages.hdbscan.dist
