@@ -1,31 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gollama: v2.0.4 -> 2.0.4
-Date: Tue, 05 May 2026 02:52:47 +0000
-Message-ID: <516716.patch.d323de43f000@nixpkgs.nixlore.dev>
-In-Reply-To: <516716@nixpkgs.nixlore.dev>
-References: <516716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] lx-music-desktop: 2.12.1 -> 2.12.2
+Date: Tue, 05 May 2026 02:53:29 +0000
+Message-ID: <516717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516716/commits/d323de43f0004901a71848f11c7c93222347cb15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516717
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gollama/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+(cherry picked from commit 520b47aa268b5aa42f31e9fcfcc3baf98a93a746)
 
-diff --git a/pkgs/by-name/go/gollama/package.nix b/pkgs/by-name/go/gollama/package.nix
-index 20c7bc55728b..b1ff1574cd1e 100644
---- a/pkgs/by-name/go/gollama/package.nix
-+++ b/pkgs/by-name/go/gollama/package.nix
-@@ -7,7 +7,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gollama";
--  version = "v2.0.4";
-+  version = "2.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "sammcj";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516717
+base-commit: 41a7bd591bc47320390c829b9f16bfc59b25843c
