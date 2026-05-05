@@ -1,77 +1,61 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "olive007" <olive007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2026.4.3 -> 2026.4.4
-Date: Tue, 05 May 2026 17:55:01 +0000
-Message-ID: <516958.patch.e02a6f6e400d@nixpkgs.nixlore.dev>
-In-Reply-To: <516958@nixpkgs.nixlore.dev>
-References: <516958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd-boot: add options for entry naming and date format
+Date: Tue, 05 May 2026 17:56:27 +0000
+Message-ID: <516959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516958/commits/e02a6f6e400dfd328a050f584fdfca56d7c06bae
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516959
+X-GitHub-Login: olive007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2026.4.4
----
- pkgs/by-name/es/esphome/package.nix              |  7 +++++--
- .../es/esphome/platformio-binary-reference.patch | 16 ++++++++--------
- 2 files changed, 13 insertions(+), 10 deletions(-)
+## Summary
 
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index 7dd6ee371525..f77baa00c6ed 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -33,14 +33,14 @@ let
- in
- python.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "esphome";
--  version = "2026.4.3";
-+  version = "2026.4.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "esphome";
-     tag = finalAttrs.version;
--    hash = "sha256-+esSczOBIT4dJEyzqmEv6YMU4wGkN4lFGmuZKRp5/bo=";
-+    hash = "sha256-7ZhVi4R/wmBX1HI60eMpWGY2zZNft9H3duJ2dwkqP24=";
-   };
- 
-   patches = [
-@@ -186,6 +186,9 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-     # Expects a full git clone
-     "test_clang_tidy_mode_full_scan"
-     "test_clang_tidy_mode_targeted_scan"
-+    # Patched to run platformio without the esphome wrapper
-+    "test_run_platformio_cli_strips_win_long_path_prefix"
-+    "test_run_platformio_cli_does_not_set_pythonexepath_without_strip"
-   ];
- 
-   passthru = {
-diff --git a/pkgs/by-name/es/esphome/platformio-binary-reference.patch b/pkgs/by-name/es/esphome/platformio-binary-reference.patch
-index 7022c0fc0c72..42c3a16fa3b8 100644
---- a/pkgs/by-name/es/esphome/platformio-binary-reference.patch
-+++ b/pkgs/by-name/es/esphome/platformio-binary-reference.patch
-@@ -1,13 +1,13 @@
- diff --git a/esphome/platformio_api.py b/esphome/platformio_api.py
--index fc21977f..e5059f1d 100644
-+index 81ff01306..2dfa523dd 100644
- --- a/esphome/platformio_api.py
- +++ b/esphome/platformio_api.py
--@@ -63,7 +63,7 @@ def run_platformio_cli(*args, **kwargs) -> str | int:
--     os.environ.setdefault("PYTHONWARNINGS", "ignore::SyntaxWarning")
--     # Increase uv retry count to handle transient network errors (default is 3)
--     os.environ.setdefault("UV_HTTP_RETRIES", "10")
---    cmd = [sys.executable, "-m", "esphome.platformio_runner"] + list(args)
-+@@ -64,7 +64,7 @@ def run_platformio_cli(*args, **kwargs) -> str | int:
-+         # a user-provided value (or the unmodified path on platforms that
-+         # don't need the strip).
-+         os.environ["PYTHONEXEPATH"] = python_exe
-+-    cmd = [python_exe, "-m", "esphome.platformio_runner"] + list(args)
- +    cmd = ["platformio"] + list(args)
--
-+ 
-      return run_external_process(*cmd, **kwargs)
--
-+ 
+Add three new non-breaking configuration options to the systemd-boot module
+to improve boot entry readability and customization:
+
+- `entryNamePrefix`: allows customizing the prefix shown before the generation number (max 20 chars).
+- `includeDistroName`: allows toggling inclusion of the distro name (e.g. `NixOS`) in the bootspec label.
+- `ambiguousDateFormat`: switches to a date format using month abbreviations to avoid ambiguity in numeric dates.
+
+These options provide more flexibility for users who want cleaner or more concise boot menu entries, especially in multi-boot or multi-generation setups.
+
+## Motivation
+
+The default systemd-boot entry naming can become verbose or ambiguous:
+- Numeric dates may be unclear (e.g. `01-02`).
+- Prefixes and distro names may be redundant depending on user setup.
+
+This change allows users to tailor the output without altering existing defaults.
+
+## Changes
+
+- Introduced `entryNamePrefix` with validation (≤ 20 characters)
+- Added `includeDistroName` boolean toggle
+- Added `ambiguousDateFormat` boolean toggle
+- Defaults preserve current behavior (no breaking changes)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] NixOS tests
+  - [x] Package tests
+  - [x] lib/tests or pkgs/test
+- [x] Ran `nixpkgs-review` on this PR
+- [x] Tested basic functionality (boot entries generation)
+- Nixpkgs Release Notes
+  - [ ] Package update
+- NixOS Release Notes
+  - [ ] Module addition
+  - [x] Module update (new options, non-breaking)
+- [x] Fits CONTRIBUTING guidelines
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516959
+base-commit: 09ba23307e32427c4402a604f957655d7c26dbe0
