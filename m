@@ -1,36 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.okta_okta: 6.9.0 -> 6.10.0
-Date: Tue, 05 May 2026 19:15:33 +0000
-Message-ID: <516993.patch.fbf77be63918@nixpkgs.nixlore.dev>
-In-Reply-To: <516993@nixpkgs.nixlore.dev>
-References: <516993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/immich: add machine-learning acceleration options
+Date: Tue, 05 May 2026 19:16:41 +0000
+Message-ID: <516980.c4382268211@nixpkgs.nixlore.dev>
+In-Reply-To: <516980@nixpkgs.nixlore.dev>
+References: <516980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516993/commits/fbf77be639186f7aefe6ff5b29398276ebd86bdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516980#issuecomment-4382268211
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 0f4d5e60444c..0e81abb11358 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1004,11 +1004,11 @@
-     "vendorHash": "sha256-/4mktOn7qjWIkpyqeEW4vzY0w0pG+0qx7KRYBkE1IkQ="
-   },
-   "okta_okta": {
--    "hash": "sha256-Ub41ML88NKsMC6q1C67DCBTrG9qD0cBhAkizZdIRRBc=",
-+    "hash": "sha256-Skp7GSfQSTBLOFoGlU3/TmzMqyZ8j7qYzlyuBYzBiB4=",
-     "homepage": "https://registry.terraform.io/providers/okta/okta",
-     "owner": "okta",
-     "repo": "terraform-provider-okta",
--    "rev": "v6.9.0",
-+    "rev": "v6.10.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-0NaqVCibwiK7WY6hIFGd2kB/okyh6ZsZ+BAe5mGP38A="
-   },
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 516980`
+Commit: [`fc87510d2bb0ad6b262428177234f5b2e759e7b1`](https://github.com/NixOS/nixpkgs/commit/fc87510d2bb0ad6b262428177234f5b2e759e7b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc87510d2bb0ad6b262428177234f5b2e759e7b1..pull/516980/head))
+Merge: [`748d6f7777e4c8d51695408ac080f43d5f43d38d`](https://github.com/NixOS/nixpkgs/commit/748d6f7777e4c8d51695408ac080f43d5f43d38d)
+
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/25396808014
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
