@@ -1,15 +1,15 @@
-From: "kakapt" <kakapt@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/libvirtd: Cannot build '/nix/store/hfvzz9ln9wq40c56624jvh4l0h3wg1cy-security-wrapper-qemu-bridge-helper-x86_64-unknown-linux-musl.drv'
-Date: Tue, 05 May 2026 08:55:45 +0000
-Message-ID: <516021.closed.1777971345@nixpkgs.nixlore.dev>
-In-Reply-To: <516021@nixpkgs.nixlore.dev>
-References: <516021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: skip flaky syncreplication tests
+Date: Tue, 05 May 2026 09:18:00 +0000
+Message-ID: <515956.c4377969356@nixpkgs.nixlore.dev>
+In-Reply-To: <515956@nixpkgs.nixlore.dev>
+References: <515956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516021
-X-GitHub-Login: kakapt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515956#issuecomment-4377969356
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+#513765 should probably be preferred over this, as it actually fixes the tests, IMO.
