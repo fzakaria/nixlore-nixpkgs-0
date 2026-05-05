@@ -1,13 +1,13 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wasmer: 5.0.4 -> 7.1.0, add v8 support
-Date: Tue, 05 May 2026 22:03:53 +0000
-Message-ID: <516705.rc3191847051@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2026 22:05:24 +0000
+Message-ID: <516705.rc3191853195@nixpkgs.nixlore.dev>
 In-Reply-To: <516705.rc3191140994@nixpkgs.nixlore.dev>
 References: <516705@nixpkgs.nixlore.dev> <516705.rc3191140994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516705#discussion_r3191847051
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516705#discussion_r3191853195
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    stdenv.mkDerivation {
 > +      name = "wasmer-v8-prebuilt-${v8Version}";
 
-That is not overridable; it uses the sources bundled in node's tarball and node's build machinery builds it internally. The `.libv8` output is just the v8 files extracted into a dedicated output
-
-In our case though, we'd have to deal with pulling sources in a FOD via `depot_tools` or making a complex `updateScript` to juggle the ~50 submodules that `depot_tools` decides on.
-
-IMO building v8 from source is something for a follow up
+Nah I mean if v8 versions are sufficiently compatible, we can just use whatever version nodejs provides, without overrides.
