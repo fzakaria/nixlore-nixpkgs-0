@@ -1,61 +1,29 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ladybird: 0-unstable-2026-04-04 -> 0-unstable-2026-05-04
-Date: Tue, 05 May 2026 07:14:13 +0000
-Message-ID: <516763.patch.691e0a3caa06@nixpkgs.nixlore.dev>
-In-Reply-To: <516763@nixpkgs.nixlore.dev>
-References: <516763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabiew: 0.13.0 -> 0.13.1
+Date: Tue, 05 May 2026 07:14:21 +0000
+Message-ID: <516561.c4377216445@nixpkgs.nixlore.dev>
+In-Reply-To: <516561@nixpkgs.nixlore.dev>
+References: <516561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516763/commits/691e0a3caa0634387332d1f710e3eb0d89f10402
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516561#issuecomment-4377216445
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/ladybird/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+@0x61nas wants to merge this PR.
 
-diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-index b12d73441444..e62fd0f91a55 100644
---- a/pkgs/by-name/la/ladybird/package.nix
-+++ b/pkgs/by-name/la/ladybird/package.nix
-@@ -17,6 +17,7 @@
-   libpulseaudio,
-   libwebp,
-   libxcrypt,
-+  mimalloc,
-   openssl,
-   python3,
-   qt6Packages,
-@@ -40,18 +41,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ladybird";
--  version = "0-unstable-2026-04-04";
-+  version = "0-unstable-2026-05-04";
- 
-   src = fetchFromGitHub {
-     owner = "LadybirdBrowser";
-     repo = "ladybird";
--    rev = "b11f30b32eff7c5e7baf6e84d0a432975631486d";
--    hash = "sha256-Fv74py0dQG2hQti40eh7vXCkN0rkheeqQ/JM3KIuLDA=";
-+    rev = "90b790f8702a5d5c5a66ef02f8669da2838ca6e3";
-+    hash = "sha256-BdJ24YtKMv8B6Vvequf9b5qr0S3FfFuphFo78mCIaN4=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-5CB5mRdmvsmTmy3PGKhCx3NZm7Et2cIwIg9vF2wA7xE=";
-+    hash = "sha256-sbNYOdY56+waCVQHbGuvV5jT9EawV2IiGmL1e/O6ZRc=";
-   };
- 
-   postPatch = ''
-@@ -104,6 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libjxl
-     libwebp
-     libxcrypt
-+    mimalloc
-     openssl
-     qt6Packages.qtbase
-     qt6Packages.qtmultimedia
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: 0x61nas is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: 0x61nas is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
