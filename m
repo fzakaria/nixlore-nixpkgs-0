@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikits-odes{,-daepack}: fix build
-Date: Tue, 05 May 2026 00:37:53 +0000
-Message-ID: <511691.merged.1777941473@nixpkgs.nixlore.dev>
-In-Reply-To: <511691@nixpkgs.nixlore.dev>
-References: <511691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wml: 2.32.0 -> 2.32.0-unstable-2025-12-23
+Date: Tue, 05 May 2026 00:38:21 +0000
+Message-ID: <512017.rc3185341516@nixpkgs.nixlore.dev>
+In-Reply-To: <512017.rc3185321811@nixpkgs.nixlore.dev>
+References: <512017@nixpkgs.nixlore.dev> <512017.rc3185321811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511691
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512017#discussion_r3185341516
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 457f518f2ac34399d56df77b4691ee1ed467e2b8.
+> diff --git a/pkgs/by-name/wm/wml/package.nix b/pkgs/by-name/wm/wml/package.nix
+> @@ -31,22 +31,16 @@ let
+> [...]
+> -  sourceRoot = "${finalAttrs.src.name}/src";
+> -
+> -  # https://github.com/thewml/website-meta-language/commit/727806494dcb9d334ffb324aedbf6076e4796299
+> -  postPatch = ''
+> -    substituteInPlace CMakeLists.txt \
+> -      --replace-fail 'CMAKE_MINIMUM_REQUIRED(VERSION 3.0)' 'CMAKE_MINIMUM_REQUIRED(VERSION 3.15)'
+> -  '';
+> +  sourceRoot = "source/src";
+
+Thanks for catching it. I have no idea why I changed that.
