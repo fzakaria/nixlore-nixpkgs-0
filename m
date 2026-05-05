@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ThwyIgo" <ThwyIgo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean-lsp-mcp: 0.26.1 -> 0.26.2
-Date: Tue, 05 May 2026 19:49:16 +0000
-Message-ID: <516708.r4231154779@nixpkgs.nixlore.dev>
-In-Reply-To: <516708@nixpkgs.nixlore.dev>
-References: <516708@nixpkgs.nixlore.dev>
+Subject: Re: nixos/dbus: dbus-broker makes system unbootable
+Date: Tue, 05 May 2026 19:49:28 +0000
+Message-ID: <516874.c4382479379@nixpkgs.nixlore.dev>
+In-Reply-To: <516874@nixpkgs.nixlore.dev>
+References: <516874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516708#pullrequestreview-4231154779
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516874#issuecomment-4382479379
+X-GitHub-Login: ThwyIgo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+So yes, using the impermanence module I mentioned earlier make things just work.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Thank you for responding so quickly!
