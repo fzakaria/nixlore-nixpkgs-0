@@ -1,27 +1,15 @@
-From: "squat" <squat@users.noreply.github.com>
+From: "asakura" <asakura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.prefab-ui: init at 0.19.1
-Date: Tue, 05 May 2026 00:20:51 +0000
-Message-ID: <510123.rc3185288957@nixpkgs.nixlore.dev>
-In-Reply-To: <510123.rc3179843478@nixpkgs.nixlore.dev>
-References: <510123@nixpkgs.nixlore.dev> <510123.rc3179843478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.desktop_notifications: 0.111.0 -> 0.112.1
+Date: Tue, 05 May 2026 04:19:32 +0000
+Message-ID: <510150.c4376502914@nixpkgs.nixlore.dev>
+In-Reply-To: <510150@nixpkgs.nixlore.dev>
+References: <510150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510123#discussion_r3185288957
-X-GitHub-Login: squat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510150#issuecomment-4376502914
+X-GitHub-Login: asakura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/prefab-ui/default.nix b/pkgs/development/python-modules/prefab-ui/default.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +  ];
-> +
-> +  postPatch = ''
-> +    # Remove the `dev` command; this command is _not_ user-facing
-> +    # and fails entirely in nix because it needs several
-> +    # undocumented dependencies (npx, uv, etc) and tries to
-> +    # generate files in the repository root, i.e. the Nix store.
-> +    sed -i '/app.command(dev_app)/d' src/prefab_ui/cli/cli.py
-
-yes 👍
+0.112.2 has been merged https://github.com/NixOS/nixpkgs/pull/511655
