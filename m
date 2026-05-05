@@ -1,17 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualisation.kvmgt: module docstrings don't specify what to set on the host & the guest
-Date: Tue, 05 May 2026 18:14:16 +0000
-Message-ID: <516891.c4381841068@nixpkgs.nixlore.dev>
-In-Reply-To: <516891@nixpkgs.nixlore.dev>
-References: <516891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] dotnet: april 2026 releases part 2
+Date: Tue, 05 May 2026 18:17:27 +0000
+Message-ID: <516837.merged.1778005047@nixpkgs.nixlore.dev>
+In-Reply-To: <516837@nixpkgs.nixlore.dev>
+References: <516837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516891#issuecomment-4381841068
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516837
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, you should enable that on the host :-) 
-
-I haven't used it for a long time, but it ought to work on an older CPU.
+Merged into release-25.11 as a3e9f15919a35d758e286cecccda10ddaddb3b04.
