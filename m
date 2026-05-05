@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.anthropic: 0.94.0 -> 0.97.0
-Date: Tue, 05 May 2026 15:14:27 +0000
-Message-ID: <514169.merged.1777994067@nixpkgs.nixlore.dev>
-In-Reply-To: <514169@nixpkgs.nixlore.dev>
-References: <514169@nixpkgs.nixlore.dev>
+Subject: Re: NixOS test disk timeout, kernel panic
+Date: Tue, 05 May 2026 18:41:59 +0000
+Message-ID: <514181.c4382033973@nixpkgs.nixlore.dev>
+In-Reply-To: <514181@nixpkgs.nixlore.dev>
+References: <514181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514169
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514181#issuecomment-4382033973
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32d654b9fb59caa1041ac816fddbb44afd2773d8.
+Yeah I think it's because of `services.udev.enable = false;`. Tested with: https://gist.github.com/dtomvan/e90f8597ec85e8be98d2878fb6882136 . This reproducer is extracted from your repo https://gitlab.com/engmark/root. If I comment out `udev.enable = false;` both `should-fail` and `should-succeed` build.
+
+I don't know the technical details, but seems logical how disabling udev leaves you with systemd not finding the virtual disk...
