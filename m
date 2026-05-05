@@ -1,77 +1,41 @@
-From: "Birdee" <85372418+BirdeeHub@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.types.lua: (extending types.serializableValueWith)
-Date: Tue, 05 May 2026 09:20:54 +0000
-Message-ID: <516798.patch.fcedfbf296f7@nixpkgs.nixlore.dev>
-In-Reply-To: <516798@nixpkgs.nixlore.dev>
-References: <516798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jitterentropy: 3.6.3 -> 3.7.0; jitterentropy-rngd: 1.2.8 -> 1.3.1
+Date: Tue, 05 May 2026 09:23:15 +0000
+Message-ID: <516780.c4378000935@nixpkgs.nixlore.dev>
+In-Reply-To: <516780@nixpkgs.nixlore.dev>
+References: <516780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516798/commits/fcedfbf296f708c71c050ca35bca97b869f22bfa
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516780#issuecomment-4378000935
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-part of the ongoing effort to make these types available without relying
-on an instantiated pkgs instance.
----
- lib/types.nix | 28 +++++++++++++++++++---------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/lib/types.nix b/lib/types.nix
-index f2c5f7897cdc..b09882d28d40 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -1034,6 +1034,10 @@ rec {
-       };
-     };
- 
-+  lua = serializableValueWith {
-+    typeName = "lua";
-+    extraValueTypes = [ luaInline ];
-+  };
-   # A value produced by `lib.mkLuaInline`
-   luaInline = mkOptionType {
-     name = "luaInline";
-@@ -1453,26 +1457,32 @@ rec {
-     Parameters:
-     - typeName: String describing the format (e.g. "JSON", "YAML", "XML")
-     - nullable: Whether the structured value type allows `null` values.
-+    - extraValueTypes: List of extra value types to allow, e.g. "[ lib.types.luaInline ]"
- 
-     Returns a type suitable for structured data formats that supports:
-     - Basic types: boolean, integer, float, string, path
-     - Complex types: attribute sets and lists
-+    - Other user provided value types
-   */
-   serializableValueWith =
-     {
-       typeName,
-       nullable ? true,
-+      extraValueTypes ? [ ],
-     }:
-     let
--      baseType = oneOf [
--        bool
--        int
--        float
--        str
--        path
--        (attrsOf valueType)
--        (listOf valueType)
--      ];
-+      baseType = oneOf (
-+        extraValueTypes
-+        ++ [
-+          bool
-+          int
-+          float
-+          str
-+          path
-+          (attrsOf valueType)
-+          (listOf valueType)
-+        ]
-+      );
-       valueType = (if nullable then nullOr baseType else baseType) // {
-         description = "${typeName} value";
-       };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516780`
+Commit: `4cbe7618e7a427778d566d4e05747ef7b888c064`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 10 packages built:
+
+- botanEsdm
+- botanEsdm.bin
+- botanEsdm.dev
+- botanEsdm.doc
+- botanEsdm.man
+- esdm
+- jitterentropy
+- jitterentropy-rngd
+- jitterentropy.dev
+- rng-tools
