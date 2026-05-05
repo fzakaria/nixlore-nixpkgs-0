@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: 4.13.2 -> 4.13.5
-Date: Mon, 04 May 2026 23:09:44 +0000
-Message-ID: <509992.merged.1777936184@nixpkgs.nixlore.dev>
-In-Reply-To: <509992@nixpkgs.nixlore.dev>
-References: <509992@nixpkgs.nixlore.dev>
+Subject: Re: NoMachine Uncontrolled Search Path Element Local Privilege Escalation Vulnerability
+Date: Tue, 05 May 2026 13:30:16 +0000
+Message-ID: <509902.closed.1777987816@nixpkgs.nixlore.dev>
+In-Reply-To: <509902@nixpkgs.nixlore.dev>
+References: <509902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509992
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509902
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd50c96512514c82a583eeed7f7f8a3306d85f23.
+Closed.
