@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copilot-language-server: 1.477.0 -> 1.480.0
-Date: Tue, 05 May 2026 17:07:59 +0000
-Message-ID: <516948.patch.1c857cfd1140@nixpkgs.nixlore.dev>
-In-Reply-To: <516948@nixpkgs.nixlore.dev>
-References: <516948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-grpc-java: 1.80.0 -> 1.81.0
+Date: Tue, 05 May 2026 17:08:02 +0000
+Message-ID: <516937.c4381407036@nixpkgs.nixlore.dev>
+In-Reply-To: <516937@nixpkgs.nixlore.dev>
+References: <516937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516948/commits/1c857cfd1140ccd1592bfc0478b6924c8433afa0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516937#issuecomment-4381407036
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copilot-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@JarvisCraft wants to merge this PR.
 
-diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-index 638e90615b79..0adcba9885da 100644
---- a/pkgs/by-name/co/copilot-language-server/package.nix
-+++ b/pkgs/by-name/co/copilot-language-server/package.nix
-@@ -10,11 +10,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "copilot-language-server";
--  version = "1.477.0";
-+  version = "1.480.0";
- 
-   src = fetchzip {
-     url = "https://github.com/github/copilot-language-server-release/releases/download/${finalAttrs.version}/copilot-language-server-js-${finalAttrs.version}.zip";
--    hash = "sha256-Z3ZMlZrAktNqHpuJhCG9Twng+tIc47NhHQr1DwF2h80=";
-+    hash = "sha256-+w9ENFkOLV1Q5wsgaDNYIn4cRM/W86GDzafeSz47x8o=";
-     stripRoot = false;
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JarvisCraft is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
