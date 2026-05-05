@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypugjs: 6.0.2 -> 6.0.3
-Date: Tue, 05 May 2026 22:28:02 +0000
-Message-ID: <517045.patch.99abcdb8b877@nixpkgs.nixlore.dev>
-In-Reply-To: <517045@nixpkgs.nixlore.dev>
-References: <517045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efficient-compression-tool: fix segfault with gcc15
+Date: Tue, 05 May 2026 22:29:28 +0000
+Message-ID: <517041.c4383633861@nixpkgs.nixlore.dev>
+In-Reply-To: <517041@nixpkgs.nixlore.dev>
+References: <517041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517045/commits/99abcdb8b877f6966ac06d587d8fd66966793615
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517041#issuecomment-4383633861
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pypugjs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pypugjs/default.nix b/pkgs/development/python-modules/pypugjs/default.nix
-index 521048a5b44a..dff64ef34859 100644
---- a/pkgs/development/python-modules/pypugjs/default.nix
-+++ b/pkgs/development/python-modules/pypugjs/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "pypugjs";
--  version = "6.0.2";
-+  version = "6.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kakulukia";
-     repo = "pypugjs";
-     tag = "v${version}";
--    hash = "sha256-PABd0aa+KMrHGGaOLCqUcsw91bhytHJn06/d/k9RvCg=";
-+    hash = "sha256-7w+YTNBxDQ8UZdvX3JfBQc9HQR3zNTGsEp+OR/LWcmU=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517041`
+Commit: [`91cd3ef6a9567a65f225f5015f18d3d0e60e400c`](https://github.com/NixOS/nixpkgs/commit/91cd3ef6a9567a65f225f5015f18d3d0e60e400c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91cd3ef6a9567a65f225f5015f18d3d0e60e400c..pull/517041/head))
+Merge: [`79612ef067b66be6f480a70f7ad99c29706e6ed1`](https://github.com/NixOS/nixpkgs/commit/79612ef067b66be6f480a70f7ad99c29706e6ed1)
+
+Logs: https://github.com/jwillikers/nixpkgs-review-gha/actions/runs/25405599363
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- efficient-compression-tool
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- efficient-compression-tool
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- efficient-compression-tool
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- efficient-compression-tool
