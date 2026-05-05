@@ -1,26 +1,50 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/dbus: dbus-broker makes system unbootable
-Date: Tue, 05 May 2026 15:04:46 +0000
-Message-ID: <516874.c4380529468@nixpkgs.nixlore.dev>
-In-Reply-To: <516874@nixpkgs.nixlore.dev>
-References: <516874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.xmltodict: 1.0.2 -> 1.0.4
+Date: Tue, 05 May 2026 15:06:25 +0000
+Message-ID: <516903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516874#issuecomment-4380529468
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516903
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The actual problem is `/etc/machine-id`, not dbus-broker. From your log:
+Diff: https://github.com/martinblech/xmltodict/compare/v1.0.2...v1.0.4
 
-```
-systemd[1]: Detected first boot.
-systemd[1]: Cannot create '/etc/machine-id': File exists
-```
+Changelog: https://github.com/martinblech/xmltodict/blob/v1.0.4/CHANGELOG.md
 
-That combination means `/etc/machine-id` is a dangling symlink, so systemd never initialises it. `dbus-broker` reads the machine id at startup and fails hard when it is missing, while `dbus-daemon` only reads it lazily, which is why your system kept booting before. It was already subtly broken on every boot though.
+## Things done
 
-Given the bind mounts for `/etc/ssh`, `/etc/nixos`, `/home`, etc. in the log, I assume you symlink `/etc/machine-id` into persistent storage and the target does not exist. Either create the target once (`systemd-machine-id-setup --root=/persist`, adjust the path) or persist it as a bind mount like the other `/etc` entries.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Can you check `ls -l /etc/machine-id` and your config for a `machine-id` entry to confirm?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516903
+base-commit: 06018f30e4bcb1df928c4084c987a6d26c814f04
