@@ -1,43 +1,49 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/93] bazarr: remove superflous usage of pname
-Date: Tue, 05 May 2026 18:04:15 +0000
-Message-ID: <516961.patch.817a9e9475c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/93] betaflight-configurator: remove superflous usage of pname
+Date: Tue, 05 May 2026 18:04:16 +0000
+Message-ID: <516961.patch.674a78075a3d@nixpkgs.nixlore.dev>
 In-Reply-To: <516961@nixpkgs.nixlore.dev>
 References: <516961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516961/commits/817a9e9475c2a2eb2c5a224ad2d51fd3fbf4227b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516961/commits/674a78075a3dda4409b6ba728d20821671638621
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/bazarr/package.nix | 10 +++++-----
+ pkgs/by-name/be/betaflight-configurator/package.nix | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ba/bazarr/package.nix b/pkgs/by-name/ba/bazarr/package.nix
-index f029fa8f1453..f43208c77658 100644
---- a/pkgs/by-name/ba/bazarr/package.nix
-+++ b/pkgs/by-name/ba/bazarr/package.nix
-@@ -44,15 +44,15 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/by-name/be/betaflight-configurator/package.nix b/pkgs/by-name/be/betaflight-configurator/package.nix
+index 1ef369d7f25f..697a7168a703 100644
+--- a/pkgs/by-name/be/betaflight-configurator/package.nix
++++ b/pkgs/by-name/be/betaflight-configurator/package.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   inherit pname;
+   version = "10.10.0";
+   src = fetchurl {
+-    url = "https://github.com/betaflight/${pname}/releases/download/${version}/${pname}_${version}_linux64-portable.zip";
++    url = "https://github.com/betaflight/betaflight-configurator/releases/download/${version}/betaflight-configurator_${version}_linux64-portable.zip";
+     sha256 = "sha256-UB5Vr5wyCUZbOaQNckJQ1tAXwh8VSLNI1IgTiJzxV08=";
+   };
+ 
+@@ -47,13 +47,13 @@ stdenv.mkDerivation rec {
    installPhase = ''
      runHook preInstall
+     mkdir -p $out/bin \
+-             $out/opt/${pname}
++             $out/opt/betaflight-configurator
  
--    mkdir -p "$out"/{bin,share/${pname}}
--    cp -r * "$out/share/${pname}"
-+    mkdir -p "$out"/{bin,share/bazarr}
-+    cp -r * "$out/share/bazarr"
+-    cp -r . $out/opt/${pname}/
+-    install -m 444 -D icon/bf_icon_128.png $out/share/icons/hicolor/128x128/apps/${pname}.png
++    cp -r . $out/opt/betaflight-configurator/
++    install -m 444 -D icon/bf_icon_128.png $out/share/icons/hicolor/128x128/apps/betaflight-configurator.png
+     cp -r ${desktopItem}/share/applications $out/share/
  
-     # Add missing shebang and execute perms so that patchShebangs can do its
-     # thing.
--    sed -i "1i #!/usr/bin/env python3" "$out/share/${pname}/bazarr.py"
--    chmod +x "$out/share/${pname}/bazarr.py"
-+    sed -i "1i #!/usr/bin/env python3" "$out/share/bazarr/bazarr.py"
-+    chmod +x "$out/share/bazarr/bazarr.py"
- 
--    makeWrapper "$out/share/${pname}/bazarr.py" \
-+    makeWrapper "$out/share/bazarr/bazarr.py" \
-         "$out/bin/bazarr" \
-         --suffix PATH : ${lib.makeBinPath runtimeProgDeps}
+-    makeWrapper ${nwjs}/bin/nw $out/bin/${pname} --add-flags $out/opt/${pname}
++    makeWrapper ${nwjs}/bin/nw $out/bin/betaflight-configurator --add-flags $out/opt/betaflight-configurator
+     runHook postInstall
+   '';
  
