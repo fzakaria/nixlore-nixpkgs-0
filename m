@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-25.11] weblate: fix build on stable
-Date: Tue, 05 May 2026 10:47:02 +0000
-Message-ID: <516807.c4378532857@nixpkgs.nixlore.dev>
-In-Reply-To: <516807@nixpkgs.nixlore.dev>
-References: <516807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.pycharm: 2026.1 -> 2026.1.1
+Date: Tue, 05 May 2026 10:49:25 +0000
+Message-ID: <516685.c4378546241@nixpkgs.nixlore.dev>
+In-Reply-To: <516685@nixpkgs.nixlore.dev>
+References: <516685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516807#issuecomment-4378532857
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516685#issuecomment-4378546241
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 516807`
-Commit: `4f28883d2ecbb2a05f8ec800cc4e58b58ce4870a`
+Command: `nixpkgs-review pr 516685`
+Commit: `92a683728a10c8e7fff9a6a13ff0ec21ddeb5fc6`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- nixpkgs-manual
-- weblate
-- weblate.dist
-- weblate.static
+- jetbrains.pycharm
