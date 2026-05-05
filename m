@@ -1,43 +1,49 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/google-compute-config: avoid IFD for modprobe blacklist
-Date: Tue, 05 May 2026 12:26:48 +0000
-Message-ID: <516844.patch.28820e43631b@nixpkgs.nixlore.dev>
-In-Reply-To: <516844@nixpkgs.nixlore.dev>
-References: <516844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ssh-tpm-agent: 0.8.0 -> 0.9.0, add `meta.changelog`
+Date: Tue, 05 May 2026 12:27:52 +0000
+Message-ID: <516845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516844/commits/28820e43631b4ca3a8235171968b0e6cd2479b2a
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516845
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-readFile on a derivation output forces a build during evaluation.
-Symlink the upstream file via environment.etc instead, matching the
-adjacent sysctl.d handling.
----
- nixos/modules/virtualisation/google-compute-config.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/Foxboron/ssh-tpm-agent/releases/tag/v0.9.0
+Diff: https://github.com/Foxboron/ssh-tpm-agent/compare/v0.8.0...v0.9.0
 
-diff --git a/nixos/modules/virtualisation/google-compute-config.nix b/nixos/modules/virtualisation/google-compute-config.nix
-index 8f9e2b4f4075..35ea7f439179 100644
---- a/nixos/modules/virtualisation/google-compute-config.nix
-+++ b/nixos/modules/virtualisation/google-compute-config.nix
-@@ -11,7 +11,6 @@ let
-     mkDefault
-     mkIf
-     optional
--    readFile
-     ;
- in
- 
-@@ -117,7 +116,8 @@ in
- 
-   users.groups.google-sudoers = mkIf config.users.mutableUsers { };
- 
--  boot.extraModprobeConfig = readFile "${pkgs.google-guest-configs}/etc/modprobe.d/gce-blacklist.conf";
-+  environment.etc."modprobe.d/gce-blacklist.conf".source =
-+    "${pkgs.google-guest-configs}/etc/modprobe.d/gce-blacklist.conf";
- 
-   environment.etc."sysctl.d/60-gce-network-security.conf".source =
-     "${pkgs.google-guest-configs}/etc/sysctl.d/60-gce-network-security.conf";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516845
+base-commit: cadd3b008c77da2d2e4d1c40c4e49dccc8706318
