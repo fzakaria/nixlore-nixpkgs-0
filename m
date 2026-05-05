@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/virtualisation: remove hard-coded virtio-gpu-pci device from aarch machines
-Date: Tue, 05 May 2026 20:11:04 +0000
-Message-ID: <517012.c4382645385@nixpkgs.nixlore.dev>
-In-Reply-To: <517012@nixpkgs.nixlore.dev>
-References: <517012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 9router: init at 0.5.75
+Date: Tue, 05 May 2026 20:11:12 +0000
+Message-ID: <516830.c4382646034@nixpkgs.nixlore.dev>
+In-Reply-To: <516830@nixpkgs.nixlore.dev>
+References: <516830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517012#issuecomment-4382645385
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516830#issuecomment-4382646034
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/test-an-aarch64-linux-vm-wayland-compositor-from-an-x86-64-linux-host/77416/3
+When trying to build on x86_64-linux I got the following error message:
+```
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/x96454flqbljm5pa5avi8cdpa9x3aggr-source
+       > source root is source
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > no configure script, doing nothing
+       > Running phase: buildPhase
+       >
+       > ERROR: No lock file!
+       >
+       > package-lock.json or npm-shrinkwrap.json is required to make sure
+       > that npmDepsHash doesn't change when packages are updated on npm.
+       >
+       > Hint: You can copy a vendored package-lock.json file via postPatch.
+```
