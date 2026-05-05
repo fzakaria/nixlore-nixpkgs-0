@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mrtg: fix build with gcc15
-Date: Tue, 05 May 2026 00:57:20 +0000
-Message-ID: <516338.r4224568623@nixpkgs.nixlore.dev>
-In-Reply-To: <516338@nixpkgs.nixlore.dev>
-References: <516338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ndn-cxx: fix build with gcc15
+Date: Tue, 05 May 2026 00:57:31 +0000
+Message-ID: <516340.r4224569392@nixpkgs.nixlore.dev>
+In-Reply-To: <516340@nixpkgs.nixlore.dev>
+References: <516340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516338#pullrequestreview-4224568623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516340#pullrequestreview-4224569392
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
