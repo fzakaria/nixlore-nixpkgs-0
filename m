@@ -1,19 +1,27 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.celery: remove pytest-xdist do to flaky test results
-Date: Tue, 05 May 2026 12:31:31 +0000
-Message-ID: <516843.r4227939517@nixpkgs.nixlore.dev>
-In-Reply-To: <516843@nixpkgs.nixlore.dev>
-References: <516843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jitterentropy: 3.6.3 -> 3.7.0; jitterentropy-rngd: 1.2.8 -> 1.3.1
+Date: Tue, 05 May 2026 12:34:44 +0000
+Message-ID: <516780.rc3188420492@nixpkgs.nixlore.dev>
+In-Reply-To: <516780.patch.6117ffd517d6@nixpkgs.nixlore.dev>
+References: <516780@nixpkgs.nixlore.dev> <516780.patch.6117ffd517d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516843#pullrequestreview-4227939517
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516780#discussion_r3188420492
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/security/jitterentropy-rngd.nix b/nixos/modules/services/security/jitterentropy-rngd.nix
+> @@ -11,12 +11,53 @@ in
+> [...]
+>      package = lib.mkPackageOption pkgs "jitterentropy-rngd" { };
+> +    osr = lib.mkOption {
+> +      type = lib.types.ints.between 3 20;
+> +      default = 3;
+> +      description = "Oversampling rate for jitterentropy (3 to 20)";
+> +    };
+> +    flags = lib.mkOption {
+> +      type = lib.types.int;
 
-Successfull builds on x86_64-linux (two different machines, different amounts of CPU cores) and aarch64-darwin
-
-Reviewed-by: e1mo <e1mo@users.noreply.github.com>
+Is this being an integer correct? Why is the argument called flags?
