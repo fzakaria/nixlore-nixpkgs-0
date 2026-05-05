@@ -1,15 +1,27 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] euphonica: 0.99.2-beta -> 0.99.3-beta
-Date: Tue, 05 May 2026 06:32:44 +0000
-Message-ID: <516055.c4376999119@nixpkgs.nixlore.dev>
-In-Reply-To: <516055@nixpkgs.nixlore.dev>
-References: <516055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] incus: 6.23.0 -> 7.0.0; incus-lts: 6.0.6-unstable-2026-03-27 -> 7.0.0
+Date: Tue, 05 May 2026 06:42:08 +0000
+Message-ID: <515853.rc3186485795@nixpkgs.nixlore.dev>
+In-Reply-To: <515853.rc3176672328@nixpkgs.nixlore.dev>
+References: <515853@nixpkgs.nixlore.dev> <515853.rc3176672328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516055#issuecomment-4376999119
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515853#discussion_r3186485795
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/nixos/tests/incus/incus-tests-module.nix b/nixos/tests/incus/incus-tests-module.nix
+> @@ -142,11 +142,11 @@ in
+> [...]
+> -                      server.set_instance_config(instance_name, "limits.cpu 1", restart=True)
+> +                      server.set_instance_config(instance_name, "limits.cpu=1", restart=True)
+>                        server.wait_instance_exec_success(instance_name, "nproc | grep '^1$'", timeout=90)
+>  
+>                    with subtest("[${image_id}] CPU limits can be hotplug changed"):
+> -                      server.set_instance_config(instance_name, "limits.cpu 2")
+> +                      server.set_instance_config(instance_name, "limits.cpu=2")
+>                        server.wait_instance_exec_success(instance_name, "nproc | grep '^2$'", timeout=90)
+
+resolved in https://github.com/lxc/incus/commit/1e6ce18e8cd92b5b3eb4346e7bd27fd4a7d1fb9b
