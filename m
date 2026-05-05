@@ -1,15 +1,17 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualisation.kvmgt: module docstrings don't specify what to set on the host & the guest
-Date: Tue, 05 May 2026 15:58:32 +0000
-Message-ID: <516891.c4380924546@nixpkgs.nixlore.dev>
-In-Reply-To: <516891@nixpkgs.nixlore.dev>
-References: <516891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wavefile: 1.6.2 -> 1.6.3
+Date: Tue, 05 May 2026 15:58:39 +0000
+Message-ID: <516884.r4229675082@nixpkgs.nixlore.dev>
+In-Reply-To: <516884@nixpkgs.nixlore.dev>
+References: <516884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516891#issuecomment-4380924546
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516884#pullrequestreview-4229675082
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A blast from the past. Anyway Intel GVT-g is pretty much abandoned for newer hardware but for old iGPUs I am fairly confident it is on the host and not the guest (because I recall using it for Windows - so anything NixOS related can't be set to begin with).
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
