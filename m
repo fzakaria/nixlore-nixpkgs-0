@@ -1,48 +1,34 @@
-From: "cooukiez" <cooukiez@users.noreply.github.com>
+From: "Ludwig" <ludwig-geyer@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mcmojave-cursors: init at 0-unstable-2026-05-05
-Date: Tue, 05 May 2026 19:02:08 +0000
-Message-ID: <516977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add cooukiez
+Date: Tue, 05 May 2026 19:02:09 +0000
+Message-ID: <516977.patch.c4f2eb84a594@nixpkgs.nixlore.dev>
+In-Reply-To: <516977@nixpkgs.nixlore.dev>
+References: <516977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516977/commits/c4f2eb84a5940773945bca6a06624d394071f9e6
 X-GitHub-Login: cooukiez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added myself as a maintainer and upstreamed [McMojave-cursors from vinceliuice](https://github.com/vinceliuice/McMojave-cursors).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516977
-base-commit: 095f1313571b20cddcc7d2af2099097ba5f1a684
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0d9e61a56658..c3e435e92874 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5524,6 +5524,11 @@
+       { fingerprint = "1E3E C960 F2C0 9128 5398  A4A9 28B0 7544 198A DB06"; }
+     ];
+   };
++  cooukiez = {
++    name = "Ludwig";
++    github = "cooukiez";
++    githubId = "61082023";
++  };
+   corbanr = {
+     email = "corban@raunco.co";
+     github = "CorbanR";
