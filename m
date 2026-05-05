@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fuse3: {3.17.4 -> 3.18.2, modernize}
-Date: Tue, 05 May 2026 09:05:42 +0000
-Message-ID: <516786.closed.1777971942@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2026 09:05:44 +0000
+Message-ID: <516786.reopened.1777971944@nixpkgs.nixlore.dev>
 In-Reply-To: <516786@nixpkgs.nixlore.dev>
 References: <516786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
