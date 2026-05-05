@@ -1,33 +1,17 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fflogs: 9.0.33 -> 9.3.6
-Date: Tue, 05 May 2026 07:50:35 +0000
-Message-ID: <516700.r4226176283@nixpkgs.nixlore.dev>
-In-Reply-To: <516700@nixpkgs.nixlore.dev>
-References: <516700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tectonic-unwrapped: Install shell completions
+Date: Tue, 05 May 2026 07:56:21 +0000
+Message-ID: <516591.c4377464125@nixpkgs.nixlore.dev>
+In-Reply-To: <516591@nixpkgs.nixlore.dev>
+References: <516591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516700#pullrequestreview-4226176283
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516591#issuecomment-4377464125
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Weird, I thought I must have included completions in Nixpkgs since I was the one that [contributed it upstream](https://github.com/tectonic-typesetting/tectonic/pull/1171)... I guess I only added this locally to my shell profile and forgot to PR it in Nixpkgs. Thank you for the contribution!
 
-@NixOS/nixpkgs-merge-bot merge
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 516700`
-Commit: `bfd8ed960454c67d1b52ef0508ce8b7869a6dc0c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fflogs
-
-Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
+Also I agree with Doron's suggestion. That seems to be the modern idiomatic way to include completions in Nixpkgs.
