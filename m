@@ -1,37 +1,43 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cargo-wizard: fix aarch64-linux test expectation
-Date: Tue, 05 May 2026 03:29:41 +0000
-Message-ID: <516723.patch.b407a8797d6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cargo-wizard: add iamanaws as maintainer
+Date: Tue, 05 May 2026 03:29:42 +0000
+Message-ID: <516723.patch.38437d470bfa@nixpkgs.nixlore.dev>
 In-Reply-To: <516723@nixpkgs.nixlore.dev>
 References: <516723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516723/commits/b407a8797d6a3f5b4db61dfa34d235efd0d1f40b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516723/commits/38437d470bfad3736c1d1f6d66da26165784c483
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-wizard/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/ca/cargo-wizard/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ca/cargo-wizard/package.nix b/pkgs/by-name/ca/cargo-wizard/package.nix
-index e0c1a2d17d26..dc6edca96c61 100644
+index dc6edca96c61..99d2cbfc3067 100644
 --- a/pkgs/by-name/ca/cargo-wizard/package.nix
 +++ b/pkgs/by-name/ca/cargo-wizard/package.nix
-@@ -18,6 +18,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -12,7 +12,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "kobzol";
+     repo = "cargo-wizard";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-WLGE2ZuytjSridZwfUTtNQF5woeBbx5ZoHfB9eyvedI=";
+   };
  
-   cargoHash = "sha256-vRakgwZRyYkk3xFfZzl197tgRmx+/g2b8eaDunwrCzM=";
- 
-+  # cargo-wizard still suggests lld for aarch64-linux on Rust 1.90+, so the
-+  # nightly integration test must expect both rustflags there.
-+  postPatch = ''
-+    substituteInPlace tests/integration/dialog.rs \
-+      --replace-fail 'if rustversion::cfg!(before(1.90.0)) {' \
-+        'if rustversion::cfg!(before(1.90.0)) || cfg!(all(target_os = "linux", target_arch = "aarch64")) {'
-+  '';
-+
-   preCheck = ''
-     export PATH=$PATH:$PWD/target/${stdenv.hostPlatform.rust.rustcTarget}/$cargoBuildType
-   '';
+@@ -33,9 +33,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   meta = {
+     description = "Cargo subcommand for configuring Cargo profile for best performance";
+     homepage = "https://github.com/kobzol/cargo-wizard";
+-    changelog = "https://github.com/kobzol/cargo-wizard/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/kobzol/cargo-wizard/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ iamanaws ];
+     mainProgram = "cargo-wizard";
+   };
+ })
