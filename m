@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aube: init at 1.8.0
-Date: Mon, 04 May 2026 20:42:36 +0000
-Message-ID: <511999.merged.1777927356@nixpkgs.nixlore.dev>
-In-Reply-To: <511999@nixpkgs.nixlore.dev>
-References: <511999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beanstalkd: fix build with gcc15
+Date: Tue, 05 May 2026 00:16:04 +0000
+Message-ID: <511694.r4224434470@nixpkgs.nixlore.dev>
+In-Reply-To: <511694@nixpkgs.nixlore.dev>
+References: <511694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511999
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511694#pullrequestreview-4224434470
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ab9883b367d0100458f62535c35000f40d93f15.
+Approved.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
