@@ -1,50 +1,27 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.opensfm: add passthru.tests
-Date: Tue, 05 May 2026 02:49:15 +0000
-Message-ID: <516715.patch.45b61eaae744@nixpkgs.nixlore.dev>
-In-Reply-To: <516715@nixpkgs.nixlore.dev>
-References: <516715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentabletdriver-bin: init at 0.6.7
+Date: Tue, 05 May 2026 02:49:16 +0000
+Message-ID: <516713.rc3185766452@nixpkgs.nixlore.dev>
+In-Reply-To: <516713.patch.9324f36d26b7@nixpkgs.nixlore.dev>
+References: <516713@nixpkgs.nixlore.dev> <516713.patch.9324f36d26b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516715/commits/45b61eaae7445c3bb042557aebf8334ba07058e4
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516713#discussion_r3185766452
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/opensfm/default.nix        | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+> diff --git a/pkgs/by-name/op/opentabletdriver-bin/package.nix b/pkgs/by-name/op/opentabletdriver-bin/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    changelog = "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/tag/v${finalAttrs.version}";
+> +    description = "Open source, cross-platform, user-mode tablet driver";
+> +    homepage = "https://opentabletdriver.net/";
+> +    license = lib.licenses.lgpl3Plus;
+> +    mainProgram = "otd";
+> +    maintainers = with lib.maintainers; [ MysteryBlokHed ];
+> +    platforms = lib.platforms.darwin;
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 
-diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
-index 119c4a5d8917..2a7a13e7924c 100644
---- a/pkgs/development/python-modules/opensfm/default.nix
-+++ b/pkgs/development/python-modules/opensfm/default.nix
-@@ -146,6 +146,27 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "opensfm" ];
- 
-+  # https://opensfm.org/docs/using.html#quickstart
-+  passthru.tests = lib.genAttrs' [ "berlin" "lund" ] (
-+    name:
-+    lib.nameValuePair "integration-test-${name}" (
-+      runCommand "opensfm-integration-test-${name}"
-+        {
-+          nativeBuildInputs = [ finalAttrs.finalPackage ];
-+        }
-+        ''
-+          set -euo pipefail
-+          opensfm --help
-+          cp -r ${srcOnly finalAttrs.finalPackage}/data/${name} data
-+          chmod -R +w data/
-+          bash -x $(command -v opensfm_run_all) data/
-+          if [[ -s data/camera_models.json && -s data/undistorted/reconstruction.json ]]; then
-+            touch $out
-+          fi
-+        ''
-+    )
-+  );
-+
-   meta = {
-     broken = stdenv.hostPlatform.isDarwin;
-     maintainers = [
+Since this is a .NET app, might it make sense to add (or replace this with) `binaryBytecode`?
