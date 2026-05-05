@@ -1,40 +1,30 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 76/93] coursier: remove superflous usage of pname
-Date: Tue, 05 May 2026 18:05:02 +0000
-Message-ID: <516961.patch.7d17c04cb342@nixpkgs.nixlore.dev>
-In-Reply-To: <516961@nixpkgs.nixlore.dev>
-References: <516961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.openwakeword: init at 0.6.0
+Date: Tue, 05 May 2026 18:05:03 +0000
+Message-ID: <516731.rc3190557496@nixpkgs.nixlore.dev>
+In-Reply-To: <516731@nixpkgs.nixlore.dev>
+References: <516731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516961/commits/7d17c04cb342177aef9a547172dcce77b3c417da
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516731#discussion_r3190557496
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coursier/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/openwakeword/default.nix b/pkgs/development/python-modules/openwakeword/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +
+> +  embeddingTflite = fetchModel "embedding_model.tflite" "sha256-wK6iHrhKTOkKCMhw2kG3pxc7RSaeajIHxx1nxA86Wdg=";
+> +  embeddingOnnx = fetchModel "embedding_model.onnx" "sha256-cNFkKQwdCV0dTuFJvF4AVDJQpzFrWfMdBWz/e9MHXB8=";
+> +  melspectrogramTflite = fetchModel "melspectrogram.tflite" "sha256-lvoK3MtujPlcsURlQJoaKJjuSpaoW7ntPH6w5ovxY+g=";
+> +  melspectrogramOnnx = fetchModel "melspectrogram.onnx" "sha256-uisOD4t7h1NposicsTNg/1O6xDbyiVzO2fR5+mXrF28=";
+> +  sileroVad = fetchModel "silero_vad.onnx" "sha256-o16/Uv085fFGmyo2FY26dhvEe5c+ozgrMYbKFbH1ryg=";
+> +in
+> +buildPythonPackage rec {
 
-diff --git a/pkgs/by-name/co/coursier/package.nix b/pkgs/by-name/co/coursier/package.nix
-index 37956eb27c4a..ab40e8bdfe96 100644
---- a/pkgs/by-name/co/coursier/package.nix
-+++ b/pkgs/by-name/co/coursier/package.nix
-@@ -55,14 +55,14 @@ stdenv.mkDerivation rec {
-         nix
-       ]
-     }
--    oldVersion="$(nix-instantiate --eval -E "with import ./. {}; lib.getVersion ${pname}" | tr -d '"')"
-+    oldVersion="$(nix-instantiate --eval -E "with import ./. {}; lib.getVersion coursier" | tr -d '"')"
-     latestTag="$(git -c 'versionsort.suffix=-' ls-remote --exit-code --refs --sort='version:refname' --tags https://github.com/coursier/coursier.git 'v*.*.*' | tail --lines=1 | cut --delimiter='/' --fields=3 | sed 's|^v||g')"
-     if [ "$oldVersion" != "$latestTag" ]; then
-       nixpkgs="$(git rev-parse --show-toplevel)"
-       default_nix="$nixpkgs/pkgs/development/tools/coursier/default.nix"
--      update-source-version ${pname} "$latestTag" --version-key=version --print-changes
-+      update-source-version coursier "$latestTag" --version-key=version --print-changes
-     else
--      echo "${pname} is already up-to-date"
-+      echo "coursier is already up-to-date"
-     fi
-   '';
- 
+```suggestion
+buildPythonPackage (finalAttrs: {
+```
+python builder now supports `finalAttrs`-type recursion
