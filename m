@@ -1,12 +1,12 @@
 From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python3Packages.zha: 1.1.2 -> 1.3.0
-Date: Tue, 05 May 2026 04:44:24 +0000
-Message-ID: <515610.rc3186074285@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2026 04:47:37 +0000
+Message-ID: <515610.rc3186082490@nixpkgs.nixlore.dev>
 In-Reply-To: <515610.rc3175716347@nixpkgs.nixlore.dev>
 References: <515610@nixpkgs.nixlore.dev> <515610.rc3175716347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515610#discussion_r3186074285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515610#discussion_r3186082490
 X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      "tests/application/test_zigpy_callbacks.py"
 > +    # This hasn't been updated in 2 years, and we're getting new failing tests. Best I can do for now is disable them.
 
-@dotlambda oh I just realized you are the sole maintainer. Do you consent to the package being dropped?
+Also zigpy-cli or whatever its dependent was again.
