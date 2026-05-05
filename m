@@ -1,15 +1,15 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka-unwrapped: 1.12.217 -> 1.12.218
-Date: Fri, 01 May 2026 16:42:51 +0000
-Message-ID: <492589.closed.1777653771@nixpkgs.nixlore.dev>
-In-Reply-To: <492589@nixpkgs.nixlore.dev>
-References: <492589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niftyreg: 1.3.9 -> 2.0.0; unbreak
+Date: Tue, 05 May 2026 01:38:34 +0000
+Message-ID: <492593.c4375908967@nixpkgs.nixlore.dev>
+In-Reply-To: <492593@nixpkgs.nixlore.dev>
+References: <492593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492589
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492593#issuecomment-4375908967
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is now ZHF (#516381).
