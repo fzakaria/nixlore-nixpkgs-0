@@ -1,19 +1,24 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.35.0_=E2=86=92_2.36.0?=
-Date: Tue, 05 May 2026 15:11:41 +0000
-Message-ID: <513478.r4229329190@nixpkgs.nixlore.dev>
-In-Reply-To: <513478@nixpkgs.nixlore.dev>
-References: <513478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim: deprecate and move os and cpu to stdenv.targetPlatform.nim
+Date: Tue, 05 May 2026 15:37:32 +0000
+Message-ID: <513302.rc3189712502@nixpkgs.nixlore.dev>
+In-Reply-To: <513302.rc3182322637@nixpkgs.nixlore.dev>
+References: <513302@nixpkgs.nixlore.dev> <513302.rc3182322637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513478#pullrequestreview-4229329190
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513302#discussion_r3189712502
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ni/nim-unwrapped-2_2/package.nix b/pkgs/by-name/ni/nim-unwrapped-2_2/package.nix
+> @@ -167,10 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      runHook postInstall
+>    '';
+>  
+> -  passthru = {
+> -    inherit nimHost nimTarget;
+> -  };
 
-Diff LGTM
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Look at how it's done for Rust.
