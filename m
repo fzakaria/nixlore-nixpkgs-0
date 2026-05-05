@@ -1,15 +1,17 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 4.2.770 -> 4.2.785
-Date: Tue, 05 May 2026 05:53:25 +0000
-Message-ID: <516706.c4376836189@nixpkgs.nixlore.dev>
-In-Reply-To: <516706@nixpkgs.nixlore.dev>
-References: <516706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-show-asm: 0.2.58 -> 0.2.59
+Date: Tue, 05 May 2026 05:59:34 +0000
+Message-ID: <516729.r4225610536@nixpkgs.nixlore.dev>
+In-Reply-To: <516729@nixpkgs.nixlore.dev>
+References: <516729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516706#issuecomment-4376836189
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516729#pullrequestreview-4225610536
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
