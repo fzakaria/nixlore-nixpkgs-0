@@ -1,15 +1,17 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akkoma: 3.18.1 -> 3.19.0
-Date: Tue, 05 May 2026 15:00:22 +0000
-Message-ID: <516813.r4229229477@nixpkgs.nixlore.dev>
-In-Reply-To: <516813@nixpkgs.nixlore.dev>
-References: <516813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.pg_textsearch: init at 1.1.0
+Date: Tue, 05 May 2026 15:00:56 +0000
+Message-ID: <516852.r4229235255@nixpkgs.nixlore.dev>
+In-Reply-To: <516852@nixpkgs.nixlore.dev>
+References: <516852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516813#pullrequestreview-4229229477
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516852#pullrequestreview-4229235255
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to work, maybe update the frontend too if it has a new release
+Changes requested.
+
+There is no such thing as `postgresqlExtensions`, it's `postgresqlPackages` - please fix commit message and PR title.
