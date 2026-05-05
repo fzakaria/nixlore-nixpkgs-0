@@ -1,44 +1,44 @@
 From: "Salva" <salva.hg01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/25] cosmic-workspaces-epoch: 1.0.10 -> 1.0.12
-Date: Tue, 05 May 2026 22:47:30 +0000
-Message-ID: <517052.patch.ca3fdc25ef37@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/25] xdg-desktop-portal-cosmic: 1.0.10 -> 1.0.12
+Date: Tue, 05 May 2026 22:47:31 +0000
+Message-ID: <517052.patch.9787156d3097@nixpkgs.nixlore.dev>
 In-Reply-To: <517052@nixpkgs.nixlore.dev>
 References: <517052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517052/commits/ca3fdc25ef377af97505ecf9b8125ffc1faa4464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517052/commits/9787156d30973918e9954f110a3c6b1a766cdd0e
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-workspaces-epoch/compare/epoch-1.0.10...epoch-1.0.12
+Diff: https://github.com/pop-os/xdg-desktop-portal-cosmic/compare/epoch-1.0.10...epoch-1.0.12
 ---
- pkgs/by-name/co/cosmic-workspaces-epoch/package.nix | 6 +++---
+ pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-index 1c80ed47ea17..ec2bb120e7a1 100644
---- a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-+++ b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-@@ -14,17 +14,17 @@
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+index 1caf513cd6e1..c010bf1bc1e8 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+@@ -17,17 +17,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-workspaces-epoch";
+   pname = "xdg-desktop-portal-cosmic";
 -  version = "1.0.10";
 +  version = "1.0.12";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-workspaces-epoch";
+     repo = "xdg-desktop-portal-cosmic";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-pzIRH/AQwUllvJxL3u6P+wTM8ndhsbYQhABFNSrvGmE=";
-+    hash = "sha256-WYPVzFKMJ3Xhubr0rWW/u9Ex5NwuG2ZjSio6iWJwbCc=";
+-    hash = "sha256-vltoh2n2Tt8TAQdpZDV2woaaacS5Z+o0hDHJfysR4P8=";
++    hash = "sha256-o1H5Cw20sgcE8I5L5u64YM6l+vhlHIcaY6cEH9it0gQ=";
    };
  
--  cargoHash = "sha256-wdRUvjeRLxJzF2g8+Q+O5KPA3b2DimE0pluvxEuyDps=";
-+  cargoHash = "sha256-Z5dC3W8QoDBZWBjHwRj9MC8EScDjQwUiUcOPTRDToDA=";
+-  cargoHash = "sha256-eherqBRuIVcs7ZxYfMyiRC4SUIbPzVUcflScoeKrpVA=";
++  cargoHash = "sha256-/7jxEktXW1+4nFK7ZFUO3oJhmLNuKMwErnqwgjBQiao=";
  
    separateDebugInfo = true;
- 
+   strictDeps = true;
