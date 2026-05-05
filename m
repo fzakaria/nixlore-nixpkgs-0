@@ -1,54 +1,32 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vcmi: fix build with GCC 15; libsquish: fix build on aarch64-linux
-Date: Tue, 05 May 2026 06:06:51 +0000
-Message-ID: <516751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libsquish: fix build on aarch64-linux
+Date: Tue, 05 May 2026 06:06:52 +0000
+Message-ID: <516751.patch.b45156e0c9be@nixpkgs.nixlore.dev>
+In-Reply-To: <516751@nixpkgs.nixlore.dev>
+References: <516751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516751/commits/b45156e0c9be8a0e5557da55c08efcf9e96bb094
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC 15 Regression Tracking: #475479
-ZHF: #516381 (Part of)
-Resolves: #514061
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/327829483)](https://hydra.nixos.org/build/327829483)
-[![](https://hydra-banner.harinn.dev/build/327029616)](https://hydra.nixos.org/build/327029616)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516751
-base-commit: ed43cecc6850711a216e09a144d193ce08741bc3
+ pkgs/by-name/li/libsquish/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/libsquish/package.nix b/pkgs/by-name/li/libsquish/package.nix
+index e62af249fa52..adb805525272 100644
+--- a/pkgs/by-name/li/libsquish/package.nix
++++ b/pkgs/by-name/li/libsquish/package.nix
+@@ -30,7 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     (lib.cmakeBool "BUILD_SHARED_LIBS" true)
+     (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
+-  ];
++  ]
++  ++ lib.optional (!stdenv.hostPlatform.isx86) (lib.cmakeBool "BUILD_SQUISH_WITH_SSE2" false);
+ 
+   meta = {
+     description = "Library for compressing images with the DXT/S3TC standard";
