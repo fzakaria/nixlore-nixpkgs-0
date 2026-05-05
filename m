@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versatiles: 3.9.0 -> 4.0.0
-Date: Tue, 05 May 2026 07:14:32 +0000
-Message-ID: <516758.c4377217526@nixpkgs.nixlore.dev>
-In-Reply-To: <516758@nixpkgs.nixlore.dev>
-References: <516758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subtitlecomposer: replace qt5/kf5 with qt6/kf6
+Date: Tue, 05 May 2026 07:15:22 +0000
+Message-ID: <516739.c4377222390@nixpkgs.nixlore.dev>
+In-Reply-To: <516739@nixpkgs.nixlore.dev>
+References: <516739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516758#issuecomment-4377217526
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516739#issuecomment-4377222390
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wilhelmines wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: wilhelmines is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: wilhelmines is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Actually I'm sorry what. #513691 already fixes it to build on KF6, _correctly_. Please test that the version from that PR works for you.
