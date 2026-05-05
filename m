@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustup-toolchain-install-master: 1.10.0 -> 1.12.0
-Date: Tue, 05 May 2026 21:58:54 +0000
-Message-ID: <511548.merged.1778018334@nixpkgs.nixlore.dev>
-In-Reply-To: <511548@nixpkgs.nixlore.dev>
-References: <511548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mrustc: 0.11.2 -> 0.12.0
+Date: Tue, 05 May 2026 23:28:55 +0000
+Message-ID: <511058.c4383932089@nixpkgs.nixlore.dev>
+In-Reply-To: <511058@nixpkgs.nixlore.dev>
+References: <511058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511548
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511058#issuecomment-4383932089
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7077e963a09e81478f180b662e6744a98ebd138a.
+The `x86_64-linux` build for this package has been broken since the `gcc15` bump in #471587; this PR fixes it.
+
+ZHF: #516381
