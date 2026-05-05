@@ -1,22 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.zha: 1.1.2 -> 1.3.0
-Date: Tue, 05 May 2026 15:57:44 +0000
-Message-ID: <515610.rc3189843273@nixpkgs.nixlore.dev>
-In-Reply-To: <515610.rc3175716347@nixpkgs.nixlore.dev>
-References: <515610@nixpkgs.nixlore.dev> <515610.rc3175716347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] incus: 6.23.0 -> 7.0.0; incus-lts: 6.0.6-unstable-2026-03-27 -> 7.0.0
+Date: Tue, 05 May 2026 15:58:05 +0000
+Message-ID: <515853.c4380921519@nixpkgs.nixlore.dev>
+In-Reply-To: <515853@nixpkgs.nixlore.dev>
+References: <515853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515610#discussion_r3189843273
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515853#issuecomment-4380921519
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zigpy-zboss/default.nix b/pkgs/development/python-modules/zigpy-zboss/default.nix
-> @@ -68,6 +68,13 @@ buildPythonPackage rec {
->      "tests/application/test_startup.py"
->      "tests/application/test_zdo_requests.py"
->      "tests/application/test_zigpy_callbacks.py"
-> +    # This hasn't been updated in 2 years, and we're getting new failing tests. Best I can do for now is disable them.
+## `nixpkgs-review` result
 
-We can drop zigpy-zboss once breaking changes are allowed again: https://github.com/NixOS/nixpkgs/issues/503391
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515853 --additional-package incus.client --additional-package incus.tests --additional-package incus-lts.client --additional-package incus-lts.tests`
+Commit: `23fa04680b2e23702938e7e5dc6329df07bad922`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 11 packages built:
+
+- incus
+- incus-lts
+- incus-lts.agent_loader
+- incus-lts.client
+- incus-lts.doc
+- incus-lts.tests
+- incus.agent_loader
+- incus.client
+- incus.doc
+- incus.tests
+- nixpkgs-manual
