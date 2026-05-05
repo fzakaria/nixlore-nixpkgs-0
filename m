@@ -1,53 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "singhc7" <singhc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.univers: migrate to finalAttrs
-Date: Tue, 05 May 2026 04:25:05 +0000
-Message-ID: <516732.patch.adcf4c91fbec@nixpkgs.nixlore.dev>
-In-Reply-To: <516732@nixpkgs.nixlore.dev>
-References: <516732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] vale: 3.13.0 -> 3.14.1
+Date: Tue, 05 May 2026 04:26:38 +0000
+Message-ID: <516733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516732/commits/adcf4c91fbec81f3da75149acda3fe20ee08823f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516733
+X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/univers/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Backport of the following master PRs that landed after 25.11 cut:
+- vale: 3.13.0 -> 3.13.1 (#487651)
+- vale: 3.13.1 -> 3.14.0 (#499450)
+- vale: 3.14.0 -> 3.14.1 (#501876)
 
-diff --git a/pkgs/development/python-modules/univers/default.nix b/pkgs/development/python-modules/univers/default.nix
-index c6dec0de94cc..799e4f66bf9a 100644
---- a/pkgs/development/python-modules/univers/default.nix
-+++ b/pkgs/development/python-modules/univers/default.nix
-@@ -13,13 +13,13 @@
-   setuptools-scm,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "univers";
-   version = "32.0.1";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-+uGHJF9yvuFYHymwsLbpBwSbLqE24+Ur+Njtv+8Q5/A=";
-   };
- 
-@@ -56,7 +56,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Library for parsing version ranges and expressions";
-     homepage = "https://github.com/aboutcode-org/univers";
--    changelog = "https://github.com/aboutcode-org/univers/blob/v${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/aboutcode-org/univers/blob/${finalAttrs.version}/CHANGELOG.rst";
-     license = with lib.licenses; [
-       asl20
-       bsd3
-@@ -66,4 +66,4 @@ buildPythonPackage rec {
-       armijnhemel
-     ];
-   };
--}
-+})
+No breaking changes between these versions; 3.14.x adds tree-sitter Java support and Dasel v3 support. The breaking Front Matter change was in 3.11.0, already in stable.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is sandboxing enabled in `nix.conf`?
+- [x] Tested, as applicable:
+  - [x] The package builds successfully (`nix-build -A vale`)
+  - [x] Verified the binary works: `./result/bin/vale --version` returns `3.14.1`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] [25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05 release notes](https://github.com/NixOS/nixpkgs/blob/release-25.05/nixos/doc/manual/release-notes/rl-2505.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516733
+base-commit: 41a7bd591bc47320390c829b9f16bfc59b25843c
