@@ -1,47 +1,52 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veusz: skip vectorfield rendering test
-Date: Tue, 05 May 2026 06:45:20 +0000
-Message-ID: <516755.c4377064508@nixpkgs.nixlore.dev>
-In-Reply-To: <516755@nixpkgs.nixlore.dev>
-References: <516755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wayv: drop
+Date: Tue, 05 May 2026 06:47:56 +0000
+Message-ID: <516757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516755#issuecomment-4377064508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516757
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Drop this package as it is unmaintained upstream and broken since 2024-12-23.
+ZHF: #516381 (Part of)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/327225765)](https://hydra.nixos.org/build/327225765)
 
-Command: `nixpkgs-review pr 516755`
-Commit: [`60af81cbf7c5cf325e5e294eb5fd5674fb905891`](https://github.com/NixOS/nixpkgs/commit/60af81cbf7c5cf325e5e294eb5fd5674fb905891) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/60af81cbf7c5cf325e5e294eb5fd5674fb905891..pull/516755/head))
-Merge: [`a2897f7c29b9238bba4fdcc8ebe9d488eb7c97a3`](https://github.com/NixOS/nixpkgs/commit/a2897f7c29b9238bba4fdcc8ebe9d488eb7c97a3)
+## Things done
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25361660651
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- veusz
-- veusz.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- veusz
-- veusz.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/516757
+base-commit: 6346ca6ec977d7aabb623e3cf1347f1796539451
