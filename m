@@ -1,33 +1,15 @@
-From: "Markus Theil" <theil.markus@gmail.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jsoncpp: enable required strictDeps and structuredAttrs
-Date: Tue, 05 May 2026 09:41:52 +0000
-Message-ID: <516800.patch.45a647ebc7f5@nixpkgs.nixlore.dev>
-In-Reply-To: <516800@nixpkgs.nixlore.dev>
-References: <516800@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xdg-utils
+Date: Tue, 05 May 2026 09:43:24 +0000
+Message-ID: <516765.c4378131611@nixpkgs.nixlore.dev>
+In-Reply-To: <516765@nixpkgs.nixlore.dev>
+References: <516765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516800/commits/45a647ebc7f52726da88f5a36c04dd6d016834de
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516765#issuecomment-4378131611
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Markus Theil <theil.markus@gmail.com>
----
- pkgs/by-name/js/jsoncpp/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/js/jsoncpp/package.nix b/pkgs/by-name/js/jsoncpp/package.nix
-index dcdd318a49fe..b2961ed1516f 100644
---- a/pkgs/by-name/js/jsoncpp/package.nix
-+++ b/pkgs/by-name/js/jsoncpp/package.nix
-@@ -13,6 +13,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "jsoncpp";
-   version = "1.9.7";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   outputs = [
-     "out"
-     "dev"
+cannot reproduce on x86_64-linux, i believe hydra does build this: https://hydra.nixos.org/build/327512107. Maybe something to do with WSL?
