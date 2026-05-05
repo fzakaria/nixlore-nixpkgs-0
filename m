@@ -1,19 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reaction: 2.3.0 -> 2.3.1; reaction-plugin-nftables: init
-Date: Tue, 05 May 2026 23:05:07 +0000
-Message-ID: <516622.c4383786426@nixpkgs.nixlore.dev>
-In-Reply-To: <516622@nixpkgs.nixlore.dev>
-References: <516622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandbox-runtime: 0.0.49 -> 0.0.50
+Date: Tue, 05 May 2026 23:06:24 +0000
+Message-ID: <517049.r4232123079@nixpkgs.nixlore.dev>
+In-Reply-To: <517049@nixpkgs.nixlore.dev>
+References: <517049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516622#issuecomment-4383786426
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517049#pullrequestreview-4232123079
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Looking at perf top it's doing lots of work in libnftables.so.1.1.0 in `set_overlap`.~~ That was a bad snapshot ig.
+Approved.
 
-My reaction.db is also 582M in size right now. :zany_face: 
-
-The memory usage is in the main reaction process, not the plugin.
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
