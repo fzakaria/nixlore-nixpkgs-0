@@ -1,13 +1,13 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "b5e596" <b5e596@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lute: init at 1.0.0
-Date: Tue, 05 May 2026 16:51:50 +0000
-Message-ID: <511134.rc3190161218@nixpkgs.nixlore.dev>
-In-Reply-To: <511134.patch.6cd2088d0019@nixpkgs.nixlore.dev>
-References: <511134@nixpkgs.nixlore.dev> <511134.patch.6cd2088d0019@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2026 17:35:15 +0000
+Message-ID: <511134.rc3190384908@nixpkgs.nixlore.dev>
+In-Reply-To: <511134.rc3190161218@nixpkgs.nixlore.dev>
+References: <511134@nixpkgs.nixlore.dev> <511134.rc3190161218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511134#discussion_r3190161218
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511134#discussion_r3190384908
+X-GitHub-Login: b5e596
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Luthier invokes git to fetch version
 > +    gitMinimal
 
-Does this actually do anything? Iirc the tarball Nix downloads (and consequently the build environment) doesnt have any Git info such as commits and tags.
+Sorry for the confusion, luthier invokes git to get *git's version*, not Lute's version 😂 It does this at startup (so it requires git to run successfully), but it only makes use of the version when it is asked to fetch dependencies to determine the flags to invoke git with (which it never does because we already fetched everything ourselves).
