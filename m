@@ -1,20 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sabnzbd: 4.5.5 -> 5.0.1
-Date: Tue, 05 May 2026 09:05:32 +0000
-Message-ID: <516601.c4377885527@nixpkgs.nixlore.dev>
-In-Reply-To: <516601@nixpkgs.nixlore.dev>
-References: <516601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fuse3: {3.17.4 -> 3.18.2, modernize}
+Date: Tue, 05 May 2026 09:05:42 +0000
+Message-ID: <516786.closed.1777971942@nixpkgs.nixlore.dev>
+In-Reply-To: <516786@nixpkgs.nixlore.dev>
+References: <516786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516601#issuecomment-4377885527
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516786
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Bot says the tests failed, which could indicate a problem.
-> 
-> Converting to draft until someone can investigate.
-
-Is the log accessible anywhere? Or do you happen to know, how I would re-run the tests?
-Did build and run fine for me on x86_64-linux.
+Closed without merging.
