@@ -1,56 +1,29 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] litemdview: fix build with gcc15
-Date: Tue, 05 May 2026 05:23:53 +0000
-Message-ID: <516742.patch.742ae7c9645c@nixpkgs.nixlore.dev>
-In-Reply-To: <516742@nixpkgs.nixlore.dev>
-References: <516742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.2.770 -> 4.2.785
+Date: Tue, 05 May 2026 05:24:53 +0000
+Message-ID: <516706.c4376732545@nixpkgs.nixlore.dev>
+In-Reply-To: <516706@nixpkgs.nixlore.dev>
+References: <516706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516742/commits/742ae7c9645c30086e2b93724aab39c6032eb712
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516706#issuecomment-4376732545
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/litemdview/fix-gcc15.patch | 15 +++++++++++++++
- pkgs/by-name/li/litemdview/package.nix     |  4 ++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/by-name/li/litemdview/fix-gcc15.patch
+@zh4ngx wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/litemdview/fix-gcc15.patch b/pkgs/by-name/li/litemdview/fix-gcc15.patch
-new file mode 100644
-index 000000000000..a5c5fc6b14d9
---- /dev/null
-+++ b/pkgs/by-name/li/litemdview/fix-gcc15.patch
-@@ -0,0 +1,15 @@
-+diff --git a/xxd/xxd.c b/xxd/xxd.c
-+index 20f06ab..55e64fe 100644
-+--- a/xxd/xxd.c
-++++ b/xxd/xxd.c
-+@@ -132,8 +132,8 @@ extern void perror __P((char *));
-+ # endif
-+ #endif
-+ 
-+-extern long int strtol();
-+-extern long int ftell();
-++extern long int strtol(const char *restrict, char **restrict, int);
-++extern long int ftell(FILE *);
-+ 
-+ char version[] = "xxd V1.10 27oct98 by Juergen Weigert";
-+ #ifdef WIN32
-diff --git a/pkgs/by-name/li/litemdview/package.nix b/pkgs/by-name/li/litemdview/package.nix
-index ec6cb70175ee..1a3a0ba8337d 100644
---- a/pkgs/by-name/li/litemdview/package.nix
-+++ b/pkgs/by-name/li/litemdview/package.nix
-@@ -19,6 +19,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-XGjP+7i3mYCEzPYwVY+75DARdXJFY4vUWHFpPeoNqAE=";
-   };
- 
-+  patches = [
-+    ./fix-gcc15.patch
-+  ];
-+
-   buildInputs = [
-     gtkmm3
-   ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: zh4ngx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: zh4ngx is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
