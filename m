@@ -1,15 +1,16 @@
-From: "WitteShadovv" <WitteShadovv@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brave-origin: init at 1.91.157
-Date: Tue, 05 May 2026 08:58:42 +0000
-Message-ID: <511131.c4377842926@nixpkgs.nixlore.dev>
-In-Reply-To: <511131@nixpkgs.nixlore.dev>
-References: <511131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] python3Packages.dateparser: 1.2.2 -> 1.4.0
+Date: Tue, 05 May 2026 10:04:11 +0000
+Message-ID: <511480.c4378275117@nixpkgs.nixlore.dev>
+In-Reply-To: <511480@nixpkgs.nixlore.dev>
+References: <511480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511131#issuecomment-4377842926
-X-GitHub-Login: WitteShadovv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511480#issuecomment-4378275117
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumping this again. I think this should be ready to be merged.
+This broke Weblate on stable…
+https://github.com/NixOS/nixpkgs/pull/516807
