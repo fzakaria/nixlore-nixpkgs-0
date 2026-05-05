@@ -1,19 +1,28 @@
-From: "rkjnsn" <rkjnsn@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-agent-acp: Actually set CLAUDE_CODE_EXECUTABLE
-Date: Tue, 05 May 2026 23:43:15 +0000
-Message-ID: <517063.c4384001505@nixpkgs.nixlore.dev>
-In-Reply-To: <517063@nixpkgs.nixlore.dev>
-References: <517063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminal-rain: init at 0-unstable-2026-04-30
+Date: Tue, 05 May 2026 23:43:23 +0000
+Message-ID: <517059.c4384002110@nixpkgs.nixlore.dev>
+In-Reply-To: <517059@nixpkgs.nixlore.dev>
+References: <517059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517063#issuecomment-4384001505
-X-GitHub-Login: rkjnsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517059#issuecomment-4384002110
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
-> 
-> Please target `master` instead.
+## `nixpkgs-review` result
 
-Fixed, though I'm not sure how to mark the change as completed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517059`
+Commit: `efe2b49cb3e8dbe83e1b7d1cfb16d5afcf7ad2d1`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- terminal-rain-lightning
+- terminal-rain-lightning.dist
