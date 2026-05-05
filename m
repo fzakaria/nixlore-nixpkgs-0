@@ -1,50 +1,31 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/93] bloomrpc: remove superflous usage of pname
-Date: Tue, 05 May 2026 18:04:19 +0000
-Message-ID: <516961.patch.019afeed1516@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/93] bootstrap-studio: remove superflous usage of pname
+Date: Tue, 05 May 2026 18:04:20 +0000
+Message-ID: <516961.patch.3b189a61fff4@nixpkgs.nixlore.dev>
 In-Reply-To: <516961@nixpkgs.nixlore.dev>
 References: <516961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516961/commits/019afeed15168a486041e82d52b7eff6c7db0543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516961/commits/3b189a61fff4e5a803959b41971d3326eea3e01b
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bl/bloomrpc/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/bo/bootstrap-studio/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bl/bloomrpc/package.nix b/pkgs/by-name/bl/bloomrpc/package.nix
-index 40b35cd31902..0b5e5b9e5350 100644
---- a/pkgs/by-name/bl/bloomrpc/package.nix
-+++ b/pkgs/by-name/bl/bloomrpc/package.nix
-@@ -9,8 +9,8 @@ let
-   version = "1.5.3";
+diff --git a/pkgs/by-name/bo/bootstrap-studio/package.nix b/pkgs/by-name/bo/bootstrap-studio/package.nix
+index 2393ea7d82f1..3893a6900f78 100644
+--- a/pkgs/by-name/bo/bootstrap-studio/package.nix
++++ b/pkgs/by-name/bo/bootstrap-studio/package.nix
+@@ -20,7 +20,7 @@ appimageTools.wrapType2 {
+     install -m 444 -D ${appimageContents}/bstudio.desktop -t $out/share/applications
  
-   src = fetchurl {
--    url = "https://github.com/uw-labs/${pname}/releases/download/${version}/BloomRPC-${version}.AppImage";
--    name = "${pname}-${version}.AppImage";
-+    url = "https://github.com/uw-labs/bloomrpc/releases/download/${version}/BloomRPC-${version}.AppImage";
-+    name = "bloomrpc-${version}.AppImage";
-     hash = "sha512-PebdYDpcplPN5y3mRu1mG6CXenYfYvBXNLgIGEr7ZgKnR5pIaOfJNORSNYSdagdGDb/B1sxuKfX4+4f2cqgb6Q==";
-   };
- 
-@@ -26,11 +26,11 @@ appimageTools.wrapType2 {
-   '';
- 
-   extraInstallCommands = ''
--    install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
--    install -m 444 -D ${appimageContents}/${pname}.png \
--      $out/share/icons/hicolor/512x512/apps/${pname}.png
--    substituteInPlace $out/share/applications/${pname}.desktop \
+     substituteInPlace $out/share/applications/bstudio.desktop \
 -      --replace 'Exec=AppRun' 'Exec=${pname}'
-+    install -m 444 -D ${appimageContents}/bloomrpc.desktop $out/share/applications/bloomrpc.desktop
-+    install -m 444 -D ${appimageContents}/bloomrpc.png \
-+      $out/share/icons/hicolor/512x512/apps/bloomrpc.png
-+    substituteInPlace $out/share/applications/bloomrpc.desktop \
-+      --replace 'Exec=AppRun' 'Exec=bloomrpc'
-   '';
++      --replace 'Exec=AppRun' 'Exec=bootstrap-studio'
  
-   meta = {
+     install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/0x0/apps/bstudio.png \
+       $out/share/icons/hicolor/512x512/apps/bstudio.png
