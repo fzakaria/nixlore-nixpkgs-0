@@ -1,50 +1,31 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.ecoflow_cloud: set license
-Date: Tue, 05 May 2026 14:50:24 +0000
-Message-ID: <516893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.ecoflow_cloud: set license
+Date: Tue, 05 May 2026 14:50:25 +0000
+Message-ID: <516893.patch.f0b62afcfdeb@nixpkgs.nixlore.dev>
+In-Reply-To: <516893@nixpkgs.nixlore.dev>
+References: <516893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516893/commits/f0b62afcfdeb17313bc0438546ae1a3062007e1c
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 source: https://github.com/tolwi/hassio-ecoflow-cloud/blob/main/LICENSE
-
-#43716
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516893
-base-commit: 0285cfff9886ad52d3298648c1cb8b523a2314df
+ .../home-assistant/custom-components/ecoflow_cloud/package.nix  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix b/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix
+index c575a7ab9ba3..80b9059824d1 100644
+--- a/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix
+@@ -33,6 +33,6 @@ buildHomeAssistantComponent rec {
+     description = "Home Assistant component for EcoFlow Cloud";
+     homepage = "https://github.com/tolwi/hassio-ecoflow-cloud";
+     maintainers = with lib.maintainers; [ ananthb ];
+-    # license = lib.licenses.asl20;
++    license = lib.licenses.asl20;
+   };
+ }
