@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpufetch: fails to detect NVIDIA GPU (CUDA backend disabled on NixOS)
-Date: Tue, 05 May 2026 22:48:33 +0000
-Message-ID: <516500.closed.1778021313@nixpkgs.nixlore.dev>
-In-Reply-To: <516500@nixpkgs.nixlore.dev>
-References: <516500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/lint-commits: confirm Git names/emails are present
+Date: Tue, 05 May 2026 23:03:20 +0000
+Message-ID: <516199.r4232113825@nixpkgs.nixlore.dev>
+In-Reply-To: <516199@nixpkgs.nixlore.dev>
+References: <516199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516500
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516199#pullrequestreview-4232113825
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
