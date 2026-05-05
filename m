@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "wangxiaoerYah" <wangxiaoerYah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] gitlab: use nodejs 22
-Date: Tue, 05 May 2026 13:41:07 +0000
-Message-ID: <516353.merged.1777988467@nixpkgs.nixlore.dev>
-In-Reply-To: <516353@nixpkgs.nixlore.dev>
-References: <516353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halo: 2.24.0 -> 2.24.2
+Date: Tue, 05 May 2026 13:44:40 +0000
+Message-ID: <516059.r4228580188@nixpkgs.nixlore.dev>
+In-Reply-To: <516059@nixpkgs.nixlore.dev>
+References: <516059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516353
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516059#pullrequestreview-4228580188
+X-GitHub-Login: wangxiaoerYah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as ad4a4bfb5b006d4894cebcf398416ceec2747505.
+Approved.
+
+Reviewed-by: wangxiaoerYah <wangxiaoerYah@users.noreply.github.com>
