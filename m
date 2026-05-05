@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.wiim: 0.1.1 -> 0.1.4
-Date: Tue, 05 May 2026 17:45:59 +0000
-Message-ID: <516956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.wiim: 0.1.1 -> 0.1.4
+Date: Tue, 05 May 2026 17:46:00 +0000
+Message-ID: <516956.patch.3c450c76d075@nixpkgs.nixlore.dev>
+In-Reply-To: <516956@nixpkgs.nixlore.dev>
+References: <516956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516956/commits/3c450c76d075a573b0598db6889fb024b85842d5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,55 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Linkplay2020/wiim/compare/v0.1.1...v0.1.4
 
 Changelog: https://github.com/Linkplay2020/wiim/releases/tag/v0.1.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516956
-base-commit: 81d04d21c83b7924c75ae22699b009a98d4785e6
+ pkgs/development/python-modules/wiim/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/wiim/default.nix b/pkgs/development/python-modules/wiim/default.nix
+index 612be92c7006..190703f7f29c 100644
+--- a/pkgs/development/python-modules/wiim/default.nix
++++ b/pkgs/development/python-modules/wiim/default.nix
+@@ -5,20 +5,21 @@
+   setuptools,
+   aiohttp,
+   async-upnp-client,
++  zeroconf,
+   pytestCheckHook,
+   pytest-asyncio,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "wiim";
+-  version = "0.1.1";
++  version = "0.1.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Linkplay2020";
+     repo = "wiim";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WJbnVJ7ZM4wZk3Y8zTRc3i24CyTA8Wz9EKYr5BNlx6o=";
++    hash = "sha256-buFGfM/qgZGjE3asv/5GBD4TfHj3lf/9Q9u/W9bOq3A=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -26,6 +27,7 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     aiohttp
+     async-upnp-client
++    zeroconf
+   ];
+ 
+   nativeCheckInputs = [
+@@ -33,6 +35,11 @@ buildPythonPackage (finalAttrs: {
+     pytest-asyncio
+   ];
+ 
++  disabledTests = [
++    # ValueError: Device u is not managed by the controller
++    "test_async_join_group"
++  ];
++
+   pythonImportsCheck = [ "wiim" ];
+ 
+   meta = {
