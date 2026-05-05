@@ -1,46 +1,28 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.brax: disable flaky test
-Date: Tue, 05 May 2026 22:42:44 +0000
-Message-ID: <517050.patch.910d13e4af54@nixpkgs.nixlore.dev>
-In-Reply-To: <517050@nixpkgs.nixlore.dev>
-References: <517050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.116 -> 1.118.1
+Date: Tue, 05 May 2026 22:45:13 +0000
+Message-ID: <516615.c4383704370@nixpkgs.nixlore.dev>
+In-Reply-To: <516615@nixpkgs.nixlore.dev>
+References: <516615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517050/commits/910d13e4af5442a55c7366d2466fffc67e2fc3eb
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516615#issuecomment-4383704370
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-discovered in https://github.com/NixOS/nixpkgs/pull/517007#issuecomment-4382896235
----
- pkgs/development/python-modules/brax/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/brax/default.nix b/pkgs/development/python-modules/brax/default.nix
-index d74a839c505a..49ff253f84d1 100644
---- a/pkgs/development/python-modules/brax/default.nix
-+++ b/pkgs/development/python-modules/brax/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  stdenv,
- 
-   # build-system
-   hatchling,
-@@ -108,11 +107,12 @@ buildPythonPackage (finalAttrs: {
-     "test_convex_convex"
-     "test_dumps"
-     "test_dumps_invalidstate_raises"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isAarch64 [
-+
-     # Flaky:
-     # AssertionError: Array(-0.00135638, dtype=float32) != 0.0 within 0.001 delta (Array(0.00135638, dtype=float32) difference)
-     "test_pendulum_period2"
-+    # AssertionError: Array(837.4592, dtype=float32) not greater than 990.0
-+    "testSpeed1"
-   ];
- 
-   disabledTestPaths = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516615`
+Commit: `c3a457ec511c4265f80f1853eff55c793fb3384b`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vscode
+- vscode-with-extensions
