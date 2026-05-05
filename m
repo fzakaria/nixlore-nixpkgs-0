@@ -1,123 +1,24 @@
-From: "3w36zj6" <52315048+3w36zj6@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] textlint-plugin-html: init at 1.0.1
-Date: Tue, 05 May 2026 08:26:20 +0000
-Message-ID: <516778.patch.672e359df022@nixpkgs.nixlore.dev>
-In-Reply-To: <516778@nixpkgs.nixlore.dev>
-References: <516778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] thunderbird-esr-bin-unwrapped: 140.10.0esr -> 140.10.1esr
+Date: Tue, 05 May 2026 08:27:58 +0000
+Message-ID: <516779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516778/commits/672e359df02284855808459186794308cbaa7e5b
-X-GitHub-Login: 3w36zj6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516779
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../te/textlint-plugin-html/package.nix       | 84 +++++++++++++++++++
- .../by-name/te/textlint-plugin-html/test.html |  6 ++
- 2 files changed, 90 insertions(+)
- create mode 100644 pkgs/by-name/te/textlint-plugin-html/package.nix
- create mode 100644 pkgs/by-name/te/textlint-plugin-html/test.html
+Bot-based backport to `release-25.11`, triggered by a label in #516234.
 
-diff --git a/pkgs/by-name/te/textlint-plugin-html/package.nix b/pkgs/by-name/te/textlint-plugin-html/package.nix
-new file mode 100644
-index 000000000000..9816b5d271c4
---- /dev/null
-+++ b/pkgs/by-name/te/textlint-plugin-html/package.nix
-@@ -0,0 +1,84 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchYarnDeps,
-+  fixup-yarn-lock,
-+  nodejs,
-+  yarn,
-+  textlint,
-+  textlint-plugin-html,
-+  textlint-rule-max-comma,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "textlint-plugin-html";
-+  version = "1.0.1";
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "textlint";
-+    repo = "textlint-plugin-html";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-/G1broo4QJHYoBXUHZzK8DLDxKFHpHVWDmkEExkFEPk=";
-+  };
-+
-+  offlineCache = fetchYarnDeps {
-+    yarnLock = "${finalAttrs.src}/yarn.lock";
-+    hash = "sha256-poZsWLtMH6Gy3tcWLhuv5c65AU0KVoMJD62m5r+ZLu4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    fixup-yarn-lock
-+    nodejs
-+    yarn
-+  ];
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    export HOME=$(mktemp -d)
-+    yarn config --offline set yarn-offline-mirror "$offlineCache"
-+    fixup-yarn-lock yarn.lock
-+    yarn --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive install
-+    patchShebangs node_modules
-+
-+    runHook postConfigure
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    yarn --offline build
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    yarn --offline --production install
-+    rm -rf test
-+    mkdir -p $out/lib/node_modules/textlint-plugin-html
-+    cp -r . $out/lib/node_modules/textlint-plugin-html/
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.tests = textlint.testPackages {
-+    inherit (textlint-plugin-html) pname;
-+    rule = textlint-rule-max-comma;
-+    plugin = textlint-plugin-html;
-+    testFile = ./test.html;
-+  };
-+
-+  meta = {
-+    description = "Add HTML support for textlint";
-+    homepage = "https://github.com/textlint/textlint-plugin-html";
-+    changelog = "https://github.com/textlint/textlint-plugin-html/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ _3w36zj6 ];
-+    platforms = textlint.meta.platforms;
-+  };
-+})
-diff --git a/pkgs/by-name/te/textlint-plugin-html/test.html b/pkgs/by-name/te/textlint-plugin-html/test.html
-new file mode 100644
-index 000000000000..a86f9b0518b0
---- /dev/null
-+++ b/pkgs/by-name/te/textlint-plugin-html/test.html
-@@ -0,0 +1,6 @@
-+<!doctype html>
-+<html lang="en">
-+  <body>
-+    <p>Nix, is a tool, that takes a unique approach to package management and system configuration, Learn how to make reproducible, declarative, and reliable systems.</p>
-+  </body>
-+</html>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516779
+base-commit: 8bdc65bb884ebd664a0e5708bfcee54602af4775
