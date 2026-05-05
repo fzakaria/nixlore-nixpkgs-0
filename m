@@ -1,31 +1,33 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.ecoflow_cloud: set license
-Date: Tue, 05 May 2026 14:50:25 +0000
-Message-ID: <516893.patch.f0b62afcfdeb@nixpkgs.nixlore.dev>
-In-Reply-To: <516893@nixpkgs.nixlore.dev>
-References: <516893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] intel-oneapi-toolkit: init at 2026.0.0.198, replace intel-oneapi.{base,hpc}
+Date: Tue, 05 May 2026 14:52:33 +0000
+Message-ID: <516662.c4380433689@nixpkgs.nixlore.dev>
+In-Reply-To: <516662@nixpkgs.nixlore.dev>
+References: <516662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516893/commits/f0b62afcfdeb17313bc0438546ae1a3062007e1c
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516662#issuecomment-4380433689
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-source: https://github.com/tolwi/hassio-ecoflow-cloud/blob/main/LICENSE
----
- .../home-assistant/custom-components/ecoflow_cloud/package.nix  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix b/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix
-index c575a7ab9ba3..80b9059824d1 100644
---- a/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix
-@@ -33,6 +33,6 @@ buildHomeAssistantComponent rec {
-     description = "Home Assistant component for EcoFlow Cloud";
-     homepage = "https://github.com/tolwi/hassio-ecoflow-cloud";
-     maintainers = with lib.maintainers; [ ananthb ];
--    # license = lib.licenses.asl20;
-+    license = lib.licenses.asl20;
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516662 --additional-package intel-oneapi-toolkit.tests.sycl-compile --additional-package intel-oneapi-toolkit.tests.openmp-compile --additional-package intel-oneapi-toolkit.tests.c-compile --additional-package intel-oneapi-toolkit.tests.all-binaries-run --additional-package intel-oneapi-toolkit.tests.mkl-libs --additional-package intel-oneapi-toolkit.tests.headers-available`
+Commit: `f58956fe3a6892083a86a77f37d171d0f9edb69a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- intel-oneapi-toolkit
+- intel-oneapi-toolkit.tests.all-binaries-run
+- intel-oneapi-toolkit.tests.c-compile
+- intel-oneapi-toolkit.tests.headers-available
+- intel-oneapi-toolkit.tests.mkl-libs
+- intel-oneapi-toolkit.tests.openmp-compile
+- intel-oneapi-toolkit.tests.sycl-compile
