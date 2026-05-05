@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.heudiconv: 1.3.4 -> 1.4.0
-Date: Tue, 05 May 2026 13:45:46 +0000
-Message-ID: <516869.patch.e5635b2d8426@nixpkgs.nixlore.dev>
-In-Reply-To: <516869@nixpkgs.nixlore.dev>
-References: <516869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plover-stroke: 1.1.0 -> 1.1.0.dev0
+Date: Tue, 05 May 2026 13:47:30 +0000
+Message-ID: <516822.c4379874246@nixpkgs.nixlore.dev>
+In-Reply-To: <516822@nixpkgs.nixlore.dev>
+References: <516822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516869/commits/e5635b2d8426cfc745d132d47f1eeb0ae829a132
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516822#issuecomment-4379874246
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/heudiconv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/heudiconv/default.nix b/pkgs/development/python-modules/heudiconv/default.nix
-index 78429686aa7e..e5dafc6c213b 100644
---- a/pkgs/development/python-modules/heudiconv/default.nix
-+++ b/pkgs/development/python-modules/heudiconv/default.nix
-@@ -19,12 +19,12 @@
- 
- buildPythonPackage rec {
-   pname = "heudiconv";
--  version = "1.3.4";
-+  version = "1.4.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zT/xy9f0GBmhGJm4Gd0ZEKNSifBBjx0RmTOqq6qN4ao=";
-+    hash = "sha256-xjPfKwYG2gh/USaMKyrdtHgmefjEZHgx9SUg93htVVU=";
-   };
- 
-   postPatch = ''
+Can someone draft this? 1.1.0 is the more recent version than 1.1.0.dev0
