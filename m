@@ -1,80 +1,45 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tantivy: 0.25.1 -> 0.26.0
-Date: Tue, 05 May 2026 23:40:15 +0000
-Message-ID: <516918.c4383987803@nixpkgs.nixlore.dev>
-In-Reply-To: <516918@nixpkgs.nixlore.dev>
-References: <516918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wasmer: 5.0.4 -> 7.1.0, add v8 support
+Date: Tue, 05 May 2026 23:46:44 +0000
+Message-ID: <516705.rc3192202668@nixpkgs.nixlore.dev>
+In-Reply-To: <516705.rc3192096588@nixpkgs.nixlore.dev>
+References: <516705@nixpkgs.nixlore.dev> <516705.rc3192096588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516918#issuecomment-4383987803
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516705#discussion_r3192202668
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/wa/wasmer/package.nix b/pkgs/by-name/wa/wasmer/package.nix
+> @@ -1,61 +1,155 @@
+> [...]
+> +    };
+> +
+> +  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    install -Dm755 target/release/libwasmer.dylib $out/lib/libwasmer.dylib
+> +    if pc="$(WASMER_DIR="" target/release/wasmer config --pkg-config 2>/dev/null)"; then
+> +      mkdir -p "$out/lib/pkgconfig"
+> +      printf '%s\n' "$pc" > "$out/lib/pkgconfig/wasmer.pc"
+> +    fi
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Ah right sorry, I misremembered
+Yeah it broke
 
-Command: `nixpkgs-review pr 516918`
-Commit: `429e622a7eb5dd69d08f2620db82ec1d0c742ffc`
+The errors are in the hidden nixpkgs-review-gha comments; here the specific one:
 
----
-### `x86_64-linux`
+```
+if pc="$(target/release/wasmer config --pkg-config 2>/dev/null)"; then 
+  echo "$pc" | install -Dm644 /dev/stdin "/nix/store/3z902zc06hhavxrdw8hh1lkydq9l7i0m-wasmer-7.1.0"/lib/pkgconfig/wasmer.pc; 
+else 
+  echo 1>&2 "WASMER_INSTALL_PREFIX was not set during build, not installing wasmer.pc"; 
+fi
 
-  :white_check_mark: 12 packages built:
+install: skipping file '/dev/stdin', as it was replaced while being copied
 
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.tantivy
-- python313Packages.tantivy.dist
-- python314Packages.crewai
-- python314Packages.crewai.dist
-- python314Packages.lancedb
-- python314Packages.lancedb.dist
-- python314Packages.tantivy
-- python314Packages.tantivy.dist
+make: *** [Makefile:979: install-pkgconfig] Error 1
+```
+I have no idea why they do `echo | install /dev/stdin` ^^'
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.tantivy
-- python313Packages.tantivy.dist
-- python314Packages.crewai
-- python314Packages.crewai.dist
-- python314Packages.lancedb
-- python314Packages.lancedb.dist
-- python314Packages.tantivy
-- python314Packages.tantivy.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.tantivy
-- python313Packages.tantivy.dist
-- python314Packages.tantivy
-- python314Packages.tantivy.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.tantivy
-- python313Packages.tantivy.dist
-- python314Packages.lancedb
-- python314Packages.lancedb.dist
-- python314Packages.tantivy
-- python314Packages.tantivy.dist
+I don't have a darwin machine to debug with, so I fixed it a bit crudely maybe
