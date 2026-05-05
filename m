@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.libcublasmp: 0.6.0 -> 0.8.1
-Date: Tue, 05 May 2026 09:19:39 +0000
-Message-ID: <516783.c4377979342@nixpkgs.nixlore.dev>
-In-Reply-To: <516783@nixpkgs.nixlore.dev>
-References: <516783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] types.serializableValueWith: add customization (and lib.types.lua)
+Date: Tue, 05 May 2026 09:20:53 +0000
+Message-ID: <516798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516783#issuecomment-4377979342
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516798
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-✅ CUDA channel blockers: https://hydra.nixos-cuda.org/build/361157
+part of the ongoing effort to make these types from pkgs.formats available without relying on an instantiated pkgs instance.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516798
+base-commit: 91e8120f66d9b1e913e53d97ac4b20974f2cf196
