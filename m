@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webdav: 5.11.7 -> 5.11.8
-Date: Tue, 05 May 2026 19:53:17 +0000
-Message-ID: <516999.c4382504568@nixpkgs.nixlore.dev>
-In-Reply-To: <516999@nixpkgs.nixlore.dev>
-References: <516999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owmods-cli: 0.15.4 -> 0.15.5
+Date: Tue, 05 May 2026 19:53:39 +0000
+Message-ID: <516975.merged.1778010819@nixpkgs.nixlore.dev>
+In-Reply-To: <516975@nixpkgs.nixlore.dev>
+References: <516975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516999#issuecomment-4382504568
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516975
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 516999 --extra-nixpkgs-config '{  }'`
-Commit: `48e35efd78209c4458d7efe8705c18627b5cd03c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- webdav
+Merged into master as f43fae12f905d4edd0237b66d119f7ffe2f8541e.
