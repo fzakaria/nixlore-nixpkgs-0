@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rabbitmqadmin-ng: 2.29.0 -> 2.32.0
-Date: Tue, 05 May 2026 06:06:41 +0000
-Message-ID: <516750.patch.f7bb17f77146@nixpkgs.nixlore.dev>
-In-Reply-To: <516750@nixpkgs.nixlore.dev>
-References: <516750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vcmi: fix build with GCC 15; libsquish: fix build on aarch64-linux
+Date: Tue, 05 May 2026 06:06:51 +0000
+Message-ID: <516751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516750/commits/f7bb17f77146bfca7cab89062065a4174e264c26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516751
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rabbitmqadmin-ng/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+GCC 15 Regression Tracking: #475479
+ZHF: #516381 (Part of)
+Resolves: #514061
 
-diff --git a/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix b/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix
-index 415c77e9b913..75300aa7f258 100644
---- a/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix
-+++ b/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rabbitmqadmin-ng";
--  version = "2.29.0";
-+  version = "2.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "rabbitmq";
-     repo = "rabbitmqadmin-ng";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-On4eUeFM4/GDfbGJ7249LTAu3srAbxU6vizsGP3sXj4=";
-+    hash = "sha256-RCDjMOKPRRm1l9hcLPyxa6Qzf7fHXe1898SLqwZ+n7I=";
-   };
- 
--  cargoHash = "sha256-Xr6j5lCdl0CXj3nWBMawHAWoizrMR7KABC3nIFc9kgk=";
-+  cargoHash = "sha256-VO7Kwm2mtED4/eirL6lsYSFMsyE8A2LdAFkXIjHFgUE=";
- 
-   buildInputs = [ openssl ];
-   nativeBuildInputs = [ pkg-config ];
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/327829483)](https://hydra.nixos.org/build/327829483)
+[![](https://hydra-banner.harinn.dev/build/327029616)](https://hydra.nixos.org/build/327029616)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516751
+base-commit: ed43cecc6850711a216e09a144d193ce08741bc3
