@@ -1,15 +1,30 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] j: 9.6.2 -> 9.7.1
-Date: Tue, 05 May 2026 06:01:32 +0000
-Message-ID: <513896.merged.1777960892@nixpkgs.nixlore.dev>
-In-Reply-To: <513896@nixpkgs.nixlore.dev>
-References: <513896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vkpeak: init at 0-unstable-2026-01-12
+Date: Tue, 05 May 2026 08:21:03 +0000
+Message-ID: <513712.rc3186965965@nixpkgs.nixlore.dev>
+In-Reply-To: <513712.patch.2c12dab2ac80@nixpkgs.nixlore.dev>
+References: <513712@nixpkgs.nixlore.dev> <513712.patch.2c12dab2ac80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513896
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513712#discussion_r3186965965
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 8bdc65bb884ebd664a0e5708bfcee54602af4775.
+> diff --git a/pkgs/by-name/vk/vkpeak/package.nix b/pkgs/by-name/vk/vkpeak/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Synthetic benchmark for measuring peak capabilities of Vulkan devices";
+> +    homepage = "https://github.com/nihui/vkpeak";
+> +    license = lib.licenses.mit;
+> +    mainProgram = "vkpeak";
+> +    platforms = lib.platforms.linux;
+
+```suggestion
+    platforms = lib.platforms.linux;
+    maintainers = with lib.maintainers [ moeleak ];
+```
