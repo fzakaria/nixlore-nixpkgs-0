@@ -1,31 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iv-nn" <iv-nn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pywalfox-native: 2.7.4 -> 2.9.0
-Date: Tue, 05 May 2026 13:01:50 +0000
-Message-ID: <516855.patch.50444d7f82b1@nixpkgs.nixlore.dev>
-In-Reply-To: <516855@nixpkgs.nixlore.dev>
-References: <516855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchyourlan: 2.1.3 -> 2.1.4
+Date: Tue, 05 May 2026 13:03:00 +0000
+Message-ID: <516587.c4379480336@nixpkgs.nixlore.dev>
+In-Reply-To: <516587@nixpkgs.nixlore.dev>
+References: <516587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516855/commits/50444d7f82b1578330938a76514f7d7ed4cbe8cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516587#issuecomment-4379480336
+X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pywalfox-native/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/py/pywalfox-native/package.nix b/pkgs/by-name/py/pywalfox-native/package.nix
-index 5d95fc013fef..254aae3766ce 100644
---- a/pkgs/by-name/py/pywalfox-native/package.nix
-+++ b/pkgs/by-name/py/pywalfox-native/package.nix
-@@ -5,7 +5,7 @@
- }:
- python3.pkgs.buildPythonApplication {
-   pname = "pywalfox-native";
--  version = "2.7.4";
-+  version = "2.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+@NixOS/nixpkgs-merge-bot merge
