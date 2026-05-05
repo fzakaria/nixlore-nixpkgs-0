@@ -1,47 +1,50 @@
-From: "Cameron Brown" <me@cbrxyz.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkite-agent-metrics: 5.10.0 -> 5.12.2
-Date: Tue, 05 May 2026 02:46:20 +0000
-Message-ID: <516714.patch.ebfb435d2e2d@nixpkgs.nixlore.dev>
-In-Reply-To: <516714@nixpkgs.nixlore.dev>
-References: <516714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.opensfm: unstable-2023-12-09 -> 0.5.1-unstable-2026-05-04
+Date: Tue, 05 May 2026 02:49:13 +0000
+Message-ID: <516715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516714/commits/ebfb435d2e2d337e7576157be547fd6a85e22b83
-X-GitHub-Login: cbrxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516715
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buildkite-agent-metrics/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Changelog: https://github.com/mapillary/OpenSfM/blob/1dc5b95b5c8c4cadd653bdc9f6eb97c0ac1602ba/CHANGELOG.md
 
-diff --git a/pkgs/by-name/bu/buildkite-agent-metrics/package.nix b/pkgs/by-name/bu/buildkite-agent-metrics/package.nix
-index 123bc6c5cc98..b3ca179f9280 100644
---- a/pkgs/by-name/bu/buildkite-agent-metrics/package.nix
-+++ b/pkgs/by-name/bu/buildkite-agent-metrics/package.nix
-@@ -5,7 +5,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "buildkite-agent-metrics";
--  version = "5.10.0";
-+  version = "5.12.2";
- 
-   __darwinAllowLocalNetworking = true;
- 
-@@ -18,10 +18,13 @@ buildGoModule (finalAttrs: {
-     owner = "buildkite";
-     repo = "buildkite-agent-metrics";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-QE4IY1yU8X1zG+jf7eBWiSjN3HvDqr2Avhs3Bub+xB0=";
-+    hash = "sha256-O/6YGxX7sJEaqmMMzOPxkiIWJs1VRa+tgZ2w8UjfoKk=";
-   };
- 
--  vendorHash = "sha256-r088XQKYx0D0OVfz/nqhWL0LLCf4X13WqYikJKlLr3c=";
-+  vendorHash = "sha256-2os2V1iyw1k6XwX2wLz0abMnu+X5p+Aqau7ajC3JIRc=";
-+
-+  # This is a Google Cloud Function and is not needed for compiling the binary
-+  excludedPackages = [ "./cloud_function" ];
- 
-   postInstall = ''
-     mkdir -p $lambda/bin
+fixes https://hydra.nixos.org/build/327814390 zhf https://github.com/NixOS/nixpkgs/issues/516381
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516715
+base-commit: bc57abace07689cfd34203aa5fb4027514895987
