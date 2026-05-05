@@ -1,39 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.proton-vpn-daemon: 0.13.6 -> 0.13.7
-Date: Tue, 05 May 2026 18:46:52 +0000
-Message-ID: <516974.patch.2ce0f0c7ff0f@nixpkgs.nixlore.dev>
-In-Reply-To: <516974@nixpkgs.nixlore.dev>
-References: <516974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coal: 3.0.2 -> 3.0.3
+Date: Tue, 05 May 2026 18:51:16 +0000
+Message-ID: <516944.c4382100519@nixpkgs.nixlore.dev>
+In-Reply-To: <516944@nixpkgs.nixlore.dev>
+References: <516944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516974/commits/2ce0f0c7ff0fda6f79da91482595e674c5901d68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516944#issuecomment-4382100519
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/proton-vpn-daemon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/proton-vpn-daemon/default.nix b/pkgs/development/python-modules/proton-vpn-daemon/default.nix
-index eeee850659eb..9f970a2d1d6b 100644
---- a/pkgs/development/python-modules/proton-vpn-daemon/default.nix
-+++ b/pkgs/development/python-modules/proton-vpn-daemon/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "proton-vpn-daemon";
--  version = "0.13.6";
-+  version = "0.13.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = "proton-vpn-daemon";
-     tag = "v${version}";
--    hash = "sha256-HlRxTBLiuboKvMTL3NgX7i/fMBvJqIB4O12tJX1Lv9U=";
-+    hash = "sha256-07y76DY+iMnWAYK0EvGIrj9JdbiizcgBbF0/3N8Ww74=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516944`
+Commit: `e4855e662f5f32b1afc7c48c6565d5283c09b07d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 46 packages built:
+
+- aligator
+- aligator.doc
+- coal
+- coal.dev
+- coal.doc
+- crocoddyl
+- crocoddyl.doc
+- mim-solvers
+- ndcurves
+- ndcurves.doc
+- pinocchio
+- pinocchio.doc
+- python313Packages.aligator
+- python313Packages.aligator.doc
+- python313Packages.coal
+- python313Packages.coal.dev
+- python313Packages.coal.doc
+- python313Packages.crocoddyl
+- python313Packages.crocoddyl.doc
+- python313Packages.example-robot-data
+- python313Packages.example-robot-data.doc
+- python313Packages.mim-solvers
+- python313Packages.ndcurves
+- python313Packages.ndcurves.doc
+- python313Packages.pinocchio
+- python313Packages.pinocchio.doc
+- python313Packages.tsid
+- python313Packages.tsid.doc
+- python314Packages.aligator
+- python314Packages.aligator.doc
+- python314Packages.coal
+- python314Packages.coal.dev
+- python314Packages.coal.doc
+- python314Packages.crocoddyl
+- python314Packages.crocoddyl.doc
+- python314Packages.example-robot-data
+- python314Packages.example-robot-data.doc
+- python314Packages.mim-solvers
+- python314Packages.ndcurves
+- python314Packages.ndcurves.doc
+- python314Packages.pinocchio
+- python314Packages.pinocchio.doc
+- python314Packages.tsid
+- python314Packages.tsid.doc
+- tsid
+- tsid.doc
