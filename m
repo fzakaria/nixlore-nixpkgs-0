@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oguri: drop
-Date: Tue, 05 May 2026 11:22:44 +0000
-Message-ID: <516495.merged.1777980164@nixpkgs.nixlore.dev>
-In-Reply-To: <516495@nixpkgs.nixlore.dev>
-References: <516495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perf: add withPython option
+Date: Tue, 05 May 2026 12:13:35 +0000
+Message-ID: <516536.merged.1777983215@nixpkgs.nixlore.dev>
+In-Reply-To: <516536@nixpkgs.nixlore.dev>
+References: <516536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516495
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516536
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 716f450177d3436d4917ff81cb70b686686c94fa.
+Merged into master as 078d34c4e12176ba4afcdd119bdcaf1c9708265d.
