@@ -1,13 +1,13 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mochi: 1.21.5 -> 1.21.10
-Date: Tue, 05 May 2026 15:36:49 +0000
-Message-ID: <516045.c4380772909@nixpkgs.nixlore.dev>
-In-Reply-To: <516045@nixpkgs.nixlore.dev>
-References: <516045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librecad: 2.2.1.4 -> 2.2.1.5
+Date: Tue, 05 May 2026 15:51:52 +0000
+Message-ID: <515774.c4380880186@nixpkgs.nixlore.dev>
+In-Reply-To: <515774@nixpkgs.nixlore.dev>
+References: <515774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516045#issuecomment-4380772909
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515774#issuecomment-4380880186
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,69 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 516045`
-Commit: [`5f1db8c2b6d7c2100d531f859f328474735a635f`](https://github.com/NixOS/nixpkgs/commit/5f1db8c2b6d7c2100d531f859f328474735a635f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5f1db8c2b6d7c2100d531f859f328474735a635f..pull/516045/head))
-Merge: [`03ef7f6c9e50874e7abca2524eed8bf7eaef34ce`](https://github.com/NixOS/nixpkgs/commit/03ef7f6c9e50874e7abca2524eed8bf7eaef34ce)
+Command: `nixpkgs-review pr 515774`
+Commit: [`1b0bcdc68623d28353ebd63e93ed343992d860ab`](https://github.com/NixOS/nixpkgs/commit/1b0bcdc68623d28353ebd63e93ed343992d860ab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b0bcdc68623d28353ebd63e93ed343992d860ab..pull/515774/head))
+Merge: [`310f1e42b69dde31964bf74a034edac912825fe8`](https://github.com/NixOS/nixpkgs/commit/310f1e42b69dde31964bf74a034edac912825fe8)
 
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/25385796640
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/25384948251
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 9 packages built:
 
-- mochi
+- librecad
+- meerk40t
+- meerk40t.dist
+- openmotor
+- openmotor.dist
+- python313Packages.ezdxf
+- python313Packages.ezdxf.dist
+- python314Packages.ezdxf
+- python314Packages.ezdxf.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 9 packages built:
 
-- mochi
+- librecad
+- meerk40t
+- meerk40t.dist
+- openmotor
+- openmotor.dist
+- python313Packages.ezdxf
+- python313Packages.ezdxf.dist
+- python314Packages.ezdxf
+- python314Packages.ezdxf.dist
 
 ---
-### `x86_64-darwin` (sandbox = true)
+### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 7 packages built:
 
-- mochi
+- librecad
+- meerk40t
+- meerk40t.dist
+- python313Packages.ezdxf
+- python313Packages.ezdxf.dist
+- python314Packages.ezdxf
+- python314Packages.ezdxf.dist
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- mochi
+- openmotor
+- openmotor.dist
+
+  :white_check_mark: 7 packages built:
+
+- librecad
+- meerk40t
+- meerk40t.dist
+- python313Packages.ezdxf
+- python313Packages.ezdxf.dist
+- python314Packages.ezdxf
+- python314Packages.ezdxf.dist
