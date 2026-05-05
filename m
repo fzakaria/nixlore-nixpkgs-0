@@ -1,35 +1,71 @@
 From: "Niklas Ravnsborg" <niklasravnsborg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add niklasravnsborg
-Date: Tue, 05 May 2026 12:53:02 +0000
-Message-ID: <516851.patch.5667c799f34f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pulumi: add `pulumi-bun` package
+Date: Tue, 05 May 2026 12:53:03 +0000
+Message-ID: <516851.patch.77a01c11c378@nixpkgs.nixlore.dev>
 In-Reply-To: <516851@nixpkgs.nixlore.dev>
 References: <516851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516851/commits/5667c799f34feea24928b327d3b22ca8f6bcd60e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516851/commits/77a01c11c378daf1a2eb721b624c997ef96eff84
 X-GitHub-Login: niklasravnsborg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../pu/pulumi/plugins/pulumi-bun/package.nix  | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/pu/pulumi/plugins/pulumi-bun/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 09a2d77eebc9..27a73490a1eb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19721,6 +19721,12 @@
-     github = "niklaskorz";
-     githubId = 590517;
-   };
-+  niklasravnsborg = {
-+    name = "Niklas Ravnsborg";
-+    github = "niklasravnsborg";
-+    githubId = 6717303;
-+    keys = [ { fingerprint = "0C90 DD8A 0EE9 93DF 8D58  7AF9 8360 E6C5 8AE8 F3ED"; } ];
+diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-bun/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-bun/package.nix
+new file mode 100644
+index 000000000000..413b478a78cb
+--- /dev/null
++++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-bun/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildGoModule,
++  symlinkJoin,
++  pulumi,
++  pulumi-nodejs,
++}:
++let
++  unwrapped = buildGoModule (finalAttrs: {
++    pname = "pulumi-bun-unwrapped";
++    inherit (pulumi) version src;
++
++    sourceRoot = "${finalAttrs.src.name}/sdk/nodejs/cmd/pulumi-language-bun";
++
++    vendorHash = null;
++
++    ldflags = [
++      "-s"
++      "-w"
++      "-X=github.com/pulumi/pulumi/sdk/v3/go/common/version.Version=${finalAttrs.version}"
++    ];
++  });
++in
++symlinkJoin (finalAttrs: {
++  pname = "pulumi-bun";
++  inherit (pulumi) version;
++
++  paths = [
++    unwrapped
++    pulumi-nodejs
++  ];
++
++  passthru = {
++    inherit unwrapped;
 +  };
-   niklasthorild = {
-     name = "Niklas Thorild";
-     email = "niklas@thorild.se";
++
++  meta = {
++    homepage = "https://www.pulumi.com/docs/iac/languages-sdks/javascript/";
++    description = "Language host for Pulumi programs written in TypeScript & JavaScript (Bun)";
++    license = lib.licenses.asl20;
++    mainProgram = "pulumi-language-bun";
++    maintainers = with lib.maintainers; [
++      niklasravnsborg
++    ];
++  };
++})
