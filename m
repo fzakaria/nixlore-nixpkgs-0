@@ -1,15 +1,17 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] virtualbox: 7.2.6 -> 7.2.8
-Date: Tue, 05 May 2026 13:29:10 +0000
-Message-ID: <512148.merged.1777987750@nixpkgs.nixlore.dev>
-In-Reply-To: <512148@nixpkgs.nixlore.dev>
-References: <512148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-pyright.pyright: 1.1.408 -> 1.1.410
+Date: Tue, 05 May 2026 14:17:31 +0000
+Message-ID: <512320.r4228855503@nixpkgs.nixlore.dev>
+In-Reply-To: <512320@nixpkgs.nixlore.dev>
+References: <512320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512148
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512320#pullrequestreview-4228855503
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e568d23d373015683ed271768c046c0313faec6.
+Approved.
+
+Reviewed-by: ratsclub <ratsclub@users.noreply.github.com>
