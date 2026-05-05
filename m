@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.306.0 -> 0.306.2
-Date: Tue, 05 May 2026 13:40:10 +0000
-Message-ID: <516864.merged.1777988410@nixpkgs.nixlore.dev>
-In-Reply-To: <516864@nixpkgs.nixlore.dev>
-References: <516864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove hamburger1984
+Date: Tue, 05 May 2026 13:42:12 +0000
+Message-ID: <516850.c4379824023@nixpkgs.nixlore.dev>
+In-Reply-To: <516850@nixpkgs.nixlore.dev>
+References: <516850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516864
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516850#issuecomment-4379824023
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01aee8adce2dbbac1ce28c6e007fc034865e9796.
+> > Pinging @hamburger1984 as they don't seem to be in the NixOS org anymore.
+> 
+> Hey!
+> 
+> I'm not sure, I ever was part of the org. And I am no longer using hwatch. So it might be good to remove me from the maintainer status of that package.
+
+Am I interpreting this correctly that you still want to be in the `maintainer-list` but not maintaining the package, or can I drop you completely for now (you can always add yourself back when needed)?
