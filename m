@@ -1,29 +1,49 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove hamburger1984
-Date: Tue, 05 May 2026 12:43:51 +0000
-Message-ID: <516850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove hamburger1984
+Date: Tue, 05 May 2026 12:43:52 +0000
+Message-ID: <516850.patch.228e4d089d59@nixpkgs.nixlore.dev>
+In-Reply-To: <516850@nixpkgs.nixlore.dev>
+References: <516850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516850/commits/228e4d089d59ee9b44c89d2ec05ac74c1daa17ce
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Reasons
-
-- Last commented in [July 2022](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Ahamburger1984)
-- Hasn't created any PRs / Issues since [January 2025](https://github.com/NixOS/nixpkgs/issues?q=author%3Ahamburger1984)
-- About 10 [unanswered ](https://github.com/NixOS/nixpkgs/issues?q=involves%3Ahamburger1984%20-commenter%3Ahamburger1984%20-author%3Ahamburger1984%20-reviewed-by%3Ahamburger1984) PRs / Issues
-
-See [losing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You have one week to respond to this if you don't want to be removed from the maintainer list.
-
-## Packages
-
-Those packages only have them as their maintainer and would need at least one new maintainer.
-
-- [ ] hwatch
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516850
-base-commit: cadd3b008c77da2d2e4d1c40c4e49dccc8706318
+ maintainers/maintainer-list.nix    | 6 ------
+ pkgs/by-name/hw/hwatch/package.nix | 2 +-
+ 2 files changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 82556644f5d2..f542d6c4f1d7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10407,12 +10407,6 @@
+     githubId = 2192042;
+     name = "Colin King";
+   };
+-  hamburger1984 = {
+-    email = "hamburger1984@gmail.com";
+-    github = "hamburger1984";
+-    githubId = 438976;
+-    name = "Andreas Krohn";
+-  };
+   hamhut1066 = {
+     email = "github@hamhut1066.com";
+     github = "moredhel";
+diff --git a/pkgs/by-name/hw/hwatch/package.nix b/pkgs/by-name/hw/hwatch/package.nix
+index f9e804317157..bd7085713e53 100644
+--- a/pkgs/by-name/hw/hwatch/package.nix
++++ b/pkgs/by-name/hw/hwatch/package.nix
+@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       execution results and can check this differences at after.
+     '';
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ hamburger1984 ];
++    maintainers = [ ];
+     mainProgram = "hwatch";
+   };
+ })
