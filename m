@@ -1,12 +1,12 @@
 From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] jsoncpp: add jsoncppSecureMemory alias
-Date: Tue, 05 May 2026 09:41:51 +0000
-Message-ID: <516800.patch.ea7f9147c406@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] jsoncpp: enable required strictDeps and structuredAttrs
+Date: Tue, 05 May 2026 09:41:52 +0000
+Message-ID: <516800.patch.45a647ebc7f5@nixpkgs.nixlore.dev>
 In-Reply-To: <516800@nixpkgs.nixlore.dev>
 References: <516800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516800/commits/ea7f9147c4069240d6a80e2ed16bd7f7048786c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516800/commits/45a647ebc7f52726da88f5a36c04dd6d016834de
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/js/jsoncpp/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0a43f4b09bb0..7e0c6b6d5993 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6227,6 +6227,8 @@ with pkgs;
-       }
-   );
+diff --git a/pkgs/by-name/js/jsoncpp/package.nix b/pkgs/by-name/js/jsoncpp/package.nix
+index dcdd318a49fe..b2961ed1516f 100644
+--- a/pkgs/by-name/js/jsoncpp/package.nix
++++ b/pkgs/by-name/js/jsoncpp/package.nix
+@@ -13,6 +13,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "jsoncpp";
+   version = "1.9.7";
  
-+  jsoncppSecureMemory = jsoncpp.override { secureMemory = true; };
++  strictDeps = true;
++  __structuredAttrs = true;
 +
-   mtrace = callPackage ../development/libraries/glibc/mtrace.nix { };
- 
-   # Provided by libc on Operating Systems that use the Extensible Linker Format.
+   outputs = [
+     "out"
+     "dev"
