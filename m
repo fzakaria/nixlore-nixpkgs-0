@@ -1,19 +1,29 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ps3-disc-dumper: 4.4.4 -> 4.5.1
-Date: Tue, 05 May 2026 10:01:13 +0000
-Message-ID: <515589.r4227018769@nixpkgs.nixlore.dev>
-In-Reply-To: <515589@nixpkgs.nixlore.dev>
-References: <515589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] comfyui: init at 0.29.0; nixos/comfyui: init
+Date: Tue, 05 May 2026 10:02:50 +0000
+Message-ID: <515744.rc3187585561@nixpkgs.nixlore.dev>
+In-Reply-To: <515744.patch.c7058321aa70@nixpkgs.nixlore.dev>
+References: <515744@nixpkgs.nixlore.dev> <515744.patch.c7058321aa70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515589#pullrequestreview-4227018769
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515744#discussion_r3187585561
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
+> @@ -0,0 +1,140 @@
+> [...]
+> +      torchvision
+> +      tqdm
+> +      transformers
+> +      yarl
+> +    ]
+> +  );
+> +in
+> +stdenvNoCC.mkDerivation (finalAttrs: {
 
-GUI opens, looks good.
+Can this be adapted to `python3Packages.buildPythonApplication`
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+My linked PR should be helpful reference
