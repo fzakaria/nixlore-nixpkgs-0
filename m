@@ -1,33 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dephell: mark as broken on linux
-Date: Tue, 05 May 2026 01:03:03 +0000
-Message-ID: <516600.c4375748803@nixpkgs.nixlore.dev>
-In-Reply-To: <516600@nixpkgs.nixlore.dev>
-References: <516600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylitterbot: 2025.3.2 -> 2025.4.0
+Date: Tue, 05 May 2026 01:03:40 +0000
+Message-ID: <516678.merged.1777943020@nixpkgs.nixlore.dev>
+In-Reply-To: <516678@nixpkgs.nixlore.dev>
+References: <516678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516600#issuecomment-4375748803
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516678
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@figsoda wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: figsoda is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: figsoda is a maintainer of all touched packages on the master branch.
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - matthiasbeyer
-
-:x: Pull Request could not be merged (#305350)
+Merged into master as 8fc90e3e0941a87a70d29a8f0473b30348cc0a51.
