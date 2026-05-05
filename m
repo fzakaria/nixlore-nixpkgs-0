@@ -1,31 +1,46 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] intel-oneapi-toolkit: init at 2026.0.0.198, replace intel-oneapi.{base,hpc}
-Date: Tue, 05 May 2026 14:32:37 +0000
-Message-ID: <516662.rc3189256964@nixpkgs.nixlore.dev>
-In-Reply-To: <516662.rc3186967774@nixpkgs.nixlore.dev>
-References: <516662@nixpkgs.nixlore.dev> <516662.rc3186967774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs_26: 26.0.0-rc.2 -> 26.0.0
+Date: Tue, 05 May 2026 14:33:51 +0000
+Message-ID: <516888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516662#discussion_r3189256964
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516888
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intel-oneapi-toolkit/package.nix b/pkgs/by-name/in/intel-oneapi-toolkit/package.nix
-> @@ -0,0 +1,343 @@
-> [...]
-> +        sed -i "s|url = \".*\";|url = \"$url\";|" "$file"
-> +        sed -i "s|hash = \".*\";|hash = \"$hash\";|" "$file"
-> +      '';
-> +    });
-> +
-> +  # Figured out by looking at autoPatchelfHook failure output
-> +  depsByComponent = rec {
-> +    advisor = [
+## Things done
 
-Ah, you're right
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Though I'm not certain it should continue to be packaged, from [Intel's Page](https://www.intel.com/content/www/us/en/developer/tools/oneapi/advisor-download.html):
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-> Intel® Advisor is being deprecated and will not be included in the Intel® oneAPI Toolkit starting from the 2026.0 Release. You can still download it as a stand-alone package, but it will be discontinued in 2026 or later.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516888
+base-commit: 06018f30e4bcb1df928c4084c987a6d26c814f04
