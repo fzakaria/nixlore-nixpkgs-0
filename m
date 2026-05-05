@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pywalfox-native: 2.7.4 -> 2.9.0
-Date: Tue, 05 May 2026 14:13:04 +0000
-Message-ID: <516855.c4380114741@nixpkgs.nixlore.dev>
-In-Reply-To: <516855@nixpkgs.nixlore.dev>
-References: <516855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.tomlua: init at 1.1.5
+Date: Tue, 05 May 2026 14:13:32 +0000
+Message-ID: <516854.c4380120713@nixpkgs.nixlore.dev>
+In-Reply-To: <516854@nixpkgs.nixlore.dev>
+References: <516854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516855#issuecomment-4380114741
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516854#issuecomment-4380120713
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tsandrini wants to merge this PR.
+Figured, it had been hanging around for a while, and it does what it does well, and it has plenty of tests, I know it is accurate to the spec.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: tsandrini is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: tsandrini is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Might be useful for some conversion tasks where formatting is not as important, (for example it is lighter than pkgs.remarshal, and we can emit lua, and you can include lua-cjson in it if you still want to just use json)
