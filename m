@@ -1,45 +1,52 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-instafix: fix build by using system oniguruma; cleanup; use finalAttrs
-Date: Tue, 05 May 2026 09:28:09 +0000
-Message-ID: <516795.c4378033260@nixpkgs.nixlore.dev>
-In-Reply-To: <516795@nixpkgs.nixlore.dev>
-References: <516795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gopher: fix build with gcc15; modernize
+Date: Tue, 05 May 2026 09:29:49 +0000
+Message-ID: <516799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516795#issuecomment-4378033260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516799
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I've also modernize it a little (rev->tag, sha256->hash).
+ZHF: #516381 (Part of)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/326983174)](https://hydra.nixos.org/build/326983174)
 
-Command: `nixpkgs-review pr 516795`
-Commit: [`4d5085ec84d2a38143088b7b96463ad4c8b19378`](https://github.com/NixOS/nixpkgs/commit/4d5085ec84d2a38143088b7b96463ad4c8b19378) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d5085ec84d2a38143088b7b96463ad4c8b19378..pull/516795/head))
-Merge: [`c0806cc9e916ea9c1ea53109fd8fd1d9927f7a1f`](https://github.com/NixOS/nixpkgs/commit/c0806cc9e916ea9c1ea53109fd8fd1d9927f7a1f)
+## Things done
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25368120956
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- git-instafix
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- git-instafix
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/516799
+base-commit: f814e3dbc2c659cf3d9058c8b323eaf970622e17
