@@ -1,12 +1,12 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.asetmap: set license
-Date: Tue, 05 May 2026 10:57:26 +0000
-Message-ID: <516524.r4227338816@nixpkgs.nixlore.dev>
-In-Reply-To: <516524@nixpkgs.nixlore.dev>
-References: <516524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocamlmod: set license
+Date: Tue, 05 May 2026 10:58:55 +0000
+Message-ID: <516526.r4227346854@nixpkgs.nixlore.dev>
+In-Reply-To: <516526@nixpkgs.nixlore.dev>
+References: <516526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516524#pullrequestreview-4227338816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516526#pullrequestreview-4227346854
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
