@@ -1,37 +1,50 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "pkpbynum" <pkpbynum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2026-04-04 -> 0-unstable-2026-05-04
-Date: Tue, 05 May 2026 14:28:17 +0000
-Message-ID: <516763.c4380240758@nixpkgs.nixlore.dev>
-In-Reply-To: <516763@nixpkgs.nixlore.dev>
-References: <516763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-test-driver: make testScript mergeable
+Date: Tue, 05 May 2026 14:29:10 +0000
+Message-ID: <516885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516763#issuecomment-4380240758
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516885
+X-GitHub-Login: pkpbynum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Uses `coercedType` to make the `testScript` option mergeable. This enables:
+  - Easier test "parameterization" through the module system, i.e. can compose multiple scripts together, or add script "prologue" that is only applied under `interactive` runs
+  - Easier extension of the test driver downstream
 
-Command: `nixpkgs-review pr 516763`
-Commit: [`691e0a3caa0634387332d1f710e3eb0d89f10402`](https://github.com/NixOS/nixpkgs/commit/691e0a3caa0634387332d1f710e3eb0d89f10402) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/691e0a3caa0634387332d1f710e3eb0d89f10402..pull/516763/head))
-Merge: [`cf72d89fa18e690d2c1dcd4ee1398eeacde84c3d`](https://github.com/NixOS/nixpkgs/commit/cf72d89fa18e690d2c1dcd4ee1398eeacde84c3d)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests]: `nixosTests.nixos-test-driver.busybox`
+  - [x] [Package tests] at `passthru.tests`: `rsync.passthru.tests.rsyncd`
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25378804135
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ladybird
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ladybird
+GitHub: https://github.com/NixOS/nixpkgs/pull/516885
+base-commit: 7ad3cdebfdd345f5bd1671a2311a5c7b159c330f
