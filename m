@@ -1,19 +1,19 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pgbackrest: project was archived
-Date: Tue, 05 May 2026 18:15:48 +0000
-Message-ID: <514043.c4381850558@nixpkgs.nixlore.dev>
-In-Reply-To: <514043@nixpkgs.nixlore.dev>
-References: <514043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dashy-ui: 3.3.1 -> 4.0.5
+Date: Tue, 05 May 2026 19:01:18 +0000
+Message-ID: <513946.r4230855505@nixpkgs.nixlore.dev>
+In-Reply-To: <513946@nixpkgs.nixlore.dev>
+References: <513946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514043#issuecomment-4381850558
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513946#pullrequestreview-4230855505
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The README in the official repo says:
+Approved.
 
-> I expect to make a more definitive announcement by the end of the week. Until then, please hold tight and know that we are actively working to revive pgBackRest.
+I don't think I could add much either, as my config consists of similar content. I'm happy enough with that, I mostly wanted to double check that the results from the nixosTests weren't passing due to a logic error or similar. Should be ready to merge.
 
-I'd suggest simply waiting for more news there. I believe it's beneficial for the package in nixpkgs to follow upstream as much as possible, and potentially package forks separately (if ever needed).
+Reviewed-by: TheRealGramdalf <TheRealGramdalf@users.noreply.github.com>
