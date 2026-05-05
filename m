@@ -1,52 +1,40 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glpaper: unstable-2022-05-15 -> unstable-2024-08-07; fix build with gcc15
-Date: Tue, 05 May 2026 08:41:03 +0000
-Message-ID: <516787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] glpaper: unstable-2022-05-15 -> unstable-2024-08-07
+Date: Tue, 05 May 2026 08:41:04 +0000
+Message-ID: <516787.patch.79b40f291d65@nixpkgs.nixlore.dev>
+In-Reply-To: <516787@nixpkgs.nixlore.dev>
+References: <516787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516787/commits/79b40f291d65062098b225ac4f0db3ab33fca1d1
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: #485769
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/326979012)](https://hydra.nixos.org/build/326979012)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516787
-base-commit: ed2a1cf5c3831a830d0bfd4fe237d668648e0c1f
+ pkgs/by-name/gl/glpaper/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gl/glpaper/package.nix b/pkgs/by-name/gl/glpaper/package.nix
+index d5e986399fcb..ac620e38788b 100644
+--- a/pkgs/by-name/gl/glpaper/package.nix
++++ b/pkgs/by-name/gl/glpaper/package.nix
+@@ -12,14 +12,14 @@
+ 
+ stdenv.mkDerivation {
+   pname = "glpaper";
+-  version = "unstable-2022-05-15";
++  version = "unstable-2024-08-07";
+ 
+   src = fetchFromSourcehut {
+     owner = "~scoopta";
+     repo = "glpaper";
+     vc = "hg";
+-    rev = "f89e60b7941fb60f1069ed51af9c5bb4917aab35";
+-    sha256 = "sha256-E7FKjt3NL0aAEibfaq+YS2IVvpjNjInA+Rs8SU63/3M=";
++    rev = "af9827d20bfe1956dd88fb2202b38ed0de705305";
++    sha256 = "sha256-zgvnWqsw243jZ9e6fG6L0hDfRRHwzmIdsxwnnWhimu0=";
+   };
+ 
+   nativeBuildInputs = [
