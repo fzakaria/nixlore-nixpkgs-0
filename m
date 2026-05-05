@@ -1,33 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "joshprk" <joshprk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcava: 0.10.6 -> 0.10.7
-Date: Sat, 02 May 2026 11:02:08 +0000
-Message-ID: <500631.c4363646304@nixpkgs.nixlore.dev>
-In-Reply-To: <500631@nixpkgs.nixlore.dev>
-References: <500631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonup-rs: 0.10.0 -> 0.12.1
+Date: Tue, 05 May 2026 16:29:41 +0000
+Message-ID: <500808.c4381143999@nixpkgs.nixlore.dev>
+In-Reply-To: <500808@nixpkgs.nixlore.dev>
+References: <500808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500631#issuecomment-4363646304
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500808#issuecomment-4381143999
+X-GitHub-Login: joshprk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yuannan wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: yuannan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: yuannan is a maintainer of all touched packages on the master branch.
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - mirrexagon
-
-:x: Pull Request could not be merged (#305350)
+@NixOS/nixpkgs-merge-bot merge
