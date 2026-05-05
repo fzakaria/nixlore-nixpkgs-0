@@ -1,38 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] python3Packages.boto3-stubs: 1.43.3 -> 1.43.4
+Subject: [PATCH 1/1] python3Packages.iamdata: 0.1.202605041 -> 0.1.202605051
 Date: Tue, 05 May 2026 11:36:05 +0000
-Message-ID: <516824.patch.fb83f7f40168@nixpkgs.nixlore.dev>
-In-Reply-To: <516824@nixpkgs.nixlore.dev>
-References: <516824@nixpkgs.nixlore.dev>
+Message-ID: <516825.patch.048f79d9d6cc@nixpkgs.nixlore.dev>
+In-Reply-To: <516825@nixpkgs.nixlore.dev>
+References: <516825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516824/commits/fb83f7f40168251fe9020bb6c584effc19e0c60a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516825/commits/048f79d9d6cce3a16c5d0e805e15e1a322b206b2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202605041...v0.1.202605051
+
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202605051
 ---
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
+ pkgs/development/python-modules/iamdata/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index f8b6eed51dbc..da2fa62b5a3b 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+index d900bad5bfbe..c226c4e8412e 100644
+--- a/pkgs/development/python-modules/iamdata/default.nix
++++ b/pkgs/development/python-modules/iamdata/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "boto3-stubs";
--  version = "1.43.3";
-+  version = "1.43.4";
+   pname = "iamdata";
+-  version = "0.1.202605041";
++  version = "0.1.202605051";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit (finalAttrs) version;
--    hash = "sha256-HBf7QAPI06wyQ4Xx16NmchQ26rO23Hg4I53qUxN7qd4=";
-+    hash = "sha256-Cebf3Dt9sCt8m6strnSLAXmsrXztcu5it5pegP1YjKo=";
+   src = fetchFromGitHub {
+     owner = "cloud-copilot";
+     repo = "iam-data-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Mkyd5QM8rH1xdSOKSdrqfk7oqAs1glAuLavDCrP2fgU=";
++    hash = "sha256-q6eJJYCc8oTqDcPETosEPjpNjg3ah5/WR7r1fDmfyhQ=";
    };
  
-   build-system = [ setuptools ];
+   __darwinAllowLocalNetworking = true;
