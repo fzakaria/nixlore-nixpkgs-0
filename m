@@ -1,15 +1,29 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs-merge-bot: grammar maintainers can't merge tree-sitter grammar updates
+Subject: Re: [PATCH 0/1] luaPackages.tomlua: init at 1.1.5
 Date: Tue, 05 May 2026 13:52:15 +0000
-Message-ID: <516770.c4379911600@nixpkgs.nixlore.dev>
-In-Reply-To: <516770@nixpkgs.nixlore.dev>
-References: <516770@nixpkgs.nixlore.dev>
+Message-ID: <516854.rc3188958329@nixpkgs.nixlore.dev>
+In-Reply-To: <516854.patch.dd55b9687188@nixpkgs.nixlore.dev>
+References: <516854@nixpkgs.nixlore.dev> <516854.patch.dd55b9687188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516770#issuecomment-4379911600
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516854#discussion_r3188958329
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for investigating. What does revert bring back ? tree-sitter is now by-name which is a positive,
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -1240,6 +1240,37 @@ in
+> [...]
+> +  tomlua = final.toLuaModule (
+> +    lua.stdenv.mkDerivation (finalAttrs: {
+> +      pname = "tomlua";
+> +      version = "1.1.3";
+> +      src = fetchFromGitHub {
+> +        owner = "BirdeeHub";
+> +        repo = "tomlua";
+> +        tag = "v" + finalAttrs.version;
+
+```suggestion
+        tag = "v${finalAttrs.version}";
+```
