@@ -1,13 +1,13 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/immich: add machine-learning acceleration options
-Date: Tue, 05 May 2026 19:16:41 +0000
-Message-ID: <516980.c4382268211@nixpkgs.nixlore.dev>
-In-Reply-To: <516980@nixpkgs.nixlore.dev>
-References: <516980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hare: 0.26.0 -> 0.26.0.1
+Date: Tue, 05 May 2026 19:18:34 +0000
+Message-ID: <516847.c4382280771@nixpkgs.nixlore.dev>
+In-Reply-To: <516847@nixpkgs.nixlore.dev>
+References: <516847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516980#issuecomment-4382268211
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516847#issuecomment-4382280771
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,27 +16,59 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 516980`
-Commit: [`fc87510d2bb0ad6b262428177234f5b2e759e7b1`](https://github.com/NixOS/nixpkgs/commit/fc87510d2bb0ad6b262428177234f5b2e759e7b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc87510d2bb0ad6b262428177234f5b2e759e7b1..pull/516980/head))
-Merge: [`748d6f7777e4c8d51695408ac080f43d5f43d38d`](https://github.com/NixOS/nixpkgs/commit/748d6f7777e4c8d51695408ac080f43d5f43d38d)
+Command: `nixpkgs-review pr 516847`
+Commit: [`93a7ac8437bdc14037b9d817ded84f333db3fcc6`](https://github.com/NixOS/nixpkgs/commit/93a7ac8437bdc14037b9d817ded84f333db3fcc6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93a7ac8437bdc14037b9d817ded84f333db3fcc6..pull/516847/head))
+Merge: [`9c41817c78ca0fa000642f17d01a62c946339775`](https://github.com/NixOS/nixpkgs/commit/9c41817c78ca0fa000642f17d01a62c946339775)
 
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/25396808014
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/25396955583
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 18 packages built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+- bonsai
+- hare
+- hare.man
+- hareHook
+- hareThirdParty.hare-compress
+- hareThirdParty.hare-ev
+- hareThirdParty.hare-http
+- hareThirdParty.hare-json
+- hareThirdParty.hare-ssh
+- hareThirdParty.hare-toml
+- hareThirdParty.hare-xml
+- haredo
+- haredo.man
+- haredoc
+- haredoc.man
+- himitsu
+- treecat
+- treecat.man
 
 ---
 ### `aarch64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 18 packages built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+- bonsai
+- hare
+- hare.man
+- hareHook
+- hareThirdParty.hare-compress
+- hareThirdParty.hare-ev
+- hareThirdParty.hare-http
+- hareThirdParty.hare-json
+- hareThirdParty.hare-ssh
+- hareThirdParty.hare-toml
+- hareThirdParty.hare-xml
+- haredo
+- haredo.man
+- haredoc
+- haredoc.man
+- himitsu
+- treecat
+- treecat.man
 
 ---
 ### `x86_64-darwin`
