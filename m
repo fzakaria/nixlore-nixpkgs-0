@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slade-unstable: 3.2.12-unstable-2026-02-21 -> 3.2.12-unstable-2026-04-27
-Date: Tue, 05 May 2026 12:09:35 +0000
-Message-ID: <516838.patch.ef76f681ad3e@nixpkgs.nixlore.dev>
-In-Reply-To: <516838@nixpkgs.nixlore.dev>
-References: <516838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin: dev-2026-04 -> dev-2026-05
+Date: Tue, 05 May 2026 12:10:49 +0000
+Message-ID: <516728.c4379056696@nixpkgs.nixlore.dev>
+In-Reply-To: <516728@nixpkgs.nixlore.dev>
+References: <516728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516838/commits/ef76f681ad3e50c112880f20e607d8f34a76408d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516728#issuecomment-4379056696
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slade-unstable/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@diniamo wants to merge this PR.
 
-diff --git a/pkgs/by-name/sl/slade-unstable/package.nix b/pkgs/by-name/sl/slade-unstable/package.nix
-index 56ffb3cabd27..b4f033cba163 100644
---- a/pkgs/by-name/sl/slade-unstable/package.nix
-+++ b/pkgs/by-name/sl/slade-unstable/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation {
-   pname = "slade";
--  version = "3.2.12-unstable-2026-02-21";
-+  version = "3.2.12-unstable-2026-04-27";
- 
-   src = fetchFromGitHub {
-     owner = "sirjuddington";
-     repo = "SLADE";
--    rev = "030cab09eb2108c65b47c088d1ce97d27e671b9a";
--    hash = "sha256-dU08yoHikQsGO9yEhFoRvWE1C38ZQ1W/f7DmJyrAijQ=";
-+    rev = "c948de8e48fe1b86fce8949f818a9ec5a499bd34";
-+    hash = "sha256-fcDYG8BPrdAYqK+YpVnYO5FkcdCKjqiyOhLpxEjet/0=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: diniamo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: diniamo is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
