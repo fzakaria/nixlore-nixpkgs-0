@@ -1,30 +1,31 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.openwakeword: init at 0.6.0
+Subject: [PATCH 77/93] cozy-drive: remove superflous usage of pname
 Date: Tue, 05 May 2026 18:05:03 +0000
-Message-ID: <516731.rc3190557496@nixpkgs.nixlore.dev>
-In-Reply-To: <516731@nixpkgs.nixlore.dev>
-References: <516731@nixpkgs.nixlore.dev>
+Message-ID: <516961.patch.6b7a0f272584@nixpkgs.nixlore.dev>
+In-Reply-To: <516961@nixpkgs.nixlore.dev>
+References: <516961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516731#discussion_r3190557496
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516961/commits/6b7a0f272584e0e3a14f5afa05370a5e4785dd10
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openwakeword/default.nix b/pkgs/development/python-modules/openwakeword/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +
-> +  embeddingTflite = fetchModel "embedding_model.tflite" "sha256-wK6iHrhKTOkKCMhw2kG3pxc7RSaeajIHxx1nxA86Wdg=";
-> +  embeddingOnnx = fetchModel "embedding_model.onnx" "sha256-cNFkKQwdCV0dTuFJvF4AVDJQpzFrWfMdBWz/e9MHXB8=";
-> +  melspectrogramTflite = fetchModel "melspectrogram.tflite" "sha256-lvoK3MtujPlcsURlQJoaKJjuSpaoW7ntPH6w5ovxY+g=";
-> +  melspectrogramOnnx = fetchModel "melspectrogram.onnx" "sha256-uisOD4t7h1NposicsTNg/1O6xDbyiVzO2fR5+mXrF28=";
-> +  sileroVad = fetchModel "silero_vad.onnx" "sha256-o16/Uv085fFGmyo2FY26dhvEe5c+ozgrMYbKFbH1ryg=";
-> +in
-> +buildPythonPackage rec {
+---
+ pkgs/by-name/co/cozy-drive/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-```suggestion
-buildPythonPackage (finalAttrs: {
-```
-python builder now supports `finalAttrs`-type recursion
+diff --git a/pkgs/by-name/co/cozy-drive/package.nix b/pkgs/by-name/co/cozy-drive/package.nix
+index 5a52e741b8f6..16e1516b13f4 100644
+--- a/pkgs/by-name/co/cozy-drive/package.nix
++++ b/pkgs/by-name/co/cozy-drive/package.nix
+@@ -20,7 +20,7 @@ appimageTools.wrapType2 {
+   extraInstallCommands = ''
+     install -m 444 -D ${appimageContents}/cozydrive.desktop -t $out/share/applications
+     substituteInPlace $out/share/applications/cozydrive.desktop \
+-      --replace 'Exec=AppRun' 'Exec=${pname}'
++      --replace 'Exec=AppRun' 'Exec=cozydrive'
+     cp -r ${appimageContents}/usr/share/icons $out/share
+   '';
+ 
