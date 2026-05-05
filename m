@@ -1,17 +1,24 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "zeri42" <zeri42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscodium: 1.112.01907 -> 1.116.02821
-Date: Tue, 05 May 2026 06:02:38 +0000
-Message-ID: <515068.c4376871468@nixpkgs.nixlore.dev>
-In-Reply-To: <515068@nixpkgs.nixlore.dev>
-References: <515068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] addchain: init at 0.4.0
+Date: Tue, 05 May 2026 09:35:25 +0000
+Message-ID: <515093.c4378081452@nixpkgs.nixlore.dev>
+In-Reply-To: <515093@nixpkgs.nixlore.dev>
+References: <515093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515068#issuecomment-4376871468
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515093#issuecomment-4378081452
+X-GitHub-Login: zeri42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The checks right below the comments.
-
-But nevermind, I've been mistaken. "Neutral" checks means broken tests, which has been confusing me since years. So yes, the integration test is broken. I'll investigate.
+I used nixpkgs-review, it builds and seems to work I only ran one test. lgtm
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-515093]$ addchain search 65537
+addchain: expr: "65537"
+addchain: hex: 10001
+addchain: dec: 65537
+addchain: best: opt(dictionary(sliding_window(4),heuristic(use_first(halving,delta_largest))))
+addchain: cost: 17
+return  1 << 16 + 1
+```
