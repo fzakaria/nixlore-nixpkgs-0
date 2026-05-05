@@ -1,15 +1,17 @@
-From: "delliottxyz" <delliottxyz@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddns-updater: 2.9.0 -> 2.10.0
-Date: Tue, 05 May 2026 13:22:30 +0000
-Message-ID: <516326.c4379648003@nixpkgs.nixlore.dev>
-In-Reply-To: <516326@nixpkgs.nixlore.dev>
-References: <516326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gitlab: use nodejs 22
+Date: Tue, 05 May 2026 13:35:57 +0000
+Message-ID: <516353.r4228495526@nixpkgs.nixlore.dev>
+In-Reply-To: <516353@nixpkgs.nixlore.dev>
+References: <516353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516326#issuecomment-4379648003
-X-GitHub-Login: delliottxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516353#pullrequestreview-4228495526
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
