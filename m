@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcdreforged: fix build
-Date: Tue, 05 May 2026 11:49:33 +0000
-Message-ID: <504572.c4378912251@nixpkgs.nixlore.dev>
-In-Reply-To: <504572@nixpkgs.nixlore.dev>
-References: <504572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: enable libkrun support when applicable
+Date: Tue, 05 May 2026 13:45:32 +0000
+Message-ID: <504644.c4379855679@nixpkgs.nixlore.dev>
+In-Reply-To: <504644@nixpkgs.nixlore.dev>
+References: <504644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504572#issuecomment-4378912251
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504644#issuecomment-4379855679
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @yzhou216, could you please squash these commits into one?
+Very cool, thanks @TerrorJack!
