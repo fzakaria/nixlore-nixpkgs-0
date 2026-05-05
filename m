@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ase: 3.26.0 -> 3.28.0
-Date: Tue, 21 Apr 2026 20:03:07 +0000
-Message-ID: <474856.merged.1776801787@nixpkgs.nixlore.dev>
-In-Reply-To: <474856@nixpkgs.nixlore.dev>
-References: <474856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loops: init
+Date: Tue, 05 May 2026 14:45:23 +0000
+Message-ID: <474938.closed.1777992323@nixpkgs.nixlore.dev>
+In-Reply-To: <474938@nixpkgs.nixlore.dev>
+References: <474938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474856
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474938
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b8afb33eef053f7e4767b0feab5b3734b5c376c.
+Closed without merging.
