@@ -1,19 +1,17 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cage: 0.2.1 -> 0.3.0
-Date: Tue, 05 May 2026 11:51:46 +0000
-Message-ID: <513156.r4227661583@nixpkgs.nixlore.dev>
-In-Reply-To: <513156@nixpkgs.nixlore.dev>
-References: <513156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: remove xcbuild build time dependency
+Date: Tue, 05 May 2026 13:39:54 +0000
+Message-ID: <513115.c4379803204@nixpkgs.nixlore.dev>
+In-Reply-To: <513115@nixpkgs.nixlore.dev>
+References: <513115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513156#pullrequestreview-4227661583
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513115#issuecomment-4379803204
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I was waiting for post-release, but 🤷 Yolo.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
+This shouldn't be a breaking change so I think we are fine.
