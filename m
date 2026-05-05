@@ -1,44 +1,44 @@
 From: "Salva" <salva.hg01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/25] cosmic-notifications: 1.0.10 -> 1.0.12
-Date: Tue, 05 May 2026 22:47:18 +0000
-Message-ID: <517052.patch.4169651992d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/25] cosmic-osd: 1.0.10 -> 1.0.12
+Date: Tue, 05 May 2026 22:47:19 +0000
+Message-ID: <517052.patch.5ab208d66782@nixpkgs.nixlore.dev>
 In-Reply-To: <517052@nixpkgs.nixlore.dev>
 References: <517052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517052/commits/4169651992d7c81b99bc0ae21fb7d96810539ada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517052/commits/5ab208d6678212baa397239c0229e24dd3096a4f
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-notifications/compare/epoch-1.0.10...epoch-1.0.12
+Diff: https://github.com/pop-os/cosmic-osd/compare/epoch-1.0.10...epoch-1.0.12
 ---
- pkgs/by-name/co/cosmic-notifications/package.nix | 6 +++---
+ pkgs/by-name/co/cosmic-osd/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-notifications/package.nix b/pkgs/by-name/co/cosmic-notifications/package.nix
-index eb409e186074..cf05ef1f18d6 100644
---- a/pkgs/by-name/co/cosmic-notifications/package.nix
-+++ b/pkgs/by-name/co/cosmic-notifications/package.nix
-@@ -12,17 +12,17 @@
+diff --git a/pkgs/by-name/co/cosmic-osd/package.nix b/pkgs/by-name/co/cosmic-osd/package.nix
+index a788c0a1a9cc..6f7a39f84a7e 100644
+--- a/pkgs/by-name/co/cosmic-osd/package.nix
++++ b/pkgs/by-name/co/cosmic-osd/package.nix
+@@ -15,17 +15,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-notifications";
+   pname = "cosmic-osd";
 -  version = "1.0.10";
 +  version = "1.0.12";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-notifications";
+     repo = "cosmic-osd";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-/q+OIkKxqsLK2b9jjwDyVEkdNy0Xav3t4DicD3GeQD8=";
-+    hash = "sha256-84e+idGKYDBerS84Cl9jPc/Z9RzuVvND7nHzmApsrgA=";
+-    hash = "sha256-TniUR2CwqHkouQ1OPYi8z3jxDiXJoWYqUjheKtmggD8=";
++    hash = "sha256-XpjU0Pad/xUK1vnpq4qT4UmfkBH8yuiOaC4EZWiphkE=";
    };
  
--  cargoHash = "sha256-+yNXOKZYWoR3yK1ulNRStJZbNTEDsKErL1N1wNiYsOM=";
-+  cargoHash = "sha256-EIwYabYWSHTMnNFcammidn3bI4fc6JFdcVkGj7RmWqA=";
+-  cargoHash = "sha256-Q6nsaYlAZwSoANsrrdaIrNdnzaJiBRMUzZdbtHLupio=";
++  cargoHash = "sha256-1YRWWI2qhCI0GrxBAAkGT/AbtkTHgdbYsG8obriZ+zg=";
  
    nativeBuildInputs = [
      just
