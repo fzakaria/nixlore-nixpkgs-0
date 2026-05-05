@@ -1,43 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-procps: 0.0.1-unstable-2026-04-16 -> 0.0.1-unstable-2026-05-01
-Date: Tue, 05 May 2026 15:13:17 +0000
-Message-ID: <516908.patch.ae0b80dbf4e6@nixpkgs.nixlore.dev>
-In-Reply-To: <516908@nixpkgs.nixlore.dev>
-References: <516908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archiveopteryx: init at 3.2.0-unstable-2026-04-29
+Date: Tue, 05 May 2026 15:14:48 +0000
+Message-ID: <516562.rc3189563748@nixpkgs.nixlore.dev>
+In-Reply-To: <516562.patch.95aff6bfd91a@nixpkgs.nixlore.dev>
+References: <516562@nixpkgs.nixlore.dev> <516562.patch.95aff6bfd91a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516908/commits/ae0b80dbf4e60efc15f477becc0f8c7a74682c10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516562#discussion_r3189563748
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uutils-procps/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ar/archiveopteryx/package.nix b/pkgs/by-name/ar/archiveopteryx/package.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchgit {
+> +    url = "https://github.com/aox/aox.git";
+> +    rev = "1f9a987ab63808c72dd9e400ddcdc3c1601a157a"; # Release hasn't been tagged in ages, rev until that changes.
+> +    hash = "sha256-LEILJARkRlEkV7g7JIemB00a7HIiYoKMcugRZOpmtGk=";
+> +  };
 
-diff --git a/pkgs/by-name/uu/uutils-procps/package.nix b/pkgs/by-name/uu/uutils-procps/package.nix
-index 37f738d5887c..eed1f6bbfd8c 100644
---- a/pkgs/by-name/uu/uutils-procps/package.nix
-+++ b/pkgs/by-name/uu/uutils-procps/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-procps";
--  version = "0.0.1-unstable-2026-04-16";
-+  version = "0.0.1-unstable-2026-05-01";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "procps";
--    rev = "0ef16701f37b6ad3e7b1bbe8398aae29f3844de0";
--    hash = "sha256-WR8z2dTee4tn3xQA6/2C+E3e0z36kI7hk8Q3Hr4+BAQ=";
-+    rev = "b6f3b2e84bb1f57a7ff22001fb3e72dd5a9f190a";
-+    hash = "sha256-AWwvyuqUJuTulLxMGTAmlMIDEmBDiPrFaWFYs2e1lP4=";
-   };
- 
--  cargoHash = "sha256-EkRPd0QCTaV090QdLnCCt2BnwPuPEFjnlkcDQtF99c4=";
-+  cargoHash = "sha256-BSL+ZZfYJikPRe5aJJuqbBHUW24m8JOar0mKTfJ/G5g=";
- 
-   cargoBuildFlags = [ "--workspace" ];
- 
+```suggestion
+  src = fetchFromGitHub {
+    owner = "aox";
+    repo = "aox";
+    rev = "1f9a987ab63808c72dd9e400ddcdc3c1601a157a";
+    hash = "";
+  };
+```
+
+You must blank out the `hash` to get the new valid hash via error.
