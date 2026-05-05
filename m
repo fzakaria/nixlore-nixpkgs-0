@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nic11" <nic11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: 47.0.0 -> 48.0.0
-Date: Tue, 05 May 2026 13:31:54 +0000
-Message-ID: <516859.merged.1777987914@nixpkgs.nixlore.dev>
-In-Reply-To: <516859@nixpkgs.nixlore.dev>
-References: <516859@nixpkgs.nixlore.dev>
+Subject: Re: unrar-wrapper: flag -v is not supported, and upstream is abandoned
+Date: Tue, 05 May 2026 13:34:29 +0000
+Message-ID: <516858.c4379758455@nixpkgs.nixlore.dev>
+In-Reply-To: <516858@nixpkgs.nixlore.dev>
+References: <516858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516859
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516858#issuecomment-4379758455
+X-GitHub-Login: nic11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 06018f30e4bcb1df928c4084c987a6d26c814f04.
+Sorry, my bad, looks like I clicked the wrong package in the search when I was looking for maintainers. I fixed the pings, although that probably won't un-ping the wrong people.
