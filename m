@@ -1,52 +1,39 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gst123: 0.4.1 -> 0.4.1-unstable-2025-11-28
-Date: Tue, 05 May 2026 11:11:10 +0000
-Message-ID: <516818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gst123: 0.4.1 -> 0.4.1-unstable-2025-11-28
+Date: Tue, 05 May 2026 11:11:11 +0000
+Message-ID: <516818.patch.be1aa7bf49ce@nixpkgs.nixlore.dev>
+In-Reply-To: <516818@nixpkgs.nixlore.dev>
+References: <516818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516818/commits/be1aa7bf49ce600220c859016b8afa2c1c99d20f
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/swesterfeld/gst123/compare/0.4.1...3680535cb5ab12d9bfba8f7de8cf9a83fb01fe22
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/326984540)](https://hydra.nixos.org/build/326984540)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/516818
-base-commit: 81a953fc94ba779f82c877225af4bde9e1dc73c8
+ pkgs/by-name/gs/gst123/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gs/gst123/package.nix b/pkgs/by-name/gs/gst123/package.nix
+index 5bf2cdfa75f3..c15f9ce7f108 100644
+--- a/pkgs/by-name/gs/gst123/package.nix
++++ b/pkgs/by-name/gs/gst123/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gst123";
+-  version = "0.4.1";
++  version = "0.4.1-unstable-2025-11-28";
+ 
+   src = fetchFromGitHub {
+     owner = "swesterfeld";
+     repo = "gst123";
+-    rev = finalAttrs.version;
+-    hash = "sha256-7qS7JJ7EY1uFGX3FxBxgH6LzK4XUoTPHR0QVwUWRz+g=";
++    rev = "3680535cb5ab12d9bfba8f7de8cf9a83fb01fe22";
++    hash = "sha256-+thGzcmBQanj7fGRImWk4PVRFBFLVHYQIP1HYoUzglk=";
+   };
+ 
+   nativeBuildInputs = [
