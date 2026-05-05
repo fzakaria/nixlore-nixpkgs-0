@@ -1,22 +1,48 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: only expose unit tests in passthru
-Date: Tue, 05 May 2026 16:56:37 +0000
-Message-ID: <516804.c4381329139@nixpkgs.nixlore.dev>
-In-Reply-To: <516804@nixpkgs.nixlore.dev>
-References: <516804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coal: 3.0.2 -> 3.0.3
+Date: Tue, 05 May 2026 16:56:45 +0000
+Message-ID: <516944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516804#issuecomment-4381329139
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516944
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've adjusted the wording more and moved everything into `passthru.tests` I've also put `librusty_v8`'s `passthru.tests` as part of `deno`'s so it's a single command.
-This can mean a bunch more extra work by default but I think it's stuff we want to run anyway.
+supersede #516930, because we need to revert #492633 as fixed upstream
 
-If someone wanted to skip them they could with some manual adjustment.
+## Things done
 
-I've also added a note for why I kept the `preCheck` and `checkFlags` etc in the main derivation definition rather than shoving it inside the `overrideAttrs`.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-LMK what you think. Feel free to mark this ready for review too if you'd like.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/516944
+base-commit: 5dcaf741280ea4be380d2db9f750aaa251ef0566
