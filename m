@@ -1,20 +1,17 @@
-From: "shgew" <shgew@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] net-news-wire: 6.2 -> 7.0.5
-Date: Tue, 05 May 2026 09:13:00 +0000
-Message-ID: <485395.c4377936732@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2026 09:41:52 +0000
+Message-ID: <485395.r4226881939@nixpkgs.nixlore.dev>
 In-Reply-To: <485395@nixpkgs.nixlore.dev>
 References: <485395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485395#issuecomment-4377936732
-X-GitHub-Login: shgew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485395#pullrequestreview-4226881939
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please squash the commits and then this is good to go. In the end, they should be:
-> 
-> * net-news-wire: 6.2 -> 7.0.5
-> * net-news-wire: add shgew to maintainers
+Approved.
 
-Fixed.
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
