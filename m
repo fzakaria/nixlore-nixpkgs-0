@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.aiousbwatcher: 1.1.1 -> 1.1.2
-Date: Tue, 05 May 2026 04:57:31 +0000
-Message-ID: <512913.c4376640916@nixpkgs.nixlore.dev>
+Date: Tue, 05 May 2026 05:04:40 +0000
+Message-ID: <512913.c4376663786@nixpkgs.nixlore.dev>
 In-Reply-To: <512913@nixpkgs.nixlore.dev>
 References: <512913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512913#issuecomment-4376640916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512913#issuecomment-4376663786
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,14 +22,12 @@ Commit: `1a1a59d28f59a7e0edb8ae98990ed4ab04dbcffa`
 ---
 ### `x86_64-linux`
 
-  :x: 4 packages failed to build:
+  :x: 2 packages failed to build:
 
-- tests.home-assistant-components.bluetooth
 - tests.home-assistant-components.otbr
 - tests.home-assistant-components.shelly
-- tests.home-assistant-components.switchbot
 
-  :white_check_mark: 76 packages built:
+  :white_check_mark: 78 packages built:
 
 - python313Packages.aiousbwatcher
 - python313Packages.aiousbwatcher.dist
@@ -39,6 +37,7 @@ Commit: `1a1a59d28f59a7e0edb8ae98990ed4ab04dbcffa`
 - tests.home-assistant-components.airthings_ble
 - tests.home-assistant-components.aranet
 - tests.home-assistant-components.bluemaestro
+- tests.home-assistant-components.bluetooth
 - tests.home-assistant-components.bluetooth_adapters
 - tests.home-assistant-components.bluetooth_le_tracker
 - tests.home-assistant-components.bthome
@@ -95,6 +94,7 @@ Commit: `1a1a59d28f59a7e0edb8ae98990ed4ab04dbcffa`
 - tests.home-assistant-components.sensorpro
 - tests.home-assistant-components.sensorpush
 - tests.home-assistant-components.snooz
+- tests.home-assistant-components.switchbot
 - tests.home-assistant-components.thermobeacon
 - tests.home-assistant-components.thermopro
 - tests.home-assistant-components.tilt_ble
@@ -111,28 +111,6 @@ Commit: `1a1a59d28f59a7e0edb8ae98990ed4ab04dbcffa`
 ---
 
 Error logs: `x86_64-linux`
-
-tests.home-assistant-components.bluetooth
-<pre>    raise data_entry_flow.UnknownHandler from err
-homeassistant.data_entry_flow.UnknownHandler
-=============================== warnings summary ===============================
-homeassistant/runner.py:176
-  /build/source/homeassistant/runner.py:176: DeprecationWarning: &#x27;asyncio.DefaultEventLoopPolicy&#x27; is deprecated and slated for removal in Python 3.16
-    class HassEventLoopPolicy(asyncio.DefaultEventLoopPolicy):  # type: ignore[name-defined,misc]
-
-tests/conftest.py:154
-  /build/source/tests/conftest.py:154: DeprecationWarning: &#x27;asyncio.set_event_loop_policy&#x27; is deprecated and slated for removal in Python 3.16
-    asyncio.set_event_loop_policy(runner.HassEventLoopPolicy(False))
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-ERROR tests/components/bluetooth/test_advertisement_tracker.py::test_advertisment_interval_longer_than_adapter_stack_timeout_adapter_change_connectable - homeassistant.data_entry_flow.UnknownHandler
-ERROR tests/components/bluetooth/test_advertisement_tracker.py::test_advertisment_interval_longer_than_adapter_stack_timeout_not_connectable - homeassistant.data_entry_flow.UnknownHandler
-ERROR tests/components/bluetooth/test_advertisement_tracker.py::test_advertisment_interval_shorter_than_adapter_stack_timeout_adapter_change_not_connectable - homeassistant.data_entry_flow.UnknownHandler
-ERROR tests/components/bluetooth/test_advertisement_tracker.py::test_advertisment_interval_longer_than_adapter_stack_timeout_adapter_change_not_connectable - homeassistant.data_entry_flow.UnknownHandler
-ERROR tests/components/bluetooth/test_advertisement_tracker.py::test_advertisment_interval_longer_increasing_than_adapter_stack_timeout_adapter_change_not_connectable - homeassistant.data_entry_flow.UnknownHandler
-ERROR tests/components/bluetooth/test_init.py::test_process_advertisements_bail_on_good_advertisement - homeassistant.data_entry_flow.UnknownHandler
-============ 234 passed, 1 skipped, 2 warnings, 6 errors in 17.74s =============</pre>
 
 tests.home-assistant-components.otbr
 <pre>
@@ -154,48 +132,26 @@ FAILED tests/components/otbr/test_config_flow.py::test_hassio_discovery_flow_rou
 FAILED tests/components/otbr/test_config_flow.py::test_hassio_discovery_flow_router_not_setup_has_preferred_2 - AssertionError: No mock registered for GET http://core-silabs-multiprotocol...
 FAILED tests/components/otbr/test_config_flow.py::test_hassio_discovery_flow_404 - AssertionError: No mock registered for GET http://core-silabs-multiprotocol...
 FAILED tests/components/otbr/test_config_flow.py::test_hassio_discovery_reload - AssertionError: No mock registered for GET http://core-openthread-border-ro...
-================== 16 failed, 84 passed, 2 warnings in 15.73s ==================</pre>
+================== 16 failed, 84 passed, 2 warnings in 10.79s ==================</pre>
 
 tests.home-assistant-components.shelly
-<pre>FAILED tests/components/shelly/test_config_flow.py::test_user_flow_select_ble_device - AssertionError: assert &#x27;user_manual&#x27; == &#x27;user&#x27;
-FAILED tests/components/shelly/test_config_flow.py::test_zeroconf_sleeping_device_attempts_configure_ws_disabled - AssertionError: assert 2 == 1
-FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_discovery_mac_in_manufacturer_data - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
-FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_discovery_mac_unknown_model - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
-FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_wifi_scan_success - homeassistant.data_entry_flow.UnknownFlow
-FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_requires_auth - homeassistant.data_entry_flow.UnknownFlow
+<pre>-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------------- snapshot report summary ----------------------------
+524 snapshots passed.
+=========================== short test summary info ============================
+FAILED tests/components/shelly/test_config_flow.py::test_user_flow_both_ble_and_zeroconf_prefers_zeroconf - AssertionError: assert &#x27;user_manual&#x27; == &#x27;user&#x27;
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_discovery_already_configured_clears_match_history - AssertionError: Expected &#x27;async_clear_address_from_match_history&#x27; to be cal...
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_wifi_provision_failure - homeassistant.data_entry_flow.UnknownFlow
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_device_connection_error_after_wifi - homeassistant.data_entry_flow.UnknownFlow
 FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_firmware_not_fully_provisioned - homeassistant.data_entry_flow.UnknownFlow
 FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_with_zeroconf_discovery_fast_path - homeassistant.data_entry_flow.UnknownFlow
 FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_timeout_active_lookup_fails - homeassistant.data_entry_flow.UnknownFlow
-FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_timeout_ble_fallback_succeeds - homeassistant.data_entry_flow.UnknownFlow
-FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_timeout_ble_fallback_fails - homeassistant.data_entry_flow.UnknownFlow
-FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_only_ble_disabled - homeassistant.data_entry_flow.UnknownFlow
-FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_with_restart_required - homeassistant.data_entry_flow.UnknownFlow
-FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_fails_gracefully - homeassistant.data_entry_flow.UnknownFlow
-FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_ble_shutdown_exception_handled - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
-FAILED tests/components/shelly/test_update.py::test_rpc_sleeping_update - AssertionError: assert &lt;state update.test_name_firmware=on; auto_update=Fal...
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_ble_initialize_failure_cleans_up - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/shelly/test_config_flow.py::test_bluetooth_provision_ble_reconnect_fails_during_ip_fetch - homeassistant.data_entry_flow.UnknownFlow
 ERROR tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_both_enabled - TypeError: Type is not JSON serializable: coroutine
 ERROR tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_only_ap_disabled - TypeError: Type is not JSON serializable: coroutine
+ERROR tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_only_ble_disabled - TypeError: Type is not JSON serializable: coroutine
+ERROR tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_with_restart_required - TypeError: Type is not JSON serializable: coroutine
+ERROR tests/components/shelly/test_config_flow.py::test_bluetooth_provision_secure_device_fails_gracefully - TypeError: Type is not JSON serializable: coroutine
 ERROR tests/components/shelly/test_device_trigger.py::test_rpc_no_runtime_data - AttributeError: &#x27;MockConfigEntry&#x27; object has no attribute &#x27;runtime_data&#x27;
-======= 21 failed, 592 passed, 2 warnings, 3 errors in 91.72s (0:01:31) ========</pre>
-
-tests.home-assistant-components.switchbot
-<pre>2026-05-05 04:53:24.001 INFO     SyncWorker_0 homeassistant.loader:loader.py:784 Loaded event from homeassistant.components.event
-2026-05-05 04:53:24.001 INFO     MainThread homeassistant.components.switchbot.coordinator:coordinator.py:96 Device test-name is unavailable
-2026-05-05 04:53:24.001 INFO     MainThread homeassistant.setup:setup.py:393 Setting up event
-2026-05-05 04:53:24.001 INFO     MainThread homeassistant.components.event:entity_platform.py:440 Setting up switchbot.event
-2026-05-05 04:53:24.001 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1488 Registered new event.switchbot entity: event.test_name_doorbell
-=============================== warnings summary ===============================
-homeassistant/runner.py:176
-  /build/source/homeassistant/runner.py:176: DeprecationWarning: &#x27;asyncio.DefaultEventLoopPolicy&#x27; is deprecated and slated for removal in Python 3.16
-    class HassEventLoopPolicy(asyncio.DefaultEventLoopPolicy):  # type: ignore[name-defined,misc]
-
-tests/conftest.py:154
-  /build/source/tests/conftest.py:154: DeprecationWarning: &#x27;asyncio.set_event_loop_policy&#x27; is deprecated and slated for removal in Python 3.16
-    asyncio.set_event_loop_policy(runner.HassEventLoopPolicy(False))
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-1 snapshot passed.
-=========================== short test summary info ============================
-FAILED tests/components/switchbot/test_event.py::test_keypad_vision_pro_doorbell_event - AssertionError: assert &#x27;unavailable&#x27; == &#x27;unknown&#x27;
-================== 1 failed, 281 passed, 2 warnings in 44.73s ==================</pre>
+======== 9 failed, 604 passed, 2 warnings, 6 errors in 67.54s (0:01:07) ========</pre>
