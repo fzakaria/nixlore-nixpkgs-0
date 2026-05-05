@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "loco-choco" <loco-choco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nordic-nvim: 0-unstable-2024-06-16 -> 0.2.0
-Date: Tue, 05 May 2026 19:06:26 +0000
-Message-ID: <516919.r4230889746@nixpkgs.nixlore.dev>
-In-Reply-To: <516919@nixpkgs.nixlore.dev>
-References: <516919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owmods-cli: 0.15.4 -> 0.15.5
+Date: Tue, 05 May 2026 19:06:38 +0000
+Message-ID: <516975.c4382198312@nixpkgs.nixlore.dev>
+In-Reply-To: <516975@nixpkgs.nixlore.dev>
+References: <516975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516919#pullrequestreview-4230889746
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516975#issuecomment-4382198312
+X-GitHub-Login: loco-choco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
