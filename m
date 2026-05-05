@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sqlfmt: 0.29.0 -> 0.30.0
-Date: Tue, 05 May 2026 13:36:22 +0000
-Message-ID: <516819.c4379774827@nixpkgs.nixlore.dev>
-In-Reply-To: <516819@nixpkgs.nixlore.dev>
-References: <516819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderkittens: 0-unstable-2026-04-25 -> 0-unstable-2026-04-29
+Date: Tue, 05 May 2026 13:37:36 +0000
+Message-ID: <516862.c4379784447@nixpkgs.nixlore.dev>
+In-Reply-To: <516862@nixpkgs.nixlore.dev>
+References: <516862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516819#issuecomment-4379774827
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516862#issuecomment-4379784447
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 516819`
-Commit: `1ab5f1e87fc709c0d3a4aa3281e002bc1e6746ed`
+Command: `nixpkgs-review pr 516862 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `670eee39c892043925c091b8add6c867ce1a0f9e`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- harlequin
-- harlequin.dist
-- python313Packages.sqlfmt
-- python313Packages.sqlfmt.dist
-- python314Packages.sqlfmt
-- python314Packages.sqlfmt.dist
+- thunderkittens
