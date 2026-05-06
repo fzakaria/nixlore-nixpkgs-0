@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typesetter: 0.12.3 -> 0.12.6
-Date: Wed, 06 May 2026 12:39:01 +0000
-Message-ID: <517066.r4236080623@nixpkgs.nixlore.dev>
-In-Reply-To: <517066@nixpkgs.nixlore.dev>
-References: <517066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ownserver: fix build
+Date: Wed, 06 May 2026 12:40:36 +0000
+Message-ID: <517215.c4388042627@nixpkgs.nixlore.dev>
+In-Reply-To: <517215@nixpkgs.nixlore.dev>
+References: <517215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517066#pullrequestreview-4236080623
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517215#issuecomment-4388042627
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Would be good to make a PR against upstream
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+There are quite a handful of packages that fail this way, I will proceed to open an upstream PR. :)
