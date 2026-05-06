@@ -1,27 +1,29 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simple-dftd3, python3Packages.[pyscf, simple-dft3]: update and fix builds
-Date: Wed, 06 May 2026 21:48:43 +0000
-Message-ID: <517332.rc3197712983@nixpkgs.nixlore.dev>
-In-Reply-To: <517332.patch.d1bce9b3a918@nixpkgs.nixlore.dev>
-References: <517332@nixpkgs.nixlore.dev> <517332.patch.d1bce9b3a918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 5.7.0-1.26203.6 -> 5.7.0-1.26220.12
+Date: Wed, 06 May 2026 21:48:50 +0000
+Message-ID: <517350.c4392438695@nixpkgs.nixlore.dev>
+In-Reply-To: <517350@nixpkgs.nixlore.dev>
+References: <517350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517332#discussion_r3197712983
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517350#issuecomment-4392438695
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/chemistry/simple-dftd3/python.nix b/pkgs/development/libraries/science/chemistry/simple-dftd3/python.nix
-> @@ -9,23 +9,36 @@
-> [...]
->  
-> -  # pytest is also required for installation, not only testing
-> -  nativeBuildInputs = [ pytestCheckHook ];
-> +  pyproject = true;
-> +
-> +  build-system = [
-> +    meson-python
-> +    meson
+@konradmalik wants to merge this PR.
 
-I think `meson` itself belongs into `nativeBuildInputs`. According to the [manual](https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-parameters) only python dependencies belong into `build-system`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: konradmalik is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
