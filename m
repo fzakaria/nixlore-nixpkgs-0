@@ -1,45 +1,48 @@
-From: "wishstudio" <wishstudio@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inklingreader: unstable-2017-09-07 -> 0.8-unstable-2026-05-06
-Date: Wed, 06 May 2026 08:23:31 +0000
-Message-ID: <517213.c4386266301@nixpkgs.nixlore.dev>
-In-Reply-To: <517213@nixpkgs.nixlore.dev>
-References: <517213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] magic-wormhole: 0.23.0 -> 0.24.0 (fixes CVE-2026-42448)
+Date: Wed, 06 May 2026 08:24:13 +0000
+Message-ID: <517222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517213#issuecomment-4386266301
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517222
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Magic Wormhole is a tool for transferring files over the local network or the internet. [The version 0.23.0 contains a vulnerability.](https://github.com/magic-wormhole/magic-wormhole/blob/master/NEWS.md) The new version 0.24.0 was released 15 hours ago.
 
-Command: `nixpkgs-review pr 517213`
-Commit: [`e09cb5791bf4cd3e1facbad5e8cdb80789f34270`](https://github.com/NixOS/nixpkgs/commit/e09cb5791bf4cd3e1facbad5e8cdb80789f34270) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e09cb5791bf4cd3e1facbad5e8cdb80789f34270..pull/517213/head))
-Merge: [`f65bc1b961a76c7e617232d1cdad320c1bf72203`](https://github.com/NixOS/nixpkgs/commit/f65bc1b961a76c7e617232d1cdad320c1bf72203)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25424138257
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- inklingreader
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- inklingreader
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/517222
+base-commit: d866050775af59b64fda6a5143042efe354bd949
