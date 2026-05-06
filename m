@@ -1,15 +1,17 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-coding-agent: 0.70.5 -> 0.73.0
-Date: Wed, 06 May 2026 07:27:12 +0000
-Message-ID: <517160.c4385939517@nixpkgs.nixlore.dev>
-In-Reply-To: <517160@nixpkgs.nixlore.dev>
-References: <517160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meteo-qt: fix build with qt-6.11
+Date: Wed, 06 May 2026 07:28:39 +0000
+Message-ID: <517073.r4234079592@nixpkgs.nixlore.dev>
+In-Reply-To: <517073@nixpkgs.nixlore.dev>
+References: <517073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517160#issuecomment-4385939517
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517073#pullrequestreview-4234079592
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
