@@ -1,17 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kagglehub: 1.0.0 -> 1.0.1
-Date: Wed, 06 May 2026 13:33:54 +0000
-Message-ID: <517077.r4236483992@nixpkgs.nixlore.dev>
-In-Reply-To: <517077@nixpkgs.nixlore.dev>
-References: <517077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ci/github-script/lint-commits: confirm Git names/emails are present
+Date: Wed, 06 May 2026 13:34:17 +0000
+Message-ID: <517310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517077#pullrequestreview-4236483992
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517310
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #516199.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517310
+base-commit: 3c02b9ba6c0d937a9f43bf7c5f25890f9dd0e1c9
