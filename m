@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curlMinimal: 8.19.0 -> 8.20.0
-Date: Wed, 06 May 2026 19:32:52 +0000
-Message-ID: <514706.c4391311975@nixpkgs.nixlore.dev>
-In-Reply-To: <514706@nixpkgs.nixlore.dev>
-References: <514706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dawarich: 1.6.1 -> 1.7.5
+Date: Wed, 06 May 2026 21:39:55 +0000
+Message-ID: <514714.r4239763239@nixpkgs.nixlore.dev>
+In-Reply-To: <514714@nixpkgs.nixlore.dev>
+References: <514714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514706#issuecomment-4391311975
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514714#pullrequestreview-4239763239
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.11`:
-- #517417
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
