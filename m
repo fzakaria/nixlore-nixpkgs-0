@@ -1,51 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/73] python3Packages.pynordpool: migrate to finalAttrs
-Date: Wed, 06 May 2026 16:42:20 +0000
-Message-ID: <517365.patch.f50132e6b792@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/73] python3Packages.pykaleidescape: 1.1.3 -> 1.1.6
+Date: Wed, 06 May 2026 16:42:21 +0000
+Message-ID: <517365.patch.49340e2a2257@nixpkgs.nixlore.dev>
 In-Reply-To: <517365@nixpkgs.nixlore.dev>
 References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/f50132e6b7924894f5187f36b477a02011d7341c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/49340e2a225713cfaea519f244373b86a9bc6ca7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynordpool/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/SteveEasley/pykaleidescape/compare/v1.1.3...v1.1.6
 
-diff --git a/pkgs/development/python-modules/pynordpool/default.nix b/pkgs/development/python-modules/pynordpool/default.nix
-index 86faea892d5e..0eca17e437d0 100644
---- a/pkgs/development/python-modules/pynordpool/default.nix
-+++ b/pkgs/development/python-modules/pynordpool/default.nix
-@@ -6,7 +6,7 @@
-   poetry-core,
- }:
+Changelog: https://github.com/SteveEasley/pykaleidescape/releases/tag/v1.1.6
+---
+ pkgs/development/python-modules/pykaleidescape/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pykaleidescape/default.nix b/pkgs/development/python-modules/pykaleidescape/default.nix
+index 429393391dfc..ccfa1f0ae64f 100644
+--- a/pkgs/development/python-modules/pykaleidescape/default.nix
++++ b/pkgs/development/python-modules/pykaleidescape/default.nix
+@@ -12,14 +12,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pynordpool";
-   version = "0.4.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "pykaleidescape";
+-  version = "1.1.3";
++  version = "1.1.6";
    pyproject = true;
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "gjohansson-ST";
-     repo = "pynordpool";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-HDbYrwQ4v5cqej5aUat0gVzaRpJz5jaFHjWUC98gacg=";
+     owner = "SteveEasley";
+     repo = "pykaleidescape";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IA6BefKBFMfatiaw+Ye8NdYZ6BDlR1z4L+YkZ4Iy3Wg=";
++    hash = "sha256-irXm1kX9gy6XU1PWvFKG2IeUE7raKI2C0I6Vge1ZKsI=";
    };
  
-@@ -30,8 +30,8 @@ buildPythonPackage rec {
+   build-system = [ setuptools ];
+@@ -44,6 +44,8 @@ buildPythonPackage (finalAttrs: {
+     # stuck in EpollSelector.poll()
+     "test_manual_disconnect"
+     "test_concurrency"
++    "test_reconnect_calls_on_reconnect"
++    "test_refresh_after_reconnect"
+   ];
+ 
    meta = {
-     description = "Python api for Nordpool";
-     homepage = "https://github.com/gjohansson-ST/pynordpool";
--    changelog = "https://github.com/gjohansson-ST/pynordpool/releases/tag/${src.tag}";
-+    changelog = "https://github.com/gjohansson-ST/pynordpool/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
