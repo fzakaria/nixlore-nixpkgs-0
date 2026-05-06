@@ -1,36 +1,61 @@
 From: =?utf-8?q?Joa=CC=83o_Santos_Reis?= <joaosreis@outlook.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add joaosreis
-Date: Wed, 06 May 2026 23:07:33 +0000
-Message-ID: <517471.patch.81dc56e474ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] todoist-cli: init at 1.61.2
+Date: Wed, 06 May 2026 23:07:34 +0000
+Message-ID: <517471.patch.0fd25756ed8a@nixpkgs.nixlore.dev>
 In-Reply-To: <517471@nixpkgs.nixlore.dev>
 References: <517471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517471/commits/81dc56e474cac53cf8e2a66f028283165a6743a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517471/commits/0fd25756ed8a38c3d305bc3df7ed8b8ee45fc4b0
 X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/to/todoist-cli/package.nix | 36 +++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/to/todoist-cli/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7109c4f1b570..8373809ccf68 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12921,6 +12921,13 @@
-     name = "João Moreira";
-     keys = [ { fingerprint = "F457 0A3A 5F89 22F8 F572  E075 EF8B F2C8 C5F4 097D"; } ];
-   };
-+  joaosreis = {
-+    email = "joaosreis@outlook.pt";
-+    github = "joaosreis";
-+    githubId = 3420596;
-+    name = "João Santos Reis";
-+    keys = [ { fingerprint = "9BEB F137 4CAC 96D6 A4ED  EC49 BA2E 05BD B7F8 C0EE"; } ];
+diff --git a/pkgs/by-name/to/todoist-cli/package.nix b/pkgs/by-name/to/todoist-cli/package.nix
+new file mode 100644
+index 000000000000..be1ba7dda56e
+--- /dev/null
++++ b/pkgs/by-name/to/todoist-cli/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  testers,
++  todoist-cli,
++}:
++buildNpmPackage rec {
++  pname = "todoist-cli";
++  version = "1.61.2";
++
++  src = fetchFromGitHub {
++    owner = "Doist";
++    repo = "todoist-cli";
++    rev = "v${version}";
++    sha256 = "sha256-A7SrwLD1296YCtiHRvrtN2AQ1PKDsvFCTWPwyimFWMI=";
 +  };
-   joaquintrinanes = {
-     email = "hi@joaquint.io";
-     github = "JoaquinTrinanes";
++
++  npmDepsHash = "sha256-vPts0GjwpDRiiWG7cP2N4Jlci3JGtaqpA8MYdrGCBkI=";
++
++  doCheck = true;
++
++  __structuredAttrs = true;
++
++  passthru.tests.version = testers.testVersion {
++    package = todoist-cli;
++  };
++
++  meta = {
++    description = "A command-line interface for Todoist";
++    homepage = "https://github.com/Doist/todoist-cli";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ joaosreis ];
++    mainProgram = "td";
++  };
++}
