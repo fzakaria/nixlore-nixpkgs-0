@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Philip Johansson" <philip@phlipphlop.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] calibre-web: fix build
-Date: Wed, 06 May 2026 21:47:30 +0000
-Message-ID: <517452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calibre-web: fix build
+Date: Wed, 06 May 2026 21:47:31 +0000
+Message-ID: <517452.patch.129b9a5e2d1f@nixpkgs.nixlore.dev>
+In-Reply-To: <517452@nixpkgs.nixlore.dev>
+References: <517452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517452/commits/129b9a5e2d1f27a4644f6746c840f4c5d88b8647
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #513464.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 13b28bc4ee2646a28b50abbd65c766448413dbf3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517452
-base-commit: 5c2ec119b680b1281d57a253bfa419cce1845782
+ pkgs/by-name/ca/calibre-web/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ca/calibre-web/package.nix b/pkgs/by-name/ca/calibre-web/package.nix
+index 6f4df045268d..4dfb23f303e6 100644
+--- a/pkgs/by-name/ca/calibre-web/package.nix
++++ b/pkgs/by-name/ca/calibre-web/package.nix
+@@ -132,6 +132,7 @@ python3Packages.buildPythonApplication rec {
+     "lxml"
+     "pypdf"
+     "regex"
++    "requests"
+     "tornado"
+     "unidecode"
+     "wand"
