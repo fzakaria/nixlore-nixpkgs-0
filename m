@@ -1,80 +1,52 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.torch-einops-utils: init at 0.0.29
-Date: Wed, 06 May 2026 06:19:18 +0000
-Message-ID: <517146.patch.738a4d4719a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.hyper-connections: 0.4.7 -> 0.4.9
+Date: Wed, 06 May 2026 06:19:19 +0000
+Message-ID: <517146.patch.deb7fe62be57@nixpkgs.nixlore.dev>
 In-Reply-To: <517146@nixpkgs.nixlore.dev>
 References: <517146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517146/commits/738a4d4719a382358367d4df8ffd11b0105c8385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517146/commits/deb7fe62be579553c66c75225ae62b2f36fb2865
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../torch-einops-utils/default.nix            | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/torch-einops-utils/default.nix
+ .../python-modules/hyper-connections/default.nix            | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch-einops-utils/default.nix b/pkgs/development/python-modules/torch-einops-utils/default.nix
-new file mode 100644
-index 000000000000..ffb0fd01cb34
---- /dev/null
-+++ b/pkgs/development/python-modules/torch-einops-utils/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  einops,
-+  fetchFromGitHub,
-+  hatchling,
-+  pytestCheckHook,
-+  torch,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "torch-einops-utils";
-+  version = "0.0.29";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "lucidrains";
-+    repo = "torch-einops-utils";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ja3HeBvAQRyGL2anqIQa2iiHhOZUhF73do7pvrTyRo0=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    einops
-+    torch
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "torch_einops_utils" ];
-+
-+  meta = {
-+    description = "Utility functions for torch and einops";
-+    homepage = "https://github.com/lucidrains/torch-einops-utils";
-+    changelog = "https://github.com/lucidrains/torch-einops-utils/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ miniharinn ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e8558e3a9521..3bcc3092e7dd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19598,6 +19598,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/hyper-connections/default.nix b/pkgs/development/python-modules/hyper-connections/default.nix
+index 2a10d0d38e9c..2a79418a5826 100644
+--- a/pkgs/development/python-modules/hyper-connections/default.nix
++++ b/pkgs/development/python-modules/hyper-connections/default.nix
+@@ -6,18 +6,19 @@
+   hatchling,
+   pytestCheckHook,
+   torch,
++  torch-einops-utils,
+ }:
  
-   torch-c-dlpack-ext = callPackage ../development/python-modules/torch-c-dlpack-ext { };
+ buildPythonPackage (finalAttrs: {
+   pname = "hyper-connections";
+-  version = "0.4.7";
++  version = "0.4.9";
+   pyproject = true;
  
-+  torch-einops-utils = callPackage ../development/python-modules/torch-einops-utils { };
-+
-   torch-geometric = callPackage ../development/python-modules/torch-geometric { };
+   src = fetchFromGitHub {
+     owner = "lucidrains";
+     repo = "hyper-connections";
+     tag = finalAttrs.version;
+-    hash = "sha256-x1Yx9Fnow9154kFGLmjeCBLYJsbv6oJiC6Rk1XudqJQ=";
++    hash = "sha256-RDwnRtHUWilyqsDmdiV+kRg7BqTS1yghiu9RAM+MNjE=";
+   };
  
-   # Required to test triton
+   build-system = [ hatchling ];
+@@ -25,6 +26,7 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     einops
+     torch
++    torch-einops-utils
+   ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
