@@ -1,17 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-runner: 12.9.0 -> 12.10.1
-Date: Wed, 06 May 2026 12:52:55 +0000
-Message-ID: <516167.r4236176725@nixpkgs.nixlore.dev>
-In-Reply-To: <516167@nixpkgs.nixlore.dev>
-References: <516167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: skip flaky test017-syncreplication-refresh
+Date: Wed, 06 May 2026 13:16:26 +0000
+Message-ID: <516445.c4388408908@nixpkgs.nixlore.dev>
+In-Reply-To: <516445@nixpkgs.nixlore.dev>
+References: <516445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516167#pullrequestreview-4236176725
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516445#issuecomment-4388408908
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+#515956 might be targeted enough but also wide enough…
