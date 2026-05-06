@@ -1,15 +1,27 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphia: drop
-Date: Wed, 06 May 2026 18:36:16 +0000
-Message-ID: <516816.merged.1778092576@nixpkgs.nixlore.dev>
-In-Reply-To: <516816@nixpkgs.nixlore.dev>
-References: <516816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xacro: init at 2.1.1, xacrodoc: init at 2.0.1
+Date: Wed, 06 May 2026 18:55:13 +0000
+Message-ID: <517018.rc3196754926@nixpkgs.nixlore.dev>
+In-Reply-To: <517018.rc3196396530@nixpkgs.nixlore.dev>
+References: <517018@nixpkgs.nixlore.dev> <517018.rc3196396530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516816
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517018#discussion_r3196754926
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e37b94439cb45e4acf4d8b7c0ad727b6c4b9f4b5.
+> diff --git a/pkgs/by-name/xa/xacrodoc/package.nix b/pkgs/by-name/xa/xacrodoc/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +      mujoco
+> +    ];
+> +  };
+> +
+> +  pythonImportsCheck = [
+> +    "xacrodoc"
+> +  ];
+> +
+
+yes, that is trivial, and it works. I'll push that soon
