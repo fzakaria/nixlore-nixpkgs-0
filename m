@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.mapbox-gl-qml: 3.0.0 -> 3.2.2
-Date: Wed, 06 May 2026 08:28:28 +0000
-Message-ID: <517224.patch.15ba2518a6d9@nixpkgs.nixlore.dev>
-In-Reply-To: <517224@nixpkgs.nixlore.dev>
-References: <517224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-wormhole: 0.23.0 -> 0.24.0 (fixes CVE-2026-42448)
+Date: Wed, 06 May 2026 08:31:08 +0000
+Message-ID: <517222.r4234478775@nixpkgs.nixlore.dev>
+In-Reply-To: <517222@nixpkgs.nixlore.dev>
+References: <517222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517224/commits/15ba2518a6d9ba05b62f8f90ab3d8fc8dfb83215
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517222#pullrequestreview-4234478775
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mapbox-gl-qml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/mapbox-gl-qml/default.nix b/pkgs/development/libraries/mapbox-gl-qml/default.nix
-index 142cbd8d2a34..00032a240c99 100644
---- a/pkgs/development/libraries/mapbox-gl-qml/default.nix
-+++ b/pkgs/development/libraries/mapbox-gl-qml/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mapbox-gl-qml";
--  version = "3.0.0";
-+  version = "3.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "rinigus";
-     repo = "mapbox-gl-qml";
-     tag = finalAttrs.version;
--    hash = "sha256-csk3Uo+AdP1R/T/9gWyWmYFIKuen2jy8wYN3GJznyRE=";
-+    hash = "sha256-HE36UJgdXZalPpEXShus+C3jSFQr/WmmKZdK65CH1zY=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
