@@ -1,46 +1,39 @@
 From: "reo101" <pavel.atanasov2001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] raylib: refactor
-Date: Wed, 06 May 2026 22:08:41 +0000
-Message-ID: <517458.patch.39c6385b1db7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] raylib-games: 2022-10-24 -> 2026-05-07
+Date: Wed, 06 May 2026 22:08:42 +0000
+Message-ID: <517458.patch.8267aca00f0b@nixpkgs.nixlore.dev>
 In-Reply-To: <517458@nixpkgs.nixlore.dev>
 References: <517458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517458/commits/39c6385b1db711ed9fc3a7cd5ca412235ec60dca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517458/commits/8267aca00f0b1597a024e6b239093a70ecd6b45a
 X-GitHub-Login: reo101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Make use of `lib.cmake{Bool,Feature}` for creating the CMake flags
 ---
- pkgs/by-name/ra/raylib/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ra/raylib-games/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ra/raylib/package.nix b/pkgs/by-name/ra/raylib/package.nix
-index 7bb97094f440..69de9e052379 100644
---- a/pkgs/by-name/ra/raylib/package.nix
-+++ b/pkgs/by-name/ra/raylib/package.nix
-@@ -63,17 +63,17 @@ lib.checkListOfEnum "raylib: platform"
+diff --git a/pkgs/by-name/ra/raylib-games/package.nix b/pkgs/by-name/ra/raylib-games/package.nix
+index 8f4c6a144360..ae24ae776976 100644
+--- a/pkgs/by-name/ra/raylib-games/package.nix
++++ b/pkgs/by-name/ra/raylib-games/package.nix
+@@ -7,13 +7,13 @@
  
-       # https://github.com/raysan5/raylib/wiki/CMake-Build-Options
-       cmakeFlags = [
--        "-DCUSTOMIZE_BUILD=ON"
-+        (lib.cmakeBool "CUSTOMIZE_BUILD" true)
-         # The above also enables `SUPPORT_CUSTOM_FRAME_CONTROL` (otherwise off)
-         # That skips `SwapScreenBuffer` and `PollInputEvents` from `EndDrawing`
-         # In turn, normal `raylib-games` demos start but never present a window
-         # Keep the default game loop behavior unless explicitly requested
-         (lib.cmakeBool "SUPPORT_CUSTOM_FRAME_CONTROL" customFrameControlSupport)
--        "-DPLATFORM=${platform}"
-+        (lib.cmakeFeature "PLATFORM" platform)
-       ]
--      ++ optional (platform == "Desktop") "-DUSE_EXTERNAL_GLFW=ON"
--      ++ optional includeEverything "-DINCLUDE_EVERYTHING=ON"
--      ++ optional sharedLib "-DBUILD_SHARED_LIBS=ON";
-+      ++ optional (platform == "Desktop") (lib.cmakeFeature "USE_EXTERNAL_GLFW" "ON")
-+      ++ optional includeEverything (lib.cmakeBool "INCLUDE_EVERYTHING" true)
-+      ++ optional sharedLib (lib.cmakeBool "BUILD_SHARED_LIBS" true);
+ stdenv.mkDerivation {
+   pname = "raylib-games";
+-  version = "2022-10-24";
++  version = "2026-05-07";
  
-       appendRunpaths = optional stdenv.hostPlatform.isLinux (
-         lib.makeLibraryPath (optional alsaSupport alsa-lib ++ optional pulseSupport libpulseaudio)
+   src = fetchFromGitHub {
+     owner = "raysan5";
+     repo = "raylib-games";
+-    rev = "e00d77cf96ba63472e8316ae95a23c624045dcbe";
+-    hash = "sha256-N9ip8yFUqXmNMKcvQuOyxDI4yF/w1YaoIh0prvS4Xr4=";
++    rev = "2175f1fe857aa91a749b66482359545f28cc596f";
++    hash = "sha256-gmCbBcS5tlq6jySvDPUqZz4ONyDkSeUdgAd20c5sUls=";
+   };
+ 
+   buildInputs = [ raylib ];
