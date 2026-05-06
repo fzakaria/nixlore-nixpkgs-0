@@ -1,42 +1,97 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/73] python3Packages.xknxproject: 3.8.2 -> 3.9.0
-Date: Wed, 06 May 2026 16:41:54 +0000
-Message-ID: <517365.patch.2d6a98bc65e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/73] python3Packages.wled: 0.21.0 -> 0.22.0
+Date: Wed, 06 May 2026 16:41:55 +0000
+Message-ID: <517365.patch.8f0bf4f72cbb@nixpkgs.nixlore.dev>
 In-Reply-To: <517365@nixpkgs.nixlore.dev>
 References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/2d6a98bc65e0d3a5d63618c211bc6842fd2e4186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/8f0bf4f72cbbab029e888c3e4e08552c991df023
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/XKNX/xknxproject/compare/3.8.2...3.9.0
-
-Changelog: https://github.com/XKNX/xknxproject/releases/tag/3.9.0
+https://github.com/frenck/python-wled/releases/tag/v0.22.0
 ---
- pkgs/development/python-modules/xknxproject/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/wled/default.nix           | 26 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xknxproject/default.nix b/pkgs/development/python-modules/xknxproject/default.nix
-index 2d193b72d4ff..b17d19664027 100644
---- a/pkgs/development/python-modules/xknxproject/default.nix
-+++ b/pkgs/development/python-modules/xknxproject/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/wled/default.nix b/pkgs/development/python-modules/wled/default.nix
+index fa438c2bc15a..8aa2d8395ae3 100644
+--- a/pkgs/development/python-modules/wled/default.nix
++++ b/pkgs/development/python-modules/wled/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   aiohttp,
+-  aresponses,
++  aioresponses,
+   awesomeversion,
+   backoff,
+   buildPythonPackage,
+@@ -14,27 +14,28 @@
+   pytest-cov-stub,
+   pytest-xdist,
+   pytestCheckHook,
++  syrupy,
+   typer,
+   yarl,
+   zeroconf,
+ }:
  
- buildPythonPackage rec {
-   pname = "xknxproject";
--  version = "3.8.2";
-+  version = "3.9.0";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "wled";
+-  version = "0.21.0";
++  version = "0.22.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "XKNX";
-     repo = "xknxproject";
-     tag = version;
--    hash = "sha256-EIonCsolfAAFQpHuSFUuYAAZozjtqSwJCpw86Cc2d4I=";
-+    hash = "sha256-IA6rEH7iv5IbmfAvNpuLXQQKdatTOzPXf+PwToBtlcg=";
+     owner = "frenck";
+     repo = "python-wled";
+-    tag = "v${version}";
+-    hash = "sha256-yJ7tiJWSOpkkLwKXo4lYlDrp1FEJ/cGoDaXJamY4ARg=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-CUTuIQf6gj9teLicIOtu1FUsYiYXtKeLNuDbNh/21sc=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
+     # Upstream doesn't set a version for the pyproject.toml
+     substituteInPlace pyproject.toml \
+-      --replace-fail "0.0.0" "${version}"
++      --replace-fail "0.0.0" "${finalAttrs.version}"
+   '';
+ 
+   build-system = [ poetry-core ];
+@@ -57,11 +58,18 @@ buildPythonPackage rec {
+   };
+ 
+   nativeCheckInputs = [
+-    aresponses
++    aioresponses
+     pytest-asyncio
+     pytest-cov-stub
+     pytest-xdist
+     pytestCheckHook
++    syrupy
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
++
++  disabledTests = [
++    # wled release table rendering is inconsistent
++    "test_releases_command"
+   ];
+ 
+   pythonImportsCheck = [ "wled" ];
+@@ -69,8 +77,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Asynchronous Python client for WLED";
+     homepage = "https://github.com/frenck/python-wled";
+-    changelog = "https://github.com/frenck/python-wled/releases/tag/v${version}";
++    changelog = "https://github.com/frenck/python-wled/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ hexa ];
+   };
+-}
++})
