@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim: deprecate and move os and cpu to stdenv.targetPlatform.nim
-Date: Wed, 06 May 2026 16:16:43 +0000
-Message-ID: <513302.merged.1778084203@nixpkgs.nixlore.dev>
-In-Reply-To: <513302@nixpkgs.nixlore.dev>
-References: <513302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap_ng: 0.9.2 -> 0.9.3
+Date: Wed, 06 May 2026 16:19:24 +0000
+Message-ID: <513416.r4237818550@nixpkgs.nixlore.dev>
+In-Reply-To: <513416@nixpkgs.nixlore.dev>
+References: <513416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513302
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513416#pullrequestreview-4237818550
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5974a555004c8e986ff0b4864d3c268e1fc7009.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
