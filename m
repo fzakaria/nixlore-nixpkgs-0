@@ -1,72 +1,51 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clash-rs: 0.10.0 -> 0.10.3
-Date: Wed, 06 May 2026 06:21:11 +0000
-Message-ID: <517147.patch.ce0b10707548@nixpkgs.nixlore.dev>
-In-Reply-To: <517147@nixpkgs.nixlore.dev>
-References: <517147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: remove unused models-dev dependency from nativeBuildInputs
+Date: Wed, 06 May 2026 06:22:32 +0000
+Message-ID: <517064.c4385603005@nixpkgs.nixlore.dev>
+In-Reply-To: <517064@nixpkgs.nixlore.dev>
+References: <517064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517147/commits/ce0b1070754854e46826b7819ae8c549e6e3154d
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517064#issuecomment-4385603005
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clash-rs/package.nix | 27 ++++++++++++++++++++++++---
- 1 file changed, 24 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
-index de5edae3fcab..1e0491497091 100644
---- a/pkgs/by-name/cl/clash-rs/package.nix
-+++ b/pkgs/by-name/cl/clash-rs/package.nix
-@@ -6,25 +6,46 @@
-   versionCheckHook,
-   cmake,
-   pkg-config,
-+  nodejs,
-+  fetchNpmDeps,
-+  npmHooks,
-   nix-update-script,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "clash-rs";
--  version = "0.10.0";
-+  version = "0.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "Watfaq";
-     repo = "clash-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-r+9tFw4B/7g/4EEYnX0Zcv4jPeGbcVgdtpAcSyk/cxA=";
-+    hash = "sha256-EMciVzqaqEFjUM6gjVialv0mxOiJMgGWLA0ruxPH3hg=";
-   };
- 
--  cargoHash = "sha256-D/TalJ0fBD4ZoHwU6uj5P0O6xFwinL9hE91bQhxC7s8=";
-+  cargoHash = "sha256-RNd96l4MS44E5gnRU5w0LRy/K08O7APfnBsJTWttg+w=";
-+
-+  npmDeps = fetchNpmDeps {
-+    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-+    inherit (finalAttrs) src;
-+    sourceRoot = "${finalAttrs.src.name}/clash-dashboard";
-+    hash = "sha256-x1VkR3Cs/cyHFXJyYmgXMvcMHn4shTMIOToqRgrgFnE=";
-+  };
-+
-+  npmRoot = "clash-dashboard";
-+
-+  makeCacheWritable = true;
-+
-+  preBuild = ''
-+    # clash-lib/build.rs hardcodes the npm cache as $TMPDIR/npm-cache
-+    ln -sf "$npm_config_cache" "$TMPDIR/npm-cache"
-+  '';
- 
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-     rustPlatform.bindgenHook
-+    nodejs
-+    npmHooks.npmConfigHook
-   ];
- 
-   nativeInstallCheckInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517064`
+Commit: [`c3acb6001f1c42c4386f622bcb7e85a661d61539`](https://github.com/NixOS/nixpkgs/commit/c3acb6001f1c42c4386f622bcb7e85a661d61539) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3acb6001f1c42c4386f622bcb7e85a661d61539..pull/517064/head))
+Merge: [`26edd88b75cd9f48725de5da96ff00bee7f40029`](https://github.com/NixOS/nixpkgs/commit/26edd88b75cd9f48725de5da96ff00bee7f40029)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/25419204221
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
