@@ -1,50 +1,43 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemdUkify: fix
-Date: Wed, 06 May 2026 12:27:37 +0000
-Message-ID: <517296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemdUkify: fix
+Date: Wed, 06 May 2026 12:27:38 +0000
+Message-ID: <517296.patch.74ebb9c0696c@nixpkgs.nixlore.dev>
+In-Reply-To: <517296@nixpkgs.nixlore.dev>
+References: <517296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517296/commits/74ebb9c0696ce4ada663615ad2ebf87967d4be65
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fix was necessary because systemd now requires the pefile module to be present in the buildtime python installation.
+This fix was necessary because systemd now requires the pefile module to
+be present in the buildtime python installation.
 
-However, this python is never used in the runtime of ukify. Thus this change is only necessary to trick systemd's meson to do the right thing.
+However, this python is never used in the runtime of ukify. Thus this
+change is only necessary to trick systemd's meson to do the right thing.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+It doesn't seem like there is a right thing to do in meson for this so
+it is unlikely that systemd would accept a patch for this.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517296
-base-commit: f0f6ab73166e5857db9b99011e40c24c08df3c04
+ pkgs/os-specific/linux/systemd/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index fb6d62843ea7..830d89de731a 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -316,7 +316,11 @@ stdenv.mkDerivation (finalAttrs: {
+         jinja2
+       ]
+       ++ lib.optional withEfi ps.pyelftools
+-      ++ lib.optional (withUkify && finalAttrs.finalPackage.doCheck) ps.pefile
++      # pefile is only required to trigger a check in meson to actually build
++      # ukify. This module should never appear in the runtime closure of ukify.
++      # Instead the pefile from buildInputs should be used.
++      # Remove this when it's fixed upstream: https://github.com/systemd/systemd/pull/41959
++      ++ lib.optional withUkify ps.pefile
+     ))
+   ]
+   ++ lib.optionals withLibBPF [
