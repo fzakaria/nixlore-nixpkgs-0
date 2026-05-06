@@ -1,12 +1,12 @@
 From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Wed, 06 May 2026 20:26:54 +0000
-Message-ID: <514876.rc3197280055@nixpkgs.nixlore.dev>
+Date: Wed, 06 May 2026 20:27:21 +0000
+Message-ID: <514876.rc3197282723@nixpkgs.nixlore.dev>
 In-Reply-To: <514876.patch.aa65d6f3cb27@nixpkgs.nixlore.dev>
 References: <514876@nixpkgs.nixlore.dev> <514876.patch.aa65d6f3cb27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3197280055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3197282723
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/to/topcom/package.nix b/pkgs/by-name/to/topcom/package.nix
 > @@ -0,0 +1,74 @@
 > [...]
-> +    cddlib
-> +    gmpxx
-> +  ];
 > +
-> +  nativeBuildInputs = [
-> +    autoconf
-> +    automake116x
-> +    libtool
+> +  postPatch = ''
+> +    substituteInPlace lib-src/Makefile.am lib-src-reg/Makefile.am src/Makefile.am src-reg/Makefile.am \
+> +      --replace-warn '$(includedir)/cddlib' '${cddlib}/include/cddlib'
+> +  '';
+> +
+> +  preConfigure = "autoconf";
+> +
 
 ```suggestion
-    autoreconfHook
 ```
