@@ -1,15 +1,18 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ariadne: 1.0.1 -> 1.1.0.dev1
-Date: Wed, 06 May 2026 15:30:32 +0000
-Message-ID: <516935.closed.1778081432@nixpkgs.nixlore.dev>
-In-Reply-To: <516935@nixpkgs.nixlore.dev>
-References: <516935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: fix to allow overlay changes to affect queries packages
+Date: Wed, 06 May 2026 15:37:06 +0000
+Message-ID: <516929.rc3196459965@nixpkgs.nixlore.dev>
+In-Reply-To: <516929.rc3194412253@nixpkgs.nixlore.dev>
+References: <516929@nixpkgs.nixlore.dev> <516929.rc3194412253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516935
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516929#discussion_r3196459965
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+
+Can this use case be solved by overriding the individual query derivations instead of nvim-treesitter?
+The [example in the blog post](https://sitr.us/2026/05/03/embedded-sql-highlighting-in-neovim/#finally-applying-the-nvim-treesitter-patch) (`# from <URL>` in code snippet) applies the patch to `nvim-treesitter.src` (maybe it has been updated?).
