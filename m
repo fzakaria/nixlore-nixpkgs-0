@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stremio-linux-shell: update `meta`, enable `strictDeps` and `__structuredAttrs`
-Date: Wed, 06 May 2026 22:56:03 +0000
-Message-ID: <510722.merged.1778108163@nixpkgs.nixlore.dev>
-In-Reply-To: <510722@nixpkgs.nixlore.dev>
-References: <510722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] inventree-part-import: init at 1.9.1
+Date: Wed, 06 May 2026 23:18:08 +0000
+Message-ID: <510770.rc3198080582@nixpkgs.nixlore.dev>
+In-Reply-To: <510770.patch.2cc9e0965222@nixpkgs.nixlore.dev>
+References: <510770@nixpkgs.nixlore.dev> <510770.patch.2cc9e0965222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510770#discussion_r3198080582
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf40461d31495a5c97443ef20b74f65d3cead824.
+> diff --git a/pkgs/development/python-modules/mouser/default.nix b/pkgs/development/python-modules/mouser/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    click
+> +    requests
+> +  ];
+> +
+> +  meta = {
+> +    changelog = "https://github.com/sparkmicro/mouser-api/releases/tag/${finalAttrs.version}";
+> +    description = "Python API for mouser.com";
+> +    homepage = "https://githib.com/sparkmicro/mouser-api/";
+
+```suggestion
+    homepage = "https://github.com/sparkmicro/mouser-api/";
+```
