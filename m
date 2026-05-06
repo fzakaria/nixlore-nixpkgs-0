@@ -1,31 +1,17 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "kero0" <kero0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meteo-qt: fix build with qt-6.11
-Date: Wed, 06 May 2026 00:29:23 +0000
-Message-ID: <517073.patch.0c02be65242d@nixpkgs.nixlore.dev>
-In-Reply-To: <517073@nixpkgs.nixlore.dev>
-References: <517073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klogg: init at 24.11.0
+Date: Wed, 06 May 2026 00:29:38 +0000
+Message-ID: <517072.c4384226919@nixpkgs.nixlore.dev>
+In-Reply-To: <517072@nixpkgs.nixlore.dev>
+References: <517072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517073/commits/0c02be65242d3fa51350dacb08151a60f19c9f34
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517072#issuecomment-4384226919
+X-GitHub-Login: kero0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/meteo-qt/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I'm packaging this as a tool that I use pretty often and I saw a package request here that was closed so I figured I'd give it a shot.
 
-diff --git a/pkgs/by-name/me/meteo-qt/package.nix b/pkgs/by-name/me/meteo-qt/package.nix
-index 662aac97990f..ceb2d3254eea 100644
---- a/pkgs/by-name/me/meteo-qt/package.nix
-+++ b/pkgs/by-name/me/meteo-qt/package.nix
-@@ -19,7 +19,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace-fail "lrelease-pro-qt6" "${qt6.qttools}/libexec/lrelease-pro"
-+      --replace-fail "lrelease-pro-qt6" "${qt6.qttools}/bin/lrelease-pro"
-   '';
- 
-   nativeBuildInputs = [
+I'm not sure if this is the right way to handle CPM packages. I did try building all dependencies separately and patching to use `find_package()` instead, but that caused a lot of headaches and this ended up just being easier.
