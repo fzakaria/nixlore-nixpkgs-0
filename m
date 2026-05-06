@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiorussound: 4.9.1 -> 5.0.0
-Date: Wed, 06 May 2026 16:13:41 +0000
-Message-ID: <507288.closed.1778084021@nixpkgs.nixlore.dev>
-In-Reply-To: <507288@nixpkgs.nixlore.dev>
-References: <507288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kloak: init at 0.7.8-1
+Date: Wed, 06 May 2026 16:48:02 +0000
+Message-ID: <507060.c4390204946@nixpkgs.nixlore.dev>
+In-Reply-To: <507060@nixpkgs.nixlore.dev>
+References: <507060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507288
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507060#issuecomment-4390204946
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3001
