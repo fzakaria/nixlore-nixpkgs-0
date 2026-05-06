@@ -1,48 +1,29 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osmscout-server: fix build
-Date: Wed, 06 May 2026 07:50:48 +0000
-Message-ID: <517199.patch.1d0c3bde21b9@nixpkgs.nixlore.dev>
-In-Reply-To: <517199@nixpkgs.nixlore.dev>
-References: <517199@nixpkgs.nixlore.dev>
+Subject: n8n: SQL Injection in Oracle Database Node via Limit Field
+Date: Wed, 06 May 2026 07:50:56 +0000
+Message-ID: <517200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517199/commits/1d0c3bde21b9e829cd1200c2935c2450a6abf725
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517200
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osmscout-server/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+- [CVE-2026-42233](https://nvd.nist.gov/vuln/detail/CVE-2026-42233)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1410)
+- affected package maintainers: cc @wrbbz, @sweenu, @AdrienLemaire, @gepbird
 
-diff --git a/pkgs/by-name/os/osmscout-server/package.nix b/pkgs/by-name/os/osmscout-server/package.nix
-index abef0c0d53df..c35fde3b12b1 100644
---- a/pkgs/by-name/os/osmscout-server/package.nix
-+++ b/pkgs/by-name/os/osmscout-server/package.nix
-@@ -9,6 +9,7 @@
-   libmicrohttpd,
-   libosmscout,
-   libpostal,
-+  libtiff,
-   marisa,
-   osrm-backend,
-   protobuf_21,
-@@ -58,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-     osrm-backend
-     libmicrohttpd
-     libpostal
-+    libtiff
-     sqlite
-     marisa
-     kyotocabinet
-@@ -71,6 +73,9 @@ stdenv.mkDerivation (finalAttrs: {
-     "CONFIG+=disable_mapnik" # Disable the optional mapnik backend
-   ];
- 
-+  # valhalla 3.6 headers use std::ranges/std::views (C++20).
-+  env.NIX_CFLAGS_COMPILE = "-std=c++20";
-+
-   meta = {
-     description = "Maps server providing tiles, geocoder, and router";
-     homepage = "https://github.com/rinigus/osmscout-server";
+## Description
+
+n8n is an open source workflow automation platform. Prior to versions 1.123.32, 2.17.4, and 2.18.1, a flaw in the Oracle Database node's select operation allowed user-controlled input passed into the Limit field via expressions to be interpolated directly into the SQL query without sanitization or parameterization. In workflows where external input is passed into the Limit field (e.g., from a webhook), an attacker could inject arbitrary SQL and exfiltrate data from the connected Oracle database. This issue has been patched in versions 1.123.32, 2.17.4, and 2.18.1.
+
+## References
+
+- [https://github.com/n8n-io/n8n/security/advisories/GHSA-r6jc-mpqw-m755](https://github.com/n8n-io/n8n/security/advisories/GHSA-r6jc-mpqw-m755) (`x_refsource_CONFIRM`)
+
+Affected packages
+- `n8n` (1.123.27@nixos-25.11, 2.15.0@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/517200
