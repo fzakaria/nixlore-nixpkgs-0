@@ -1,70 +1,31 @@
-From: "gaving" <gaving@users.noreply.github.com>
+From: "ak2k" <ak2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [25.11] direnv: build failure on darwin due to test-fish failure
-Date: Wed, 06 May 2026 19:48:36 +0000
-Message-ID: <507531.c4391486390@nixpkgs.nixlore.dev>
+Date: Wed, 06 May 2026 21:03:36 +0000
+Message-ID: <507531.c4392137594@nixpkgs.nixlore.dev>
 In-Reply-To: <507531@nixpkgs.nixlore.dev>
 References: <507531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507531#issuecomment-4391486390
-X-GitHub-Login: gaving
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507531#issuecomment-4392137594
+X-GitHub-Login: ak2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Yanislavcore From my (now reverted) commit:-
+Two staging-next merges bound the bug. @puppe's bisect identified the first-bad commit; the channel pointer eventually advanced past the broken window.
 
-So `9b8e6819224551756919099c1fce6e347f5a3803`.
+| Channel rev | Date (UTC) | aarch64 `fish` outpath | bytes |
+|---|---|---|---|
+| `9b8e6819…` (last good per @puppe) | 2026-04-04 07:14 | `ch9xw4bf6…-fish-4.2.1` | clean |
+| `8b0b82d9…` (first bad: staging-next-25.11 iter 5, #502472) | 2026-04-04 11:22 | `gngn7y9mn510m…-fish-4.2.1` | poisoned |
+| `2da1cd39…` (channel stuck ~7 days) | 2026-04-28 → 2026-05-05 | `gngn7y9mn510m…-fish-4.2.1` | poisoned |
+| `0c88e1f2…` (staging-next-25.11 iter 6, #513189) | 2026-05-05 17:43 | `s87z9chym2j5…-fish-4.2.1` | clean |
+| `e3f3598f…` (current channel pointer) | 2026-05-06 01:25 | `s87z9chym2j5…-fish-4.2.1` | clean |
 
-```diff
-diff --git i/flake.nix w/flake.nix
-index 568ed9b..03624c8 100644
---- i/flake.nix
-+++ w/flake.nix
-@@ -8,6 +8,7 @@
-     impermanence.url = "github:nix-community/impermanence";
-     nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
-     nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-25.11";
-+    nixpkgs-darwin-fish.url = "github:NixOS/nixpkgs/9b8e6819224551756919099c1fce6e347f5a3803";
-     nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
-     nixos-wsl.url = "github:nix-community/NixOS-WSL";
-     nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-25.11-darwin";
-@@ -72,7 +73,6 @@
-       ];
-     in {
-       shade = nix-darwin.lib.darwinSystem {
--        pkgs = nixpkgs.legacyPackages.aarch64-darwin;
-         specialArgs = {inherit inputs outputs;};
-         modules =
-           [
-diff --git i/hosts/shade/default.nix w/hosts/shade/default.nix
-index 90f673b..2380bba 100644
---- i/hosts/shade/default.nix
-+++ w/hosts/shade/default.nix
-@@ -24,9 +24,11 @@
-   nixpkgs = {
-+    hostPlatform = "aarch64-darwin";
-     overlays = [
-       outputs.overlays.additions
-       outputs.overlays.modifications
-+      outputs.overlays.pinned-fish
-       outputs.overlays.unstable-packages
-     ];
-     config = {
-diff --git i/overlays/default.nix w/overlays/default.nix
-index a449920..811e5d0 100644
---- i/overlays/default.nix
-+++ w/overlays/default.nix
-@@ -20,4 +20,11 @@
-       config.allowUnfree = true;
-     };
-   };
-+
-+  pinned-fish = final: prev:
-+    if prev.stdenv.hostPlatform.isDarwin
-+    then {
-+      fish = inputs.nixpkgs-darwin-fish.legacyPackages.${prev.stdenv.hostPlatform.system}.fish;
-+    }
-+    else {};
- }
-```
+Each staging-next merge changes enough transitive stdenv inputs to flip `aarch64-darwin.fish.drvPath`. Hydra rebuilds fish at the new drv on whichever builder picks up the job. iter 5's rebuild hit the `RewritingSink` trigger: the sibling `fish.doc` output was in the worker's store at build start, `scratchPath != finalPath` for the `out` output, and `RewritingSink` in `registerOutputs` rewrote the literal `$doc` store-path references in `bin/fish`'s `__TEXT` segment — invalidating page hashes in `LC_CODE_SIGNATURE.CodeDirectory`. iter 6's rebuild didn't hit that condition; the resulting `bin/fish` is bit-clean. Both NARs now sit in `cache.nixos.org` permanently: poisoned `gngn7y9mn510m…` and clean `s87z9chym2j5…`, same source, opposite outcomes, determined by the building worker's store state at the moment of build.
+
+@Yanislavcore — a flake whose `nixpkgs` (or `nixpkgs-darwin`) input resolves to `e3f3598f6dcc` (or any commit ≥ `0c88e1f2bdb9`) substitutes the clean `s87z9chym2j5…` from cache.nixos.org, no rebuild. If a build is still failing there, the lock probably hasn't actually advanced. `nh darwin switch -u` advances it; without `-u` the lock sits put. `nix flake metadata` shows what's locked. And drop any `direnv` overlay or fish-rev pin still in the flake — those force a different drv hash that resolves back to the poisoned bytes.
+
+The structural fix is NixOS/nix#15638. iter 6 didn't fix anything; that rebuild simply didn't trip the trigger. The next staging-next merge that re-flips `fish.drvPath` will rebuild fish on a fresh worker, and the outcome there depends on the same `scratchPath != finalPath` condition that differed between iter 5 and iter 6.
+
+Tracked daily across three lanes at https://github.com/ak2k/nix-507531-scope (`nixpkgs-25.11-darwin` channel, synthesized `release-25.11` lane, `nixpkgs-unstable`).
