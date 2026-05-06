@@ -1,32 +1,48 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rustus: skip flaky file_notifier success test
-Date: Wed, 06 May 2026 11:18:55 +0000
-Message-ID: <517280.patch.d5dc94b64bef@nixpkgs.nixlore.dev>
-In-Reply-To: <517280@nixpkgs.nixlore.dev>
-References: <517280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] devpod-desktop: 0.6.15 -> 0.22.1
+Date: Wed, 06 May 2026 11:20:59 +0000
+Message-ID: <517281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517280/commits/d5dc94b64befa018cbdd5b962de64e29a758e1e0
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517281
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustus/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+closes: #506253
 
-diff --git a/pkgs/by-name/ru/rustus/package.nix b/pkgs/by-name/ru/rustus/package.nix
-index f4ddccd8f64e..a00c5632cec4 100644
---- a/pkgs/by-name/ru/rustus/package.nix
-+++ b/pkgs/by-name/ru/rustus/package.nix
-@@ -58,6 +58,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=notifiers::impls::http_notifier::tests::unknown_url"
-     "--skip=notifiers::impls::kafka_notifier::test::simple_success_on_prefix"
-     "--skip=notifiers::impls::kafka_notifier::test::simple_success_on_topic"
-+
-+    # flaky: ETXTBSY race on parallel fork/exec
-+    "--skip=notifiers::impls::file_notifier::tests::success"
-   ];
- 
-   meta = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517281
+base-commit: 5fea0565248cdfacde1e9a23c96b60be3ee9559f
