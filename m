@@ -1,86 +1,63 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "Christoph Honal" <christoph.honal@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/signond: init
-Date: Wed, 06 May 2026 15:50:21 +0000
-Message-ID: <517355.patch.c441abb58211@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] kdePackages.kaccounts-providers: make google client id and scopes configurable
+Date: Wed, 06 May 2026 15:50:22 +0000
+Message-ID: <517355.patch.d51e49725392@nixpkgs.nixlore.dev>
 In-Reply-To: <517355@nixpkgs.nixlore.dev>
 References: <517355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517355/commits/c441abb58211bb88986199fcb57a32250ef750cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517355/commits/d51e49725392f52f0d2c940b21678bb00f0f4542
 X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Christoph Honal <christoph.honal@web.de>
 ---
- nixos/modules/module-list.nix               |  1 +
- nixos/modules/services/desktops/signond.nix | 47 +++++++++++++++++++++
- 2 files changed, 48 insertions(+)
- create mode 100644 nixos/modules/services/desktops/signond.nix
+ pkgs/kde/gear/kaccounts-providers/default.nix | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 082c26f90560..4e381b26d144 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -595,6 +595,7 @@
-   ./services/desktops/playerctld.nix
-   ./services/desktops/profile-sync-daemon.nix
-   ./services/desktops/seatd.nix
-+  ./services/desktops/signond.nix
-   ./services/desktops/system76-scheduler.nix
-   ./services/desktops/system-config-printer.nix
-   ./services/desktops/telepathy.nix
-diff --git a/nixos/modules/services/desktops/signond.nix b/nixos/modules/services/desktops/signond.nix
-new file mode 100644
-index 000000000000..7663c02441b4
---- /dev/null
-+++ b/nixos/modules/services/desktops/signond.nix
-@@ -0,0 +1,47 @@
-+{
-+  config,
+diff --git a/pkgs/kde/gear/kaccounts-providers/default.nix b/pkgs/kde/gear/kaccounts-providers/default.nix
+index bf0ecf678302..5a6f7e663721 100644
+--- a/pkgs/kde/gear/kaccounts-providers/default.nix
++++ b/pkgs/kde/gear/kaccounts-providers/default.nix
+@@ -1,9 +1,20 @@
+ {
 +  lib,
-+  pkgs,
-+  ...
-+}:
+   mkKdeDerivation,
+   intltool,
+   qtdeclarative,
+   qtwebengine,
++  googleClientId ? null,
++  googleClientSecret ? null,
++  withGoogleDriveScope ? false,
++  withYoutubeScope ? true,
+ }:
 +let
-+  package = config.services.signond.package.override { plugins = config.services.signond.plugins; };
++  scopes =
++    lib.optional withYoutubeScope "'https://www.googleapis.com/auth/youtube.upload'"
++    ++ lib.optional withGoogleDriveScope "'https://www.googleapis.com/auth/drive'";
++  scopeLine = lib.concatStringsSep ",\n              " scopes;
 +in
-+{
-+  options = {
-+    services.signond = {
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = ''
-+          Whether to enable signond, a DBus service
-+          which performs user authentication on behalf of its clients.
-+        '';
-+      };
+ mkKdeDerivation {
+   pname = "kaccounts-providers";
+ 
+@@ -12,4 +23,19 @@ mkKdeDerivation {
+     qtdeclarative
+     qtwebengine
+   ];
 +
-+      package = lib.mkPackageOption pkgs.kdePackages "signond" { };
-+
-+      plugins = lib.mkOption {
-+        type = lib.types.listOf lib.types.package;
-+        default = with pkgs.kdePackages; [
-+          signon-plugin-oauth2
-+          signon-kwallet-extension
-+        ];
-+        defaultText = lib.literalExpression ''
-+          with pkgs.kdePackages; [ signon-plugin-oauth2 signon-kwallet-extension ]
-+        '';
-+        description = ''
-+          What plugins to use with the signon daemon.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf config.services.signond.enable {
-+    services.dbus.packages = [ package ];
-+    environment.systemPackages = [
-+      (lib.hiPrio package)
-+      pkgs.kdePackages.signon-ui
-+    ];
-+  };
-+}
++  postPatch =
++    lib.optionalString (googleClientId != null) ''
++      sed -i 's|<setting name="ClientId">[^<]*</setting>|<setting name="ClientId">${googleClientId}</setting>|' \
++        providers/google.provider.in
++    ''
++    + lib.optionalString (googleClientSecret != null) ''
++      sed -i 's|<setting name="ClientSecret">[^<]*</setting>|<setting name="ClientSecret">${googleClientSecret}</setting>|' \
++        providers/google.provider.in
++    ''
++    + ''
++      substituteInPlace providers/google.provider.in \
++        --replace-fail "'https://www.googleapis.com/auth/youtube.upload'" \
++                       ${lib.escapeShellArg scopeLine}
++    '';
+ }
