@@ -1,17 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ci/eval/compare: mass rebuids will ping non-relevant maintainers
-Date: Wed, 06 May 2026 12:21:53 +0000
-Message-ID: <516896.c4387870085@nixpkgs.nixlore.dev>
-In-Reply-To: <516896@nixpkgs.nixlore.dev>
-References: <516896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] passless: init at 0.11.2
+Date: Wed, 06 May 2026 12:32:25 +0000
+Message-ID: <516879.rc3195414552@nixpkgs.nixlore.dev>
+In-Reply-To: <516879.rc3189913555@nixpkgs.nixlore.dev>
+References: <516879@nixpkgs.nixlore.dev> <516879.rc3189913555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516896#issuecomment-4387870085
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516879#discussion_r3195414552
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-ci would be relevant to ping here.
+> diff --git a/nixos/modules/programs/passless.nix b/nixos/modules/programs/passless.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        ExecStart = "${lib.getExe pkgs.passless} --config-path ${settingsFile}";
+> +        Restart = "on-failure";
+> +        RestartSec = "5s";
+> +        # Security hardening
+> +        # The application already handles its own memory locking and core dump prevention
+> +        # but we can add additional systemd protections
 
-https://github.com/NixOS/rfcs/pull/197 is possibly relevant if we find a way to generalise CI as per point 3
+I added some settings that were suggested by shh.
