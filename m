@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 29.4.1 -> 29.4.2
-Date: Wed, 06 May 2026 09:12:30 +0000
-Message-ID: <516104.c4386607025@nixpkgs.nixlore.dev>
-In-Reply-To: <516104@nixpkgs.nixlore.dev>
-References: <516104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sensu-go-backend: 6.14.0 -> 6.14.1
+Date: Wed, 06 May 2026 09:12:41 +0000
+Message-ID: <516427.merged.1778058761@nixpkgs.nixlore.dev>
+In-Reply-To: <516427@nixpkgs.nixlore.dev>
+References: <516427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516104#issuecomment-4386607025
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516427
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #517234
+Merged into master as c56147f8ad3ce2e38e996c4d9f743b1750ad59da.
