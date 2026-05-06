@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcap_ng: 0.9.2 -> 0.9.3
-Date: Wed, 06 May 2026 16:25:47 +0000
-Message-ID: <513416.merged.1778084747@nixpkgs.nixlore.dev>
-In-Reply-To: <513416@nixpkgs.nixlore.dev>
-References: <513416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: fix a lot of failures with Darwin sandbox
+Date: Wed, 06 May 2026 18:13:15 +0000
+Message-ID: <513476.c4390754234@nixpkgs.nixlore.dev>
+In-Reply-To: <513476@nixpkgs.nixlore.dev>
+References: <513476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513416
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513476#issuecomment-4390754234
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 22f60094e2aecf3532ce284009df3ddabecc1b53.
+According to the error `nixpkgs-review` gave me, "Sandbox mode is only available on Linux platforms" but I still wanted to post the results of the `nixpkgs-review` as a form of regression check against this PR.
