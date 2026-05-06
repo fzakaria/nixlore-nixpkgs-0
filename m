@@ -1,33 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomacs: 3.22.0 -> 3.22.1
-Date: Wed, 06 May 2026 04:10:26 +0000
-Message-ID: <517129.patch.9c76a481015c@nixpkgs.nixlore.dev>
-In-Reply-To: <517129@nixpkgs.nixlore.dev>
-References: <517129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meteo-qt: fix build with qt-6.11
+Date: Wed, 06 May 2026 04:24:36 +0000
+Message-ID: <517073.c4385072655@nixpkgs.nixlore.dev>
+In-Reply-To: <517073@nixpkgs.nixlore.dev>
+References: <517073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517129/commits/9c76a481015c1f0fba8455f5f2544ead4e9269f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517073#issuecomment-4385072655
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nomacs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/no/nomacs/package.nix b/pkgs/by-name/no/nomacs/package.nix
-index 8f662b138d75..143522dcb93b 100644
---- a/pkgs/by-name/no/nomacs/package.nix
-+++ b/pkgs/by-name/no/nomacs/package.nix
-@@ -13,8 +13,8 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nomacs";
--  version = "3.22.0";
--  hash = "sha256-yheDM92AtojGXCx0UrK5gBvQgyGSxcsKPzl93HpHRt8=";
-+  version = "3.22.1";
-+  hash = "sha256-20ieFrIkoz4/T4QLK2PNdGPhw9Aj1+a9PimDvTKLqpg=";
- 
-   src = fetchFromGitHub {
-     owner = "nomacs";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517073`
+Commit: [`0c02be65242d3fa51350dacb08151a60f19c9f34`](https://github.com/NixOS/nixpkgs/commit/0c02be65242d3fa51350dacb08151a60f19c9f34) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c02be65242d3fa51350dacb08151a60f19c9f34..pull/517073/head))
+Merge: [`000b176e666aabecd65074908cb322eefa2c3fe6`](https://github.com/NixOS/nixpkgs/commit/000b176e666aabecd65074908cb322eefa2c3fe6)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25409897950
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- meteo-qt
+- meteo-qt.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- meteo-qt
+- meteo-qt.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
