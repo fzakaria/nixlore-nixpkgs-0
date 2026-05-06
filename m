@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] onedrivegui: 1.3.0 -> 1.3.1
-Date: Wed, 06 May 2026 18:19:59 +0000
-Message-ID: <517397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onedrivegui: 1.3.0 -> 1.3.1
+Date: Wed, 06 May 2026 18:20:00 +0000
+Message-ID: <517397.patch.c470c599b448@nixpkgs.nixlore.dev>
+In-Reply-To: <517397@nixpkgs.nixlore.dev>
+References: <517397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517397/commits/c470c599b448316c9d44675228219fb0a869c58f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #517034.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6b452fca1de6e4c6e81f9fb77a444fe49060c82e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517397
-base-commit: 9626cf4aab42d426716faeacbb8734630da28c06
+ pkgs/by-name/on/onedrivegui/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/on/onedrivegui/package.nix b/pkgs/by-name/on/onedrivegui/package.nix
+index 5fb289db7f84..38de95965ed4 100644
+--- a/pkgs/by-name/on/onedrivegui/package.nix
++++ b/pkgs/by-name/on/onedrivegui/package.nix
+@@ -13,7 +13,7 @@
+ }:
+ 
+ let
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   setupPy = writeText "setup.py" ''
+     from setuptools import setup
+@@ -36,7 +36,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "bpozdena";
+     repo = "OneDriveGUI";
+     tag = "v${version}";
+-    hash = "sha256-Y2+5f8/v4SPO6uUnjVTaHrHcGGPEhzm2WExJvmF9M1A=";
++    hash = "sha256-hqo3e9YjfPpR4hLRfqozxEFN0LnEcgigleROOZqY6WY=";
+   };
+ 
+   build-system = with python3Packages; [
