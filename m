@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valkey: 9.0.3 -> 9.0.4
-Date: Wed, 06 May 2026 18:19:49 +0000
-Message-ID: <517239.merged.1778091589@nixpkgs.nixlore.dev>
-In-Reply-To: <517239@nixpkgs.nixlore.dev>
-References: <517239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] onedrivegui: 1.3.0 -> 1.3.1
+Date: Wed, 06 May 2026 18:19:59 +0000
+Message-ID: <517397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517397
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8e9ea246415c53f2af2e1cb6a6a8703724c192df.
+Bot-based backport to `release-25.11`, triggered by a label in #517034.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517397
+base-commit: 9626cf4aab42d426716faeacbb8734630da28c06
