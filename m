@@ -1,37 +1,29 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] karabiner-{dk,elements}: update both
-Date: Wed, 06 May 2026 02:51:19 +0000
-Message-ID: <517113.r4232842620@nixpkgs.nixlore.dev>
-In-Reply-To: <517113@nixpkgs.nixlore.dev>
-References: <517113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lfk: 0.9.36 -> 0.10.2
+Date: Wed, 06 May 2026 02:58:03 +0000
+Message-ID: <517101.c4384741489@nixpkgs.nixlore.dev>
+In-Reply-To: <517101@nixpkgs.nixlore.dev>
+References: <517101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517113#pullrequestreview-4232842620
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517101#issuecomment-4384741489
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+@gwg313 wants to merge this PR.
 
-> [!NOTE]
-> Copilot was unable to run its full agentic suite in this review.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: gwg313 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: gwg313 is a maintainer of all touched packages on the master branch.
 
-Updates the `karabiner-elements` and `karabiner-dk` package definitions to newer upstream releases, keeping the two related macOS input packages in sync.
-
-**Changes:**
-- Bump `karabiner-elements` from `15.7.0` to `16.0.0` and refresh its source hash.
-- Bump `karabiner-dk` from `6.6.0` to `6.14.0` and refresh its source hash.
-
-### Reviewed changes
-
-Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
-
-| File | Description |
-| ---- | ----------- |
-| `pkgs/by-name/ka/karabiner-elements/package.nix` | Updates the packaged Karabiner-Elements release and corresponding fetch hash. |
-| `pkgs/by-name/ka/karabiner-dk/package.nix` | Updates the DriverKit companion package release and corresponding fetch hash. |
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
