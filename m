@@ -1,46 +1,45 @@
-From: "jbiel" <jbiel@users.noreply.github.com>
+From: "Jared Biel" <jbiel@bushelpowered.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] datadog_trace: 1.16.0 -> 1.19.1
-Date: Wed, 06 May 2026 21:43:36 +0000
-Message-ID: <517449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] datadog_trace: 1.16.0 -> 1.19.1
+Date: Wed, 06 May 2026 21:43:37 +0000
+Message-ID: <517449.patch.6abb3f4acd9c@nixpkgs.nixlore.dev>
+In-Reply-To: <517449@nixpkgs.nixlore.dev>
+References: <517449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517449/commits/6abb3f4acd9cdf52a8e38aeceb060d28eb70ffb0
 X-GitHub-Login: jbiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517449
-base-commit: bc3a5e651c07d3438e69057a4b5257ef6e36c7f5
+ pkgs/development/php-packages/datadog_trace/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/php-packages/datadog_trace/default.nix b/pkgs/development/php-packages/datadog_trace/default.nix
+index 72cff19d2bec..ef3f08d604d4 100644
+--- a/pkgs/development/php-packages/datadog_trace/default.nix
++++ b/pkgs/development/php-packages/datadog_trace/default.nix
+@@ -13,19 +13,19 @@
+ 
+ buildPecl rec {
+   pname = "ddtrace";
+-  version = "1.16.0";
++  version = "1.19.1";
+ 
+   src = fetchFromGitHub {
+     owner = "DataDog";
+     repo = "dd-trace-php";
+     rev = version;
+     fetchSubmodules = true;
+-    hash = "sha256-o9g0PT/EbBlB9h2FGyYJsKoNUcJIhGR0hv3owztcvcw=";
++    hash = "sha256-eI7ZKZzCzV+YPIwiQ95QM1VSeIhZwFFqrpcT1FOF/Vk=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+-    hash = "sha256-vcM+iLpJiIxMqw/Xgq4E3hbY77+H1T1UkdJpUOO6dmo=";
++    hash = "sha256-vnfarWt6xdSPg9T4vHuvk92VX4W45i3vxjko8L2ek7U=";
+   };
+ 
+   env.NIX_CFLAGS_COMPILE = "-O2";
