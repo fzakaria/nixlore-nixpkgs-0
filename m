@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiovodafone: 3.1.3 -> 3.2.0
-Date: Wed, 06 May 2026 19:32:09 +0000
-Message-ID: <517260.merged.1778095929@nixpkgs.nixlore.dev>
-In-Reply-To: <517260@nixpkgs.nixlore.dev>
-References: <517260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] curlMinimal: 8.19.0 -> 8.20.0
+Date: Wed, 06 May 2026 19:32:49 +0000
+Message-ID: <517417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517260
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517417
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbcd1f4f5a953a2a981a61c5ef469d7b6a098dd8.
+Bot-based backport to `staging-25.11`, triggered by a label in #514706.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517417
+base-commit: e9fe3f1abb4ed6bce1a1cdea18acbf2e35ff4898
