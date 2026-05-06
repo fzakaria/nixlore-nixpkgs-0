@@ -1,73 +1,30 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.tt-flash: cleanup, enable tests
-Date: Wed, 06 May 2026 15:24:50 +0000
-Message-ID: <517344.patch.32aad6a0c076@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tt-smi: add changelog
+Date: Wed, 06 May 2026 15:24:51 +0000
+Message-ID: <517344.patch.75ca23c8314f@nixpkgs.nixlore.dev>
 In-Reply-To: <517344@nixpkgs.nixlore.dev>
 References: <517344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517344/commits/32aad6a0c07602cd06347006e9bb70168b976f3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517344/commits/75ca23c8314fd98d2e048a9a979343084f0cab0b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tt-flash/default.nix       | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ pkgs/by-name/tt/tt-smi/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/tt-flash/default.nix b/pkgs/development/python-modules/tt-flash/default.nix
-index 429f91f52a91..813e25fd0289 100644
---- a/pkgs/development/python-modules/tt-flash/default.nix
-+++ b/pkgs/development/python-modules/tt-flash/default.nix
-@@ -2,12 +2,18 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-+
-+  # build-system
-   setuptools,
-+
-+  # dependencies
-   pyyaml,
-   tabulate,
-   pyluwen,
-   tt-tools-common,
-+
-+  # tests
-+  pytestCheckHook,
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "tt-flash";
-@@ -26,6 +32,10 @@ buildPythonPackage (finalAttrs: {
-     setuptools
-   ];
- 
-+  pythonRelaxDeps = [
-+    "pyyaml"
-+    "tabulate"
-+  ];
-   dependencies = [
-     tabulate
-     pyyaml
-@@ -34,14 +44,16 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   pythonImportsCheck = [ "tt_flash" ];
--  pythonRelaxDeps = [
--    "pyyaml"
--    "tabulate"
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-   ];
- 
-   meta = {
-     description = "Tenstorrent Firmware Update Utility";
-     homepage = "https://tenstorrent.com";
-+    downloadPage = "https://github.com/tenstorrent/tt-flash";
-+    changelog = "https://github.com/tenstorrent/tt-flash/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+diff --git a/pkgs/by-name/tt/tt-smi/package.nix b/pkgs/by-name/tt/tt-smi/package.nix
+index 912e59170ec4..97df94606ee8 100644
+--- a/pkgs/by-name/tt/tt-smi/package.nix
++++ b/pkgs/by-name/tt/tt-smi/package.nix
+@@ -51,6 +51,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     mainProgram = "tt-smi";
+     description = "Tenstorrent console based hardware information program";
+     homepage = "https://github.com/tenstorrent/tt-smi";
++    changelog = "https://github.com/tenstorrent/tt-smi/blob/${finalAttrs.src.tag}/CHANGELOG.md";
      maintainers = with lib.maintainers; [ RossComputerGuy ];
      license = with lib.licenses; [ asl20 ];
    };
