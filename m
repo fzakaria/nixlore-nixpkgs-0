@@ -1,17 +1,17 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file: 5.45 -> 5.47
-Date: Wed, 06 May 2026 14:45:08 +0000
-Message-ID: <514964.c4389221369@nixpkgs.nixlore.dev>
-In-Reply-To: <514964@nixpkgs.nixlore.dev>
-References: <514964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tooi: init at 0.24.0; textual-fspicker: init at 1.0.0
+Date: Wed, 06 May 2026 15:22:55 +0000
+Message-ID: <514866.c4389554994@nixpkgs.nixlore.dev>
+In-Reply-To: <514866@nixpkgs.nixlore.dev>
+References: <514866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514964#issuecomment-4389221369
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514866#issuecomment-4389554994
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It sounds like a breaking change for anyone depending on that specific format detection, but I don't have any perspective on how carefully python-magic picks the formats to test. It does look like a user added this one in PR 207 on their repo. (Not linking to avoid pinging them on a 6 year old PR, but feel free to link it if you think that's the right thing to do.)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-They probably need to know, but IDK if they normally pin to a specific file/magic version and if they've had one of these version incompatibilities before. They'd probably need to either accept both or version test?
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3000
