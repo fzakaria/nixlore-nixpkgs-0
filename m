@@ -1,51 +1,57 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] simbaplusplus: 0-unstable-2024-11-05 -> 0-unstable-2025-11-05; fix build
-Date: Wed, 06 May 2026 14:32:51 +0000
-Message-ID: <517327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] simbaplusplus: 0-unstable-2024-11-05 -> 0-unstable-2025-11-05
+Date: Wed, 06 May 2026 14:32:52 +0000
+Message-ID: <517327.patch.c18ab7a7f19e@nixpkgs.nixlore.dev>
+In-Reply-To: <517327@nixpkgs.nixlore.dev>
+References: <517327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517327/commits/c18ab7a7f19e81ee5f523a47c213e3b3b522a685
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/327183020)](https://hydra.nixos.org/build/327183020)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517327
-base-commit: ee9db9bf7385ec4c4e3af3fcca1e4b3097dffd71
+ pkgs/by-name/si/simbaplusplus/package.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/si/simbaplusplus/package.nix b/pkgs/by-name/si/simbaplusplus/package.nix
+index 3ab7db0559ba..60542f9d6485 100644
+--- a/pkgs/by-name/si/simbaplusplus/package.nix
++++ b/pkgs/by-name/si/simbaplusplus/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   llvmPackages,
+   z3,
+@@ -11,23 +10,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "simbaplusplus";
+-  version = "0-unstable-2024-11-05";
++  version = "0-unstable-2025-11-05";
+ 
+   src = fetchFromGitHub {
+     owner = "pgarba";
+     repo = "SiMBA-";
+-    rev = "a030a187df0b650718b2aab18ccebc1f810e18b4";
+-    hash = "sha256-h2in203bwfb7ArhoBN0PoWM6DZtxI4jSGQuSTTaBJ7A=";
++    rev = "cbef1fc868d5de1b659ed317db9e0a1cecf6462b";
++    hash = "sha256-GISI66DuNA7KYJ/trdSdx3CkjdqXn9mQs+EwVxSlgoE=";
+   };
+ 
+-  patches = [
+-    # CMakeLists: minimum cmake version 3.5
+-    (fetchpatch {
+-      url = "https://github.com/pgarba/SiMBA-/commit/0d5dcaf0a0e85e342141a9c525cc8a10934c2f9d.patch?full_index=1";
+-      hash = "sha256-rL/jzq4eoJI6j1aEK8vg6b2uqGjxN6P+8vsC8oYTxng=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+       --replace-fail ' ''${LLVM_TOOLS_BINARY_DIR}/llvm-config' " ${lib.getDev llvmPackages.libllvm}/bin/llvm-config" \
