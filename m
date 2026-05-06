@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ReStranger" <ReStranger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
-Date: Wed, 06 May 2026 13:53:07 +0000
-Message-ID: <515904.c4388759406@nixpkgs.nixlore.dev>
-In-Reply-To: <515904@nixpkgs.nixlore.dev>
-References: <515904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: skip flaky syncreplication tests
+Date: Wed, 06 May 2026 13:54:11 +0000
+Message-ID: <515956.c4388769178@nixpkgs.nixlore.dev>
+In-Reply-To: <515956@nixpkgs.nixlore.dev>
+References: <515956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#issuecomment-4388759406
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515956#issuecomment-4388769178
+X-GitHub-Login: ReStranger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> #513765 should probably be preferred over this, as it actually fixes the tests, IMO.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6862
+I would be glad to have a better solution
