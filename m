@@ -1,71 +1,59 @@
-From: "salva09" <salva09@users.noreply.github.com>
+From: "ZachDavies" <ZachDavies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] COSMIC stable 1.0.12
-Date: Wed, 06 May 2026 00:34:10 +0000
-Message-ID: <517052.c4384244181@nixpkgs.nixlore.dev>
-In-Reply-To: <517052@nixpkgs.nixlore.dev>
-References: <517052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.openwakeword: init at 0.6.0
+Date: Wed, 06 May 2026 00:39:49 +0000
+Message-ID: <516731.rc3192352648@nixpkgs.nixlore.dev>
+In-Reply-To: <516731.rc3190590991@nixpkgs.nixlore.dev>
+References: <516731@nixpkgs.nixlore.dev> <516731.rc3190590991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517052#issuecomment-4384244181
-X-GitHub-Login: salva09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516731#discussion_r3192352648
+X-GitHub-Login: ZachDavies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/openwakeword/default.nix b/pkgs/development/python-modules/openwakeword/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    dest="$out/lib/python3.13/site-packages/openwakeword/resources/models"
+> +    mkdir -p "$dest"
+> +    cp ${embeddingTflite}      "$dest/embedding_model.tflite"
+> +    cp ${embeddingOnnx}        "$dest/embedding_model.onnx"
+> +    cp ${melspectrogramTflite} "$dest/melspectrogram.tflite"
+> +    cp ${melspectrogramOnnx}   "$dest/melspectrogram.onnx"
+> +    cp ${sileroVad}            "$dest/silero_vad.onnx"
+> +  '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 517052`
-Commit: `3dc7be1fe354f2890b70d0bb3ca592c0e7ba936c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 45 packages built:
-
-- cosmic-applets
-- cosmic-applibrary
-- cosmic-bg
-- cosmic-comp
-- cosmic-comp.debug
-- cosmic-design-demo
-- cosmic-edit
-- cosmic-ext-applet-caffeine
-- cosmic-ext-applet-external-monitor-brightness
-- cosmic-ext-applet-minimon
-- cosmic-ext-applet-privacy-indicator
-- cosmic-ext-applet-sysinfo
-- cosmic-ext-applet-weather
-- cosmic-ext-calculator
-- cosmic-ext-tweaks
-- cosmic-files
-- cosmic-greeter
-- cosmic-icons
-- cosmic-idle
-- cosmic-initial-setup
-- cosmic-launcher
-- cosmic-notifications
-- cosmic-osd
-- cosmic-panel
-- cosmic-player
-- cosmic-randr
-- cosmic-reader
-- cosmic-screenshot
-- cosmic-session
-- cosmic-settings
-- cosmic-settings-daemon
-- cosmic-store
-- cosmic-term
-- cosmic-wallpapers
-- cosmic-workspaces-epoch
-- cosmic-workspaces-epoch.debug
-- examine
-- forecast
-- libcosmicAppHook
-- miro
-- oboete
-- quick-webapps
-- tasks
-- xdg-desktop-portal-cosmic
-- xdg-desktop-portal-cosmic.debug
+Successfully installed openwakeword-0.6.0-py3-none-any.whl
+/nix/store/w708nqm6lvvikrq8d3x45g96hzfij0r8-stdenv-linux/setup: line 259: python.sitePackages: command not found
+error: builder for '/nix/store/3mdimblx88kxsh58bfr36gnj1y97c6x7-python3.13-openwakeword-0.6.0.drv' failed with exit code 127;
+       last 25 log lines:
+       > adding 'openwakeword/model.py'
+       > adding 'openwakeword/train.py'
+       > adding 'openwakeword/utils.py'
+       > adding 'openwakeword/vad.py'
+       > adding 'openwakeword-0.6.0.dist-info/licenses/LICENSE'
+       > adding 'openwakeword-0.6.0.dist-info/METADATA'
+       > adding 'openwakeword-0.6.0.dist-info/WHEEL'
+       > adding 'openwakeword-0.6.0.dist-info/top_level.txt'
+       > adding 'openwakeword-0.6.0.dist-info/RECORD'
+       > removing build/bdist.linux-x86_64/wheel
+       > Successfully built openwakeword-0.6.0-py3-none-any.whl
+       > Finished creating a wheel...
+       > /build/openwakeword-0.6.0/dist /build/openwakeword-0.6.0
+       > Unpacking to: unpacked/openwakeword-0.6.0...OK
+       > Repacking wheel as ./openwakeword-0.6.0-py3-none-any.whl...OK
+       > /build/openwakeword-0.6.0
+       > Finished executing pypaBuildPhase
+       > Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for openwakeword-0.6.0-py3-none-any.whl
+       > Finished executing pythonRuntimeDepsCheck
+       > Running phase: installPhase
+       > Executing pypaInstallPhase
+       > Successfully installed openwakeword-0.6.0-py3-none-any.whl
+       > /nix/store/w708nqm6lvvikrq8d3x45g96hzfij0r8-stdenv-linux/setup: line 259: python.sitePackages: command not found
+       For full logs, run:
+           nix log /nix/store/3mdimblx88kxsh58bfr36gnj1y97c6x7-python3.13-openwakeword-0.6.0.drv
+           
+           i get this error if i try using python.sitePackages
