@@ -1,33 +1,30 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CoreDNS TSIG authentication bypass on gRPC, QUIC, DoH, and DoH3 transports
-Date: Wed, 06 May 2026 07:51:18 +0000
-Message-ID: <517208@nixpkgs.nixlore.dev>
+Subject: Pi-hole FTL remote code execution via newline injection in dns.interface configuration
+Date: Wed, 06 May 2026 07:51:19 +0000
+Message-ID: <517209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517209
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-35579](https://nvd.nist.gov/vuln/detail/CVE-2026-35579)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1418)
-- affected package maintainers: cc @rushmorem, @djds, @DeltaEvo, @johanot, @rtreffer
+- [CVE-2026-39849](https://nvd.nist.gov/vuln/detail/CVE-2026-39849)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1419)
+- affected package maintainers: cc @averyvigolo
 
 ## Description
 
-CoreDNS is a DNS server written in Go. In versions prior to 1.14.3, the gRPC, QUIC, DoH, and DoH3 transport implementations incorrectly handle TSIG authentication. For gRPC and QUIC, the server checks whether the TSIG key name exists in the configuration but never calls dns.TsigVerify() to validate the HMAC. If the key name matches a configured key, the tsigStatus field remains nil and the tsig plugin treats the request as successfully authenticated regardless of the MAC value. For DoH and DoH3, the issue is more severe: the DoHWriter.TsigStatus() method unconditionally returns nil, and the server never inspects the TSIG record at all. Any request containing a TSIG record is treated as authenticated over DoH and DoH3, even if the key name is invalid and the MAC is arbitrary.
-
-An unauthenticated network attacker can exploit this to bypass TSIG-protected functionality such as AXFR/IXFR zone transfers, dynamic DNS updates, or other TSIG-gated plugin behavior. The DoH and DoH3 variants have a lower exploitation bar because the attacker does not need to know a valid TSIG key name.
-
-This issue has been fixed in version 1.14.3. As a workaround, disable gRPC, QUIC, DoH, and DoH3 listeners where TSIG authentication is required, or restrict network-level access to affected transport ports to trusted sources only.
+Pi-hole FTL is the core engine of the Pi-hole network-level advertisement and tracker blocker. In versions before 6.6.1, the `dns.interface` configuration field in Pi-hole FTL accepted newline characters without validation, allowing an attacker to inject arbitrary directives into the generated dnsmasq configuration file. On installations with no admin password set (the default for many deployments), the configuration API is fully accessible without credentials, allowing a network-adjacent attacker to inject the payload, enable the built-in DHCP server, and achieve arbitrary command execution on the host the next time any device on the network requests a DHCP lease. The injected value is persisted to /etc/pihole/pihole.toml and survives restarts. The strncpy in the code path limits the total interface field to 31 bytes, but payloads such as wlan0\ndhcp-script=/tmp/p fit within this constraint. The dnsmasq config validation introduced in FTL 6.6 only checks syntactic validity, so valid directives injected via newline pass validation successfully. This issue has been fixed in version 6.6.1.
 
 ## References
 
-- [https://github.com/coredns/coredns/security/advisories/GHSA-vp29-5652-4fw9](https://github.com/coredns/coredns/security/advisories/GHSA-vp29-5652-4fw9) (`x_refsource_CONFIRM`)
+- [https://github.com/pi-hole/FTL/security/advisories/GHSA-9cqv-839p-gpq2](https://github.com/pi-hole/FTL/security/advisories/GHSA-9cqv-839p-gpq2) (`x_refsource_CONFIRM`)
+- [https://github.com/pi-hole/FTL/commit/0c46e4ec7fe57f762fce261625f2cf5d43806e6d](https://github.com/pi-hole/FTL/commit/0c46e4ec7fe57f762fce261625f2cf5d43806e6d) (`x_refsource_MISC`)
 
 Affected packages
-- `coredns` (1.13.2@nixos-25.11, 1.14.2@nixos-unstable)
+- `pihole-ftl` (6.2.3@nixos-25.11, 6.4.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/517208
+GitHub: https://github.com/NixOS/nixpkgs/issues/517209
