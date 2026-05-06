@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 0.9.24 -> 0.10.4
-Date: Wed, 06 May 2026 04:30:31 +0000
-Message-ID: <516997.merged.1778041831@nixpkgs.nixlore.dev>
-In-Reply-To: <516997@nixpkgs.nixlore.dev>
-References: <516997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goofcord: 2.2.0 -> 2.2.1
+Date: Wed, 06 May 2026 04:40:43 +0000
+Message-ID: <516940.r4233206792@nixpkgs.nixlore.dev>
+In-Reply-To: <516940@nixpkgs.nixlore.dev>
+References: <516940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516997
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516940#pullrequestreview-4233206792
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e72f3263ace9e5173fc5db1065a19c5c5e5e9f4d.
+Changes requested.
+
+Hi, welcome to nixpkgs! Between 2.2.0 and 2.2.1 there are [node deps changes](https://github.com/Milkshiift/GoofCord/commit/eebb15d3d940823883afa67bf62692874df7f2d1), so you should also update the hashes in `node-modules.nix`.
