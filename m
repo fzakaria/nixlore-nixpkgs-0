@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sysedwinistrator" <sysedwinistrator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: fix build
-Date: Wed, 06 May 2026 21:47:32 +0000
-Message-ID: <513464.c4392431555@nixpkgs.nixlore.dev>
-In-Reply-To: <513464@nixpkgs.nixlore.dev>
-References: <513464@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: calibre-web
+Date: Wed, 06 May 2026 21:50:29 +0000
+Message-ID: <513456.c4392447153@nixpkgs.nixlore.dev>
+In-Reply-To: <513456@nixpkgs.nixlore.dev>
+References: <513456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513464#issuecomment-4392431555
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513456#issuecomment-4392447153
+X-GitHub-Login: sysedwinistrator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #517452
+The build is also failing on stable, so I requested a backport of #513464: #517452
