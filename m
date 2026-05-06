@@ -1,27 +1,29 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Wed, 06 May 2026 21:09:00 +0000
-Message-ID: <514876.rc3197509866@nixpkgs.nixlore.dev>
-In-Reply-To: <514876.rc3197405871@nixpkgs.nixlore.dev>
-References: <514876@nixpkgs.nixlore.dev> <514876.rc3197405871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tooi: init at 0.24.0; textual-fspicker: init at 1.0.0
+Date: Wed, 06 May 2026 22:25:36 +0000
+Message-ID: <514866.rc3197891060@nixpkgs.nixlore.dev>
+In-Reply-To: <514866.patch.d3bb3312e346@nixpkgs.nixlore.dev>
+References: <514866@nixpkgs.nixlore.dev> <514866.patch.d3bb3312e346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3197509866
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514866#discussion_r3197891060
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mathicgb/package.nix b/pkgs/by-name/ma/mathicgb/package.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/development/python-modules/textual-fspicker/default.nix b/pkgs/development/python-modules/textual-fspicker/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
+> +  dependencies = [
+> +    textual
 > +  ];
 > +
-> +  preConfigure = "./autogen.sh";
-> +
-> +  enableParallelBuilding = true;
+> +  pythonImportsCheck = [ "textual_fspicker" ];
 > +
 > +  meta = {
-> +    description = "Program for computing Groebner basis and signature Grobner bases.";
+> +    description = "A Textual widget library for picking things in the filesystem";
 
-re: maintainers, how does that work?  What makes someone a maintainer (besides just being in the list)?  Can I just volunteer to maintain these, or does it need to be an already established maintainer?  [Here](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#tools-for-maintainers), it sounds like they want a separate PR for modifying the list.  Can I put that in this PR with myself as the maintainer for the packages?
+```suggestion
+    description = "Textual widget library for picking things in the filesystem";
+```
