@@ -1,17 +1,71 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reaction: 2.3.0 -> 2.3.1; reaction-plugin-nftables: init
-Date: Wed, 06 May 2026 00:29:59 +0000
-Message-ID: <516622.r4232435038@nixpkgs.nixlore.dev>
-In-Reply-To: <516622@nixpkgs.nixlore.dev>
-References: <516622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] COSMIC stable 1.0.12
+Date: Wed, 06 May 2026 00:34:10 +0000
+Message-ID: <517052.c4384244181@nixpkgs.nixlore.dev>
+In-Reply-To: <517052@nixpkgs.nixlore.dev>
+References: <517052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516622#pullrequestreview-4232435038
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517052#issuecomment-4384244181
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ppom0 <ppom0@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517052`
+Commit: `3dc7be1fe354f2890b70d0bb3ca592c0e7ba936c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 45 packages built:
+
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-applet-caffeine
+- cosmic-ext-applet-external-monitor-brightness
+- cosmic-ext-applet-minimon
+- cosmic-ext-applet-privacy-indicator
+- cosmic-ext-applet-sysinfo
+- cosmic-ext-applet-weather
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-icons
+- cosmic-idle
+- cosmic-initial-setup
+- cosmic-launcher
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-randr
+- cosmic-reader
+- cosmic-screenshot
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-store
+- cosmic-term
+- cosmic-wallpapers
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- examine
+- forecast
+- libcosmicAppHook
+- miro
+- oboete
+- quick-webapps
+- tasks
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug
