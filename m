@@ -1,69 +1,112 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] audacious-plugins: Fix support for libsidplay >= 3.0
-Date: Wed, 06 May 2026 00:32:01 +0000
-Message-ID: <517074.patch.aa0d0cb777b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libsidplayfp: 2.16.1 -> 3.0.2
+Date: Wed, 06 May 2026 00:32:02 +0000
+Message-ID: <517074.patch.ad71e926ec9f@nixpkgs.nixlore.dev>
 In-Reply-To: <517074@nixpkgs.nixlore.dev>
 References: <517074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517074/commits/aa0d0cb777b3cc4cde2ec4fb151bd9280fb35f39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517074/commits/ad71e926ec9f8f965711ea6662dfbd50d614a98f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: OPNA2608 <opna2608@protonmail.com>
 ---
- pkgs/by-name/au/audacious-plugins/package.nix | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+ pkgs/by-name/li/libsidplayfp/package.nix | 39 +++++++++++-------------
+ 1 file changed, 18 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/by-name/au/audacious-plugins/package.nix b/pkgs/by-name/au/audacious-plugins/package.nix
-index b954bcdef991..e46343068b56 100644
---- a/pkgs/by-name/au/audacious-plugins/package.nix
-+++ b/pkgs/by-name/au/audacious-plugins/package.nix
-@@ -1,6 +1,7 @@
- {
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   alsa-lib,
-   audacious-bare,
-   curl,
-@@ -24,6 +25,7 @@
-   libogg,
-   libopenmpt,
-   libpulseaudio,
+diff --git a/pkgs/by-name/li/libsidplayfp/package.nix b/pkgs/by-name/li/libsidplayfp/package.nix
+index dab256cfe4ad..a987e57144e8 100644
+--- a/pkgs/by-name/li/libsidplayfp/package.nix
++++ b/pkgs/by-name/li/libsidplayfp/package.nix
+@@ -10,7 +10,7 @@
+   doxygen,
+   graphviz,
+   libexsid,
+-  libgcrypt,
 +  libresidfp,
-   libsamplerate,
-   libsidplayfp,
-   libsndfile,
-@@ -54,7 +56,21 @@ stdenv.mkDerivation rec {
-     hash = "sha256-HfO59DOIYsEpBzUyaLYh/gXfz+zvH8lIY2yBVCn3wks=";
+   libusb1,
+   perl,
+   pkg-config,
+@@ -19,24 +19,29 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libsidplayfp";
+-  version = "2.16.1";
++  version = "3.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "libsidplayfp";
+     repo = "libsidplayfp";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-gOnLjOw9TN2b0ne7Otm5DZhV/2D1xjLxwnaYilnlBgc=";
++    hash = "sha256-T0No3gxlG/IHHReJ23ET9MYvKgMgCP+e9YivBbLQm0I=";
    };
  
--  patches = [ ./0001-Set-plugindir-to-PREFIX-lib-audacious.patch ];
-+  patches = [
-+    ./0001-Set-plugindir-to-PREFIX-lib-audacious.patch
+-  outputs = [ "out" ] ++ lib.optionals docSupport [ "doc" ];
++  outputs = [
++    "out"
++    "dev"
++  ]
++  ++ lib.optionals docSupport [ "doc" ];
 +
-+    # Remove when version >= 4.6
-+    (fetchpatch {
-+      name = "0001-audacious-plugins-sid-Use-new-sidplayfp-API.patch";
-+      url = "https://github.com/audacious-media-player/audacious-plugins/commit/42c05763a136d6523d611473ff3701e2d9e30bec.patch";
-+      hash = "sha256-bTC9nZFNwyo4PsGrLyDiQJDOrHTUDHUQaxEFe/wFPME=";
-+    })
-+    (fetchpatch {
-+      name = "0002-audacious-plugins-sid-Support-version-3.0-of-libsidplayfp-version.patch";
-+      url = "https://github.com/audacious-media-player/audacious-plugins/commit/2aaf45bd3840858e23b75d5863129a510299abd6.patch";
-+      hash = "sha256-FbGLd3aiKeoJXKgTMIdI/oBEx5EzcqyhL0jWhG6Fyfw=";
-+    })
-+  ];
++  strictDeps = true;
++  __structuredAttrs = true;
  
+   postPatch = ''
+     patchShebangs .
+   '';
+ 
+-  strictDeps = true;
+-
    nativeBuildInputs = [
-     meson
-@@ -85,6 +101,7 @@ stdenv.mkDerivation rec {
-     libnotify
-     libogg
-     libpulseaudio
+     autoreconfHook
+     perl
+@@ -50,30 +55,17 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     libexsid
+-    libgcrypt
 +    libresidfp
-     libsamplerate
-     libsidplayfp
-     libsndfile
+     libusb1
+   ];
+ 
+-  enableParallelBuilding = true;
+-
+   configureFlags = [
+-    (lib.strings.enableFeature true "hardsid")
+-    (lib.strings.withFeature true "gcrypt")
+     (lib.strings.withFeature true "exsid")
+     (lib.strings.withFeature true "usbsid")
+-    # Supposedly runtime detection only supported on GCC
+-    # https://github.com/libsidplayfp/libsidplayfp/commit/65874166b14d44467782d2996f7b644fbde0ee87
+-    # __builtin_cpu_supports on GCC's list of x86 built-in functions
+-    (lib.strings.withFeatureAs true "simd" (
+-      if (stdenv.cc.isGNU && stdenv.hostPlatform.isx86) then "runtime" else "none"
+-    ))
+     (lib.strings.enableFeature finalAttrs.finalPackage.doCheck "tests")
+   ];
+ 
+-  # Make Doxygen happy with the setup, reduce log noise
+-  env.FONTCONFIG_FILE = lib.optionalString docSupport (makeFontsConf {
+-    fontDirectories = [ ];
+-  });
++  enableParallelBuilding = true;
+ 
+   preBuild = ''
+     # Reduce noise from fontconfig during doc building
+@@ -89,6 +81,11 @@ stdenv.mkDerivation (finalAttrs: {
+     mv docs/html $doc/share/doc/libsidplayfp/
+   '';
+ 
++  # Make Doxygen happy with the setup, reduce log noise
++  env.FONTCONFIG_FILE = lib.optionalString docSupport (makeFontsConf {
++    fontDirectories = [ ];
++  });
++
+   passthru = {
+     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+     updateScript = gitUpdater {
