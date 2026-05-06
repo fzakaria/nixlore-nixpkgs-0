@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lasuite-meet: 1.14.0 -> 1.15.0
-Date: Wed, 06 May 2026 17:42:02 +0000
-Message-ID: <517379.c4390553841@nixpkgs.nixlore.dev>
-In-Reply-To: <517379@nixpkgs.nixlore.dev>
-References: <517379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/kernel: support empty-string values via `lib.kernel.freeform ""`
+Date: Wed, 06 May 2026 17:43:44 +0000
+Message-ID: <517382.r4238288018@nixpkgs.nixlore.dev>
+In-Reply-To: <517382@nixpkgs.nixlore.dev>
+References: <517382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517379#issuecomment-4390553841
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517382#pullrequestreview-4238288018
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not yet look into how to do anything with the addon.
+The PR's base branch is set to `master`, but this PR causes 1877 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
