@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mastodon-py: 2.1.4 -> 2.2.1
-Date: Wed, 06 May 2026 17:47:08 +0000
-Message-ID: <516965.merged.1778089628@nixpkgs.nixlore.dev>
-In-Reply-To: <516965@nixpkgs.nixlore.dev>
-References: <516965@nixpkgs.nixlore.dev>
+Subject: Re: nixos/boot.kernelPatches: `lib.kernel.freeform ""` produces `CONFIG_FOO="\"\""` instead of `CONFIG_FOO=""`
+Date: Wed, 06 May 2026 17:49:32 +0000
+Message-ID: <516936.c4390601459@nixpkgs.nixlore.dev>
+In-Reply-To: <516936@nixpkgs.nixlore.dev>
+References: <516936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516965
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516936#issuecomment-4390601459
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into wip-home-assistant as 12842a6941b16f53c5a7279939b42cb81d19621c.
+@alyssais https://github.com/NixOS/nixpkgs/pull/517382
