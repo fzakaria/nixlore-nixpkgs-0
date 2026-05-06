@@ -1,58 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/73] python3Packages.py-opendisplay: 5.5.0 -> 5.9.0
-Date: Wed, 06 May 2026 16:42:23 +0000
-Message-ID: <517365.patch.979f446dcf73@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/73] python3Packages.imgw-pib: 2.1.0 -> 2.1.1
+Date: Wed, 06 May 2026 16:42:24 +0000
+Message-ID: <517365.patch.433e8a4370a9@nixpkgs.nixlore.dev>
 In-Reply-To: <517365@nixpkgs.nixlore.dev>
 References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/979f446dcf73da60744d80540963d314517ff13f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/433e8a4370a95089c3f3b8c8e25a10abe6285fa1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/OpenDisplay/py-opendisplay/compare/v5.5.0...v5.9.0
-
-Changelog: https://github.com/OpenDisplay/py-opendisplay/releases/tag/v5.9.0
 ---
- pkgs/development/python-modules/py-opendisplay/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/imgw-pib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-opendisplay/default.nix b/pkgs/development/python-modules/py-opendisplay/default.nix
-index bd4e2f61fae7..13c8252a8884 100644
---- a/pkgs/development/python-modules/py-opendisplay/default.nix
-+++ b/pkgs/development/python-modules/py-opendisplay/default.nix
-@@ -5,6 +5,7 @@
-   hatchling,
-   bleak,
-   bleak-retry-connector,
-+  cryptography,
-   epaper-dithering,
-   numpy,
-   pillow,
-@@ -14,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/imgw-pib/default.nix b/pkgs/development/python-modules/imgw-pib/default.nix
+index 91dfed146dae..4605c6a4143b 100644
+--- a/pkgs/development/python-modules/imgw-pib/default.nix
++++ b/pkgs/development/python-modules/imgw-pib/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "py-opendisplay";
--  version = "5.5.0";
-+  version = "5.9.0";
+   pname = "imgw-pib";
+-  version = "2.1.0";
++  version = "2.1.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "OpenDisplay";
-     repo = "py-opendisplay";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pPV4Ir9GK++66qq5QGnwyjpBinK7EvI7C7HB14tFDXU=";
-+    hash = "sha256-7YR+VPCsmuDJaWdToCytg8zsIDkKVRiQnVlmWtBzqrA=";
+     owner = "bieniu";
+     repo = "imgw-pib";
+     tag = finalAttrs.version;
+-    hash = "sha256-VwoYxV6XlDRX3zdOwtfBxZG3ntBh8l+abNByN7HIAeo=";
++    hash = "sha256-R1WhKOboItkKamO+hyyJyTl0veDCHDc4N70UE7IuFqI=";
    };
  
-   build-system = [ hatchling ];
-@@ -29,6 +30,7 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     bleak
-     bleak-retry-connector
-+    cryptography
-     epaper-dithering
-     numpy
-     pillow
+   build-system = [ setuptools ];
