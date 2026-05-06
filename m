@@ -1,31 +1,79 @@
-From: "kilyanni" <github@nkilian.org>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/paperless: use package.passthru.dependencies for PYTHONPATH
-Date: Wed, 06 May 2026 23:10:39 +0000
-Message-ID: <517473.patch.49951091aad9@nixpkgs.nixlore.dev>
-In-Reply-To: <517473@nixpkgs.nixlore.dev>
-References: <517473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pyfaidx: 0.9.0.3 -> 0.9.0.4; python3Packages.cnvkit: 0.9.12 -> 0.9.13
+Date: Wed, 06 May 2026 23:10:47 +0000
+Message-ID: <517438.c4392876507@nixpkgs.nixlore.dev>
+In-Reply-To: <517438@nixpkgs.nixlore.dev>
+References: <517438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517473/commits/49951091aad9219dcc6bfc422eb554114efd98e8
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517438#issuecomment-4392876507
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/paperless.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index 9df4e99ff9a5..f7ca6c2717bc 100644
---- a/nixos/modules/services/misc/paperless.nix
-+++ b/nixos/modules/services/misc/paperless.nix
-@@ -621,7 +621,7 @@ in
-             PrivateNetwork = false;
-           };
-           environment = env // {
--            PYTHONPATH = "${cfg.package.python.pkgs.makePythonPath cfg.package.propagatedBuildInputs}:${cfg.package}/lib/paperless-ngx/src";
-+            PYTHONPATH = "${cfg.package.python.pkgs.makePythonPath cfg.package.passthru.dependencies}:${cfg.package}/lib/paperless-ngx/src";
-           };
-           # Allow the web interface to access the private /tmp directory of the server.
-           # This is required to support uploading files via the web interface.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517438`
+Commit: [`656ec93331577598d4c7e637939955f87c49f07a`](https://github.com/NixOS/nixpkgs/commit/656ec93331577598d4c7e637939955f87c49f07a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/656ec93331577598d4c7e637939955f87c49f07a..pull/517438/head))
+Merge: [`cd5df5f54aed9cb3a83711f4a6ff80b09b172a41`](https://github.com/NixOS/nixpkgs/commit/cd5df5f54aed9cb3a83711f4a6ff80b09b172a41)
+
+Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/25464699201
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.cnvkit
+- python313Packages.cnvkit.dist
+- python313Packages.pyfaidx
+- python313Packages.pyfaidx.dist
+- python314Packages.cnvkit
+- python314Packages.cnvkit.dist
+- python314Packages.pyfaidx
+- python314Packages.pyfaidx.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.cnvkit
+- python313Packages.cnvkit.dist
+- python313Packages.pyfaidx
+- python313Packages.pyfaidx.dist
+- python314Packages.cnvkit
+- python314Packages.cnvkit.dist
+- python314Packages.pyfaidx
+- python314Packages.pyfaidx.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.cnvkit
+- python313Packages.cnvkit.dist
+- python313Packages.pyfaidx
+- python313Packages.pyfaidx.dist
+- python314Packages.cnvkit
+- python314Packages.cnvkit.dist
+- python314Packages.pyfaidx
+- python314Packages.pyfaidx.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.cnvkit
+- python313Packages.cnvkit.dist
+- python313Packages.pyfaidx
+- python313Packages.pyfaidx.dist
+- python314Packages.cnvkit
+- python314Packages.cnvkit.dist
+- python314Packages.pyfaidx
+- python314Packages.pyfaidx.dist
