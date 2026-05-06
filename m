@@ -1,15 +1,15 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-vector-stores-faiss: init at 0.6.0
-Date: Wed, 06 May 2026 23:05:31 +0000
-Message-ID: <517461.c4392854119@nixpkgs.nixlore.dev>
-In-Reply-To: <517461@nixpkgs.nixlore.dev>
-References: <517461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] privatebin: 2.0.3 -> 2.0.4
+Date: Wed, 06 May 2026 23:06:29 +0000
+Message-ID: <517315.merged.1778108789@nixpkgs.nixlore.dev>
+In-Reply-To: <517315@nixpkgs.nixlore.dev>
+References: <517315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517461#issuecomment-4392854119
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517315
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`aarch64-darwin` failure is due to a broken dependency (wandb), unrelated to this derivation
+Merged into master as 45e061c69f5587f460eb5d65d6d3f25c458f2c43.
