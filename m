@@ -1,43 +1,110 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemdUkify: fix
-Date: Wed, 06 May 2026 12:27:38 +0000
-Message-ID: <517296.patch.74ebb9c0696c@nixpkgs.nixlore.dev>
-In-Reply-To: <517296@nixpkgs.nixlore.dev>
-References: <517296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.sagemaker-mlflow: 0.3.0 -> 0.4.0
+Date: Wed, 06 May 2026 12:27:41 +0000
+Message-ID: <517275.c4387916335@nixpkgs.nixlore.dev>
+In-Reply-To: <517275@nixpkgs.nixlore.dev>
+References: <517275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517296/commits/74ebb9c0696ce4ada663615ad2ebf87967d4be65
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517275#issuecomment-4387916335
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fix was necessary because systemd now requires the pefile module to
-be present in the buildtime python installation.
+## `nixpkgs-review` result
 
-However, this python is never used in the runtime of ukify. Thus this
-change is only necessary to trick systemd's meson to do the right thing.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It doesn't seem like there is a right thing to do in meson for this so
-it is unlikely that systemd would accept a patch for this.
+Command: `nixpkgs-review pr 517275`
+Commit: `9871958bbc1c3b3fca7b2ec957f35739df011562`
+
 ---
- pkgs/os-specific/linux/systemd/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index fb6d62843ea7..830d89de731a 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -316,7 +316,11 @@ stdenv.mkDerivation (finalAttrs: {
-         jinja2
-       ]
-       ++ lib.optional withEfi ps.pyelftools
--      ++ lib.optional (withUkify && finalAttrs.finalPackage.doCheck) ps.pefile
-+      # pefile is only required to trigger a check in meson to actually build
-+      # ukify. This module should never appear in the runtime closure of ukify.
-+      # Instead the pefile from buildInputs should be used.
-+      # Remove this when it's fixed upstream: https://github.com/systemd/systemd/pull/41959
-+      ++ lib.optional withUkify ps.pefile
-     ))
-   ]
-   ++ lib.optionals withLibBPF [
+  :white_check_mark: 26 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python313Packages.executorch
+- python313Packages.executorch.dist
+- python313Packages.mlflow
+- python313Packages.mlflow-skinny
+- python313Packages.mlflow-skinny.dist
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.mlflow
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-skinny.dist
+- python314Packages.mlflow.dist
+- python314Packages.mmcv
+- python314Packages.mmcv.dist
+- python314Packages.mmengine
+- python314Packages.mmengine.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python313Packages.mlflow
+- python313Packages.mlflow-skinny
+- python313Packages.mlflow-skinny.dist
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python314Packages.mlflow
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-skinny.dist
+- python314Packages.mlflow.dist
+- python314Packages.mmcv
+- python314Packages.mmcv.dist
+- python314Packages.mmengine
+- python314Packages.mmengine.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 24 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- python313Packages.mlflow
+- python313Packages.mlflow-skinny
+- python313Packages.mlflow-skinny.dist
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.mlflow
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-skinny.dist
+- python314Packages.mlflow.dist
+- python314Packages.mmcv
+- python314Packages.mmcv.dist
+- python314Packages.mmengine
+- python314Packages.mmengine.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
