@@ -1,19 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.openwakeword: init at 0.6.0
-Date: Wed, 06 May 2026 14:25:18 +0000
-Message-ID: <516731.c4389058824@nixpkgs.nixlore.dev>
-In-Reply-To: <516731@nixpkgs.nixlore.dev>
-References: <516731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: fix to allow overlay changes to affect queries packages
+Date: Wed, 06 May 2026 14:25:39 +0000
+Message-ID: <516929.rc3196204333@nixpkgs.nixlore.dev>
+In-Reply-To: <516929.rc3194412253@nixpkgs.nixlore.dev>
+References: <516929@nixpkgs.nixlore.dev> <516929.rc3194412253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516731#issuecomment-4389058824
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516929#discussion_r3196204333
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-another moment (non-blocking, not specific to Nixpkgs, only for your own convenience):
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
 
-When submitting patches via pull requests, never commit to your fork's `master` or any branches that exist upstream, branch out instead (will be referred to as `feature` further on).
-- The sole purpose of your fork's `master` is to be synced with upstream with `git pull upstream` (arbitrary name, you decide how to name remotes), which, if you didn't commit to it, is supposed to go smoothly.
-- If you need fresher `master` commits in your branch, don't merge `master` into `feature`, rebase `feature` onto fresher `master` instead, so that the branch is clean and easy to introspect. This is already more convenient (and idiomatic) than `git rebase upstream/master master` (rebase `master` onto `origin/master`).
+`buildQueries` links from `src`, not the final `nvim-treesitter` derivation. `postPatch` only changes the final `nvim-treesitter` derivation and not `src`.
+
+it might be better to link from `${self.nvim-treesitter}` directly instead, but i haven't tested whether this change would have other implications. we can probably do this in a future pr
