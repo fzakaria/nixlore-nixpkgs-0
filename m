@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.airos: 0.6.4 -> 0.6.5
-Date: Wed, 06 May 2026 10:29:52 +0000
-Message-ID: <517256.patch.b9a877950e97@nixpkgs.nixlore.dev>
-In-Reply-To: <517256@nixpkgs.nixlore.dev>
-References: <517256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-mig-parted: 0.14.0 -> 0.14.1
+Date: Wed, 06 May 2026 10:31:07 +0000
+Message-ID: <517107.c4387133977@nixpkgs.nixlore.dev>
+In-Reply-To: <517107@nixpkgs.nixlore.dev>
+References: <517107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517256/commits/b9a877950e9783c0b7288887d641c5d7540b9fda
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517107#issuecomment-4387133977
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/airos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@jherland wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/airos/default.nix b/pkgs/development/python-modules/airos/default.nix
-index 75d6b2b65c88..530aa8608b31 100644
---- a/pkgs/development/python-modules/airos/default.nix
-+++ b/pkgs/development/python-modules/airos/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "airos";
--  version = "0.6.4";
-+  version = "0.6.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "CoMPaTech";
-     repo = "python-airos";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PXi4wZv8BcEdFcFvrlxryrp3JTEjDXydnkEKMud8IJc=";
-+    hash = "sha256-B94YeY6R+83xo9+tmUbgJNi6AvBZ7h4C9VxovPVOL9E=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jherland is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jherland is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
