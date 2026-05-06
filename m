@@ -1,15 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "oenu" <oenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustlens: init at 0.2.1
-Date: Wed, 06 May 2026 12:01:07 +0000
-Message-ID: <516950.merged.1778068867@nixpkgs.nixlore.dev>
-In-Reply-To: <516950@nixpkgs.nixlore.dev>
-References: <516950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.116 -> 1.118.1
+Date: Wed, 06 May 2026 12:11:06 +0000
+Message-ID: <516615.c4387767605@nixpkgs.nixlore.dev>
+In-Reply-To: <516615@nixpkgs.nixlore.dev>
+References: <516615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516950
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516615#issuecomment-4387767605
+X-GitHub-Login: oenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7474b4c57d7689ced4cd39385e3c52ad9c037a2a.
+@mihem thanks for your contribution! It will take a day or so for the update to percolate out but soon quite a few people will be benefitting from your work!
