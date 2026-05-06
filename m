@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "coolGi69" <coolGi69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cerberus: disable tests
-Date: Wed, 06 May 2026 07:45:44 +0000
-Message-ID: <512807.c4386036754@nixpkgs.nixlore.dev>
-In-Reply-To: <512807@nixpkgs.nixlore.dev>
-References: <512807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anydesk: add missing aarch64 dependencies (wayland, libepoxy, libxkbcommon) and package update
+Date: Wed, 06 May 2026 08:39:23 +0000
+Message-ID: <513039.c4386358557@nixpkgs.nixlore.dev>
+In-Reply-To: <513039@nixpkgs.nixlore.dev>
+References: <513039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512807#issuecomment-4386036754
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513039#issuecomment-4386358557
+X-GitHub-Login: coolGi69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl We expect committers to take a more respectful and collaborative attitude than this and [this](https://github.com/NixOS/nixpkgs/pull/397478#issuecomment-2793121374). Similar dismissiveness going forward will be considered grounds for revocation of commit privileges by the committer delegation team.
+I don't think the commit name should include the dependencies that you are adding, it would be better to remove it.
