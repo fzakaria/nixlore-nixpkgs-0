@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jax: Include only jax.*
-Date: Tue, 05 May 2026 22:28:01 +0000
-Message-ID: <513477.merged.1778020081@nixpkgs.nixlore.dev>
-In-Reply-To: <513477@nixpkgs.nixlore.dev>
-References: <513477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: fix btctl noninteractive regression
+Date: Wed, 06 May 2026 06:45:05 +0000
+Message-ID: <513361.r4233830290@nixpkgs.nixlore.dev>
+In-Reply-To: <513361@nixpkgs.nixlore.dev>
+References: <513361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513477
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513361#pullrequestreview-4233830290
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e9e63509ceb995db1214b1923157020c93b960c.
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
