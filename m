@@ -1,17 +1,38 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "singhc7" <singhc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.sagemaker-mlflow: 0.3.0 -> 0.4.0
-Date: Wed, 06 May 2026 21:07:02 +0000
-Message-ID: <517275.rc3197500193@nixpkgs.nixlore.dev>
-In-Reply-To: <517275.patch.345925e5ef2a@nixpkgs.nixlore.dev>
-References: <517275@nixpkgs.nixlore.dev> <517275.patch.345925e5ef2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] zoxide: 0.9.8 -> 0.9.9
+Date: Wed, 06 May 2026 21:08:26 +0000
+Message-ID: <517436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517275#discussion_r3197500193
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517436
+X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
+Backport of the following master PR that landed after 25.11 cut:
 
-What's the relationship between https://github.com/mlflow/mlflow/blob/v3.12.0/pyproject.release.toml and https://github.com/mlflow/mlflow/blob/v3.12.0/pyproject.toml? The dependency list varies a lot between these two.
+- zoxide: 0.9.8 -> 0.9.9 (#485581)
+
+No breaking changes; patch-level release with bug fixes and minor improvements. See [upstream changelog](https://github.com/ajeetdsouza/zoxide/blob/v0.9.9/CHANGELOG.md) for details.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is sandboxing enabled in `nix.conf`?
+- [x] Tested, as applicable:
+  - [x] The package builds successfully (`nix-build -A zoxide`)
+  - [x] Verified the binary works: `./result/bin/zoxide --version` returns `0.9.9`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Ran `nixpkgs-review wip --branch release-25.11` — 8 packages built, 0 failed
+- [ ] 25.11 Release Notes (or backporting [25.05 release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517436
+base-commit: fa076796af593da7d56eb4d32ed7ddee9617aa6c
