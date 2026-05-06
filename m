@@ -1,59 +1,221 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.gurobipy: 13.0.1 -> 13.0.2
-Date: Wed, 06 May 2026 00:32:10 +0000
-Message-ID: <517075.patch.c9ba90b2b0f4@nixpkgs.nixlore.dev>
-In-Reply-To: <517075@nixpkgs.nixlore.dev>
-References: <517075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luaossl: mark broken for lua 5.5
+Date: Wed, 06 May 2026 00:34:26 +0000
+Message-ID: <517070.c4384245165@nixpkgs.nixlore.dev>
+In-Reply-To: <517070@nixpkgs.nixlore.dev>
+References: <517070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517075/commits/c9ba90b2b0f4d7d4672c7d4f6c15e64875112140
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517070#issuecomment-4384245165
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gurobipy/default.nix       | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/gurobipy/default.nix b/pkgs/development/python-modules/gurobipy/default.nix
-index 55c0b731a2b8..ff9e30f2ef1f 100644
---- a/pkgs/development/python-modules/gurobipy/default.nix
-+++ b/pkgs/development/python-modules/gurobipy/default.nix
-@@ -18,18 +18,18 @@ let
-   };
-   platform = platforms.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
-   hashes = rec {
--    cp312-aarch64-darwin = "sha256-hQ9VN5Wl8RQ53ShE5q/LqzgNsZHX27W7b05rGeH95jc=";
--    cp312-aarch64-linux = "sha256-wKQjIAmhM+Smk3XzzlR8ZtwxJpr8hvbV15QTfSMxuE8=";
-+    cp312-aarch64-darwin = "sha256-ZLZmYCOPV7da3Jdh+YFSQ3PzLOjN039L8vKNwbaZ0dU=";
-+    cp312-aarch64-linux = "sha256-c/jZOsTZwZb9e1g2qDUC1Bpu0M5yvCetXC6REyQx9+s=";
-     cp312-x86_64-darwin = cp312-aarch64-darwin;
--    cp312-x86_64-linux = "sha256-yISDKQFJYKZAxXE2vyrcanXcc3FvUHKcpshtaLnwtrI=";
--    cp313-aarch64-darwin = "sha256-j8E8zsPr1m4q7p1i4ihUuzPSczbRKuZGWp0C/oNx0Lc=";
--    cp313-aarch64-linux = "sha256-QvHfssbnKwoBmcqqBbOP2wLclJ7xol6054n8XqUtk44=";
-+    cp312-x86_64-linux = "sha256-815AT8MpIalMvFsEfgGtcUztI7oMHd+BteWiC/U9dXo=";
-+    cp313-aarch64-darwin = "sha256-bMS+dXVA9Is/IGQnysvNePXowH3d2GVOOxxuO4cycII=";
-+    cp313-aarch64-linux = "sha256-QH+HuHtVay1z9zjKS5pBw67Q7kEpWKaLEn0hCKjDAOI=";
-     cp313-x86_64-darwin = cp313-aarch64-darwin;
--    cp313-x86_64-linux = "sha256-wVm6yMfrL0rMgVebo/WGAyb7LKOp139g8U0GhgCbRoc=";
--    cp314-aarch64-darwin = "sha256-QCytKZtPSzdGDKg0LjFbJS/y5whqa8mcotNfecYXPVw=";
--    cp314-aarch64-linux = "sha256-qHAOVJwmZ6ojUDSmFJrxaiE4unwfns0VtVdUcEq2zq8=";
-+    cp313-x86_64-linux = "sha256-HXhA/feSim+vn/95Xd5yeUAWTofQvO2YB13x6tOLEvk=";
-+    cp314-aarch64-darwin = "sha256-qCfv866Sa2diUCa4A2UAere+OY5g4Yh1MmjcHw6Haz4=";
-+    cp314-aarch64-linux = "sha256-93FNadd4r4gtdW4iI0CSDo2/wASlCZmGBMubTLHUMkI=";
-     cp314-x86_64-darwin = cp314-aarch64-darwin;
--    cp314-x86_64-linux = "sha256-WUSCCjJ4uWTwxIsasIOizEmZ9HuZBoWVV0F3wPiXOCY=";
-+    cp314-x86_64-linux = "sha256-+CNAcIlVwkqyD11BtNf70OlM9Od0CEE2DiAkydIilh8=";
-   };
-   hash =
-     hashes."${pyShortVersion}-${stdenv.system}"
-@@ -37,7 +37,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "gurobipy";
--  version = "13.0.1";
-+  version = "13.0.2";
-   inherit format;
- 
-   src = fetchPypi {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517070`
+Commit: [`13c3731dc1c2446602f32d7d47106490a949ebfc`](https://github.com/NixOS/nixpkgs/commit/13c3731dc1c2446602f32d7d47106490a949ebfc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/13c3731dc1c2446602f32d7d47106490a949ebfc..pull/517070/head))
+Merge: [`6e776fd3e14b164245d3d1adf104e0fa05e9e708`](https://github.com/NixOS/nixpkgs/commit/6e776fd3e14b164245d3d1adf104e0fa05e9e708)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25409439218
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- knot-resolver-manager_6
+- knot-resolver-manager_6.dist
+- knot-resolver_5
+- knot-resolver_5.dev
+- knot-resolver_6
+- knot-resolver_6.config_py
+- knot-resolver_6.dev
+- lua51Packages.http
+- lua51Packages.luaossl
+- luaPackages.http (lua52Packages.http)
+- luaPackages.luaossl (lua52Packages.luaossl)
+- lua53Packages.http
+- lua53Packages.luaossl
+- lua54Packages.http
+- lua54Packages.luaossl
+- lua55Packages.luaossl
+- luajitPackages.http
+- luajitPackages.luaossl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- knot-resolver-manager_6
+- knot-resolver-manager_6.dist
+- knot-resolver_5
+- knot-resolver_5.dev
+- knot-resolver_6
+- knot-resolver_6.config_py
+- knot-resolver_6.dev
+- lua51Packages.http
+- lua51Packages.luaossl
+- luaPackages.http (lua52Packages.http)
+- luaPackages.luaossl (lua52Packages.luaossl)
+- lua53Packages.http
+- lua53Packages.luaossl
+- lua54Packages.http
+- lua54Packages.luaossl
+- lua55Packages.luaossl
+- luajitPackages.http
+- luajitPackages.luaossl
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 7 packages failed to build:
+
+- knot-resolver-manager_6
+- knot-resolver-manager_6.dist
+- knot-resolver_5
+- knot-resolver_5.dev
+- knot-resolver_6
+- knot-resolver_6.config_py
+- knot-resolver_6.dev
+
+  :white_check_mark: 11 packages built:
+
+- lua51Packages.http
+- lua51Packages.luaossl
+- luaPackages.http (lua52Packages.http)
+- luaPackages.luaossl (lua52Packages.luaossl)
+- lua53Packages.http
+- lua53Packages.luaossl
+- lua54Packages.http
+- lua54Packages.luaossl
+- lua55Packages.luaossl
+- luajitPackages.http
+- luajitPackages.luaossl
+
+---
+
+Error logs: `x86_64-darwin`
+
+knot-resolver_5
+<pre>[33-34/35] 🌔 unit - knot-resolver:unit.utils                                              0/30s
+[33-35/35] 🌕 unit - knot-resolver:unit.utils                                              0/30s
+33/35 unit - knot-resolver:unit.module                                     OK              0.44s
+[34-35/35] 🌖 unit - knot-resolver:unit.utils                                              0/30s
+34/35 unit - knot-resolver:unit.utils                                      OK              0.32s
+[35/35] 🌗 unit - knot-resolver:unit.zonecut                                               0/30s
+35/35 unit - knot-resolver:unit.zonecut                                    OK              0.24s
+
+Summary of Failures:
+
+13/35 postinstall+config - knot-resolver:config.daf_http           FAIL            1.83s   exit status 1
+14/35 postinstall+config+skip_asan - knot-resolver:config.http.tls FAIL            1.56s   exit status 2
+15/35 postinstall+config - knot-resolver:config.http.doh           FAIL            1.72s   exit status 1
+18/35 postinstall+config - knot-resolver:config.policy             FAIL            0.74s   exit status 2
+
+Ok:                28
+Fail:              4
+Skipped:           3
+
+Full log written to /nix/build/nix-6613-2230714615/knot-resolver-5.7.6/build/meson-logs/testlog.txt</pre>
+
+knot-resolver_6
+<pre>[35-37/37] 🌕 postinstall+config - knot-resolver:config.hints                               4/30s
+[35-37/37] 🌖 unit+skip_valgrind - knot-resolver:unit.ratelimiting-parallel                 0/30s
+35/37 unit - knot-resolver:unit.ratelimiting                                OK              0.40s
+[36-37/37] 🌗 unit+skip_valgrind - knot-resolver:unit.ratelimiting-parallel                 0/30s
+36/37 unit+skip_valgrind - knot-resolver:unit.ratelimiting-parallel         OK              0.72s
+[37/37] 🌘 postinstall+config - knot-resolver:config.hints                                  5/30s
+37/37 postinstall+config - knot-resolver:config.hints                       OK              5.90s
+
+Summary of Failures:
+
+11/37 postinstall+config - knot-resolver:config.daf_http            FAIL            0.91s   exit status 1
+13/37 postinstall+config - knot-resolver:config.http.doh            FAIL            0.55s   exit status 1
+14/37 postinstall+config+skip_asan - knot-resolver:config.http.tls  FAIL            0.54s   exit status 2
+16/37 postinstall+config - knot-resolver:config.policy              FAIL            0.45s   exit status 2
+
+Ok:                30
+Fail:              4
+Skipped:           3
+
+Full log written to /nix/build/nix-6613-2230714616/knot-resolver-6.3.0/build/meson-logs/testlog.txt</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 7 packages failed to build:
+
+- knot-resolver-manager_6
+- knot-resolver-manager_6.dist
+- knot-resolver_5
+- knot-resolver_5.dev
+- knot-resolver_6
+- knot-resolver_6.config_py
+- knot-resolver_6.dev
+
+  :white_check_mark: 11 packages built:
+
+- lua51Packages.http
+- lua51Packages.luaossl
+- luaPackages.http (lua52Packages.http)
+- luaPackages.luaossl (lua52Packages.luaossl)
+- lua53Packages.http
+- lua53Packages.luaossl
+- lua54Packages.http
+- lua54Packages.luaossl
+- lua55Packages.luaossl
+- luajitPackages.http
+- luajitPackages.luaossl
+
+---
+
+Error logs: `aarch64-darwin`
+
+knot-resolver_5
+<pre>[33-35/35] 🌒 unit - knot-resolver:unit.utils                                              0/30s
+33/35 unit - knot-resolver:unit.utils                                      OK              0.02s
+[34-35/35] 🌓 unit - knot-resolver:unit.zonecut                                            0/30s
+34/35 unit - knot-resolver:unit.zonecut                                    OK              0.02s
+[35/35] 🌔 postinstall+config - knot-resolver:config.worker                                0/30s
+[35/35] 🌕 postinstall+config - knot-resolver:config.worker                                0/30s
+35/35 postinstall+config - knot-resolver:config.worker                     OK              0.44s
+
+Summary of Failures:
+
+12/35 postinstall+config - knot-resolver:config.daf_http           FAIL            0.29s   exit status 1
+13/35 postinstall+config - knot-resolver:config.http.doh           FAIL            0.19s   exit status 1
+14/35 postinstall+config+skip_asan - knot-resolver:config.http.tls FAIL            0.16s   exit status 2
+16/35 postinstall+config - knot-resolver:config.policy             FAIL            0.10s   exit status 2
+
+Ok:                28
+Fail:              4
+Skipped:           3
+
+Full log written to /nix/build/nix-15114-441008306/knot-resolver-5.7.6/build/meson-logs/testlog.txt</pre>
+
+knot-resolver_6
+<pre>36/37 unit+skip_valgrind - knot-resolver:unit.ratelimiting-parallel         OK              0.32s
+[37/37] 🌑 postinstall+config - knot-resolver:config.hints                                  1/30s
+[37/37] 🌒 postinstall+config - knot-resolver:config.hints                                  1/30s
+[37/37] 🌓 postinstall+config - knot-resolver:config.hints                                  2/30s
+[37/37] 🌔 postinstall+config - knot-resolver:config.hints                                  3/30s
+[37/37] 🌕 postinstall+config - knot-resolver:config.hints                                  4/30s
+37/37 postinstall+config - knot-resolver:config.hints                       OK              5.60s
+
+Summary of Failures:
+
+11/37 postinstall+config - knot-resolver:config.daf_http            FAIL            0.11s   exit status 1
+12/37 postinstall+config - knot-resolver:config.http.doh            FAIL            0.12s   exit status 1
+13/37 postinstall+config+skip_asan - knot-resolver:config.http.tls  FAIL            0.11s   exit status 2
+15/37 postinstall+config - knot-resolver:config.policy              FAIL            0.07s   exit status 2
+
+Ok:                30
+Fail:              4
+Skipped:           3
+
+Full log written to /nix/build/nix-15114-441008307/knot-resolver-6.3.0/build/meson-logs/testlog.txt</pre>
