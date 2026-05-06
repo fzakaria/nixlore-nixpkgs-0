@@ -1,48 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsshub: 0-unstable-2026-04-27 -> 0-unstable-2026-05-05
-Date: Wed, 06 May 2026 07:04:39 +0000
-Message-ID: <517162.patch.f1134f6de37c@nixpkgs.nixlore.dev>
-In-Reply-To: <517162@nixpkgs.nixlore.dev>
-References: <517162@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?mutt_before_2.3.2_sometimes_uses_strfcpy_instead_of_memcpy_for_?= =?utf-8?q?=E2=80=A6?=
+Date: Wed, 06 May 2026 07:06:28 +0000
+Message-ID: <517163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517162/commits/f1134f6de37c06fa3b857731191b24424570e089
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517163
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rs/rsshub/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+- [CVE-2026-43859](https://nvd.nist.gov/vuln/detail/CVE-2026-43859)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1379)
+- affected package maintainers: cc @rnhmjoj
 
-diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
-index b14f2559691d..83bfa9fc21ea 100644
---- a/pkgs/by-name/rs/rsshub/package.nix
-+++ b/pkgs/by-name/rs/rsshub/package.nix
-@@ -12,13 +12,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rsshub";
--  version = "0-unstable-2026-04-27";
-+  version = "0-unstable-2026-05-05";
- 
-   src = fetchFromGitHub {
-     owner = "DIYgod";
-     repo = "RSSHub";
--    rev = "add0734e0f8c88af8e81e80f0d4ab70ad9ed920e";
--    hash = "sha256-IVVCOSXXCSsSVM1cczX3oTpd07uaJ2LAWMJxMylkRt0=";
-+    rev = "1410f03e6dc98f0135cad0b458381179bdddec59";
-+    hash = "sha256-l+GPfi6u2wYEWLtTowdjG3hRLM1QSDpRaw/BL74S6I8=";
-   };
- 
-   patches = [
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 3;
--    hash = "sha256-zGchfq2Slr5GzeQrp+0JG+BlI/NPObJ7SJSn1I2MHQ0=";
-+    hash = "sha256-jRfY9w84DdGkuUXAxcdKOhNEjJU5o0t8qJqtr7FXmZw=";
-     pnpm = pnpm_10;
-   };
- 
+## Description
+
+mutt before 2.3.2 sometimes uses strfcpy instead of memcpy for the IMAP auth_cram MD5 digest.
+
+## References
+
+- https://github.com/muttmua/mutt/commit/834c5a2ed0479e51e8662a31caed129f136f4805
+
+**3.7 LOW** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
+
+Affected packages
+- `mutt` (2.2.16@nixos-25.11, 2.3.2@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/517163
