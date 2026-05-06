@@ -1,40 +1,29 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Boundary Workers Vulnerable to Denial of Service During TLS Handshake
-Date: Wed, 06 May 2026 07:49:55 +0000
-Message-ID: <517184@nixpkgs.nixlore.dev>
+Subject: n8n: XSS via MCP OAuth client
+Date: Wed, 06 May 2026 07:49:58 +0000
+Message-ID: <517185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517185
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-7776](https://nvd.nist.gov/vuln/detail/CVE-2026-7776)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1395)
-- affected package maintainers: cc @06kellyjac, @techknowlogick
+- [CVE-2026-42235](https://nvd.nist.gov/vuln/detail/CVE-2026-42235)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1396)
+- affected package maintainers: cc @wrbbz, @sweenu, @AdrienLemaire, @gepbird
 
 ## Description
 
-Boundary Community Edition and Boundary Enterprise (“Boundary”) workers are vulnerable to a denial-of-service condition during node enrollment TLS handshakes. An attacker with network access to the worker authentication listener may open a connection and delay or withhold the client certificate during the TLS handshake, causing worker connection handling to block. This may prevent legitimate worker connections from being accepted or routed. This vulnerability, CVE-2026-7776, is fixed in Boundary 0.21.3, 0.20.3, 0.19.5.
+n8n is an open source workflow automation platform. Prior to versions 1.123.32, 2.17.4, and 2.18.1, an unauthenticated attacker could register a malicious MCP OAuth client with a crafted client_name. If a victim user authorized the OAuth consent dialog and a second user subsequently revoked that access, a toast notification would render the injected script. Clicking the link would execute arbitrary JavaScript in the victim's authenticated n8n browser session, enabling credential and session token theft, workflow manipulation, or privilege escalation. This issue has been patched in versions 1.123.32, 2.17.4, and 2.18.1.
 
 ## References
 
-- https://discuss.hashicorp.com/t/hcsec-2026-11-boundary-workers-vulnerable-to-denial-of-service-during-tls-handshake
-
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+- [https://github.com/n8n-io/n8n/security/advisories/GHSA-537j-gqpc-p7fq](https://github.com/n8n-io/n8n/security/advisories/GHSA-537j-gqpc-p7fq) (`x_refsource_CONFIRM`)
 
 Affected packages
-- `boundary` (0.19.0@nixos-25.11, 0.19.0@nixos-unstable)
+- `n8n` (1.123.27@nixos-25.11, 2.15.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/517184
+GitHub: https://github.com/NixOS/nixpkgs/issues/517185
