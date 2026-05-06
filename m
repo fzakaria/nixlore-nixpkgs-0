@@ -1,18 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] perlPackages.{various}: fix build
-Date: Wed, 06 May 2026 17:08:12 +0000
-Message-ID: <517349.c4390337213@nixpkgs.nixlore.dev>
-In-Reply-To: <517349@nixpkgs.nixlore.dev>
-References: <517349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytibber: 0.37.2 -> 0.37.4
+Date: Wed, 06 May 2026 17:09:10 +0000
+Message-ID: <517374.merged.1778087350@nixpkgs.nixlore.dev>
+In-Reply-To: <517374@nixpkgs.nixlore.dev>
+References: <517374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517349#issuecomment-4390337213
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517374
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry but I already made PRs for the last 3 🥲
-
-Sorry!, I just looked at MathPari, and assume the rest weren't fix either. 
-Updated!
+Merged into wip-home-assistant as 7e2263ce04749ded4d32d1dc486a9eef7d5999d8.
