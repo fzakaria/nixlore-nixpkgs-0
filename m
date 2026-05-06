@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/btrbk: add extraArgs option
-Date: Sun, 03 May 2026 10:59:39 +0000
-Message-ID: <460724.c4366003653@nixpkgs.nixlore.dev>
+Date: Wed, 06 May 2026 22:27:16 +0000
+Message-ID: <460724.merged.1778106436@nixpkgs.nixlore.dev>
 In-Reply-To: <460724@nixpkgs.nixlore.dev>
 References: <460724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460724#issuecomment-4366003653
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460724
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2994
+Merged into master as dc25e85e7291ec9a0569997355c6183b36f63dc8.
