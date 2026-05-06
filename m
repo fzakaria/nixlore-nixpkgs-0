@@ -1,176 +1,203 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lupa: gate devendoring on meta.available
-Date: Wed, 06 May 2026 19:53:32 +0000
-Message-ID: <517405.c4391543372@nixpkgs.nixlore.dev>
-In-Reply-To: <517405@nixpkgs.nixlore.dev>
-References: <517405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hiredis: 1.2.0 -> 1.3.0, adopt
+Date: Wed, 06 May 2026 19:54:24 +0000
+Message-ID: <517392.c4391553505@nixpkgs.nixlore.dev>
+In-Reply-To: <517392@nixpkgs.nixlore.dev>
+References: <517392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517405#issuecomment-4391543372
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517392#issuecomment-4391553505
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 517405 --extra-nixpkgs-config '{  }'`
-Commit: `4208ef5bf1f076a7b0dcc472700ee15c60f18522`
+Command: `nixpkgs-review pr 517392`
+Commit: [`1bb4c6be164ea1aa78987c7bf41605508a95d553`](https://github.com/NixOS/nixpkgs/commit/1bb4c6be164ea1aa78987c7bf41605508a95d553) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1bb4c6be164ea1aa78987c7bf41605508a95d553..pull/517392/head))
+Merge: [`ce1d1a460c30990b1e3b8197c4e0927cb40c23ca`](https://github.com/NixOS/nixpkgs/commit/ce1d1a460c30990b1e3b8197c4e0927cb40c23ca)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/25455136506
 
 ---
 ### `x86_64-linux`
 
-  :x: 12 packages failed to build:
+  :x: 1 package failed to build:
 
-- python313Packages.ax-platform
-- python313Packages.ax-platform.dist
-- python313Packages.optuna-dashboard
-- python313Packages.optuna-dashboard.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pymoo
-- python313Packages.pymoo.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+- libjson-rpc-cpp
 
-  :white_check_mark: 44 packages built:
+  :white_check_mark: 34 packages built:
 
-- ha-mcp
-- ha-mcp.dist
-- heretic (python313Packages.heretic-llm)
-- heretic.dist (python313Packages.heretic-llm.dist)
-- mcp-nixos
-- mcp-nixos.dist
-- oterm
-- oterm.dist
-- python313Packages.fastmcp
-- python313Packages.fastmcp.dist
-- python313Packages.lupa
-- python313Packages.lupa.dist
-- python313Packages.optuna
-- python313Packages.optuna.dist
-- python313Packages.pyannote-pipeline
-- python313Packages.pyannote-pipeline.dist
-- python313Packages.pydocket
-- python313Packages.pydocket.dist
-- python313Packages.wikitextprocessor
-- python313Packages.wikitextprocessor.dist
-- python313Packages.wiktextract
-- python313Packages.wiktextract.dist
-- python314Packages.ax-platform
-- python314Packages.ax-platform.dist
-- python314Packages.heretic-llm
-- python314Packages.heretic-llm.dist
-- python314Packages.lupa
-- python314Packages.lupa.dist
-- python314Packages.optuna
-- python314Packages.optuna-dashboard
-- python314Packages.optuna-dashboard.dist
-- python314Packages.optuna.dist
-- python314Packages.pyannote-audio
-- python314Packages.pyannote-audio.dist
-- python314Packages.pyannote-pipeline
-- python314Packages.pyannote-pipeline.dist
-- python314Packages.pymoo
-- python314Packages.pymoo.dist
-- python314Packages.whisperx
-- python314Packages.whisperx.dist
-- python314Packages.wikitextprocessor
-- python314Packages.wikitextprocessor.dist
-- python314Packages.wiktextract
-- python314Packages.wiktextract.dist
+- alive2
+- ccache
+- ccache.man
+- ccacheStdenv
+- ccacheWrapper
+- collectd
+- gawk-with-extensions
+- gawkextlib.redis
+- gvm-libs
+- hiredis
+- luanti
+- luanti-server
+- ntopng
+- ollama-vulkan
+- opensmtpd-table-redis
+- openvas-scanner
+- php82Extensions.relay
+- php83Extensions.relay
+- phpExtensions.relay (php84Extensions.relay)
+- php85Extensions.relay
+- postgresql14Packages.pg-gvm
+- postgresql15Packages.pg-gvm
+- postgresql16Packages.pg-gvm
+- postgresqlPackages.pg-gvm (postgresql17Packages.pg-gvm)
+- postgresql18Packages.pg-gvm
+- redis-plus-plus
+- rsyslog
+- suricata
+- syslogng
+- syslogng.man
+- unbound-full
+- unbound-full.lib
+- unbound-full.man
+- webdis
+
+---
+
+Error logs: `x86_64-linux`
+
+libjson-rpc-cpp
+<pre>[ 38%] Building CXX object src/stubgenerator/CMakeFiles/libjsonrpcstub.dir/client/pyclientstubgenerator.cpp.o
+[ 39%] Building CXX object src/stubgenerator/CMakeFiles/libjsonrpcstub.dir/codegenerator.cpp.o
+[ 41%] Building CXX object src/stubgenerator/CMakeFiles/libjsonrpcstub.dir/helper/cpphelper.cpp.o
+[ 42%] Building CXX object src/stubgenerator/CMakeFiles/libjsonrpcstub.dir/server/cppserverstubgenerator.cpp.o
+[ 43%] Building CXX object src/stubgenerator/CMakeFiles/libjsonrpcstub.dir/stubgenerator.cpp.o
+[ 45%] Building CXX object src/stubgenerator/CMakeFiles/libjsonrpcstub.dir/stubgeneratorfactory.cpp.o
+[ 46%] Linking CXX shared library ../../lib/libjsonrpccpp-stub.so
+[ 46%] Built target libjsonrpcstub
+[ 46%] Built target manpage
+[ 47%] Building CXX object src/stubgenerator/CMakeFiles/jsonrpcstub.dir/main.cpp.o
+[ 49%] Linking CXX executable ../../bin/jsonrpcstub
+/nix/store/p2vkw5s89ff1fs2d2rxqxiqil9s0jpcm-binutils-2.46/bin/ld.bfd: ../../lib/libjsonrpccpp-common.so.1.4.1: undefined reference to `Json::Value::operator[](char const*)&#x27;
+/nix/store/p2vkw5s89ff1fs2d2rxqxiqil9s0jpcm-binutils-2.46/bin/ld.bfd: ../../lib/libjsonrpccpp-common.so.1.4.1: undefined reference to `Json::Value::isMember(char const*) const&#x27;
+/nix/store/p2vkw5s89ff1fs2d2rxqxiqil9s0jpcm-binutils-2.46/bin/ld.bfd: ../../lib/libjsonrpccpp-common.so.1.4.1: undefined reference to `Json::Value::operator[](std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;) const&#x27;
+/nix/store/p2vkw5s89ff1fs2d2rxqxiqil9s0jpcm-binutils-2.46/bin/ld.bfd: ../../lib/libjsonrpccpp-common.so.1.4.1: undefined reference to `Json::Value::isMember(std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;) const&#x27;
+/nix/store/p2vkw5s89ff1fs2d2rxqxiqil9s0jpcm-binutils-2.46/bin/ld.bfd: ../../lib/libjsonrpccpp-common.so.1.4.1: undefined reference to `Json::Value::operator[](std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;)&#x27;
+collect2: error: ld returned 1 exit status
+make[2]: *** [src/stubgenerator/CMakeFiles/jsonrpcstub.dir/build.make:105: bin/jsonrpcstub] Error 1
+make[1]: *** [CMakeFiles/Makefile2:402: src/stubgenerator/CMakeFiles/jsonrpcstub.dir/all] Error 2
+make: *** [Makefile:166: all] Error 2</pre>
 
 ---
 ### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  :x: 1 package failed to build:
 
-- mcp-nixos
-- mcp-nixos.dist
+- libjson-rpc-cpp
 
-  :white_check_mark: 54 packages built:
+  :white_check_mark: 34 packages built:
 
-- ha-mcp
-- ha-mcp.dist
-- heretic (python313Packages.heretic-llm)
-- heretic.dist (python313Packages.heretic-llm.dist)
-- oterm
-- oterm.dist
-- python313Packages.ax-platform
-- python313Packages.ax-platform.dist
-- python313Packages.fastmcp
-- python313Packages.fastmcp.dist
-- python313Packages.lupa
-- python313Packages.lupa.dist
-- python313Packages.optuna
-- python313Packages.optuna-dashboard
-- python313Packages.optuna-dashboard.dist
-- python313Packages.optuna.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pyannote-pipeline
-- python313Packages.pyannote-pipeline.dist
-- python313Packages.pydocket
-- python313Packages.pydocket.dist
-- python313Packages.pymoo
-- python313Packages.pymoo.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- python313Packages.wikitextprocessor
-- python313Packages.wikitextprocessor.dist
-- python313Packages.wiktextract
-- python313Packages.wiktextract.dist
-- python314Packages.ax-platform
-- python314Packages.ax-platform.dist
-- python314Packages.heretic-llm
-- python314Packages.heretic-llm.dist
-- python314Packages.lupa
-- python314Packages.lupa.dist
-- python314Packages.optuna
-- python314Packages.optuna-dashboard
-- python314Packages.optuna-dashboard.dist
-- python314Packages.optuna.dist
-- python314Packages.pyannote-audio
-- python314Packages.pyannote-audio.dist
-- python314Packages.pyannote-pipeline
-- python314Packages.pyannote-pipeline.dist
-- python314Packages.pymoo
-- python314Packages.pymoo.dist
-- python314Packages.whisperx
-- python314Packages.whisperx.dist
-- python314Packages.wikitextprocessor
-- python314Packages.wikitextprocessor.dist
-- python314Packages.wiktextract
-- python314Packages.wiktextract.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+- alive2
+- ccache
+- ccache.man
+- ccacheStdenv
+- ccacheWrapper
+- collectd
+- gawk-with-extensions
+- gawkextlib.redis
+- gvm-libs
+- hiredis
+- luanti
+- luanti-server
+- ntopng
+- ollama-vulkan
+- opensmtpd-table-redis
+- openvas-scanner
+- php82Extensions.relay
+- php83Extensions.relay
+- phpExtensions.relay (php84Extensions.relay)
+- php85Extensions.relay
+- postgresql14Packages.pg-gvm
+- postgresql15Packages.pg-gvm
+- postgresql16Packages.pg-gvm
+- postgresqlPackages.pg-gvm (postgresql17Packages.pg-gvm)
+- postgresql18Packages.pg-gvm
+- redis-plus-plus
+- rsyslog
+- suricata
+- syslogng
+- syslogng.man
+- unbound-full
+- unbound-full.lib
+- unbound-full.man
+- webdis
 
 ---
 
 Error logs: `aarch64-linux`
 
-mcp-nixos
-<pre>        if text_file is None:
-            pytest.skip(&quot;no small text file found in first store entry&quot;)
+libjson-rpc-cpp
+<pre>[ 38%] Building CXX object src/stubgenerator/CMakeFiles/libjsonrpcstub.dir/client/pyclientstubgenerator.cpp.o
+[ 39%] Building CXX object src/stubgenerator/CMakeFiles/libjsonrpcstub.dir/codegenerator.cpp.o
+[ 41%] Building CXX object src/stubgenerator/CMakeFiles/libjsonrpcstub.dir/helper/cpphelper.cpp.o
+[ 42%] Building CXX object src/stubgenerator/CMakeFiles/libjsonrpcstub.dir/server/cppserverstubgenerator.cpp.o
+[ 43%] Building CXX object src/stubgenerator/CMakeFiles/libjsonrpcstub.dir/stubgenerator.cpp.o
+[ 45%] Building CXX object src/stubgenerator/CMakeFiles/libjsonrpcstub.dir/stubgeneratorfactory.cpp.o
+[ 46%] Linking CXX shared library ../../lib/libjsonrpccpp-stub.so
+[ 46%] Built target libjsonrpcstub
+[ 46%] Built target manpage
+[ 47%] Building CXX object src/stubgenerator/CMakeFiles/jsonrpcstub.dir/main.cpp.o
+[ 49%] Linking CXX executable ../../bin/jsonrpcstub
+/nix/store/lp42hn5ax7xf2j5vlyfggjrj9hdmddpi-binutils-2.46/bin/ld.bfd: ../../lib/libjsonrpccpp-common.so.1.4.1: undefined reference to `Json::Value::operator[](char const*)&#x27;
+/nix/store/lp42hn5ax7xf2j5vlyfggjrj9hdmddpi-binutils-2.46/bin/ld.bfd: ../../lib/libjsonrpccpp-common.so.1.4.1: undefined reference to `Json::Value::isMember(char const*) const&#x27;
+/nix/store/lp42hn5ax7xf2j5vlyfggjrj9hdmddpi-binutils-2.46/bin/ld.bfd: ../../lib/libjsonrpccpp-common.so.1.4.1: undefined reference to `Json::Value::operator[](std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;) const&#x27;
+/nix/store/lp42hn5ax7xf2j5vlyfggjrj9hdmddpi-binutils-2.46/bin/ld.bfd: ../../lib/libjsonrpccpp-common.so.1.4.1: undefined reference to `Json::Value::isMember(std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;) const&#x27;
+/nix/store/lp42hn5ax7xf2j5vlyfggjrj9hdmddpi-binutils-2.46/bin/ld.bfd: ../../lib/libjsonrpccpp-common.so.1.4.1: undefined reference to `Json::Value::operator[](std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;)&#x27;
+collect2: error: ld returned 1 exit status
+make[2]: *** [src/stubgenerator/CMakeFiles/jsonrpcstub.dir/build.make:105: bin/jsonrpcstub] Error 1
+make[1]: *** [CMakeFiles/Makefile2:402: src/stubgenerator/CMakeFiles/jsonrpcstub.dir/all] Error 2
+make: *** [Makefile:166: all] Error 2</pre>
 
-        result = await _store_read(text_file, 2000)
-&gt;       assert &quot;Error&quot; not in result
-E       AssertionError: assert &#x27;Error&#x27; not in &#x27;File: /nix/... return None&#x27;
-E
-E         &#x27;Error&#x27; is contained here:
-E           File: /nix/store/z1pdwppy9nxf120i26mcm6x4hdz5ig8w-python3.13-click-8.3.1/lib/python3.13/site-packages/click/globals.py
-E           Size: 1.9 KB
-E
-E           from __future__ import annotations
-E           ...
-E
-E         ...Full output truncated (66 lines hidden), use &#x27;-vv&#x27; to show
+---
+### `x86_64-darwin` (sandbox = relaxed)
 
-tests/test_store.py:264: AssertionError
-=========================== short test summary info ============================
-FAILED tests/test_store.py::TestStoreReadTextFile::test_read_text_file - AssertionError: assert &#x27;Error&#x27; not in &#x27;File: /nix/... return None&#x27;
-================= 1 failed, 282 passed, 1 deselected in 4.42s ==================</pre>
+  :white_check_mark: 12 packages built:
+
+- alive2
+- ccache
+- ccache.man
+- ccacheStdenv
+- ccacheWrapper
+- gawk-with-extensions
+- gawkextlib.redis
+- hiredis
+- luanti
+- luanti-server
+- redis-plus-plus
+- webdis
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 16 packages built:
+
+- alive2
+- ccache
+- ccache.man
+- ccacheStdenv
+- ccacheWrapper
+- gawk-with-extensions
+- gawkextlib.redis
+- hiredis
+- luanti
+- luanti-server
+- php82Extensions.relay
+- php83Extensions.relay
+- phpExtensions.relay (php84Extensions.relay)
+- php85Extensions.relay
+- redis-plus-plus
+- webdis
