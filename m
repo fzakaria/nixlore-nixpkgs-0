@@ -1,111 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/73] python3Packages.peblar: 0.4.0 -> 0.5.1
-Date: Wed, 06 May 2026 16:42:26 +0000
-Message-ID: <517365.patch.a441adc780ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/73] python3Packages.matter-python-client: 0.4.3 -> 0.6.4
+Date: Wed, 06 May 2026 16:42:27 +0000
+Message-ID: <517365.patch.b745b1749c7c@nixpkgs.nixlore.dev>
 In-Reply-To: <517365@nixpkgs.nixlore.dev>
 References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/a441adc780ab88827bcc9d3b3f3a43fa8c3706bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/b745b1749c7c205557a8aae44a4f29a0b271f2ec
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frenck/python-peblar/compare/v0.4.0...v0.5.1
-
-Changelog: https://github.com/frenck/python-peblar/releases/tag/v0.5.1
+Diff: https://github.com/matter-js/matterjs-server/compare/v0.4.3...v0.6.4
 ---
- .../python-modules/peblar/default.nix         | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ .../python-modules/matter-python-client/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/peblar/default.nix b/pkgs/development/python-modules/peblar/default.nix
-index e0443c9e40a7..e7f0ad548361 100644
---- a/pkgs/development/python-modules/peblar/default.nix
-+++ b/pkgs/development/python-modules/peblar/default.nix
-@@ -1,18 +1,19 @@
- {
-   lib,
-   aiohttp,
--  aresponses,
-+  aioresponses,
-   awesomeversion,
--  backoff,
-   buildPythonPackage,
-   fetchFromGitHub,
--  hatchling,
-   mashumaro,
-   orjson,
-+  poetry-core,
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytestCheckHook,
-+  rich,
-   syrupy,
-+  tenacity,
-   typer,
-   yarl,
-   zeroconf,
-@@ -20,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/matter-python-client/default.nix b/pkgs/development/python-modules/matter-python-client/default.nix
+index 40993c2a7499..26c3308dde0e 100644
+--- a/pkgs/development/python-modules/matter-python-client/default.nix
++++ b/pkgs/development/python-modules/matter-python-client/default.nix
+@@ -19,14 +19,14 @@
  
- buildPythonPackage rec {
-   pname = "peblar";
--  version = "0.4.0";
-+  version = "0.5.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "matter-python-client";
+-  version = "0.4.3";
++  version = "0.6.4";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "frenck";
-     repo = "python-peblar";
-     tag = "v${version}";
--    hash = "sha256-cHb/VTaa7tkePqV7eLpDSxrnY8hAnjshwtwyWmJnt/4=";
-+    hash = "sha256-58PIvbl0QqOrvEc2rIieImWSnGZVIrhVAwsN+fZcWT4=";
+     owner = "matter-js";
+     repo = "matterjs-server";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-SnOo6AQzkIqlZPTDe/dhA1EJ8oTBg37zfjiqheGYxIM=";
++    hash = "sha256-iHTc5PDlg4KvOY+oY9GU2l/pPNMrnmIyFqxjCL7w0kw=";
    };
  
-   postPatch = ''
-@@ -36,31 +37,33 @@ buildPythonPackage rec {
-       --replace-fail 'version = "0.0.0"' 'version = "${version}"'
-   '';
- 
--  build-system = [ hatchling ];
-+  build-system = [ poetry-core ];
- 
-   dependencies = [
-     aiohttp
-     awesomeversion
--    backoff
-     mashumaro
-     orjson
-+    tenacity
-     yarl
-   ];
- 
-   optional-dependencies = {
-     cli = [
-+      rich
-       typer
-       zeroconf
-     ];
-   };
- 
-   nativeCheckInputs = [
--    aresponses
-+    aioresponses
-     pytest-asyncio
-     pytest-cov-stub
-     pytestCheckHook
-     syrupy
--  ];
-+  ]
-+  ++ lib.concatAttrValues optional-dependencies;
- 
-   pythonImportsCheck = [ "peblar" ];
- 
-@@ -69,6 +72,7 @@ buildPythonPackage rec {
-     homepage = "https://github.com/frenck/python-peblar";
-     changelog = "https://github.com/frenck/python-peblar/releases/tag/v${version}";
-     license = lib.licenses.mit;
-+    mainProgram = "peblar";
-     maintainers = with lib.maintainers; [ fab ];
-   };
- }
+   sourceRoot = "${finalAttrs.src.name}/python_client";
