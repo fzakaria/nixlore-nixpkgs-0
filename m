@@ -1,97 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/73] python3Packages.wled: 0.21.0 -> 0.22.0
-Date: Wed, 06 May 2026 16:41:55 +0000
-Message-ID: <517365.patch.8f0bf4f72cbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/73] python3Packages.victron-ble-ha-parser: 0.6.3 -> 0.7.0
+Date: Wed, 06 May 2026 16:41:56 +0000
+Message-ID: <517365.patch.6518f03e3884@nixpkgs.nixlore.dev>
 In-Reply-To: <517365@nixpkgs.nixlore.dev>
 References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/8f0bf4f72cbbab029e888c3e4e08552c991df023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/6518f03e38840d5255a29a9d60ec73e5a46bf4e1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/frenck/python-wled/releases/tag/v0.22.0
----
- .../python-modules/wled/default.nix           | 26 ++++++++++++-------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+Diff: https://github.com/rajlaud/victron-ble-ha-parser/compare/v0.6.3...v0.7.0
 
-diff --git a/pkgs/development/python-modules/wled/default.nix b/pkgs/development/python-modules/wled/default.nix
-index fa438c2bc15a..8aa2d8395ae3 100644
---- a/pkgs/development/python-modules/wled/default.nix
-+++ b/pkgs/development/python-modules/wled/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   aiohttp,
--  aresponses,
-+  aioresponses,
-   awesomeversion,
-   backoff,
-   buildPythonPackage,
-@@ -14,27 +14,28 @@
-   pytest-cov-stub,
-   pytest-xdist,
-   pytestCheckHook,
-+  syrupy,
-   typer,
-   yarl,
-   zeroconf,
- }:
+Changelog: https://github.com/rajlaud/victron-ble-ha-parser/releases/tag/v0.7.0
+---
+ .../python-modules/victron-ble-ha-parser/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/victron-ble-ha-parser/default.nix b/pkgs/development/python-modules/victron-ble-ha-parser/default.nix
+index e8cd7406c3d8..017eba061d57 100644
+--- a/pkgs/development/python-modules/victron-ble-ha-parser/default.nix
++++ b/pkgs/development/python-modules/victron-ble-ha-parser/default.nix
+@@ -10,14 +10,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "wled";
--  version = "0.21.0";
-+  version = "0.22.0";
+ buildPythonPackage rec {
+   pname = "victron-ble-ha-parser";
+-  version = "0.6.3";
++  version = "0.7.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "frenck";
-     repo = "python-wled";
--    tag = "v${version}";
--    hash = "sha256-yJ7tiJWSOpkkLwKXo4lYlDrp1FEJ/cGoDaXJamY4ARg=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-CUTuIQf6gj9teLicIOtu1FUsYiYXtKeLNuDbNh/21sc=";
+     owner = "rajlaud";
+     repo = "victron-ble-ha-parser";
+     tag = "v${version}";
+-    hash = "sha256-wSkTIX1TTP2geU7bgsdJj6Nv5SIGgd6k84G7tRCo3O0=";
++    hash = "sha256-WbJ0OQHTWigszOQ03427Nk6xfKqTHcPQ63tcSvG3x/k=";
    };
  
-   postPatch = ''
-     # Upstream doesn't set a version for the pyproject.toml
-     substituteInPlace pyproject.toml \
--      --replace-fail "0.0.0" "${version}"
-+      --replace-fail "0.0.0" "${finalAttrs.version}"
-   '';
- 
-   build-system = [ poetry-core ];
-@@ -57,11 +58,18 @@ buildPythonPackage rec {
-   };
- 
-   nativeCheckInputs = [
--    aresponses
-+    aioresponses
-     pytest-asyncio
-     pytest-cov-stub
-     pytest-xdist
-     pytestCheckHook
-+    syrupy
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-+
-+  disabledTests = [
-+    # wled release table rendering is inconsistent
-+    "test_releases_command"
-   ];
- 
-   pythonImportsCheck = [ "wled" ];
-@@ -69,8 +77,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Asynchronous Python client for WLED";
-     homepage = "https://github.com/frenck/python-wled";
--    changelog = "https://github.com/frenck/python-wled/releases/tag/v${version}";
-+    changelog = "https://github.com/frenck/python-wled/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ hexa ];
-   };
--}
-+})
+   build-system = [ setuptools ];
