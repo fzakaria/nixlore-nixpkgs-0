@@ -1,56 +1,50 @@
 From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/67] vscode-extensions.anthropic.claude-code: 2.1.138 -> 2.1.140
-Date: Wed, 06 May 2026 07:42:05 +0000
-Message-ID: <517170.patch.5dcf984ea13a@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/67] claude-code: fix voice mode native module load on Linux
+Date: Wed, 06 May 2026 07:42:06 +0000
+Message-ID: <517170.patch.b5601e9be764@nixpkgs.nixlore.dev>
 In-Reply-To: <517170@nixpkgs.nixlore.dev>
 References: <517170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517170/commits/5dcf984ea13ac4a01d8ab2ebbe5d51175f9c923a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517170/commits/b5601e9be7644d6f24ad5673c41f7467030e7a5a
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
-(cherry picked from commit 892c896f98f1ac71f05ae8306ec4e7b983151b65)
----
- .../extensions/anthropic.claude-code/default.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+The bun-compiled binary embeds audio-capture.node (cpal + alsa-rs),
+which dlopens libasound.so.2 at runtime. Because the native module
+lives inside bun's virtual filesystem, autoPatchelfHook can't reach it
+during the build, so on Linux the load fails and /voice prints the
+"install SoX" fallback message.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index 482ca93db108..96a059303275 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -21,26 +21,26 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
-       sources = {
-         "x86_64-linux" = {
-           arch = "linux-x64";
--          hash = "sha256-6mLUxHFQOlDRsNrmS8HoczrxhBxKMnku47SZzLCW87k=";
-+          hash = "sha256-av844ENiMjenpHu5HOFHotAZ2OcZETpuxhfrKW/GYRk=";
-         };
-         "aarch64-linux" = {
-           arch = "linux-arm64";
--          hash = "sha256-x5HBuPHDH81gXoCAA0UhsyDfKmq37C7FauAMDTXsVv0=";
-+          hash = "sha256-LKGZ2TWJWVhn2D6NmQFszB3B/kf3FJd6+PR6ZZ2r1Hc=";
-         };
-         "x86_64-darwin" = {
-           arch = "darwin-x64";
--          hash = "sha256-geBnM2AmZPSmxF6uHGNysRM7ujx3tluda6yYW5nzaXQ=";
-+          hash = "sha256-n/wWN6SeRPUTX2X/0eXDRUy4UM0nYT3Yk8gVxy4wyXc=";
-         };
-         "aarch64-darwin" = {
-           arch = "darwin-arm64";
--          hash = "sha256-13LvDqpmzYmRi2EugJH1t7h6azzGcJAusOSMXcnXC40=";
-+          hash = "sha256-oW16SY7D7q6/3PyWSBz04/JU1T8x6DnIkTe3+T/RSzY=";
-         };
-       };
-     in
-     {
-       name = "claude-code";
-       publisher = "anthropic";
--      version = "2.1.138";
-+      version = "2.1.140";
-     }
-     // sources.${stdenvNoCC.hostPlatform.system}
-       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+Expose alsa-lib via LD_LIBRARY_PATH so the native module loads.
+
+(cherry picked from commit dbacac5678f3f800a68f9e33542d6aa12ef38bcb)
+---
+ pkgs/by-name/cl/claude-code/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+index ace41055c5f9..e7b6b4190de9 100644
+--- a/pkgs/by-name/cl/claude-code/package.nix
++++ b/pkgs/by-name/cl/claude-code/package.nix
+@@ -9,6 +9,7 @@
+   installShellFiles,
+   makeBinaryWrapper,
+   autoPatchelfHook,
++  alsa-lib,
+   procps,
+   ripgrep,
+   bubblewrap,
+@@ -56,7 +57,9 @@ stdenv.mkDerivation (finalAttrs: {
+       --set-default FORCE_AUTOUPDATE_PLUGINS 1 \
+       --set DISABLE_INSTALLATION_CHECKS 1 \
+       --set USE_BUILTIN_RIPGREP 0 \
+-      --prefix PATH : ${
++      ${lib.optionalString stdenv.hostPlatform.isLinux ''
++        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ alsa-lib ]} \
++      ''}--prefix PATH : ${
+         lib.makeBinPath (
+           [
+             # claude-code uses [node-tree-kill](https://github.com/pkrumins/node-tree-kill) which requires procps's pgrep(darwin) or ps(linux)
