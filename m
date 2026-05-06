@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valkey: 9.0.3 -> 9.0.4
-Date: Wed, 06 May 2026 09:30:25 +0000
-Message-ID: <517239.patch.4e3783bc8301@nixpkgs.nixlore.dev>
-In-Reply-To: <517239@nixpkgs.nixlore.dev>
-References: <517239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-lighthouse: 13.1.0 -> 13.2.0
+Date: Wed, 06 May 2026 09:31:41 +0000
+Message-ID: <517096.c4386751001@nixpkgs.nixlore.dev>
+In-Reply-To: <517096@nixpkgs.nixlore.dev>
+References: <517096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517239/commits/4e3783bc83019dfcc5a17b7569412436a3f58503
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517096#issuecomment-4386751001
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/valkey/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-index b11bcdfa4960..5898430b732d 100644
---- a/pkgs/by-name/va/valkey/package.nix
-+++ b/pkgs/by-name/va/valkey/package.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "valkey";
--  version = "9.0.3";
-+  version = "9.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "valkey-io";
-     repo = "valkey";
-     rev = finalAttrs.version;
--    hash = "sha256-cic4XBRFcSyttaMK6grzmi/RmrZiLRnYjMwGiU9teMw=";
-+    hash = "sha256-FDm6i6G6h9WapMTj7ke4YtOjZ4rwIJZGONunQi0v7CE=";
-   };
- 
-   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517096`
+Commit: `c9928880cc497b8f4af9290caab1db3f933445f3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- google-lighthouse
