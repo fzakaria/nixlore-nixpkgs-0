@@ -1,12 +1,12 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_mutt_before_2.3.2_has_an_infinite_loop_in_data=5Fobject=5Ft?= =?utf-8?q?o=5Fstream_in_=E2=80=A6?=
-Date: Wed, 06 May 2026 10:46:53 +0000
-Message-ID: <517166.closed.1778064413@nixpkgs.nixlore.dev>
-In-Reply-To: <517166@nixpkgs.nixlore.dev>
-References: <517166@nixpkgs.nixlore.dev>
+Subject: Re: mutt before 2.3.2 has a show_sig_summary NULL pointer dereference.
+Date: Wed, 06 May 2026 10:47:06 +0000
+Message-ID: <517165.closed.1778064426@nixpkgs.nixlore.dev>
+In-Reply-To: <517165@nixpkgs.nixlore.dev>
+References: <517165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517165
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
