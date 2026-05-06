@@ -1,31 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jsonplaceholder: 0.3.3-unstable-2021-06-14 -> 0-unstable-2021-06-14
-Date: Wed, 06 May 2026 09:44:23 +0000
-Message-ID: <517244.patch.b64514e0b40c@nixpkgs.nixlore.dev>
-In-Reply-To: <517244@nixpkgs.nixlore.dev>
-References: <517244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xhtml1: set license
+Date: Wed, 06 May 2026 09:45:12 +0000
+Message-ID: <517233.merged.1778060712@nixpkgs.nixlore.dev>
+In-Reply-To: <517233@nixpkgs.nixlore.dev>
+References: <517233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517244/commits/b64514e0b40ce6c7bbcbfdc95a7d89c7d3e59f9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517233
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/js/jsonplaceholder/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/js/jsonplaceholder/package.nix b/pkgs/by-name/js/jsonplaceholder/package.nix
-index 92ad875d22e9..93996f60ddfd 100644
---- a/pkgs/by-name/js/jsonplaceholder/package.nix
-+++ b/pkgs/by-name/js/jsonplaceholder/package.nix
-@@ -9,7 +9,7 @@
- 
- buildNpmPackage {
-   pname = "jsonplaceholder";
--  version = "0.3.3-unstable-2021-06-14";
-+  version = "0-unstable-2021-06-14";
- 
-   src = fetchFromGitHub {
-     owner = "typicode";
+Merged into master as 9aebf9441fc15f74b0cef7615f8531528decd4fc.
