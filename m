@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] tor: 0.4.9.6 -> 0.4.9.7
-Date: Wed, 06 May 2026 22:02:03 +0000
-Message-ID: <517455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor: 0.4.9.6 -> 0.4.9.7
+Date: Wed, 06 May 2026 22:02:04 +0000
+Message-ID: <517455.patch.ba4a24b7490a@nixpkgs.nixlore.dev>
+In-Reply-To: <517455@nixpkgs.nixlore.dev>
+References: <517455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517455/commits/ba4a24b7490abeb42547377531c797d870e68f85
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #517411.
+Release notes: https://gitlab.torproject.org/tpo/core/tor/-/raw/tor-0.4.9.7/ReleaseNotes
+TROVE: https://gitlab.torproject.org/tpo/core/team/-/wikis/NetworkTeam/TROVE
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+This release fixes several security issues:
+- TROVE-2026-008 is high severity
+- TROVE-2026-{006,007,009,010,011} are medium severity
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8edd9f0c508879a6503aa013b1c3f7a96289f241)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517455
-base-commit: 6a60aed670a9a034df47b0376754a043406de489
+ pkgs/by-name/to/tor/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/to/tor/package.nix b/pkgs/by-name/to/tor/package.nix
+index aa40ef52e6cc..116cefd84c32 100644
+--- a/pkgs/by-name/to/tor/package.nix
++++ b/pkgs/by-name/to/tor/package.nix
+@@ -46,11 +46,11 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tor";
+-  version = "0.4.9.6";
++  version = "0.4.9.7";
+ 
+   src = fetchurl {
+     url = "https://dist.torproject.org/tor-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-qJq6lwUumWOmVLQN8tRr4H6Ka24k5UN5F/2BrNkKcBc=";
++    hash = "sha256-WnQPMvaIrInAZjRcOLR7ooawxDlNNRslH/SLalOUYY8=";
+   };
+ 
+   outputs = [
