@@ -1,20 +1,37 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS test disk timeout, kernel panic
-Date: Wed, 06 May 2026 22:00:03 +0000
-Message-ID: <514181.c4392509804@nixpkgs.nixlore.dev>
-In-Reply-To: <514181@nixpkgs.nixlore.dev>
-References: <514181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/sources: remove absolute path literals
+Date: Wed, 06 May 2026 22:38:12 +0000
+Message-ID: <514226.c4392705181@nixpkgs.nixlore.dev>
+In-Reply-To: <514226@nixpkgs.nixlore.dev>
+References: <514226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514181#issuecomment-4392509804
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514226#issuecomment-4392705181
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, if I use [cachix/install-nix-action](https://github.com/cachix/install-nix-action/blob/master/install-nix.sh) on Git*Hub* actions (which AFAIK is also container-based), I can perform nixos tests just fine: https://github.com/dtomvan/puntbestanden/actions/runs/24625538344/job/72003762790#step:6:28594
+@rebmit 
 
-And I don't think it's doing anything fancy, except maybe [this part](https://github.com/cachix/install-nix-action/blob/8aa03977d8d733052d78f4e008a241fd1dbf36b3/install-nix.sh#L10-L13) where it adds a (host) udev rule for kvm. Is KVM actually supported on gitlab.com's CI runners?
+I'm not sure I understand the issue. Can you provide a minimal example where the old `absolutePath` and new `absolutePath` produce different results?
 
-Slightly offtopic
-Now that you mentioned it, my workflow only applying to GitHub and not GitLab is sadly yet another way I'm locked into github...
+Old:
+
+```nix
+absolutePath =
+  base: path: if lib.hasPrefix "/" path then path else toString (/. + "${base}/${path}");
+```
+
+New:
+
+```nix
+absolutePath =
+  base: path:
+  if lib.hasPrefix "/" path then
+    path
+  else if lib.hasPrefix "/" base then
+    "${base}/${path}"
+  else
+    "/${base}/${path}";
+```
