@@ -1,34 +1,51 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] filebench: adopt, update homepage
-Date: Wed, 06 May 2026 05:18:52 +0000
-Message-ID: <517140.patch.3005598a5be6@nixpkgs.nixlore.dev>
-In-Reply-To: <517140@nixpkgs.nixlore.dev>
-References: <517140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blockbench: 5.1.3 -> 5.1.4
+Date: Wed, 06 May 2026 05:21:06 +0000
+Message-ID: <517137.c4385340158@nixpkgs.nixlore.dev>
+In-Reply-To: <517137@nixpkgs.nixlore.dev>
+References: <517137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517140/commits/3005598a5be6e7133b9e974eb438901bf1859645
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517137#issuecomment-4385340158
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/filebench/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/filebench/package.nix b/pkgs/by-name/fi/filebench/package.nix
-index aaeb6cc49f4b..aceb41e77b8c 100644
---- a/pkgs/by-name/fi/filebench/package.nix
-+++ b/pkgs/by-name/fi/filebench/package.nix
-@@ -36,9 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "File system and storage benchmark that can generate both micro and macro workloads";
--    homepage = "https://sourceforge.net/projects/filebench/";
-+    homepage = "https://github.com/filebench/filebench";
-     license = lib.licenses.cddl;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.ryand56 ];
-     platforms = lib.platforms.linux;
-     mainProgram = "filebench";
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517137`
+Commit: [`d45400474af4b049fc7667569bb2fcb9d9574174`](https://github.com/NixOS/nixpkgs/commit/d45400474af4b049fc7667569bb2fcb9d9574174) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d45400474af4b049fc7667569bb2fcb9d9574174..pull/517137/head))
+Merge: [`bf4de372c498ac1627b219c56e3c6079e4005d58`](https://github.com/NixOS/nixpkgs/commit/bf4de372c498ac1627b219c56e3c6079e4005d58)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/25417775281
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- blockbench
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- blockbench
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- blockbench
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- blockbench
