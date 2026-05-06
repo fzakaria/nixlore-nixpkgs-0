@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_mutt_before_2.3.2_sometimes_truncates_the_hash=5Fpasswd_by_?= =?utf-8?q?one_byte_=E2=80=A6?=
-Date: Wed, 06 May 2026 10:47:48 +0000
-Message-ID: <517151.closed.1778064468@nixpkgs.nixlore.dev>
-In-Reply-To: <517151@nixpkgs.nixlore.dev>
-References: <517151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fltrdr: enable darwin support
+Date: Wed, 06 May 2026 10:49:51 +0000
+Message-ID: <517258.c4387255235@nixpkgs.nixlore.dev>
+In-Reply-To: <517258@nixpkgs.nixlore.dev>
+References: <517258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517151
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517258#issuecomment-4387255235
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517258`
+Commit: `0cf64ba9730416050bd68abeae05c794806b65a1`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fltrdr
