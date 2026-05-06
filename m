@@ -1,66 +1,58 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/incus-image: disable cloneConfig module
-Date: Wed, 06 May 2026 00:10:29 +0000
-Message-ID: <517069.patch.e09f967bc3a1@nixpkgs.nixlore.dev>
-In-Reply-To: <517069@nixpkgs.nixlore.dev>
-References: <517069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.luaossl: mark broken for lua 5.5
+Date: Wed, 06 May 2026 00:14:13 +0000
+Message-ID: <517070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517069/commits/e09f967bc3a1796f876171331308bcc5532fc7f6
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517070
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cloneConfig module can prevent the incus-create-nixos-config.service from
-running because it will already have generated a configuration.nix.
+- #516381
+- https://hydra.nixos.org/build/326830139
 
-Also modifies the test to hopefully catch that.
+```
+In file included from vendor/compat53/c-api/compat-5.3.c:7:
+vendor/compat53/c-api/compat-5.3.h:404:4: error: #error "unsupported Lua version (i.e. not Lua 5.1, 5.2, 5.3, or 5.4)"
+  404 | #  error "unsupported Lua version (i.e. not Lua 5.1, 5.2, 5.3, or 5.4)"
+      |    ^~~~~
+```
 
-Fixes 0f363a1cb4f1a29a95f94c27ca22e4bcca93224f
+Vendorred an upstream pull request.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/maintainers/scripts/incus/incus-container-image.nix      | 3 +++
- .../maintainers/scripts/incus/incus-virtual-machine-image.nix  | 3 +++
- nixos/tests/incus/incus-tests-module.nix                       | 1 +
- 3 files changed, 7 insertions(+)
-
-diff --git a/nixos/maintainers/scripts/incus/incus-container-image.nix b/nixos/maintainers/scripts/incus/incus-container-image.nix
-index 989f583307fe..8007e5cad018 100644
---- a/nixos/maintainers/scripts/incus/incus-container-image.nix
-+++ b/nixos/maintainers/scripts/incus/incus-container-image.nix
-@@ -32,6 +32,9 @@
-       };
-     };
- 
-+  # Disable the cloneConfig module. We have our own Service to generate a configuration.nix.
-+  installer.cloneConfig = false;
-+
-   networking = {
-     dhcpcd.enable = false;
-     useDHCP = false;
-diff --git a/nixos/maintainers/scripts/incus/incus-virtual-machine-image.nix b/nixos/maintainers/scripts/incus/incus-virtual-machine-image.nix
-index f06b43dc2675..e7d93a69094e 100644
---- a/nixos/maintainers/scripts/incus/incus-virtual-machine-image.nix
-+++ b/nixos/maintainers/scripts/incus/incus-virtual-machine-image.nix
-@@ -32,6 +32,9 @@
-       };
-     };
- 
-+  # Disable the cloneConfig module. We have our own Service to generate a configuration.nix.
-+  installer.cloneConfig = false;
-+
-   # Network
-   networking = {
-     dhcpcd.enable = false;
-diff --git a/nixos/tests/incus/incus-tests-module.nix b/nixos/tests/incus/incus-tests-module.nix
-index 69b0d3c13825..005317e02e72 100644
---- a/nixos/tests/incus/incus-tests-module.nix
-+++ b/nixos/tests/incus/incus-tests-module.nix
-@@ -164,6 +164,7 @@ in
- 
-                   with subtest("[${image_id}] default configuration.nix is created on first boot"):
-                       server.succeed(f"incus exec {instance_name} -- test -f /etc/nixos/configuration.nix")
-+                      server.succeed(f"incus exec {instance_name} -- grep -q 'default incus configuration' /etc/nixos/configuration.nix")
- 
-                   with subtest("[${image_id}] configuration.nix create service does not overwrite existing config"):
-                       server.succeed(f"incus exec {instance_name} -- systemctl restart incus-create-nixos-config.service")
+GitHub: https://github.com/NixOS/nixpkgs/pull/517070
+base-commit: ae48d975aa968e1516d396aed81a291d594e00f1
