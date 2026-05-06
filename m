@@ -1,15 +1,17 @@
 From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-runner: 12.9.0 -> 12.10.1
-Date: Wed, 06 May 2026 01:34:54 +0000
-Message-ID: <516167.c4384457643@nixpkgs.nixlore.dev>
-In-Reply-To: <516167@nixpkgs.nixlore.dev>
-References: <516167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libation: 13.3.5 -> 13.3.6
+Date: Wed, 06 May 2026 01:36:44 +0000
+Message-ID: <516440.r4232615673@nixpkgs.nixlore.dev>
+In-Reply-To: <516440@nixpkgs.nixlore.dev>
+References: <516440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516167#issuecomment-4384457643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516440#pullrequestreview-4232615673
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adamcstephens worth re-running your aarch passthru tests? My aarch runner passed sqlite3 but it's always been a bit flake-y.
+Approved.
+
+Reviewed-by: tebriel <tebriel@users.noreply.github.com>
