@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anadon" <anadon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lastools: 2.0.4 -> 2.0.5
-Date: Wed, 06 May 2026 00:57:06 +0000
-Message-ID: <517089.patch.f32a51dbf623@nixpkgs.nixlore.dev>
-In-Reply-To: <517089@nixpkgs.nixlore.dev>
-References: <517089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbpf: Update to use v1.7.0
+Date: Wed, 06 May 2026 00:57:37 +0000
+Message-ID: <517090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517089/commits/f32a51dbf6234f344895a43680d579309c89ea0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517090
+X-GitHub-Login: anadon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lastools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updating to use version 1.7.0.  This is important because it includes a guard for `bpf_stream_vprintk()` which is defined in "vmlinux.h" and the "vmlinux.h" one is considered better practice to use with modern CO-RE practice.
 
-diff --git a/pkgs/by-name/la/lastools/package.nix b/pkgs/by-name/la/lastools/package.nix
-index e66f3144d4e2..cfd05ce6fda6 100644
---- a/pkgs/by-name/la/lastools/package.nix
-+++ b/pkgs/by-name/la/lastools/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lastools";
--  version = "2.0.4";
-+  version = "2.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "LAStools";
-     repo = "LAStools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ow7zcvkenJ2j+tj2TxuEtK0dQEwzUtJ9f0wzt5/qimM=";
-+    hash = "sha256-eXBrx8gKagxp1J4BOX+f2cH0GkMX0GJ8ebVZw7qqioA=";
-   };
- 
-   patches = [
+## Things done
+
+Not much.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517090
+base-commit: 504700df3a2f90a5468046abfe11685f4ffe6b4e
