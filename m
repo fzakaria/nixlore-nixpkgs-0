@@ -1,49 +1,46 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] filebench: 1.4.9.1 -> 1.5-alpha3-unstable-2020-02-20
-Date: Wed, 06 May 2026 05:18:50 +0000
-Message-ID: <517140.patch.24092365ce6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] filebench: fix for gcc 15
+Date: Wed, 06 May 2026 05:18:51 +0000
+Message-ID: <517140.patch.b0bd0cdf9a58@nixpkgs.nixlore.dev>
 In-Reply-To: <517140@nixpkgs.nixlore.dev>
 References: <517140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517140/commits/24092365ce6d08df34310c8884c28708c72d7f1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517140/commits/b0bd0cdf9a5872bd1dd47c0ea401b5574b8f058d
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/filebench/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/fi/filebench/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/by-name/fi/filebench/package.nix b/pkgs/by-name/fi/filebench/package.nix
-index ed608e49aac3..1fd8500f7f2c 100644
+index 1fd8500f7f2c..aaeb6cc49f4b 100644
 --- a/pkgs/by-name/fi/filebench/package.nix
 +++ b/pkgs/by-name/fi/filebench/package.nix
-@@ -1,7 +1,7 @@
- {
+@@ -2,6 +2,8 @@
    lib,
    stdenv,
--  fetchurl,
-+  fetchFromGitHub,
+   fetchFromGitHub,
++  fetchpatch,
++
    autoreconfHook,
    bison,
    flex,
-@@ -9,11 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "filebench";
--  version = "1.4.9.1";
-+  version = "1.5-alpha3-unstable-2020-02-20";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/filebench/filebench-${finalAttrs.version}.tar.gz";
--    sha256 = "13hmx67lsz367sn8lrvz1780mfczlbiz8v80gig9kpkpf009yksc";
-+  src = fetchFromGitHub {
-+    owner = "filebench";
-+    repo = "filebench";
-+    rev = "22620e602cbbebad90c0bd041896ebccf70dbf5f";
-+    hash = "sha256-IVQSEUZOC+X3C994tnk0n3NI7yu2yPAWlPA7zdSbvlg=";
+@@ -18,6 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-IVQSEUZOC+X3C994tnk0n3NI7yu2yPAWlPA7zdSbvlg=";
    };
  
++  patches = [
++    (fetchpatch {
++      name = "gcc-15.patch";
++      url = "https://github.com/filebench/filebench/commit/82191902e44b7a136adb9285bcce3d4a52551b9e.patch?full_index=1";
++      hash = "sha256-Uf4DrHZl94m502C7MynMtYpon1886RLbXGKW6lYq1SI=";
++    })
++  ];
++
    nativeBuildInputs = [
+     autoreconfHook
+     bison
