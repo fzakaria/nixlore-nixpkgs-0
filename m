@@ -1,201 +1,110 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/lint-commits: confirm Git names/emails are present
-Date: Wed, 06 May 2026 13:34:18 +0000
-Message-ID: <517310.patch.617b39bfe949@nixpkgs.nixlore.dev>
-In-Reply-To: <517310@nixpkgs.nixlore.dev>
-References: <517310@nixpkgs.nixlore.dev>
+Subject: haskell.compiler.ghc948: Doesn't build anymore on darwin
+Date: Wed, 06 May 2026 13:34:22 +0000
+Message-ID: <517311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517310/commits/617b39bfe949fe80c18d93a1a46866a6ccde339b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517311
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prevents issues reported on Matrix by Jujutsu users,
-caused by people omitting these fields.
+### Nixpkgs version
 
-(cherry picked from commit 4d776b46703252665641da054efd97ac127ecfb7)
+- Unstable (26.05)
+
+### Describe the bug
+
+At latest since fdea16057723a4957f29571da8a38cabd255c5fa, ghc948 doesn't build anymore on macOS.
+
+### Steps to reproduce
+
+I don't have a mac, but many of my Haskell projects on Github use the macos runner. They started to fail beginning with the aforementioned commit:
+
+https://github.com/turion/rhine/actions/runs/25388768366/job/74457858607?pr=426
+
+In this job, ghc96 fails to build, which AFAIU is bootstrapped with ghc94.
+
+### Expected behaviour
+
+It just builds. 4bd9165a9165d7b5e33ae57f3eecbcb28fb231c9 is the last known-to-work commit.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+error: Cannot build '/nix/store/csqp7d4a05gyn3yf2xnj6629x5d38qiv-ghc-9.4.8.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/b2gr44xwhsw190ryghrffw1i6q9s5hqf-ghc-9.4.8
+         /nix/store/mdpfwj2gyqbwlkkkxbprhxncmb78j7y4-ghc-9.4.8-doc
+       Last 25 log lines:
+       > configure: Creating links for ghci wrapper
+       > configure: done.
+       > checking whether #! works in shell scripts... yes
+       > configure: $CC is not gcc; assuming it's a reasonably new C compiler
+       > checking whether CC supports -no-pie... no
+       > checking whether C compiler supports __atomic_ builtins... yes
+       > checking whether -latomic is needed for sub-word-sized atomic operations... no
+       > checking whether -latomic is needed for 64-bit atomic operations... no
+       > checking for extra options to pass gcc when compiling via C...
+       > checking whether C compiler has an LLVM back end... yes
+       > checking Setting up CFLAGS, LDFLAGS, IGNORE_LINKER_LD_FLAGS and CPPFLAGS... done
+       > checking Setting up CONF_CC_OPTS_STAGE0, CONF_GCC_LINKER_OPTS_STAGE0, CONF_LD_LINKER_OPTS_STAGE0 and CONF_CPP_OPTS_STAGE0... done
+       > checking Setting up CONF_CC_OPTS_STAGE1, CONF_GCC_LINKER_OPTS_STAGE1, CONF_LD_LINKER_OPTS_STAGE1 and CONF_CPP_OPTS_STAGE1... done
+       > checking Setting up CONF_CC_OPTS_STAGE2, CONF_GCC_LINKER_OPTS_STAGE2, CONF_LD_LINKER_OPTS_STAGE2 and CONF_CPP_OPTS_STAGE2... done
+       > checking whether ld64 requires -no_fixup_chains... yes
+       > checking whether ld64 requires -no_fixup_chains... yes
+       > checking whether ld64 requires -no_fixup_chains... yes
+       > checking whether ld64 requires -no_fixup_chains... yes
+       > checking whether clang supports --target... yes
+       > checking whether /nix/store/rwsbw420hcq148hifv7fga6r4g0k1dw8-clang-wrapper-21.1.8/bin/cc -std=gnu23 supports --target... yes
+       > checking whether /nix/store/rwsbw420hcq148hifv7fga6r4g0k1dw8-clang-wrapper-21.1.8/bin/cc -std=gnu23 supports --target... yes
+       > checking C++ standard library flavour... libc++
+       > checking for linkage against 'c++ c++abi'... failed
+       > checking for linkage against 'c++ cxxrt'... failed
+       > configure: error: Failed to find C++ standard library
+       For full logs, run:
+         nix log /nix/store/csqp7d4a05gyn3yf2xnj6629x5d38qiv-ghc-9.4.8.drv
+```
+
+### Additional context
+
+I'm not 100% sure whether nix-darwin is used, but after skimming through https://github.com/cachix/install-nix-action I believe that not.
+
+### System metadata
+
+(Not applicable, the build failure appears on a Github runner)
+
+### Are you using nix-darwin?
+
+No, I am not using nix-darwin.
+
+### Notify maintainers
+
+@guibou @cdepillabout @maralorn @sternenseemann @wolfgangwalther
+
 ---
- ci/github-script/get-pr-commit-details.js | 34 +++++++---
- ci/github-script/lint-commits.js          | 76 +++++++++++++++++++++--
- 2 files changed, 97 insertions(+), 13 deletions(-)
 
-diff --git a/ci/github-script/get-pr-commit-details.js b/ci/github-script/get-pr-commit-details.js
-index fcccfeacd75e..b268e7cf6202 100644
---- a/ci/github-script/get-pr-commit-details.js
-+++ b/ci/github-script/get-pr-commit-details.js
-@@ -2,6 +2,17 @@
- const { promisify } = require('node:util')
- const execFile = promisify(require('node:child_process').execFile)
- 
-+/**
-+ * @typedef {{
-+ *  subject: string,
-+ *  sha: string,
-+ *  author: { name: string, email: string },
-+ *  committer: { name: string, email: string}
-+ *  changedPaths: string[],
-+ *  changedPathSegments: Set<string>,
-+ * }} Commit
-+ */
-+
- /**
-  * @param {{
-  *  args: string[]
-@@ -34,12 +45,7 @@ async function runGit({ args, repoPath, core, quiet }) {
-  *  repoPath?: string,
-  * }} GetCommitMessagesForPRProps
-  *
-- * @returns {Promise<{
-- *  subject: string,
-- *  sha: string,
-- *  changedPaths: string[],
-- *  changedPathSegments: Set<string>,
-- * }[]>}
-+ * @returns {Promise<Commit[]>}
-  */
- async function getCommitDetailsForPR({ core, pr, repoPath }) {
-   await runGit({
-@@ -70,17 +76,25 @@ async function getCommitDetailsForPR({ core, pr, repoPath }) {
- 
-   return Promise.all(
-     shas.map(async (sha) => {
--      // Subject first, then a blank line, then filenames.
-+      // Subject, author name, author email, committer name, committer email (all tab-seperated)
-+      // then a blank line, then filenames.
-       const result = (
-         await runGit({
--          args: ['log', '--format=%s', '--name-only', '-1', sha],
-+          args: [
-+            'log',
-+            '--format=%s\t%aN\t%aE\t%cN\t%cE',
-+            '--name-only',
-+            '-1',
-+            sha,
-+          ],
-           repoPath,
-           core,
-           quiet: true,
-         })
-       ).stdout.split('\n')
- 
--      const subject = result[0]
-+      const [subject, authorName, authorEmail, committerName, committerEmail] =
-+        result[0].split('\t')
- 
-       const changedPaths = result.slice(2, -1)
- 
-@@ -91,6 +105,8 @@ async function getCommitDetailsForPR({ core, pr, repoPath }) {
-       return {
-         sha,
-         subject,
-+        author: { name: authorName, email: authorEmail },
-+        committer: { name: committerName, email: committerEmail },
-         changedPaths,
-         changedPathSegments,
-       }
-diff --git a/ci/github-script/lint-commits.js b/ci/github-script/lint-commits.js
-index 1aa18e9477b0..0828db23a2bc 100644
---- a/ci/github-script/lint-commits.js
-+++ b/ci/github-script/lint-commits.js
-@@ -2,15 +2,17 @@
- const { classify } = require('../supportedBranches.js')
- const { getCommitDetailsForPR } = require('./get-pr-commit-details.js')
- 
-+/** @typedef {import('./get-pr-commit-details.js').Commit} Commit */
-+
- /**
-  * @param {{
-  *  github: InstanceType<import('@actions/github/lib/utils').GitHub>,
-- *  context: import('@actions/github/lib/context').Context,
-+ *  context: typeof import('@actions/github').context,
-  *  core: import('@actions/core'),
-  *  repoPath?: string,
-- * }} CheckCommitMessagesProps
-+ * }} LintCommitsProps
-  */
--async function checkCommitMessages({ github, context, core, repoPath }) {
-+async function lintCommits({ github, context, core, repoPath }) {
-   // This check should only be run when we have the pull_request context.
-   const pull_number = context.payload.pull_request?.number
-   if (!pull_number) {
-@@ -48,6 +50,17 @@ async function checkCommitMessages({ github, context, core, repoPath }) {
- 
-   const commits = await getCommitDetailsForPR({ core, pr, repoPath })
- 
-+  await checkCommitMessages({ commits, core })
-+  await checkCommitMetadata({ commits, core })
-+}
-+
-+/**
-+ * @param {{
-+ *  commits: Commit[],
-+ *  core: import('@actions/core'),
-+ * }} CheckCommitMessagesProps
-+ */
-+async function checkCommitMessages({ commits, core }) {
-   const failures = new Set()
- 
-   const conventionalCommitTypes = [
-@@ -152,4 +165,59 @@ async function checkCommitMessages({ github, context, core, repoPath }) {
-   }
- }
- 
--module.exports = checkCommitMessages
-+/**
-+ * @param {{
-+ *  commits: Commit[],
-+ *  core: import('@actions/core'),
-+ * }} CheckGitFieldsProps
-+ */
-+async function checkCommitMetadata({ commits, core }) {
-+  const failures = new Set()
-+
-+  /** @type {(s: string) => boolean} */
-+  const isEmail = (s) => /^.+@.*$/.test(s)
-+
-+  for (const commit of commits) {
-+    if (!commit.author.name) {
-+      core.error(`Commit ${commit.sha} author's name field is missing`)
-+      failures.add(commit.sha)
-+    }
-+
-+    if (!commit.author.email || !isEmail(commit.author.email)) {
-+      core.error(
-+        `Commit ${commit.sha} author's email field is missing or invalid`,
-+      )
-+      failures.add(commit.sha)
-+    }
-+
-+    if (!commit.committer.name) {
-+      core.error(`Commit ${commit.sha} committer's name field is missing`)
-+      failures.add(commit.sha)
-+    }
-+
-+    if (!commit.committer.email || !isEmail(commit.committer.email)) {
-+      core.error(
-+        `Commit ${commit.sha} committer's email field is missing or invalid`,
-+      )
-+      failures.add(commit.sha)
-+    }
-+
-+    if (!failures.has(commit.sha)) {
-+      core.info(
-+        `Commit ${commit.sha}'s git fields passed our automated checks!`,
-+      )
-+    }
-+  }
-+
-+  if (failures.size !== 0) {
-+    core.error(
-+      'Please add the missing commit fields. ' +
-+        'You can use the noreply email address generated for you by GitHub ' +
-+        '(https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) ' +
-+        "if you'd like.",
-+    )
-+    core.setFailed('Committers: merging is discouraged.')
-+  }
-+}
-+
-+module.exports = lintCommits
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/517311
