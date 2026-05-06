@@ -1,17 +1,17 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy-bin: 1.37.2 -> 1.38.0
-Date: Wed, 06 May 2026 15:45:13 +0000
-Message-ID: <513985.r4237585678@nixpkgs.nixlore.dev>
-In-Reply-To: <513985@nixpkgs.nixlore.dev>
-References: <513985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xrandr: 1.5.3 -> 1.5.4
+Date: Wed, 06 May 2026 15:52:43 +0000
+Message-ID: <513642.r4237633377@nixpkgs.nixlore.dev>
+In-Reply-To: <513642@nixpkgs.nixlore.dev>
+References: <513642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513985#pullrequestreview-4237585678
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513642#pullrequestreview-4237633377
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: charludo <charludo@users.noreply.github.com>
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
