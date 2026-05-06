@@ -1,15 +1,29 @@
-From: "djacu" <djacu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy: fix deps fetch by pinning go and providing hashes
-Date: Wed, 06 May 2026 05:48:49 +0000
-Message-ID: <512623.c4385459144@nixpkgs.nixlore.dev>
-In-Reply-To: <512623@nixpkgs.nixlore.dev>
-References: <512623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clouddrive2: 1.0.5 -> 1.0.6
+Date: Wed, 06 May 2026 06:40:53 +0000
+Message-ID: <512751.c4385684221@nixpkgs.nixlore.dev>
+In-Reply-To: <512751@nixpkgs.nixlore.dev>
+References: <512751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512623#issuecomment-4385459144
-X-GitHub-Login: djacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512751#issuecomment-4385684221
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe the pomerium nixos test failure is unrelated. From the vm test output I posted above, `'pomerium.extensions.ssh.downstream_source_address' does not have an object factory` while envoy is applying pomerium's http-ingress listener. Starting with [pomerium v0.32.0](https://github.com/pomerium/pomerium/releases/tag/v0.32.0), pomerium's HTTP listener config unconditionally configures `envoy.filters.http.set_filter_state` with three `pomerium.extensions.ssh.*` keys. The factories for those keys are registered only in [`pomerium/envoy-custom`](https://github.com/pomerium/envoy-custom) — pomerium's own envoy build, which takes the same upstream envoy source we use and links extra extensions on top of it. I would say fixing pomerium is outside the scope of this PR.
+@L-Trump wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: L-Trump is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: L-Trump is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
