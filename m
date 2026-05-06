@@ -1,93 +1,97 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.sagemaker-mlflow: 0.3.0 -> 0.4.0
-Date: Wed, 06 May 2026 11:12:14 +0000
-Message-ID: <517275.patch.32709ae95a8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.mlflow-tracing: init at 3.12.0
+Date: Wed, 06 May 2026 11:12:15 +0000
+Message-ID: <517275.patch.e9b3be6ac7c6@nixpkgs.nixlore.dev>
 In-Reply-To: <517275@nixpkgs.nixlore.dev>
 References: <517275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517275/commits/32709ae95a8a3c68623006ef2f741fe2ab867e17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517275/commits/e9b3be6ac7c6180cf2d49ffbaaef0d935ad66683
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aws/sagemaker-mlflow/compare/v0.3.0...v0.4.0
-
-Changelog: https://github.com/aws/sagemaker-mlflow/releases/tag/v0.4.0
 ---
- .../sagemaker-mlflow/default.nix              | 29 ++++++++++++-------
- 1 file changed, 19 insertions(+), 10 deletions(-)
+ .../python-modules/mlflow-tracing/default.nix | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mlflow-tracing/default.nix
 
-diff --git a/pkgs/development/python-modules/sagemaker-mlflow/default.nix b/pkgs/development/python-modules/sagemaker-mlflow/default.nix
-index 3a84be94939d..06cfb393bdbe 100644
---- a/pkgs/development/python-modules/sagemaker-mlflow/default.nix
-+++ b/pkgs/development/python-modules/sagemaker-mlflow/default.nix
-@@ -8,23 +8,24 @@
- 
-   # dependencies
-   boto3,
--  mlflow,
-+  mlflow-skinny,
- 
-   # tests
-   pytestCheckHook,
-   scikit-learn,
- }:
- 
--buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/mlflow-tracing/default.nix b/pkgs/development/python-modules/mlflow-tracing/default.nix
+new file mode 100644
+index 000000000000..ca76c7112bad
+--- /dev/null
++++ b/pkgs/development/python-modules/mlflow-tracing/default.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  buildPythonPackage,
++  mlflow,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  cachetools,
++  databricks-sdk,
++  opentelemetry-api,
++  opentelemetry-proto,
++  opentelemetry-sdk,
++  packaging,
++  protobuf,
++  pydantic,
++
++  # tests
++  pytestCheckHook,
++}:
 +buildPythonPackage (finalAttrs: {
-   pname = "sagemaker-mlflow";
--  version = "0.3.0";
-+  version = "0.4.0";
-   pyproject = true;
++  pname = "mlflow-tracing";
++  inherit (mlflow) version;
++  pyproject = true;
 +  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "sagemaker-mlflow";
--    tag = "v${version}";
--    hash = "sha256-riCoUpao9QIrQMb7r9stJO/xTSsDfL+uNS664W5GRQc=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-QE40ZBW7N3GPC+eJqj5uzS3L+A6Wu2/LgHOiUsEXKMw=";
-   };
- 
-   build-system = [
-@@ -33,7 +34,7 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     boto3
--    mlflow
-+    mlflow-skinny
-   ];
- 
-   pythonImportsCheck = [ "sagemaker_mlflow" ];
-@@ -56,16 +57,24 @@ buildPythonPackage rec {
-     "test_presigned_url"
-     "test_presigned_url_with_fields"
- 
-+    # Exercises a `sqlite://` model-registry store, only available with the
-+    # sqlalchemy backend of the full `mlflow` package (not `mlflow-skinny`).
-+    "test_store_instantiation_none"
++
++  inherit (mlflow) src;
++
++  sourceRoot = "${finalAttrs.src.name}/libs/tracing";
++
++  build-system = [
++    setuptools
 +  ];
 +
-+  disabledTestPaths = [
-+    # `from mlflow.models import infer_signature` fails to import at collection
-+    # time: `infer_signature` is only available in the full `mlflow` package,
-+    # not in `mlflow-skinny`. Also see:
-     # https://github.com/aws/sagemaker-mlflow/issues/16
--    # TypeError: LogisticRegression.__init__() got an unexpected keyword argument 'multi_class'
--    "test_model_registry"
-+    "test/integration/tests/test_model_registry.py"
-   ];
- 
-   meta = {
-     description = "MLFlow plugin for SageMaker";
-     homepage = "https://github.com/aws/sagemaker-mlflow";
--    changelog = "https://github.com/aws/sagemaker-mlflow/releases/tag/v${version}";
-+    changelog = "https://github.com/aws/sagemaker-mlflow/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
--}
++  dependencies = [
++    cachetools
++    databricks-sdk
++    opentelemetry-api
++    opentelemetry-proto
++    opentelemetry-sdk
++    packaging
++    protobuf
++    pydantic
++  ];
++
++  pythonImportsCheck = [ "mlflow.tracing" ];
++
++  # No tests
++  doCheck = false;
++
++  meta = {
++    description = "Open-Source SDK for observability and monitoring GenAI applications";
++    homepage = "https://github.com/mlflow/mlflow/tree/master/libs/tracing";
++    inherit (mlflow.meta) license;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 33d11b09ed92..3c8e858574aa 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10167,6 +10167,8 @@ self: super: with self; {
+ 
+   mlflow-skinny = callPackage ../development/python-modules/mlflow-skinny { };
+ 
++  mlflow-tracing = callPackage ../development/python-modules/mlflow-tracing { };
++
+   mlrose = callPackage ../development/python-modules/mlrose { };
+ 
+   mlt = toPythonModule (
