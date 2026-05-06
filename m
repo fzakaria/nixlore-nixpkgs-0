@@ -1,39 +1,49 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.4.130 -> 6.4.131
-Date: Wed, 06 May 2026 05:17:21 +0000
-Message-ID: <517139.r4233359697@nixpkgs.nixlore.dev>
-In-Reply-To: <517139@nixpkgs.nixlore.dev>
-References: <517139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] filebench: 1.4.9.1 -> 1.5-alpha3-unstable-2020-02-20, fix for gcc 15
+Date: Wed, 06 May 2026 05:18:49 +0000
+Message-ID: <517140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517139#pullrequestreview-4233359697
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517140
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+ZHF: #516381
+https://hydra.nixos.org/build/326974185
 
-> [!NOTE]
-> Copilot was unable to run its full agentic suite in this review.
+## Things done
 
-Updates the Nixpkgs `metasploit-framework` package from 6.4.130 to 6.4.131, aligning the pinned Git/Gem sources and gem dependencies for the new upstream release.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-**Changes:**
-- Bump `metasploit-framework` to 6.4.131 and update the fetched source hash.
-- Update `Gemfile` to point to the 6.4.131 tag.
-- Refresh `gemset.nix` dependency versions/hashes, including adding new gems (`json-schema`, `mcp`).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Reviewed changes
-
-Copilot reviewed 3 out of 4 changed files in this pull request and generated no comments.
-
-| File | Description |
-| ---- | ----------- |
-| pkgs/tools/security/metasploit/default.nix | Bumps package version and updates `fetchFromGitHub` hash for 6.4.131. |
-| pkgs/tools/security/metasploit/Gemfile | Updates pinned git ref to the 6.4.131 tag. |
-| pkgs/tools/security/metasploit/gemset.nix | Refreshes gem dependency set and hashes to match the updated bundle. |
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+GitHub: https://github.com/NixOS/nixpkgs/pull/517140
+base-commit: dba0e3a1396ede61fab104aee6cb9d060fbe8680
