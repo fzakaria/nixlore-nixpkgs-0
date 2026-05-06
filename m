@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vespa-cli: init at 8.679.50
-Date: Wed, 06 May 2026 23:19:03 +0000
-Message-ID: <514932.merged.1778109543@nixpkgs.nixlore.dev>
-In-Reply-To: <514932@nixpkgs.nixlore.dev>
-References: <514932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plover_5: 5.0.0.dev2 -> 5.3.0, fix darwin build
+Date: Wed, 06 May 2026 23:35:45 +0000
+Message-ID: <514946.c4392976269@nixpkgs.nixlore.dev>
+In-Reply-To: <514946@nixpkgs.nixlore.dev>
+References: <514946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514932
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514946#issuecomment-4392976269
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d0d56b90edca582ddf835ba1a9dd8038883d22b.
+This looks more complete than the update I have locally.
+
+If you have access to a macOS environment, could you help check its functionality?
