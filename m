@@ -1,27 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos-rebuild-ng: add --elevate={sudo,run0} and polkit-stdin-agent
-Date: Wed, 06 May 2026 18:13:53 +0000
-Message-ID: <512018.rc3196594818@nixpkgs.nixlore.dev>
-In-Reply-To: <512018.patch.c30b2c06d953@nixpkgs.nixlore.dev>
-References: <512018@nixpkgs.nixlore.dev> <512018.patch.c30b2c06d953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aube: init at 1.8.0
+Date: Wed, 06 May 2026 23:01:12 +0000
+Message-ID: <511999.rc3198025355@nixpkgs.nixlore.dev>
+In-Reply-To: <511999.patch.cd1a5d74be88@nixpkgs.nixlore.dev>
+References: <511999@nixpkgs.nixlore.dev> <511999.patch.cd1a5d74be88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512018#discussion_r3196594818
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511999#discussion_r3198025355
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/elevate.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/elevate.py
-> @@ -0,0 +1,492 @@
+> diff --git a/pkgs/by-name/au/aube/package.nix b/pkgs/by-name/au/aube/package.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +from dataclasses import dataclass, field, replace
-> +from enum import Enum
-> +from pathlib import Path, PurePosixPath
-> +from typing import ClassVar, Final, Literal, Self, override
+> +    repo = "aube";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-GiWg0f1LMGH0yEr97w2+p6CpC9zv4ZmP19gMsBlc+8w=";
+> +  };
 > +
-> +# --- shared primitive types -------------------------------------------------
-> +# Kept here (rather than in process.py) so that elevators can build remote
-> +# argvs without a circular import.
+> +  cargoHash = "sha256-0L8bPxICB816zjZ6k98gg9isHocbb2oSAtDi8o7rG3U=";
+> +
+> +  nativeBuildInputs = [ cmake ]; # libz-ng-sys
 
-Personal preference but I think those comments (that help organize the things inside a file) can be removed.
+We should use nixpkgs' zlib instead of the vendored one.
