@@ -1,15 +1,18 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake-du: init at 0.1.0
-Date: Wed, 06 May 2026 09:54:59 +0000
-Message-ID: <516967.merged.1778061299@nixpkgs.nixlore.dev>
-In-Reply-To: <516967@nixpkgs.nixlore.dev>
-References: <516967@nixpkgs.nixlore.dev>
+Subject: Re: Add to lib a helper function for composing / chaining overlays
+Date: Wed, 06 May 2026 10:21:12 +0000
+Message-ID: <516604.c4387069858@nixpkgs.nixlore.dev>
+In-Reply-To: <516604@nixpkgs.nixlore.dev>
+References: <516604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516967
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516604#issuecomment-4387069858
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb256053d2781f68b79e443b3c4d7215de33cbf6.
+Oh, thats good to know 😅 I assumed there is none because noogle.dev does not find it when searching for "overlay", but thats my bad for not searching in the nixpkgs doc.
+
+Is the naming "extension" historical or is "extension" != "overlay"?
+If its historical, an alias / new name could maybe make it easier to find for newbies as this is my first time reading "extension" for "overlay" (and I started using NixOS in 2023/2024 ...)
