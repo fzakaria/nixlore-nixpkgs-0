@@ -1,15 +1,15 @@
-From: "chadnorvell" <chadnorvell@users.noreply.github.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chezmoi-modify-manager: init at 3.7.0
-Date: Thu, 30 Apr 2026 02:46:39 +0000
-Message-ID: <493535.closed.1777517199@nixpkgs.nixlore.dev>
-In-Reply-To: <493535@nixpkgs.nixlore.dev>
-References: <493535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libinput: 1.29.2 -> 1.31.1
+Date: Wed, 06 May 2026 22:49:48 +0000
+Message-ID: <493438.c4392766196@nixpkgs.nixlore.dev>
+In-Reply-To: <493438@nixpkgs.nixlore.dev>
+References: <493438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493535
-X-GitHub-Login: chadnorvell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493438#issuecomment-4392766196
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@jtojnar it's been a few weeks since your last comment on this. the version has been bumped once more. is this pr approvable? thanks!
