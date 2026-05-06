@@ -1,18 +1,15 @@
-From: "Babakinha" <Babakinha@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goofcord: 2.2.0 -> 2.2.1
-Date: Wed, 06 May 2026 15:07:30 +0000
-Message-ID: <516940.c4389420479@nixpkgs.nixlore.dev>
-In-Reply-To: <516940@nixpkgs.nixlore.dev>
-References: <516940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ariadne: 1.0.1 -> 1.1.0.dev1
+Date: Wed, 06 May 2026 15:30:32 +0000
+Message-ID: <516935.c4389622394@nixpkgs.nixlore.dev>
+In-Reply-To: <516935@nixpkgs.nixlore.dev>
+References: <516935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516940#issuecomment-4389420479
-X-GitHub-Login: Babakinha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516935#issuecomment-4389622394
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, i remember trying to do that, but getting the same hash.
-I just tried it again and now i get a different hash, i was definitely doing something wrong..
-
-Thx for letting me know.
+this is a pre-release dev version
