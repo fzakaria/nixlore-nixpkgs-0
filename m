@@ -1,48 +1,52 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reptyr: shrink build closure
-Date: Wed, 06 May 2026 12:56:20 +0000
-Message-ID: <517301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reptyr: shrink build closure
+Date: Wed, 06 May 2026 12:56:21 +0000
+Message-ID: <517301.patch.f6ae78c40b15@nixpkgs.nixlore.dev>
+In-Reply-To: <517301@nixpkgs.nixlore.dev>
+References: <517301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517301/commits/f6ae78c40b155321e4b4debecfc39d730c69acba
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since https://github.com/NixOS/nixpkgs/commit/9daae56550c8883757d122c0fb1188f24ccfe7fd the tests are always disabled unconditionally. Then we might as well get rid of the Python test dependency which unnecessarily bloats the build closure. An additional benefit of this change is that cross compiling also works now, e.g. `pkgsStatic.reptyr` can be built and doesn't fail in some dependency.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517301
-base-commit: 07800bee2b362f6c73fe17cb1593a260c5e183c6
+ pkgs/by-name/re/reptyr/package.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
+
+diff --git a/pkgs/by-name/re/reptyr/package.nix b/pkgs/by-name/re/reptyr/package.nix
+index b7567f2e7b93..28ab5ab2ea63 100644
+--- a/pkgs/by-name/re/reptyr/package.nix
++++ b/pkgs/by-name/re/reptyr/package.nix
+@@ -2,12 +2,8 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  python3,
+ }:
+ 
+-let
+-  python = python3.withPackages (p: [ p.pexpect ]);
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   version = "0.10.0";
+   pname = "reptyr";
+@@ -24,16 +20,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "DESTDIR=$(out)"
+   ];
+ 
+-  nativeCheckInputs = [ python ];
+-
+   # reptyr needs to do ptrace of a non-child process
+   # It can be neither used nor tested if the kernel is not told to allow this
+   doCheck = false;
+ 
+-  checkFlags = [
+-    "PYTHON_CMD=${python.interpreter}"
+-  ];
+-
+   meta = {
+     platforms = [
+       "i686-linux"
