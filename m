@@ -1,51 +1,23 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustus: fix build
-Date: Wed, 06 May 2026 13:06:17 +0000
-Message-ID: <517280.c4388331272@nixpkgs.nixlore.dev>
-In-Reply-To: <517280@nixpkgs.nixlore.dev>
-References: <517280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove kennyballou
+Date: Wed, 06 May 2026 13:07:01 +0000
+Message-ID: <517306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517280#issuecomment-4388331272
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517306
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Reasons
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Last commented in [May 2021](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Akennyballou)
+- Hasn't created any PRs / Issues since [May 2021](https://github.com/NixOS/nixpkgs/issues?q=author%3Akennyballou)
+- About 1 [unanswered ](https://github.com/NixOS/nixpkgs/issues?q=involves%3Akennyballou%20-commenter%3Akennyballou%20-author%3Akennyballou%20-reviewed-by%3Akennyballou) PRs / Issues
 
-Command: `nixpkgs-review pr 517280`
-Commit: [`f56f5b7083c7f1bec71c3b04229fddeefa00ecaf`](https://github.com/NixOS/nixpkgs/commit/f56f5b7083c7f1bec71c3b04229fddeefa00ecaf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f56f5b7083c7f1bec71c3b04229fddeefa00ecaf..pull/517280/head))
-Merge: [`3fd37d89959e7420d1dabe2527e9535ee412b0e6`](https://github.com/NixOS/nixpkgs/commit/3fd37d89959e7420d1dabe2527e9535ee412b0e6)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25435535598
+See [losing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You have one week to respond to this if you don't want to be removed from the maintainer list.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rustus
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rustus
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- rustus
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- rustus
+GitHub: https://github.com/NixOS/nixpkgs/pull/517306
+base-commit: 11a015487221ea1953da1d73e4e16068445dc4c5
