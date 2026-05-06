@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] mitmproxy: 12.2.1 -> 12.2.2
-Date: Wed, 06 May 2026 15:58:11 +0000
-Message-ID: <509538.c4389848288@nixpkgs.nixlore.dev>
-In-Reply-To: <509538@nixpkgs.nixlore.dev>
-References: <509538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiohomeconnect: 0.34.0 -> 0.36.0
+Date: Wed, 06 May 2026 16:00:47 +0000
+Message-ID: <509159.merged.1778083247@nixpkgs.nixlore.dev>
+In-Reply-To: <509159@nixpkgs.nixlore.dev>
+References: <509159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509538#issuecomment-4389848288
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509159
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update already done in #510580
-
-The issue is likely because you started it inside a nixpkgs-review shell which has issues with some python packages
+Merged into wip-home-assistant as 3f11f56bb9ede990e97ac4cd9caca92dcfd3d801.
