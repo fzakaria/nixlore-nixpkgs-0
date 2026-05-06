@@ -1,51 +1,40 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.jupyter-server: disable flaky test_cull_connected globally
-Date: Wed, 06 May 2026 06:02:35 +0000
-Message-ID: <517142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jupyter-server: disable flaky test_cull_connected globally
+Date: Wed, 06 May 2026 06:02:36 +0000
+Message-ID: <517142.patch.dabf6fbec06f@nixpkgs.nixlore.dev>
+In-Reply-To: <517142@nixpkgs.nixlore.dev>
+References: <517142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517142/commits/dabf6fbec06fe3a61e40d287d46ea871d63922ba
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/327616985)](https://hydra.nixos.org/build/327616985)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517142
-base-commit: 8c2cf2f4f16e33a2704def0f466e443349c1c6a4
+ pkgs/development/python-modules/jupyter-server/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jupyter-server/default.nix b/pkgs/development/python-modules/jupyter-server/default.nix
+index 41f803ad4ab9..9c57c47d9c96 100644
+--- a/pkgs/development/python-modules/jupyter-server/default.nix
++++ b/pkgs/development/python-modules/jupyter-server/default.nix
+@@ -103,6 +103,8 @@ buildPythonPackage rec {
+     "test_subscribe_websocket"
+     # test is presumable broken in sandbox
+     "test_authorized_requests"
++    # Fails under load on Hydra; kernel stays in 'starting' state due to a zmq socket error
++    "test_cull_connected"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # attempts to use trashcan, build env doesn't allow this
+@@ -119,8 +121,6 @@ buildPythonPackage rec {
+   ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
+     # TypeError: the JSON object must be str, bytes or bytearray, not NoneType
+     "test_terminal_create_with_cwd"
+-    # Fails under load (which causes failure on Hydra)
+-    "test_cull_connected"
+   ];
+ 
+   disabledTestPaths = [
