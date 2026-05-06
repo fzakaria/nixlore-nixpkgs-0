@@ -1,25 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 4.0.8 -> 33.0.2
-Date: Tue, 05 May 2026 18:40:03 +0000
-Message-ID: <508389.rc3190753207@nixpkgs.nixlore.dev>
-In-Reply-To: <508389.patch.5d764796028a@nixpkgs.nixlore.dev>
-References: <508389@nixpkgs.nixlore.dev> <508389.patch.5d764796028a@nixpkgs.nixlore.dev>
+Subject: Re: Bootstrappable gradle
+Date: Wed, 06 May 2026 01:32:00 +0000
+Message-ID: <508274.c4384448460@nixpkgs.nixlore.dev>
+In-Reply-To: <508274@nixpkgs.nixlore.dev>
+References: <508274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508389#discussion_r3190753207
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508274#issuecomment-4384448460
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nextcloud-client/package.nix b/pkgs/by-name/ne/nextcloud-client/package.nix
-> @@ -23,7 +24,7 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "nextcloud-client";
-> -  version = "4.0.8";
-> +  version = "33.0.2";
+@pyrox0
 
-```suggestion
-  version = "33.0.4";
-```
+You could find a proof of concept here https://github.com/mio-19/repo/tree/d307fa400d414bee4c6bc0298ea358eabc24ca41/libs/gradle_9_4_0
