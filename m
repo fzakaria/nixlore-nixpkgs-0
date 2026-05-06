@@ -1,17 +1,15 @@
 From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dash: 0.5.13.2 -> 0.5.13.3
-Date: Wed, 06 May 2026 16:42:50 +0000
-Message-ID: <514187.r4237949648@nixpkgs.nixlore.dev>
+Date: Wed, 06 May 2026 16:48:31 +0000
+Message-ID: <514187.merged.1778086111@nixpkgs.nixlore.dev>
 In-Reply-To: <514187@nixpkgs.nixlore.dev>
 References: <514187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514187#pullrequestreview-4237949648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514187
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Merged into staging as 802ed6976929f4748c1ba56027c24f658122d681.
