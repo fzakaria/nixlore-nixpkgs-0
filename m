@@ -1,43 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/73] home-assistant-custom-lovelace-modules.universal-remote-card: 4.10.10 -> 4.11.0
-Date: Wed, 06 May 2026 16:42:53 +0000
-Message-ID: <517365.patch.1e26988f9f8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/73] python314Packages.homeassistant-stubs: 2026.4.4 -> 2026.5.0
+Date: Wed, 06 May 2026 16:42:54 +0000
+Message-ID: <517365.patch.c3e4e0494a67@nixpkgs.nixlore.dev>
 In-Reply-To: <517365@nixpkgs.nixlore.dev>
 References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/1e26988f9f8d05e8f07ffb9e9098360ad6e0be75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/c3e4e0494a67f66670047d0ddcb847225eb12a90
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Nerwyn/android-tv-card/compare/4.10.10...4.11.0
+https://github.com/KapJI/homeassistant-stubs/releases/tag/2026.5.0
 ---
- .../universal-remote-card/package.nix                       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/home-assistant/stubs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
-index 7af5928e7842..3651ed670089 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+index 8808bd8e31fe..44f1983a0620 100644
+--- a/pkgs/servers/home-assistant/stubs.nix
++++ b/pkgs/servers/home-assistant/stubs.nix
+@@ -10,7 +10,7 @@
  
- buildNpmPackage rec {
-   pname = "universal-remote-card";
--  version = "4.10.10";
-+  version = "4.11.0";
+ buildPythonPackage rec {
+   pname = "homeassistant-stubs";
+-  version = "2026.4.4";
++  version = "2026.5.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Nerwyn";
-     repo = "android-tv-card";
-     rev = version;
--    hash = "sha256-2qtxohJLtccku1fQvxCV97QbZUwvn5FGvsuaunvsViA=";
-+    hash = "sha256-EaZ85XPwsz+XPXc/bxep+sl7txp/K96tgsZouMOd3hg=";
+   disabled = python.version != home-assistant.python.version;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "KapJI";
+     repo = "homeassistant-stubs";
+     tag = version;
+-    hash = "sha256-ysVtXtiMmXmCq39cOO2Eh+YJN+SIi+Y4Y62+psJSkWM=";
++    hash = "sha256-awpDHL58GAO1Ijyg+wiSe/E+3XvNpN39GcSUj1cMuVY=";
    };
  
--  npmDepsHash = "sha256-c5A+GmMkqxgL8fQyDp8qul/cW40iTbgHf7O/iR0F2bY=";
-+  npmDepsHash = "sha256-RtCUWxwYUqJLtYmpaNReMYDXrvQtOny5O+LjbRhfrsI=";
- 
-   installPhase = ''
-     runHook preInstall
+   build-system = [
