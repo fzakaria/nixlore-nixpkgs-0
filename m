@@ -1,91 +1,69 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/73] python3Packages.vehicle: 2.2.2 -> 3.0.0
-Date: Wed, 06 May 2026 16:41:57 +0000
-Message-ID: <517365.patch.91b3e3593e25@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/73] python3Packages.universal-silabs-flasher: 1.0.3 -> 1.1.0
+Date: Wed, 06 May 2026 16:41:58 +0000
+Message-ID: <517365.patch.79c49ed8ef7d@nixpkgs.nixlore.dev>
 In-Reply-To: <517365@nixpkgs.nixlore.dev>
 References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/91b3e3593e25fa751b7ffd4c3f1dcba9655193ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/79c49ed8ef7d2960aedd4cf6b0415922f0770572
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frenck/python-vehicle/compare/v2.2.2...v3.0.0
+Diff: https://github.com/NabuCasa/universal-silabs-flasher/compare/v1.0.3...v1.1.0
 
-Changelog: https://github.com/frenck/python-vehicle/releases/tag/v3.0.0
+Changelog: https://github.com/NabuCasa/universal-silabs-flasher/releases/tag/v1.1.0
 ---
- .../python-modules/vehicle/default.nix        | 21 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ .../universal-silabs-flasher/default.nix               | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vehicle/default.nix b/pkgs/development/python-modules/vehicle/default.nix
-index fc181961e98f..f93df8a084d2 100644
---- a/pkgs/development/python-modules/vehicle/default.nix
-+++ b/pkgs/development/python-modules/vehicle/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   aiohttp,
--  aresponses,
-+  aioresponses,
-   buildPythonPackage,
-   fetchFromGitHub,
-   mashumaro,
-@@ -10,20 +10,22 @@
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytestCheckHook,
-+  rich,
-   syrupy,
-+  typer,
-   yarl,
- }:
+diff --git a/pkgs/development/python-modules/universal-silabs-flasher/default.nix b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
+index 6b8275cec207..3dfe5d65a46a 100644
+--- a/pkgs/development/python-modules/universal-silabs-flasher/default.nix
++++ b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
+@@ -8,12 +8,11 @@
+   setuptools,
+ 
+   # dependencies
++  aiohttp,
+   bellows,
+-  click,
+   coloredlogs,
+   crc,
+   gpiod,
+-  pyserial-asyncio-fast,
+   tqdm,
+   typing-extensions,
+   zigpy,
+@@ -26,14 +25,14 @@
  
  buildPythonPackage rec {
-   pname = "vehicle";
--  version = "2.2.2";
-+  version = "3.0.0";
+   pname = "universal-silabs-flasher";
+-  version = "1.0.3";
++  version = "1.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "frenck";
-     repo = "python-vehicle";
+     owner = "NabuCasa";
+     repo = "universal-silabs-flasher";
      tag = "v${version}";
--    hash = "sha256-MPK5Aim/kGXLMOapttkp5ygl8gIlHv0675sBBf6kyAA=";
-+    hash = "sha256-gmLBm3ru525cayhdRJ0Ccwsq+juZRQAAjCQQq7g0m+0=";
+-    hash = "sha256-6rdWi+un85YWSann2zHFFnWvAZF6V8wXBP1VunaiZMo=";
++    hash = "sha256-niNjHhOwy+5mgs4UY9bIBykmZ+7TifbYnMuG1LAV7PA=";
    };
  
    postPatch = ''
-@@ -41,13 +43,21 @@ buildPythonPackage rec {
-     yarl
-   ];
+@@ -45,11 +44,10 @@ buildPythonPackage rec {
+   build-system = [ setuptools ];
  
-+  optional-dependencies = {
-+    cli = [
-+      rich
-+      typer
-+    ];
-+  };
-+
-   nativeCheckInputs = [
--    aresponses
-+    aioresponses
-     pytest-asyncio
-     pytest-cov-stub
-     pytestCheckHook
-     syrupy
--  ];
-+  ]
-+  ++ lib.concatAttrValues optional-dependencies;
- 
-   pythonImportsCheck = [ "vehicle" ];
- 
-@@ -56,6 +66,7 @@ buildPythonPackage rec {
-     homepage = "https://github.com/frenck/python-vehicle";
-     changelog = "https://github.com/frenck/python-vehicle/releases/tag/v${version}";
-     license = lib.licenses.mit;
-+    mainProgram = "vehicle";
-     maintainers = with lib.maintainers; [ fab ];
-   };
- }
+   dependencies = [
++    aiohttp
+     bellows
+-    click
+     coloredlogs
+     crc
+-    pyserial-asyncio-fast
+     tqdm
+     typing-extensions
+     zigpy
