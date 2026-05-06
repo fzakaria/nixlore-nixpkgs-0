@@ -1,51 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/73] python3Packages.pykaleidescape: 1.1.3 -> 1.1.6
-Date: Wed, 06 May 2026 16:42:21 +0000
-Message-ID: <517365.patch.49340e2a2257@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/73] python3Packages.epaper-dithering: 0.6.3 -> 0.6.4
+Date: Wed, 06 May 2026 16:42:22 +0000
+Message-ID: <517365.patch.911fff9f58d1@nixpkgs.nixlore.dev>
 In-Reply-To: <517365@nixpkgs.nixlore.dev>
 References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/49340e2a225713cfaea519f244373b86a9bc6ca7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/911fff9f58d1cfc3a198a3122ab1783cfeb5a71a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SteveEasley/pykaleidescape/compare/v1.1.3...v1.1.6
+Diff: https://github.com/OpenDisplay/epaper-dithering/compare/python-v0.6.3...python-v0.6.4
 
-Changelog: https://github.com/SteveEasley/pykaleidescape/releases/tag/v1.1.6
+Changelog: https://github.com/OpenDisplay/epaper-dithering/releases/tag/python-v0.6.4
 ---
- pkgs/development/python-modules/pykaleidescape/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/epaper-dithering/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pykaleidescape/default.nix b/pkgs/development/python-modules/pykaleidescape/default.nix
-index 429393391dfc..ccfa1f0ae64f 100644
---- a/pkgs/development/python-modules/pykaleidescape/default.nix
-+++ b/pkgs/development/python-modules/pykaleidescape/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/epaper-dithering/default.nix b/pkgs/development/python-modules/epaper-dithering/default.nix
+index be30e1abe96b..d8344051d611 100644
+--- a/pkgs/development/python-modules/epaper-dithering/default.nix
++++ b/pkgs/development/python-modules/epaper-dithering/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pykaleidescape";
--  version = "1.1.3";
-+  version = "1.1.6";
+   pname = "epaper-dithering";
+-  version = "0.6.3";
++  version = "0.6.4";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "SteveEasley";
-     repo = "pykaleidescape";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IA6BefKBFMfatiaw+Ye8NdYZ6BDlR1z4L+YkZ4Iy3Wg=";
-+    hash = "sha256-irXm1kX9gy6XU1PWvFKG2IeUE7raKI2C0I6Vge1ZKsI=";
+     owner = "OpenDisplay";
+     repo = "epaper-dithering";
+     tag = "python-v${finalAttrs.version}";
+-    hash = "sha256-h84AgWJR8zVuwoz02A3U82yTOw4MSK9DjaxkYi0nWkM=";
++    hash = "sha256-GWILjyzPg5mCDQ6jQw5o3v+gkbdxiHzSSVQkW3dC01I=";
    };
  
-   build-system = [ setuptools ];
-@@ -44,6 +44,8 @@ buildPythonPackage (finalAttrs: {
-     # stuck in EpollSelector.poll()
-     "test_manual_disconnect"
-     "test_concurrency"
-+    "test_reconnect_calls_on_reconnect"
-+    "test_refresh_after_reconnect"
-   ];
- 
-   meta = {
+   sourceRoot = "${finalAttrs.src.name}/packages/python";
