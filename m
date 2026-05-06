@@ -1,172 +1,383 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] minimal-bootstrap: prune unused configure flags
-Date: Wed, 06 May 2026 16:50:42 +0000
-Message-ID: <517369.patch.7a352dec2872@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] minimal-bootstrap: swap intermediate GCC to 7.5
+Date: Wed, 06 May 2026 16:50:43 +0000
+Message-ID: <517369.patch.0a2548ebba3a@nixpkgs.nixlore.dev>
 In-Reply-To: <517369@nixpkgs.nixlore.dev>
 References: <517369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517369/commits/7a352dec2872d523cb58879d58ae0516f4825d60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517369/commits/0a2548ebba3a8b3a75a55fc9b91d7dfba532502a
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/minimal-bootstrap/binutils/default.nix           | 2 ++
- .../linux/minimal-bootstrap/binutils/static.nix            | 2 ++
- pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix        | 7 ++++---
- pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.cxx.nix   | 4 +++-
- pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix     | 7 ++++---
- pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix    | 6 +++---
- pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix | 7 ++++++-
- 7 files changed, 24 insertions(+), 11 deletions(-)
+ .../linux/minimal-bootstrap/default.nix       |   2 +-
+ .../linux/minimal-bootstrap/gcc/10.nix        | 168 ------------------
+ .../linux/minimal-bootstrap/gcc/7.5.nix       | 168 ++++++++++++++++++
+ 3 files changed, 169 insertions(+), 169 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gcc/7.5.nix
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix
-index 4ba20f13192e..eb34c121e9da 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/binutils/default.nix
-@@ -54,6 +54,8 @@ let
-     # libbfd and libopcodes into a default visibility. Drop default lib
-     # path to force users to declare their use of these libraries.
-     "--with-lib-path=:"
-+    "--disable-gold"
-+    "--disable-plugins"
-   ];
- in
- bash.runCommand "${pname}-${version}"
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
-index fd0681ca4d41..90e2eb8126ea 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
-@@ -56,6 +56,8 @@ let
-     # libbfd and libopcodes into a default visibility. Drop default lib
-     # path to force users to declare their use of these libraries.
-     "--with-lib-path=:"
-+    "--disable-gold"
-+    "--disable-plugins"
-   ];
- in
- bash.runCommand "${pname}-${version}"
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index a8c44d52fc5c..2fcb9ad21f75 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -148,7 +148,7 @@ lib.makeScope
+           gnutar = gnutar-musl;
+         };
+ 
+-        gcc10 = callPackage ./gcc/10.nix {
++        gcc10 = callPackage ./gcc/7.5.nix {
+           gcc = gcc46-cxx;
+           gnumake = gnumake-musl;
+           gnutar = gnutar-latest;
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix
-index 3146c350dddb..32d31f1f098f 100644
+deleted file mode 100644
+index 32d31f1f098f..000000000000
 --- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix
-@@ -112,13 +112,11 @@ bash.runCommand "${pname}-${version}"
-     tar xf ${gmp}
-     tar xf ${mpfr}
-     tar xf ${mpc}
--    tar xf ${isl}
-     cd gcc-${version}
- 
-     ln -s ../gmp-${gmpVersion} gmp
-     ln -s ../mpfr-${mpfrVersion} mpfr
-     ln -s ../mpc-${mpcVersion} mpc
--    ln -s ../isl-${islVersion} isl
- 
-     # Patch
-     # doesn't recognise musl
-@@ -157,7 +155,10 @@ bash.runCommand "${pname}-${version}"
-       --disable-lto \
-       --disable-multilib \
-       --disable-nls \
--      --disable-plugin
++++ /dev/null
+@@ -1,168 +0,0 @@
+-{
+-  lib,
+-  buildPlatform,
+-  hostPlatform,
+-  fetchurl,
+-  bash,
+-  coreutils,
+-  gcc,
+-  musl,
+-  binutils,
+-  gnumake,
+-  gnused,
+-  gnugrep,
+-  gawk,
+-  diffutils,
+-  findutils,
+-  gnutar,
+-  gzip,
+-  bzip2,
+-  xz,
+-}:
+-let
+-  pname = "gcc";
+-  # Cannot use 10.5.0, see:
+-  # https://gcc.gnu.org/bugzilla/show_bug.cgi?format=multiple&id=110716
+-  version = "10.4.0";
+-
+-  src = fetchurl {
+-    url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz";
+-    hash = "sha256-ySl9W818tD89/C/tU4npSMkxL9li72pM5FXP+WPr5PE=";
+-  };
+-
+-  # last version to compile with gcc 4.6
+-  gmpVersion = "6.2.1";
+-  gmp = fetchurl {
+-    url = "mirror://gnu/gmp/gmp-${gmpVersion}.tar.xz";
+-    hash = "sha256-/UgpkSzd0S+EGBw0Ucx1K+IkZD6H+sSXtp7d2txJtPI=";
+-  };
+-
+-  mpfrVersion = "4.2.2";
+-  mpfr = fetchurl {
+-    url = "mirror://gnu/mpfr/mpfr-${mpfrVersion}.tar.xz";
+-    hash = "sha256-tnugOD736KhWNzTi6InvXsPDuJigHQD6CmhprYHGzgE=";
+-  };
+-
+-  mpcVersion = "1.3.1";
+-  mpc = fetchurl {
+-    url = "mirror://gnu/mpc/mpc-${mpcVersion}.tar.gz";
+-    hash = "sha256-q2QkkvXPiCt0qgy3MM1BCoHtzb7IlRg86TDnBsHHWbg=";
+-  };
+-
+-  islVersion = "0.24";
+-  isl = fetchurl {
+-    url = "https://gcc.gnu.org/pub/gcc/infrastructure/isl-${islVersion}.tar.bz2";
+-    hash = "sha256-/PeN2WVsEOuM+fvV9ZoLawE4YgX+GTSzsoegoYmBRcA=";
+-  };
+-in
+-bash.runCommand "${pname}-${version}"
+-  {
+-    inherit pname version;
+-
+-    nativeBuildInputs = [
+-      gcc
+-      binutils
+-      gnumake
+-      gnused
+-      gnugrep
+-      gawk
+-      diffutils
+-      findutils
+-      gnutar
+-      gzip
+-      bzip2
+-      xz
+-    ];
+-
+-    passthru.tests.hello-world =
+-      result:
+-      bash.runCommand "${pname}-simple-program-${version}"
+-        {
+-          nativeBuildInputs = [
+-            binutils
+-            musl
+-            result
+-          ];
+-        }
+-        ''
+-          cat <<EOF >> test.c
+-          #include <stdio.h>
+-          int main() {
+-            printf("Hello World!\n");
+-            return 0;
+-          }
+-          EOF
+-          musl-gcc -o test test.c
+-          ./test
+-          mkdir $out
+-        '';
+-
+-    meta = {
+-      description = "GNU Compiler Collection, version ${version}";
+-      homepage = "https://gcc.gnu.org";
+-      license = lib.licenses.gpl3Plus;
+-      teams = [ lib.teams.minimal-bootstrap ];
+-      platforms = lib.platforms.unix;
+-      mainProgram = "gcc";
+-    };
+-  }
+-  ''
+-    # Unpack
+-    tar xf ${src}
+-    tar xf ${gmp}
+-    tar xf ${mpfr}
+-    tar xf ${mpc}
+-    cd gcc-${version}
+-
+-    ln -s ../gmp-${gmpVersion} gmp
+-    ln -s ../mpfr-${mpfrVersion} mpfr
+-    ln -s ../mpc-${mpcVersion} mpc
+-
+-    # Patch
+-    # doesn't recognise musl
+-    sed -i 's|"os/gnu-linux"|"os/generic"|' libstdc++-v3/configure.host
+-
+-    # Configure
+-    export CC="gcc -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
+-    export CXX="g++ -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
+-    export CFLAGS="-O1"
+-    export CXXFLAGS="-O1"
+-    export CFLAGS_FOR_TARGET="-O0 -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
+-    export CXXFLAGS_FOR_TARGET="$CFLAGS_FOR_TARGET"
+-    export C_INCLUDE_PATH="${musl}/include"
+-    export CPLUS_INCLUDE_PATH="$C_INCLUDE_PATH"
+-    export LIBRARY_PATH="${musl}/lib"
+-
+-    bash ./configure \
+-      --prefix=$out \
+-      --build=${buildPlatform.config} \
+-      --host=${hostPlatform.config} \
+-      --with-native-system-header-dir=/include \
+-      --with-sysroot=${musl} \
+-      --enable-languages=c,c++ \
+-      --enable-checking=release \
+-      --disable-bootstrap \
+-      --disable-dependency-tracking \
+-      --disable-libmpx \
+-      --disable-libsanitizer \
+-      --disable-libssp \
+-      --disable-libgomp \
+-      --disable-libquadmath \
+-      --disable-libitm \
+-      --disable-libvtv \
+-      --disable-libatomic \
+-      --disable-libstdcxx-pch \
+-      --disable-lto \
+-      --disable-multilib \
+-      --disable-nls \
+-      --disable-plugin \
+-      --without-isl \
+-      --disable-libstdcxx-filesystem-ts \
+-      --disable-shared
+-
+-    # Build
+-    make -j $NIX_BUILD_CORES
+-
+-    # Install
+-    make -j $NIX_BUILD_CORES install-strip
+-  ''
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/7.5.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/7.5.nix
+new file mode 100644
+index 000000000000..01791017c148
+--- /dev/null
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/7.5.nix
+@@ -0,0 +1,168 @@
++{
++  lib,
++  buildPlatform,
++  hostPlatform,
++  fetchurl,
++  bash,
++  coreutils,
++  gcc,
++  musl,
++  binutils,
++  gnumake,
++  gnused,
++  gnugrep,
++  gawk,
++  diffutils,
++  findutils,
++  gnutar,
++  gzip,
++  bzip2,
++  xz,
++}:
++let
++  pname = "gcc";
++  # GCC 7.5: smallest C++98-host-buildable GCC that emits C++14, so it can
++  # still host the final gcc-latest / gcc-glibc build.
++  version = "7.5.0";
++
++  src = fetchurl {
++    url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz";
++    hash = "sha256-uBlG5/AfkFKKH3NSqwjMYCuczAXU5E2kvVAcWhie5mE=";
++  };
++
++  # last version to compile with gcc 4.6
++  gmpVersion = "6.2.1";
++  gmp = fetchurl {
++    url = "mirror://gnu/gmp/gmp-${gmpVersion}.tar.xz";
++    hash = "sha256-/UgpkSzd0S+EGBw0Ucx1K+IkZD6H+sSXtp7d2txJtPI=";
++  };
++
++  mpfrVersion = "4.2.2";
++  mpfr = fetchurl {
++    url = "mirror://gnu/mpfr/mpfr-${mpfrVersion}.tar.xz";
++    hash = "sha256-tnugOD736KhWNzTi6InvXsPDuJigHQD6CmhprYHGzgE=";
++  };
++
++  mpcVersion = "1.3.1";
++  mpc = fetchurl {
++    url = "mirror://gnu/mpc/mpc-${mpcVersion}.tar.gz";
++    hash = "sha256-q2QkkvXPiCt0qgy3MM1BCoHtzb7IlRg86TDnBsHHWbg=";
++  };
++
++  islVersion = "0.24";
++  isl = fetchurl {
++    url = "https://gcc.gnu.org/pub/gcc/infrastructure/isl-${islVersion}.tar.bz2";
++    hash = "sha256-/PeN2WVsEOuM+fvV9ZoLawE4YgX+GTSzsoegoYmBRcA=";
++  };
++in
++bash.runCommand "${pname}-${version}"
++  {
++    inherit pname version;
++
++    nativeBuildInputs = [
++      gcc
++      binutils
++      gnumake
++      gnused
++      gnugrep
++      gawk
++      diffutils
++      findutils
++      gnutar
++      gzip
++      bzip2
++      xz
++    ];
++
++    passthru.tests.hello-world =
++      result:
++      bash.runCommand "${pname}-simple-program-${version}"
++        {
++          nativeBuildInputs = [
++            binutils
++            musl
++            result
++          ];
++        }
++        ''
++          cat <<EOF >> test.c
++          #include <stdio.h>
++          int main() {
++            printf("Hello World!\n");
++            return 0;
++          }
++          EOF
++          musl-gcc -o test test.c
++          ./test
++          mkdir $out
++        '';
++
++    meta = {
++      description = "GNU Compiler Collection, version ${version}";
++      homepage = "https://gcc.gnu.org";
++      license = lib.licenses.gpl3Plus;
++      teams = [ lib.teams.minimal-bootstrap ];
++      platforms = lib.platforms.unix;
++      mainProgram = "gcc";
++    };
++  }
++  ''
++    # Unpack
++    tar xf ${src}
++    tar xf ${gmp}
++    tar xf ${mpfr}
++    tar xf ${mpc}
++    cd gcc-${version}
++
++    ln -s ../gmp-${gmpVersion} gmp
++    ln -s ../mpfr-${mpfrVersion} mpfr
++    ln -s ../mpc-${mpcVersion} mpc
++
++    # Patch
++    # doesn't recognise musl
++    sed -i 's|"os/gnu-linux"|"os/generic"|' libstdc++-v3/configure.host
++
++    # Configure
++    export CC="gcc -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
++    export CXX="g++ -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
++    export CFLAGS="-O1"
++    export CXXFLAGS="-O1"
++    export CFLAGS_FOR_TARGET="-O0 -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
++    export CXXFLAGS_FOR_TARGET="$CFLAGS_FOR_TARGET"
++    export C_INCLUDE_PATH="${musl}/include"
++    export CPLUS_INCLUDE_PATH="$C_INCLUDE_PATH"
++    export LIBRARY_PATH="${musl}/lib"
++
++    bash ./configure \
++      --prefix=$out \
++      --build=${buildPlatform.config} \
++      --host=${hostPlatform.config} \
++      --with-native-system-header-dir=/include \
++      --with-sysroot=${musl} \
++      --enable-languages=c,c++ \
++      --enable-checking=release \
++      --disable-bootstrap \
++      --disable-dependency-tracking \
++      --disable-libmpx \
++      --disable-libsanitizer \
++      --disable-libssp \
++      --disable-libgomp \
++      --disable-libquadmath \
++      --disable-libitm \
++      --disable-libvtv \
++      --disable-libatomic \
++      --disable-libstdcxx-pch \
++      --disable-lto \
++      --disable-multilib \
++      --disable-nls \
 +      --disable-plugin \
 +      --without-isl \
 +      --disable-libstdcxx-filesystem-ts \
 +      --disable-shared
- 
-     # Build
-     make -j $NIX_BUILD_CORES
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.cxx.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.cxx.nix
-index 9eb873ea0da5..3016e751e72f 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.cxx.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.cxx.nix
-@@ -155,7 +155,9 @@ bash.runCommand "${pname}-${version}"
-       --disable-libstdcxx-pch \
-       --disable-lto \
-       --disable-multilib \
--      --disable-nls
-+      --disable-nls \
-+      --disable-libsanitizer \
-+      --disable-shared
- 
-     # Build
-     make -j $NIX_BUILD_CORES
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
-index eb8da7723f98..b39e5444bad7 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
-@@ -115,13 +115,11 @@ bash.runCommand "${pname}-${version}"
-     tar xf ${gmp}
-     tar xf ${mpfr}
-     tar xf ${mpc}
--    tar xf ${isl}
-     cd gcc-${version}
- 
-     ln -s ../gmp-${gmpVersion} gmp
-     ln -s ../mpfr-${mpfrVersion} mpfr
-     ln -s ../mpc-${mpcVersion} mpc
--    ln -s ../isl-${islVersion} isl
- 
-     # Configure
-     export CC="gcc -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
-@@ -152,7 +150,10 @@ bash.runCommand "${pname}-${version}"
-       --disable-multilib \
-       --disable-nls \
-       --disable-plugin \
--      --with-specs="%x{-dynamic-linker=${glibc}/lib/${linkerName}} %x{-L${glibc}/lib/} -B${glibc}/lib"
-+      --with-specs="%x{-dynamic-linker=${glibc}/lib/${linkerName}} %x{-L${glibc}/lib/} -B${glibc}/lib" \
-+      --without-isl \
-+      --disable-libstdcxx-backtrace \
-+      --disable-libstdcxx-filesystem-ts
- 
-     # Build
-     make -j $NIX_BUILD_CORES
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
-index 287f894626e0..dd56391bd5c4 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
-@@ -109,13 +109,11 @@ bash.runCommand "${pname}-${version}"
-     tar xf ${gmp}
-     tar xf ${mpfr}
-     tar xf ${mpc}
--    tar xf ${isl}
-     cd gcc-${version}
- 
-     ln -s ../gmp-${gmpVersion} gmp
-     ln -s ../mpfr-${mpfrVersion} mpfr
-     ln -s ../mpc-${mpcVersion} mpc
--    ln -s ../isl-${islVersion} isl
- 
-     # Patch
-     # force musl even if host triple is gnu
-@@ -151,7 +149,9 @@ bash.runCommand "${pname}-${version}"
-       --disable-lto \
-       --disable-multilib \
-       --disable-nls \
--      --disable-plugin
-+      --disable-plugin \
-+      --without-isl \
-+      --disable-shared
- 
-     # Build
-     make -j $NIX_BUILD_CORES
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
-index b1df854db276..f156f862ecc0 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
-@@ -104,7 +104,12 @@ bash.runCommand "${pname}-${version}"
-       --build=${buildPlatform.config} \
-       --host=${hostPlatform.config} \
-       --with-headers=${linux-headers}/include \
--      --disable-dependency-tracking
-+      --disable-dependency-tracking \
-+      --disable-nscd \
-+      --disable-build-nscd \
-+      --disable-profile \
-+      --disable-timezone-tools \
-+      --disable-mathvec
- 
-     # Build
-     make -j $NIX_BUILD_CORES
++
++    # Build
++    make -j $NIX_BUILD_CORES
++
++    # Install
++    make -j $NIX_BUILD_CORES install-strip
++  ''
