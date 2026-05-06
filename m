@@ -1,71 +1,56 @@
-From: "Patrick Hobusch" <patrick@hobusch.net>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/42] vscode-extensions.anthropic.claude-code: fix bundled binary on NixOS
-Date: Wed, 06 May 2026 06:56:47 +0000
-Message-ID: <517156.patch.3e7946d9c0f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/42] vscode-extensions.anthropic.claude-code: 2.1.123 -> 2.1.128
+Date: Wed, 06 May 2026 06:56:48 +0000
+Message-ID: <517156.patch.ba0389579eb7@nixpkgs.nixlore.dev>
 In-Reply-To: <517156@nixpkgs.nixlore.dev>
 References: <517156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517156/commits/3e7946d9c0f252728df9cc8ff1014a8d5ac582c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517156/commits/ba0389579eb70c418adad3095dea08af5f51ae8a
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bundled `claude` binary shipped with #513902 is a dynamically-linked
-ELF and does not run on NixOS without patching. Run `autoPatchelfHook`
-on Linux, and add a passthru test that executes the bundled binary so
-that this kind of regression is caught.
-
-I missed this because I didn't test it locally.
-
-(cherry picked from commit 880ca65b0a58544166c0ed8114c27a61533273d5)
+https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+(cherry picked from commit e5c07df276caf444f5114e6d8172a57a8261eb17)
 ---
- .../anthropic.claude-code/default.nix         | 20 +++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ .../extensions/anthropic.claude-code/default.nix       | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index 67c5174c9ea2..0c1d59789c3e 100644
+index 0c1d59789c3e..fa96ba6cf778 100644
 --- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -1,10 +1,21 @@
- {
-   lib,
-+  stdenv,
-   stdenvNoCC,
-+  autoPatchelfHook,
-+  alsa-lib,
-+  testers,
-   vscode-utils,
- }:
- 
--vscode-utils.buildVscodeMarketplaceExtension {
-+vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
-+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    (lib.getLib stdenv.cc.cc)
-+    alsa-lib
-+  ];
-+
-   mktplcRef =
-     let
+@@ -21,26 +21,26 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
        sources = {
-@@ -34,6 +45,11 @@ vscode-utils.buildVscodeMarketplaceExtension {
+         "x86_64-linux" = {
+           arch = "linux-x64";
+-          hash = "sha256-cDR/E5ATkKHUhvfQ+721M1DbNNxbSzWdnah7kEpyIxc=";
++          hash = "sha256-5xOaNdKtE2p1f1vg7nRtrIOyKsfNCTKpkpVsMn5brz0=";
+         };
+         "aarch64-linux" = {
+           arch = "linux-arm64";
+-          hash = "sha256-8vJHvwYdCdQb0kHNbM6KNp27BJh8RGrBmw++Zz7nLf4=";
++          hash = "sha256-bbB/2qLNdnZUXGsMscYFeInvJAb49CMSqnQRC4EqO9Q=";
+         };
+         "x86_64-darwin" = {
+           arch = "darwin-x64";
+-          hash = "sha256-y93nqrqeLrOSPu+/NsKVg1yYPGT1x5XENO3VE/+uQU4=";
++          hash = "sha256-NjA5HuAM5Rt3PwkX8Rv6kPwnVVMFFFZLWyqPWy5tVY4=";
+         };
+         "aarch64-darwin" = {
+           arch = "darwin-arm64";
+-          hash = "sha256-CYewM/KAk/WrEBiDK/aCkNc4/sGMIDnrHAoHIYU/h+o=";
++          hash = "sha256-Dqi+3C7wCyrvdmh12/tu0MEXrlx0WRFB93h4tqGtQ48=";
+         };
+       };
+     in
+     {
+       name = "claude-code";
+       publisher = "anthropic";
+-      version = "2.1.123";
++      version = "2.1.128";
+     }
      // sources.${stdenvNoCC.hostPlatform.system}
        or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
- 
-+  passthru.tests.bundled-claude-runs = testers.testVersion {
-+    package = finalAttrs.finalPackage;
-+    command = "${finalAttrs.finalPackage}/share/vscode/extensions/anthropic.claude-code/resources/native-binary/claude --version";
-+  };
-+
-   meta = {
-     description = "Harness the power of Claude Code without leaving your IDE";
-     homepage = "https://docs.anthropic.com/s/claude-code";
-@@ -48,4 +64,4 @@ vscode-utils.buildVscodeMarketplaceExtension {
-       "aarch64-darwin"
-     ];
-   };
--}
-+})
