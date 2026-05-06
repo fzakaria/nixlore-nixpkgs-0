@@ -1,23 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atmos: 1.194.1 -> 1.212.0
-Date: Wed, 06 May 2026 22:16:19 +0000
-Message-ID: <503719.rc3197844058@nixpkgs.nixlore.dev>
-In-Reply-To: <503719.patch.0f0f4fa42cfd@nixpkgs.nixlore.dev>
-References: <503719@nixpkgs.nixlore.dev> <503719.patch.0f0f4fa42cfd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] daktari: init at 0.0.319
+Date: Wed, 06 May 2026 23:52:31 +0000
+Message-ID: <503764.rc3198189226@nixpkgs.nixlore.dev>
+In-Reply-To: <503764.patch.e1489edcf0e2@nixpkgs.nixlore.dev>
+References: <503764@nixpkgs.nixlore.dev> <503764.patch.e1489edcf0e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503719#discussion_r3197844058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503764#discussion_r3198189226
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/at/atmos/package.nix b/pkgs/by-name/at/atmos/package.nix
-> @@ -55,4 +57,11 @@ buildGoModule (finalAttrs: {
->      mainProgram = "atmos";
->      license = lib.licenses.asl20;
->    };
+> diff --git a/pkgs/by-name/da/daktari/package.nix b/pkgs/by-name/da/daktari/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    ];
 > +
-> +  passthru.updateScript = nix-update-script {
+> +  pythonImportsCheck = [ "daktari" ];
+> +
+> +  meta = {
+> +    description = "Tool to assist in setting up and maintaining developer environments";
+> +    homepage = "https://github.com/genio-learn/daktari";
+> +    changelog = "https://github.com/genio-learn/daktari/releases/tag/v${finalAttrs.version}";
 
-passthru is to be pleased right above meta and meta should always be last.
+```suggestion
+    changelog = "https://github.com/genio-learn/daktari/releases/tag/${finalAttrs.src.tag}";
+```
