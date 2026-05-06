@@ -1,19 +1,29 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ouch: 0.6.1 -> 0.7.1
-Date: Wed, 06 May 2026 18:04:48 +0000
-Message-ID: <516621.r4238405510@nixpkgs.nixlore.dev>
-In-Reply-To: <516621@nixpkgs.nixlore.dev>
-References: <516621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrivegui: 1.3.0 -> 1.3.1
+Date: Wed, 06 May 2026 18:14:15 +0000
+Message-ID: <517034.c4390760557@nixpkgs.nixlore.dev>
+In-Reply-To: <517034@nixpkgs.nixlore.dev>
+References: <517034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516621#pullrequestreview-4238405510
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517034#issuecomment-4390760557
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@PhiliPdB wants to merge this PR.
 
-Hi, the commit and pr should be named `ouch: 0.6.1 -> 0.7.1` see [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md). Beside that, everything looks good to me 👍 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PhiliPdB is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: PhiliPdB is a maintainer of all touched packages on the master branch.
 
-Edit: and you should put into it's own commit `ouch: add philocalyst as a maintainer`
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
