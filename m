@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nim: deprecate and move os and cpu to stdenv.targetPlatform.nim
-Date: Wed, 06 May 2026 08:32:18 +0000
-Message-ID: <513302.rc3194041608@nixpkgs.nixlore.dev>
+Date: Wed, 06 May 2026 08:40:56 +0000
+Message-ID: <513302.rc3194081416@nixpkgs.nixlore.dev>
 In-Reply-To: <513302.rc3182322637@nixpkgs.nixlore.dev>
 References: <513302@nixpkgs.nixlore.dev> <513302.rc3182322637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513302#discussion_r3194041608
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513302#discussion_r3194081416
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -    inherit nimHost nimTarget;
 > -  };
 
-Seems to have been undone?
+Yes I couldn't do a `lib.warn` in the passthru as the CI catches warnings. As you told me do it like how it's done for Rust which is still keeping it there and no warning.
