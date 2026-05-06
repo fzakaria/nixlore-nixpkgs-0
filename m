@@ -1,46 +1,17 @@
-From: "Eric Rodrigues Pires" <eric@eric.dev.br>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/invidious: replace sig-helper with companion
-Date: Wed, 06 May 2026 23:39:23 +0000
-Message-ID: <517475.patch.c91f8af41af3@nixpkgs.nixlore.dev>
-In-Reply-To: <517475@nixpkgs.nixlore.dev>
-References: <517475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] file: add patches
+Date: Wed, 06 May 2026 23:40:25 +0000
+Message-ID: <517316.c4392993594@nixpkgs.nixlore.dev>
+In-Reply-To: <517316@nixpkgs.nixlore.dev>
+References: <517316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517475/commits/c91f8af41af34397c06decbd584c3304ca74b021
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517316#issuecomment-4392993594
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/invidious.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> trying to build xdg-utils and python3Packages.python-magic now.
 
-diff --git a/nixos/tests/invidious.nix b/nixos/tests/invidious.nix
-index 97086ace4d6b..822f884d9a49 100644
---- a/nixos/tests/invidious.nix
-+++ b/nixos/tests/invidious.nix
-@@ -1,4 +1,4 @@
--{ pkgs, ... }:
-+{ ... }:
- {
-   name = "invidious";
- 
-@@ -24,7 +24,7 @@
-         networking.firewall.allowedTCPPorts = [ config.services.postgresql.settings.port ];
-       };
-     machine =
--      { lib, pkgs, ... }:
-+      { pkgs, ... }:
-       {
-         services.invidious = {
-           enable = true;
-@@ -142,7 +142,7 @@
-       # invidious does connect to the sig helper though and crashes when the sig helper is not available
-       machine.wait_for_open_port(80)
-       curl_assert_status_code("http://invidious.example.com/search", 200)
--      machine.succeed("journalctl -eu invidious.service | grep -o \"SigHelper: Using helper at 'tcp://127.0.0.1:2999'\"")
-+      machine.succeed("journalctl -eu invidious.service | grep -o \"WARNING: Invidious companion is required to view and playback videos\"")
- 
-       postgres_tcp.wait_for_unit("postgresql.target")
-       activate_specialisation("postgres-tcp")
+`python-magic` likely won't build because of its tests; see #517359 for a fix
