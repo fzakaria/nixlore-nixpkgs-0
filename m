@@ -1,43 +1,46 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.hyper-connections: disable failing test on aarch64-linux
-Date: Wed, 06 May 2026 06:19:20 +0000
-Message-ID: <517146.patch.b98b7e2f6384@nixpkgs.nixlore.dev>
-In-Reply-To: <517146@nixpkgs.nixlore.dev>
-References: <517146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clash-rs: 0.10.0 -> 0.10.3
+Date: Wed, 06 May 2026 06:21:10 +0000
+Message-ID: <517147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517146/commits/b98b7e2f638436972586ec219e966f3ea166907e
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517147
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/hyper-connections/default.nix           | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/hyper-connections/default.nix b/pkgs/development/python-modules/hyper-connections/default.nix
-index 2a79418a5826..b0ec4af38158 100644
---- a/pkgs/development/python-modules/hyper-connections/default.nix
-+++ b/pkgs/development/python-modules/hyper-connections/default.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   hatchling,
-   pytestCheckHook,
-+  stdenv,
-   torch,
-   torch-einops-utils,
- }:
-@@ -31,6 +32,12 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  disabledTests = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+    # torch's cpuinfo init fails to parse /sys/devices/system/cpu/{possible,present}
-+    # in the build sandbox on aarch64-linux, breaking `.half()` calls
-+    "test_mhc_dtype_restoration"
-+  ];
-+
-   pythonImportsCheck = [ "hyper_connections" ];
- 
-   meta = {
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517147
+base-commit: 67d18561bfe53cee9d84a19cb5c0be3c8ef5c186
