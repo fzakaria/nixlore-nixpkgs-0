@@ -1,37 +1,63 @@
 From: "XYenon" <i@xyenon.bid>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] yazi-unwrapped: fix update script
-Date: Wed, 06 May 2026 12:41:39 +0000
-Message-ID: <517299.patch.58fd181f7d6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yazi-unwrapped: 26.1.22 -> 26.5.6
+Date: Wed, 06 May 2026 12:41:40 +0000
+Message-ID: <517299.patch.ddb57674b910@nixpkgs.nixlore.dev>
 In-Reply-To: <517299@nixpkgs.nixlore.dev>
 References: <517299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517299/commits/58fd181f7d6e2d5fe5d23539485212c31db60c40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517299/commits/ddb57674b9101672010970944186a964f2729324
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ya/yazi-unwrapped/update.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ya/yazi-unwrapped/package.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yazi-unwrapped/update.sh b/pkgs/by-name/ya/yazi-unwrapped/update.sh
-index 6b32e2d8c347..3aaf5dd3a182 100755
---- a/pkgs/by-name/ya/yazi-unwrapped/update.sh
-+++ b/pkgs/by-name/ya/yazi-unwrapped/update.sh
-@@ -41,12 +41,12 @@ echo "Updating cargoHash"
- sed -i -E 's/cargoHash = ".*?"/cargoHash = ""/' package.nix
+diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+index 36940b91b46f..56e51bfd5113 100644
+--- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
++++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+@@ -8,17 +8,17 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "yazi";
+-  version = "26.1.22";
++  version = "26.5.6";
  
- # Build and get new hash
--cargoHash=$( (nix-build "$NIXPKGS_DIR" -A yazi-unwrapped 2>&1 || true) | awk '/got/{print $2}')
-+cargoHash=$( (nix-build "$NIXPKGS_DIR" -A yazi-unwrapped 2>&1 || true) | awk '/got:/{print $2}')
+   srcs = builtins.attrValues finalAttrs.passthru.srcs;
  
- if [ "$cargoHash" == "" ]; then
-     echo "Failed to get cargoHash, please update it manually"
-     exit 0
- fi
+   sourceRoot = finalAttrs.passthru.srcs.code_src.name;
  
--sed -i -E 's/cargoHash = ".*?"/cargoHash = "'"$cargoHash"'"/' package.nix
-+sed -i -E 's#cargoHash = ".*?"#cargoHash = "'"$cargoHash"'"#' package.nix
- popd
+-  cargoHash = "sha256-VcoIjPZqLimo44atXh7pnCtF+QaZA7uHtKEE6FgTL2k=";
++  cargoHash = "sha256-gc0uEMNJ+eCIymXK10+Swi11xuyP5cj6MbLLB/ZDgXw=";
+ 
+   env.YAZI_GEN_COMPLETIONS = true;
+   env.VERGEN_GIT_SHA = "Nixpkgs";
+-  env.VERGEN_BUILD_DATE = "2026-01-22";
++  env.VERGEN_BUILD_DATE = "2026-05-05";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = [ rust-jemalloc-sys ];
+@@ -36,18 +36,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     install -Dm444 assets/logo.png $out/share/pixmaps/yazi.png
+   '';
+ 
+-  postPatch = ''
+-    substituteInPlace yazi-shared/Cargo.toml \
+-      --replace-fail 'rust-version = "1.92.0"' 'rust-version = "1.91"'
+-  '';
+-
+   passthru.updateScript.command = [ ./update.sh ];
+   passthru.srcs = {
+     code_src = fetchFromGitHub {
+       owner = "sxyazi";
+       repo = "yazi";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-BZktPXn+8vyFyHapvW+9nepFsWRW/XBtdBcnLKrCNCw=";
++      hash = "sha256-sdaqZwLb+fBTg5Pd6WWfOWKCavsXWSSZrBEXuYuc8iM=";
+     };
+ 
+     man_src = fetchFromGitHub {
