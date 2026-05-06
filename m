@@ -1,15 +1,19 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thumbdrives: 0.3.2 -> 24338890799c4b3435a07406a19f23ae37a9222a
-Date: Wed, 06 May 2026 11:21:55 +0000
-Message-ID: <516954.closed.1778066515@nixpkgs.nixlore.dev>
-In-Reply-To: <516954@nixpkgs.nixlore.dev>
-References: <516954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages: 7.2.2 -> 7.2.3
+Date: Wed, 06 May 2026 11:34:27 +0000
+Message-ID: <516911.r4235683071@nixpkgs.nixlore.dev>
+In-Reply-To: <516911@nixpkgs.nixlore.dev>
+References: <516911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516954
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516911#pullrequestreview-4235683071
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Change looks good to me
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
