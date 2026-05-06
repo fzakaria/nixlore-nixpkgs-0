@@ -1,46 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/73] home-assistant-custom-lovelace-modules.kiosk-mode: 11.0.0 -> 13.1.0
-Date: Wed, 06 May 2026 16:42:48 +0000
-Message-ID: <517365.patch.e604545f3dc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/73] home-assistant-custom-lovelace-modules.material-you-utilities: 2.1.8 -> 2.1.9
+Date: Wed, 06 May 2026 16:42:49 +0000
+Message-ID: <517365.patch.ab4107240751@nixpkgs.nixlore.dev>
 In-Reply-To: <517365@nixpkgs.nixlore.dev>
 References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/e604545f3dc635f6eb2194d37306cdff65ee2b3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/ab41072407515f76ff246207d2c643029e9b4f9f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nemesisre/kiosk-mode/compare/v11.0.0...v13.1.0
+Diff: https://github.com/Nerwyn/material-you-utilities/compare/2.1.8...2.1.9
+
+Changelog: https://github.com/Nerwyn/material-you-utilities/releases/tag/2.1.9
 ---
- .../custom-lovelace-modules/kiosk-mode/package.nix          | 6 +++---
+ .../material-you-utilities/package.nix                      | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
-index 5fd45f587fa7..7b29dd502564 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
-@@ -10,19 +10,19 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
+index d321b96a1d20..697aad0e1f3b 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
+@@ -6,16 +6,16 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "kiosk-mode";
--  version = "11.0.0";
-+  version = "13.1.0";
+ buildNpmPackage rec {
+   pname = "material-you-utilities";
+-  version = "2.1.8";
++  version = "2.1.9";
  
    src = fetchFromGitHub {
-     owner = "nemesisre";
-     repo = "kiosk-mode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aAZkqTSzH3JXLhp7QGfTYLTMLCe2TrqvonPQrVyeC7w=";
-+    hash = "sha256-IfVV08WwFovNCgs6d3DOltEzF7Ox0w4B8G237Ma3ayY=";
+     owner = "Nerwyn";
+     repo = "material-you-utilities";
+     tag = version;
+-    hash = "sha256-yfwZBkrfTmQRyzzajBhmuyxPkJ4fNeIner4TJV49rzo=";
++    hash = "sha256-mifpvFGuF6rUPReab+FBlzP1eeCiWPt7In76x1Ar2wQ=";
    };
  
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 3;
--    hash = "sha256-aubBpCupXGemYmeO+Sao9nsUtCm01M7fALbpd4qe7cA=";
-+    hash = "sha256-k7kXZ4yFe3As1IGijrmJfgqrMoO2Yi+PrNapuq8Ow3Y=";
-   };
+-  npmDepsHash = "sha256-EIkEzy1UZ+EU+734LZJlU7yRrix97I2Uc+/ghtMRVv0=";
++  npmDepsHash = "sha256-/2YU5AVXfvardF1EcWjBcq8UXjXh/flH9BjhrTLNzyA=";
  
-   nativeBuildInputs = [
+   installPhase = ''
+     runHook preInstall
