@@ -1,33 +1,60 @@
-From: "Angel J" <78835633+Iamanaws@users.noreply.github.com>
+From: "choeffer" <choeffer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdal: skip HDF4 multidim autotests on Darwin
-Date: Wed, 06 May 2026 20:03:31 +0000
-Message-ID: <517422.patch.fc2b74980356@nixpkgs.nixlore.dev>
-In-Reply-To: <517422@nixpkgs.nixlore.dev>
-References: <517422@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_go-task_3.48.0_=E2=86=92_3.50.0?=
+Date: Wed, 06 May 2026 20:04:25 +0000
+Message-ID: <517423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517422/commits/fc2b74980356ba0a0f526f380a6e1d6e7be33a09
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517423
+X-GitHub-Login: choeffer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gd/gdal/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gd/gdal/package.nix b/pkgs/by-name/gd/gdal/package.nix
-index 353b44e4ed0d..f33ea0d73cba 100644
---- a/pkgs/by-name/gd/gdal/package.nix
-+++ b/pkgs/by-name/gd/gdal/package.nix
-@@ -260,6 +260,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "gcore/vsis3.py"
-     "gdrivers/gdalhttp.py"
-     "gdrivers/wms.py"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # HDF4 multidim: Python exits with Trace/BPT trap (native HDF4 / driver code).
-+    "gcore/hdf4multidim.py"
-   ];
-   disabledTests = [
-     # tests that attempt to make network requests
+- Unstable (26.05)
+
+### Package name
+
+go-task
+
+### Upstream version
+
+v3.50.0
+
+### Nixpkgs version
+
+3.48.0
+
+### Changelog
+
+https://github.com/go-task/task/releases/tag/v3.50.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@Parasrah 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/517423
