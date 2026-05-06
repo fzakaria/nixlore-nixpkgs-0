@@ -1,27 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jftui: enable darwin support
-Date: Wed, 06 May 2026 20:41:29 +0000
-Message-ID: <517271.c4391974838@nixpkgs.nixlore.dev>
-In-Reply-To: <517271@nixpkgs.nixlore.dev>
-References: <517271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] home-assistant: 2026.4.4 -> 2026.5.0
+Date: Wed, 06 May 2026 20:41:39 +0000
+Message-ID: <517365.r4239419012@nixpkgs.nixlore.dev>
+In-Reply-To: <517365@nixpkgs.nixlore.dev>
+References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517271#issuecomment-4391974838
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365#pullrequestreview-4239419012
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 517271`
-Commit: `bf4c5bc3999377eb498a4f5a9e9e17f501c841d3`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- jftui
+The PR's base branch is set to `master`, but this PR causes 9608 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
