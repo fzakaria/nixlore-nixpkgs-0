@@ -1,48 +1,49 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lasuite-meet: 1.14.0 -> 1.15.0
-Date: Wed, 06 May 2026 17:30:42 +0000
-Message-ID: <517379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lasuite-meet: 1.14.0 -> 1.15.0
+Date: Wed, 06 May 2026 17:30:43 +0000
+Message-ID: <517379.patch.a468b2f41b49@nixpkgs.nixlore.dev>
+In-Reply-To: <517379@nixpkgs.nixlore.dev>
+References: <517379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517379/commits/a468b2f41b495ae7b2335b86ada9027e0e735f9a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/suitenumerique/meet/blob/v1.15.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517379
-base-commit: 637dbd52c8852b0dd89ef4a50db72ae891cc44e7
+ pkgs/by-name/la/lasuite-meet/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/la/lasuite-meet/package.nix b/pkgs/by-name/la/lasuite-meet/package.nix
+index 217e45eeb123..9cb9fa7e723c 100644
+--- a/pkgs/by-name/la/lasuite-meet/package.nix
++++ b/pkgs/by-name/la/lasuite-meet/package.nix
+@@ -13,14 +13,14 @@ in
+ 
+ python.pkgs.buildPythonApplication rec {
+   pname = "lasuite-meet";
+-  version = "1.14.0";
++  version = "1.15.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "suitenumerique";
+     repo = "meet";
+     tag = "v${version}";
+-    hash = "sha256-baQVCnkEv5aUy4mKdiscPiiEvwYPfezF03i1HPX64oA=";
++    hash = "sha256-18DcrrEvqWR6caEVZYxQlSnKcxItEpNE+bMhtS4Aa0M=";
+   };
+ 
+   sourceRoot = "source/src/backend";
+@@ -116,6 +116,8 @@ python.pkgs.buildPythonApplication rec {
+     login-and-create-room = nixosTests.lasuite-meet;
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Open source alternative to Google Meet and Zoom powered by LiveKit: HD video calls, screen sharing, and chat features. Built with Django and React";
+     homepage = "https://github.com/suitenumerique/meet";
