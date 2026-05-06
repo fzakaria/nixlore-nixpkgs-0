@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.prometheus_sensor: 1.2.1 -> 1.3.0
-Date: Wed, 06 May 2026 18:46:28 +0000
-Message-ID: <517403.patch.a34e04543f40@nixpkgs.nixlore.dev>
-In-Reply-To: <517403@nixpkgs.nixlore.dev>
-References: <517403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret2: 0.9.5.1 -> 0.9.5.2
+Date: Wed, 06 May 2026 18:48:04 +0000
+Message-ID: <517387.r4238641604@nixpkgs.nixlore.dev>
+In-Reply-To: <517387@nixpkgs.nixlore.dev>
+References: <517387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517403/commits/a34e04543f408994af1d996421bc80f9734c675d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517387#pullrequestreview-4238641604
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/prometheus_sensor/package.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix b/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix
-index 3fc46de15789..bc43a7c2a036 100644
---- a/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix
-@@ -7,13 +7,13 @@
- buildHomeAssistantComponent rec {
-   owner = "mweinelt";
-   domain = "prometheus_sensor";
--  version = "1.2.1";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "mweinelt";
-     repo = "ha-prometheus-sensor";
-     tag = version;
--    hash = "sha256-uXPUBNxF9DnVBTIPYS/3P1JK78Vozodmf7Ds7C6p+nQ=";
-+    hash = "sha256-uIC/yGqjigVURZYVMMLY33VqRbadSCqTtT0Qtaq71uc=";
-   };
- 
-   meta = {
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
