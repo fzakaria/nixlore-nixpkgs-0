@@ -1,46 +1,42 @@
 From: "god464" <god464@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stylelint: 17.0.0 -> 17.11.0
-Date: Wed, 06 May 2026 14:56:24 +0000
-Message-ID: <517336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stylelint: 17.0.0 -> 17.11.0
+Date: Wed, 06 May 2026 14:56:25 +0000
+Message-ID: <517336.patch.4a51897431a5@nixpkgs.nixlore.dev>
+In-Reply-To: <517336@nixpkgs.nixlore.dev>
+References: <517336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517336/commits/4a51897431a55194f4489a8ad715d316555e49c6
 X-GitHub-Login: god464
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517336
-base-commit: f841e3a5bfb7e1465f974232905d03150d1d40ff
+ pkgs/by-name/st/stylelint/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/st/stylelint/package.nix b/pkgs/by-name/st/stylelint/package.nix
+index 0542002f0f6c..f55d0f779205 100644
+--- a/pkgs/by-name/st/stylelint/package.nix
++++ b/pkgs/by-name/st/stylelint/package.nix
+@@ -5,16 +5,16 @@
+ }:
+ buildNpmPackage rec {
+   pname = "stylelint";
+-  version = "17.0.0";
++  version = "17.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "stylelint";
+     repo = "stylelint";
+     tag = version;
+-    hash = "sha256-LQqKAKVdFJkIZQDwv2X6dxGDFPZ3xdTQIx+8kAlijDU=";
++    hash = "sha256-mJGZ7zZ9Fi1VEVHWKu9CmKJsCLdmiHe3mqoGM0OGTRw=";
+   };
+ 
+-  npmDepsHash = "sha256-FdFM1Mo/P7jw+0nY8kR4ThTLJDxG8fp/tZiYSFzRSac=";
++  npmDepsHash = "sha256-RgXZgNEfx76XLrB4E8r/+a0Pi+82PVb/TOeUa0gFhTY=";
+ 
+   dontNpmBuild = true;
+ 
