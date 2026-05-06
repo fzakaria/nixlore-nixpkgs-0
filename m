@@ -1,15 +1,15 @@
-From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file: 5.45 -> 5.47
-Date: Wed, 06 May 2026 02:14:08 +0000
-Message-ID: <514964.c4384603566@nixpkgs.nixlore.dev>
-In-Reply-To: <514964@nixpkgs.nixlore.dev>
-References: <514964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lupa: devendor lua and luajit
+Date: Wed, 06 May 2026 06:46:12 +0000
+Message-ID: <514916.c4385714206@nixpkgs.nixlore.dev>
+In-Reply-To: <514916@nixpkgs.nixlore.dev>
+References: <514916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514964#issuecomment-4384603566
-X-GitHub-Login: MysteryBlokHed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514916#issuecomment-4385714206
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do think it would be nice to have the up-to-date magic for file formats added in those versions (assuming no regressions for 5.47 with patches applied). Releases are also pretty infrequent at around once per year, so we'd be waiting a while longer for the patches to show up in a stable version.
+It appears that this PR may have unintentionally broken support for aarch64 machines, as [luajit_2_0 does not support the aarch64 architecture](https://github.com/NixOS/nixpkgs/blob/0c88e1f2bdb93d5999019e99cb0e61e1fe2af4c5/pkgs/development/interpreters/luajit/2.0.nix#L22-L26)
