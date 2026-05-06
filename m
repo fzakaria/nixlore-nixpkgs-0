@@ -1,51 +1,33 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-vector-stores-faiss: init at 0.6.0
-Date: Wed, 06 May 2026 23:01:54 +0000
-Message-ID: <517461.c4392836755@nixpkgs.nixlore.dev>
-In-Reply-To: <517461@nixpkgs.nixlore.dev>
-References: <517461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] forgejo-runner: 12.9.0 -> 12.10.1
+Date: Wed, 06 May 2026 23:02:22 +0000
+Message-ID: <517373.r4240171062@nixpkgs.nixlore.dev>
+In-Reply-To: <517373@nixpkgs.nixlore.dev>
+References: <517373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517461#issuecomment-4392836755
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517373#pullrequestreview-4240171062
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 517461`
-Commit: [`47e59623ba64eb21a35bc3a0074da3c9d852ef6c`](https://github.com/NixOS/nixpkgs/commit/47e59623ba64eb21a35bc3a0074da3c9d852ef6c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/47e59623ba64eb21a35bc3a0074da3c9d852ef6c..pull/517461/head))
-Merge: [`5a46ddda1c1c217555bc846576499b622429fd4f`](https://github.com/NixOS/nixpkgs/commit/5a46ddda1c1c217555bc846576499b622429fd4f)
-
-Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/25464724374
+Command: `nixpkgs-review pr 517373 --additional-package forgejo-runner.tests`
+Commit: `bf9ef95933be66aee96845aa764bc8ee8a168daa`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- python313Packages.llama-index-vector-stores-faiss
-- python313Packages.llama-index-vector-stores-faiss.dist
+- forgejo-runner
+- forgejo-runner.tests.latest
+- forgejo-runner.tests.lts
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.llama-index-vector-stores-faiss
-- python313Packages.llama-index-vector-stores-faiss.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- python313Packages.llama-index-vector-stores-faiss
-- python313Packages.llama-index-vector-stores-faiss.dist
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
