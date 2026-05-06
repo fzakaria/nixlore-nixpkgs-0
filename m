@@ -1,41 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 70/73] home-assistant-custom-lovelace-modules.scheduler-card: 4.0.14 -> 4.0.17
-Date: Wed, 06 May 2026 16:42:52 +0000
-Message-ID: <517365.patch.27e49bea51d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 71/73] home-assistant-custom-lovelace-modules.universal-remote-card: 4.10.10 -> 4.11.0
+Date: Wed, 06 May 2026 16:42:53 +0000
+Message-ID: <517365.patch.1e26988f9f8d@nixpkgs.nixlore.dev>
 In-Reply-To: <517365@nixpkgs.nixlore.dev>
 References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/27e49bea51d5ba303e3cf2e46d513d83193f5e5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/1e26988f9f8d05e8f07ffb9e9098360ad6e0be75
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nielsfaber/scheduler-card/compare/v4.0.14...v4.0.17
-
-Changelog: https://github.com/nielsfaber/scheduler-card/releases/tag/v4.0.17
+Diff: https://github.com/Nerwyn/android-tv-card/compare/4.10.10...4.11.0
 ---
- .../custom-lovelace-modules/scheduler-card/package.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../universal-remote-card/package.nix                       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/scheduler-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/scheduler-card/package.nix
-index ff130ee44711..17ddb9f32e08 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/scheduler-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/scheduler-card/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
+index 7af5928e7842..3651ed670089 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
+@@ -6,16 +6,16 @@
  
  buildNpmPackage rec {
-   pname = "scheduler-card";
--  version = "4.0.14";
-+  version = "4.0.17";
+   pname = "universal-remote-card";
+-  version = "4.10.10";
++  version = "4.11.0";
  
    src = fetchFromGitHub {
-     owner = "nielsfaber";
-     repo = "scheduler-card";
-     tag = "v${version}";
--    hash = "sha256-cW46bxD50p1kkCP729GsUDMO+iLkXJcil3lNgjrCsh0=";
-+    hash = "sha256-S3pJr0Cz1aZVeu3AuVzRz6glY5a0buGibsPMNuHFS8w=";
+     owner = "Nerwyn";
+     repo = "android-tv-card";
+     rev = version;
+-    hash = "sha256-2qtxohJLtccku1fQvxCV97QbZUwvn5FGvsuaunvsViA=";
++    hash = "sha256-EaZ85XPwsz+XPXc/bxep+sl7txp/K96tgsZouMOd3hg=";
    };
  
-   postPatch = ''
+-  npmDepsHash = "sha256-c5A+GmMkqxgL8fQyDp8qul/cW40iTbgHf7O/iR0F2bY=";
++  npmDepsHash = "sha256-RtCUWxwYUqJLtYmpaNReMYDXrvQtOny5O+LjbRhfrsI=";
+ 
+   installPhase = ''
+     runHook preInstall
