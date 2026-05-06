@@ -1,15 +1,15 @@
-From: "ZachDavies" <ZachDavies@users.noreply.github.com>
+From: "sigasigasiga" <sigasigasiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.openwakeword: init at 0.6.0
-Date: Wed, 06 May 2026 14:33:56 +0000
-Message-ID: <516731.closed.1778078036@nixpkgs.nixlore.dev>
-In-Reply-To: <516731@nixpkgs.nixlore.dev>
-References: <516731@nixpkgs.nixlore.dev>
+Subject: Re: github-copilot-cli: broken keychain support
+Date: Wed, 06 May 2026 14:46:19 +0000
+Message-ID: <516899.c4389230904@nixpkgs.nixlore.dev>
+In-Reply-To: <516899@nixpkgs.nixlore.dev>
+References: <516899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516731
-X-GitHub-Login: ZachDavies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516899#issuecomment-4389230904
+X-GitHub-Login: sigasigasiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Maybe somehow related to https://github.com/NixOS/nixpkgs/issues/420969
