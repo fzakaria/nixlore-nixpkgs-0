@@ -1,45 +1,21 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cmake: setup-hooks: take structural `cmakeEntries`
-Date: Tue, 05 May 2026 06:09:09 +0000
-Message-ID: <442017.c4376896824@nixpkgs.nixlore.dev>
+Date: Wed, 06 May 2026 06:20:44 +0000
+Message-ID: <442017.c4385595428@nixpkgs.nixlore.dev>
 In-Reply-To: <442017@nixpkgs.nixlore.dev>
 References: <442017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#issuecomment-4376896824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#issuecomment-4385595428
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I fixed the "canonicalizing boolean values when `jq` command is available" functionality with the help of unit tests provided in PR #512469.
+- #512469
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Together with the fact that `libchdr` builds, I'm confident that this PR is ready.
 
-Command: `nixpkgs-review pr 442017 -p cmakeMinimal -p cmake -p libchdr`
-Commit: [`e118cea02a72c2df014e14286e7a4520036835cf`](https://github.com/NixOS/nixpkgs/commit/e118cea02a72c2df014e14286e7a4520036835cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e118cea02a72c2df014e14286e7a4520036835cf..pull/442017/head))
-Merge: [`a2b334796d61562281deef849143e0efd7c2b134`](https://github.com/NixOS/nixpkgs/commit/a2b334796d61562281deef849143e0efd7c2b134)
-
-Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/25358076217
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- cmake
-- cmake.debug (cmake.debug.debug)
-- cmakeMinimal
-- cmakeMinimal.debug (cmakeMinimal.debug.debug)
-- libchdr
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- cmake
-- cmake.debug (cmake.debug.debug)
-- cmakeMinimal
-- cmakeMinimal.debug (cmakeMinimal.debug.debug)
-- libchdr
+Do you think if I should pull the changes from PR #512469?
+Or should I leave them there as we could discuss about the new interface introduced in that PR (e.g., whether we need a different name for the `dontExecuteCMake` flag) after merging this first PR?
