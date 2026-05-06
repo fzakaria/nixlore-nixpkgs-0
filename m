@@ -1,163 +1,328 @@
-From: "Daniel L. Wang" <danielw@arista.com>
+From: "Parnell Springmeyer" <parnell@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/38] clickhouse-jdbc: init at 0.6.0, liquibase-clickhouse: init at 0.7.3
-Date: Wed, 06 May 2026 22:22:34 +0000
-Message-ID: <517462.patch.4442937b3529@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/38] terraform-cloud-agent: init at 1.13.0
+Date: Wed, 06 May 2026 22:22:35 +0000
+Message-ID: <517462.patch.9e9e4c46dc65@nixpkgs.nixlore.dev>
 In-Reply-To: <517462@nixpkgs.nixlore.dev>
 References: <517462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517462/commits/4442937b3529e070342a93c5858fdfd8d293c11d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517462/commits/9e9e4c46dc65a7ba888c38455f96216b9e7512c9
 X-GitHub-Login: riz0id
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduces clickhouse-jdbc, liquibase-clickhouse Java modules.
-Uses liquibase-clickhouse local version to avoid use of obsolete clickhouse-jdbc
-Make clickhouse users.xml configurable
-Use `shaded` uberjar for liquibase-clickhouse to avoid managing transitive dependencies.
----
- .../modules/services/databases/clickhouse.nix | 14 +++++++--
- pkgs/by-name/cl/clickhouse-jdbc/package.nix   | 28 +++++++++++++++++
- .../li/liquibase-clickhouse/package.nix       | 30 +++++++++++++++++++
- pkgs/by-name/li/liquibase/package.nix         |  6 +++-
- 4 files changed, 75 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/cl/clickhouse-jdbc/package.nix
- create mode 100644 pkgs/by-name/li/liquibase-clickhouse/package.nix
+This change adds a derivation for the [`terraform-cloud-agent`][1]
+executable and a NixOS module that defines a systemd service for
+running that agent.
 
-diff --git a/nixos/modules/services/databases/clickhouse.nix b/nixos/modules/services/databases/clickhouse.nix
-index de9371de513a..85425c4eccf2 100644
---- a/nixos/modules/services/databases/clickhouse.nix
-+++ b/nixos/modules/services/databases/clickhouse.nix
-@@ -104,6 +104,14 @@ in
-         description = "Additional raw XML configuration for ClickHouse server.";
-       };
- 
-+      usersXml = lib.mkOption {
-+        type = lib.types.path;
-+        description = ''
-+          ClickHouse server users.xml override for
-+          declaring user access permissions and privileges
-+        '';
+[1]: https://developer.hashicorp.com/terraform/cloud-docs/agents.
+
+`stripRoot = false`
+
+Specify the hash
+
+Install tfc-agent binaries to `$out/bin`
+
+Declare the `mainProgram` metadata for this package
+
+... so that it can be used with `lib.getExe`.
+
+Use `lib.getExe`
+
+Suggested by @jsoo1.
+
+Use freeformType for NixOS options that are turned into flags
+
+Suggested by @jsoo1.
+
+No need to guard on whether `cache-dir` and `data-dir` are null
+
+Suggested by @jsoo1.
+
+Ensure `/etc/terraform-cloud-agent/`
+
+Suggested by @jsoo1.
+
+Use the systemd-configured configuration directory
+
+Use the standard systemd environment identifiers `%S` and `%C`
+
+Suggested by @jsoo1.
+
+Add `user` and `group` and drop privileges
+
+Rider: add sandoxing arguments cribbed from the nginx module.
+
+Just give the `flags` attrset as an argument
+
+Sequence after `network-online.target` instead
+
+... since that's what we really mean.
+
+Add doc strings and examples
+---
+ nixos/modules/module-list.nix                 |   1 +
+ .../terraform-cloud-agent/default.nix         | 188 ++++++++++++++++++
+ .../terraform-cloud-agent/default.nix         |  31 +++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 4 files changed, 222 insertions(+)
+ create mode 100644 nixos/modules/services/infrastructure/terraform-cloud-agent/default.nix
+ create mode 100644 pkgs/tools/infrastructure/terraform-cloud-agent/default.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 5903916b62a7..7a099e089f42 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -730,6 +730,7 @@
+   ./services/home-automation/zigbee2mqtt.nix
+   ./services/home-automation/zwave-js-ui.nix
+   ./services/home-automation/zwave-js.nix
++  ./services/infrastructure/terraform-cloud-agent/default.nix
+   ./services/logging/awstats.nix
+   ./services/logging/filebeat.nix
+   ./services/logging/fluentd.nix
+diff --git a/nixos/modules/services/infrastructure/terraform-cloud-agent/default.nix b/nixos/modules/services/infrastructure/terraform-cloud-agent/default.nix
+new file mode 100644
+index 000000000000..c2c329e2828d
+--- /dev/null
++++ b/nixos/modules/services/infrastructure/terraform-cloud-agent/default.nix
+@@ -0,0 +1,188 @@
++{ config, lib, pkgs, ... }:
++let
++  cfg = config.services.terraform-cloud-agent;
++
++  packageWithMain = lib.types.addCheck lib.types.package (x: x ? meta.mainProgram);
++in
++{
++  options.services.terraform-cloud-agent = {
++    enable = lib.mkEnableOption "terraform-cloud-agent";
++
++    tokenPath = lib.mkOption {
++      type = lib.types.str;
++      default = "$CONFIGURATION_DIRECTORY/token";
++      description = "Path to the Terraform Cloud token this agent should use.";
++      example = "/etc/terraform-cloud-agent/token";
++    };
++
++    hooks = lib.mkOption {
++      description = "Set of hooks the TFC agent should run (if any).";
++      default = {};
++      type = lib.types.submodule {
++        options = {
++          pre-plan = lib.mkOption {
++            type = lib.types.nullOr packageWithMain;
++            default = null;
++            description = "Terraform pre-plan hook script.";
++            example = lib.literalExpression ''
++              pkgs.writeShellApplication {
++                name = "pre-plan";
++                text = "echo 'TESTING 123'";
++              };
++            '';
++          };
++
++          post-plan = lib.mkOption {
++            type = lib.types.nullOr packageWithMain;
++            default = null;
++            description = "Terraform post-plan hook script.";
++          };
++
++          pre-apply = lib.mkOption {
++            type = lib.types.nullOr packageWithMain;
++            default = null;
++            description = "Terraform pre-apply hook script.";
++          };
++
++          post-apply = lib.mkOption {
++            type = lib.types.nullOr packageWithMain;
++            default = null;
++            description = "Terraform post-apply hook script.";
++          };
++        };
 +      };
++    };
 +
-     };
- 
-   };
-@@ -112,6 +120,8 @@ in
- 
-   config = lib.mkIf cfg.enable {
- 
-+    services.clickhouse.usersXml = lib.mkDefault (cfg.package + "/etc/clickhouse-server/users.xml");
++    user = lib.mkOption {
++      type = lib.types.str;
++      default = "tfc-agent";
++      description = "User account under which terraform-cloud-agent runs.";
++    };
 +
-     users.users.clickhouse = {
-       name = "clickhouse";
-       uid = config.ids.uids.clickhouse;
-@@ -145,11 +155,11 @@ in
- 
-     environment.etc = {
-       "clickhouse-server/config.xml" = {
--        source = "${cfg.package}/etc/clickhouse-server/config.xml";
-+        source = cfg.package + "/etc/clickhouse-server/config.xml";
-       };
- 
-       "clickhouse-server/users.xml" = {
--        source = "${cfg.package}/etc/clickhouse-server/users.xml";
-+        source = cfg.usersXml;
-       };
- 
-       "clickhouse-server/config.d/100-nixos-module-config.yaml" = lib.mkIf (cfg.serverConfig != { }) {
-diff --git a/pkgs/by-name/cl/clickhouse-jdbc/package.nix b/pkgs/by-name/cl/clickhouse-jdbc/package.nix
-new file mode 100644
-index 000000000000..85fceb43d4b1
---- /dev/null
-+++ b/pkgs/by-name/cl/clickhouse-jdbc/package.nix
-@@ -0,0 +1,28 @@
-+{ lib, stdenv, fetchMavenArtifact }:
++    group = lib.mkOption {
++      type = lib.types.str;
++      default = "tfc-agent";
++      description = "Group account under which terraform-cloud-agent runs.";
++    };
 +
-+stdenv.mkDerivation rec {
-+  pname = "clickhouse-jdbc";
-+  version = "0.6.0";
++    flags = lib.mkOption {
++      description = "Set of NixOS options that are used as flags to the tfc-agent executable.";
++      type = lib.types.submodule {
++        freeformType = lib.types.attrsOf lib.types.str;
 +
-+  src = fetchMavenArtifact {
-+    artifactId = "clickhouse-jdbc";
-+    groupId = "com.clickhouse";
-+    classifier = "all";
-+    sha256 = "sha256-WlNvgX1jwBIMsJOltVkXrvUPHv2hlfg6CaT5gSiFbZw=";
-+    inherit version;
++        options = {
++          name = lib.mkOption {
++            type = lib.types.str;
++            description = "Name of the tfc-agent process.";
++            example = "silly-rhino-balderdash";
++          };
++
++          log-level = lib.mkOption {
++            type = lib.types.nullOr (lib.types.enum [ "trace" "debug" "info" "warn" "error" ]);
++            default = null;
++            description = "Level at which log messages should be emitted.";
++            example = "warn";
++          };
++
++          address = lib.mkOption {
++            type = lib.types.nullOr lib.types.str;
++            default = null;
++            description = "HTTP or HTTPS address of the Terraform Cloud API.";
++            example = "https://app.terraform.io";
++          };
++
++          accept = lib.mkOption {
++            type = lib.types.commas;
++            default = "plan,apply,policy,assessment";
++            description = "Optional string of comma-separated job types that this agent may run. Acceptable job types are 'plan', 'apply', 'policy', and 'assessment'. Do not put whitespace in between entries.";
++            example = "plan,apply";
++          };
++
++          auto-update = lib.mkOption {
++            type = lib.types.str;
++            readOnly = true;
++            default = "disabled";
++            description = "Controls automatic core updates behavior. Not acceptable in NixOS, so disabled.";
++          };
++        };
++      };
++    };
 +  };
 +
-+  ## Use the `-all` jar to avoid having to fetch clickhouse-client (and perhaps other jars) as transitive dependencies.
-+  installPhase = ''
-+    runHook preInstall
-+    install -m444 -D $src/share/java/clickhouse-jdbc-${version}-all.jar $out/share/java/clickhouse-jdbc-all.jar
-+    runHook postInstall
-+  '';
++  config = {
++    systemd.services.terraform-cloud-agent = lib.mkIf cfg.enable {
++      description = "Agent that executes plans from Terraform Cloud";
++      wantedBy = [ "multi-user.target" ];
++      wants = [ "network-online.target" ];
++      after = [ "network-online.target" ];
 +
-+  meta = with lib; {
-+    homepage = "https://github.com/ClickHouse/clickhouse-java/tree/main/clickhouse-jdbc";
-+    description = "JDBC driver for ClickHouse allowing Java programs to connect to a ClickHouse database";
-+    license = licenses.asl20;
-+    platforms = platforms.unix;
++      preStart =
++        let
++          linkHook = name: pkg: if (pkg != null) then ''
++            ln -f -s ${lib.getExe pkg} $STATE_DIRECTORY/hooks/terraform-${name}
++          '' else ''
++            rm -f $STATE_DIRECTORY/hooks/terraform-${name}
++          '';
++        in ''
++          mkdir -p $STATE_DIRECTORY/hooks
++
++          ${lib.concatStringsSep "\n" (lib.mapAttrsToList linkHook cfg.hooks)}
++        '';
++
++      script = ''
++        export TFC_AGENT_TOKEN=$(${pkgs.coreutils}/bin/cat ${cfg.tokenPath})
++        export TFC_AGENT_DATA_DIR=$STATE_DIRECTORY
++        export TFC_AGENT_CACHE_DIR=$CACHE_DIRECTORY
++    
++        ${lib.getExe pkgs.terraform-cloud-agent} ${lib.cli.toGNUCommandLineShell { mkOptionName = k: "-${k}"; } cfg.flags}
++      '';
++
++      serviceConfig = {
++        StateDirectory = "terraform-cloud-agent";
++        CacheDirectory = "terraform-cloud-agent";
++
++        ConfigurationDirectory = "terraform-cloud-agent";
++
++        # User and group
++        User = cfg.user;
++        Group = cfg.group;
++
++        # Below shamelessly cribbed from the nginx module: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-servers/nginx/default.nix
++
++        # Security
++        NoNewPrivileges = true;
++
++        # Sandboxing (sorted by occurrence in https://www.freedesktop.org/software/systemd/man/systemd.exec.html)
++        ProtectSystem = "strict";
++        ProtectHome = lib.mkDefault true;
++        PrivateTmp = true;
++        PrivateDevices = true;
++        ProtectHostname = true;
++        ProtectClock = true;
++        ProtectKernelTunables = true;
++        ProtectKernelModules = true;
++        ProtectKernelLogs = true;
++        ProtectControlGroups = true;
++        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
++        RestrictNamespaces = true;
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        RemoveIPC = true;
++        PrivateMounts = true;
++      };
++    };
++
++    users.users = lib.mkIf (cfg.user == "tfc-agent") {
++      "tfc-agent" = {
++        group = cfg.group;
++        isSystemUser = true;
++      };
++    };
++
++    users.groups = lib.mkIf (cfg.group == "tfc-agent") {
++      "tfc-agent" = { };
++    };
 +  };
 +}
-diff --git a/pkgs/by-name/li/liquibase-clickhouse/package.nix b/pkgs/by-name/li/liquibase-clickhouse/package.nix
+diff --git a/pkgs/tools/infrastructure/terraform-cloud-agent/default.nix b/pkgs/tools/infrastructure/terraform-cloud-agent/default.nix
 new file mode 100644
-index 000000000000..c4dca63a5218
+index 000000000000..560057aa362b
 --- /dev/null
-+++ b/pkgs/by-name/li/liquibase-clickhouse/package.nix
-@@ -0,0 +1,30 @@
-+{ lib, stdenv, fetchMavenArtifact }:
++++ b/pkgs/tools/infrastructure/terraform-cloud-agent/default.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, fetchzip }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "liquibase-clickhouse";
-+  version = "0.7.3-awake1";
++  pname = "tfc-agent";
++  version = "1.13.0";
++  src = fetchzip {
++    url = "https://releases.hashicorp.com/tfc-agent/${version}/tfc-agent_${version}_linux_amd64.zip";
++    sha256 = "sha256-juhTmxf5+6pGare598HKu8ha5Mxs5RaGWQima/jpf2o=";
++    stripRoot = false;
++  };
 +
-+  src = fetchMavenArtifact {
-+    artifactId = "liquibase-clickhouse";
-+    groupId = "com.mediarithmics";
-+    sha256 = "sha256-4zZjWmW2fejsX4Av/ZOfcFhDKCwJyRVM7qScvxR58CU=";
-+    classifier = "shaded";
-+    repos = [
-+      "https://artifactory.infra.corp.arista.io/artifactory/awake-ndr-third-party-patched/"
++  installPhase = ''
++    mkdir -p $out/bin
++    install tfc-agent* $out/bin/
++  '';
++
++  meta = {
++    description = "Polling Terraform Cloud Agent";
++    license = lib.licenses.unfree;
++    homepage = "https://developer.hashicorp.com/terraform/cloud-docs/agents";
++    sourceProvenance = [
++      lib.sourceTypes.binaryNativeCode
 +    ];
-+    inherit version;
-+  };
 +
-+  installPhase = ''
-+    runHook preInstall
-+    install -m444 -D $src/share/java/*liquibase-clickhouse-${version}-shaded.jar $out/share/java/liquibase-clickhouse.jar
-+    runHook postInstall
-+  '';
++    platforms = [
++      "x86_64-linux"
++    ];
 +
-+  meta = with lib; {
-+    homepage = "https://github.com/MEDIARITHMICS/liquibase-clickhouse";
-+    description = "ClickHouse driver for Liquibase";
-+    license = licenses.asl20;
-+    platforms = platforms.unix;
++    mainProgram = "tfc-agent";
 +  };
 +}
-diff --git a/pkgs/by-name/li/liquibase/package.nix b/pkgs/by-name/li/liquibase/package.nix
-index 480f9e53494c..22c656951032 100644
---- a/pkgs/by-name/li/liquibase/package.nix
-+++ b/pkgs/by-name/li/liquibase/package.nix
-@@ -12,6 +12,9 @@
-   redshiftSupport ? true,
-   redshift_jdbc,
-   liquibase_redshift_extension,
-+  clickhouseSupport ? true,
-+  liquibase-clickhouse,
-+  clickhouse-jdbc,
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b13d73352a78..f821c53f9367 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12465,6 +12465,8 @@ with pkgs;
+     callPackage ../applications/networking/cluster/terraform-providers { }
+   );
  
- let
-@@ -21,7 +24,8 @@ let
-     ++ lib.optionals redshiftSupport [
-       redshift_jdbc
-       liquibase_redshift_extension
--    ];
-+    ]
-+    ++ lib.optionals clickhouseSupport [liquibase-clickhouse clickhouse-jdbc];
- in
++  terraform-cloud-agent = callPackage ../tools/infrastructure/terraform-cloud-agent { };
++
+   vaultenv = haskell.lib.justStaticExecutables haskellPackages.vaultenv;
  
- stdenv.mkDerivation (finalAttrs: {
+   vaultwarden-sqlite = vaultwarden;
