@@ -1,30 +1,29 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weblate: relax on requests
-Date: Wed, 06 May 2026 12:06:25 +0000
-Message-ID: <517289.patch.420a6ec957be@nixpkgs.nixlore.dev>
-In-Reply-To: <517289@nixpkgs.nixlore.dev>
-References: <517289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicedb-zed: 1.0.0 -> 1.1.1
+Date: Wed, 06 May 2026 12:06:43 +0000
+Message-ID: <517255.c4387736944@nixpkgs.nixlore.dev>
+In-Reply-To: <517255@nixpkgs.nixlore.dev>
+References: <517255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517289/commits/420a6ec957beca6adc617f1b8e61814b434ef3eb
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517255#issuecomment-4387736944
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/weblate/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+@squat wants to merge this PR.
 
-diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
-index f274823d0285..3a5a6620cd4d 100644
---- a/pkgs/by-name/we/weblate/package.nix
-+++ b/pkgs/by-name/we/weblate/package.nix
-@@ -69,6 +69,7 @@ python.pkgs.buildPythonApplication rec {
-     "django-appconf"
-     "urllib3"
-     "dateparser"
-+    "requests"
-   ];
- 
-   dependencies =
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: squat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: squat is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
