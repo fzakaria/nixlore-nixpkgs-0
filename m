@@ -1,17 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] home-assistant: 2026.4.4 -> 2026.5.0
-Date: Wed, 06 May 2026 20:41:39 +0000
-Message-ID: <517365.r4239419012@nixpkgs.nixlore.dev>
-In-Reply-To: <517365@nixpkgs.nixlore.dev>
-References: <517365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] mbedtls: 3.6.5 -> 3.6.6
+Date: Wed, 06 May 2026 20:45:43 +0000
+Message-ID: <517419.r4239447262@nixpkgs.nixlore.dev>
+In-Reply-To: <517419@nixpkgs.nixlore.dev>
+References: <517419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365#pullrequestreview-4239419012
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517419#pullrequestreview-4239447262
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 9608 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
