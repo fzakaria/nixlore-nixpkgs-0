@@ -1,32 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tooi: init at 0.24.0; textual-fspicker: init at 1.0.0
-Date: Wed, 06 May 2026 22:26:33 +0000
-Message-ID: <514866.rc3197896054@nixpkgs.nixlore.dev>
-In-Reply-To: <514866.patch.d3bb3312e346@nixpkgs.nixlore.dev>
-References: <514866@nixpkgs.nixlore.dev> <514866.patch.d3bb3312e346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autokey: fix package metadata and enable tests
+Date: Wed, 06 May 2026 22:59:18 +0000
+Message-ID: <514936.merged.1778108358@nixpkgs.nixlore.dev>
+In-Reply-To: <514936@nixpkgs.nixlore.dev>
+References: <514936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514866#discussion_r3197896054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514936
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/tooi/package.nix b/pkgs/by-name/to/tooi/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    pydantic
-> +    rich
-> +    textual
-> +    textual-fspicker
-> +    textual-image
-> +    tomlkit
-> +  ];
-> +
-
-```suggestion
-
-  # has no tests
-  doCheck = false;
-
-```
+Merged into master as f9ae585b7a4221c4b45c3659acd0e816d17622f1.
