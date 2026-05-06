@@ -1,29 +1,29 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valkey: 9.0.3 -> 9.0.4
+Subject: Re: [PATCH 0/1] surfpool: 1.2.0 -> 1.2.1
 Date: Wed, 06 May 2026 18:14:32 +0000
-Message-ID: <517239.c4390762233@nixpkgs.nixlore.dev>
-In-Reply-To: <517239@nixpkgs.nixlore.dev>
-References: <517239@nixpkgs.nixlore.dev>
+Message-ID: <517356.c4390762327@nixpkgs.nixlore.dev>
+In-Reply-To: <517356@nixpkgs.nixlore.dev>
+References: <517356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517239#issuecomment-4390762233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517356#issuecomment-4390762327
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@debtquity wants to merge this PR.
+@0xgsvs wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
 - :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
 - :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: debtquity is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: debtquity is a maintainer of all touched packages on the staging branch.
+- :white_check_mark: 0xgsvs is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: 0xgsvs is a maintainer of all touched packages on the master branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
