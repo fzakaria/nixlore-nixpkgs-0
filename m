@@ -1,15 +1,18 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 4.6.0 -> 4.7.0
-Date: Wed, 06 May 2026 17:07:38 +0000
-Message-ID: <517366.c4390333581@nixpkgs.nixlore.dev>
-In-Reply-To: <517366@nixpkgs.nixlore.dev>
-References: <517366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] perlPackages.{various}: fix build
+Date: Wed, 06 May 2026 17:08:12 +0000
+Message-ID: <517349.c4390337213@nixpkgs.nixlore.dev>
+In-Reply-To: <517349@nixpkgs.nixlore.dev>
+References: <517349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517366#issuecomment-4390333581
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517349#issuecomment-4390337213
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Annoying that because of the neovim tests, we now have 500+ rebuilds for fish.
+> Sorry but I already made PRs for the last 3 🥲
+
+Sorry!, I just looked at MathPari, and assume the rest weren't fix either. 
+Updated!
