@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termusic: 0.12.1 -> 0.13.2
-Date: Wed, 06 May 2026 18:10:16 +0000
-Message-ID: <517120.r4238436248@nixpkgs.nixlore.dev>
-In-Reply-To: <517120@nixpkgs.nixlore.dev>
-References: <517120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valkey: 9.0.3 -> 9.0.4
+Date: Wed, 06 May 2026 18:10:26 +0000
+Message-ID: <517239.c4390736486@nixpkgs.nixlore.dev>
+In-Reply-To: <517239@nixpkgs.nixlore.dev>
+References: <517239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517120#pullrequestreview-4238436248
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517239#issuecomment-4390736486
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
