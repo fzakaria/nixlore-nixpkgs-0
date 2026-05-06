@@ -1,46 +1,72 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clash-rs: 0.10.0 -> 0.10.3
-Date: Wed, 06 May 2026 06:21:10 +0000
-Message-ID: <517147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clash-rs: 0.10.0 -> 0.10.3
+Date: Wed, 06 May 2026 06:21:11 +0000
+Message-ID: <517147.patch.ce0b10707548@nixpkgs.nixlore.dev>
+In-Reply-To: <517147@nixpkgs.nixlore.dev>
+References: <517147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517147/commits/ce0b1070754854e46826b7819ae8c549e6e3154d
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517147
-base-commit: 67d18561bfe53cee9d84a19cb5c0be3c8ef5c186
+ pkgs/by-name/cl/clash-rs/package.nix | 27 ++++++++++++++++++++++++---
+ 1 file changed, 24 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
+index de5edae3fcab..1e0491497091 100644
+--- a/pkgs/by-name/cl/clash-rs/package.nix
++++ b/pkgs/by-name/cl/clash-rs/package.nix
+@@ -6,25 +6,46 @@
+   versionCheckHook,
+   cmake,
+   pkg-config,
++  nodejs,
++  fetchNpmDeps,
++  npmHooks,
+   nix-update-script,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "clash-rs";
+-  version = "0.10.0";
++  version = "0.10.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Watfaq";
+     repo = "clash-rs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-r+9tFw4B/7g/4EEYnX0Zcv4jPeGbcVgdtpAcSyk/cxA=";
++    hash = "sha256-EMciVzqaqEFjUM6gjVialv0mxOiJMgGWLA0ruxPH3hg=";
+   };
+ 
+-  cargoHash = "sha256-D/TalJ0fBD4ZoHwU6uj5P0O6xFwinL9hE91bQhxC7s8=";
++  cargoHash = "sha256-RNd96l4MS44E5gnRU5w0LRy/K08O7APfnBsJTWttg+w=";
++
++  npmDeps = fetchNpmDeps {
++    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
++    inherit (finalAttrs) src;
++    sourceRoot = "${finalAttrs.src.name}/clash-dashboard";
++    hash = "sha256-x1VkR3Cs/cyHFXJyYmgXMvcMHn4shTMIOToqRgrgFnE=";
++  };
++
++  npmRoot = "clash-dashboard";
++
++  makeCacheWritable = true;
++
++  preBuild = ''
++    # clash-lib/build.rs hardcodes the npm cache as $TMPDIR/npm-cache
++    ln -sf "$npm_config_cache" "$TMPDIR/npm-cache"
++  '';
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+     rustPlatform.bindgenHook
++    nodejs
++    npmHooks.npmConfigHook
+   ];
+ 
+   nativeInstallCheckInputs = [
