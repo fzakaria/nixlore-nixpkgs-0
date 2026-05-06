@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.aiomealie: 1.2.2 -> 1.2.4
-Date: Wed, 06 May 2026 16:01:19 +0000
-Message-ID: <507175.reopened.1778083279@nixpkgs.nixlore.dev>
+Date: Wed, 06 May 2026 16:01:34 +0000
+Message-ID: <507175.merged.1778083294@nixpkgs.nixlore.dev>
 In-Reply-To: <507175@nixpkgs.nixlore.dev>
 References: <507175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507175
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into wip-home-assistant as 8206b3bc56443580e616c3cc6b3fc5abb4f06d09.
