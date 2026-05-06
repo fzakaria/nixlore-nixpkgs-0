@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "karimKandil0" <karimKandil0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ecdsa: 0.19.1 -> 0.19.2
-Date: Wed, 06 May 2026 13:52:48 +0000
-Message-ID: <516484.merged.1778075568@nixpkgs.nixlore.dev>
-In-Reply-To: <516484@nixpkgs.nixlore.dev>
-References: <516484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: skip flaky test017-syncreplication-refresh
+Date: Wed, 06 May 2026 14:16:42 +0000
+Message-ID: <516445.c4388981854@nixpkgs.nixlore.dev>
+In-Reply-To: <516445@nixpkgs.nixlore.dev>
+References: <516445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516484
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516445#issuecomment-4388981854
+X-GitHub-Login: karimKandil0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9d1572336ba8ba2936add51ea4615a6bc1effaa.
+seems like the best fix till the core issue is resolved 😁
