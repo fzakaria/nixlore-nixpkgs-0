@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add to lib a helper function for composing / chaining overlays
-Date: Wed, 06 May 2026 11:57:17 +0000
-Message-ID: <516604.c4387671879@nixpkgs.nixlore.dev>
-In-Reply-To: <516604@nixpkgs.nixlore.dev>
-References: <516604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustlens: init at 0.2.1
+Date: Wed, 06 May 2026 12:01:07 +0000
+Message-ID: <516950.merged.1778068867@nixpkgs.nixlore.dev>
+In-Reply-To: <516950@nixpkgs.nixlore.dev>
+References: <516950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516604#issuecomment-4387671879
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516950
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://noogle.dev/f/lib/extends/ and https://noogle.dev/f/lib/toExtension/ for context
+Merged into master as 7474b4c57d7689ced4cd39385e3c52ad9c037a2a.
