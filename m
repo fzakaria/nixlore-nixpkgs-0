@@ -1,40 +1,45 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] piglit: unstable-2025-04-15 -> unstable-2026-05-04
-Date: Wed, 06 May 2026 08:45:45 +0000
-Message-ID: <517226.patch.1960099e7f14@nixpkgs.nixlore.dev>
-In-Reply-To: <517226@nixpkgs.nixlore.dev>
-References: <517226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustnet: 1.2.0 -> 1.3.0
+Date: Wed, 06 May 2026 08:45:53 +0000
+Message-ID: <517225.c4386408342@nixpkgs.nixlore.dev>
+In-Reply-To: <517225@nixpkgs.nixlore.dev>
+References: <517225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517226/commits/1960099e7f148d51babab23a39a5d7296db8daeb
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517225#issuecomment-4386408342
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/piglit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/piglit/package.nix b/pkgs/by-name/pi/piglit/package.nix
-index a761cf3c950a..b9b4c0bfdb3d 100644
---- a/pkgs/by-name/pi/piglit/package.nix
-+++ b/pkgs/by-name/pi/piglit/package.nix
-@@ -29,14 +29,14 @@
- 
- stdenv.mkDerivation {
-   pname = "piglit";
--  version = "unstable-2025-04-15";
-+  version = "unstable-2026-05-04";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "mesa";
-     repo = "piglit";
--    rev = "d06f7bac988e67db53cbc05dc0b096b00856ab93";
--    hash = "sha256-bH9NjLEldlZwylq7S0q2vC5IQhUej0xZ6wD+mrWBK5A=";
-+    rev = "1bb2910c3fced64396feddd205e356d80e5ff7d9";
-+    hash = "sha256-/3OQeZiK7fHfPpSlFtbW7DLEFV3YFBL1cLMndXyxwYs=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517225`
+Commit: [`8b1c78f402ff4403b7f4632bcbe85284830f0adb`](https://github.com/NixOS/nixpkgs/commit/8b1c78f402ff4403b7f4632bcbe85284830f0adb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b1c78f402ff4403b7f4632bcbe85284830f0adb..pull/517225/head))
+Merge: [`629f4ae1299009390e287aad5881b948b512a2b8`](https://github.com/NixOS/nixpkgs/commit/629f4ae1299009390e287aad5881b948b512a2b8)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/25425043272
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rustnet
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rustnet
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
