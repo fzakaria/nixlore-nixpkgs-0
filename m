@@ -1,160 +1,82 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minimal-bootstrap: fix early-musl-userland flake on parallel builds
-Date: Wed, 06 May 2026 16:16:26 +0000
-Message-ID: <517360.patch.dd134e69e6f6@nixpkgs.nixlore.dev>
-In-Reply-To: <517360@nixpkgs.nixlore.dev>
-References: <517360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium,chromedriver: 147.0.7727.137 -> 148.0.7778.96
+Date: Wed, 06 May 2026 16:18:09 +0000
+Message-ID: <517361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517360/commits/dd134e69e6f64e4a7f6f6e260dfc25776cd89b93
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517361
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/minimal-bootstrap/gnumake/musl.nix           |  9 +++++++++
- .../linux/minimal-bootstrap/gnused/default.nix         | 10 ++++++++++
- .../os-specific/linux/minimal-bootstrap/gnutar/mes.nix | 10 ++++++++++
- .../linux/minimal-bootstrap/gnutar/musl.nix            | 10 ++++++++++
- 4 files changed, 39 insertions(+)
+https://developer.chrome.com/blog/new-in-chrome-148
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnumake/musl.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnumake/musl.nix
-index 1913ce85927b..7476143d3469 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gnumake/musl.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnumake/musl.nix
-@@ -4,6 +4,7 @@
-   hostPlatform,
-   fetchurl,
-   bash,
-+  coreutils,
-   tinycc,
-   gnumakeBoot,
-   gnupatch,
-@@ -37,6 +38,7 @@ bash.runCommand "${pname}-${version}"
-     inherit pname version meta;
- 
-     nativeBuildInputs = [
-+      coreutils
-       tinycc.compiler
-       gnumakeBoot
-       gnupatch
-@@ -59,6 +61,13 @@ bash.runCommand "${pname}-${version}"
-     tar xzf ${src}
-     cd make-${version}
- 
-+    # Defeat parallel-build automake regen race, see gnused/default.nix.
-+    touch Makefile.in Makefile aclocal.m4 config.h.in configure 2>/dev/null || true
-+    for f in */Makefile.in; do touch "$f" 2>/dev/null || true; done
-+    chmod +x configure config.guess config.sub install-sh missing compile \
-+      depcomp mkinstalldirs help2man 2>/dev/null || true
-+    [ -d build-aux ] && chmod +x build-aux/* 2>/dev/null || true
-+
-     # Patch
-     ${lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") patches}
- 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnused/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnused/default.nix
-index 267f1f12dd20..260f9103c756 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gnused/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnused/default.nix
-@@ -4,6 +4,7 @@
-   hostPlatform,
-   fetchurl,
-   bash,
-+  coreutils,
-   gnumake,
-   tinycc,
-   gnused,
-@@ -33,6 +34,7 @@ bash.runCommand "${pname}-${version}"
-     inherit pname version meta;
- 
-     nativeBuildInputs = [
-+      coreutils
-       gnumake
-       tinycc.compiler
-       gnused
-@@ -53,6 +55,14 @@ bash.runCommand "${pname}-${version}"
-     tar xzf ${src}
-     cd sed-${version}
- 
-+    # Defeat parallel-build automake regen race: refresh generated-file
-+    # mtimes and restore +x on autotools helpers.
-+    touch Makefile.in Makefile aclocal.m4 config.h.in configure 2>/dev/null || true
-+    for f in */Makefile.in; do touch "$f" 2>/dev/null || true; done
-+    chmod +x configure config.guess config.sub install-sh missing compile \
-+      depcomp mkinstalldirs help2man 2>/dev/null || true
-+    [ -d build-aux ] && chmod +x build-aux/* 2>/dev/null || true
-+
-     # Configure
-     export CC="tcc -B ${tinycc.libs}/lib"
-     export LD=tcc
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/mes.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/mes.nix
-index 2580347d7102..f38f8e262854 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/mes.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/mes.nix
-@@ -4,6 +4,7 @@
-   hostPlatform,
-   fetchurl,
-   bash,
-+  coreutils,
-   tinycc,
-   gnumake,
-   gnused,
-@@ -25,6 +26,7 @@ bash.runCommand "${pname}-${version}"
-     inherit pname version meta;
- 
-     nativeBuildInputs = [
-+      coreutils
-       tinycc.compiler
-       gnumake
-       gnused
-@@ -45,6 +47,14 @@ bash.runCommand "${pname}-${version}"
-     rm tar.tar
-     cd tar-${version}
- 
-+    # untar drops mtimes and +x on autotools helpers, restore them so
-+    # parallel builds don't trip into automake regeneration.
-+    touch Makefile.in Makefile aclocal.m4 config.h.in configure 2>/dev/null || true
-+    for f in */Makefile.in; do touch "$f" 2>/dev/null || true; done
-+    chmod +x configure config.guess config.sub install-sh missing compile \
-+      depcomp mkinstalldirs help2man 2>/dev/null || true
-+    [ -d build-aux ] && chmod +x build-aux/* 2>/dev/null || true
-+
-     # Configure
-     export CC="tcc -B ${tinycc.libs}/lib"
-     bash ./configure \
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/musl.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/musl.nix
-index c3e967ebe53d..09d2d260b895 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/musl.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/musl.nix
-@@ -4,6 +4,7 @@
-   hostPlatform,
-   fetchurl,
-   bash,
-+  coreutils,
-   tinycc,
-   gnumake,
-   gnugrep,
-@@ -26,6 +27,7 @@ bash.runCommand "${pname}-${version}"
-     inherit pname version meta;
- 
-     nativeBuildInputs = [
-+      coreutils
-       tinycc.compiler
-       gnumake
-       gnused
-@@ -46,6 +48,14 @@ bash.runCommand "${pname}-${version}"
-     rm tar.tar
-     cd tar-${version}
- 
-+    # untar drops mtimes and +x on autotools helpers, restore them so
-+    # parallel builds don't trip into automake regeneration.
-+    touch Makefile.in Makefile aclocal.m4 config.h.in configure 2>/dev/null || true
-+    for f in */Makefile.in; do touch "$f" 2>/dev/null || true; done
-+    chmod +x configure config.guess config.sub install-sh missing compile \
-+      depcomp mkinstalldirs help2man 2>/dev/null || true
-+    [ -d build-aux ] && chmod +x build-aux/* 2>/dev/null || true
-+
-     # Configure
-     export CC="tcc -B ${tinycc.libs}/lib"
-     export LD=tcc
+https://developer.chrome.com/release-notes/148
+
+https://chromereleases.googleblog.com/2026/05/stable-channel-update-for-desktop.html
+
+This update includes 127 security fixes.
+
+CVEs:
+CVE-2026-7896 CVE-2026-7897 CVE-2026-7898 CVE-2026-7899 CVE-2026-7900
+CVE-2026-7901 CVE-2026-7902 CVE-2026-7903 CVE-2026-7904 CVE-2026-7905
+CVE-2026-7906 CVE-2026-7907 CVE-2026-7908 CVE-2026-7909 CVE-2026-7910
+CVE-2026-7911 CVE-2026-7912 CVE-2026-7913 CVE-2026-7914 CVE-2026-7915
+CVE-2026-7916 CVE-2026-7917 CVE-2026-7918 CVE-2026-7919 CVE-2026-7920
+CVE-2026-7921 CVE-2026-7922 CVE-2026-7923 CVE-2026-7924 CVE-2026-7925
+CVE-2026-7926 CVE-2026-7927 CVE-2026-7928 CVE-2026-7929 CVE-2026-7930
+CVE-2026-7931 CVE-2026-7932 CVE-2026-7933 CVE-2026-7934 CVE-2026-7935
+CVE-2026-7936 CVE-2026-7937 CVE-2026-7938 CVE-2026-7939 CVE-2026-7940
+CVE-2026-7941 CVE-2026-7942 CVE-2026-7943 CVE-2026-7944 CVE-2026-7945
+CVE-2026-7946 CVE-2026-7947 CVE-2026-7948 CVE-2026-7949 CVE-2026-7950
+CVE-2026-7951 CVE-2026-7952 CVE-2026-7953 CVE-2026-7954 CVE-2026-7955
+CVE-2026-7956 CVE-2026-7957 CVE-2026-7958 CVE-2026-7959 CVE-2026-7960
+CVE-2026-7961 CVE-2026-7962 CVE-2026-7963 CVE-2026-7964 CVE-2026-7965
+CVE-2026-7966 CVE-2026-7967 CVE-2026-7968 CVE-2026-7969 CVE-2026-7970
+CVE-2026-7971 CVE-2026-7972 CVE-2026-7973 CVE-2026-7974 CVE-2026-7975
+CVE-2026-7976 CVE-2026-7977 CVE-2026-7978 CVE-2026-7979 CVE-2026-7980
+CVE-2026-7981 CVE-2026-7982 CVE-2026-7983 CVE-2026-7984 CVE-2026-7985
+CVE-2026-7986 CVE-2026-7987 CVE-2026-7988 CVE-2026-7989 CVE-2026-7990
+CVE-2026-7991 CVE-2026-7992 CVE-2026-7993 CVE-2026-7994 CVE-2026-7995
+CVE-2026-7996 CVE-2026-7997 CVE-2026-7998 CVE-2026-7999 CVE-2026-8000
+CVE-2026-8001 CVE-2026-8002 CVE-2026-8003 CVE-2026-8004 CVE-2026-8005
+CVE-2026-8006 CVE-2026-8007 CVE-2026-8008 CVE-2026-8009 CVE-2026-8010
+CVE-2026-8011 CVE-2026-8012 CVE-2026-8013 CVE-2026-8014 CVE-2026-8015
+CVE-2026-8016 CVE-2026-8017 CVE-2026-8018 CVE-2026-8019 CVE-2026-8020
+CVE-2026-8021 CVE-2026-8022
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517361
+base-commit: 257350a3435d16bf9aa0a92894e2bca70014cf9d
