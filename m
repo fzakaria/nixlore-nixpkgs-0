@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] privatebin: 2.0.3 -> 2.0.4
-Date: Wed, 06 May 2026 23:07:05 +0000
-Message-ID: <517469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] privatebin: 2.0.3 -> 2.0.4
+Date: Wed, 06 May 2026 23:07:06 +0000
+Message-ID: <517469.patch.9382e4463291@nixpkgs.nixlore.dev>
+In-Reply-To: <517469@nixpkgs.nixlore.dev>
+References: <517469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517469/commits/9382e44632916d70ff2c07bafb7f43cf3238465f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #517315.
+Diff: https://github.com/PrivateBin/PrivateBin/compare/2.0.3...2.0.4
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/PrivateBin/PrivateBin/releases/tag/2.0.4
+(cherry picked from commit 4a1ff960b268b6073e47f8e3c33f3f2e233f10e8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517469
-base-commit: ed6453913f3a6872c64c1081987bf957eb6e5c9f
+ pkgs/by-name/pr/privatebin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/privatebin/package.nix b/pkgs/by-name/pr/privatebin/package.nix
+index 942d2d42e7e3..58086830458d 100644
+--- a/pkgs/by-name/pr/privatebin/package.nix
++++ b/pkgs/by-name/pr/privatebin/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "privatebin";
+-  version = "2.0.3";
++  version = "2.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "PrivateBin";
+     repo = "PrivateBin";
+     tag = finalAttrs.version;
+-    hash = "sha256-23NzowQCuvJHenWmFGgIXFMP6oZoTLf0AZA7+uDQs5E=";
++    hash = "sha256-OyTEi1D+B33e0Dqr/l/uTBcPTlC7AAqc2atnClYhyGo=";
+   };
+ 
+   installPhase = ''
