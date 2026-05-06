@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "joaosreis" <joaosreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] castxml: 0.6.13 -> 0.7.0
-Date: Wed, 06 May 2026 23:07:10 +0000
-Message-ID: <517470.patch.73db31620da6@nixpkgs.nixlore.dev>
-In-Reply-To: <517470@nixpkgs.nixlore.dev>
-References: <517470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] todoist-cli: init at 1.61.2
+Date: Wed, 06 May 2026 23:07:32 +0000
+Message-ID: <517471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517470/commits/73db31620da6e186f3b1bd4176ca38ba555972fc
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517471
+X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d201b90a5ef38ebc634d14b76611123a451a41ce)
----
- pkgs/by-name/ca/castxml/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds [todoist-cli](https://github.com/Doist/todoist-cli), a CLI for Todoist developed by their own team.
 
-diff --git a/pkgs/by-name/ca/castxml/package.nix b/pkgs/by-name/ca/castxml/package.nix
-index 39ef0f3f3455..491db65d4317 100644
---- a/pkgs/by-name/ca/castxml/package.nix
-+++ b/pkgs/by-name/ca/castxml/package.nix
-@@ -19,13 +19,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "castxml";
--  version = "0.6.13";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "CastXML";
-     repo = "CastXML";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-81I+Uh2HrEenp9iAW+TO+MUyXhXRMVDI+BZuVA4C/pE=";
-+    hash = "sha256-nLYh6qb/dc+K1tsCVSm/iBzaJPtKPF1Q66yCpLFM6v4=";
-   };
- 
-   nativeBuildInputs = [ cmake ] ++ lib.optionals (withManual || withHTML) [ sphinx ];
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517471
+base-commit: 8dd3ee774492f3dcf36ab5e79caa90bbe654b716
