@@ -1,44 +1,32 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] cups: migrate to `finalAttrs`
-Date: Wed, 06 May 2026 12:34:24 +0000
-Message-ID: <517297.patch.688950d1916e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] cups: enable `__structuredAttrs`
+Date: Wed, 06 May 2026 12:34:25 +0000
+Message-ID: <517297.patch.c50a72149120@nixpkgs.nixlore.dev>
 In-Reply-To: <517297@nixpkgs.nixlore.dev>
 References: <517297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517297/commits/688950d1916e678a96f84d166623c00f61f5137b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517297/commits/c50a72149120e3fdbc4f351abec8c5a8376dd9cd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 84e12b93615cb9ff9aead062ebc01155722e6b12)
+(cherry picked from commit fc3d40744435510b2538f0c98d17892fbbbd510d)
 ---
- pkgs/by-name/cu/cups/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/cu/cups/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
-index bed46c4cfc5f..9b52c3677adf 100644
+index 9b52c3677adf..2cc362577711 100644
 --- a/pkgs/by-name/cu/cups/package.nix
 +++ b/pkgs/by-name/cu/cups/package.nix
-@@ -23,12 +23,12 @@
-   nixosTests,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "cups";
-   version = "2.4.16";
- 
-   src = fetchurl {
--    url = "https://github.com/OpenPrinting/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
-+    url = "https://github.com/OpenPrinting/cups/releases/download/v${finalAttrs.version}/cups-${finalAttrs.version}-source.tar.gz";
+@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
      hash = "sha256-AzlYcgS0+UKN0FkuswHewL+epuqNzl2WkNVr5YWrqS0=";
    };
  
-@@ -183,4 +183,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ matthewbauer ];
-     platforms = lib.platforms.unix;
-   };
--}
-+})
++  __structuredAttrs = true;
++
+   outputs = [
+     "out"
+     "lib"
