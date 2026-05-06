@@ -1,50 +1,45 @@
-From: "hellux" <hellux@users.noreply.github.com>
+From: "Noah Hellman" <noah@hllmn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jotdown: fix missing binary
-Date: Wed, 06 May 2026 15:45:31 +0000
-Message-ID: <517353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jotdown: add cli feature
+Date: Wed, 06 May 2026 15:45:32 +0000
+Message-ID: <517353.patch.957cb8c0e608@nixpkgs.nixlore.dev>
+In-Reply-To: <517353@nixpkgs.nixlore.dev>
+References: <517353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517353/commits/957cb8c0e6088176c9817af63ba2bdd1130a7c2c
 X-GitHub-Login: hellux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The jotdown derivation output is currently empty since v0.10.0, as it requires a feature flag to build the binary, see changelog at <https://github.com/hellux/jotdown/releases/tag/0.10.0>.
+derivation is currently empty, cli feature is required to produce binary
+since version 0.10:
 
-Add this feature and a simple smoke test to verify that the binary is part of the output.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+    https://github.com/hellux/jotdown/releases/tag/0.10.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517353
-base-commit: 9841bd4eb6a2170f61e064a5d5e4aa86f13c37f1
+ pkgs/by-name/jo/jotdown/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/jo/jotdown/package.nix b/pkgs/by-name/jo/jotdown/package.nix
+index 1c17d0815e58..6ac1e06b8f86 100644
+--- a/pkgs/by-name/jo/jotdown/package.nix
++++ b/pkgs/by-name/jo/jotdown/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  versionCheckHook,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -16,6 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   };
+ 
+   cargoHash = "sha256-yuzjyP1iy6pgUJev1dJPjU85A3W5n7G2B+Pa1R47KiQ=";
++  buildFeatures = [ "cli" ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
+ 
+   meta = {
+     description = "Minimal Djot CLI";
