@@ -1,10 +1,12 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_libfyaml:_Fix_C11_atomics_detection_and_buggy_macro?= =?utf-8?q?s_for_C++_compatib=E2=80=A6?=
-Date: Wed, 06 May 2026 11:17:11 +0000
-Message-ID: <517279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libfyaml: Fix C11 atomics detection and buggy macros for C++ compatibility
+Date: Wed, 06 May 2026 11:17:12 +0000
+Message-ID: <517279.patch.081c71f3465c@nixpkgs.nixlore.dev>
+In-Reply-To: <517279@nixpkgs.nixlore.dev>
+References: <517279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517279/commits/081c71f3465cd8be9aa3f4ef39812916b8e9764f
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,38 +21,23 @@ This fixes the following build failure that I experience in nix-ros-overlay:
           |                                 ^~~~~~~~~
 
 See https://github.com/pantoniou/libfyaml/pull/267.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517279
-base-commit: eeb97ee38d5b71936aa5ce5ec9b9526beffafe09
+ pkgs/by-name/li/libfyaml/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/li/libfyaml/package.nix b/pkgs/by-name/li/libfyaml/package.nix
+index ebbaae3748d8..ce5d57c17d82 100644
+--- a/pkgs/by-name/li/libfyaml/package.nix
++++ b/pkgs/by-name/li/libfyaml/package.nix
+@@ -29,6 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/pantoniou/libfyaml/commit/9192deaac095f9881cc1e5756dede683f36b09d6.diff";
+       hash = "sha256-cNL9wQtxIRg/ShZLJP4qHYNFRrYo9kRG+/U+3FiUeaI=";
+     })
++    # backport "Fix C11 atomics detection and buggy macros for C++ compatibility"
++    (fetchpatch {
++      url = "https://github.com/pantoniou/libfyaml/commit/1026d76850909dc9b1c5f95b8cd94e865a313fd5.diff";
++      hash = "sha256-0YfOqdqHdELFMqr52TDAC3BNFLkcuxvuJY5b9yZ7NFk=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
