@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] utils: init genSecretsReplacement
-Date: Mon, 04 May 2026 21:37:01 +0000
-Message-ID: <503858.c4374657455@nixpkgs.nixlore.dev>
-In-Reply-To: <503858@nixpkgs.nixlore.dev>
-References: <503858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atmos: 1.194.1 -> 1.212.0
+Date: Wed, 06 May 2026 22:16:19 +0000
+Message-ID: <503719.rc3197844058@nixpkgs.nixlore.dev>
+In-Reply-To: <503719.patch.0f0f4fa42cfd@nixpkgs.nixlore.dev>
+References: <503719@nixpkgs.nixlore.dev> <503719.patch.0f0f4fa42cfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503858#issuecomment-4374657455
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503719#discussion_r3197844058
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/at/atmos/package.nix b/pkgs/by-name/at/atmos/package.nix
+> @@ -55,4 +57,11 @@ buildGoModule (finalAttrs: {
+>      mainProgram = "atmos";
+>      license = lib.licenses.asl20;
+>    };
+> +
+> +  passthru.updateScript = nix-update-script {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6854
+passthru is to be pleased right above meta and meta should always be last.
