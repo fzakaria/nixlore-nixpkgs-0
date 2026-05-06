@@ -1,29 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "BulbaWarrior" <BulbaWarrior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] everest: 6249 -> 6286
-Date: Wed, 06 May 2026 12:56:12 +0000
-Message-ID: <517282.c4388208632@nixpkgs.nixlore.dev>
-In-Reply-To: <517282@nixpkgs.nixlore.dev>
-References: <517282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/blueman: define services in nix
+Date: Wed, 06 May 2026 12:56:13 +0000
+Message-ID: <517250.c4388208916@nixpkgs.nixlore.dev>
+In-Reply-To: <517250@nixpkgs.nixlore.dev>
+References: <517250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517282#issuecomment-4388208632
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517250#issuecomment-4388208916
+X-GitHub-Login: BulbaWarrior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@UlyssesZh wants to merge this PR.
+> > This mostly reimplements the service definitions from the blueman package in nix (removing the `systemd.packages` option previously used in the module), with only notable difference being that now the blueman-applet service will run on startup.
+> 
+> We can set additional options in systemd.services and they are being created as drop ins, no need to copy everything.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
+This is true, but this PR exists because the drop-in feature was misused, generating duplicate `ExecStart`s. Feel like doing everything explicitly makes for more simple code, although this way has its own drawbacks. 
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Should I rewrite to only add additional options?
