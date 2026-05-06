@@ -1,15 +1,24 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: fix btctl noninteractive regression
-Date: Wed, 06 May 2026 06:54:31 +0000
-Message-ID: <513361.merged.1778050471@nixpkgs.nixlore.dev>
-In-Reply-To: <513361@nixpkgs.nixlore.dev>
-References: <513361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim: deprecate and move os and cpu to stdenv.targetPlatform.nim
+Date: Wed, 06 May 2026 08:32:18 +0000
+Message-ID: <513302.rc3194041608@nixpkgs.nixlore.dev>
+In-Reply-To: <513302.rc3182322637@nixpkgs.nixlore.dev>
+References: <513302@nixpkgs.nixlore.dev> <513302.rc3182322637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513361
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513302#discussion_r3194041608
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as aca6f18d1593767af651d096e02ba074e7771945.
+> diff --git a/pkgs/by-name/ni/nim-unwrapped-2_2/package.nix b/pkgs/by-name/ni/nim-unwrapped-2_2/package.nix
+> @@ -167,10 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      runHook postInstall
+>    '';
+>  
+> -  passthru = {
+> -    inherit nimHost nimTarget;
+> -  };
+
+Seems to have been undone?
