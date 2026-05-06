@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport staging-25.11] cups: 2.4.16 -> 2.4.19 (and finalAttrs, strictDeps, structuredAttrs)
-Date: Wed, 06 May 2026 12:56:27 +0000
-Message-ID: <517297.c4388211949@nixpkgs.nixlore.dev>
-In-Reply-To: <517297@nixpkgs.nixlore.dev>
-References: <517297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyter-server: disable flaky test_cull_connected globally
+Date: Wed, 06 May 2026 12:57:01 +0000
+Message-ID: <517142.merged.1778072221@nixpkgs.nixlore.dev>
+In-Reply-To: <517142@nixpkgs.nixlore.dev>
+References: <517142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517297#issuecomment-4388211949
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517142
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes upstream look pretty minimal, at least in the release notes.  And the *attrs changes shouldn't be really problematic, at least if it still builds on Hydra which we'll see soon.
+Merged into master as e9d0da1118a31f3ffb2bbd035f42f2db32680ade.
