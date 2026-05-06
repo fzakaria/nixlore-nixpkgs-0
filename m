@@ -1,56 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/73] python3Packages.lunatone-rest-api-client: 0.7.2 -> 0.9.2
-Date: Wed, 06 May 2026 16:42:07 +0000
-Message-ID: <517365.patch.f6f98cf496b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/73] python3Packages.satel-integra: 1.2.2 -> 1.3.1
+Date: Wed, 06 May 2026 16:42:08 +0000
+Message-ID: <517365.patch.218880567ff4@nixpkgs.nixlore.dev>
 In-Reply-To: <517365@nixpkgs.nixlore.dev>
 References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/f6f98cf496b11cf10fad6b948caaf6111c3aaf6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/218880567ff415bcb2d855addc9e14a0c4896843
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/lunatone-public/lunatone-rest-api-client/-/compare/v0.7.2...v0.9.2
-
-Changelog: https://gitlab.com/lunatone-public/lunatone-rest-api-client/-/blob/v0.9.2/CHANGELOG.md
 ---
- .../python-modules/lunatone-rest-api-client/default.nix     | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/satel-integra/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lunatone-rest-api-client/default.nix b/pkgs/development/python-modules/lunatone-rest-api-client/default.nix
-index 88bf20c2da58..59ad42258f26 100644
---- a/pkgs/development/python-modules/lunatone-rest-api-client/default.nix
-+++ b/pkgs/development/python-modules/lunatone-rest-api-client/default.nix
-@@ -1,5 +1,6 @@
- {
-   aiohttp,
-+  awesomeversion,
-   buildPythonPackage,
-   fetchFromGitLab,
-   hatchling,
-@@ -12,20 +13,21 @@
+diff --git a/pkgs/development/python-modules/satel-integra/default.nix b/pkgs/development/python-modules/satel-integra/default.nix
+index 387c6d5a0add..52f6372962e7 100644
+--- a/pkgs/development/python-modules/satel-integra/default.nix
++++ b/pkgs/development/python-modules/satel-integra/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "lunatone-rest-api-client";
--  version = "0.7.2";
-+  version = "0.9.2";
+   pname = "satel-integra";
+-  version = "1.2.2";
++  version = "1.3.1";
    pyproject = true;
  
-   src = fetchFromGitLab {
-     owner = "lunatone-public";
-     repo = "lunatone-rest-api-client";
-     tag = "v${version}";
--    hash = "sha256-x9L65L5wEbJMOGlNBoQfPjS8/Ijr+fzaISoDD+cMWzU=";
-+    hash = "sha256-hUc2cMZ2OWheqDQjg6A7mEZw0RrljestouPr1WdOl7Q=";
+   src = fetchFromGitHub {
+     owner = "c-soft";
+     repo = "satel_integra";
+     tag = version;
+-    hash = "sha256-bYwAW8mbgE4D6xvAmkOPewAGkKJuF5AKPjXGeaJpk6s=";
++    hash = "sha256-lNlre+0mOmIjrmYsAqt0QERERsXzKi0wRfbs1c//f/c=";
    };
  
-   build-system = [ hatchling ];
- 
-   dependencies = [
-     aiohttp
-+    awesomeversion
-     pydantic
-   ]
-   ++ aiohttp.optional-dependencies.speedups;
+   build-system = [
