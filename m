@@ -1,72 +1,95 @@
-From: "StabbarN" <921390+StabbarN@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sentry-cli: 2.58.2 -> 3.4.1
-Date: Wed, 06 May 2026 06:52:50 +0000
-Message-ID: <517154.patch.b8e576d87d0a@nixpkgs.nixlore.dev>
-In-Reply-To: <517154@nixpkgs.nixlore.dev>
-References: <517154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.hyper-connections: 0.4.7 -> 0.4.9; python3Packages.torch-einops-utils: init at 0.0.29
+Date: Wed, 06 May 2026 06:53:01 +0000
+Message-ID: <517146.c4385755843@nixpkgs.nixlore.dev>
+In-Reply-To: <517146@nixpkgs.nixlore.dev>
+References: <517146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517154/commits/b8e576d87d0a75dcc1364397de2c97385268d228
-X-GitHub-Login: StabbarN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517146#issuecomment-4385755843
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sentry-cli/package.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/sentry-cli/package.nix b/pkgs/by-name/se/sentry-cli/package.nix
-index 52a9b1f73252..c87976b3b2ca 100644
---- a/pkgs/by-name/se/sentry-cli/package.nix
-+++ b/pkgs/by-name/se/sentry-cli/package.nix
-@@ -12,24 +12,25 @@
-   gitMinimal,
-   versionCheckHook,
-   nix-update-script,
-+  curl,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sentry-cli";
--  version = "2.58.2";
-+  version = "3.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-cli";
-     tag = finalAttrs.version;
--    hash = "sha256-2dxnAwxIdmeA53PETUyDUgi1T4ZH9faBvPCMdRPUDxw=";
-+    hash = "sha256-tL/FiEsNsymIb0H4Y0dIGqna5Lmh1ZxaScS0OIH1mSs=";
-   };
- 
-   patches = lib.optionals stdenv.hostPlatform.isDarwin [
-     (replaceVars ./fix-swift-lib-path.patch { swiftLib = lib.getLib swift; })
-   ];
- 
--  cargoHash = "sha256-CwULTOZN2TTpB8heLuegID38ub6J3XoiY7l7UW1VcGo=";
-+  cargoHash = "sha256-CcWNQ8uvc9CrkirW0zaqmMRHCcoLr4ujmZxKNbO2etE=";
- 
-   # Needed to get openssl-sys to use pkgconfig.
-   env.OPENSSL_NO_VENDOR = 1;
-@@ -49,7 +50,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     swiftpm
-   ];
- 
--  buildInputs = [ openssl ];
-+  buildInputs = [
-+    openssl
-+    curl
-+  ];
- 
-   nativeCheckInputs = [ gitMinimal ];
- 
-@@ -73,7 +77,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   meta = {
-     homepage = "https://docs.sentry.io/cli/";
--    license = lib.licenses.bsd3;
-+    license = lib.licenses.fsl11Mit;
-     description = "Command line utility to work with Sentry";
-     mainProgram = "sentry-cli";
-     changelog = "https://github.com/getsentry/sentry-cli/raw/${finalAttrs.version}/CHANGELOG.md";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517146`
+Commit: [`b98b7e2f638436972586ec219e966f3ea166907e`](https://github.com/NixOS/nixpkgs/commit/b98b7e2f638436972586ec219e966f3ea166907e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b98b7e2f638436972586ec219e966f3ea166907e..pull/517146/head))
+Merge: [`e44c5b32f321ed7675e5657c61d353e0070c7d28`](https://github.com/NixOS/nixpkgs/commit/e44c5b32f321ed7675e5657c61d353e0070c7d28)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25420465336
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.hyper-connections
+- python313Packages.hyper-connections.dist
+- python313Packages.local-attention
+- python313Packages.local-attention.dist
+- python313Packages.torch-einops-utils
+- python313Packages.torch-einops-utils.dist
+- python314Packages.hyper-connections
+- python314Packages.hyper-connections.dist
+- python314Packages.local-attention
+- python314Packages.local-attention.dist
+- python314Packages.torch-einops-utils
+- python314Packages.torch-einops-utils.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.hyper-connections
+- python313Packages.hyper-connections.dist
+- python313Packages.local-attention
+- python313Packages.local-attention.dist
+- python313Packages.torch-einops-utils
+- python313Packages.torch-einops-utils.dist
+- python314Packages.hyper-connections
+- python314Packages.hyper-connections.dist
+- python314Packages.local-attention
+- python314Packages.local-attention.dist
+- python314Packages.torch-einops-utils
+- python314Packages.torch-einops-utils.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.hyper-connections
+- python313Packages.hyper-connections.dist
+- python313Packages.local-attention
+- python313Packages.local-attention.dist
+- python313Packages.torch-einops-utils
+- python313Packages.torch-einops-utils.dist
+- python314Packages.hyper-connections
+- python314Packages.hyper-connections.dist
+- python314Packages.local-attention
+- python314Packages.local-attention.dist
+- python314Packages.torch-einops-utils
+- python314Packages.torch-einops-utils.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.hyper-connections
+- python313Packages.hyper-connections.dist
+- python313Packages.local-attention
+- python313Packages.local-attention.dist
+- python313Packages.torch-einops-utils
+- python313Packages.torch-einops-utils.dist
+- python314Packages.hyper-connections
+- python314Packages.hyper-connections.dist
+- python314Packages.local-attention
+- python314Packages.local-attention.dist
+- python314Packages.torch-einops-utils
+- python314Packages.torch-einops-utils.dist
