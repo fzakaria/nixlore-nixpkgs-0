@@ -1,15 +1,24 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] display-managers: add niri to list of systemd-aware display managers
-Date: Wed, 06 May 2026 20:33:43 +0000
-Message-ID: <517428.merged.1778099623@nixpkgs.nixlore.dev>
-In-Reply-To: <517428@nixpkgs.nixlore.dev>
-References: <517428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] home-assistant: 2026.4.4 -> 2026.5.0
+Date: Wed, 06 May 2026 20:34:43 +0000
+Message-ID: <517365.rc3197325928@nixpkgs.nixlore.dev>
+In-Reply-To: <517365.rc3196693539@nixpkgs.nixlore.dev>
+References: <517365@nixpkgs.nixlore.dev> <517365.rc3196693539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517428
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365#discussion_r3197325928
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99c6bf6f203be86b75d473840fb5c7a1c6d1cbf8.
+> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+> @@ -4809,10 +4855,6 @@
+>      "picotts" =
+>        ps: with ps; [
+>        ];
+> -    "pilight" =
+> -      ps: with ps; [
+> -        pilight
+
+done
