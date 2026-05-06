@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.apache-tvm-ffi: 0.1.10 -> 0.1.11
-Date: Wed, 06 May 2026 16:45:30 +0000
-Message-ID: <517367.patch.f816f90d5edf@nixpkgs.nixlore.dev>
-In-Reply-To: <517367@nixpkgs.nixlore.dev>
-References: <517367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bleak: cleanup, adopt
+Date: Wed, 06 May 2026 16:47:44 +0000
+Message-ID: <517078.c4390202749@nixpkgs.nixlore.dev>
+In-Reply-To: <517078@nixpkgs.nixlore.dev>
+References: <517078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517367/commits/f816f90d5edf30abc05d18ac51f3e8c6b74dde23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517078#issuecomment-4390202749
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apache-tvm-ffi/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/apache-tvm-ffi/default.nix b/pkgs/development/python-modules/apache-tvm-ffi/default.nix
-index bc9c5e9704f1..8344d888b80c 100644
---- a/pkgs/development/python-modules/apache-tvm-ffi/default.nix
-+++ b/pkgs/development/python-modules/apache-tvm-ffi/default.nix
-@@ -21,15 +21,16 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "apache-tvm-ffi";
--  version = "0.1.10";
-+  version = "0.1.11";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "tvm-ffi";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-qVO0SOs8eQh+Rl853XJuYIXY6Kis4HqATxhDBAhtxsI=";
-+    hash = "sha256-dqAO6RLLGIRzPk7dNQsQCck+ziyONddhK/t4+S28cn8=";
-   };
- 
-   build-system = [
+`nix-build -A home-assistant.tests.components.bluetooth` also fails for me on master.
