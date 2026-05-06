@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpar: 1.0 -> 1.1
-Date: Wed, 06 May 2026 21:27:38 +0000
-Message-ID: <516726.merged.1778102858@nixpkgs.nixlore.dev>
-In-Reply-To: <516726@nixpkgs.nixlore.dev>
-References: <516726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xacro: init at 2.1.1, xacrodoc: init at 2.0.1
+Date: Wed, 06 May 2026 22:28:27 +0000
+Message-ID: <517018.rc3197905416@nixpkgs.nixlore.dev>
+In-Reply-To: <517018.rc3196396530@nixpkgs.nixlore.dev>
+References: <517018@nixpkgs.nixlore.dev> <517018.rc3196396530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516726
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517018#discussion_r3197905416
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8b421282914a5b710b68c55a6e018667a1b23bb.
+> diff --git a/pkgs/by-name/xa/xacrodoc/package.nix b/pkgs/by-name/xa/xacrodoc/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +      mujoco
+> +    ];
+> +  };
+> +
+> +  pythonImportsCheck = [
+> +    "xacrodoc"
+> +  ];
+> +
+
+done
