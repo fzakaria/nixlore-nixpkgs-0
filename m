@@ -1,30 +1,24 @@
-From: "averyv" <avery@averyv.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mbedtls: enable __structuredAttrs
-Date: Wed, 06 May 2026 21:46:08 +0000
-Message-ID: <517450.patch.416c8cc9a08b@nixpkgs.nixlore.dev>
-In-Reply-To: <517450@nixpkgs.nixlore.dev>
-References: <517450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] dawarich: 1.6.1 -> 1.7.5
+Date: Wed, 06 May 2026 21:46:16 +0000
+Message-ID: <517451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517450/commits/416c8cc9a08bf3dac7e51a1c49aea1c23a54721f
-X-GitHub-Login: averyvigolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517451
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mb/mbedtls/generic.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-25.11`, triggered by a label in #514714.
 
-diff --git a/pkgs/by-name/mb/mbedtls/generic.nix b/pkgs/by-name/mb/mbedtls/generic.nix
-index b74fe03e288e..8204cd73e95f 100644
---- a/pkgs/by-name/mb/mbedtls/generic.nix
-+++ b/pkgs/by-name/mb/mbedtls/generic.nix
-@@ -19,6 +19,7 @@
- stdenv.mkDerivation rec {
-   pname = "mbedtls";
-   inherit version;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "Mbed-TLS";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517451
+base-commit: 5c2ec119b680b1281d57a253bfa419cce1845782
