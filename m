@@ -1,47 +1,60 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gputils: fix build with gcc15
-Date: Wed, 06 May 2026 21:41:52 +0000
-Message-ID: <517446.patch.402717367b6f@nixpkgs.nixlore.dev>
-In-Reply-To: <517446@nixpkgs.nixlore.dev>
-References: <517446@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_zeditor_1.0.0_=E2=86=92_1.1.5?=
+Date: Wed, 06 May 2026 21:42:02 +0000
+Message-ID: <517447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517446/commits/402717367b6f048f447476227b9899443ffd2d47
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517447
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gputils/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gp/gputils/package.nix b/pkgs/by-name/gp/gputils/package.nix
-index bfd1a8059229..618504a3d837 100644
---- a/pkgs/by-name/gp/gputils/package.nix
-+++ b/pkgs/by-name/gp/gputils/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchDebianPatch,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -13,6 +14,16 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-j7iCCzHXwffHdhQcyzxPBvQK+RXaY3QSjXUtHu463fI=";
-   };
- 
-+  patches = [
-+    (fetchDebianPatch {
-+      pname = "gputils";
-+      version = "1.5.2";
-+      debianRevision = "2";
-+      patch = "01-use-stdbool.diff";
-+      hash = "sha256-YuQqWWKC5cntaok1J7hZUv6NX/Xv1mI6+K3if3Owkzc=";
-+    })
-+  ];
-+
-   meta = {
-     homepage = "https://gputils.sourceforge.io";
-     description = "Collection of tools for the Microchip (TM) PIC microcontrollers. It includes gpasm, gplink, and gplib";
+- Unstable (26.05)
+
+### Package name
+
+zeditor
+
+### Upstream version
+
+1.1.5
+
+### Nixpkgs version
+
+1.0.0
+
+### Changelog
+
+https://github.com/zed-industries/zed/releases
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@GaetanLepage @niklaskorz @mjm @schembriaiden
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/517447
