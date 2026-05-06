@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-llvm: support rocm/cuda builds without needing manual --rocm-path/etc.
-Date: Wed, 06 May 2026 18:58:41 +0000
-Message-ID: <514089.c4391036445@nixpkgs.nixlore.dev>
-In-Reply-To: <514089@nixpkgs.nixlore.dev>
-References: <514089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] writeTextFile: use `installPhase` and `installCheckPhase`, customisable via `derivationArgs`
+Date: Wed, 06 May 2026 20:51:16 +0000
+Message-ID: <514080.c4392051393@nixpkgs.nixlore.dev>
+In-Reply-To: <514080@nixpkgs.nixlore.dev>
+References: <514080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514089#issuecomment-4391036445
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514080#issuecomment-4392051393
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6863
+I added some tests to guard the compatibility with the obsolete arguments `checkPhase`, `derivationArgs.preCheck`, and `derivationArgs.postCheck`.
