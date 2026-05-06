@@ -1,31 +1,20 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "wadeduvall" <wadeduvall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jftui: enable darwin support
-Date: Wed, 06 May 2026 11:01:58 +0000
-Message-ID: <517271.patch.af4df060ce50@nixpkgs.nixlore.dev>
-In-Reply-To: <517271@nixpkgs.nixlore.dev>
-References: <517271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.LazyVim: 15.15.0 -> 15.15.0-unstable-2026-04-26
+Date: Wed, 06 May 2026 11:06:58 +0000
+Message-ID: <517261.c4387363734@nixpkgs.nixlore.dev>
+In-Reply-To: <517261@nixpkgs.nixlore.dev>
+References: <517261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517271/commits/af4df060ce50a700ea13dc71e5330e3e50355678
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517261#issuecomment-4387363734
+X-GitHub-Login: wadeduvall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jf/jftui/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/jf/jftui/package.nix b/pkgs/by-name/jf/jftui/package.nix
-index ac0bc0443921..fc6a07f08e43 100644
---- a/pkgs/by-name/jf/jftui/package.nix
-+++ b/pkgs/by-name/jf/jftui/package.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/Aanok/jftui";
-     license = lib.licenses.unlicense;
-     maintainers = [ lib.maintainers.nyanloutre ];
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     mainProgram = "jftui";
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517261`
+Commit: `8fa93cc53d9838faf59dba4b95b25d37bf65e1c4`
