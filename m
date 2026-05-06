@@ -1,17 +1,38 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Tomas Drtina" <tdrtina-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 147.0.7727.137 -> 148.0.7778.96
+Subject: [PATCH 37/38] fetchdocker: set CA cert bundle
 Date: Wed, 06 May 2026 22:23:03 +0000
-Message-ID: <517408.c4392634903@nixpkgs.nixlore.dev>
-In-Reply-To: <517408@nixpkgs.nixlore.dev>
-References: <517408@nixpkgs.nixlore.dev>
+Message-ID: <517462.patch.0b553a5797dc@nixpkgs.nixlore.dev>
+In-Reply-To: <517462@nixpkgs.nixlore.dev>
+References: <517462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517408#issuecomment-4392634903
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517462/commits/0b553a5797dc7f8fd2fd02eb1c445ebadbc54525
+X-GitHub-Login: riz0id
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neither `chromium` nor `chromedriver` build. Both `x86_64-linux` and `aarch64-linux` are affected.
+---
+ pkgs/build-support/fetchdocker/generic-fetcher.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Very uncool from you to just merge this out of the blue. This will be a channel blocker.
+diff --git a/pkgs/build-support/fetchdocker/generic-fetcher.nix b/pkgs/build-support/fetchdocker/generic-fetcher.nix
+index f0157f58dd72..69fd43393417 100644
+--- a/pkgs/build-support/fetchdocker/generic-fetcher.nix
++++ b/pkgs/build-support/fetchdocker/generic-fetcher.nix
+@@ -3,6 +3,7 @@
+   lib,
+   haskellPackages,
+   writeText,
++  cacert,
+   gawk,
+   staticCredentialsFile,
+ }:
+@@ -97,5 +98,7 @@ stdenv.mkDerivation {
+     "DOCKER_TOKEN"
+   ];
+ 
++  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++
+   inherit registry dockerCredentialsFile;
+ }
