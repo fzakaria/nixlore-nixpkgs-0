@@ -1,37 +1,45 @@
-From: "Robert Rose" <robert.rose@mailbox.org>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/rancher: wait for all nodes to be ready in multi node test
-Date: Wed, 06 May 2026 08:23:21 +0000
-Message-ID: <517221.patch.ec5b233eb9ec@nixpkgs.nixlore.dev>
-In-Reply-To: <517221@nixpkgs.nixlore.dev>
-References: <517221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inklingreader: unstable-2017-09-07 -> 0.8-unstable-2026-05-06
+Date: Wed, 06 May 2026 08:23:31 +0000
+Message-ID: <517213.c4386266301@nixpkgs.nixlore.dev>
+In-Reply-To: <517213@nixpkgs.nixlore.dev>
+References: <517213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517221/commits/ec5b233eb9ec2a99e4a19010db8bc6eeb169f76f
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517213#issuecomment-4386266301
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without waiting, the rollout of the test daemonset may succeed
-pre-maturely because only nodes that are ready are considered for
-rollout.
----
- nixos/tests/rancher/multi-node.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/rancher/multi-node.nix b/nixos/tests/rancher/multi-node.nix
-index d44884e5002e..6e5584f0cd7a 100644
---- a/nixos/tests/rancher/multi-node.nix
-+++ b/nixos/tests/rancher/multi-node.nix
-@@ -222,6 +222,11 @@ in
-       # Also wait for our service account to show up; it takes a sec
-       server.wait_until_succeeds("kubectl get serviceaccount default")
- 
-+      # Wait for all nodes to be ready
-+      server.succeed("kubectl wait --timeout=-1s --for=condition=Ready node/server")
-+      server.succeed("kubectl wait --timeout=-1s --for=condition=Ready node/server2")
-+      server.succeed("kubectl wait --timeout=-1s --for=condition=Ready node/agent")
-+
-       # Now create a pod on each node via a daemonset and verify they can talk to each other.
-       server.succeed("kubectl apply -f ${networkTestDaemonset}")
-       server.wait_until_succeeds("kubectl rollout status daemonset test")
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517213`
+Commit: [`e09cb5791bf4cd3e1facbad5e8cdb80789f34270`](https://github.com/NixOS/nixpkgs/commit/e09cb5791bf4cd3e1facbad5e8cdb80789f34270) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e09cb5791bf4cd3e1facbad5e8cdb80789f34270..pull/517213/head))
+Merge: [`f65bc1b961a76c7e617232d1cdad320c1bf72203`](https://github.com/NixOS/nixpkgs/commit/f65bc1b961a76c7e617232d1cdad320c1bf72203)
+
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25424138257
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- inklingreader
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- inklingreader
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
