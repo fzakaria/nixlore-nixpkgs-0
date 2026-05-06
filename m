@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] pleroma: drop yayayayaka from maintainers
-Date: Wed, 06 May 2026 09:15:06 +0000
-Message-ID: <517236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pleroma: drop yayayayaka from maintainers
+Date: Wed, 06 May 2026 09:15:07 +0000
+Message-ID: <517236.patch.de6e5bac4f9e@nixpkgs.nixlore.dev>
+In-Reply-To: <517236@nixpkgs.nixlore.dev>
+References: <517236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517236/commits/de6e5bac4f9e5ce115460f8f61ded3553ff791ed
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #517161.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e3bfdbef829a4605910862a119c6df83fbcaa930)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517236
-base-commit: 1ba18cb4cc13372c8bd8256544b03ef616ad9990
+ pkgs/by-name/pl/pleroma/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/pl/pleroma/package.nix b/pkgs/by-name/pl/pleroma/package.nix
+index e9d07ffe1355..c7e59d596b3d 100644
+--- a/pkgs/by-name/pl/pleroma/package.nix
++++ b/pkgs/by-name/pl/pleroma/package.nix
+@@ -201,7 +201,6 @@ beamPackages.mixRelease rec {
+     maintainers = with lib.maintainers; [
+       picnoir
+       kloenk
+-      yayayayaka
+     ];
+     platforms = lib.platforms.unix;
+   };
