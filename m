@@ -1,48 +1,36 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: =?utf-8?q?Joa=CC=83o_Santos_Reis?= <joaosreis@outlook.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] todoist-cli: init at 1.61.2
-Date: Wed, 06 May 2026 23:07:32 +0000
-Message-ID: <517471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add joaosreis
+Date: Wed, 06 May 2026 23:07:33 +0000
+Message-ID: <517471.patch.81dc56e474ca@nixpkgs.nixlore.dev>
+In-Reply-To: <517471@nixpkgs.nixlore.dev>
+References: <517471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517471/commits/81dc56e474cac53cf8e2a66f028283165a6743a5
 X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [todoist-cli](https://github.com/Doist/todoist-cli), a CLI for Todoist developed by their own team.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517471
-base-commit: 8dd3ee774492f3dcf36ab5e79caa90bbe654b716
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7109c4f1b570..8373809ccf68 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12921,6 +12921,13 @@
+     name = "João Moreira";
+     keys = [ { fingerprint = "F457 0A3A 5F89 22F8 F572  E075 EF8B F2C8 C5F4 097D"; } ];
+   };
++  joaosreis = {
++    email = "joaosreis@outlook.pt";
++    github = "joaosreis";
++    githubId = 3420596;
++    name = "João Santos Reis";
++    keys = [ { fingerprint = "9BEB F137 4CAC 96D6 A4ED  EC49 BA2E 05BD B7F8 C0EE"; } ];
++  };
+   joaquintrinanes = {
+     email = "hi@joaquint.io";
+     github = "JoaquinTrinanes";
