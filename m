@@ -1,60 +1,152 @@
-From: "coillteoir" <coillteoir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_sapling_0.2.20250521-115337+25ed6ac4_=E2=86=92_?= =?utf-8?q?0.2.20260317-201835+0234c21f?=
-Date: Wed, 06 May 2026 14:53:44 +0000
-Message-ID: <517335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pycrdt: 0.12.50 -> 0.13.0
+Date: Wed, 06 May 2026 14:54:13 +0000
+Message-ID: <517071.c4389302873@nixpkgs.nixlore.dev>
+In-Reply-To: <517071@nixpkgs.nixlore.dev>
+References: <517071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517335
-X-GitHub-Login: coillteoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517071#issuecomment-4389302873
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-sapling
-
-### Upstream version
-
-0.2.20260317-201835+0234c21f
-
-### Nixpkgs version
-
-0.2.20250521-115337+25ed6ac4
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-
+Command: `nixpkgs-review pr 517071`
+Commit: `9c029661e32e5f2a2d520dba93dd8c000e2803fe`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 28 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- lasuite-docs
+- lasuite-docs.dist
+- open-webui
+- open-webui.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-store
+- python313Packages.pycrdt-store.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
+- python314Packages.pycrdt
+- python314Packages.pycrdt-store
+- python314Packages.pycrdt-store.dist
+- python314Packages.pycrdt-websocket
+- python314Packages.pycrdt-websocket.dist
+- python314Packages.pycrdt.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/517335
+### `aarch64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- lasuite-docs
+- lasuite-docs.dist
+- open-webui
+- open-webui.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-store
+- python313Packages.pycrdt-store.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
+- python314Packages.pycrdt
+- python314Packages.pycrdt-store
+- python314Packages.pycrdt-store.dist
+- python314Packages.pycrdt-websocket
+- python314Packages.pycrdt-websocket.dist
+- python314Packages.pycrdt.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 26 packages built:
+
+- lasuite-docs
+- lasuite-docs.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-store
+- python313Packages.pycrdt-store.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
+- python314Packages.pycrdt
+- python314Packages.pycrdt-store
+- python314Packages.pycrdt-store.dist
+- python314Packages.pycrdt-websocket
+- python314Packages.pycrdt-websocket.dist
+- python314Packages.pycrdt.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 26 packages built:
+
+- lasuite-docs
+- lasuite-docs.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-store
+- python313Packages.pycrdt-store.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
+- python314Packages.pycrdt
+- python314Packages.pycrdt-store
+- python314Packages.pycrdt-store.dist
+- python314Packages.pycrdt-websocket
+- python314Packages.pycrdt-websocket.dist
+- python314Packages.pycrdt.dist
