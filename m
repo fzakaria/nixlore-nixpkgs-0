@@ -1,36 +1,37 @@
-From: "Ivy Pierlot" <ivyp@outlook.com.au>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] karabiner-elements: 5.7.0 -> 16.0.0
-Date: Wed, 06 May 2026 02:51:06 +0000
-Message-ID: <517113.patch.46a226489051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] karabiner-{dk,elements}: update both
+Date: Wed, 06 May 2026 02:51:19 +0000
+Message-ID: <517113.r4232842620@nixpkgs.nixlore.dev>
 In-Reply-To: <517113@nixpkgs.nixlore.dev>
 References: <517113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517113/commits/46a2264890513533ecaac4cfc4974bc3c337aa0c
-X-GitHub-Login: auscyber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517113#pullrequestreview-4232842620
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/karabiner-elements/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/ka/karabiner-elements/package.nix b/pkgs/by-name/ka/karabiner-elements/package.nix
-index 5e2a15aa18c7..5d09eca2dec3 100644
---- a/pkgs/by-name/ka/karabiner-elements/package.nix
-+++ b/pkgs/by-name/ka/karabiner-elements/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "karabiner-elements";
--  version = "15.7.0";
-+  version = "16.0.0";
- 
-   src = fetchurl {
-     url = "https://github.com/pqrs-org/Karabiner-Elements/releases/download/v${finalAttrs.version}/Karabiner-Elements-${finalAttrs.version}.dmg";
--    hash = "sha256-Uy0k4xxkr33j92jxEhD/6DF0hhkdf8acU7lr3hTaFa4=";
-+    hash = "sha256-uWD3MYkKdCMcIp5UU8TucQnvsyjE+2Ou2JdONH/R+cA=";
-   };
- 
-   outputs = [
+> [!NOTE]
+> Copilot was unable to run its full agentic suite in this review.
+
+Updates the `karabiner-elements` and `karabiner-dk` package definitions to newer upstream releases, keeping the two related macOS input packages in sync.
+
+**Changes:**
+- Bump `karabiner-elements` from `15.7.0` to `16.0.0` and refresh its source hash.
+- Bump `karabiner-dk` from `6.6.0` to `6.14.0` and refresh its source hash.
+
+### Reviewed changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
+
+| File | Description |
+| ---- | ----------- |
+| `pkgs/by-name/ka/karabiner-elements/package.nix` | Updates the packaged Karabiner-Elements release and corresponding fetch hash. |
+| `pkgs/by-name/ka/karabiner-dk/package.nix` | Updates the DriverKit companion package release and corresponding fetch hash. |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
