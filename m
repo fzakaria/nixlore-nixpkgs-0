@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maestral: 1.9.6 -> 1.9.6.dev1
-Date: Wed, 06 May 2026 09:39:44 +0000
-Message-ID: <517124.closed.1778060384@nixpkgs.nixlore.dev>
-In-Reply-To: <517124@nixpkgs.nixlore.dev>
-References: <517124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-lighthouse: 13.1.0 -> 13.2.0
+Date: Wed, 06 May 2026 09:42:22 +0000
+Message-ID: <517096.merged.1778060542@nixpkgs.nixlore.dev>
+In-Reply-To: <517096@nixpkgs.nixlore.dev>
+References: <517096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517124
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517096
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as dbfec88e768ffa024455e1afb2397f16ed5a2315.
