@@ -1,42 +1,53 @@
-From: "Test User" <test@example.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] worktrunk: 0.37.0 -> 0.50.0
-Date: Wed, 06 May 2026 20:05:13 +0000
-Message-ID: <517424.patch.637d74ac2255@nixpkgs.nixlore.dev>
-In-Reply-To: <517424@nixpkgs.nixlore.dev>
-References: <517424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor: 0.4.9.6 -> 0.4.9.7
+Date: Wed, 06 May 2026 20:05:20 +0000
+Message-ID: <517411.r4239131738@nixpkgs.nixlore.dev>
+In-Reply-To: <517411@nixpkgs.nixlore.dev>
+References: <517411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517424/commits/637d74ac22550632c77c0781632589c9c6713b36
-X-GitHub-Login: DArtagan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517411#pullrequestreview-4239131738
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/worktrunk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wo/worktrunk/package.nix b/pkgs/by-name/wo/worktrunk/package.nix
-index 525af95f1362..77e6794473e5 100644
---- a/pkgs/by-name/wo/worktrunk/package.nix
-+++ b/pkgs/by-name/wo/worktrunk/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "worktrunk";
--  version = "0.49.0";
-+  version = "0.50.0";
- 
-   src = fetchFromGitHub {
-     owner = "max-sixty";
-     repo = "worktrunk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-booga2TXGXcSgFE4AoA9offhfaiT3dSLH3pSaKNCuJA=";
-+    hash = "sha256-ZCcrTXVVbB61r2tMTFwN3x5+C1i6T/wn28dviGr5rtM=";
-   };
- 
--  cargoHash = "sha256-lccWTEdYr4RHbOZomZIN01h0g+ug5kL69FOurrJ/o8E=";
-+  cargoHash = "sha256-GTWoOaDjXS1Lu2JuWw1A/RYbPreivLYuhHhoWj4bFHM=";
- 
-   cargoBuildFlags = [ "--package=worktrunk" ];
- 
+diff: https://gitlab.torproject.org/tpo/core/tor/-/compare/tor-0.4.9.6...tor-0.4.9.7
+
+Tested a few things here and there. LGTM.
+
+  nixpkgs-review
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517411`
+Commit: `8edd9f0c508879a6503aa013b1c3f7a96289f241`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- bisq2
+- briar-desktop
+- carburetor
+- cwtch-ui
+- cwtch-ui.debug
+- cwtch-ui.pubcache
+- feather
+- onionshare
+- onionshare-gui
+- onionshare-gui.dist
+- onionshare.dist
+- sparrow
+- tor
+- tor.geoip
+- tractor
+- tractor.dist
+- trezor-suite
+- wahay
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
