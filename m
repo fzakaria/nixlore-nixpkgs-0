@@ -1,25 +1,31 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piglit: unstable-2025-04-15 -> unstable-2026-05-04
-Date: Wed, 06 May 2026 11:23:09 +0000
-Message-ID: <517226.r4235621000@nixpkgs.nixlore.dev>
-In-Reply-To: <517226@nixpkgs.nixlore.dev>
-References: <517226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devpod-desktop: 0.6.15 -> 0.22.1
+Date: Wed, 06 May 2026 11:27:29 +0000
+Message-ID: <517281.c4387489101@nixpkgs.nixlore.dev>
+In-Reply-To: <517281@nixpkgs.nixlore.dev>
+References: <517281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517226#pullrequestreview-4235621000
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517281#issuecomment-4387489101
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks! LGTM, builds and seems to work
-```
-$ piglit run sanity results/sanity
-[30/30] pass: 30
-Thank you for running Piglit!
-Results have been written to /home/sebi/Dokumente/nix/nixpkgs/results/sanity
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+Command: `nixpkgs-review pr 517281`
+Commit: `b3e1c44136dbf4becd278f3da22844b1e01b3202`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- devpod-desktop
+
+  :white_check_mark: 1 package built:
+
+- devpod
