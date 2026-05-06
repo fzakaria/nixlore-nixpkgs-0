@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama-cpu: 0.23.0 -> 0.23.1
+Subject: [PATCH 1/1] ollama-vulkan: 0.23.0 -> 0.23.1
 Date: Wed, 06 May 2026 03:58:49 +0000
-Message-ID: <517127.patch.330c572b5451@nixpkgs.nixlore.dev>
-In-Reply-To: <517127@nixpkgs.nixlore.dev>
-References: <517127@nixpkgs.nixlore.dev>
+Message-ID: <517128.patch.801b5f149f67@nixpkgs.nixlore.dev>
+In-Reply-To: <517128@nixpkgs.nixlore.dev>
+References: <517128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517127/commits/330c572b5451bdea354a33c9154c03cf4c995fd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517128/commits/801b5f149f6726647d4174f261b42c0e389fdd8c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
