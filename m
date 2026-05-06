@@ -1,41 +1,30 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?In_ProFTPD_through_1.3.9a_before_7666224,_a_SQL_injection_vulne?= =?utf-8?q?rability_=E2=80=A6?=
-Date: Wed, 06 May 2026 07:50:37 +0000
-Message-ID: <517196@nixpkgs.nixlore.dev>
+Subject: libModSecurity3 denial of service via segfault when using t:hexDecode on single-character query strings
+Date: Wed, 06 May 2026 07:50:39 +0000
+Message-ID: <517197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517197
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-44331](https://nvd.nist.gov/vuln/detail/CVE-2026-44331)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1407)
-- affected package maintainers: cc @osnyx, @leona-ya
+- [CVE-2026-30923](https://nvd.nist.gov/vuln/detail/CVE-2026-30923)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1408)
+- affected package maintainers: cc @Izorkin
 
 ## Description
 
-In ProFTPD through 1.3.9a before 7666224, a SQL injection vulnerability in sqltab_fetch_clients_cb() in contrib/mod_wrap2_sql.c allows a remote attacker to inject arbitrary SQL commands via a crafted domain name that is accessed in a reverse DNS lookup. When "UseReverseDNS on" is enabled, the attacker-supplied hostname is passed unescaped into SQL queries. The character restrictions of DNS names may affect exploitability.
+ModSecurity is an open source, cross platform web application firewall (WAF) engine for Apache, IIS and Nginx. Libmodsecurity is one component of the ModSecurity v3 project. A segmentation fault occurs when a rule using the t:hexDecode transformation inspects a query string parameter containing a single character. An attacker can exploit this to crash worker processes, causing a denial of service. Service resumes once the attack stops as worker processes recover from the segfault. All versions before 3.0.15 of libModSecurity3 are affected. This has been patched in version 3.0.15.
 
 ## References
 
-- https://github.com/proftpd/proftpd/issues/2057
-- https://github.com/proftpd/proftpd/commit/766622456440fbca33abd7927c523673a11d1ed1
-
-**8.1 HIGH** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- [https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-qrjc-3jpc-3h2g](https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-qrjc-3jpc-3h2g) (`x_refsource_CONFIRM`, `exploit`)
+- [https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v3.0.15](https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v3.0.15) (`x_refsource_MISC`)
 
 Affected packages
-- `proftpd` (1.3.9a@nixos-25.11, 1.3.9a@nixos-unstable)
+- `libmodsecurity` (3.0.14@nixos-25.11, 3.0.14@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/517196
+GitHub: https://github.com/NixOS/nixpkgs/issues/517197
