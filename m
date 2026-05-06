@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] inventree-part-import: init at 1.9.1
-Date: Wed, 06 May 2026 23:22:00 +0000
-Message-ID: <510770.rc3198093095@nixpkgs.nixlore.dev>
-In-Reply-To: <510770.patch.b2e6d26481c9@nixpkgs.nixlore.dev>
-References: <510770@nixpkgs.nixlore.dev> <510770.patch.b2e6d26481c9@nixpkgs.nixlore.dev>
+Date: Wed, 06 May 2026 23:22:32 +0000
+Message-ID: <510770.rc3198094529@nixpkgs.nixlore.dev>
+In-Reply-To: <510770.patch.4611a24be932@nixpkgs.nixlore.dev>
+References: <510770@nixpkgs.nixlore.dev> <510770.patch.4611a24be932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510770#discussion_r3198093095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510770#discussion_r3198094529
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cutie/default.nix b/pkgs/development/python-modules/cutie/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/by-name/in/inventree-part-import/package.nix b/pkgs/by-name/in/inventree-part-import/package.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +    setuptools
-> +  ];
+> +    hash = "sha256-wNokfkPgYncexFky7Q3uGGy12hgwbdrT1a1SMRND3oA=";
+> +  };
 > +
-> +  dependencies = [
-> +    colorama
-> +    readchar
-> +  ];
+> +  __structuredAttrs = true;
 > +
+> +  build-system = with python312Packages; [ hatchling ];
+> +
+> +  dependencies = with python312Packages; [
 
-Can we run the tests? https://github.com/Kamik423/cutie/tree/main/test
+We are not going to add new packages that depend on python 3.12 as we already stopped recursing into it.
