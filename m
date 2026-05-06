@@ -1,15 +1,19 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] speechd: refactor and small improvements
-Date: Wed, 29 Apr 2026 13:54:46 +0000
-Message-ID: <470797.c4344388804@nixpkgs.nixlore.dev>
-In-Reply-To: <470797@nixpkgs.nixlore.dev>
-References: <470797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentry-cli: 2.58.2 -> 3.8.3-snapshot.20261103.72d5a61
+Date: Wed, 06 May 2026 07:09:36 +0000
+Message-ID: <471040.r4233976179@nixpkgs.nixlore.dev>
+In-Reply-To: <471040@nixpkgs.nixlore.dev>
+References: <471040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470797#issuecomment-4344388804
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471040#pullrequestreview-4233976179
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased to solve the conflict (i rebased on `master`, then `staging`, i forgot which was the target branch)
+Changes requested.
+
+License changed after 2.58.3: https://github.com/getsentry/sentry-cli/commit/3ed4ada174945c83702350ceb83944651f1d8ff2
+
+See https://github.com/NixOS/nixpkgs/pull/517154 for a potential manual update (that also fixes the build since it started requiring libcurl)
