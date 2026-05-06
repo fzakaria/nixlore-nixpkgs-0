@@ -1,37 +1,90 @@
-From: "Tomas Drtina" <tdrtina-ext@arista.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/38] python3Package.clickhouse-connect: disable broken test
-Date: Wed, 06 May 2026 22:22:59 +0000
-Message-ID: <517462.patch.663ace264669@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/38] python3Packages.dvc-s3: modernize
+Date: Wed, 06 May 2026 22:23:00 +0000
+Message-ID: <517462.patch.a00cdd823ae5@nixpkgs.nixlore.dev>
 In-Reply-To: <517462@nixpkgs.nixlore.dev>
 References: <517462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517462/commits/663ace264669143993375370ca57eb1f76ea1ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517462/commits/a00cdd823ae55fe3c977a41496b47aca91d30b77
 X-GitHub-Login: riz0id
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Fix build
 ---
- .../development/python-modules/clickhouse-connect/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../python-modules/dvc-s3/default.nix         | 31 +++++++++----------
+ 1 file changed, 15 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/clickhouse-connect/default.nix b/pkgs/development/python-modules/clickhouse-connect/default.nix
-index cbd64f2de076..400974e9a87c 100644
---- a/pkgs/development/python-modules/clickhouse-connect/default.nix
-+++ b/pkgs/development/python-modules/clickhouse-connect/default.nix
-@@ -52,11 +52,13 @@ buildPythonPackage rec {
-     pytest-dotenv
-   ]
-   ++ optional-dependencies.sqlalchemy
--  ++ optional-dependencies.numpy;
-+  ++ optional-dependencies.numpy
-+  ++ optional-dependencies.pandas;
+diff --git a/pkgs/development/python-modules/dvc-s3/default.nix b/pkgs/development/python-modules/dvc-s3/default.nix
+index af81d9568130..fc47f162a15f 100644
+--- a/pkgs/development/python-modules/dvc-s3/default.nix
++++ b/pkgs/development/python-modules/dvc-s3/default.nix
+@@ -1,42 +1,40 @@
+ {
+   lib,
+-  aiobotocore,
+-  boto3,
++  botocore,
+   buildPythonPackage,
+   dvc-objects,
+   fetchPypi,
+   flatten-dict,
++  funcy,
+   s3fs,
+   setuptools-scm,
++  setuptools,
+ }:
  
-   # these tests require a running clickhouse instance
-   disabledTestPaths = [
-     "tests/integration_tests"
-+    "tests/unit_tests/test_driver/test_httpclient.py"
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "dvc-s3";
+   version = "3.3.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "dvc_s3";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-8dcYpE3O5Rkb60bkSt9LsiiCy46czdjyZAB4q8VkV9Q=";
+   };
+ 
+   # Prevent circular dependency
+   pythonRemoveDeps = [ "dvc" ];
+ 
+-  # dvc-s3 uses boto3 directly, we add in propagatedBuildInputs
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "aiobotocore[boto3]" "aiobotocore"
+-  '';
+-
+-  build-system = [ setuptools-scm ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+   dependencies = [
+-    aiobotocore
+-    boto3
++    botocore
+     dvc-objects
+     flatten-dict
++    funcy
+     s3fs
    ];
  
-   pythonImportsCheck = [
+@@ -50,8 +48,9 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "S3 plugin for dvc";
+-    homepage = "https://pypi.org/project/dvc-s3/${version}";
+-    changelog = "https://github.com/iterative/dvc-s3/releases/tag/${version}";
++    homepage = "https://pypi.org/project/dvc-s3";
++    changelog = "https://github.com/iterative/dvc-s3/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.asl20;
++    maintainers = [ ];
+   };
+-}
++})
