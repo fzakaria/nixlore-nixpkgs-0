@@ -1,15 +1,34 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "hensoko" <hensoko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/sources: remove absolute path literals
-Date: Wed, 06 May 2026 12:32:58 +0000
-Message-ID: <514226.c4387968766@nixpkgs.nixlore.dev>
-In-Reply-To: <514226@nixpkgs.nixlore.dev>
-References: <514226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owntone: 29.0 -> 29.2
+Date: Wed, 06 May 2026 13:17:47 +0000
+Message-ID: <514208.c4388419375@nixpkgs.nixlore.dev>
+In-Reply-To: <514208@nixpkgs.nixlore.dev>
+References: <514208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514226#issuecomment-4387968766
-X-GitHub-Login: rebmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514208#issuecomment-4388419375
+X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change seems to break `commitIdFromGitRepo` in worktree setups, where `path` can be `"../.."` when read from the `commondir` file.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514208`
+Commit: `ee7294e4c61272181106ce38fdda3a3bad3bf32d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- owntone
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- owntone
