@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vscode-utils.buildVscode{,Marketplace}Extension: add drv arg `defaultConfig` for setting the default value of a extension config to a package's `meta.mainProgram` or arbitary value
-Date: Wed, 06 May 2026 08:55:27 +0000
-Message-ID: <514753.c4386464067@nixpkgs.nixlore.dev>
-In-Reply-To: <514753@nixpkgs.nixlore.dev>
-References: <514753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: 0.8.2 -> 0.8.3
+Date: Wed, 06 May 2026 11:39:20 +0000
+Message-ID: <514940.r4235709542@nixpkgs.nixlore.dev>
+In-Reply-To: <514940@nixpkgs.nixlore.dev>
+References: <514940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514753#issuecomment-4386464067
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514940#pullrequestreview-4235709542
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6859
+built and runs fine on my system. tested some opengl games, and some vulkan.
+
+Reviewed-by: fxzzi <fxzzi@users.noreply.github.com>
