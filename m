@@ -1,89 +1,86 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] kdePackages.signon-ui: init at 0.17-unstable-2023-10-16
-Date: Wed, 06 May 2026 15:50:20 +0000
-Message-ID: <517355.patch.4d251d13fbc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/signond: init
+Date: Wed, 06 May 2026 15:50:21 +0000
+Message-ID: <517355.patch.c441abb58211@nixpkgs.nixlore.dev>
 In-Reply-To: <517355@nixpkgs.nixlore.dev>
 References: <517355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517355/commits/4d251d13fbc78e5b81633fcb02486672dd37ee59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517355/commits/c441abb58211bb88986199fcb57a32250ef750cc
 X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Christoph Honal <christoph.honal@web.de>
 ---
- pkgs/kde/default.nix                       |  1 +
- pkgs/kde/third-party/signon-ui/default.nix | 51 ++++++++++++++++++++++
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/kde/third-party/signon-ui/default.nix
+ nixos/modules/module-list.nix               |  1 +
+ nixos/modules/services/desktops/signond.nix | 47 +++++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 nixos/modules/services/desktops/signond.nix
 
-diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
-index f0c4681dc6d2..ba4cf9c92b24 100644
---- a/pkgs/kde/default.nix
-+++ b/pkgs/kde/default.nix
-@@ -96,6 +96,7 @@ let
-         krohnkite = self.callPackage ./third-party/krohnkite { };
-         kzones = self.callPackage ./third-party/kzones { };
-         signon-plugin-oauth2 = self.callPackage ./third-party/signon-plugin-oauth2 { };
-+        signon-ui = self.callPackage ./third-party/signon-ui { };
-         wallpaper-engine-plugin = self.callPackage ./third-party/wallpaper-engine-plugin { };
-       }
-     );
-diff --git a/pkgs/kde/third-party/signon-ui/default.nix b/pkgs/kde/third-party/signon-ui/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 082c26f90560..4e381b26d144 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -595,6 +595,7 @@
+   ./services/desktops/playerctld.nix
+   ./services/desktops/profile-sync-daemon.nix
+   ./services/desktops/seatd.nix
++  ./services/desktops/signond.nix
+   ./services/desktops/system76-scheduler.nix
+   ./services/desktops/system-config-printer.nix
+   ./services/desktops/telepathy.nix
+diff --git a/nixos/modules/services/desktops/signond.nix b/nixos/modules/services/desktops/signond.nix
 new file mode 100644
-index 000000000000..ee627395e37e
+index 000000000000..7663c02441b4
 --- /dev/null
-+++ b/pkgs/kde/third-party/signon-ui/default.nix
-@@ -0,0 +1,51 @@
++++ b/nixos/modules/services/desktops/signond.nix
+@@ -0,0 +1,47 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  qmake,
-+  qtbase,
-+  qtdeclarative,
-+  qtwebengine,
-+  wrapQtAppsHook,
-+  signond,
-+  pkg-config,
-+  libnotify,
-+  accounts-qt,
++  pkgs,
++  ...
 +}:
++let
++  package = config.services.signond.package.override { plugins = config.services.signond.plugins; };
++in
++{
++  options = {
++    services.signond = {
++      enable = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = ''
++          Whether to enable signond, a DBus service
++          which performs user authentication on behalf of its clients.
++        '';
++      };
 +
-+stdenv.mkDerivation {
-+  pname = "signon-ui";
-+  version = "0.17-unstable-2023-10-16";
++      package = lib.mkPackageOption pkgs.kdePackages "signond" { };
 +
-+  src = fetchFromGitLab {
-+    owner = "accounts-sso";
-+    repo = "signon-ui";
-+    rev = "eef943f0edf3beee8ecb85d4a9dae3656002fc24";
-+    hash = "sha256-L37nypdrfg3ZGZE4uGtFoJlzNbFgTVgA36zCgzvzk6E=";
++      plugins = lib.mkOption {
++        type = lib.types.listOf lib.types.package;
++        default = with pkgs.kdePackages; [
++          signon-plugin-oauth2
++          signon-kwallet-extension
++        ];
++        defaultText = lib.literalExpression ''
++          with pkgs.kdePackages; [ signon-plugin-oauth2 signon-kwallet-extension ]
++        '';
++        description = ''
++          What plugins to use with the signon daemon.
++        '';
++      };
++    };
 +  };
 +
-+  nativeBuildInputs = [
-+    qmake
-+    wrapQtAppsHook
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    qtdeclarative
-+    qtwebengine
-+    signond
-+    libnotify
-+    accounts-qt
-+  ];
-+
-+  qmakeFlags = [ "SUBDIRS=src" ];
-+
-+  meta = {
-+    homepage = "https://gitlab.com/accounts-sso/signon-ui";
-+    description = "UI component responsible for handling the user interactions which can happen during the login process of an online account";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ marie ];
-+    platforms = lib.platforms.linux;
++  config = lib.mkIf config.services.signond.enable {
++    services.dbus.packages = [ package ];
++    environment.systemPackages = [
++      (lib.hiPrio package)
++      pkgs.kdePackages.signon-ui
++    ];
 +  };
 +}
