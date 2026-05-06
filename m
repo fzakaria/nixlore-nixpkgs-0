@@ -1,44 +1,38 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "Tomas Drtina" <tdrtina-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/38] apache-airflow: migrate from fetcherVersion = 1 to fetcherVersion = 3
-Date: Wed, 06 May 2026 22:22:53 +0000
-Message-ID: <517462.patch.c31f5094cde6@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/38] rdkafka: 2.13.0 -> 2.13.2
+Date: Wed, 06 May 2026 22:22:54 +0000
+Message-ID: <517462.patch.a05b030a7e31@nixpkgs.nixlore.dev>
 In-Reply-To: <517462@nixpkgs.nixlore.dev>
 References: <517462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517462/commits/c31f5094cde6da976a8c184ebee0ab1cec6e93ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517462/commits/a05b030a7e31890231a93bdb46e89d5837a2edbf
 X-GitHub-Login: riz0id
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apache-airflow/python-package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/rd/rdkafka/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apache-airflow/python-package.nix b/pkgs/by-name/ap/apache-airflow/python-package.nix
-index ac522c31857b..7f47246fddcd 100644
---- a/pkgs/by-name/ap/apache-airflow/python-package.nix
-+++ b/pkgs/by-name/ap/apache-airflow/python-package.nix
-@@ -111,8 +111,8 @@ let
-     pnpmDeps = fetchPnpmDeps {
-       pname = "airflow-ui";
-       inherit sourceRoot src version;
--      fetcherVersion = 1;
--      hash = "sha256-UcEFQkDZ9Ye+VfyJ9rdZKe0wilTgO4dMsULABWfL2Co=";
-+      fetcherVersion = 3;
-+      hash = "sha256-jpv47+DAAoMB4pJBcv5G6zTGQ+/qdg86iQ/H22gwpro=";
-     };
+diff --git a/pkgs/by-name/rd/rdkafka/package.nix b/pkgs/by-name/rd/rdkafka/package.nix
+index 50e12a97f3db..c250e25471c0 100644
+--- a/pkgs/by-name/rd/rdkafka/package.nix
++++ b/pkgs/by-name/rd/rdkafka/package.nix
+@@ -15,13 +15,13 @@
  
-     buildPhase = ''
-@@ -140,8 +140,8 @@ let
-     pnpmDeps = fetchPnpmDeps {
-       pname = "simple-auth-manager-ui";
-       inherit sourceRoot src version;
--      fetcherVersion = 1;
--      hash = "sha256-8nZdWnhERUkiaY8USyy/a/j+dMksjmEzCabSkysndSE=";
-+      fetcherVersion = 3;
-+      hash = "sha256-ccLGYaAYJWSgegO+IfVZv1WdZ5YjhYYTZivqtDjdoOk=";
-     };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rdkafka";
+-  version = "2.13.0";
++  version = "2.13.2";
  
-     buildPhase = ''
+   src = fetchFromGitHub {
+     owner = "confluentinc";
+     repo = "librdkafka";
+     tag = "v${finalAttrs.version}";
+-    sha256 = "sha256-gxZ20qpG3iXwY21fY2lvafWudcnsqN6hOml1UR9fPKQ=";
++    sha256 = "sha256-EIOT1EWg+g6S91Bn8AvEq0/zcqdtEiVJjvaC5/+dSYo=";
+   };
+ 
+   outputs = [
