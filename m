@@ -1,29 +1,19 @@
-From: "henkkuli" <henkkuli@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: Fix response file escaping
-Date: Wed, 06 May 2026 14:19:11 +0000
-Message-ID: <516579.rc3196156825@nixpkgs.nixlore.dev>
-In-Reply-To: <516579.rc3188756114@nixpkgs.nixlore.dev>
-References: <516579@nixpkgs.nixlore.dev> <516579.rc3188756114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.openwakeword: init at 0.6.0
+Date: Wed, 06 May 2026 14:25:18 +0000
+Message-ID: <516731.c4389058824@nixpkgs.nixlore.dev>
+In-Reply-To: <516731@nixpkgs.nixlore.dev>
+References: <516731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516579#discussion_r3196156825
-X-GitHub-Login: henkkuli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516731#issuecomment-4389058824
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
-> @@ -150,6 +150,14 @@ expandResponseParams() {
->      done
->  }
->  
-> +function escapeResponseArgs() {
-> +    for i in "$@"; do
-> +        # Wrap the argument in double quotes and escape all backslashes and
-> +        # double quotes.
-> +        echo '"'"${i//[\\\"]/\\&}"'"'
+another moment (non-blocking, not specific to Nixpkgs, only for your own convenience):
 
-Regarding the replace syntax, [here is the relevant part of Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion-1), especially the following:
-> `${parameter//pattern/string}`
-> ––
-> If there are two slashes separating _parameter_ and _pattern_ (the second form above), all matches of _pattern_ are replaced with _string_.
+When submitting patches via pull requests, never commit to your fork's `master` or any branches that exist upstream, branch out instead (will be referred to as `feature` further on).
+- The sole purpose of your fork's `master` is to be synced with upstream with `git pull upstream` (arbitrary name, you decide how to name remotes), which, if you didn't commit to it, is supposed to go smoothly.
+- If you need fresher `master` commits in your branch, don't merge `master` into `feature`, rebase `feature` onto fresher `master` instead, so that the branch is clean and easy to introspect. This is already more convenient (and idiomatic) than `git rebase upstream/master master` (rebase `master` onto `origin/master`).
