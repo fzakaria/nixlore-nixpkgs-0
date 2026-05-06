@@ -1,17 +1,15 @@
-From: "juboba" <juboba@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phrase-cli: 2.61.0 -> 2.62.0
-Date: Wed, 06 May 2026 16:02:22 +0000
-Message-ID: <517312.r4237706031@nixpkgs.nixlore.dev>
-In-Reply-To: <517312@nixpkgs.nixlore.dev>
-References: <517312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgit2: 1.9.2 -> 1.9.3
+Date: Wed, 06 May 2026 16:09:39 +0000
+Message-ID: <517329.closed.1778083779@nixpkgs.nixlore.dev>
+In-Reply-To: <517329@nixpkgs.nixlore.dev>
+References: <517329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517312#pullrequestreview-4237706031
-X-GitHub-Login: juboba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517329
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: juboba <juboba@users.noreply.github.com>
+Closed without merging.
