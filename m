@@ -1,66 +1,51 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gci: 0.13.7 -> 0.14.0
-Date: Wed, 06 May 2026 09:28:32 +0000
-Message-ID: <517238.patch.8451ea6c2d8b@nixpkgs.nixlore.dev>
-In-Reply-To: <517238@nixpkgs.nixlore.dev>
-References: <517238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ownserver: fix build
+Date: Wed, 06 May 2026 09:29:10 +0000
+Message-ID: <517215.c4386734542@nixpkgs.nixlore.dev>
+In-Reply-To: <517215@nixpkgs.nixlore.dev>
+References: <517215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517238/commits/8451ea6c2d8b95cadbace7c7b123b039a19b20b0
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517215#issuecomment-4386734542
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gc/gci/package.nix | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gc/gci/package.nix b/pkgs/by-name/gc/gci/package.nix
-index f6c49a055ac0..acd20c14547e 100644
---- a/pkgs/by-name/gc/gci/package.nix
-+++ b/pkgs/by-name/gc/gci/package.nix
-@@ -2,25 +2,36 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  testers,
- }:
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "gci";
--  version = "0.13.7";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "daixiang0";
-     repo = "gci";
--    rev = "v${version}";
--    sha256 = "sha256-vSVa0fTGKf8H1cURFD0dha65TgOLMa43NuA043TEFu4=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+qoHORHUMgr03v3RB+7+g9O/tlDkQKFmKybma0FdhVs=";
-   };
- 
--  vendorHash = "sha256-NWVhuJAWwZ9EPLq/PY8nqqRXXPgahGdFNVqBTDvCnMw=";
-+  vendorHash = "sha256-MS6Ei58HpR/ueqdmGEx15WoSSSwDpQUcxAWz36UnhmA=";
-+
-+  excludedPackages = [ "v2" ];
-+
-+  ldflags = [
-+    "-s"
-+  ];
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = finalAttrs.finalPackage;
-+  };
- 
-   meta = {
-     description = "Controls golang package import order and makes it always deterministic";
-     homepage = "https://github.com/daixiang0/gci";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ krostar ];
--    broken = true;
-+    mainProgram = "gci";
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517215`
+Commit: [`2f5a2a048ef82de36e7cd7b44cc92fa31811dccb`](https://github.com/NixOS/nixpkgs/commit/2f5a2a048ef82de36e7cd7b44cc92fa31811dccb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f5a2a048ef82de36e7cd7b44cc92fa31811dccb..pull/517215/head))
+Merge: [`3a8e7c41b4ecd58511afa48e5c5cf27aa28056b8`](https://github.com/NixOS/nixpkgs/commit/3a8e7c41b4ecd58511afa48e5c5cf27aa28056b8)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25426170921
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ownserver
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ownserver
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ownserver
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ownserver
