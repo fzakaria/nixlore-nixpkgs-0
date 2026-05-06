@@ -1,15 +1,17 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "govindsi" <govindsi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libfyaml: fixed building issues
-Date: Wed, 06 May 2026 11:21:47 +0000
-Message-ID: <515614.c4387454791@nixpkgs.nixlore.dev>
-In-Reply-To: <515614@nixpkgs.nixlore.dev>
-References: <515614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morse_cli: 1.16.4 -> 1.17.8
+Date: Wed, 06 May 2026 12:07:10 +0000
+Message-ID: <515707.r4235872409@nixpkgs.nixlore.dev>
+In-Reply-To: <515707@nixpkgs.nixlore.dev>
+References: <515707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#issuecomment-4387454791
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515707#pullrequestreview-4235872409
+X-GitHub-Login: govindsi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this will be merged, it might be good idea to merge it with https://github.com/NixOS/nixpkgs/pull/517279 to avoid duplicate rebuilds.
+Approved.
+
+Reviewed-by: govindsi <govindsi@users.noreply.github.com>
