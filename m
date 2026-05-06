@@ -1,92 +1,69 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/73] python3Packages.aioaquacell: 0.2.0 -> 1.0.0
-Date: Wed, 06 May 2026 16:41:50 +0000
-Message-ID: <517365.patch.c91fea57859d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/73] python3Packages.bring-api: 1.1.1 -> 1.1.2
+Date: Wed, 06 May 2026 16:41:51 +0000
+Message-ID: <517365.patch.f5ef356b1524@nixpkgs.nixlore.dev>
 In-Reply-To: <517365@nixpkgs.nixlore.dev>
 References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/c91fea57859d48c166b76ffe09fe82dcfca57cb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/f5ef356b15242e15a9857532e72789eb92cb625c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Jordi1990/aioaquacell/releases/tag/1.0.0
----
- .../python-modules/aioaquacell/default.nix    | 37 ++++++++++---------
- 1 file changed, 20 insertions(+), 17 deletions(-)
+Diff: https://github.com/miaucl/bring-api/compare/1.1.1...1.1.2
 
-diff --git a/pkgs/development/python-modules/aioaquacell/default.nix b/pkgs/development/python-modules/aioaquacell/default.nix
-index d92c176f2b3c..446e6bb76a8a 100644
---- a/pkgs/development/python-modules/aioaquacell/default.nix
-+++ b/pkgs/development/python-modules/aioaquacell/default.nix
-@@ -1,48 +1,51 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
--  setuptools,
--  aiobotocore,
-+  fetchFromGitHub,
-+  poetry-core,
-   aiohttp,
--  attr,
-   aws-request-signer,
-+  boto3,
-   botocore,
--  requests-aws4auth,
-   pycognito,
+Changelog: https://github.com/miaucl/bring-api/releases/tag/1.1.2
+---
+ .../python-modules/bring-api/default.nix         | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bring-api/default.nix b/pkgs/development/python-modules/bring-api/default.nix
+index d2e61e91f91d..25de8154f0ca 100644
+--- a/pkgs/development/python-modules/bring-api/default.nix
++++ b/pkgs/development/python-modules/bring-api/default.nix
+@@ -11,28 +11,24 @@
+   python-dotenv,
+   setuptools,
+   syrupy,
+-  yarl,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "aioaquacell";
--  version = "0.2.0";
-+  version = "1.0.0";
+   pname = "bring-api";
+-  version = "1.1.1";
++  version = "1.1.2";
    pyproject = true;
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-n2kPD1t5d/nf43rB0q1hNNYdHeaBiadsFWTmu1bYN1A=";
-+  src = fetchFromGitHub {
-+    owner = "Jordi1990";
-+    repo = "aioaquacell";
+   src = fetchFromGitHub {
+     owner = "miaucl";
+     repo = "bring-api";
+-    tag = version;
+-    hash = "sha256-BslU1ekbQIZh1f1zRYXbZdbOepB2+NWIuWZI4L/oxSg=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-ghzuNIqpDwrt2EJ8u74yF5pWdS2nR3FvbPdHQMH4KxE=";
++    hash = "sha256-EwOb+AkjpJSpINFmfWNDqRPF7MDpwDa0LK3LFj7U/sY=";
    };
  
--  build-system = [ setuptools ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
-+  '';
-+
-+  build-system = [ poetry-core ];
+   build-system = [ setuptools ];
  
    dependencies = [
+-    # https://github.com/miaucl/bring-api/blob/1.0.0/requirements.txt
+-    # pyproject.toml is out of sync
      aiohttp
--    aiobotocore
--    attr
-     aws-request-signer
-+    boto3
-     botocore
--    requests-aws4auth
-     pycognito
+-    yarl
+     mashumaro
+     orjson
    ];
- 
-   pythonImportsCheck = [ "aioaquacell" ];
- 
--  doCheck = false;
-+  doCheck = false; # no tests
- 
+@@ -50,8 +46,8 @@ buildPythonPackage rec {
    meta = {
--    changelog = "https://github.com/Jordi1990/aioaquacell/releases/tag/v${version}";
-+    changelog = "https://github.com/Jordi1990/aioaquacell/releases/tag/${finalAttrs.version}";
-     description = "Asynchronous library to retrieve details of your Aquacell water softener device";
-     homepage = "https://github.com/Jordi1990/aioaquacell";
-     license = lib.licenses.asl20;
-     maintainers = [ ];
+     description = "Module to access the Bring! shopping lists API";
+     homepage = "https://github.com/miaucl/bring-api";
+-    changelog = "https://github.com/miaucl/bring-api/releases/tag/${src.tag}";
++    changelog = "https://github.com/miaucl/bring-api/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
    };
 -}
 +})
