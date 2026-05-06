@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/73] python3Packages.satel-integra: 1.2.2 -> 1.3.1
-Date: Wed, 06 May 2026 16:42:08 +0000
-Message-ID: <517365.patch.218880567ff4@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/73] python3Packages.pyvicare: 2.59.1 -> 2.60.1
+Date: Wed, 06 May 2026 16:42:09 +0000
+Message-ID: <517365.patch.3d4ff2c0ecda@nixpkgs.nixlore.dev>
 In-Reply-To: <517365@nixpkgs.nixlore.dev>
 References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/218880567ff415bcb2d855addc9e14a0c4896843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/3d4ff2c0ecda7a3cdebda33dc95d40fee56550e6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/satel-integra/default.nix | 4 ++--
+ pkgs/development/python-modules/pyvicare/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/satel-integra/default.nix b/pkgs/development/python-modules/satel-integra/default.nix
-index 387c6d5a0add..52f6372962e7 100644
---- a/pkgs/development/python-modules/satel-integra/default.nix
-+++ b/pkgs/development/python-modules/satel-integra/default.nix
+diff --git a/pkgs/development/python-modules/pyvicare/default.nix b/pkgs/development/python-modules/pyvicare/default.nix
+index 76daf778942e..c18f7ab8d4df 100644
+--- a/pkgs/development/python-modules/pyvicare/default.nix
++++ b/pkgs/development/python-modules/pyvicare/default.nix
 @@ -12,14 +12,14 @@
  
- buildPythonPackage rec {
-   pname = "satel-integra";
--  version = "1.2.2";
-+  version = "1.3.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "pyvicare";
+-  version = "2.59.1";
++  version = "2.60.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "c-soft";
-     repo = "satel_integra";
-     tag = version;
--    hash = "sha256-bYwAW8mbgE4D6xvAmkOPewAGkKJuF5AKPjXGeaJpk6s=";
-+    hash = "sha256-lNlre+0mOmIjrmYsAqt0QERERsXzKi0wRfbs1c//f/c=";
+     owner = "openviess";
+     repo = "PyViCare";
+     tag = finalAttrs.version;
+-    hash = "sha256-dy6VFVisQXWB46pdltP2Ww/WyAyQ1igLn8LiSGHPKa8=";
++    hash = "sha256-pLXSUEetkGBrdPZ5Lo0gFTIP6pkc9C2tcx6+3Khr7EY=";
    };
  
-   build-system = [
+   postPatch = ''
