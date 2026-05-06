@@ -1,41 +1,52 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/73] home-assistant.frontend: 20260325.8 -> 20260429.3
-Date: Wed, 06 May 2026 16:42:04 +0000
-Message-ID: <517365.patch.b08ee26eaef8@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/73] python3Packages.uiprotect: 10.2.6 -> 10.4.1
+Date: Wed, 06 May 2026 16:42:05 +0000
+Message-ID: <517365.patch.7e7c7fe24093@nixpkgs.nixlore.dev>
 In-Reply-To: <517365@nixpkgs.nixlore.dev>
 References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/b08ee26eaef88764852068d8f582353b7cf848c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/7e7c7fe24093cb814cbe2f4ac93428e23cf9043d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/home-assistant/frontend/releases/tag/20260429.3
----
- pkgs/servers/home-assistant/frontend.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/uilibs/uiprotect/compare/v10.2.6...v10.4.1
 
-diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
-index 09f3c12a4dec..52f9ad852ec2 100644
---- a/pkgs/servers/home-assistant/frontend.nix
-+++ b/pkgs/servers/home-assistant/frontend.nix
-@@ -8,7 +8,7 @@ buildPythonPackage (finalAttrs: {
-   # the frontend version corresponding to a specific home-assistant version can be found here
-   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
-   pname = "home-assistant-frontend";
--  version = "20260325.8";
-+  version = "20260429.3";
-   format = "wheel";
+Changelog: https://github.com/uilibs/uiprotect/blob/v10.4.1/CHANGELOG.md
+---
+ pkgs/development/python-modules/uiprotect/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
+index c89e92739902..76410087c29f 100644
+--- a/pkgs/development/python-modules/uiprotect/default.nix
++++ b/pkgs/development/python-modules/uiprotect/default.nix
+@@ -38,21 +38,21 @@
  
-   src = fetchPypi {
-@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
-     pname = "home_assistant_frontend";
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-+zM6D+mBsBNrx0oj99t83iJb2A8tz6OGe01LTWFvf5s=";
-+    hash = "sha256-P4UMMscDsoX1Cdki0pKkZCcv5qQUKTIk9qVt3ZirQts=";
+ buildPythonPackage (finalAttrs: {
+   pname = "uiprotect";
+-  version = "10.2.6";
++  version = "10.4.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "uilibs";
+     repo = "uiprotect";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6QU+K5TGmZ0Me2QWVyECGhHYZ0d1t4h+kZfTsKlHV5s=";
++    hash = "sha256-J9SVsExFQMxUQSONsB6G8rb0nIu3sNKtHmiMdy6jpqk=";
    };
  
-   # there is nothing to strip in this package
+   build-system = [ poetry-core ];
+ 
+-  pythonRemoveDeps = [
+-    "aioshutil"
+-    "async-timeout"
++  pythonRelaxDeps = [
++    "platformdirs"
++    "pydantic"
+   ];
+ 
+   dependencies = [
