@@ -1,15 +1,15 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xla: fix hash
-Date: Wed, 06 May 2026 22:12:09 +0000
-Message-ID: <517119.c4392574608@nixpkgs.nixlore.dev>
-In-Reply-To: <517119@nixpkgs.nixlore.dev>
-References: <517119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtk: 0.37.2 -> 0.38.0
+Date: Wed, 06 May 2026 22:17:00 +0000
+Message-ID: <517440.merged.1778105820@nixpkgs.nixlore.dev>
+In-Reply-To: <517440@nixpkgs.nixlore.dev>
+References: <517440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517119#issuecomment-4392574608
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517440
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, that looks the same as the one I'm getting; see the diff of this PR.
+Merged into master as 50df2e02c1a2bc6678c5c12524ea222aeea5a343.
