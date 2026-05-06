@@ -1,29 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "singhc7" <singhc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kazumi: 2.0.8 -> 2.1.0
-Date: Wed, 06 May 2026 02:58:04 +0000
-Message-ID: <517106.c4384741531@nixpkgs.nixlore.dev>
-In-Reply-To: <517106@nixpkgs.nixlore.dev>
-References: <517106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texstudio: 4.9.2 -> 4.9.3
+Date: Wed, 06 May 2026 02:58:13 +0000
+Message-ID: <517114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517106#issuecomment-4384741531
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517114
+X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lonerOrz wants to merge this PR.
+Upstream release notes: https://texstudio-org.github.io/CHANGELOG.html
+GitHub release: https://github.com/texstudio-org/texstudio/releases/tag/4.9.3
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: lonerOrz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lonerOrz is a maintainer of all touched packages on the master branch.
+Things done
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is sandboxing enabled in `nix.conf` ?
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
+- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review`
+- [x] Tested basic functionality of binary (`./result/bin/texstudio --version` attempts to start but core dumps due to missing display; full GUI not tested on headless aarch64)
+- [ ] Added release notes entry (not applicable — minor version bump, no breaking changes)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+nixpkgs-review
+
+Result of `nixpkgs-review wip` on `aarch64-linux`:
+```text
+1 package built:
+  texstudio
+
+0 packages failed to build
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517114
+base-commit: ed67bc86e84e51d4a88e73c7fd36006dc876476f
