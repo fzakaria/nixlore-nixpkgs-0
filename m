@@ -1,41 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/73] home-assistant-custom-components.daikin_onecta: 4.4.9 -> 4.5.1
-Date: Wed, 06 May 2026 16:42:35 +0000
-Message-ID: <517365.patch.2664321595de@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/73] home-assistant-custom-components.ecoflow_cloud: 1.3.0 -> 1.4.1
+Date: Wed, 06 May 2026 16:42:36 +0000
+Message-ID: <517365.patch.cf7ac3d3a0ad@nixpkgs.nixlore.dev>
 In-Reply-To: <517365@nixpkgs.nixlore.dev>
 References: <517365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/2664321595de246299689ec02d75de3c142cf640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517365/commits/cf7ac3d3a0ade5b4415a86f03932a98b70a8f331
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jwillemsen/daikin_onecta/compare/v4.4.9...v4.5.1
+Diff: https://github.com/tolwi/hassio-ecoflow-cloud/compare/v1.3.0...v1.4.1
 
-Changelog: https://github.com/jwillemsen/daikin_onecta/releases/tag/v4.5.1
+Changelog: https://github.com/tolwi/hassio-ecoflow-cloud/releases/tag/v1.4.1
 ---
- .../custom-components/daikin_onecta/package.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../custom-components/ecoflow_cloud/package.nix           | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
-index c1097e4e0a84..2a64e89217f0 100644
---- a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix b/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix
+index 80b9059824d1..9d5678e42f20 100644
+--- a/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/ecoflow_cloud/package.nix
+@@ -11,15 +11,19 @@
  buildHomeAssistantComponent rec {
-   owner = "jwillemsen";
-   domain = "daikin_onecta";
--  version = "4.4.9";
-+  version = "4.5.1";
+   owner = "tolwi";
+   domain = "ecoflow_cloud";
+-  version = "1.3.0";
++  version = "1.4.1";
  
    src = fetchFromGitHub {
-     owner = "jwillemsen";
-     repo = "daikin_onecta";
+     owner = "tolwi";
+     repo = "hassio-ecoflow-cloud";
      tag = "v${version}";
--    hash = "sha256-Ra1KL4t3aNECQuAfdqaIOctIb0qvrk43+bAh3YlpGbM=";
-+    hash = "sha256-7icy9MAeVPrA2j+d/kJvZTv1LE5BPzWfjHDMC4iKxTk=";
+-    hash = "sha256-CVm5+zLWN/ayhHRNFUr4PLwedwf4GJXvLOFgrh2qxAc=";
++    hash = "sha256-vN+po7S+/QxAHnVHJ0EpQGoxXBmcKNMRTCOPdeZ0f90=";
    };
  
-   meta = {
++  ignoreVersionRequirement = [
++    "protobuf"
++  ];
++
+   dependencies = [
+     jsonpath-ng
+     paho-mqtt
