@@ -1,37 +1,52 @@
-From: "god464" <god464@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stylelint: 17.0.0 -> 17.11.0
-Date: Wed, 06 May 2026 15:06:02 +0000
-Message-ID: <517336.c4389408563@nixpkgs.nixlore.dev>
-In-Reply-To: <517336@nixpkgs.nixlore.dev>
-References: <517336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.333.1 -> 2.334.0
+Date: Wed, 06 May 2026 15:09:40 +0000
+Message-ID: <517339.c4389439014@nixpkgs.nixlore.dev>
+In-Reply-To: <517339@nixpkgs.nixlore.dev>
+References: <517339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517336#issuecomment-4389408563
-X-GitHub-Login: god464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517339#issuecomment-4389439014
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 517336`
-Commit: [`5f93d95851f75de70aebd2e45e6244a47459af8c`](https://github.com/NixOS/nixpkgs/commit/5f93d95851f75de70aebd2e45e6244a47459af8c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5f93d95851f75de70aebd2e45e6244a47459af8c..pull/517336/head))
-Merge: [`ab6fea2e31b8e80579b117d0aba927576e45a26d`](https://github.com/NixOS/nixpkgs/commit/ab6fea2e31b8e80579b117d0aba927576e45a26d)
-
-Logs: https://github.com/god464/nixpkgs-review-gha/actions/runs/25443144866
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stylelint
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stylelint
+A new test fails on sandboxed systems because it attempts to download files from the internet:
+```
+[xUnit.net 00:00:52.87]     GitHub.Runner.Common.Tests.Worker.ActionManagerL0.PrepareActions_DeduplicatesResolutionAcrossDepthLevels [FAIL]
+[xUnit.net 00:00:52.87]       GitHub.DistributedTask.WebApi.FailedToDownloadActionException : Failed to download archive 'https://api.github.com/repos/TingluoHuang/runner_L0/tarball/CompositePrestep' after 3 attempts.
+[xUnit.net 00:00:52.87]       ---- System.Net.Http.HttpRequestException : Resource temporarily unavailable (api.github.com:443)
+[xUnit.net 00:00:52.87]       -------- System.Net.Sockets.SocketException : Resource temporarily unavailable
+[xUnit.net 00:00:52.87]       Stack Trace:
+[xUnit.net 00:00:52.87]         /_/src/Runner.Worker/ActionManager.cs(1496,0): at GitHub.Runner.Worker.ActionManager.DownloadRepositoryArchive(IExecutionContext executionContext, String downloadUrl, String downloadAuthToken, String archiveFile)
+[xUnit.net 00:00:52.87]         /_/src/Runner.Worker/ActionManager.cs(1114,0): at GitHub.Runner.Worker.ActionManager.DownloadRepositoryActionAsync(IExecutionContext executionContext, ActionDownloadInfo downloadInfo)
+[xUnit.net 00:00:52.87]         /_/src/Runner.Worker/ActionManager.cs(231,0): at GitHub.Runner.Worker.ActionManager.PrepareActionsRecursiveAsync(IExecutionContext executionContext, PrepareActionsState state, IEnumerable`1 actions, Dictionary`2 resolvedDownloadInfos, Int
+32 depth, Guid parentStepId)
+[xUnit.net 00:00:52.87]         /_/src/Runner.Worker/ActionManager.cs(115,0): at GitHub.Runner.Worker.ActionManager.PrepareActionsAsync(IExecutionContext executionContext, IEnumerable`1 steps, Guid rootStepId)
+[xUnit.net 00:00:52.87]         /_/src/Test/L0/Worker/ActionManagerL0.cs(1430,0): at GitHub.Runner.Common.Tests.Worker.ActionManagerL0.PrepareActions_DeduplicatesResolutionAcrossDepthLevels()
+[xUnit.net 00:00:52.87]            at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+[xUnit.net 00:00:52.87]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:52.87]            at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+[xUnit.net 00:00:52.87]            at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+[xUnit.net 00:00:52.87]            at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+[xUnit.net 00:00:52.87]            at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+[xUnit.net 00:00:52.87]            at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+[xUnit.net 00:00:52.87]            at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+[xUnit.net 00:00:52.87]            at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+[xUnit.net 00:00:52.87]            at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken ori
+ginalCancellationToken)
+[xUnit.net 00:00:52.87]         /_/src/Runner.Worker/ActionManager.cs(1420,0): at GitHub.Runner.Worker.ActionManager.DownloadRepositoryArchive(IExecutionContext executionContext, String downloadUrl, String downloadAuthToken, String archiveFile)
+[xUnit.net 00:00:52.87]         ----- Inner Stack Trace -----
+[xUnit.net 00:00:52.87]            at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+[xUnit.net 00:00:52.87]            at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+[xUnit.net 00:00:52.87]            at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+[xUnit.net 00:00:52.87]            at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+  Failed GitHub.Runner.Common.Tests.Worker.ActionManagerL0.PrepareActions_DeduplicatesResolutionAcrossDepthLevels [43 s]
+  Error Message:
+   GitHub.DistributedTask.WebApi.FailedToDownloadActionException : Failed to download archive 'https://api.github.com/repos/TingluoHuang/runner_L0/tarball/CompositePrestep' after 3 attempts.
+---- System.Net.Http.HttpRequestException : Resource temporarily unavailable (api.github.com:443)
+-------- System.Net.Sockets.SocketException : Resource temporarily unavailable
+```
+Let's see whether this one can be fixed or needs to be disabled.
+Contributions welcome.
