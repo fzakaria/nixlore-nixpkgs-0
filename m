@@ -1,15 +1,15 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wanderer: init at 0.21.0, nixos/wanderer: init
-Date: Fri, 01 May 2026 20:51:15 +0000
-Message-ID: <445238.c4361583228@nixpkgs.nixlore.dev>
-In-Reply-To: <445238@nixpkgs.nixlore.dev>
-References: <445238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustnet: init at 1.2.0
+Date: Wed, 06 May 2026 07:35:18 +0000
+Message-ID: <445289.c4385982581@nixpkgs.nixlore.dev>
+In-Reply-To: <445289@nixpkgs.nixlore.dev>
+References: <445289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445238#issuecomment-4361583228
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445289#issuecomment-4385982581
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I'll try to test this in a few days.
+Thank you. I decided to merge it to move on, let's update it now :)
