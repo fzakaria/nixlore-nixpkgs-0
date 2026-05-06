@@ -1,17 +1,15 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lasuite-meet: 1.14.0 -> 1.15.0
-Date: Wed, 06 May 2026 16:21:16 +0000
-Message-ID: <517230.r4237829204@nixpkgs.nixlore.dev>
-In-Reply-To: <517230@nixpkgs.nixlore.dev>
-References: <517230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-magic: fix parquet tests for file 5.47
+Date: Wed, 06 May 2026 16:22:02 +0000
+Message-ID: <517359.closed.1778084522@nixpkgs.nixlore.dev>
+In-Reply-To: <517359@nixpkgs.nixlore.dev>
+References: <517359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517230#pullrequestreview-4237829204
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517359
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Needs adding new addons
+Closed without merging.
