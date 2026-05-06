@@ -1,51 +1,35 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+Iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ratpoison: fix build on Darwin
-Date: Wed, 06 May 2026 03:29:38 +0000
-Message-ID: <517121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ratpoison: fix build on Darwin
+Date: Wed, 06 May 2026 03:29:39 +0000
+Message-ID: <517121.patch.27bdb1b93856@nixpkgs.nixlore.dev>
+In-Reply-To: <517121@nixpkgs.nixlore.dev>
+References: <517121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517121/commits/27bdb1b93856e73cc16647d226298c258a705676
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix darwin build https://hydra.nixos.org/build/327169872
-ZHF: #516381
-
-Tested using xquartz
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517121
-base-commit: ed67bc86e84e51d4a88e73c7fd36006dc876476f
+ pkgs/by-name/ra/ratpoison/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ra/ratpoison/package.nix b/pkgs/by-name/ra/ratpoison/package.nix
+index 58916d67cf6f..96e0e17305dc 100644
+--- a/pkgs/by-name/ra/ratpoison/package.nix
++++ b/pkgs/by-name/ra/ratpoison/package.nix
+@@ -59,6 +59,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   strictDeps = true;
+ 
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace src/getopt.h \
++      --replace-fail "extern int getopt ();" \
++                     "extern int getopt (int argc, char *const *argv, const char *shortopts);"
++  '';
++
+   configureFlags = [
+     # >=1.4.9 requires this even with readline in inputs
+     "--enable-history"
