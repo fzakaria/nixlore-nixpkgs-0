@@ -1,47 +1,75 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/31] electron-source.electron_41: 41.5.0 -> 41.5.2
-Date: Wed, 06 May 2026 10:42:35 +0000
-Message-ID: <517263.patch.635022106548@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/31] electron-source.electron_42: 42.0.0 -> 42.0.1
+Date: Wed, 06 May 2026 10:42:36 +0000
+Message-ID: <517263.patch.a488e5f323d0@nixpkgs.nixlore.dev>
 In-Reply-To: <517263@nixpkgs.nixlore.dev>
 References: <517263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517263/commits/6350221065483e5c13f4e3652cdc853e92893f44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517263/commits/a488e5f323d02bd133752c8229af0d821e09079b
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v41.5.2
-- Diff: https://github.com/electron/electron/compare/refs/tags/v41.5.0...v41.5.2
+- Changelog: https://github.com/electron/electron/releases/tag/v42.0.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v42.0.0...v42.0.1
 ---
- pkgs/development/tools/electron/info.json | 50 +++++++++++++++++++++--
- 1 file changed, 46 insertions(+), 4 deletions(-)
+ pkgs/development/tools/electron/info.json | 58 +++++++++++++++++++----
+ 1 file changed, 50 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 8165143189db..c9e259d446dd 100644
+index c9e259d446dd..31dd0469f1cb 100644
 --- a/pkgs/development/tools/electron/info.json
 +++ b/pkgs/development/tools/electron/info.json
-@@ -2796,10 +2796,10 @@
+@@ -4146,7 +4146,7 @@
+         "version": "41.5.2"
+     },
+     "42": {
+-        "chrome": "148.0.7778.96",
++        "chrome": "148.0.7778.97",
+         "chromium": {
+             "deps": {
+                 "gn": {
+@@ -4155,15 +4155,15 @@
+                     "version": "0-unstable-2026-04-01"
+                 }
+             },
+-            "version": "148.0.7778.96"
++            "version": "148.0.7778.97"
+         },
+         "chromium_npm_hash": "sha256-JuVcY8iFRDWcPcP4Pg+qm5rnTXkiVfNsqSkXbDWqsE8=",
+         "deps": {
+             "src": {
+                 "args": {
+-                    "hash": "sha256-jtHzApRzYLz3lwvLJdK9uoGlEeMJl9BPkHpfkYdemhc=",
++                    "hash": "sha256-nr/bMzJ+4b7/WeT3yG6rddGHvBi51ZzDTdQLIvJYBtg=",
+                     "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
+-                    "tag": "148.0.7778.96",
++                    "tag": "148.0.7778.97",
+                     "url": "https://chromium.googlesource.com/chromium/src.git"
+                 },
+                 "fetcher": "fetchFromGitiles"
+@@ -4202,10 +4202,10 @@
              },
              "src/electron": {
                  "args": {
--                    "hash": "sha256-z7ev2g8h3ne4RopyS7C+X9J5cR64QDXNU5VZ0pzoErI=",
-+                    "hash": "sha256-HFGxrfVNBU+JkNGBglJryTm+hCDBqLgg0NRXt8QHOOs=",
+-                    "hash": "sha256-CYTvfDRyheyg6A8D98NrIyG9/seXTwxm8N2ObC2C7fM=",
++                    "hash": "sha256-uv2I4EVje8Dd5FgoC6jJOiISbd5kBbqI37so45R+Qy4=",
                      "owner": "electron",
                      "repo": "electron",
--                    "tag": "v41.5.0"
-+                    "tag": "v41.5.2"
+-                    "tag": "v42.0.0"
++                    "tag": "v42.0.1"
                  },
                  "fetcher": "fetchFromGitHub"
              },
-@@ -4098,10 +4098,52 @@
+@@ -5512,9 +5512,51 @@
                  "fetcher": "fetchFromGitiles"
              }
          },
--        "electron_yarn_hash": "sha256-i9/E2hO0vq5kbDwFLvaVl7OoixGpHxBQ6sMiHgnWYuA=",
+-        "electron_yarn_hash": "sha256-I/HGEtkahqPv50a7t8leo6jPRV2qyNJSw5SKjwS3SjY=",
 +        "electron_yarn_data": {
-+            "hash": "sha256-Ry8gzsdaR61djEgF+MpXAYGK00lRD5ZLq3cLUV1prFs=",
++            "hash": "sha256-PT4mxXZ2Dcao7/iouNhrFZbGwO7kFbdJANFfA8UR4Ew=",
 +            "missing_hashes": {
 +                "@oxfmt/binding-android-arm-eabi@npm:0.42.0": "42c08d87ce491086843070241f8777fa2cb968f4a08f67b3f6c33a8f67e0b3eac50eae146daede743e90e3bc32326951c5188814eea02e9c3e4a9764a4b492ba",
 +                "@oxfmt/binding-android-arm64@npm:0.42.0": "73e6609498d05c655c6a435af9f3e4f341137c260c7ae27fbb0377573574ca5200bd9f187aa90d442879733bbd0c4e91ae023c3b4579c9a57413a0b2922c023a",
@@ -83,10 +111,9 @@ index 8165143189db..c9e259d446dd 100644
 +                "@oxlint/binding-win32-x64-msvc@npm:1.61.0": "e4a5cf6c8db10fdf1cda748ab368357260e1fcab8df5819587b940613f55e57a729e99641119ff074d5aea59de16f4563322e01be5ac27d1349c9ca14d60302d"
 +            }
 +        },
-         "modules": "145",
+         "modules": "146",
          "node": "24.15.0",
--        "version": "41.5.0"
-+        "version": "41.5.2"
-     },
-     "42": {
-         "chrome": "148.0.7778.96",
+-        "version": "42.0.0"
++        "version": "42.0.1"
+     }
+ }
