@@ -1,73 +1,110 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] minimal-bootstrap: prune unused configure flags
-Date: Wed, 06 May 2026 16:49:00 +0000
-Message-ID: <517368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] minimal-bootstrap: reduce bootstrap time
+Date: Wed, 06 May 2026 16:49:01 +0000
+Message-ID: <517368.patch.b926d50aaf16@nixpkgs.nixlore.dev>
+In-Reply-To: <517368@nixpkgs.nixlore.dev>
+References: <517368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517368/commits/b926d50aaf166585c1395092adbdaaa7b572632b
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**AI disclosure: Claude Code with Opus 4.7 was used to perform long-running experiments to find this configuration.**
-
-Stacked on #513872. Replaces v1's opt-flag-only tuning with a configure-flag pass that prunes things the minimal-bootstrap stdenv never uses. Net effect on Hetzner CPX41 (8 vCPU AMD EPYC-Milan, sandbox=true, `--max-jobs 2 --cores 4`, mean of 3 fresh-store full-graph reps): a further -2.5% (-110s mean) on top of v1, taking the total reduction vs the pre-v1 baseline from -21.5% to -23.5%.
-
-Per-stage attribution (mean of 3 reps, full-graph):
-
-| Stage           | v1 final (08) | this PR (C-final) | delta  |
-|-----------------|--------------:|------------------:|-------:|
-| glibc           |        579 s  |            542 s  |  -37 s |
-| gcc-glibc       |        762 s  |            735 s  |  -27 s |
-| gcc10           |        438 s  |            418 s  |  -20 s |
-| gcc-latest      |        681 s  |            661 s  |  -20 s |
-| gcc46-cxx       |        266 s  |            259 s  |   -7 s |
-| early-musl-userland | 148 s    |            142 s  |   -6 s |
-| (other)         |    ~1487 s    |          ~1494 s  |   +7 s |
-| total           |     **4381 s**|         **4271 s**|**-110s**|
-
-Changes per file:
-
-- `glibc/default.nix`: `--disable-{nscd,build-nscd,profile,timezone-tools,mathvec}`. None of nscd, profile libs, zic/zdump, or vector math are referenced by anything in the minimal-bootstrap closure (glibc here only services the final GCC and the static-toolset binaries).
-- `gcc/{10,latest,glibc}.nix`: drop the bundled-ISL `tar xf` / `ln -s` plumbing, add `--without-isl`. ISL drives Graphite loop opts; the bootstrap stdenv builds at -O0/-O1 with target libs at -O0 and never exercises Graphite. (Re-test of the experiment v1 rejected on the pre-PR baseline.)
-- `gcc/glibc.nix`: also `--disable-libstdcxx-{backtrace,filesystem-ts}`. Final GCC's libstdc++ runtime libs aren't consumed by anything in `minimal-bootstrap.test`'s closure.
-- `gcc/10.nix`: also `--disable-libstdcxx-filesystem-ts`. Same rationale.
-- `gcc/4.6.cxx.nix`: `--disable-libsanitizer` (the other GCCs already had it).
-- `gcc/{4.6.cxx,10,latest}.nix`: add `--disable-shared`. The bootstrap chain consumes only static archives from these compilers.
-- `binutils/{default,static}.nix`: `--disable-{gold,plugins}`. We use the BFD linker and don't load binutils plugins anywhere downstream.
-
-Considered and dropped:
-
-- `--disable-default-pie` on `gcc-latest`: breaks the host `c++tools/g++-mapper-server` link (libiberty.a built non-PIC).
-- `--disable-cet`, `--disable-libcc1` on `gcc-latest`: within rep-to-rep noise (+/- 10s).
-- `--enable-languages=c,c++` and `--disable-multilib` audits: every C++-capable GCC and every multilib-relevant GCC already has the intended values. Sanity confirmed; no changes.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test].
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517368
-base-commit: 802ed6976929f4748c1ba56027c24f658122d681
+ pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix        | 5 ++++-
+ pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.cxx.nix   | 5 ++++-
+ pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.nix       | 1 +
+ pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix     | 4 ++++
+ pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix    | 5 ++++-
+ pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix | 1 +
+ 6 files changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix
+index 090b939acd7f..3146c350dddb 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix
+@@ -127,7 +127,10 @@ bash.runCommand "${pname}-${version}"
+     # Configure
+     export CC="gcc -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
+     export CXX="g++ -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
+-    export CFLAGS_FOR_TARGET="-Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
++    export CFLAGS="-O1"
++    export CXXFLAGS="-O1"
++    export CFLAGS_FOR_TARGET="-O0 -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
++    export CXXFLAGS_FOR_TARGET="$CFLAGS_FOR_TARGET"
+     export C_INCLUDE_PATH="${musl}/include"
+     export CPLUS_INCLUDE_PATH="$C_INCLUDE_PATH"
+     export LIBRARY_PATH="${musl}/lib"
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.cxx.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.cxx.nix
+index 0f442367f72f..9eb873ea0da5 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.cxx.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.cxx.nix
+@@ -130,7 +130,10 @@ bash.runCommand "${pname}-${version}"
+ 
+     # Configure
+     export CC="gcc -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
+-    export CFLAGS_FOR_TARGET="-Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
++    export CFLAGS="-O1"
++    export CXXFLAGS="-O1"
++    export CFLAGS_FOR_TARGET="-O0 -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
++    export CXXFLAGS_FOR_TARGET="$CFLAGS_FOR_TARGET"
+     export C_INCLUDE_PATH="${musl}/include"
+     export CPLUS_INCLUDE_PATH="$C_INCLUDE_PATH"
+     export LIBRARY_PATH="${musl}/lib"
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.nix
+index d9c37f5a0562..7c533e2d0d5b 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/4.6.nix
+@@ -110,6 +110,7 @@ bash.runCommand "${pname}-${version}"
+ 
+     # Configure
+     export CC="tcc -B ${tinycc.libs}/lib"
++    export CFLAGS="-O2"
+     export C_INCLUDE_PATH="${tinycc.libs}/include:$(pwd)/mpfr/src"
+     export CPLUS_INCLUDE_PATH="$C_INCLUDE_PATH"
+ 
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
+index 890098aa66b9..eb8da7723f98 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
+@@ -126,6 +126,10 @@ bash.runCommand "${pname}-${version}"
+     # Configure
+     export CC="gcc -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
+     export CXX="g++ -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
++    export CFLAGS="-O1 -pipe"
++    export CXXFLAGS="-O1 -pipe"
++    export CFLAGS_FOR_TARGET="-O0"
++    export CXXFLAGS_FOR_TARGET="-O0"
+ 
+     bash ./configure \
+       --prefix=$out \
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
+index e55acf5caecd..287f894626e0 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
+@@ -124,7 +124,10 @@ bash.runCommand "${pname}-${version}"
+     # Configure
+     export CC="gcc -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
+     export CXX="g++ -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
+-    export CFLAGS_FOR_TARGET="-Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
++    export CFLAGS="-O1"
++    export CXXFLAGS="-O1"
++    export CFLAGS_FOR_TARGET="-O0 -Wl,-dynamic-linker -Wl,${musl}/lib/libc.so"
++    export CXXFLAGS_FOR_TARGET="$CFLAGS_FOR_TARGET"
+     export LIBRARY_PATH="${musl}/lib"
+ 
+     bash ./configure \
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
+index a9694d349f5e..b1df854db276 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/glibc/default.nix
+@@ -98,6 +98,7 @@ bash.runCommand "${pname}-${version}"
+     cd build
+     # libstdc++.so is built against musl and fails to link
+     export CXX=false
++    export CFLAGS="-O1"
+     bash ../configure \
+       --prefix=$out \
+       --build=${buildPlatform.config} \
