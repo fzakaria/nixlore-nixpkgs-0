@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: 0.4.9.6 -> 0.4.9.7
-Date: Thu, 07 May 2026 15:31:42 +0000
-Message-ID: <517411.c4398520225@nixpkgs.nixlore.dev>
-In-Reply-To: <517411@nixpkgs.nixlore.dev>
-References: <517411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbedtls: enable __structuredAttrs
+Date: Thu, 07 May 2026 15:34:05 +0000
+Message-ID: <517450.c4398539861@nixpkgs.nixlore.dev>
+In-Reply-To: <517450@nixpkgs.nixlore.dev>
+References: <517450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517411#issuecomment-4398520225
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517450#issuecomment-4398539861
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently this release had a minor bug in CI where the fallback directories list would not be populated, so all clients would directly bootstrap against the directory authorities. By my understanding, this should not affect visible client behavior but *would* place undue load on the network. Fix is up at #517728.
+I merged #509801, so the first commit (except for setting `__structuredAttrs`) is merged. I'll leave this open because that change and the second commit would still be new.
