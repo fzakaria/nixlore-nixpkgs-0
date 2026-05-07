@@ -2,35 +2,26 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sjmcl: init at 1.0.0
 Date: Thu, 07 May 2026 06:53:32 +0000
-Message-ID: <517564.r4241740289@nixpkgs.nixlore.dev>
-In-Reply-To: <517564@nixpkgs.nixlore.dev>
-References: <517564@nixpkgs.nixlore.dev>
+Message-ID: <517564.rc3199449332@nixpkgs.nixlore.dev>
+In-Reply-To: <517564.patch.07f2e7cc4afc@nixpkgs.nixlore.dev>
+References: <517564@nixpkgs.nixlore.dev> <517564.patch.07f2e7cc4afc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517564#pullrequestreview-4241740289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517564#discussion_r3199449332
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/pkgs/by-name/sj/sjmcl-unwrapped/package.nix b/pkgs/by-name/sj/sjmcl-unwrapped/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  meta = {
+> +    description = "A Minecraft launcher from SJTU Minecraft Club";
+> +    homepage = "https://mc.sjtu.cn/sjmcl";
+> +    changelog = "https://github.com/UNIkeEN/SJMCL/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ mx6436 ];
+> +    mainProgram = "SJMCL";
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 
-This PR introduces SJMCL, a Tauri-based Minecraft launcher, to nixpkgs via the `pkgs/by-name/` structure, including a wrapped package intended to provide runtime dependencies (JDKs, libraries, and helper programs).
-
-**Changes:**
-- Added `sjmcl-unwrapped` built from the upstream GitHub release using `rustPlatform.buildRustPackage` + `cargo-tauri.hook` and vendored npm deps.
-- Added `sjmcl` wrapper using `symlinkJoin` + `wrapGAppsHook3` to set up PATH and Linux runtime library/program environment for launching Minecraft.
-- Added a new maintainer entry (`mx6436`) to the maintainer list.
-
-### Reviewed changes
-
-Copilot reviewed 3 out of 3 changed files in this pull request and generated 7 comments.
-
-| File | Description |
-| ---- | ----------- |
-| pkgs/by-name/sj/sjmcl/package.nix | Adds the wrapped SJMCL derivation that sets up JDK discovery and Linux runtime env via GApps wrapping. |
-| pkgs/by-name/sj/sjmcl-unwrapped/package.nix | Adds the unwrapped Tauri/Rust build from source, including Cargo + npm dependency pinning. |
-| maintainers/maintainer-list.nix | Registers `mx6436` as a nixpkgs maintainer for package ownership. |
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+For Tauri apps, nixpkgs commonly sets `meta.platforms` by inheriting from `cargo-tauri.hook.meta` (keeps platforms in sync with what the hook supports). Using a hardcoded `linux ++ darwin` here can become stale; consider switching to `inherit (cargo-tauri.hook.meta) platforms` (and/or limiting to the platforms you actually support/test).
