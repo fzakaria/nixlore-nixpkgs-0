@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gittype: init at 0.10.0
-Date: Mon, 04 May 2026 21:07:08 +0000
-Message-ID: <468893.merged.1777928828@nixpkgs.nixlore.dev>
-In-Reply-To: <468893@nixpkgs.nixlore.dev>
-References: <468893@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.config option having unintuitive merging semantic
+Date: Thu, 07 May 2026 10:39:22 +0000
+Message-ID: <468647.closed.1778150362@nixpkgs.nixlore.dev>
+In-Reply-To: <468647@nixpkgs.nixlore.dev>
+References: <468647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468893
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468647
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ec787b3ec90f4374c651499d672148cc6feff97.
+Closed.
