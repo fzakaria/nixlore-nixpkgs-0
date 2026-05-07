@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jakumule" <jakumule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] switchfin: 0.8.3 -> 0.9.0
-Date: Thu, 07 May 2026 09:10:50 +0000
-Message-ID: <517607.patch.a67c9e182a6a@nixpkgs.nixlore.dev>
-In-Reply-To: <517607@nixpkgs.nixlore.dev>
-References: <517607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio6: 6.0 -> 6.0.6
+Date: Thu, 07 May 2026 09:12:24 +0000
+Message-ID: <517605.c4395765414@nixpkgs.nixlore.dev>
+In-Reply-To: <517605@nixpkgs.nixlore.dev>
+References: <517605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517607/commits/a67c9e182a6a7d6c6c4f1ebc61efc88256fbd64f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517605#issuecomment-4395765414
+X-GitHub-Login: jakumule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/switchfin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sw/switchfin/package.nix b/pkgs/by-name/sw/switchfin/package.nix
-index 764a0770224b..36bd4b2afe70 100644
---- a/pkgs/by-name/sw/switchfin/package.nix
-+++ b/pkgs/by-name/sw/switchfin/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "switchfin";
--  version = "0.8.3";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "dragonflylee";
-     repo = "switchfin";
-     rev = finalAttrs.version;
--    hash = "sha256-EXYsx8y9tMOkuARe/ffon1IXicmwvZxByuze0wKeMh0=";
-+    hash = "sha256-W1qdU9x9GTdLkGNaGE9BopQAO6QIanzPbOvD2wEhfUw=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517605`
+Commit: `877ddad0aea471a921196445b8d02c19b004e29b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitwig-studio (bitwig-studio6)
