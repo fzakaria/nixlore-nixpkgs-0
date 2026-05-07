@@ -1,12 +1,12 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-rich: init at 2.2.0
-Date: Thu, 07 May 2026 03:11:11 +0000
-Message-ID: <517459.c4393901680@nixpkgs.nixlore.dev>
-In-Reply-To: <517459@nixpkgs.nixlore.dev>
-References: <517459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.faiss-cpu: init 1.14.1
+Date: Thu, 07 May 2026 03:11:16 +0000
+Message-ID: <517463.c4393901991@nixpkgs.nixlore.dev>
+In-Reply-To: <517463@nixpkgs.nixlore.dev>
+References: <517463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517459#issuecomment-4393901680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517463#issuecomment-4393901991
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
