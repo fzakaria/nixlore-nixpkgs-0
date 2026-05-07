@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/virtualisation: remove hard-coded virtio-gpu-pci device from aarch machines
-Date: Thu, 07 May 2026 09:30:29 +0000
-Message-ID: <517012.reopened.1778146229@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 09:31:17 +0000
+Message-ID: <517012.closed.1778146277@nixpkgs.nixlore.dev>
 In-Reply-To: <517012@nixpkgs.nixlore.dev>
 References: <517012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
