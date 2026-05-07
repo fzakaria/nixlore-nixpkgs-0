@@ -1,46 +1,37 @@
-From: "Ahmed Khanzada" <me@enzu.ru>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gdm: fix greeter permissions
-Date: Thu, 07 May 2026 18:12:00 +0000
-Message-ID: <517777.patch.13759bea6c03@nixpkgs.nixlore.dev>
-In-Reply-To: <517777@nixpkgs.nixlore.dev>
-References: <517777@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_100/100]_gnome-backgrounds:_49.0_=E2=86=92_50.0?=
+Date: Thu, 07 May 2026 18:12:01 +0000
+Message-ID: <517776.patch.42b9b6b36922@nixpkgs.nixlore.dev>
+In-Reply-To: <517776@nixpkgs.nixlore.dev>
+References: <517776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517777/commits/13759bea6c03703470e59213004e06c22819e7fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517776/commits/42b9b6b3692256380fb374669133786743bee922
 X-GitHub-Login: enzuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/gnome-backgrounds/-/compare/49.0...50.0
 ---
- nixos/modules/services/display-managers/gdm.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/gn/gnome-backgrounds/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/display-managers/gdm.nix b/nixos/modules/services/display-managers/gdm.nix
-index 38b9f919bab2..79eb5b4537cc 100644
---- a/nixos/modules/services/display-managers/gdm.nix
-+++ b/nixos/modules/services/display-managers/gdm.nix
-@@ -44,6 +44,10 @@ let
-   defaultSessionName = config.services.displayManager.defaultSession;
+diff --git a/pkgs/by-name/gn/gnome-backgrounds/package.nix b/pkgs/by-name/gn/gnome-backgrounds/package.nix
+index da9072f1b8b7..d8154407e6d9 100644
+--- a/pkgs/by-name/gn/gnome-backgrounds/package.nix
++++ b/pkgs/by-name/gn/gnome-backgrounds/package.nix
+@@ -9,11 +9,11 @@
  
-   setSessionScript = pkgs.callPackage ../x11/display-managers/account-service-util.nix { };
-+
-+  greeterEnvFile = pkgs.writeText "gdm-greeter-env" ''
-+    DCONF_PROFILE=gdm
-+  '';
- in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-backgrounds";
+-  version = "49.0";
++  version = "50.0";
  
- {
-@@ -452,6 +456,12 @@ in
-               settings.conffile = "/etc/pam/environment";
-               settings.readenv = 0;
-             }
-+            {
-+              name = "env-greeter";
-+              control = "required";
-+              modulePath = "${config.security.pam.package}/lib/security/pam_env.so";
-+              settings.envfile = greeterEnvFile;
-+            }
-             {
-               name = "systemd";
-               control = "optional";
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-backgrounds/${lib.versions.major finalAttrs.version}/gnome-backgrounds-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Af4mDeWLoA5Eq6WJqZjjPovHrsxwHfC+5kz0z7pE9LU=";
++    hash = "sha256-Gs26estPNMcyH+vGJzRENE/VX9WTYR1EbecIYBg7Urg=";
+   };
+ 
+   patches = [
