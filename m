@@ -1,43 +1,27 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "MarkusZoppelt" <MarkusZoppelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mullvad-browser: 15.0.11 -> 15.0.12
-Date: Thu, 07 May 2026 14:58:14 +0000
-Message-ID: <517715.patch.34aceb41c78e@nixpkgs.nixlore.dev>
-In-Reply-To: <517715@nixpkgs.nixlore.dev>
-References: <517715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunk: init at 0.16.0
+Date: Thu, 07 May 2026 15:01:16 +0000
+Message-ID: <517626.rc3202429380@nixpkgs.nixlore.dev>
+In-Reply-To: <517626.rc3200770458@nixpkgs.nixlore.dev>
+References: <517626@nixpkgs.nixlore.dev> <517626.rc3200770458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517715/commits/34aceb41c78ed542370f158516cdb0fc4eba9cba
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517626#discussion_r3202429380
+X-GitHub-Login: MarkusZoppelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/mb-15.0.12-build1/projects/browser/Bundle-Data/Docs-MB/ChangeLog.txt
-Firefox ESR: https://www.firefox.com/en-US/firefox/140.10.2/releasenotes/
-Firefox diff: https://gitlab.torproject.org/tpo/applications/tor-browser/-/compare/FIREFOX_140_10_1esr_BUILD1...FIREFOX_140_10_2esr_BUILD1
----
- pkgs/by-name/mu/mullvad-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/hu/hunk/package.nix b/pkgs/by-name/hu/hunk/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    "aarch64-darwin" = {
+> +      url = "https://registry.npmjs.org/hunkdiff-darwin-arm64/-/hunkdiff-darwin-arm64-${version}.tgz";
+> +      hash = "sha256-LW+wOmh32a86zulfoTAe2BZgE5MnOC2F6SRrLn/rKLw=";
+> +    };
+> +  };
+> +
+> +  src = fetchzip {
+> +    inherit (sources.${stdenv.hostPlatform.system}) url hash;
 
-diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-index 612db76033b0..b0aa9c66895b 100644
---- a/pkgs/by-name/mu/mullvad-browser/package.nix
-+++ b/pkgs/by-name/mu/mullvad-browser/package.nix
-@@ -97,7 +97,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg_7 ]
-   );
- 
--  version = "15.0.11";
-+  version = "15.0.12";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -109,7 +109,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-+skGid5BYrptv3aHLPogxew28DNFArV6kEDhCTxD2Ic=";
-+      hash = "sha256-Tqfa9f2q4bv2KpotoDKvklEmHa5AF4ARp/qKxlVBomE=";
-     };
-   };
- 
+@m4r1vs Thanks for the hint, but I couldn't figure out how to use it for packaging for nixpkgs. As I see it, bun2nix is only usable as a flake input. Can you point me to another package that uses it in nixpkgs?
