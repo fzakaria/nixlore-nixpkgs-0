@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chromadb: 1.5.8 -> 1.5.9
-Date: Thu, 07 May 2026 18:36:35 +0000
-Message-ID: <517384.r4246774630@nixpkgs.nixlore.dev>
-In-Reply-To: <517384@nixpkgs.nixlore.dev>
-References: <517384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crd2pulumi: 1.6.1 -> 1.6.2
+Date: Thu, 07 May 2026 18:37:29 +0000
+Message-ID: <517489.r4246780062@nixpkgs.nixlore.dev>
+In-Reply-To: <517489@nixpkgs.nixlore.dev>
+References: <517489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517384#pullrequestreview-4246774630
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517489#pullrequestreview-4246780062
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
