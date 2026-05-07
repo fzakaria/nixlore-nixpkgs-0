@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_mozillavpn:_2.35.0_?= =?utf-8?q?=E2=86=92_2.36.0?=
-Date: Thu, 07 May 2026 23:29:25 +0000
-Message-ID: <517849@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mozillavpn:_2.35.0_=E2=86=92_2.36.0?=
+Date: Thu, 07 May 2026 23:29:26 +0000
+Message-ID: <517849.patch.07997021eceb@nixpkgs.nixlore.dev>
+In-Reply-To: <517849@nixpkgs.nixlore.dev>
+References: <517849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517849/commits/07997021eceb3f6b077bda89a73a2c71ed82d0bb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #513478.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
+(cherry picked from commit 248d497547398dd866c2e9a748095974f23cfe59)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517849
-base-commit: f3533bff66e5c8b9a51f1b7f795c95ccd37196ff
+ pkgs/by-name/mo/mozillavpn/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/mo/mozillavpn/package.nix b/pkgs/by-name/mo/mozillavpn/package.nix
+index 87fc743b4513..ac2869c075dc 100644
+--- a/pkgs/by-name/mo/mozillavpn/package.nix
++++ b/pkgs/by-name/mo/mozillavpn/package.nix
+@@ -24,13 +24,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mozillavpn";
+-  version = "2.35.0";
++  version = "2.36.0";
+   src = fetchFromGitHub {
+     owner = "mozilla-mobile";
+     repo = "mozilla-vpn-client";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-H3Oa0SJR74dzZvg9u2drLmH/FNsc1hVUz2MEz/TV1rg=";
++    hash = "sha256-Mig/GJCFodOoTGk5iCO5WoFGYv3CdD7de65xgLf4xgk=";
+   };
+   patches = [
+   ];
+@@ -43,12 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
+       patches
+       ;
+     modRoot = "linux/netfilter";
+-    vendorHash = "sha256-Cmo0wnl0z5r1paaEf1MhCPbInWeoMhGjnxCxGh0cyO8=";
++    vendorHash = "sha256-RDSZdmQ31RW4PjZsula9V/asT36GJRdxlAHV/wX2DS8=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src patches;
+-    hash = "sha256-ZcLbrLtaGOPSi9AUtiaFYefdlGMq5ygZF6KOgSQehAE=";
++    hash = "sha256-5147SMY/lowPr4LYhaCBMRxDG53bxc67tsl8WaRuaQc=";
+   };
+ 
+   buildInputs = [
