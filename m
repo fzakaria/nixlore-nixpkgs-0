@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/home-assistant: add themes support
-Date: Thu, 07 May 2026 06:44:53 +0000
-Message-ID: <441878.c4394737164@nixpkgs.nixlore.dev>
-In-Reply-To: <441878@nixpkgs.nixlore.dev>
-References: <441878@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 09:04:20 +0000
+Message-ID: <441878.rc3200200738@nixpkgs.nixlore.dev>
+In-Reply-To: <441878.patch.63b4d66ff5d3@nixpkgs.nixlore.dev>
+References: <441878@nixpkgs.nixlore.dev> <441878.patch.63b4d66ff5d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441878#issuecomment-4394737164
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441878#discussion_r3200200738
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+> @@ -142,13 +142,28 @@ let
+> [...]
+> +  # Create a directory that holds all lovelace themes
+> +  customThemesDir = pkgs.buildEnv {
+> +    name = "home-assistant-custom-themes";
+> +    paths = cfg.customThemes;
+> +  };
+> +
+> +  # Auto-inject frontend.themes include directive when customThemes are used.
+> +  customThemesFrontend =
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3003
+```suggestion
+  customThemesConfig =
+```
+
+I think that makes the purpose clearer. Frontend is probably implicit for theming.
