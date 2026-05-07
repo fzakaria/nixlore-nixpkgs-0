@@ -1,27 +1,27 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
-Date: Thu, 07 May 2026 18:14:44 +0000
-Message-ID: <514826.rc3203748626@nixpkgs.nixlore.dev>
-In-Reply-To: <514826.rc3167953702@nixpkgs.nixlore.dev>
-References: <514826@nixpkgs.nixlore.dev> <514826.rc3167953702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
+Date: Thu, 07 May 2026 18:21:54 +0000
+Message-ID: <514876.rc3203791829@nixpkgs.nixlore.dev>
+In-Reply-To: <514876.rc3202881770@nixpkgs.nixlore.dev>
+References: <514876@nixpkgs.nixlore.dev> <514876.rc3202881770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#discussion_r3203748626
-X-GitHub-Login: douzebis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3203791829
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yb/yb/package.nix b/pkgs/by-name/yb/yb/package.nix
-> @@ -1,97 +1,218 @@
+> diff --git a/pkgs/by-name/fr/frobby/package.nix b/pkgs/by-name/fr/frobby/package.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +        cp ${finalAttrs.src}/rust/yb-core/tests/fixtures/default.yaml  $out/default.yaml
-> +      '';
-> +    in
-> +    {
-> +      # Tier-2 NixOS VM integration test: runs yb-piv-harness against a virtual
-> +      # smart card (vsmartcard-vpcd + piv-authenticator) inside a NixOS VM,
-> +      # exercising the full PIV stack without physical hardware.
-> +      tests.integration = testers.nixosTest {
+> +  version = "0.9.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Macaulay2";
+> +    repo = "frobby";
+> +    # dev branch with some nix fixes
+> +    rev = "08ee1fda0974a30be116a4b9b3ef75f5c422e913";
+> +    hash = "sha256-wFsD03+j530PYueVN2sxBs8AyMZU47vLs6ytN6HyO2I";
 
-Now moved under nixos/tests
+As of this morning, true!
