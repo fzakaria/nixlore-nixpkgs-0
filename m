@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking issue] Removing python2 leftovers
-Date: Sun, 03 May 2026 22:37:25 +0000
-Message-ID: <479927.c4367346929@nixpkgs.nixlore.dev>
-In-Reply-To: <479927@nixpkgs.nixlore.dev>
-References: <479927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.energyzero: 5.0.0 -> 5.0.1
+Date: Thu, 07 May 2026 16:11:42 +0000
+Message-ID: <480021.closed.1778170302@nixpkgs.nixlore.dev>
+In-Reply-To: <480021@nixpkgs.nixlore.dev>
+References: <480021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479927#issuecomment-4367346929
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480021
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened #516241
+Closed without merging.
