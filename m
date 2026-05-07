@@ -1,15 +1,37 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eukleides: fix build with gcc 15
+Subject: =?utf-8?q?[PATCH_084/100]_adwaita-icon-theme:_49.0_=E2=86=92_50.0?=
 Date: Thu, 07 May 2026 18:11:45 +0000
-Message-ID: <517606.merged.1778177505@nixpkgs.nixlore.dev>
-In-Reply-To: <517606@nixpkgs.nixlore.dev>
-References: <517606@nixpkgs.nixlore.dev>
+Message-ID: <517776.patch.43ae345ba7d6@nixpkgs.nixlore.dev>
+In-Reply-To: <517776@nixpkgs.nixlore.dev>
+References: <517776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517606
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517776/commits/43ae345ba7d6e5c36f1486b40865fb306d0e653d
+X-GitHub-Login: enzuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21adb0f7715defcb226c72ba16172b10ed60b130.
+https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/compare/49.0...50.0
+---
+ pkgs/by-name/ad/adwaita-icon-theme/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ad/adwaita-icon-theme/package.nix b/pkgs/by-name/ad/adwaita-icon-theme/package.nix
+index 3d9035b013bd..40d65bc2599b 100644
+--- a/pkgs/by-name/ad/adwaita-icon-theme/package.nix
++++ b/pkgs/by-name/ad/adwaita-icon-theme/package.nix
+@@ -14,11 +14,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "adwaita-icon-theme";
+-  version = "49.0";
++  version = "50.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/adwaita-icon-theme/${lib.versions.major finalAttrs.version}/adwaita-icon-theme-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-ZRZkYdGyeKqUL1mqjQ/M8RCNccZfNyxiZuFyRJeRdVw=";
++    hash = "sha256-+sbgQB/KcUeAVhoIG49+J8O8HbNOvaTaF1CB8msk1GA=";
+   };
+ 
+   nativeBuildInputs = [
