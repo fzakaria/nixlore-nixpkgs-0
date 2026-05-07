@@ -1,19 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] valkey: 8.1.6 -> 8.1.7
-Date: Thu, 07 May 2026 03:24:59 +0000
-Message-ID: <517516.r4241028309@nixpkgs.nixlore.dev>
-In-Reply-To: <517516@nixpkgs.nixlore.dev>
-References: <517516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beekeeper-studio: 5.6.5 -> 5.7.2
+Date: Thu, 07 May 2026 03:28:48 +0000
+Message-ID: <517437.merged.1778124528@nixpkgs.nixlore.dev>
+In-Reply-To: <517437@nixpkgs.nixlore.dev>
+References: <517437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517516#pullrequestreview-4241028309
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517437
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Also nit: git commit trailer lines should not break. Maybe just let it overflow the line limit, or `Not-cherry-picked-because: Unstable has 9.0.x`
-
-(well theoretically you can prefix line continuations with a space email-style, but the CI script doesn't handle that...)
+Merged into master as 68a8af93ff4297686cb68880845e61e5e2e41d92.
