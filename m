@@ -1,15 +1,17 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] odoo: fix websocket support for real-time connections
-Date: Thu, 07 May 2026 07:27:11 +0000
-Message-ID: <513980.merged.1778138831@nixpkgs.nixlore.dev>
-In-Reply-To: <513980@nixpkgs.nixlore.dev>
-References: <513980@nixpkgs.nixlore.dev>
+Subject: Re: krita: font selection menu in krita text tool menu not working
+Date: Thu, 07 May 2026 09:13:49 +0000
+Message-ID: <513984.c4395776567@nixpkgs.nixlore.dev>
+In-Reply-To: <513984@nixpkgs.nixlore.dev>
+References: <513984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513980
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513984#issuecomment-4395776567
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 623d10aa7a4499d63dbf5728c80da82b783c651d.
+If Krita 6 isn't meant for general use yet, the update should be reverted before NixOS 26.05 branch-off (and possibly moved to a separate `krita_6` package)
+
+Edit: I missed the issue being the drop of KDE framework 5. That is... unfortunate
