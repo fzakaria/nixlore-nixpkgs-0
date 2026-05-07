@@ -1,71 +1,48 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opendkim: fix CVEs
-Date: Thu, 07 May 2026 11:22:20 +0000
-Message-ID: <517633.patch.7c3b0c71f635@nixpkgs.nixlore.dev>
-In-Reply-To: <517633@nixpkgs.nixlore.dev>
-References: <517633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mcporter: 0.8.1 -> 0.10.1
+Date: Thu, 07 May 2026 11:24:55 +0000
+Message-ID: <517634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517633/commits/7c3b0c71f635c6389cf2206b7c19cd5fbea02e2d
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517634
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opendkim/package.nix | 28 +++++++++++++++++++++++-----
- 1 file changed, 23 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/op/opendkim/package.nix b/pkgs/by-name/op/opendkim/package.nix
-index c80d68b098af..d33ebb0afe04 100644
---- a/pkgs/by-name/op/opendkim/package.nix
-+++ b/pkgs/by-name/op/opendkim/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   nix-update-script,
-   autoreconfHook,
-   pkg-config,
-@@ -24,6 +25,28 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-/IqWB0s39t8BeqpRIa8MZn4HgXlIMuU2UbYbpZGNo1s=";
-   };
- 
-+  # TODO: remove when is merge
-+  patches = [
-+    (fetchpatch {
-+      # https://github.com/trusteddomainproject/OpenDKIM/pull/288
-+      name = "CVE-2020-35766.patch";
-+      url = "https://github.com/trusteddomainproject/OpenDKIM/commit/520338d25af68cf263b97ba63037e3f5856a10da.patch";
-+      hash = "sha256-O4a4boa67tj0nqxee6V+u7rd3l3RGaiWE+Mu0ib4DWE=";
-+    })
-+    (fetchpatch {
-+      # https://github.com/trusteddomainproject/OpenDKIM/pull/287
-+      name = "CVE-2022-48521.patch";
-+      url = "https://github.com/trusteddomainproject/OpenDKIM/commit/e67c33e1a08cca793470e6a6ff44082f73f6d222.patch";
-+      hash = "sha256-QtxiRM+/NDlQhfGB8XNX1M1PtQyXXarawoF+8pTTMVo=";
-+    })
-+    (fetchpatch {
-+      # https://github.com/trusteddomainproject/OpenDKIM/pull/261
-+      name = "fix-old-style-dkimf_base64_encode_file.patch";
-+      url = "https://github.com/trusteddomainproject/OpenDKIM/commit/3f0aa0a31c11b9924f826708535071b68c22b731.patch";
-+      hash = "sha256-nQCBGef2kjs9ZyHwPreNPQYW6jBOBTDhVq9RyeGSN/Y=";
-+    })
-+  ];
-+
-   configureFlags = [
-     "--with-milter=${libmilter}"
-     "ac_cv_func_malloc_0_nonnull=yes"
-@@ -63,11 +86,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.unix;
-     mainProgram = "opendkim";
--    knownVulnerabilities = [
--      "CVE-2020-35766: Privilege escalation in test suite"
--      "CVE-2022-48521: Specially crafted e-mails can bypass DKIM signature validation"
--      "Upstream OpenDKIM hasn't been updated in years, and is assumed to be unmaintained. Consider using an alternative such as rspamd."
--    ];
-     maintainers = with lib.maintainers; [ maevii ];
-   };
- })
+updated package
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517634
+base-commit: 8554fb1b7455107dda8184fff913e601254ab527
