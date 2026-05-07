@@ -1,46 +1,48 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liborbispkg-pkgtool: 0.3-unstable-2024-10-12 -> 0.3-unstable-2025-11-13
-Date: Thu, 07 May 2026 07:34:23 +0000
-Message-ID: <517576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liborbispkg-pkgtool: 0.3-unstable-2024-10-12 -> 0.3-unstable-2025-11-13
+Date: Thu, 07 May 2026 07:34:24 +0000
+Message-ID: <517576.patch.f573ed51544d@nixpkgs.nixlore.dev>
+In-Reply-To: <517576@nixpkgs.nixlore.dev>
+References: <517576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517576/commits/f573ed51544d44788338b02b033881cf03204381
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517576
-base-commit: 623d10aa7a4499d63dbf5728c80da82b783c651d
+ pkgs/by-name/li/liborbispkg-pkgtool/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/li/liborbispkg-pkgtool/package.nix b/pkgs/by-name/li/liborbispkg-pkgtool/package.nix
+index c901746957bc..daf7db94e7d4 100644
+--- a/pkgs/by-name/li/liborbispkg-pkgtool/package.nix
++++ b/pkgs/by-name/li/liborbispkg-pkgtool/package.nix
+@@ -5,13 +5,13 @@
+ }:
+ buildDotnetModule {
+   pname = "liborbispkg-pkgtool";
+-  version = "0.3-unstable-2024-10-12";
++  version = "0.3-unstable-2025-11-13";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenOrbis";
+     repo = "LibOrbisPkg";
+-    rev = "75616a28de0f49f05eeff872211e806fb6de3818";
+-    hash = "sha256-ySlMzUfJ0IXi/NWbj53jqCRDNm9Xh4TuffyKhNh4wuM=";
++    rev = "c1caa3ba25097fe602c0d842a0357bf7037b0838";
++    hash = "sha256-bCnaWooLHmUK5Say4fQINUuzTAmXr8qULmkD8bVVUjU=";
+   };
+ 
+   projectFile = "PkgTool.Core/PkgTool.Core.csproj";
+@@ -21,7 +21,7 @@ buildDotnetModule {
+   '';
+ 
+   meta = {
+-    description = "Library, GUI, CLI for creating, inspecting, and modifying PS4 PKG, SFO, PFS, and related filetypes";
++    description = "CLI for creating, inspecting, and modifying PS4 PKG, SFO, PFS, and related filetypes";
+     homepage = "https://github.com/OpenOrbis/LibOrbisPkg";
+     license = lib.licenses.lgpl3Plus;
+     maintainers = [ lib.maintainers.ryand56 ];
