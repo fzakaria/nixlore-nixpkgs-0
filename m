@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rebmit" <rebmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_testing: 7.0-rc7 -> 7.1-rc1
-Date: Thu, 07 May 2026 07:52:21 +0000
-Message-ID: <514062.c4395211310@nixpkgs.nixlore.dev>
-In-Reply-To: <514062@nixpkgs.nixlore.dev>
-References: <514062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/sources: remove absolute path literals
+Date: Thu, 07 May 2026 10:19:08 +0000
+Message-ID: <514226.c4396246941@nixpkgs.nixlore.dev>
+In-Reply-To: <514226@nixpkgs.nixlore.dev>
+References: <514226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514062#issuecomment-4395211310
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514226#issuecomment-4396246941
+X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> I'm not sure I understand the issue. Can you provide a minimal example where the old `absolutePath` and new `absolutePath` produce different results?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-514062-to-release-25.11 origin/release-25.11
-cd .worktree/backport-514062-to-release-25.11
-git switch --create backport-514062-to-release-25.11
-git cherry-pick -x be994ce8a873ccf624a26cc3377a51189ce9fc34 103e650eac4600aec7d98728741f85c79a33e461
+For the inputs `base = "/Users/rebmit/Projects/nixpkgs/.git/worktrees/master", path = "../.."`, the old implementation returns `"/Users/rebmit/Projects/nixpkgs/.git"` while the new implementation returns `"/Users/rebmit/Projects/nixpkgs/.git/worktrees/master/../.."`.
+
+```
+nix-repl> lib.commitIdFromGitRepo ./.git
+error:
+       … while calling the 'throw' builtin
+         at /Users/rebmit/Projects/nixpkgs/master/lib/sources.nix:298:31:
+          297|     in
+          298|     commitIdOrError.value or (throw commitIdOrError.error);
+             |                               ^
+          299|
+
+       error: Could not find /Users/rebmit/Projects/nixpkgs/.git/worktrees/master/HEAD in /Users/rebmit/Projects/nixpkgs/.git/worktrees/master/../../packed-refs
 ```
