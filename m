@@ -1,33 +1,78 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.tomlua: init at 1.1.5
-Date: Thu, 07 May 2026 07:50:44 +0000
-Message-ID: <516854.rc3199773418@nixpkgs.nixlore.dev>
-In-Reply-To: <516854.rc3198152436@nixpkgs.nixlore.dev>
-References: <516854@nixpkgs.nixlore.dev> <516854.rc3198152436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] COSMIC stable 1.0.12
+Date: Thu, 07 May 2026 07:52:17 +0000
+Message-ID: <517052.c4395210901@nixpkgs.nixlore.dev>
+In-Reply-To: <517052@nixpkgs.nixlore.dev>
+References: <517052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516854#discussion_r3199773418
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517052#issuecomment-4395210901
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -1240,6 +1240,42 @@ in
-> [...]
-> +      __structuredAttrs = true;
-> +      strictDeps = true;
-> +      src = fetchFromGitHub {
-> +        owner = "BirdeeHub";
-> +        repo = "tomlua";
-> +        tag = "v${finalAttrs.version}";
-> +        hash = "sha256-kdvMDU6pkB/AEmUKlcKyNLMgWbLC6A4454UnA+WlDkM=";
-> +      };
+## `nixpkgs-review` result
 
-Well, I have at least 4 fields I have to override, and then those depend on the broken implementation of buildLuarocksPackage and become an impediment to improving it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I would argue that would increase maintainer burden too? It would be at least the same amount of code as I have here. But likely more, because it depends on more.
+Command: `nixpkgs-review pr 517052 --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-noxwayland`
+Commit: `3dc7be1fe354f2890b70d0bb3ca592c0e7ba936c`
 
-With it the way it is, as long as toLuaModule and stdenv.mkDerivation doesn't do a major breaking change, it will continue to work. And toLuaModule is VERY unlikely to change as far as I know, but buildLuarocksPackage has several bugs, and fixing it has proven to be very difficult to get a change accepted for. I don't really want to use it.
+---
+### `x86_64-linux`
 
-My submission has an auto update script where it is currently which should run as part of the main nixpkgs update. So, auto updates are not a worry.
+  :white_check_mark: 4 tests built:
+
+- nixosTests.cosmic
+- nixosTests.cosmic-autologin
+- nixosTests.cosmic-autologin-noxwayland
+- nixosTests.cosmic-noxwayland
+
+  :white_check_mark: 45 packages built:
+
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-applet-caffeine
+- cosmic-ext-applet-external-monitor-brightness
+- cosmic-ext-applet-minimon
+- cosmic-ext-applet-privacy-indicator
+- cosmic-ext-applet-sysinfo
+- cosmic-ext-applet-weather
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-icons
+- cosmic-idle
+- cosmic-initial-setup
+- cosmic-launcher
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-randr
+- cosmic-reader
+- cosmic-screenshot
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-store
+- cosmic-term
+- cosmic-wallpapers
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- examine
+- forecast
+- libcosmicAppHook
+- miro
+- oboete
+- quick-webapps
+- tasks
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug
