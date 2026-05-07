@@ -1,73 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] media-downloader: add more extraPackages
-Date: Thu, 07 May 2026 16:39:37 +0000
-Message-ID: <517753.patch.41231cc92041@nixpkgs.nixlore.dev>
-In-Reply-To: <517753@nixpkgs.nixlore.dev>
-References: <517753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: fix build with libinput 1.31
+Date: Thu, 07 May 2026 16:40:47 +0000
+Message-ID: <517752.rc3203128928@nixpkgs.nixlore.dev>
+In-Reply-To: <517752.patch.cc771b738b3b@nixpkgs.nixlore.dev>
+References: <517752@nixpkgs.nixlore.dev> <517752.patch.cc771b738b3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517753/commits/41231cc9204152f057ad3c6e728d35cd280c2799
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517752#discussion_r3203128928
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/media-downloader/package.nix | 34 +++++++++++++++-----
- 1 file changed, 26 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/by-name/ga/gamescope/package.nix b/pkgs/by-name/ga/gamescope/package.nix
+> @@ -84,6 +84,14 @@ stdenv.mkDerivation (finalAttrs: {
+>        url = "https://github.com/ValveSoftware/gamescope/commit/4ce1a91fb219f570b0871071a2ec8ac97d90c0bc.diff";
+>        hash = "sha256-O358ScIIndfkc1S0A8g2jKvFWoCzcXB/g6lRJamqOI4=";
+>      })
+> +
+> +    # Backport upstream patch for wlroots fixing build with libinput 1.31
+> +    (fetchpatch {
+> +      url = "https://github.com/misyltoad/wlroots/compare/54e844748029d4874e14d0c086d50092c04c8899...c08d99437ec8bb56a703f04ad1ef199502c62d10.diff";
 
-diff --git a/pkgs/by-name/me/media-downloader/package.nix b/pkgs/by-name/me/media-downloader/package.nix
-index a387ec79420e..4fc4e5b362a7 100644
---- a/pkgs/by-name/me/media-downloader/package.nix
-+++ b/pkgs/by-name/me/media-downloader/package.nix
-@@ -1,17 +1,29 @@
- {
--  aria2,
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  qt6,
-   cmake,
-   extraPackages ? [
--    aria2
--    ffmpeg
-     python3
-+    deno
-+    ffmpeg
-+    yt-dlp
-+    gallery-dl
-+    you-get
-+    svtplay-dl
-+    aria2
-+    wget2
-   ],
--  fetchFromGitHub,
--  ffmpeg,
--  lib,
-   python3,
--  qt6,
--  stdenv,
-+  deno,
-+  ffmpeg,
-+  yt-dlp,
-+  gallery-dl,
-+  you-get,
-+  svtplay-dl,
-+  aria2,
-+  wget2,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -25,6 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-2Nn/XBU5mnrbITtwygAD1saZXRm1/2Y1mOL0SZkV6bA=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace src/settings.cpp \
-+      --replace-fail 'return this->getOption( "UseSystemEngine",false ) ;' \
-+                     'return this->getOption( "UseSystemEngine",true ) ;'
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     qt6.wrapQtAppsHook
+For more context:
+
+ - https://github.com/misyltoad/wlroots/compare/54e844748029d4874e14d0c086d50092c04c8899...c08d99437ec8bb56a703f04ad1ef199502c62d10
+ - https://github.com/misyltoad/wlroots/compare/c1d38536c926134698ff2615843e0d4103e84ac4...misyltoad:wlroots:gamescope
+
+Where:
+
+ - `c1d38536c926134698ff2615843e0d4103e84ac4` is [tag `0.20.0`](https://gitlab.freedesktop.org/wlroots/wlroots/-/tags/0.20.0)
+ - the `gamescope` branch tip is `c08d99437ec8bb56a703f04ad1ef199502c62d10`
