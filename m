@@ -1,67 +1,59 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "bstanderline" <bstanderline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rucio: 39.3.1 -> 39.4.2
-Date: Thu, 07 May 2026 12:54:49 +0000
-Message-ID: <517676.patch.067da7f1bf56@nixpkgs.nixlore.dev>
-In-Reply-To: <517676@nixpkgs.nixlore.dev>
-References: <517676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-25.11] Zabbix: Multiple versions
+Date: Thu, 07 May 2026 13:00:23 +0000
+Message-ID: <517677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517676/commits/067da7f1bf566eeb20ea4c7eb40ebe4189bf010f
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517677
+X-GitHub-Login: bstanderline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/rucio/default.nix          | 26 +++----------------
- 1 file changed, 3 insertions(+), 23 deletions(-)
+https://github.com/NixOS/nixpkgs/pull/489460
+zabbix: 6.0.43 -> 6.0.44
+zabbix70: 7.0.22 -> 7.0.23
+zabbix74: 7.4.6 -> 7.4.7
+https://github.com/NixOS/nixpkgs/pull/500344
+zabbix: 6.0.44 -> 6.0.45
+zabbix70: 7.0.23 -> 7.0.24
+zabbix74: 7.4.7 -> 7.4.8
 
-diff --git a/pkgs/development/python-modules/rucio/default.nix b/pkgs/development/python-modules/rucio/default.nix
-index 576bbb9cac06..8385c8a03ce8 100644
---- a/pkgs/development/python-modules/rucio/default.nix
-+++ b/pkgs/development/python-modules/rucio/default.nix
-@@ -40,13 +40,13 @@
- }:
- 
- let
--  version = "39.3.1";
-+  version = "39.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "rucio";
-     repo = "rucio";
-     tag = version;
--    hash = "sha256-MRMMPITyjpEvWuzbeM1wTsmuHIbDDbczbFulKmOeNcU=";
-+    hash = "sha256-xLOSdpkBjku3AehH6n9+hT1HM5QCwr1Sh7KEQRHr7jg=";
-   };
- in
- buildPythonPackage {
-@@ -57,27 +57,7 @@ buildPythonPackage {
-   # future-1.0.0 not supported for interpreter python3.13
-   disabled = pythonAtLeast "3.13";
- 
--  pythonRelaxDeps = [
--    "alembic"
--    "argcomplete"
--    "dogpile.cache"
--    "flask"
--    "geoip2"
--    "google-auth"
--    "jsonschema"
--    "oic"
--    "packaging"
--    "paramiko"
--    "prometheus_client"
--    "python-dateutil"
--    "redis"
--    "requests"
--    "rich"
--    "sqlalchemy"
--    "stomp.py"
--    "typing_extensions"
--    "urllib3"
--  ];
-+  pythonRelaxDeps = true;
- 
-   pythonRemoveDeps = [ "boto" ];
- 
+Fixes #517662 ([CVE-2026-23926](https://nvd.nist.gov/vuln/detail/CVE-2026-23926))
+Fixes #517656 ([CVE-2026-23927](https://nvd.nist.gov/vuln/detail/CVE-2026-23927))
+Fixes #517658 ([CVE-2026-23928](https://nvd.nist.gov/vuln/detail/CVE-2026-23928))
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517677
+base-commit: cc481126098ddcd54f11f639618b293e0b4cd485
