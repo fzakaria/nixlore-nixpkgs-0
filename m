@@ -1,61 +1,51 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.plover-dict-commands: init at 0.2.5
-Date: Thu, 07 May 2026 08:29:42 +0000
-Message-ID: <517588.patch.43e6dae8a036@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.plover-last-translation: init at 00.2
+Date: Thu, 07 May 2026 08:29:43 +0000
+Message-ID: <517588.patch.e6eb178c41e1@nixpkgs.nixlore.dev>
 In-Reply-To: <517588@nixpkgs.nixlore.dev>
 References: <517588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517588/commits/43e6dae8a0366f15bb9e0e925ece16941139120b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517588/commits/e6eb178c41e1a278cc25d679fc670ab83b51133f
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plover-dict-commands/default.nix          | 52 +++++++++++++++++++
+ .../plover-last-translation/default.nix       | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/plover-dict-commands/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/plover-last-translation/default.nix
 
-diff --git a/pkgs/development/python-modules/plover-dict-commands/default.nix b/pkgs/development/python-modules/plover-dict-commands/default.nix
+diff --git a/pkgs/development/python-modules/plover-last-translation/default.nix b/pkgs/development/python-modules/plover-last-translation/default.nix
 new file mode 100644
-index 000000000000..68e7f0492937
+index 000000000000..7f7260565aac
 --- /dev/null
-+++ b/pkgs/development/python-modules/plover-dict-commands/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/plover-last-translation/default.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  setuptools-scm,
 +  plover,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "plover-dict-commands";
-+  # See https://pypi.org/project/plover-dict-commands/
-+  # and https://github.com/KoiOates/plover_dict_commands/issues/4
-+  version = "0.2.5";
++  pname = "plover-last-translation";
++  version = "0.0.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "KoiOates";
-+    repo = "plover_dict_commands";
-+    rev = "5dceddc0830fb5a72679d62995f27b2e49850998";
-+    hash = "sha256-PXsYMqJz8sxgloEtiwxxt6Eo0hyFp5oW0homIAYPz6A=";
++    owner = "nsmarkop";
++    repo = "plover_last_translation";
++    tag = finalAttrs.version;
++    hash = "sha256-G6IvJ/xkayqFR4D3LTPJae2qxRnDpUI0yKTEbtRUxUg=";
 +  };
-+
-+  postPatch = ''
-+    # See https://github.com/KoiOates/plover_dict_commands/issues/4
-+    substituteInPlace setup.cfg \
-+      --replace-fail "version = 0.2.4" "version = 0.2.5"
-+  '';
 +
 +  build-system = [
 +    setuptools
-+    setuptools-scm
 +  ];
 +
 +  dependencies = [
@@ -63,13 +53,13 @@ index 000000000000..68e7f0492937
 +  ];
 +
 +  pythonImportsCheck = [
-+    "plover_dict_commands"
++    "plover_last_translation"
 +  ];
 +
 +  meta = {
-+    description = "Plover plugin for enabling, disabling, and changing the priority of dictionaries";
-+    homepage = "https://github.com/KoiOates/plover_dict_commands";
-+    license = lib.licenses.gpl2Plus;
++    description = "Plugins for Plover to repeat output";
++    homepage = "https://github.com/nsmarkop/plover_last_translation";
++    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [
 +      pandapip1
 +      ShamrockLee
@@ -77,14 +67,14 @@ index 000000000000..68e7f0492937
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 770ef1bcca24..6903928a725c 100644
+index 6903928a725c..880f045b9101 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12668,6 +12668,8 @@ self: super: with self; {
-   # https://github.com/opensteno/plover_plugins_registry/blob/master/unsupported.json
-   plover = plover_4;
+@@ -12670,6 +12670,8 @@ self: super: with self; {
  
-+  plover-dict-commands = callPackage ../development/python-modules/plover-dict-commands { };
+   plover-dict-commands = callPackage ../development/python-modules/plover-dict-commands { };
+ 
++  plover-last-translation = callPackage ../development/python-modules/plover-last-translation { };
 +
    plover-stroke = callPackage ../development/python-modules/plover-stroke { };
  
