@@ -1,15 +1,15 @@
-From: "notohh" <notohh@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gale: 1.13.0 -> 1.13.2
-Date: Thu, 07 May 2026 06:15:38 +0000
-Message-ID: <513707.closed.1778134538@nixpkgs.nixlore.dev>
-In-Reply-To: <513707@nixpkgs.nixlore.dev>
-References: <513707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] odoo: fix websocket support for real-time connections
+Date: Thu, 07 May 2026 07:27:11 +0000
+Message-ID: <513980.merged.1778138831@nixpkgs.nixlore.dev>
+In-Reply-To: <513980@nixpkgs.nixlore.dev>
+References: <513980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513707
-X-GitHub-Login: notohh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513980
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 623d10aa7a4499d63dbf5728c80da82b783c651d.
