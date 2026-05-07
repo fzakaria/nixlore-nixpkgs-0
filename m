@@ -1,15 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant.python.pkgs.hass-web-proxy-lib: 0.0.7 -> 0.0.8
-Date: Thu, 07 May 2026 11:23:12 +0000
-Message-ID: <517493.c4396662656@nixpkgs.nixlore.dev>
-In-Reply-To: <517493@nixpkgs.nixlore.dev>
-References: <517493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akkoma-fe: 3.18.0 -> 3.19.0
+Date: Thu, 07 May 2026 11:24:34 +0000
+Message-ID: <517410.c4396671410@nixpkgs.nixlore.dev>
+In-Reply-To: <517410@nixpkgs.nixlore.dev>
+References: <517410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517493#issuecomment-4396662656
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517410#issuecomment-4396671410
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't this break  the has_web_proxy custom component?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517410`
+Commit: `0ce1a3dd16c3a5eeeed432099065bceb44804719`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- akkoma-fe
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- akkoma-fe
