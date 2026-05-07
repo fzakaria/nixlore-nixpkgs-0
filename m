@@ -1,19 +1,27 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_25: 1.25.9 -> 1.25.10
-Date: Thu, 07 May 2026 17:24:53 +0000
-Message-ID: <517760.c4399452627@nixpkgs.nixlore.dev>
-In-Reply-To: <517760@nixpkgs.nixlore.dev>
-References: <517760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asciinema: 2.4.0 -> 3.2.0; asciinema_3 -> asciinema
+Date: Thu, 07 May 2026 17:26:06 +0000
+Message-ID: <517748.c4399466053@nixpkgs.nixlore.dev>
+In-Reply-To: <517748@nixpkgs.nixlore.dev>
+References: <517748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517760#issuecomment-4399452627
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517748#issuecomment-4399466053
+X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix-build -A go_1_25
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
-/nix/store/4j6pqijsgv59w0w5a5wrrscpwrqz6r7d-go-1.25.10
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517748`
+Commit: `dcf034901a062eb7ed44e02da50f08592c1cd631`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- svg-term
