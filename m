@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ku1ik" <ku1ik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsshub: 0-unstable-2026-04-27 -> 0-unstable-2026-05-05
-Date: Thu, 07 May 2026 13:46:10 +0000
-Message-ID: <517162.c4397666459@nixpkgs.nixlore.dev>
-In-Reply-To: <517162@nixpkgs.nixlore.dev>
-References: <517162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciinema-agg: 1.7.0 -> 1.8.1
+Date: Thu, 07 May 2026 13:47:52 +0000
+Message-ID: <517398.c4397679888@nixpkgs.nixlore.dev>
+In-Reply-To: <517398@nixpkgs.nixlore.dev>
+References: <517398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517162#issuecomment-4397666459
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517398#issuecomment-4397679888
+X-GitHub-Login: ku1ik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xinyangli wants to merge this PR.
+Re `meta.description` -  it also supports asciicast v1 and v3 now, so an updated description could be sth like this:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: xinyangli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: xinyangli is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+"Command-line tool for generating animated GIF files from asciicast files produced by asciinema terminal recorder"
