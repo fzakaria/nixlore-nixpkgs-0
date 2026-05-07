@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] kernel updates for 2026-05-07 (#517540)
-Date: Thu, 07 May 2026 06:20:54 +0000
-Message-ID: <517555.patch.ec2ff542cea1@nixpkgs.nixlore.dev>
-In-Reply-To: <517555@nixpkgs.nixlore.dev>
-References: <517555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fltrdr: enable darwin support
+Date: Thu, 07 May 2026 06:21:42 +0000
+Message-ID: <517258.c4394594737@nixpkgs.nixlore.dev>
+In-Reply-To: <517258@nixpkgs.nixlore.dev>
+References: <517258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517555/commits/ec2ff542cea163f891e6216458384ea63326cd8a
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517258#issuecomment-4394594737
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ec2ff542cea163f891e6216458384ea63326cd8a is a merge and has no patch of its own.]
+@NixOS/nixpkgs-merge-bot merge
