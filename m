@@ -1,40 +1,28 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hepmc3,pythia: migrate to by-name, modernize derivation
-Date: Thu, 07 May 2026 22:42:33 +0000
-Message-ID: <517825.c4401693547@nixpkgs.nixlore.dev>
-In-Reply-To: <517825@nixpkgs.nixlore.dev>
-References: <517825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mrustc.bootstrap: fix build
+Date: Thu, 07 May 2026 22:43:46 +0000
+Message-ID: <517833.rc3205106025@nixpkgs.nixlore.dev>
+In-Reply-To: <517833.patch.bc672dd0eb66@nixpkgs.nixlore.dev>
+References: <517833@nixpkgs.nixlore.dev> <517833.patch.bc672dd0eb66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517825#issuecomment-4401693547
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517833#discussion_r3205106025
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/mrustc/bootstrap.nix b/pkgs/development/compilers/mrustc/bootstrap.nix
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+We should be able to substitute in our own `llvm_20` from Nixpkgs, to avoid building that here (I am assuming it is built since there's no other way to get an LLVM that I can see, but I haven't tried a build yet). Also see the commented lines 67 and 79. This is the same major version as upstream rustc 1.90.0.
 
-Command: `nixpkgs-review pr 517825`
-Commit: [`40bd7e817bd6c66020964e7ed0a4e3ff84cae7f4`](https://github.com/NixOS/nixpkgs/commit/40bd7e817bd6c66020964e7ed0a4e3ff84cae7f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40bd7e817bd6c66020964e7ed0a4e3ff84cae7f4..pull/517825/head))
-Merge: [`35434a0b4a5b9b3a7dbc4a2102f20a440195d56f`](https://github.com/NixOS/nixpkgs/commit/35434a0b4a5b9b3a7dbc4a2102f20a440195d56f)
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/25525913606
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+```
+~> rustc +1.90.0 --version --verbose
+rustc 1.90.0 (1159e78c4 2025-09-14)
+binary: rustc
+commit-hash: 1159e78c4747b02ef996e55082b704c09b970588
+commit-date: 2025-09-14
+host: x86_64-unknown-linux-gnu
+release: 1.90.0
+LLVM version: 20.1.8
+```
