@@ -1,12 +1,12 @@
 From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Thu, 07 May 2026 16:40:59 +0000
-Message-ID: <514876.rc3203130033@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 16:41:11 +0000
+Message-ID: <514876.rc3203131381@nixpkgs.nixlore.dev>
 In-Reply-To: <514876.patch.e3cdda3f3fdd@nixpkgs.nixlore.dev>
 References: <514876@nixpkgs.nixlore.dev> <514876.patch.e3cdda3f3fdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3203130033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3203131381
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,18 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ma/mathicgb/package.nix b/pkgs/by-name/ma/mathicgb/package.nix
 > @@ -0,0 +1,59 @@
 > [...]
-> +    hash = "sha256-Q5eic2O9V+Nc6KlpjAoQU2uUcKA3C4yh0y5SFCn3pxU=";
-> +  };
 > +
-> +  buildInputs = [
-> +    mathic
-> +    memtailor
-> +  ];
-> +
+> +  autoconf,
+> +  automake,
+> +  libtool,
+> +  mathic,
+> +  memtailor,
+> +  pkg-config,
+> +}:
 
 ```suggestion
-
-  checkInputs = [
-    gtest
-  ];
+  gtest,
+}:
 ```
