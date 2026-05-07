@@ -1,17 +1,15 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "craigjperry2" <craigjperry2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdarr-node: 2.66.01 -> 2.74.01
-Date: Thu, 07 May 2026 06:04:43 +0000
-Message-ID: <507242.c4394489390@nixpkgs.nixlore.dev>
-In-Reply-To: <507242@nixpkgs.nixlore.dev>
-References: <507242@nixpkgs.nixlore.dev>
+Subject: Re: [25.11] direnv: build failure on darwin due to test-fish failure
+Date: Thu, 07 May 2026 08:21:08 +0000
+Message-ID: <507531.c4395407121@nixpkgs.nixlore.dev>
+In-Reply-To: <507531@nixpkgs.nixlore.dev>
+References: <507531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507242#issuecomment-4394489390
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507531#issuecomment-4395407121
+X-GitHub-Login: craigjperry2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The linked PR was merged, not sure what is still wrong here. Maybe it is easiest to debug this locally and open a separate PR.
-
-There is a new version upstream, so I might wait until that happens, see if the bot rebases the changes in on this branch. Cause the files don't have the fixes here.
+Thank you @ak2k for all the information you've shared in this thread, i've personally learned a lot
