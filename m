@@ -1,48 +1,58 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alegreya: use installFonts
-Date: Thu, 07 May 2026 00:00:50 +0000
-Message-ID: <517477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alegreya: use installFonts
+Date: Thu, 07 May 2026 00:00:51 +0000
+Message-ID: <517477.patch.29bd3f85ec0b@nixpkgs.nixlore.dev>
+In-Reply-To: <517477@nixpkgs.nixlore.dev>
+References: <517477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517477/commits/29bd3f85ec0b98d0dbdec05969cda3a03a7478b2
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #495640
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517477
-base-commit: ca65e8c7deae5d00714bb8e4d49610650ff186bb
+ pkgs/by-name/al/alegreya/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/al/alegreya/package.nix b/pkgs/by-name/al/alegreya/package.nix
+index a231abd11977..4c8160968c4e 100644
+--- a/pkgs/by-name/al/alegreya/package.nix
++++ b/pkgs/by-name/al/alegreya/package.nix
+@@ -1,13 +1,19 @@
+ {
+   lib,
+-  stdenv,
++  stdenvNoCC,
+   fetchFromGitHub,
++  installFonts,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "alegreya";
+   version = "2.008";
+ 
++  outputs = [
++    "out"
++    "webfont"
++  ];
++
+   src = fetchFromGitHub {
+     owner = "huertatipografica";
+     repo = "Alegreya";
+@@ -15,12 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "1m5xr95y6qxxv2ryvhfck39d6q5hxsr51f530fshg53x48l2mpwr";
+   };
+ 
+-  installPhase = ''
+-    install -D -m 444 fonts/otf/* -t $out/share/fonts/otf
+-    install -D -m 444 fonts/ttf/* -t $out/share/fonts/ttf
+-    install -D -m 444 fonts/webfonts/*.woff -t $out/share/fonts/woff
+-    install -D -m 444 fonts/webfonts/*.woff2 -t $out/share/fonts/woff2
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = {
+     description = "Elegant and versatile font family for comfortable reading";
