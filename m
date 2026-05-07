@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "badheuristic" <badheuristic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wpgtk: 6.7.0 -> 6.7.1
-Date: Thu, 07 May 2026 04:16:10 +0000
-Message-ID: <517530.patch.e836fcfe6b4d@nixpkgs.nixlore.dev>
-In-Reply-To: <517530@nixpkgs.nixlore.dev>
-References: <517530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] z13ctl: init at 1.1.6
+Date: Thu, 07 May 2026 04:22:01 +0000
+Message-ID: <517531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517530/commits/e836fcfe6b4da729bc0644249fc67affbdef6f8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517531
+X-GitHub-Login: badheuristic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wp/wpgtk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Summary
+This PR adds `z13ctl`, a specialized utility for the 2025 ASUS ROG Flow Z13 (GZ302). It provides high-level control over hardware features that are otherwise difficult to manage on Linux for this specific model.
 
-diff --git a/pkgs/by-name/wp/wpgtk/package.nix b/pkgs/by-name/wp/wpgtk/package.nix
-index de4b878d5fb9..c222439ab46d 100644
---- a/pkgs/by-name/wp/wpgtk/package.nix
-+++ b/pkgs/by-name/wp/wpgtk/package.nix
-@@ -12,14 +12,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "wpgtk";
--  version = "6.7.0";
-+  version = "6.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "deviantfero";
-     repo = "wpgtk";
-     tag = finalAttrs.version;
--    hash = "sha256-X7KKXPNKqs0pVRrR04ZrJgCTDZUj3lcFKnwSaX4/RAM=";
-+    hash = "sha256-TbykgmS/F/6N7ZmcKlX79RhMvOMBsfFNl8TZKLji80w=";
-   };
- 
-   build-system = with python3Packages; [ setuptools ];
+Features included:
+- TDP power limits and custom Fan curves via `asus-wmi`.
+- Keyboard and Lightbar RGB control via hidraw.
+- Battery charge limits and BIOS attributes (boot sound, panel overdrive).
+- CPU Curve Optimizer (undervolting) support via `ryzen_smu`.
+
+Homepage: https://github.com/dahui/z13ctl
+
+### Things done
+- [x] Built on platform: x86_64-linux
+- [x] Tested basic functionality of all binary files in `./result/bin/`
+- [x] Verified hardware communication (fans/TDP/RGB) on a 2025 GZ302 device.
+- [x] Follows `pkgs/by-name` structure.
+- [x] Added myself (`badheuristic`) to `maintainers/maintainer-list.nix`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517531
+base-commit: 0110fe7e6f93062244c5d2f3a6414d3e7b3b3912
