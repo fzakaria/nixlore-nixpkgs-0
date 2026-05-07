@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zabbix: 7.0.24 -> 7.0.25 + 7.4.8 -> 7.4.9
-Date: Thu, 07 May 2026 12:29:17 +0000
-Message-ID: <510827.c4397098424@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 12:29:24 +0000
+Message-ID: <510827.c4397099191@nixpkgs.nixlore.dev>
 In-Reply-To: <510827@nixpkgs.nixlore.dev>
 References: <510827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510827#issuecomment-4397098424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510827#issuecomment-4397099191
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
