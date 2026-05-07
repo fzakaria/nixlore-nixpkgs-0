@@ -1,60 +1,663 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "kilyanni" <github@nkilian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] paperless-ngx-beta: init at 3.0.0-beta.rc1
-Date: Thu, 07 May 2026 00:03:42 +0000
-Message-ID: <517478@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/8]_paperless-ngx:_rec_=E2=86=92_finalAttrs?=
+Date: Thu, 07 May 2026 00:03:43 +0000
+Message-ID: <517478.patch.f7deaae4e49d@nixpkgs.nixlore.dev>
+In-Reply-To: <517478@nixpkgs.nixlore.dev>
+References: <517478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517478/commits/f7deaae4e49de4bab07794094cdd802dcda17c5c
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the Paperless NGX 3.0.0 beta release as a new top-level derivation, alongside the existing 2.20 one
-
-https://github.com/paperless-ngx/paperless-ngx/tree/v3.0.0-beta.rc1
-
-Blocked on:
-~~https://github.com/NixOS/nixpkgs/pull/517459~~ ~~https://github.com/NixOS/nixpkgs/pull/517460~~ ~~https://github.com/NixOS/nixpkgs/pull/517463~~ ~~https://github.com/NixOS/nixpkgs/pull/517461~~
-https://github.com/NixOS/nixpkgs/pull/517473
-
-Due to the lack of stacked diffs on github, I rebased this PR on top of all the dependencies.
-The only files from the diff that this PR touches are `paperless-ngx/beta.nix` and `all-packages.nix`. See the very last two commits (all others are the PRs above)
-(and paperless/package.nix to add `__structuredAttrs`)
-
-Using it with the nixos module works as expected on my machine
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517478
-base-commit: 0a94140b818fb7ad285830d9eab177514c1d24dc
+ pkgs/by-name/pa/paperless-ngx/package.nix | 612 +++++++++++-----------
+ 1 file changed, 307 insertions(+), 305 deletions(-)
+
+diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+index 084331ade53a..b1b1a83269a5 100644
+--- a/pkgs/by-name/pa/paperless-ngx/package.nix
++++ b/pkgs/by-name/pa/paperless-ngx/package.nix
+@@ -31,15 +31,6 @@
+ let
+   pnpm = pnpm_10;
+ 
+-  version = "2.20.15";
+-
+-  src = fetchFromGitHub {
+-    owner = "paperless-ngx";
+-    repo = "paperless-ngx";
+-    tag = "v${version}";
+-    hash = "sha256-Czh4Knel0IIHsTc3kEnp1153Kv+3721GRCbTYTkeCDg=";
+-  };
+-
+   python = python3.override {
+     self = python;
+     packageOverrides = final: prev: {
+@@ -61,317 +52,328 @@ let
+       ocrmypdf = prev.ocrmypdf_16.override { tesseract = tesseract5; };
+     };
+   };
+-
+-  path = lib.makeBinPath [
+-    ghostscript_headless
+-    (imagemagickBig.override { ghostscript = ghostscript_headless; })
+-    jbig2enc
+-    optipng
+-    pngquant
+-    qpdf
+-    tesseract5
+-    poppler-utils
+-  ];
+-
+-  frontend = stdenv.mkDerivation (finalAttrs: {
+-    pname = "paperless-ngx-frontend";
+-    inherit version;
+-
+-    src = src + "/src-ui";
+-
+-    pnpmDeps = fetchPnpmDeps {
+-      inherit pnpm;
+-      inherit (finalAttrs) pname version src;
+-      fetcherVersion = 3;
+-      hash = "sha256-HO+IDNB3NXWgvV0cvZ5zx46JuXv6Tgroz+YfVump5MA=";
+-    };
+-
+-    nativeBuildInputs = [
+-      node-gyp
+-      nodejs
+-      pkg-config
+-      pnpmConfigHook
+-      pnpm
+-      python3
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      xcbuild
+-    ];
+-
+-    buildInputs = [
+-      pango
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      giflib
++in
++python.pkgs.buildPythonApplication (
++  finalAttrs:
++  let
++    path = lib.makeBinPath [
++      ghostscript_headless
++      (imagemagickBig.override { ghostscript = ghostscript_headless; })
++      jbig2enc
++      optipng
++      pngquant
++      qpdf
++      tesseract5
++      poppler-utils
+     ];
+ 
+-    CYPRESS_INSTALL_BINARY = "0";
+-    NG_CLI_ANALYTICS = "false";
++    frontend = stdenv.mkDerivation (feAttrs: {
++      pname = "paperless-ngx-frontend";
++      version = finalAttrs.version;
+ 
+-    buildPhase = ''
+-      runHook preBuild
++      src = finalAttrs.src + "/src-ui";
+ 
+-      pushd node_modules/canvas
+-      node-gyp rebuild
+-      popd
++      pnpmDeps = fetchPnpmDeps {
++        inherit pnpm;
++        inherit (feAttrs) pname version src;
++        fetcherVersion = 3;
++        hash = "sha256-HO+IDNB3NXWgvV0cvZ5zx46JuXv6Tgroz+YfVump5MA=";
++      };
+ 
+-      # cat forcefully disables angular cli's spinner which doesn't work with nix' tty which is 0x0
+-      pnpm run build --configuration production | cat
++      nativeBuildInputs = [
++        node-gyp
++        nodejs
++        pkg-config
++        pnpmConfigHook
++        pnpm
++        python3
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isDarwin [
++        xcbuild
++      ];
++
++      buildInputs = [
++        pango
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isDarwin [
++        giflib
++      ];
++
++      CYPRESS_INSTALL_BINARY = "0";
++      NG_CLI_ANALYTICS = "false";
++
++      buildPhase = ''
++        runHook preBuild
++
++        pushd node_modules/canvas
++        node-gyp rebuild
++        popd
++
++        # cat forcefully disables angular cli's spinner which doesn't work with nix' tty which is 0x0
++        pnpm run build --configuration production | cat
++
++        runHook postBuild
++      '';
++
++      doCheck = true;
++      checkPhase = ''
++        runHook preCheck
++
++        pnpm run test | cat
++
++        runHook postCheck
++      '';
++
++      installPhase = ''
++        runHook preInstall
++
++        mkdir -p $out/lib/paperless-ui
++        mv ../src/documents/static/frontend $out/lib/paperless-ui/
++
++        runHook postInstall
++      '';
++    });
++
++    nltkDataDir = symlinkJoin {
++      name = "paperless_ngx_nltk_data";
++      paths = with nltk-data; [
++        punkt-tab
++        snowball-data
++        stopwords
++      ];
++    };
++  in
++  {
++    pname = "paperless-ngx";
++    pyproject = true;
++
++    version = "2.20.15";
++
++    src = fetchFromGitHub {
++      owner = "paperless-ngx";
++      repo = "paperless-ngx";
++      tag = "v${finalAttrs.version}";
++      hash = "sha256-Czh4Knel0IIHsTc3kEnp1153Kv+3721GRCbTYTkeCDg=";
++    };
+ 
+-      runHook postBuild
++    postPatch = ''
++      # pytest-xdist with to many threads makes the tests flaky
++      if (( $NIX_BUILD_CORES > 3)); then
++        NIX_BUILD_CORES=3
++      fi
++      substituteInPlace pyproject.toml \
++        --replace-fail '"--numprocesses=auto",' "" \
++        --replace-fail '--maxprocesses=16' "--numprocesses=$NIX_BUILD_CORES"
+     '';
+ 
+-    doCheck = true;
+-    checkPhase = ''
+-      runHook preCheck
++    build-system = [ python.pkgs.setuptools ];
+ 
+-      pnpm run test | cat
++    nativeBuildInputs = [
++      gettext
++      lndir
++    ];
+ 
+-      runHook postCheck
++    pythonRelaxDeps = [
++      "celery"
++      "django-allauth"
++      "django-auditlog"
++      "django-cachalot"
++      "drf-spectacular-sidecar"
++      "python-dotenv"
++      "gotenberg-client"
++      "redis"
++      "scikit-learn"
++      "tika-client"
++      # requested by maintainer
++      "imap-tools"
++      "ocrmypdf"
++    ];
++
++    dependencies =
++      with python.pkgs;
++      [
++        babel
++        bleach
++        channels
++        channels-redis
++        concurrent-log-handler
++        dateparser
++        django
++        django-allauth
++        django-auditlog
++        django-cachalot
++        django-celery-results
++        django-compression-middleware
++        django-cors-headers
++        django-extensions
++        django-filter
++        django-guardian
++        django-multiselectfield
++        django-soft-delete
++        django-treenode
++        djangorestframework
++        djangorestframework-guardian
++        drf-spectacular
++        drf-spectacular-sidecar
++        drf-writable-nested
++        filelock
++        flower
++        gotenberg-client
++        granian
++        httpx-oauth
++        imap-tools
++        inotifyrecursive
++        jinja2
++        langdetect
++        mysqlclient
++        nltk
++        ocrmypdf
++        pathvalidate
++        pdf2image
++        psycopg
++        psycopg-pool
++        python-dateutil
++        python-dotenv
++        python-gnupg
++        python-ipware
++        python-magic
++        pyzbar
++        rapidfuzz
++        redis
++        scikit-learn
++        setproctitle
++        tika-client
++        tqdm
++        watchdog
++        whitenoise
++        whoosh-reloaded
++        zxing-cpp
++      ]
++      ++ django-allauth.optional-dependencies.mfa
++      ++ django-allauth.optional-dependencies.socialaccount
++      ++ redis.optional-dependencies.hiredis;
++
++    postBuild = ''
++      # Compile manually because `pythonRecompileBytecodeHook` only works
++      # for files in `python.sitePackages`
++      ${python.pythonOnBuildForHost.interpreter} -OO -m compileall src
++
++      # Collect static files
++      ${python.pythonOnBuildForHost.interpreter} src/manage.py collectstatic --clear --no-input
++
++      # Compile string translations using gettext
++      ${python.pythonOnBuildForHost.interpreter} src/manage.py compilemessages
+     '';
+ 
+-    installPhase = ''
+-      runHook preInstall
++    installPhase =
++      let
++        pythonPath = python.pkgs.makePythonPath finalAttrs.propagatedBuildInputs;
++      in
++      ''
++        runHook preInstall
++
++        mkdir -p $out/lib/paperless-ngx/static/frontend
++        cp -r {src,static,LICENSE} $out/lib/paperless-ngx
++        lndir -silent ${frontend}/lib/paperless-ui/frontend $out/lib/paperless-ngx/static/frontend
++        chmod +x $out/lib/paperless-ngx/src/manage.py
++        makeWrapper $out/lib/paperless-ngx/src/manage.py $out/bin/paperless-ngx \
++          --prefix PYTHONPATH : "${pythonPath}" \
++          --prefix PATH : "${path}"
++        makeWrapper ${lib.getExe python.pkgs.celery} $out/bin/celery \
++          --prefix PYTHONPATH : "${pythonPath}:$out/lib/paperless-ngx/src" \
++          --prefix PATH : "${path}"
++
++        runHook postInstall
++      '';
++
++    postFixup = ''
++      # Remove tests with samples (~14M)
++      find $out/lib/paperless-ngx -type d -name tests -exec rm -rv {} +
++    '';
+ 
+-      mkdir -p $out/lib/paperless-ui
+-      mv ../src/documents/static/frontend $out/lib/paperless-ui/
++    nativeCheckInputs = with python.pkgs; [
++      daphne
++      factory-boy
++      imagehash
++      pytest-cov-stub
++      pytest-django
++      pytest-env
++      pytest-httpx
++      pytest-mock
++      pytest-rerunfailures
++      pytest-xdist
++      pytestCheckHook
++    ];
+ 
+-      runHook postInstall
+-    '';
+-  });
+-
+-  nltkDataDir = symlinkJoin {
+-    name = "paperless_ngx_nltk_data";
+-    paths = with nltk-data; [
+-      punkt-tab
+-      snowball-data
+-      stopwords
++    # manually managed in postPatch
++    dontUsePytestXdist = false;
++
++    enabledTestPaths = [
++      "src"
+     ];
+-  };
+-in
+-python.pkgs.buildPythonApplication rec {
+-  pname = "paperless-ngx";
+-  pyproject = true;
+-
+-  inherit version src;
+-
+-  postPatch = ''
+-    # pytest-xdist with to many threads makes the tests flaky
+-    if (( $NIX_BUILD_CORES > 3)); then
+-      NIX_BUILD_CORES=3
+-    fi
+-    substituteInPlace pyproject.toml \
+-      --replace-fail '"--numprocesses=auto",' "" \
+-      --replace-fail '--maxprocesses=16' "--numprocesses=$NIX_BUILD_CORES"
+-  '';
+-
+-  build-system = [ python.pkgs.setuptools ];
+-
+-  nativeBuildInputs = [
+-    gettext
+-    lndir
+-  ];
+-
+-  pythonRelaxDeps = [
+-    "celery"
+-    "django-allauth"
+-    "django-auditlog"
+-    "django-cachalot"
+-    "drf-spectacular-sidecar"
+-    "python-dotenv"
+-    "gotenberg-client"
+-    "redis"
+-    "scikit-learn"
+-    "tika-client"
+-    # requested by maintainer
+-    "imap-tools"
+-    "ocrmypdf"
+-  ];
+-
+-  dependencies =
+-    with python.pkgs;
+-    [
+-      babel
+-      bleach
+-      channels
+-      channels-redis
+-      concurrent-log-handler
+-      dateparser
+-      django
+-      django-allauth
+-      django-auditlog
+-      django-cachalot
+-      django-celery-results
+-      django-compression-middleware
+-      django-cors-headers
+-      django-extensions
+-      django-filter
+-      django-guardian
+-      django-multiselectfield
+-      django-soft-delete
+-      django-treenode
+-      djangorestframework
+-      djangorestframework-guardian
+-      drf-spectacular
+-      drf-spectacular-sidecar
+-      drf-writable-nested
+-      filelock
+-      flower
+-      gotenberg-client
+-      granian
+-      httpx-oauth
+-      imap-tools
+-      inotifyrecursive
+-      jinja2
+-      langdetect
+-      mysqlclient
+-      nltk
+-      ocrmypdf
+-      pathvalidate
+-      pdf2image
+-      psycopg
+-      psycopg-pool
+-      python-dateutil
+-      python-dotenv
+-      python-gnupg
+-      python-ipware
+-      python-magic
+-      pyzbar
+-      rapidfuzz
+-      redis
+-      scikit-learn
+-      setproctitle
+-      tika-client
+-      tqdm
+-      watchdog
+-      whitenoise
+-      whoosh-reloaded
+-      zxing-cpp
+-    ]
+-    ++ django-allauth.optional-dependencies.mfa
+-    ++ django-allauth.optional-dependencies.socialaccount
+-    ++ redis.optional-dependencies.hiredis;
+-
+-  postBuild = ''
+-    # Compile manually because `pythonRecompileBytecodeHook` only works
+-    # for files in `python.sitePackages`
+-    ${python.pythonOnBuildForHost.interpreter} -OO -m compileall src
+-
+-    # Collect static files
+-    ${python.pythonOnBuildForHost.interpreter} src/manage.py collectstatic --clear --no-input
+-
+-    # Compile string translations using gettext
+-    ${python.pythonOnBuildForHost.interpreter} src/manage.py compilemessages
+-  '';
+-
+-  installPhase =
+-    let
+-      pythonPath = python.pkgs.makePythonPath dependencies;
+-    in
+-    ''
+-      runHook preInstall
+-
+-      mkdir -p $out/lib/paperless-ngx/static/frontend
+-      cp -r {src,static,LICENSE} $out/lib/paperless-ngx
+-      lndir -silent ${frontend}/lib/paperless-ui/frontend $out/lib/paperless-ngx/static/frontend
+-      chmod +x $out/lib/paperless-ngx/src/manage.py
+-      makeWrapper $out/lib/paperless-ngx/src/manage.py $out/bin/paperless-ngx \
+-        --prefix PYTHONPATH : "${pythonPath}" \
+-        --prefix PATH : "${path}"
+-      makeWrapper ${lib.getExe python.pkgs.celery} $out/bin/celery \
+-        --prefix PYTHONPATH : "${pythonPath}:$out/lib/paperless-ngx/src" \
+-        --prefix PATH : "${path}"
+-
+-      runHook postInstall
+-    '';
+ 
+-  postFixup = ''
+-    # Remove tests with samples (~14M)
+-    find $out/lib/paperless-ngx -type d -name tests -exec rm -rv {} +
+-  '';
+-
+-  nativeCheckInputs = with python.pkgs; [
+-    daphne
+-    factory-boy
+-    imagehash
+-    pytest-cov-stub
+-    pytest-django
+-    pytest-env
+-    pytest-httpx
+-    pytest-mock
+-    pytest-rerunfailures
+-    pytest-xdist
+-    pytestCheckHook
+-  ];
+-
+-  # manually managed in postPatch
+-  dontUsePytestXdist = false;
+-
+-  enabledTestPaths = [
+-    "src"
+-  ];
+-
+-  preCheck = ''
+-    # The tests require:
+-    # - PATH with runtime binaries
+-    # - A temporary HOME directory for gnupg
+-    # - XDG_DATA_DIRS with test-specific fonts
+-    export PATH="${path}:$PATH"
+-    export HOME=$(mktemp -d)
+-    export XDG_DATA_DIRS="${liberation_ttf}/share:$XDG_DATA_DIRS"
+-    export PAPERLESS_NLTK_DIR=${passthru.nltkDataDir}
+-    # Limit threads per worker based on NIX_BUILD_CORES, capped at 256
+-    # ocrmypdf has an internal limit of 256 jobs and will fail with more:
+-    # https://github.com/ocrmypdf/OCRmyPDF/blob/66308c281306302fac3470f587814c3b212d0c40/src/ocrmypdf/cli.py#L234
+-    export PAPERLESS_THREADS_PER_WORKER=$(( NIX_BUILD_CORES > 256 ? 256 : NIX_BUILD_CORES ))
+-
+-    # the generated pyc files conflict when running the tests
+-    rm -r build/lib
+-  '';
+-
+-  disabledTests = [
+-    # FileNotFoundError(2, 'No such file or directory'): /build/tmp...
+-    "test_script_with_output"
+-    "test_script_exit_non_zero"
+-    # Something broken with new Tesseract and inline RTL/LTR overrides?
+-    "test_rtl_language_detection"
+-    # Favicon tests fail due to static file handling in the test environment
+-    # https://github.com/NixOS/nixpkgs/issues/421393
+-    "test_favicon_view"
+-    "test_favicon_view_missing_file"
+-    # Requires DNS
+-    "test_send_webhook_data_or_json"
+-    # execnet.gateway_base.DumpError: can't serialize <class 'pathlib._local.PosixPath'>
+-    # https://github.com/pytest-dev/pytest-xdist/issues/384
+-    "test_subdirectory_upload"
+-    # AssertionError: 4 != 3
+-    "testNormalOperation"
+-  ];
+-
+-  doCheck = !stdenv.hostPlatform.isDarwin;
+-
+-  passthru = {
+-    inherit
+-      frontend
+-      nltkDataDir
+-      path
+-      python
+-      tesseract5
+-      ;
+-    tests = { inherit (nixosTests) paperless; };
+-  };
++    preCheck = ''
++      # The tests require:
++      # - PATH with runtime binaries
++      # - A temporary HOME directory for gnupg
++      # - XDG_DATA_DIRS with test-specific fonts
++      export PATH="${path}:$PATH"
++      export HOME=$(mktemp -d)
++      export XDG_DATA_DIRS="${liberation_ttf}/share:$XDG_DATA_DIRS"
++      export PAPERLESS_NLTK_DIR=${finalAttrs.passthru.nltkDataDir}
++      # Limit threads per worker based on NIX_BUILD_CORES, capped at 256
++      # ocrmypdf has an internal limit of 256 jobs and will fail with more:
++      # https://github.com/ocrmypdf/OCRmyPDF/blob/66308c281306302fac3470f587814c3b212d0c40/src/ocrmypdf/cli.py#L234
++      export PAPERLESS_THREADS_PER_WORKER=$(( NIX_BUILD_CORES > 256 ? 256 : NIX_BUILD_CORES ))
++
++      # the generated pyc files conflict when running the tests
++      rm -r build/lib
++    '';
+ 
+-  meta = {
+-    description = "Tool to scan, index, and archive all of your physical documents";
+-    homepage = "https://docs.paperless-ngx.com/";
+-    changelog = "https://github.com/paperless-ngx/paperless-ngx/releases/tag/${src.tag}";
+-    license = lib.licenses.gpl3Only;
+-    platforms = lib.platforms.unix;
+-    mainProgram = "paperless-ngx";
+-    maintainers = with lib.maintainers; [
+-      leona
+-      SuperSandro2000
+-      erikarvstedt
++    disabledTests = [
++      # FileNotFoundError(2, 'No such file or directory'): /build/tmp...
++      "test_script_with_output"
++      "test_script_exit_non_zero"
++      # Something broken with new Tesseract and inline RTL/LTR overrides?
++      "test_rtl_language_detection"
++      # Favicon tests fail due to static file handling in the test environment
++      # https://github.com/NixOS/nixpkgs/issues/421393
++      "test_favicon_view"
++      "test_favicon_view_missing_file"
++      # Requires DNS
++      "test_send_webhook_data_or_json"
++      # execnet.gateway_base.DumpError: can't serialize <class 'pathlib._local.PosixPath'>
++      # https://github.com/pytest-dev/pytest-xdist/issues/384
++      "test_subdirectory_upload"
++      # AssertionError: 4 != 3
++      "testNormalOperation"
+     ];
+-  };
+-}
++
++    doCheck = !stdenv.hostPlatform.isDarwin;
++
++    passthru = {
++      inherit
++        frontend
++        nltkDataDir
++        path
++        python
++        tesseract5
++        ;
++      tests = { inherit (nixosTests) paperless; };
++    };
++
++    meta = {
++      description = "Tool to scan, index, and archive all of your physical documents";
++      homepage = "https://docs.paperless-ngx.com/";
++      changelog = "https://github.com/paperless-ngx/paperless-ngx/releases/tag/${finalAttrs.src.tag}";
++      license = lib.licenses.gpl3Only;
++      platforms = lib.platforms.unix;
++      mainProgram = "paperless-ngx";
++      maintainers = with lib.maintainers; [
++        leona
++        SuperSandro2000
++        erikarvstedt
++      ];
++    };
++  }
++)
