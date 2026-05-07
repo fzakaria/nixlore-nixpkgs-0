@@ -1,15 +1,15 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfenv: 3.2.1 -> 3.2.2
-Date: Thu, 07 May 2026 08:50:57 +0000
-Message-ID: <517534.c4395613054@nixpkgs.nixlore.dev>
-In-Reply-To: <517534@nixpkgs.nixlore.dev>
-References: <517534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-ai: 1.4.451 -> 1.4.452
+Date: Thu, 07 May 2026 08:56:10 +0000
+Message-ID: <517481.merged.1778144170@nixpkgs.nixlore.dev>
+In-Reply-To: <517481@nixpkgs.nixlore.dev>
+References: <517481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517534#issuecomment-4395613054
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517481
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 721cb732f49ebac113db8bfe60aa00a02de63f61.
