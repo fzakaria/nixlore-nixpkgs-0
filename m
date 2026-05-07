@@ -1,15 +1,15 @@
-From: "enzuru" <enzuru@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] Merge staging-next into staging
-Date: Thu, 07 May 2026 18:11:44 +0000
-Message-ID: <517776.patch.122be4c160ae@nixpkgs.nixlore.dev>
-In-Reply-To: <517776@nixpkgs.nixlore.dev>
-References: <517776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eukleides: fix build with gcc 15
+Date: Thu, 07 May 2026 18:11:45 +0000
+Message-ID: <517606.merged.1778177505@nixpkgs.nixlore.dev>
+In-Reply-To: <517606@nixpkgs.nixlore.dev>
+References: <517606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517776/commits/122be4c160ae3d64f5c58b2948ee2dffd84d2a73
-X-GitHub-Login: enzuru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517606
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 122be4c160ae3d64f5c58b2948ee2dffd84d2a73 is a merge and has no patch of its own.]
+Merged into master as 21adb0f7715defcb226c72ba16172b10ed60b130.
