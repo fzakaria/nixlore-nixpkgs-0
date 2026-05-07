@@ -1,20 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeSetupHook: set meta.license
-Date: Thu, 07 May 2026 22:27:23 +0000
-Message-ID: <516133.c4401629842@nixpkgs.nixlore.dev>
-In-Reply-To: <516133@nixpkgs.nixlore.dev>
-References: <516133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bleamd: init at 0.1.0
+Date: Thu, 07 May 2026 22:40:26 +0000
+Message-ID: <516138.rc3205095778@nixpkgs.nixlore.dev>
+In-Reply-To: <516138.patch.c86a8884384b@nixpkgs.nixlore.dev>
+References: <516138@nixpkgs.nixlore.dev> <516138.patch.c86a8884384b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516133#issuecomment-4401629842
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516138#discussion_r3205095778
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jopejoe1 this repo is licensed as mit, so the code of lib and hook are inheritely mit, i believe :sweat_smile: 
+> diff --git a/pkgs/by-name/bl/bleamd/package.nix b/pkgs/by-name/bl/bleamd/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  pname = "bleamd";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "guttermonk";
+> +    repo = "bleamd";
+> +    rev = "v${version}";
 
-README state:
-*MIT license does not apply to the packages built by Nixpkgs, merely to the files in this repository (the Nix expressions, build scripts, NixOS modules, etc.)*
-
-So i believe it applies for hook :)
+```suggestion
+    tag = "v${version}";
+```
