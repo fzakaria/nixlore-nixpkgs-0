@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dr460nf1r3" <dr460nf1r3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ucx: 1.20.0 -> 1.20.1
-Date: Thu, 07 May 2026 09:31:37 +0000
-Message-ID: <517613.patch.2007cb619e9c@nixpkgs.nixlore.dev>
-In-Reply-To: <517613@nixpkgs.nixlore.dev>
-References: <517613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-plugin-blurredwallpaper: 3.5.1 -> 3.5.2
+Date: Thu, 07 May 2026 09:48:22 +0000
+Message-ID: <517602.r4242876902@nixpkgs.nixlore.dev>
+In-Reply-To: <517602@nixpkgs.nixlore.dev>
+References: <517602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517613/commits/2007cb619e9cc960e6a75030ab1201cdc2652a09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517602#pullrequestreview-4242876902
+X-GitHub-Login: dr460nf1r3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uc/ucx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/uc/ucx/package.nix b/pkgs/by-name/uc/ucx/package.nix
-index a85fffb2df78..2ca0ff0ca69f 100644
---- a/pkgs/by-name/uc/ucx/package.nix
-+++ b/pkgs/by-name/uc/ucx/package.nix
-@@ -42,13 +42,13 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   pname = "ucx";
--  version = "1.20.0";
-+  version = "1.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "openucx";
-     repo = "ucx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-G0Qt2FsCETwDPrvDtEwB/hzNDDr2wkD3RzzQylSvgYs=";
-+    hash = "sha256-CD8a7CoKAj5DuRa9C+Eef54qGcH3F0uNBXRlO0hneI4=";
-   };
- 
-   outputs = [
+Reviewed-by: dr460nf1r3 <dr460nf1r3@users.noreply.github.com>
