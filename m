@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.run-nvim: license incorrectly identified as "unfree"
-Date: Thu, 07 May 2026 16:51:02 +0000
-Message-ID: <517627.closed.1778172662@nixpkgs.nixlore.dev>
-In-Reply-To: <517627@nixpkgs.nixlore.dev>
-References: <517627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asciinema: 2.4.0 -> 3.2.0; asciinema_3 -> asciinema
+Date: Thu, 07 May 2026 16:52:29 +0000
+Message-ID: <517748.c4399179158@nixpkgs.nixlore.dev>
+In-Reply-To: <517748@nixpkgs.nixlore.dev>
+References: <517748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517627
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517748#issuecomment-4399179158
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Running https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/25509846480
