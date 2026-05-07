@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akkoma-fe: 3.18.0 -> 3.19.0
-Date: Thu, 07 May 2026 14:14:36 +0000
-Message-ID: <517410.merged.1778163276@nixpkgs.nixlore.dev>
-In-Reply-To: <517410@nixpkgs.nixlore.dev>
-References: <517410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luaossl: mark broken for lua 5.5
+Date: Thu, 07 May 2026 14:35:01 +0000
+Message-ID: <517070.c4398054789@nixpkgs.nixlore.dev>
+In-Reply-To: <517070@nixpkgs.nixlore.dev>
+References: <517070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517410
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517070#issuecomment-4398054789
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99c3a2f91747f4709ec041721f38acfe31f955c5.
+I would rather mark it as broken for 5.5 rather than fixing the package ourselves. You can still submit the patch upstream if you dont want to get it lost
