@@ -1,10 +1,12 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dnscontrol: 4.36.1 -> 4.37.1
-Date: Thu, 07 May 2026 22:44:49 +0000
-Message-ID: <517839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnscontrol: 4.36.1 -> 4.37.1
+Date: Thu, 07 May 2026 22:44:50 +0000
+Message-ID: <517839.patch.fc10578c117b@nixpkgs.nixlore.dev>
+In-Reply-To: <517839@nixpkgs.nixlore.dev>
+References: <517839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517839/commits/fc10578c117bb6edcc6e917945744907db109651
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,38 +17,50 @@ Diff: https://github.com/DNSControl/dnscontrol/compare/v4.36.1...v4.37.1
 Changelog:
 https://github.com/DNSControl/dnscontrol/releases/tag/v4.37.0
 https://github.com/DNSControl/dnscontrol/releases/tag/v4.37.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517839
-base-commit: a88046bb32c8f014db00c4a651d568aa77151880
+ pkgs/by-name/dn/dnscontrol/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/dn/dnscontrol/package.nix b/pkgs/by-name/dn/dnscontrol/package.nix
+index 952fe7182043..215700e21886 100644
+--- a/pkgs/by-name/dn/dnscontrol/package.nix
++++ b/pkgs/by-name/dn/dnscontrol/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "dnscontrol";
+-  version = "4.36.1";
++  version = "4.37.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "StackExchange";
++    owner = "DNSControl";
+     repo = "dnscontrol";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9mOhiQBL3rFXSi5WpCKr3YXMAaK25Hsk1ln475cY1H4=";
++    hash = "sha256-qpvT1jhFNNmHsiJe3RsbxmgXd4OOX7+uqxjCBKERwkw=";
+   };
+ 
+-  vendorHash = "sha256-ao8IVxtCURrbyeC+mLgM1e88KRNwzCY1s6ixF//jHhE=";
++  vendorHash = "sha256-M+Wx3I2KCKI3fHHw6t5WhCcJkHvxswC3G0Zt8SAQ0ZI=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -26,7 +26,7 @@ buildGoModule (finalAttrs: {
+ 
+   ldflags = [
+     "-s"
+-    "-X=github.com/StackExchange/dnscontrol/v${lib.versions.major finalAttrs.version}/pkg/version.version=${finalAttrs.version}"
++    "-X=github.com/DNSControl/dnscontrol/v${lib.versions.major finalAttrs.version}/pkg/version.version=${finalAttrs.version}"
+   ];
+ 
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+@@ -49,7 +49,7 @@ buildGoModule (finalAttrs: {
+   meta = {
+     description = "Synchronize your DNS to multiple providers from a simple DSL";
+     homepage = "https://dnscontrol.org/";
+-    changelog = "https://github.com/StackExchange/dnscontrol/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/DNSControl/dnscontrol/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       SuperSandro2000
