@@ -1,201 +1,126 @@
 From: "GraysonTinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ola: migrate to by-name
-Date: Thu, 07 May 2026 05:40:50 +0000
-Message-ID: <517544.patch.55aab24f6c15@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cambrinary: migrate to by-name
+Date: Thu, 07 May 2026 05:40:51 +0000
+Message-ID: <517544.patch.895ab9310bf5@nixpkgs.nixlore.dev>
 In-Reply-To: <517544@nixpkgs.nixlore.dev>
 References: <517544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517544/commits/55aab24f6c159b61c1cc7a8934ff979303f1265a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517544/commits/895ab9310bf51ed6b37735695870b996464d3c12
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/ola/default.nix | 76 --------------------------
- pkgs/by-name/ol/ola/package.nix        | 76 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  4 --
- 3 files changed, 76 insertions(+), 80 deletions(-)
- delete mode 100644 pkgs/applications/misc/ola/default.nix
- create mode 100644 pkgs/by-name/ol/ola/package.nix
+ pkgs/applications/misc/cambrinary/default.nix | 41 -------------------
+ pkgs/by-name/ca/cambrinary/package.nix        | 38 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 38 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/applications/misc/cambrinary/default.nix
+ create mode 100644 pkgs/by-name/ca/cambrinary/package.nix
 
-diff --git a/pkgs/applications/misc/ola/default.nix b/pkgs/applications/misc/ola/default.nix
+diff --git a/pkgs/applications/misc/cambrinary/default.nix b/pkgs/applications/misc/cambrinary/default.nix
 deleted file mode 100644
-index 7bd852e245fe..000000000000
---- a/pkgs/applications/misc/ola/default.nix
+index d6cc80437598..000000000000
+--- a/pkgs/applications/misc/cambrinary/default.nix
 +++ /dev/null
-@@ -1,76 +0,0 @@
+@@ -1,41 +0,0 @@
 -{
 -  lib,
--  stdenv,
+-  buildPythonApplication,
 -  fetchFromGitHub,
--  autoreconfHook,
--  bison,
--  flex,
--  pkg-config,
--  libftdi1,
--  libuuid,
--  cppunit,
--  protobuf,
--  zlib,
--  avahi,
--  libmicrohttpd,
--  perl,
--  python3,
--  fetchpatch,
+-  flit,
+-  aiohttp,
+-  beautifulsoup4,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "ola";
--  version = "0.10.9";
+-buildPythonApplication {
+-  pname = "cambrinary";
+-  version = "unstable-2023-07-16";
+-  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "OpenLightingProject";
--    repo = "ola";
--    tag = version;
--    hash = "sha256-8w8ZT3D/+8Pxl9z2KTXeydVxE5xiPjxZevgmMFgrblU=";
+-    owner = "xueyuanl";
+-    repo = "cambrinary";
+-    rev = "f0792ef70654a48a7677b6e1a7dee454b2c0971c";
+-    hash = "sha256-wDcvpKAY/6lBjO5h3qKH3+Y2G2gm7spcKCXFMt/bAtE=";
 -  };
--  patches = [
--    # Fix build error with GCC 14 due to stricter C++20 compliance (template-id in constructors)
--    (fetchpatch {
--      url = "https://github.com/OpenLightingProject/ola/commit/d9b9c78645c578adb7c07b692842e841c48310be.patch";
--      hash = "sha256-BplSqQv8ztWMpiX/M3/3wvf6LsPTBglh48gHlUoM6rw=";
--    })
--  ];
+-
 -  nativeBuildInputs = [
--    autoreconfHook
--    bison
--    flex
--    pkg-config
--    perl
+-    flit
 -  ];
--  buildInputs = [
--    # required for ola-ftdidmx plugin (support for 'dumb' FTDI devices)
--    libftdi1
--    libuuid
--    cppunit
--    protobuf
--    zlib
--    avahi
--    libmicrohttpd
--    python3
--  ];
+-
 -  propagatedBuildInputs = [
--    (python3.pkgs.protobuf4.override { protobuf = protobuf; })
--    python3.pkgs.numpy
+-    aiohttp
+-    beautifulsoup4
 -  ];
 -
--  configureFlags = [ "--enable-python-libs" ];
--
--  enableParallelBuilding = true;
+-  pythonImportsCheck = [ "cambrinary" ];
 -
 -  meta = {
--    broken = stdenv.hostPlatform.isDarwin;
--    description = "Framework for controlling entertainment lighting equipment";
--    homepage = "https://www.openlighting.org/ola/";
+-    description = "Cambridge dictionary in a terminal";
+-    mainProgram = "cambrinary";
+-    homepage = "https://github.com/xueyuanl/cambrinary";
+-    license = lib.licenses.gpl3Only;
+-    platforms = lib.platforms.unix;
 -    maintainers = [ ];
--    license = with lib.licenses; [
--      lgpl21
--      gpl2Plus
--    ];
--    platforms = lib.platforms.all;
 -  };
 -}
-diff --git a/pkgs/by-name/ol/ola/package.nix b/pkgs/by-name/ol/ola/package.nix
+diff --git a/pkgs/by-name/ca/cambrinary/package.nix b/pkgs/by-name/ca/cambrinary/package.nix
 new file mode 100644
-index 000000000000..3b82152305b5
+index 000000000000..ffc6ff3bdae4
 --- /dev/null
-+++ b/pkgs/by-name/ol/ola/package.nix
-@@ -0,0 +1,76 @@
++++ b/pkgs/by-name/ca/cambrinary/package.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
-+  stdenv,
++  python3Packages,
 +  fetchFromGitHub,
-+  autoreconfHook,
-+  bison,
-+  flex,
-+  pkg-config,
-+  libftdi1,
-+  libuuid,
-+  cppunit,
-+  protobuf_21,
-+  zlib,
-+  avahi,
-+  libmicrohttpd,
-+  perl,
-+  python3,
-+  fetchpatch,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ola";
-+  version = "0.10.9";
++python3Packages.buildPythonApplication {
++  pname = "cambrinary";
++  version = "unstable-2023-07-16";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "OpenLightingProject";
-+    repo = "ola";
-+    tag = finalAttrs.version;
-+    hash = "sha256-8w8ZT3D/+8Pxl9z2KTXeydVxE5xiPjxZevgmMFgrblU=";
++    owner = "xueyuanl";
++    repo = "cambrinary";
++    rev = "f0792ef70654a48a7677b6e1a7dee454b2c0971c";
++    hash = "sha256-wDcvpKAY/6lBjO5h3qKH3+Y2G2gm7spcKCXFMt/bAtE=";
 +  };
-+  patches = [
-+    # Fix build error with GCC 14 due to stricter C++20 compliance (template-id in constructors)
-+    (fetchpatch {
-+      url = "https://github.com/OpenLightingProject/ola/commit/d9b9c78645c578adb7c07b692842e841c48310be.patch";
-+      hash = "sha256-BplSqQv8ztWMpiX/M3/3wvf6LsPTBglh48gHlUoM6rw=";
-+    })
-+  ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    bison
-+    flex
-+    pkg-config
-+    perl
-+  ];
-+  buildInputs = [
-+    # required for ola-ftdidmx plugin (support for 'dumb' FTDI devices)
-+    libftdi1
-+    libuuid
-+    cppunit
-+    protobuf_21
-+    zlib
-+    avahi
-+    libmicrohttpd
-+    python3
-+  ];
-+  propagatedBuildInputs = [
-+    (python3.pkgs.protobuf4.override { protobuf = protobuf_21; })
-+    python3.pkgs.numpy
++
++  build-system = with python3Packages; [
++    flit
 +  ];
 +
-+  configureFlags = [ "--enable-python-libs" ];
++  dependencies = with python3Packages; [
++    aiohttp
++    beautifulsoup4
++  ];
 +
-+  enableParallelBuilding = true;
++  pythonImportsCheck = [ "cambrinary" ];
 +
 +  meta = {
-+    broken = stdenv.hostPlatform.isDarwin;
-+    description = "Framework for controlling entertainment lighting equipment";
-+    homepage = "https://www.openlighting.org/ola/";
++    description = "Cambridge dictionary in a terminal";
++    mainProgram = "cambrinary";
++    homepage = "https://github.com/xueyuanl/cambrinary";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.unix;
 +    maintainers = [ ];
-+    license = with lib.licenses; [
-+      lgpl21
-+      gpl2Plus
-+    ];
-+    platforms = lib.platforms.all;
 +  };
-+})
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b38eb4b4920..230711f36dd4 100644
+index 230711f36dd4..967f82d68e34 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2884,10 +2884,6 @@ with pkgs;
+@@ -1642,8 +1642,6 @@ with pkgs;
  
-   nwdiag = with python3Packages; toPythonApplication nwdiag;
+   intelLlvmStdenv = intel-llvm.stdenv;
  
--  ola = callPackage ../applications/misc/ola {
--    protobuf = protobuf_21;
--  };
+-  cambrinary = python3Packages.callPackage ../applications/misc/cambrinary { };
 -
-   ome_zarr = with python3Packages; toPythonApplication ome-zarr;
+   cplex = callPackage ../applications/science/math/cplex (config.cplex or { });
  
-   ophcrack-cli = ophcrack.override { enableGui = false; };
+   cot = with python3Packages; toPythonApplication cot;
