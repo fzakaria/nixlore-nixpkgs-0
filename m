@@ -1,38 +1,58 @@
-From: "singhc7" <singhc7@users.noreply.github.com>
+From: "Masum Reza" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] hyprland: 0.52.1 -> 0.52.2
-Date: Thu, 07 May 2026 19:17:15 +0000
-Message-ID: <517788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprland: 0.52.1 -> 0.52.2 (#467721)
+Date: Thu, 07 May 2026 19:17:16 +0000
+Message-ID: <517788.patch.5ecd8e4e01c9@nixpkgs.nixlore.dev>
+In-Reply-To: <517788@nixpkgs.nixlore.dev>
+References: <517788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517788/commits/5ecd8e4e01c94ce7be9913e2550e56fba18e54f9
 X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of the following master PR that landed after 25.11 cut:
-
-- hyprland: 0.52.1 -> 0.52.2 ([#467721](https://github.com/NixOS/nixpkgs/pull/467721))
-
-No breaking changes; patch-level release with bug fixes. See [upstream changelog](https://github.com/hyprwm/Hyprland/releases/tag/v0.52.2) for details.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is sandboxing enabled in `nix.conf`?
-- [x] Tested, as applicable:
-  - [x] The package builds successfully (`nix-build -A hyprland`)
-  - [x] Verified the binary works: `XDG_RUNTIME_DIR=/tmp ./result/bin/hyprland --version` returns `0.52.2`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Ran `nixpkgs-review wip --branch release-25.11` — 28 packages built, 0 failed
-- [ ] 25.11 Release Notes (or backporting [25.05 release notes](...))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 8067edc1a8a970cf0f3ca7cf6901c0a824dd26e9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517788
-base-commit: c0915365b0b468e509c523653b1c6473b20d5734
+ pkgs/by-name/hy/hyprland/info.json   | 10 +++++-----
+ pkgs/by-name/hy/hyprland/package.nix |  4 ++--
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/hy/hyprland/info.json b/pkgs/by-name/hy/hyprland/info.json
+index e95c789633a6..a58f9bf3c70f 100644
+--- a/pkgs/by-name/hy/hyprland/info.json
++++ b/pkgs/by-name/hy/hyprland/info.json
+@@ -1,7 +1,7 @@
+ {
+-  "branch": "v0.52.1-b",
+-  "commit_hash": "967c3c7404d4fa00234e29c70df3e263386d2597",
+-  "commit_message": "version: bump to 0.52.1",
+-  "date": "2025-11-09",
+-  "tag": "v0.52.1"
++  "branch": "v0.52.2-b",
++  "commit_hash": "386376400119dd46a767c9f8c8791fd22c7b6e61",
++  "commit_message": "[gha] Nix: update inputs",
++  "date": "2025-12-03",
++  "tag": "v0.52.2"
+ }
+diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
+index ea7641639e2d..4c0c200850e2 100644
+--- a/pkgs/by-name/hy/hyprland/package.nix
++++ b/pkgs/by-name/hy/hyprland/package.nix
+@@ -91,14 +91,14 @@ assert assertMsg (
+ 
+ customStdenv.mkDerivation (finalAttrs: {
+   pname = "hyprland" + optionalString debug "-debug";
+-  version = "0.52.1";
++  version = "0.52.2";
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = "hyprland";
+     fetchSubmodules = true;
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Lr8kwriXtUxjYsi1sGRMIR2LZilgrxYQA1TTmbpSJ+g=";
++    hash = "sha256-R2Hm7XbW8CTLEIeYCAlSQ3U5bFhn76FC17hEy/ws8EM=";
+   };
+ 
+   postPatch = ''
