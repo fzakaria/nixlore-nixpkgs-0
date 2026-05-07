@@ -1,24 +1,48 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "davidlghellin" <davidlghellin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] botan3: 3.11.1 -> 3.12.0
-Date: Thu, 07 May 2026 20:47:54 +0000
-Message-ID: <517674.c4400968040@nixpkgs.nixlore.dev>
-In-Reply-To: <517674@nixpkgs.nixlore.dev>
-References: <517674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sail: 0.6.1 -> 0.6.2
+Date: Thu, 07 May 2026 20:48:50 +0000
+Message-ID: <517806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517674#issuecomment-4400968040
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517806
+X-GitHub-Login: davidlghellin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/haskell-cryptography/botan/pull/126
+Changelog: https://github.com/lakehq/sail/releases/tag/v0.6.2
 
-I created this PR in botan-low upstream, it also has explanation of the root cause of the problem.
+## Things done
 
-Basically one of the tests fail now because they added this null pointer check into botan-cpp:
-https://github.com/randombit/botan/pull/5521/changes#diff-5b600e6c24ea4294862a233e5b2673fb52dc7285b5abd837256a0d39c7f5cf4cR366
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-The immediate quick fix from botan-low side is to call the function with non-null out, by allocating a dummy memory area (on the Haskell side) which we will actually never use for anything.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I wonder would the reasonable option be to just take my patch into nixpkgs using the haskellPackages patching mechanisms, while we wait for the PR process?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517806
+base-commit: 49c914304ddcda7974dbda34e0519b1cf8621b93
