@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.databricks-sdk: 0.105.0 -> 0.106.0
-Date: Thu, 07 May 2026 18:49:58 +0000
-Message-ID: <517573.r4246853688@nixpkgs.nixlore.dev>
-In-Reply-To: <517573@nixpkgs.nixlore.dev>
-References: <517573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] di-tui: 1.13.4 -> 1.14.0
+Date: Thu, 07 May 2026 18:50:29 +0000
+Message-ID: <517579.r4246856331@nixpkgs.nixlore.dev>
+In-Reply-To: <517579@nixpkgs.nixlore.dev>
+References: <517579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517573#pullrequestreview-4246853688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517579#pullrequestreview-4246856331
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
