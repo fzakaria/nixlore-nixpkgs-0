@@ -1,15 +1,15 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildstream-plugins-community: init at 2.3.3
-Date: Thu, 07 May 2026 18:16:30 +0000
-Message-ID: <510072.c4399883993@nixpkgs.nixlore.dev>
-In-Reply-To: <510072@nixpkgs.nixlore.dev>
-References: <510072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] andcli: add passthru.updateScript
+Date: Thu, 07 May 2026 21:00:11 +0000
+Message-ID: <510378.merged.1778187611@nixpkgs.nixlore.dev>
+In-Reply-To: <510378@nixpkgs.nixlore.dev>
+References: <510378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510072#issuecomment-4399883993
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510378
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Depending on when this PR is ready for merge,, and gets merged, I'd like to backport it to 25.11, but I don't have that privilege, as its a `python3Package`. If you could backport it (or anyone else with access), that would be wonderful - we use it at $work.
+Merged into master as d54d66e8ccc74e78b46e88fd9b3b3f97106ce6e9.
