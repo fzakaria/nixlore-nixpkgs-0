@@ -1,75 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.openccu-data: init at 2026.5.0
-Date: Thu, 07 May 2026 00:19:12 +0000
-Message-ID: <517482.patch.f5b5bc2e01e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.pydevccu: 0.2.3 -> 0.2.4
+Date: Thu, 07 May 2026 00:19:13 +0000
+Message-ID: <517482.patch.fe0384a6bf55@nixpkgs.nixlore.dev>
 In-Reply-To: <517482@nixpkgs.nixlore.dev>
 References: <517482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517482/commits/f5b5bc2e01e110e36d3f77921cd6c7c0263078bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517482/commits/fe0384a6bf5599148cbfe62c553c530dcc5334e1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/openccu-data/default.nix   | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/openccu-data/default.nix
+Diff: https://github.com/SukramJ/pydevccu/compare/0.2.3...0.2.4
 
-diff --git a/pkgs/development/python-modules/openccu-data/default.nix b/pkgs/development/python-modules/openccu-data/default.nix
-new file mode 100644
-index 000000000000..925e79400eb1
---- /dev/null
-+++ b/pkgs/development/python-modules/openccu-data/default.nix
-@@ -0,0 +1,36 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "openccu-data";
-+  version = "2026.5.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "SukramJ";
-+    repo = "openccu-data";
-+    tag = finalAttrs.version;
-+    hash = "sha256-jJNNpBeEQ1CPZP/5ssenXSmvC7FMbUUBhG1Ty/3hGvk=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  pythonImportsCheck = [ "openccu_data" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/SukramJ/openccu-data/blob/${finalAttrs.src.tag}/changelog.md";
-+    description = "Extract and distribute Homematic CCU/OpenCCU configuration metadata";
-+    homepage = "https://github.com/SukramJ/openccu-data";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0a520d04c1f0..41323e24546c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11750,6 +11750,8 @@ self: super: with self; {
+Changelog: https://github.com/SukramJ/pydevccu/releases/tag/0.2.4
+---
+ pkgs/development/python-modules/pydevccu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydevccu/default.nix b/pkgs/development/python-modules/pydevccu/default.nix
+index e1f597b27955..6a5ce143d989 100644
+--- a/pkgs/development/python-modules/pydevccu/default.nix
++++ b/pkgs/development/python-modules/pydevccu/default.nix
+@@ -12,7 +12,7 @@
  
-   opencc = callPackage ../development/python-modules/opencc { };
+ buildPythonPackage (finalAttrs: {
+   pname = "pydevccu";
+-  version = "0.2.3";
++  version = "0.2.4";
+   pyproject = true;
  
-+  openccu-data = callPackage ../development/python-modules/openccu-data { };
-+
-   opencensus = callPackage ../development/python-modules/opencensus { };
+   disabled = pythonOlder "3.13";
+@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "SukramJ";
+     repo = "pydevccu";
+     tag = finalAttrs.version;
+-    hash = "sha256-dOk0Sb7RR21Mzke+wkhEca8HMVt7pcU5eXs/hzojFBQ=";
++    hash = "sha256-/Z1+k9CNTQsqTXSIqmUQn7r5WBTgZmqsg5Z+cq9nR3Q=";
+   };
  
-   opencensus-context = callPackage ../development/python-modules/opencensus-context { };
+   build-system = [ setuptools ];
