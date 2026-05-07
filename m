@@ -1,38 +1,23 @@
-From: "Gabor Greif" <gabor.greif@caffeine.ai>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wabt: 1.0.40 -> 1.0.41
-Date: Thu, 07 May 2026 15:19:49 +0000
-Message-ID: <517726.patch.885a08b7d925@nixpkgs.nixlore.dev>
-In-Reply-To: <517726@nixpkgs.nixlore.dev>
-References: <517726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.run-nvim: fix incorrect license
+Date: Thu, 07 May 2026 15:23:40 +0000
+Message-ID: <517720.rc3202627758@nixpkgs.nixlore.dev>
+In-Reply-To: <517720@nixpkgs.nixlore.dev>
+References: <517720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517726/commits/885a08b7d925ecd719676f96ff6492931d984fc3
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517720#discussion_r3202627758
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wabt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+> @@ -15551,7 +15551,7 @@ final: prev: {
+>        hash = "sha256-MTxhhcD6lHLJCfwaivKF9reeUrMog/8I2kJarNWz5Kk=";
+>      };
+>      meta.homepage = "https://codeberg.org/ssnoer/run.nvim";
+> -    meta.license = unfree;
+> +    meta.license = getLicenseFromSpdxId "GPL-3.0-only";
 
-diff --git a/pkgs/by-name/wa/wabt/package.nix b/pkgs/by-name/wa/wabt/package.nix
-index 87324064f225..14e8ca664108 100644
---- a/pkgs/by-name/wa/wabt/package.nix
-+++ b/pkgs/by-name/wa/wabt/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wabt";
--  version = "1.0.40";
-+  version = "1.0.41";
- 
-   src = fetchFromGitHub {
-     owner = "WebAssembly";
-     repo = "wabt";
-     tag = finalAttrs.version;
--    hash = "sha256-Lrdmx/JOiWJdzZeyP6HdZH1SEHJ0N5VfSCYxtMBCF74=";
-+    hash = "sha256-WcSFrVrZBr6ITskBUuD7rQvIPOiAW6VCrhXr1QroFHg=";
-     fetchSubmodules = true;
-   };
- 
+This will just get reverted next time the updater runs.
