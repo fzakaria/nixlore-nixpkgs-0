@@ -1,13 +1,13 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netmask: 2.4.4 -> 2.5.0
-Date: Thu, 07 May 2026 14:23:31 +0000
-Message-ID: <517697.c4397963934@nixpkgs.nixlore.dev>
-In-Reply-To: <517697@nixpkgs.nixlore.dev>
-References: <517697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.11.10 -> 0.11.11
+Date: Thu, 07 May 2026 14:25:48 +0000
+Message-ID: <517675.c4397981748@nixpkgs.nixlore.dev>
+In-Reply-To: <517675@nixpkgs.nixlore.dev>
+References: <517675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517697#issuecomment-4397963934
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517675#issuecomment-4397981748
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,78 +16,44 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 517697`
-Commit: [`aaba346b893c1db69c260e3d2f168aa22185fa23`](https://github.com/NixOS/nixpkgs/commit/aaba346b893c1db69c260e3d2f168aa22185fa23) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aaba346b893c1db69c260e3d2f168aa22185fa23..pull/517697/head))
-Merge: [`94d44aeedc3e484ac10590c5add4dd451fec9013`](https://github.com/NixOS/nixpkgs/commit/94d44aeedc3e484ac10590c5add4dd451fec9013)
+Command: `nixpkgs-review pr 517675 --package uv --package uv.tests`
+Commit: [`6ec89cd6263a9e88a4e0cdc0c844f5f05c1cdf06`](https://github.com/NixOS/nixpkgs/commit/6ec89cd6263a9e88a4e0cdc0c844f5f05c1cdf06) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ec89cd6263a9e88a4e0cdc0c844f5f05c1cdf06..pull/517675/head))
+Merge: [`38fd8c0b4c7529af7856d9ea8e776da8cb3e0f5c`](https://github.com/NixOS/nixpkgs/commit/38fd8c0b4c7529af7856d9ea8e776da8cb3e0f5c)
 
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/25501335399
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25498213385
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-517697-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/zaj7yirqcy9hp8ikd6madp9lr4a4m67q-netmask-2.5.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-517697-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/anl4qykd6f42jynlng34812i1fnfy9lw-netmask-2.5.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-517697-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/8wvi9acdp24zs42lzr7n7rfnhdmks61p-netmask-2.5.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-517697-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/gyff6dcmizc03kxcva5a8lnv5n7sblc1-netmask-2.5.0
-```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- netmask
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- netmask
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- netmask
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- netmask
+- uv
+- uv.tests.uv-python
+- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
