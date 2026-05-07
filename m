@@ -1,36 +1,42 @@
 From: "wattmto" <93639059+wattmto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] macskk: 1.11.0 -> 2.14.0
-Date: Thu, 07 May 2026 11:34:01 +0000
-Message-ID: <517641.patch.c9b4fe3a8173@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] macskk: fix 2.14.0 build
+Date: Thu, 07 May 2026 11:34:02 +0000
+Message-ID: <517641.patch.106712d5f839@nixpkgs.nixlore.dev>
 In-Reply-To: <517641@nixpkgs.nixlore.dev>
 References: <517641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517641/commits/c9b4fe3a8173f1ec296d401143d1e43338241851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517641/commits/106712d5f839f95e2ca668233dd78a0e036d52ad
 X-GitHub-Login: wattmto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/macskk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ma/macskk/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ma/macskk/package.nix b/pkgs/by-name/ma/macskk/package.nix
-index a48119182d0b..0eaae8672d03 100644
+index 0eaae8672d03..e1cba951bb4e 100644
 --- a/pkgs/by-name/ma/macskk/package.nix
 +++ b/pkgs/by-name/ma/macskk/package.nix
-@@ -11,11 +11,11 @@
+@@ -31,7 +31,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     7zz x $src
+     xar -xf macSKK-${finalAttrs.version}.pkg
+     cat app.pkg/Payload | gunzip -dc | cpio -i
+-    cat dict.pkg/Payload | gunzip -dc | cpio -i
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "macskk";
--  version = "1.11.0";
-+  version = "2.14.0";
+     runHook postUnpack
+   '';
+@@ -39,10 +38,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
  
-   src = fetchurl {
-     url = "https://github.com/mtgto/macSKK/releases/download/${finalAttrs.version}/macSKK-${finalAttrs.version}.dmg";
--    hash = "sha256-CqtW6bfSuAo+9VRmRTgx0aKpBKBEDIxidOh7V5vD7ww=";
-+    hash = "sha256-fjvrH/sd6A0d4ye7L/YMb+j4G6yxIZkxY4CN6z/n5JE=";
-   };
+-    mkdir -p "$out"/Library/{Containers,Input\ Methods}
++    mkdir -p "$out"/Library/Input\ Methods
+     mkdir -p "$out/bin"
+     cp -a "Library/Input Methods/macSKK.app" "$out/Library/Input Methods/"
+-    cp -a "Library/Containers/net.mtgto.inputmethod.macSKK" "$out/Library/Containers/"
+     ln -s "$out/Library/Input Methods/macSKK.app/Contents/MacOS/macSKK" "$out/bin/macSKK"
  
-   nativeBuildInputs = [
+     runHook postInstall
