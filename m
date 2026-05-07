@@ -1,16 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devpod-desktop: 0.6.15 -> 0.22.1
-Date: Thu, 07 May 2026 09:36:35 +0000
-Message-ID: <517281.c4395945085@nixpkgs.nixlore.dev>
-In-Reply-To: <517281@nixpkgs.nixlore.dev>
-References: <517281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.1.8 -> 2.1.9
+Date: Thu, 07 May 2026 09:43:29 +0000
+Message-ID: <517507.merged.1778147009@nixpkgs.nixlore.dev>
+In-Reply-To: <517507@nixpkgs.nixlore.dev>
+References: <517507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517281#issuecomment-4395945085
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517507
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is using skevetter's fork of loft-sh's devpod repo. The homepage URL is still https://devpod.sh which is still linking loft-sh's repo.
-Are we sure we want to switch to a fork?
+Merged into master as 2e3356a580f3cc1b465a04ba9469ba93494cd0ab.
