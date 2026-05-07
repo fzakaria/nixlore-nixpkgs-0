@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] kanidm_1_10: 1.10.0 -> 1.10.1
-Date: Thu, 07 May 2026 13:49:41 +0000
-Message-ID: <517643.merged.1778161781@nixpkgs.nixlore.dev>
-In-Reply-To: <517643@nixpkgs.nixlore.dev>
-References: <517643@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rusty-v8 (deno, aarch64-linux)
+Date: Thu, 07 May 2026 13:49:54 +0000
+Message-ID: <517687.c4397696751@nixpkgs.nixlore.dev>
+In-Reply-To: <517687@nixpkgs.nixlore.dev>
+References: <517687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517643
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517687#issuecomment-4397696751
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 65b7c9ef917a91fe8ec45c30b966ab8a73bf4c6d.
+Yeah, sorry for that. Known failure we are on. See https://github.com/NixOS/nixpkgs/issues/511900 for more information and https://github.com/NixOS/nixpkgs/pull/516804 for a fix that should land soon.
