@@ -1,25 +1,27 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/i18n: fix eval for non-glibc systems (e.g. musl)
-Date: Thu, 07 May 2026 17:45:27 +0000
-Message-ID: <514825.rc3203568672@nixpkgs.nixlore.dev>
-In-Reply-To: <514825.rc3178002173@nixpkgs.nixlore.dev>
-References: <514825@nixpkgs.nixlore.dev> <514825.rc3178002173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
+Date: Thu, 07 May 2026 18:08:49 +0000
+Message-ID: <514876.rc3203712191@nixpkgs.nixlore.dev>
+In-Reply-To: <514876.rc3197405585@nixpkgs.nixlore.dev>
+References: <514876@nixpkgs.nixlore.dev> <514876.rc3197405585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514825#discussion_r3203568672
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3203712191
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/apparmor/includes.nix b/nixos/modules/security/apparmor/includes.nix
-> @@ -95,7 +95,9 @@ in
->        include "${pkgs.apparmor-profiles}/etc/apparmor.d/abstractions/base"
->        ${pkgs.stdenv.cc.libc}/share/locale/** r,
->        ${pkgs.stdenv.cc.libc}/share/locale.alias r,
-> -      ${config.i18n.glibcLocales}/lib/locale/locale-archive r,
-> +      ${lib.optionalString (
-> +        config.i18n.glibcLocales != null
-> +      ) "${config.i18n.glibcLocales}/lib/locale/locale-archive r,"}
+> diff --git a/pkgs/by-name/to/topcom/package.nix b/pkgs/by-name/to/topcom/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  gmpxx,
+> +  libtool,
+> +
+> +  programPrefix ? "topcom-",
+> +}:
+> +let
+> +  version = "1.1.2";
+> +  versionUrl = builtins.replaceStrings [ "." "c" ] [ "_" "_gamma" ] "${version}";
 
-blank lines are valid. `${roddhjav-apparmor-rules}/etc/apparmor.d/profiles-g-l/hostname` includes empty lines of this sort: i have apparmor deployed on both glibc & musl machines (with this glibcLocales PR applied); `apparmor_status` confirms its loaded & `apparmor.service` doesn't show any errors.
+There was a `v1.2.0c`, but there were some build problems and I thought once they were addressed, it might be better to use.  Stable is best, though.
