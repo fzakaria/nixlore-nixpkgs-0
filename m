@@ -1,15 +1,38 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] various: migrate fetchPnpmDeps from fetcherVersion = 2 to fetcherVersion = 3 (part 2)
-Date: Thu, 07 May 2026 22:36:11 +0000
-Message-ID: <514073.merged.1778193371@nixpkgs.nixlore.dev>
-In-Reply-To: <514073@nixpkgs.nixlore.dev>
-References: <514073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] various: migrate fetchPnpmDeps from fetcherVersion = 2 to fetcherVersion = 3 (part 3)
+Date: Thu, 07 May 2026 23:24:58 +0000
+Message-ID: <514074.c4401892157@nixpkgs.nixlore.dev>
+In-Reply-To: <514074@nixpkgs.nixlore.dev>
+References: <514074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514074#issuecomment-4401892157
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ddf8a6c31b5435af122496449d84a3c3c9e8336.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514074`
+Commit: `f6be4d78cdcd927236cf8acc5af7ebf9fada8fe1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- dokieli
+- paperless-ngx
+- paperless-ngx.dist
+- pear-desktop
+- podman-desktop
+- renovate
+- serve
+- shadcn
+- shopify-cli
+- splayer
+- svelte-check
+- vscode-extensions.rooveterinaryinc.roo-cline
