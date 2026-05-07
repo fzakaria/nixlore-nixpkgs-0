@@ -1,64 +1,87 @@
 From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] octodns-providers.porkbun: init at 0.1.0
-Date: Thu, 07 May 2026 02:35:49 +0000
-Message-ID: <517510.patch.966fa0236909@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.oinker: enable tests octodns-providers.porkbun: enable tests
+Date: Thu, 07 May 2026 02:35:50 +0000
+Message-ID: <517510.patch.0e6e424ddf4d@nixpkgs.nixlore.dev>
 In-Reply-To: <517510@nixpkgs.nixlore.dev>
 References: <517510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517510/commits/966fa0236909e32777dd6c0fd997c4390c39d2c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517510/commits/0e6e424ddf4df70809289faeae80632b07bac739
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../oc/octodns/providers/porkbun/package.nix  | 39 +++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/oc/octodns/providers/porkbun/package.nix
+ .../oc/octodns/providers/porkbun/package.nix  | 11 ++++++++++-
+ .../python-modules/oinker/default.nix         | 19 +++++++++++++++++++
+ 2 files changed, 29 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/oc/octodns/providers/porkbun/package.nix b/pkgs/by-name/oc/octodns/providers/porkbun/package.nix
-new file mode 100644
-index 000000000000..db0ef703a58f
---- /dev/null
+index db0ef703a58f..65f366185c45 100644
+--- a/pkgs/by-name/oc/octodns/providers/porkbun/package.nix
 +++ b/pkgs/by-name/oc/octodns/providers/porkbun/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
+@@ -2,9 +2,12 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  uv-build,
+   octodns,
+   oinker,
++  pytest-cov-stub,
++  pytest-randomly,
++  pytestCheckHook,
 +  uv-build,
-+  octodns,
-+  oinker,
-+}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "octodns-porkbun";
-+  version = "0.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "major";
-+    repo = "octodns-porkbun";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-RDYP0hF8nnG8lzeaWxfLXiG+mNDt+wf7yDfNMl6kDE0=";
-+  };
-+
-+  build-system = [ uv-build ];
-+
-+  dependencies = [
-+    octodns
-+    oinker
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "octodns-porkbun";
+@@ -25,6 +28,12 @@ buildPythonPackage (finalAttrs: {
+     oinker
+   ];
+ 
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytest-randomly
++    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "octodns_porkbun" ];
-+
-+  meta = {
-+    description = "Porkbun DNS provider for octoDNS";
-+    homepage = "https://github.com/major/octodns-porkbun";
-+    changelog = "https://github.com/major/octodns-porkbun/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ philocalyst ];
-+    platforms = lib.platforms.all;
-+    teams = [ lib.teams.octodns ];
+   pythonImportsCheck = [ "octodns_porkbun" ];
+ 
+   meta = {
+diff --git a/pkgs/development/python-modules/oinker/default.nix b/pkgs/development/python-modules/oinker/default.nix
+index 5647a0ccc059..f3f3fdd7e4cf 100644
+--- a/pkgs/development/python-modules/oinker/default.nix
++++ b/pkgs/development/python-modules/oinker/default.nix
+@@ -3,6 +3,11 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   httpx,
++  pytest-asyncio,
++  pytest-cov-stub,
++  pytestCheckHook,
++  rich,
++  typer,
+   uv-build,
+ }:
+ buildPythonPackage (finalAttrs: {
+@@ -21,6 +26,20 @@ buildPythonPackage (finalAttrs: {
+ 
+   dependencies = [ httpx ];
+ 
++  optional-dependencies = {
++    cli = [
++      rich
++      typer
++    ];
 +  };
-+})
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-cov-stub
++    pytestCheckHook
++  ]
++  ++ finalAttrs.finalPackage.optional-dependencies.cli;
++
+   pythonImportsCheck = [ "oinker" ];
+ 
+   meta = {
