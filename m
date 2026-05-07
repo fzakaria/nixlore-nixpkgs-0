@@ -1,15 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turso-cli: 1.0.21 -> 1.0.23
-Date: Thu, 07 May 2026 04:08:12 +0000
-Message-ID: <517503.c4394101061@nixpkgs.nixlore.dev>
-In-Reply-To: <517503@nixpkgs.nixlore.dev>
-References: <517503@nixpkgs.nixlore.dev>
+Subject: Re: vaultwarden: webvault index.html is empty on aarch64-linux
+Date: Thu, 07 May 2026 04:10:08 +0000
+Message-ID: <517333.c4394107434@nixpkgs.nixlore.dev>
+In-Reply-To: <517333@nixpkgs.nixlore.dev>
+References: <517333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517503#issuecomment-4394101061
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517333#issuecomment-4394107434
+X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Seems to have resolved itself after a while, possibly something wrong with caching.
