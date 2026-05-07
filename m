@@ -1,26 +1,29 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.05_=E2=80=93_Release_schedule?=
-Date: Wed, 06 May 2026 14:19:14 +0000
-Message-ID: <503391.c4389005044@nixpkgs.nixlore.dev>
-In-Reply-To: <503391@nixpkgs.nixlore.dev>
-References: <503391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hk: init at 1.48.0
+Date: Thu, 07 May 2026 00:27:53 +0000
+Message-ID: <503171.rc3198290552@nixpkgs.nixlore.dev>
+In-Reply-To: <503171.patch.455746e2d4f7@nixpkgs.nixlore.dev>
+References: <503171@nixpkgs.nixlore.dev> <503171.patch.455746e2d4f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503391#issuecomment-4389005044
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503171#discussion_r3198290552
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found that Chromium and derivative browsers have been accidentally storing passwords in plain-text on disk even when `services.gnome.gnome-keyring.enable = true;` is enabled, due to lacking `libsecret` on `LD_LIBRARY_PATH`.
+> diff --git a/pkgs/by-name/hk/hk/package.nix b/pkgs/by-name/hk/hk/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +      --fish <($out/bin/hk completion fish) \
+> +      --zsh <($out/bin/hk completion zsh)
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A tool for managing git hooks";
 
-* https://github.com/NixOS/nixpkgs/issues/420969#issuecomment-4388861322
-
-The fix to that will likely need a release notes entry because Chromium does not migrate passwords when switching their storage backend, so:
-
-* Users' stored passwords will just disappear unless backed up explicitly when running the old password store. 
-* The old plain-text passwords are still on disk until deleted explicitly.
-
-Should this be fixed for 26.05, or next release?
-
-(CC maintainers @networkException @emilylange)
+```suggestion
+    description = "Tool for managing git hooks";
+```
