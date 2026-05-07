@@ -1,19 +1,24 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Considering other JS runtimes for yt-dlp
-Date: Thu, 07 May 2026 13:55:25 +0000
-Message-ID: <515927.c4397739915@nixpkgs.nixlore.dev>
-In-Reply-To: <515927@nixpkgs.nixlore.dev>
-References: <515927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libfyaml: fixed building issues
+Date: Thu, 07 May 2026 15:04:20 +0000
+Message-ID: <515614.rc3202458450@nixpkgs.nixlore.dev>
+In-Reply-To: <515614.rc3177041395@nixpkgs.nixlore.dev>
+References: <515614@nixpkgs.nixlore.dev> <515614.rc3177041395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515927#issuecomment-4397739915
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#discussion_r3202458450
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please closely read the rationale of upstream in this wiki page: https://github.com/yt-dlp/yt-dlp/wiki/EJS. Please talk to upstream if you want to see the defaults (only deno enabled by default) changed.
+> diff --git a/pkgs/by-name/li/libfyaml/package.nix b/pkgs/by-name/li/libfyaml/package.nix
+> @@ -51,6 +51,13 @@ stdenv.mkDerivation (finalAttrs: {
+>      patchShebangs test
+>    '';
+>  
+> +  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    # Autoconf's thread probe can leak the literal "none required" marker
+> +    # into libfyaml.pc on Darwin, which then breaks downstream link steps.
 
-I don't see a reason to do anything in nixpkgs because of two points:
-- If you want to use another JS engine, you can just add it to your PATH and add a flag to your local yt-dlp config file.
-- The yt-dlp package in nixpkgs is made so that you can override the deno input with any of the other JS engines and you get a yt-dlp that precisely finds the new JS engine.
+Was putting this off because I'm a bit embarassed, what is upstream? Like the discourse?
