@@ -1,45 +1,50 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "bstanderline" <bstanderline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eiskaltdcpp: fix broken brace expansion in postPatch
-Date: Thu, 07 May 2026 08:52:58 +0000
-Message-ID: <517593.c4395626999@nixpkgs.nixlore.dev>
-In-Reply-To: <517593@nixpkgs.nixlore.dev>
-References: <517593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] zabbix: Multiple versions
+Date: Thu, 07 May 2026 08:53:30 +0000
+Message-ID: <517598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517593#issuecomment-4395626999
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517598
+X-GitHub-Login: bstanderline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+zabbix74: 7.4.9 -> 7.4.10 https://www.zabbix.com/rn/rn7.4.10
+zabbix70: 7.0.25 -> 7.0.26 https://www.zabbix.com/rn/rn7.0.26
+zabbix: 6.0.45 -> 6.0.46 https://www.zabbix.com/rn/rn6.0.46
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 517593`
-Commit: [`c0dcc9690c308238f32f764061c05ee72db109f5`](https://github.com/NixOS/nixpkgs/commit/c0dcc9690c308238f32f764061c05ee72db109f5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c0dcc9690c308238f32f764061c05ee72db109f5..pull/517593/head))
-Merge: [`d4b2c780839c0692fd5862ce8eaf5873042e102b`](https://github.com/NixOS/nixpkgs/commit/d4b2c780839c0692fd5862ce8eaf5873042e102b)
+- Built on platform:
+  - [x] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25485533983
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eiskaltdcpp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eiskaltdcpp
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/517598
+base-commit: 26f079d4265d403f27f164336c7e20d774d91393
