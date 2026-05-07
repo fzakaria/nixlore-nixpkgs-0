@@ -1,56 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filebrowser: 2.63.2 -> 2.63.3
-Date: Thu, 07 May 2026 17:57:03 +0000
-Message-ID: <517771.patch.d3ce535b09e8@nixpkgs.nixlore.dev>
-In-Reply-To: <517771@nixpkgs.nixlore.dev>
-References: <517771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosa: 1.2.61 -> 1.2.62
+Date: Thu, 07 May 2026 17:58:06 +0000
+Message-ID: <517755.c4399743969@nixpkgs.nixlore.dev>
+In-Reply-To: <517755@nixpkgs.nixlore.dev>
+References: <517755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517771/commits/d3ce535b09e85037611b3a20371b15339ec751ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517755#issuecomment-4399743969
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/filebrowser/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@jfchevrette wants to merge this PR.
 
-diff --git a/pkgs/by-name/fi/filebrowser/package.nix b/pkgs/by-name/fi/filebrowser/package.nix
-index aa6a25433792..24bc2247e3bc 100644
---- a/pkgs/by-name/fi/filebrowser/package.nix
-+++ b/pkgs/by-name/fi/filebrowser/package.nix
-@@ -12,13 +12,13 @@
- }:
- 
- let
--  version = "2.63.2";
-+  version = "2.63.3";
- 
-   src = fetchFromGitHub {
-     owner = "filebrowser";
-     repo = "filebrowser";
-     rev = "v${version}";
--    hash = "sha256-pAD7mEiDQyfmKmClO9oMLgPua0jOrcImiQrSGLvhCEA=";
-+    hash = "sha256-v3cC8opClvt91MqUIKNZdvCv0hPeCvWPi0IlOMHlWbQ=";
-   };
- 
-   frontend = buildNpmPackage rec {
-@@ -41,7 +41,7 @@ let
-         ;
-       fetcherVersion = 3;
-       pnpm = pnpm_10;
--      hash = "sha256-0n2HxluqIcCzo1QA5D/YRCk5+mbTntLA8PFxZAC3YA8=";
-+      hash = "sha256-g8BWDEymQNOkLYBws0ii4iLnpjB7X4EQl0OzR3GXeq0=";
-     };
- 
-     installPhase = ''
-@@ -59,7 +59,7 @@ buildGoModule {
-   pname = "filebrowser";
-   inherit version src;
- 
--  vendorHash = "sha256-YM/aIx1gDhFAKNNZmXvG3AVd4xSNC8AHIya4Gyeq9/Y=";
-+  vendorHash = "sha256-ofeQkbvBfCpu2g1CLAwUZAZISyAOz+0smEZRx/koj/8=";
- 
-   excludedPackages = [ "tools" ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jfchevrette is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jfchevrette is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
