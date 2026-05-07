@@ -1,17 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blink1-tool: fix build
-Date: Thu, 07 May 2026 08:20:11 +0000
-Message-ID: <517556.r4242282539@nixpkgs.nixlore.dev>
-In-Reply-To: <517556@nixpkgs.nixlore.dev>
-References: <517556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.11] nextcloud{32,33}Apps: add oidc, update all
+Date: Thu, 07 May 2026 08:20:24 +0000
+Message-ID: <517585.closed.1778142024@nixpkgs.nixlore.dev>
+In-Reply-To: <517585@nixpkgs.nixlore.dev>
+References: <517585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517556#pullrequestreview-4242282539
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517585
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+Closed without merging.
