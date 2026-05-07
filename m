@@ -1,79 +1,70 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] incus: enable use of fetchpatch2 for patches
-Date: Thu, 07 May 2026 21:35:18 +0000
-Message-ID: <517816.patch.a8a62f303eec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] incus: gate installShellCompletion for cross-compilation
+Date: Thu, 07 May 2026 21:35:19 +0000
+Message-ID: <517816.patch.fbb2ca6de139@nixpkgs.nixlore.dev>
 In-Reply-To: <517816@nixpkgs.nixlore.dev>
 References: <517816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517816/commits/a8a62f303eec4b07cfa50bf87406d6ad971f048e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517816/commits/fbb2ca6de1397c5c8f4dd165116aa6d8f08db27c
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f5e95f6b3150af736bc9a07d26848f4f83cc5cb4)
+(cherry picked from commit 17fa7bce371421f6ac6c9e76a84c11cbd06ee38f)
 ---
- pkgs/by-name/in/incus/client.nix  | 5 ++++-
- pkgs/by-name/in/incus/generic.nix | 4 +++-
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/in/incus/generic.nix | 40 ++++++++++++++++---------------
+ 1 file changed, 21 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/in/incus/client.nix b/pkgs/by-name/in/incus/client.nix
-index 3e03ff4025b8..beaec29e15c8 100644
---- a/pkgs/by-name/in/incus/client.nix
-+++ b/pkgs/by-name/in/incus/client.nix
-@@ -9,14 +9,15 @@
-   lib,
-   buildGoModule,
-   installShellFiles,
-+  fetchpatch2,
- }:
- let
-   pname = "incus${lib.optionalString lts "-lts"}-client";
-+  evaluatedPatches = if lib.isFunction patches then patches fetchpatch2 else patches;
- in
- 
- buildGoModule {
-   inherit
--    patches
-     pname
-     src
-     vendorHash
-@@ -29,6 +30,8 @@ buildGoModule {
- 
-   subPackages = [ "cmd/incus" ];
- 
-+  patches = evaluatedPatches;
-+
-   postInstall = ''
-     # Needed for builds on systems with auto-allocate-uids to pass.
-     # Incus tries to read ~/.config/incus while generating completions
 diff --git a/pkgs/by-name/in/incus/generic.nix b/pkgs/by-name/in/incus/generic.nix
-index d52bbe15e256..b3d87cce67ca 100644
+index b3d87cce67ca..b29bd24bd653 100644
 --- a/pkgs/by-name/in/incus/generic.nix
 +++ b/pkgs/by-name/in/incus/generic.nix
-@@ -14,6 +14,7 @@
-   stdenv,
-   buildGoModule,
-   fetchFromGitHub,
-+  fetchpatch2,
-   acl,
-   buildPackages,
-   cowsql,
-@@ -51,6 +52,7 @@ let
-       sphinxext-opengraph
-     ]
-   );
-+  evaluatedPatches = if lib.isFunction patches then patches fetchpatch2 else patches;
- in
+@@ -163,25 +163,27 @@ buildGoModule (finalAttrs: {
  
- buildGoModule (finalAttrs: {
-@@ -75,7 +77,7 @@ buildGoModule (finalAttrs: {
-     // (if (rev == null) then { tag = "v${version}"; } else { inherit rev; })
-   );
+   doInstallCheck = true;
  
--  patches = [ ./docs.patch ] ++ patches;
-+  patches = [ ./docs.patch ] ++ evaluatedPatches;
+-  postInstall = ''
+-    installShellCompletion --cmd incus \
+-      --bash <($out/bin/incus completion bash) \
+-      --fish <($out/bin/incus completion fish) \
+-      --zsh <($out/bin/incus completion zsh)
+-
+-    mkdir -p $agent_loader/bin $agent_loader/etc/systemd/system $agent_loader/lib/udev/rules.d
+-    # the agent_loader output is used by virtualisation.incus.agent
+-    cp internal/server/instance/drivers/agent-loader/incus-agent-linux $agent_loader/bin/incus-agent
+-    cp internal/server/instance/drivers/agent-loader/incus-agent-setup-linux $agent_loader/bin/incus-agent-setup
+-    chmod +x $agent_loader/bin/incus-agent{,-setup}
+-    patchShebangs $agent_loader/bin/incus-agent{,-setup}
+-    cp internal/server/instance/drivers/agent-loader/systemd/incus-agent.service $agent_loader/etc/systemd/system/
+-    cp internal/server/instance/drivers/agent-loader/systemd/incus-agent.rules $agent_loader/lib/udev/rules.d/99-incus-agent.rules
+-    substituteInPlace $agent_loader/etc/systemd/system/incus-agent.service --replace-fail 'TARGET/systemd' "$agent_loader/bin"
+-
+-    mkdir $doc
+-    cp -R doc/html $doc/
+-  '';
++  postInstall =
++    lib.optionalString (stdenv.hostPlatform.canExecute stdenv.buildPlatform) ''
++      installShellCompletion --cmd incus \
++        --bash <($out/bin/incus completion bash) \
++        --fish <($out/bin/incus completion fish) \
++        --zsh <($out/bin/incus completion zsh)
++    ''
++    + ''
++      mkdir -p $agent_loader/bin $agent_loader/etc/systemd/system $agent_loader/lib/udev/rules.d
++      # the agent_loader output is used by virtualisation.incus.agent
++      cp internal/server/instance/drivers/agent-loader/incus-agent-linux $agent_loader/bin/incus-agent
++      cp internal/server/instance/drivers/agent-loader/incus-agent-setup-linux $agent_loader/bin/incus-agent-setup
++      chmod +x $agent_loader/bin/incus-agent{,-setup}
++      patchShebangs $agent_loader/bin/incus-agent{,-setup}
++      cp internal/server/instance/drivers/agent-loader/systemd/incus-agent.service $agent_loader/etc/systemd/system/
++      cp internal/server/instance/drivers/agent-loader/systemd/incus-agent.rules $agent_loader/lib/udev/rules.d/99-incus-agent.rules
++      substituteInPlace $agent_loader/etc/systemd/system/incus-agent.service --replace-fail 'TARGET/systemd' "$agent_loader/bin"
++
++      mkdir $doc
++      cp -R doc/html $doc/
++    '';
  
-   excludedPackages = [
-     # statically compile these
+   passthru = {
+     client = callPackage ./client.nix {
