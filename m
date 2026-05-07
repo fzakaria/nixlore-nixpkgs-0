@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] python3Packages.mypy-boto3-ec2: 1.43.3 -> 1.43.6
-Date: Thu, 07 May 2026 11:33:42 +0000
-Message-ID: <517640.patch.6bf0ec87f331@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] python3Packages.mypy-boto3-guardduty: 1.43.0 -> 1.43.6
+Date: Thu, 07 May 2026 11:33:43 +0000
+Message-ID: <517640.patch.afd0d3d3fa3c@nixpkgs.nixlore.dev>
 In-Reply-To: <517640@nixpkgs.nixlore.dev>
 References: <517640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517640/commits/6bf0ec87f33107ca05c67997725fae17d905a66c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517640/commits/afd0d3d3fa3cca20090d969ce79fdd327763e917
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 6372b4b5c740..69742efc545b 100644
+index 69742efc545b..ad8a68e49f7b 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -443,8 +443,8 @@ in
-       "sha256-dXNkOcMonYrBh4yzeubd+v3mW42s9XpmpfvgbtgoJgY=";
+@@ -590,8 +590,8 @@ in
+       "sha256-nTKK7qqa2apyNM4/U2AphLGvoSqemVKfpAciilJ0pRE=";
  
-   mypy-boto3-ec2 =
--    buildMypyBoto3Package "ec2" "1.43.3"
--      "sha256-GLcwrqtumSe73lggUbs4xR9Bmo9L2bscOsDtVT+2Jgg=";
-+    buildMypyBoto3Package "ec2" "1.43.6"
-+      "sha256-zYVu5tdGQ2oJjCZ//8x+DZowC/rdpvw7vpQiZixpevU=";
+   mypy-boto3-guardduty =
+-    buildMypyBoto3Package "guardduty" "1.43.0"
+-      "sha256-xLN9980fWNie8P+lPG7rKbvIH3qsuioPnnwcB/HDnlc=";
++    buildMypyBoto3Package "guardduty" "1.43.6"
++      "sha256-G0b+n8/YssnJeC5vdQSf2wNYlYNXhZYWnNzDw6wjgc8=";
  
-   mypy-boto3-ec2-instance-connect =
-     buildMypyBoto3Package "ec2-instance-connect" "1.43.0"
+   mypy-boto3-health =
+     buildMypyBoto3Package "health" "1.43.0"
