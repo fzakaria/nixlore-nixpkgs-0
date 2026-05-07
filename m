@@ -1,17 +1,15 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rsonpath: add nix-update-script
-Date: Thu, 07 May 2026 11:53:43 +0000
-Message-ID: <513170.c4396861910@nixpkgs.nixlore.dev>
-In-Reply-To: <513170@nixpkgs.nixlore.dev>
-References: <513170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-binary-encoding: 1.37.0 -> 1.37.1
+Date: Thu, 07 May 2026 14:15:13 +0000
+Message-ID: <513056.c4397898075@nixpkgs.nixlore.dev>
+In-Reply-To: <513056@nixpkgs.nixlore.dev>
+References: <513056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513170#issuecomment-4396861910
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513056#issuecomment-4397898075
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i missed that PR when i created my update PR - sorry about that!
-
-No problems, glad that the effort is joined
+@NixOS/nixpkgs-merge-bot merge
