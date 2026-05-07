@@ -1,45 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llguidance: 1.7.4 -> 1.7.5
-Date: Thu, 07 May 2026 21:44:20 +0000
-Message-ID: <517820.patch.835cdfc7bcff@nixpkgs.nixlore.dev>
-In-Reply-To: <517820@nixpkgs.nixlore.dev>
-References: <517820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.40.0 -> 0.41.0
+Date: Thu, 07 May 2026 21:44:56 +0000
+Message-ID: <517681.c4401398212@nixpkgs.nixlore.dev>
+In-Reply-To: <517681@nixpkgs.nixlore.dev>
+References: <517681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517820/commits/835cdfc7bcff2c95223e6742339f0431e6675a43
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517681#issuecomment-4401398212
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llguidance/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/llguidance/default.nix b/pkgs/development/python-modules/llguidance/default.nix
-index 4d0ff0db3ba0..6b6ba6c69986 100644
---- a/pkgs/development/python-modules/llguidance/default.nix
-+++ b/pkgs/development/python-modules/llguidance/default.nix
-@@ -23,19 +23,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llguidance";
--  version = "1.7.4";
-+  version = "1.7.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "guidance-ai";
-     repo = "llguidance";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vEF9+nlYP8LnlROgDU0HPg8H+OmZCQARoE6ngGIw7NM=";
-+    hash = "sha256-AXTsa+ehQN46QxS4ciRMrv9wYksh6MFa1EDnuDIMsDw=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src pname version;
--    hash = "sha256-5dJkC0Iz0IBXxSq5ZeorLta7WEd81ajagSoXt1Zsq7Q=";
-+    hash = "sha256-rBc6cc76fELkXqpODh4IDXgjRKSZv1c9s8+VZVWjTvs=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517681`
+Commit: [`7a34fbbcbf53e6a109492a2bf9804486c349c8f0`](https://github.com/NixOS/nixpkgs/commit/7a34fbbcbf53e6a109492a2bf9804486c349c8f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a34fbbcbf53e6a109492a2bf9804486c349c8f0..pull/517681/head))
+Merge: [`5dd35da304411c43a1a889727a06794d3494199f`](https://github.com/NixOS/nixpkgs/commit/5dd35da304411c43a1a889727a06794d3494199f)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/25520615557
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- ctags-lsp
+- jj-fzf
+- jj-vine
+- jujutsu
+- lazyjj
+- yatto
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- ctags-lsp
+- jj-fzf
+- jj-vine
+- jujutsu
+- lazyjj
+- yatto
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- ctags-lsp
+- jj-fzf
+- jj-vine
+- jujutsu
+- lazyjj
+- yatto
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- ctags-lsp
+- jj-fzf
+- jj-vine
+- jujutsu
+- lazyjj
+- yatto
