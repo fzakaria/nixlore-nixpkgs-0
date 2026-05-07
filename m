@@ -1,163 +1,49 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape: 1.4.3 -> 1.4.4
-Date: Thu, 07 May 2026 05:04:57 +0000
-Message-ID: <517520.c4394281763@nixpkgs.nixlore.dev>
-In-Reply-To: <517520@nixpkgs.nixlore.dev>
-References: <517520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [25.11] redis: 8.2.3 -> 8.6.3, adopt
+Date: Thu, 07 May 2026 05:06:40 +0000
+Message-ID: <517538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517520#issuecomment-4394281763
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517538
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backports #508449
+Backports #468656 (partially)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 517520`
-Commit: `892ea48bd687e6bcc7c443d72f79d91e2c40dc0c`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 137 packages built:
-
-- adapta-gtk-theme
-- arc-theme
-- arx-libertatis
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asciidoc-full-with-plugins.dist
-- asciidoc-full.dist
-- ayu-theme-gtk
-- breeze-hacked-cursor-theme
-- capitaine-cursors
-- catppuccin-cursors
-- catppuccin-cursors.frappeBlue
-- catppuccin-cursors.frappeDark
-- catppuccin-cursors.frappeFlamingo
-- catppuccin-cursors.frappeGreen
-- catppuccin-cursors.frappeLavender
-- catppuccin-cursors.frappeLight
-- catppuccin-cursors.frappeMaroon
-- catppuccin-cursors.frappeMauve
-- catppuccin-cursors.frappePeach
-- catppuccin-cursors.frappePink
-- catppuccin-cursors.frappeRed
-- catppuccin-cursors.frappeRosewater
-- catppuccin-cursors.frappeSapphire
-- catppuccin-cursors.frappeSky
-- catppuccin-cursors.frappeTeal
-- catppuccin-cursors.frappeYellow
-- catppuccin-cursors.latteBlue
-- catppuccin-cursors.latteDark
-- catppuccin-cursors.latteFlamingo
-- catppuccin-cursors.latteGreen
-- catppuccin-cursors.latteLavender
-- catppuccin-cursors.latteLight
-- catppuccin-cursors.latteMaroon
-- catppuccin-cursors.latteMauve
-- catppuccin-cursors.lattePeach
-- catppuccin-cursors.lattePink
-- catppuccin-cursors.latteRed
-- catppuccin-cursors.latteRosewater
-- catppuccin-cursors.latteSapphire
-- catppuccin-cursors.latteSky
-- catppuccin-cursors.latteTeal
-- catppuccin-cursors.latteYellow
-- catppuccin-cursors.macchiatoBlue
-- catppuccin-cursors.macchiatoDark
-- catppuccin-cursors.macchiatoFlamingo
-- catppuccin-cursors.macchiatoGreen
-- catppuccin-cursors.macchiatoLavender
-- catppuccin-cursors.macchiatoLight
-- catppuccin-cursors.macchiatoMaroon
-- catppuccin-cursors.macchiatoMauve
-- catppuccin-cursors.macchiatoPeach
-- catppuccin-cursors.macchiatoPink
-- catppuccin-cursors.macchiatoRed
-- catppuccin-cursors.macchiatoRosewater
-- catppuccin-cursors.macchiatoSapphire
-- catppuccin-cursors.macchiatoSky
-- catppuccin-cursors.macchiatoTeal
-- catppuccin-cursors.macchiatoYellow
-- catppuccin-cursors.mochaBlue
-- catppuccin-cursors.mochaDark
-- catppuccin-cursors.mochaFlamingo
-- catppuccin-cursors.mochaGreen
-- catppuccin-cursors.mochaLavender
-- catppuccin-cursors.mochaLight
-- catppuccin-cursors.mochaMaroon
-- catppuccin-cursors.mochaMauve
-- catppuccin-cursors.mochaPeach
-- catppuccin-cursors.mochaPink
-- catppuccin-cursors.mochaRed
-- catppuccin-cursors.mochaRosewater
-- catppuccin-cursors.mochaSapphire
-- catppuccin-cursors.mochaSky
-- catppuccin-cursors.mochaTeal
-- catppuccin-cursors.mochaYellow
-- cinnamon-screensaver
-- clevis
-- clevis.man
-- convertx
-- coreboot-configurator
-- cosmic-settings-daemon
-- dblatexFull
-- diagrams-as-code
-- diagrams-as-code.dist
-- disorderfs
-- fim
-- find-billy
-- hackneyed
-- hikounomizu
-- inkscape
-- inkscape-extensions.applytransforms
-- inkscape-extensions.inkstitch
-- inkscape-extensions.silhouette
-- inkscape-extensions.silhouette.dist
-- inkscape-extensions.textext
-- inkscape-extensions.textext.dist
-- inkscape-with-extensions
-- inkscape-with-extensions.man
-- inkscape.man
-- iso-flags
-- iso-flags-png-320x240
-- k40-whisperer
-- rep (kakounePlugins.rep)
-- luksmeta
-- lyra-cursors
-- mate-panel-with-applets
-- mate-utils
-- mate-utils.man
-- material-cursors
-- mojave-gtk-theme
-- numix-cursor-theme
-- numix-solarized-gtk-theme
-- pdftowrite
-- pdftowrite.dist
-- plata-theme
-- pop-gtk-theme
-- python313Packages.diagrams
-- python313Packages.diagrams.dist
-- python313Packages.inkex
-- python313Packages.inkex.dist
-- python313Packages.osc-diagram
-- python313Packages.osc-diagram.dist
-- svg2tikz (python313Packages.svg2tikz)
-- svg2tikz.dist (python313Packages.svg2tikz.dist)
-- python314Packages.diagrams
-- python314Packages.diagrams.dist
-- python314Packages.inkex
-- python314Packages.inkex.dist
-- python314Packages.osc-diagram
-- python314Packages.osc-diagram.dist
-- python314Packages.svg2tikz
-- python314Packages.svg2tikz.dist
-- tang
-- tang.man
-- vimix-cursors
-- volantes-cursors
-- wpa_supplicant_gui
+GitHub: https://github.com/NixOS/nixpkgs/pull/517538
+base-commit: 75636a69ad3115ff64d4cb3090e66c8275dda9c2
