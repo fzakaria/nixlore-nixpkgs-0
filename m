@@ -1,46 +1,22 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.152.0 -> 1.152.1
-Date: Thu, 07 May 2026 16:10:09 +0000
-Message-ID: <517738.c4398849668@nixpkgs.nixlore.dev>
-In-Reply-To: <517738@nixpkgs.nixlore.dev>
-References: <517738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap: 2.77 -> 2.78
+Date: Thu, 07 May 2026 16:10:13 +0000
+Message-ID: <517737.r4245673722@nixpkgs.nixlore.dev>
+In-Reply-To: <517737@nixpkgs.nixlore.dev>
+References: <517737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517738#issuecomment-4398849668
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517737#pullrequestreview-4245673722
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 517738 --additional-package matrix-synapse.tests`
-Commit: `464114920d7362e88806d851e291969036dd7460`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 15 packages built:
-
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-plugins.synapse-http-antispam
-- matrix-synapse-plugins.synapse-http-antispam.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-- matrix-synapse.tests.matrix-synapse
-- matrix-synapse.tests.matrix-synapse-workers
+The PR's base branch is set to `master`, but 1002 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 195fce926c57c850f21fc65942d869766b4a8559 9b34c83709d87119cdf1c7ba7be2d61c99759260
+  git push --force-with-lease
+  ```
