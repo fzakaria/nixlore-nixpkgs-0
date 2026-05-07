@@ -1,41 +1,37 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_086/100]_at-spi2-core:_2.58.3_=E2=86=92_2.60.0?=
-Date: Thu, 07 May 2026 18:11:47 +0000
-Message-ID: <517776.patch.4d6728fd227d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_087/100]_baobab:_49.1_=E2=86=92_50.0?=
+Date: Thu, 07 May 2026 18:11:48 +0000
+Message-ID: <517776.patch.7904285487b6@nixpkgs.nixlore.dev>
 In-Reply-To: <517776@nixpkgs.nixlore.dev>
 References: <517776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517776/commits/4d6728fd227d9f31b8d77071578226e30a3e340c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517776/commits/7904285487b68b269af7881ee5e6a49ed7b52e60
 X-GitHub-Login: enzuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/2.58.3...2.60.0
+https://gitlab.gnome.org/GNOME/baobab/-/compare/49.1...50.0
 ---
- pkgs/by-name/at/at-spi2-core/package.nix | 4 ++--
+ pkgs/by-name/ba/baobab/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
-index 9d352c0b3fe9..e9fb97aa8522 100644
---- a/pkgs/by-name/at/at-spi2-core/package.nix
-+++ b/pkgs/by-name/at/at-spi2-core/package.nix
-@@ -29,7 +29,7 @@
+diff --git a/pkgs/by-name/ba/baobab/package.nix b/pkgs/by-name/ba/baobab/package.nix
+index 683551b45e0c..775e5260484f 100644
+--- a/pkgs/by-name/ba/baobab/package.nix
++++ b/pkgs/by-name/ba/baobab/package.nix
+@@ -19,11 +19,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "at-spi2-core";
--  version = "2.58.3";
-+  version = "2.60.0";
- 
-   outputs = [
-     "out"
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "baobab";
+-  version = "49.1";
++  version = "50.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/at-spi2-core/${lib.versions.majorMinor finalAttrs.version}/at-spi2-core-${finalAttrs.version}.tar.xz";
--    hash = "sha256-sPq+psl0LtqMnGdfm4wdG6u6HagtoD6hEDcQIzcXwbA=";
-+    hash = "sha256-gOUMGpfY/WYKP62wLKNYdt+IHCZtPWEI/FtMETYUy5k=";
+     url = "mirror://gnome/sources/baobab/${lib.versions.major finalAttrs.version}/baobab-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-YkPJIAK+fpH13s0klhL6zipKEtN0Kv2IsIapS4dd/+A=";
++    hash = "sha256-VzyE8V9fljpEBQD29DQSySisIzX2tp3LWPGh/lIBAks=";
    };
  
    nativeBuildInputs = [
