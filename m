@@ -1,29 +1,29 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.plover-last-translation: init at 00.2
-Date: Thu, 07 May 2026 08:29:43 +0000
-Message-ID: <517588.patch.e6eb178c41e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.plover-modal-dictionary: init at 0.0.3
+Date: Thu, 07 May 2026 08:29:44 +0000
+Message-ID: <517588.patch.e0a26f0ad6f2@nixpkgs.nixlore.dev>
 In-Reply-To: <517588@nixpkgs.nixlore.dev>
 References: <517588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517588/commits/e6eb178c41e1a278cc25d679fc670ab83b51133f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517588/commits/e0a26f0ad6f2646070f464974b327562769e0929
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plover-last-translation/default.nix       | 42 +++++++++++++++++++
+ .../plover-modal-dictionary/default.nix       | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/plover-last-translation/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/plover-modal-dictionary/default.nix
 
-diff --git a/pkgs/development/python-modules/plover-last-translation/default.nix b/pkgs/development/python-modules/plover-last-translation/default.nix
+diff --git a/pkgs/development/python-modules/plover-modal-dictionary/default.nix b/pkgs/development/python-modules/plover-modal-dictionary/default.nix
 new file mode 100644
-index 000000000000..7f7260565aac
+index 000000000000..78aa6ba8f4b2
 --- /dev/null
-+++ b/pkgs/development/python-modules/plover-last-translation/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/plover-modal-dictionary/default.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -33,15 +33,17 @@ index 000000000000..7f7260565aac
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "plover-last-translation";
-+  version = "0.0.2";
++  pname = "plover-modal-dictionary";
++  # See https://pypi.org/project/plover-modal-dictionary/#history
++  # and https://github.com/Kaoffie/plover_modal_dictionary/issues/3
++  version = "0.0.3";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "nsmarkop";
-+    repo = "plover_last_translation";
-+    tag = finalAttrs.version;
-+    hash = "sha256-G6IvJ/xkayqFR4D3LTPJae2qxRnDpUI0yKTEbtRUxUg=";
++    owner = "Kaoffie";
++    repo = "plover_modal_dictionary";
++    rev = "086f9784377454ace45c333d21ea8ca2666b0a06";
++    hash = "sha256-d5BYkjeGXfoYQibjr5wQFUmXU69dNrewkJ/Gi4c9eEI=";
 +  };
 +
 +  build-system = [
@@ -53,13 +55,13 @@ index 000000000000..7f7260565aac
 +  ];
 +
 +  pythonImportsCheck = [
-+    "plover_last_translation"
++    "plover_modal_dictionary"
 +  ];
 +
 +  meta = {
-+    description = "Plugins for Plover to repeat output";
-+    homepage = "https://github.com/nsmarkop/plover_last_translation";
-+    license = lib.licenses.gpl3Only;
++    description = "Modal Dictionaries for Plover";
++    homepage = "https://github.com/Kaoffie/plover_modal_dictionary";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
 +      pandapip1
 +      ShamrockLee
@@ -67,14 +69,14 @@ index 000000000000..7f7260565aac
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6903928a725c..880f045b9101 100644
+index 880f045b9101..b6a4203f611b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12670,6 +12670,8 @@ self: super: with self; {
+@@ -12672,6 +12672,8 @@ self: super: with self; {
  
-   plover-dict-commands = callPackage ../development/python-modules/plover-dict-commands { };
+   plover-last-translation = callPackage ../development/python-modules/plover-last-translation { };
  
-+  plover-last-translation = callPackage ../development/python-modules/plover-last-translation { };
++  plover-modal-dictionary = callPackage ../development/python-modules/plover-modal-dictionary { };
 +
    plover-stroke = callPackage ../development/python-modules/plover-stroke { };
  
