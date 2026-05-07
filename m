@@ -1,17 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plover_5: 5.0.0.dev2 -> 5.3.0, fix darwin build
-Date: Wed, 06 May 2026 23:35:45 +0000
-Message-ID: <514946.c4392976269@nixpkgs.nixlore.dev>
-In-Reply-To: <514946@nixpkgs.nixlore.dev>
-References: <514946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vscode-utils.buildVscode{,Marketplace}Extension: add drv arg `defaultConfig` for setting the default value of a extension config to a package's `meta.mainProgram` or arbitary value
+Date: Thu, 07 May 2026 00:27:08 +0000
+Message-ID: <514753.rc3198288635@nixpkgs.nixlore.dev>
+In-Reply-To: <514753.patch.53e2a4f555a1@nixpkgs.nixlore.dev>
+References: <514753@nixpkgs.nixlore.dev> <514753.patch.53e2a4f555a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514946#issuecomment-4392976269
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514753#discussion_r3198288635
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks more complete than the update I have locally.
+> diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
 
-If you have access to a macOS environment, could you help check its functionality?
+Do we fail if the expression does not match? or is that not feasible here?
