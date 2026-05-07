@@ -1,36 +1,29 @@
-From: "Fede Barcelona" <fede_rico_94@hotmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.sysdiglabs_sysdig: 3.7.2 -> 3.8.1
-Date: Thu, 07 May 2026 07:51:55 +0000
-Message-ID: <517578.patch.f921c2342164@nixpkgs.nixlore.dev>
-In-Reply-To: <517578@nixpkgs.nixlore.dev>
-References: <517578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2026-04-26 -> 0-unstable-2026-05-05
+Date: Thu, 07 May 2026 07:53:43 +0000
+Message-ID: <517572.c4395220602@nixpkgs.nixlore.dev>
+In-Reply-To: <517572@nixpkgs.nixlore.dev>
+References: <517572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517578/commits/f921c234216495ef7c7802ec22e9babdfef7e47e
-X-GitHub-Login: tembleking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517572#issuecomment-4395220602
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@nadiaholmquist wants to merge this PR.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 736ef9124aa2..1357bf70fe4f 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1274,11 +1274,11 @@
-     "vendorHash": "sha256-R/+PS4cUtr8/twUXOPRiVweb5I9NNiD6mGOcAFr9IDs="
-   },
-   "sysdiglabs_sysdig": {
--    "hash": "sha256-g1al4OJTbnnOIT6ZsjMhEzB+dXvMrBUzctw+Jh2uFYI=",
-+    "hash": "sha256-yjuh6JVIt+FYVe9yILORklwt/KiBFcjmZnEHf5oeQQw=",
-     "homepage": "https://registry.terraform.io/providers/sysdiglabs/sysdig",
-     "owner": "sysdiglabs",
-     "repo": "terraform-provider-sysdig",
--    "rev": "v3.7.2",
-+    "rev": "v3.8.1",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-HjrB7C0KaLJz9NVLfZdq5EZbNbF9lJPxSkQwnWUF978="
-   },
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nadiaholmquist is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nadiaholmquist is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
