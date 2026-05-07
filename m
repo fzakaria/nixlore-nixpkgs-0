@@ -1,28 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.18.1-unstable-2026-04-24 -> 0-unstable-2026-05-06
-Date: Thu, 07 May 2026 12:16:22 +0000
-Message-ID: <517574.c4397010943@nixpkgs.nixlore.dev>
-In-Reply-To: <517574@nixpkgs.nixlore.dev>
-References: <517574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podofo_0_10: 0.10.5 -> 0.10.6
+Date: Thu, 07 May 2026 12:18:21 +0000
+Message-ID: <517642.c4397024441@nixpkgs.nixlore.dev>
+In-Reply-To: <517642@nixpkgs.nixlore.dev>
+References: <517642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517574#issuecomment-4397010943
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517642#issuecomment-4397024441
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Vonfry wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Vonfry is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 517642`
+Commit: `50c473dad97d579f16ff3dc8898a6fea23dea00e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- calibre
+- calibre-no-speech
+- cie-middleware-linux
+- convertx
+- gimagereader
+- gimagereader-qt
+- horizon-eda
+- krename
+- podofo_0_10
+- podofo_0_10.dev
+- python313Packages.horizon-eda
+- python314Packages.horizon-eda
+- scribus
+- sla2pdf
+- sla2pdf.dist
+- tests.config-nix-unit
+- unbook
