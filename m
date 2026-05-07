@@ -1,46 +1,32 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aggregateModules: disable preferLocalBuild
-Date: Thu, 07 May 2026 06:39:36 +0000
-Message-ID: <517562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aggregateModules: disable preferLocalBuild
+Date: Thu, 07 May 2026 06:39:37 +0000
+Message-ID: <517562.patch.6cc545b4ff9f@nixpkgs.nixlore.dev>
+In-Reply-To: <517562@nixpkgs.nixlore.dev>
+References: <517562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517562/commits/6cc545b4ff9fd199be4385f8fd47cec8cac7c20d
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS test] kernel-generic.linux_7_0.
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517562
-base-commit: ec2ff542cea163f891e6216458384ea63326cd8a
+ pkgs/os-specific/linux/kmod/aggregator.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kmod/aggregator.nix b/pkgs/os-specific/linux/kmod/aggregator.nix
+index 153eda3a7eef..fd93261b7424 100644
+--- a/pkgs/os-specific/linux/kmod/aggregator.nix
++++ b/pkgs/os-specific/linux/kmod/aggregator.nix
+@@ -11,6 +11,9 @@ buildEnv {
+ 
+   paths = modules;
+ 
++  # buildEnv is preferLocalBuild by default, but this is a bit less trivial, compiling C code
++  derivationArgs.preferLocalBuild = false;
++
+   postBuild = ''
+     source ${stdenvNoCC}/setup
+ 
