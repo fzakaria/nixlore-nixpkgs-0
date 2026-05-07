@@ -1,48 +1,59 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] alice: use installFonts, cleanup
-Date: Thu, 07 May 2026 19:37:07 +0000
-Message-ID: <517793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] alice: use installFonts
+Date: Thu, 07 May 2026 19:37:08 +0000
+Message-ID: <517793.patch.2642483b014a@nixpkgs.nixlore.dev>
+In-Reply-To: <517793@nixpkgs.nixlore.dev>
+References: <517793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517793/commits/2642483b014ad16977e41f6a7037a0788ca0603a
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #495640
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517793
-base-commit: 46f7cde1b5ac4d04381f736014ebc635cb00cbc9
+ pkgs/by-name/al/alice/package.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/al/alice/package.nix b/pkgs/by-name/al/alice/package.nix
+index daf66b775658..72f5dd246242 100644
+--- a/pkgs/by-name/al/alice/package.nix
++++ b/pkgs/by-name/al/alice/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchzip,
++  installFonts,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -10,7 +11,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   outputs = [
+     "out"
+-    "woff2"
++    "webfont"
+   ];
+ 
+   src = fetchzip {
+@@ -21,17 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-p+tE3DECfJyBIPyafGZ8jDYQ1lPb+iAnEwLyaUy7DW0=";
+   };
+ 
+-  dontBuild = true;
+-
+-  installPhase = ''
+-    runHook preInstall
++  nativeBuildInputs = [ installFonts ];
+ 
+-    install -m444 -Dt $out/share/fonts/truetype fonts/ttf/*.ttf
+-    install -m444 -Dt $out/share/fonts/opentype fonts/otf/*.otf
+-    install -m444 -Dt $woff2/share/fonts/woff2 fonts/webfonts/*.woff2
+-
+-    runHook postInstall
+-  '';
++  dontBuild = true;
+ 
+   meta = {
+     description = "Open-source font by Ksenia Erulevich";
