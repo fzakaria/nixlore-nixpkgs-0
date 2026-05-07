@@ -1,27 +1,19 @@
-From: "cohei" <cohei@users.noreply.github.com>
+From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ccusage: init at 18.0.11
-Date: Thu, 07 May 2026 07:19:14 +0000
-Message-ID: <453892.rc3199598321@nixpkgs.nixlore.dev>
-In-Reply-To: <453892.patch.8ea8d55e476e@nixpkgs.nixlore.dev>
-References: <453892@nixpkgs.nixlore.dev> <453892.patch.8ea8d55e476e@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 12:38:46 +0000
+Message-ID: <453892.c4397162422@nixpkgs.nixlore.dev>
+In-Reply-To: <453892@nixpkgs.nixlore.dev>
+References: <453892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453892#discussion_r3199598321
-X-GitHub-Login: cohei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453892#issuecomment-4397162422
+X-GitHub-Login: v3rm1n0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cc/ccusage/package.nix b/pkgs/by-name/cc/ccusage/package.nix
-> @@ -0,0 +1,104 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchFromGitHub,
-> +  makeBinaryWrapper,
-> +  nodejs_24,
-> +  pnpm_10,
-
-https://nixos.org/manual/nixpkgs/stable/#javascript-pnpm
-
-> It is highly recommended to use a pinned version of pnpm (i.e., pnpm_9 or pnpm_10), to increase future reproducibility.
+The package currently fails at runtime with a missing consola dependency:
+```
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'consola' imported from
+/nix/store/…-ccusage-18.0.11/lib/ccusage/dist/logger-ldmLz8fy.js
+```
