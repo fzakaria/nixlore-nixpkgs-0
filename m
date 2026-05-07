@@ -1,15 +1,49 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] Merge master into staging-nixos
-Date: Thu, 07 May 2026 20:26:39 +0000
-Message-ID: <517803.patch.622ac2c5622e@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] fish: 4.7.0 -> 4.7.1
+Date: Thu, 07 May 2026 20:26:40 +0000
+Message-ID: <517803.patch.6596b883c07c@nixpkgs.nixlore.dev>
 In-Reply-To: <517803@nixpkgs.nixlore.dev>
 References: <517803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517803/commits/622ac2c5622e73a1f66142f81b74bea481c48c1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517803/commits/6596b883c07c1265f935ff6ebe5c492f84c59f79
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 622ac2c5622e73a1f66142f81b74bea481c48c1e is a merge and has no patch of its own.]
+Changelog: https://github.com/fish-shell/fish-shell/releases/tag/4.7.1
+Diff: https://github.com/fish-shell/fish-shell/compare/4.7.0...4.7.1
+---
+ pkgs/by-name/fi/fish/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
+index d6eead7cd42e..a0af663f595a 100644
+--- a/pkgs/by-name/fi/fish/package.nix
++++ b/pkgs/by-name/fi/fish/package.nix
+@@ -148,13 +148,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fish";
+-  version = "4.7.0";
++  version = "4.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "fish-shell";
+     repo = "fish-shell";
+     tag = finalAttrs.version;
+-    hash = "sha256-LzpWSxhUMcJytxUoD7SZyLc/+hiL6CAyL/0FNbvBk1M=";
++    hash = "sha256-u0mBdWkxP4zI6NUhJ0LJrEDrbAAfTDi8IapsWWC9yWc=";
+   };
+ 
+   env = {
+@@ -167,7 +167,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src patches;
+-    hash = "sha256-WS7FWws1dIuVM9gE1PBnDZpUcRu96fWR80Az4Q+tZpI=";
++    hash = "sha256-d4YA9fnDQyfyK675nP+tiTqJ1o2jqjwPHU1trXd8MCA=";
+   };
+ 
+   patches = [
