@@ -1,21 +1,24 @@
-From: "RowanTL" <RowanTL@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: manim-slides: presentation not working
-Date: Sun, 26 Apr 2026 23:53:55 +0000
-Message-ID: <440756.c4323343057@nixpkgs.nixlore.dev>
-In-Reply-To: <440756@nixpkgs.nixlore.dev>
-References: <440756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] home-assistant-custom-components.meshcore_ha: init at 2.1.3
+Date: Thu, 07 May 2026 16:03:56 +0000
+Message-ID: <440915.rc3202895036@nixpkgs.nixlore.dev>
+In-Reply-To: <440915.rc2403040889@nixpkgs.nixlore.dev>
+References: <440915@nixpkgs.nixlore.dev> <440915.rc2403040889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440756#issuecomment-4323343057
-X-GitHub-Login: RowanTL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440915#discussion_r3202895036
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Came across this issue when trying to fix `qtpy.QtBindingsNotFoundError: No Qt bindings could be found` as raised in the last comment.
+> diff --git a/pkgs/servers/home-assistant/custom-components/meshcore_ha/package.nix b/pkgs/servers/home-assistant/custom-components/meshcore_ha/package.nix
+> @@ -0,0 +1,33 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  buildHomeAssistantComponent,
+> +  ruff,
 
-For somebody looking at this in the future and wanting to save hours of work, I'd thought I'd share my solution (after torturing Gemini). My setup involves using uv to provide the qt bindings, manimCE, and manim-slides. 
-
-[My flake.nix behemoth](https://github.com/RowanTL/manim-projects/blob/f736481d1a4e6425b74f3d48a674e2258937f3ec/flake.nix)
-
-Still new to nix.
+```suggestion
+```
