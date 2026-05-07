@@ -1,50 +1,43 @@
-From: "c6rg0" <c6rg0@users.noreply.github.com>
+From: "c6rg0" <gdrozbik08@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anki: 25.09.2 -> 25.09.3
-Date: Thu, 07 May 2026 13:41:36 +0000
-Message-ID: <517686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anki: 25.09.2 -> 25.09.3
+Date: Thu, 07 May 2026 13:41:37 +0000
+Message-ID: <517686.patch.210811905c76@nixpkgs.nixlore.dev>
+In-Reply-To: <517686@nixpkgs.nixlore.dev>
+References: <517686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517686/commits/210811905c766ca7b1434da28d8b0be548edfbce
 X-GitHub-Login: c6rg0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ankitects/anki/releases/tag/25.09.3
-
-## Things done
-
-- Removed `flask-cors` from dependencies since `uv.lock` no longer depends on it.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517686
-base-commit: 1a228f0f801b8cd06eb816f5526a9f798917b378
+ pkgs/by-name/an/anki/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
+index a2eece5add07..90901a70c01c 100644
+--- a/pkgs/by-name/an/anki/package.nix
++++ b/pkgs/by-name/an/anki/package.nix
+@@ -37,10 +37,10 @@ let
+   yarn-berry = yarn-berry_4;
+ 
+   pname = "anki";
+-  version = "25.09.2";
++  version = "25.09.3";
+   rev = "3890e12c9e48c028c3f12aa58cb64bd9f8895e30";
+ 
+-  srcHash = "sha256-0hLTQR7f7s58DUgAZbDeREMee6VrqAKHyhS1Hs/Em1A=";
++  srcHash = "sha256-vpAWrZAXqm775sn1I5unPb8L9cqaRqPrVEc4A8SxPOk=";
+   cargoHash = "sha256-qcB+r9VzBz6ACZaXPL26MOxxtb/h2OIuxyc54vUgfPM=";
+   yarnHash = "sha256-EmKeHORr/+qsDzAwtearMi7qodcCgjeAQcy+79HL7Vg=";
+   pythonDeps =
+@@ -58,7 +58,6 @@ let
+       # aqt runtime deps
+       beautifulsoup4
+       flask
+-      flask-cors
+       jsonschema
+       pip-system-certs
+       pyqt6
