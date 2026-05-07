@@ -1,19 +1,26 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tracecompass: init at 11.2.0
-Date: Tue, 05 May 2026 06:22:01 +0000
-Message-ID: <478786.r4225717106@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 18:46:00 +0000
+Message-ID: <478786.c4400091567@nixpkgs.nixlore.dev>
 In-Reply-To: <478786@nixpkgs.nixlore.dev>
 References: <478786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478786#pullrequestreview-4225717106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478786#issuecomment-4400091567
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+nixpkgs-vet complains:
 
-LGTM, builds, runs.
+> building '/nix/store/bp3wh55fx8n3gqa0qgalrmm2nbjl5vd6-nixpkgs-vet.drv'...
+> - Attribute `pkgs.tracecompass` is a new package with `strictDeps` unset or set to `false`.
+  Please enable `strictDeps = true;` in pkgs/by-name/tr/tracecompass/package.nix.
+ (NPV-164)
+> - Attribute `pkgs.tracecompass` is a new package with `__structuredAttrs` unset or set to `false`.
+  Please enable `__structuredAttrs = true;` in pkgs/by-name/tr/tracecompass/package.nix.
+ (NPV-166)
+This PR introduces additional instances of discouraged patterns as listed above. Please fix them before merging.
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+@lvanasse: Can you fix please?
