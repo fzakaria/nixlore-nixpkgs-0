@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "enzuru" <enzuru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eiskaltdcpp: fix broken brace expansion in postPatch
+Subject: [PATCH 029/100] Merge master into staging-next
 Date: Thu, 07 May 2026 18:10:50 +0000
-Message-ID: <517593.merged.1778177450@nixpkgs.nixlore.dev>
-In-Reply-To: <517593@nixpkgs.nixlore.dev>
-References: <517593@nixpkgs.nixlore.dev>
+Message-ID: <517776.patch.f9a663aeaadb@nixpkgs.nixlore.dev>
+In-Reply-To: <517776@nixpkgs.nixlore.dev>
+References: <517776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517593
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517776/commits/f9a663aeaadb32cbf821b909b0f9f4d99a150794
+X-GitHub-Login: enzuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e70bc2068023c115fb1a423071930a2f2729570.
+[nixlore: commit f9a663aeaadb32cbf821b909b0f9f4d99a150794 is a merge and has no patch of its own.]
