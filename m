@@ -1,15 +1,15 @@
 From: "enzuru" <enzuru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] sdl3: 3.4.4 -> 3.4.8 (#515836)
-Date: Thu, 07 May 2026 18:10:27 +0000
-Message-ID: <517776.patch.f9b237c619b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] sdl2-compat: 2.32.66 -> 2.32.68 (#515833)
+Date: Thu, 07 May 2026 18:10:28 +0000
+Message-ID: <517776.patch.e62fc499776d@nixpkgs.nixlore.dev>
 In-Reply-To: <517776@nixpkgs.nixlore.dev>
 References: <517776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517776/commits/f9b237c619b53d3ae9e7a0a61c8991b04f191b1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517776/commits/e62fc499776d214acea838aced38eb21583ac22f
 X-GitHub-Login: enzuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f9b237c619b53d3ae9e7a0a61c8991b04f191b1e is a merge and has no patch of its own.]
+[nixlore: commit e62fc499776d214acea838aced38eb21583ac22f is a merge and has no patch of its own.]
