@@ -1,17 +1,19 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-runner: 1.8.1 -> 1.9.0
-Date: Thu, 07 May 2026 21:34:10 +0000
-Message-ID: <517017.c4401342634@nixpkgs.nixlore.dev>
-In-Reply-To: <517017@nixpkgs.nixlore.dev>
-References: <517017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.tomlua: init at 1.1.5
+Date: Thu, 07 May 2026 22:13:36 +0000
+Message-ID: <516854.c4401567323@nixpkgs.nixlore.dev>
+In-Reply-To: <516854@nixpkgs.nixlore.dev>
+References: <516854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517017#issuecomment-4401342634
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516854#issuecomment-4401567323
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you are super fast <3
+Ok. So, it appears to work fine now on the luarocks version.
 
-he merged the PR before I even saw the notification
+It uses only the nix-generated wrapper, excludes the wrapper luarocks adds which does the exact same thing minus an extra path, and no longer uses the makefile to patch the file directly with the cpath addition.
+
+I think this is good enough?
