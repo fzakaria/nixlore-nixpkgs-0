@@ -1,48 +1,22 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "ashuramaruzxc" <ashuramaruzxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pycasperglow: init at 1.2.0
-Date: Thu, 07 May 2026 07:26:12 +0000
-Message-ID: <506216.c4395048971@nixpkgs.nixlore.dev>
-In-Reply-To: <506216@nixpkgs.nixlore.dev>
-References: <506216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: add Krisp patcher
+Date: Thu, 07 May 2026 07:27:02 +0000
+Message-ID: <506089.c4395054938@nixpkgs.nixlore.dev>
+In-Reply-To: <506089@nixpkgs.nixlore.dev>
+References: <506089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506216#issuecomment-4395048971
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506089#issuecomment-4395054938
+X-GitHub-Login: ashuramaruzxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> No, it's specifically the Python script added in this PR, which I've pulled in as a patch against my nixpkgs.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Please provide your system information, 
+kernel version,
+discord version, etc 
+and steps to reproduce
 
-Command: `nixpkgs-review pr 506216`
-Commit: [`20622f4bc543d87493da49fd9bfd3742f38d6ef8`](https://github.com/NixOS/nixpkgs/commit/20622f4bc543d87493da49fd9bfd3742f38d6ef8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/20622f4bc543d87493da49fd9bfd3742f38d6ef8..pull/506216/head))
-Merge: [`e6b00dacc82cc2eeb8fb83118f15a0523b595313`](https://github.com/NixOS/nixpkgs/commit/e6b00dacc82cc2eeb8fb83118f15a0523b595313)
-
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/25481365719
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.pycasperglow
-- python313Packages.pycasperglow.dist
-- python314Packages.pycasperglow
-- python314Packages.pycasperglow.dist
-- tests.home-assistant-components.casper_glow
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- tests.home-assistant-components.casper_glow
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.pycasperglow
-- python313Packages.pycasperglow.dist
-- python314Packages.pycasperglow
-- python314Packages.pycasperglow.dist
+I've tried keeping discord open with this patch already over 30 hours and it doesn't seem to leak memory with this patch on both x86_64-linux and aarch64-darwin
