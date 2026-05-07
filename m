@@ -1,17 +1,19 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lasuite-meet{,-frontend}: 0.14.0 -> 0.15.0; lasuite-meet: refactor; nixos/lasuite-meet: refactor; nixos/lasuite-meet: add addons settings
-Date: Thu, 07 May 2026 07:41:28 +0000
-Message-ID: <517396.rc3199722022@nixpkgs.nixlore.dev>
-In-Reply-To: <517396.rc3197106029@nixpkgs.nixlore.dev>
-References: <517396@nixpkgs.nixlore.dev> <517396.rc3197106029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crosvm: enable gfxstream cargo feature
+Date: Thu, 07 May 2026 07:49:04 +0000
+Message-ID: <517528.c4395191443@nixpkgs.nixlore.dev>
+In-Reply-To: <517528@nixpkgs.nixlore.dev>
+References: <517528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517396#discussion_r3199722022
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517528#issuecomment-4395191443
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lasuite-meet/package-lock.json b/pkgs/by-name/la/lasuite-meet/package-lock.json
+> * `nix build .#crosvm` succeeds; cargo tests pass
+> 
+>     * `ldd $out/bin/crosvm` shows `libgfxstream_backend.so.0` linked alongside `libvirglrenderer.so.1`
 
-https://github.com/suitenumerique/meet/pull/1321
+Have you tested it actually works?
