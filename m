@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fakecloud: init at 0.13.3, buildGithubBinary: init
-Date: Thu, 07 May 2026 17:17:14 +0000
-Message-ID: <517036.rc3203381438@nixpkgs.nixlore.dev>
-In-Reply-To: <517036.rc3202929631@nixpkgs.nixlore.dev>
-References: <517036@nixpkgs.nixlore.dev> <517036.rc3202929631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packetdrill: unstable-2020-08-22 -> 2.0-unstable-2026-04-29
+Date: Thu, 07 May 2026 19:01:57 +0000
+Message-ID: <516644.merged.1778180517@nixpkgs.nixlore.dev>
+In-Reply-To: <516644@nixpkgs.nixlore.dev>
+References: <516644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517036#discussion_r3203381438
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516644
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/github-binary/update.nix b/pkgs/build-support/github-binary/update.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    echo "buildGithubBinary update: $sources_json not found (run from inside the nixpkgs checkout)" >&2
-> +    exit 1
-> +  fi
-> +
-> +  old_version=$(jq --raw-output ".version" < "$sources_json")
-> +  latest_version=$(curl -s "https://api.github.com/repos/${owner}/${repo}/releases?per_page=1" \
-> +    | jq --raw-output ".[0].tag_name" \
-> +    | sed 's/^${tagPrefix}//')
-
-this can likely all be done in jq btw
+Merged into master as c39cb89e2a89be0242607015006c55641d651022.
