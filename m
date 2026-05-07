@@ -1,99 +1,48 @@
-From: "singhc7" <singhc7@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] hyprland: 0.52.1 -> 0.52.2
-Date: Thu, 07 May 2026 19:36:55 +0000
-Message-ID: <517788.c4400466579@nixpkgs.nixlore.dev>
-In-Reply-To: <517788@nixpkgs.nixlore.dev>
-References: <517788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] alice: use installFonts, cleanup
+Date: Thu, 07 May 2026 19:37:07 +0000
+Message-ID: <517793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517788#issuecomment-4400466579
-X-GitHub-Login: singhc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517793
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Part of #495640
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 517788`
-Commit: [`5ecd8e4e01c94ce7be9913e2550e56fba18e54f9`](https://github.com/NixOS/nixpkgs/commit/5ecd8e4e01c94ce7be9913e2550e56fba18e54f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ecd8e4e01c94ce7be9913e2550e56fba18e54f9..pull/517788/head))
-Merge: [`bceacd8f6a8080ba997b18ca309107c4a4d43fb0`](https://github.com/NixOS/nixpkgs/commit/bceacd8f6a8080ba997b18ca309107c4a4d43fb0)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/singhc7/nixpkgs-review-gha/actions/runs/25517003264
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 28 packages built:
-
-- grimblast
-- hdrop
-- hyprland
-- hyprland.dev
-- hyprland.man
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hypr-darkwindow
-- hyprlandPlugins.hypr-dynamic-cursors
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprexpo
-- hyprlandPlugins.hyprfocus
-- hyprlandPlugins.hyprgrass
-- hyprlandPlugins.hyprscrolling
-- hyprlandPlugins.hyprspace
-- hyprlandPlugins.hyprsplit
-- hyprlandPlugins.hyprtrails
-- hyprlandPlugins.hyprwinwrap
-- hyprlandPlugins.xtra-dispatchers
-- hyprpanel
-- hyprshade
-- hyprshade.dist
-- hyprshell
-- hyprshot
-- nwg-panel
-- nwg-panel.dist
-- xdg-desktop-portal-hyprland
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 28 packages built:
-
-- grimblast
-- hdrop
-- hyprland
-- hyprland.dev
-- hyprland.man
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hypr-darkwindow
-- hyprlandPlugins.hypr-dynamic-cursors
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprexpo
-- hyprlandPlugins.hyprfocus
-- hyprlandPlugins.hyprgrass
-- hyprlandPlugins.hyprscrolling
-- hyprlandPlugins.hyprspace
-- hyprlandPlugins.hyprsplit
-- hyprlandPlugins.hyprtrails
-- hyprlandPlugins.hyprwinwrap
-- hyprlandPlugins.xtra-dispatchers
-- hyprpanel
-- hyprshade
-- hyprshade.dist
-- hyprshell
-- hyprshot
-- nwg-panel
-- nwg-panel.dist
-- xdg-desktop-portal-hyprland
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/517793
+base-commit: 46f7cde1b5ac4d04381f736014ebc635cb00cbc9
