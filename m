@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyportainer: 1.0.38 -> 1.0.39
-Date: Thu, 07 May 2026 12:49:07 +0000
-Message-ID: <517511.merged.1778158147@nixpkgs.nixlore.dev>
-In-Reply-To: <517511@nixpkgs.nixlore.dev>
-References: <517511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbedtls: enable __structuredAttrs
+Date: Thu, 07 May 2026 12:54:56 +0000
+Message-ID: <517450.c4397275546@nixpkgs.nixlore.dev>
+In-Reply-To: <517450@nixpkgs.nixlore.dev>
+References: <517450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517511
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517450#issuecomment-4397275546
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd84e6d86736f462fb98aa4f0c6122598ba7ad78.
+I think it's probably worth splitting this PR into two: one to cover the refactor that triggers the mass rebuild, and one for the new package.
