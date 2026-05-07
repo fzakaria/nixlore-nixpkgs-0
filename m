@@ -1,17 +1,15 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yb: 0.1.0 -> 0.4.2, rewrite in Rust
-Date: Thu, 07 May 2026 07:24:39 +0000
-Message-ID: <514826.rc3199631289@nixpkgs.nixlore.dev>
-In-Reply-To: <514826.rc3178850327@nixpkgs.nixlore.dev>
-References: <514826@nixpkgs.nixlore.dev> <514826.rc3178850327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plover_5: 5.0.0.dev2 -> 5.3.0, fix darwin build
+Date: Thu, 07 May 2026 07:41:54 +0000
+Message-ID: <514946.c4395147971@nixpkgs.nixlore.dev>
+In-Reply-To: <514946@nixpkgs.nixlore.dev>
+References: <514946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514826#discussion_r3199631289
-X-GitHub-Login: douzebis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514946#issuecomment-4395147971
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/yb.nix b/nixos/tests/yb.nix
-
-@SuperSandro2000  I think this is what the code currently implements. Please have a look.
+Whoops, saw the `RuntimeError: libshiboken: Please destroy the QApplication singleton before creating a new QApplication instance` rather than the actual error at the top. Doing the standard `chmod a+rw /dev/uinput` fixed it.
