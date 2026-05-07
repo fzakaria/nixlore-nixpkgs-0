@@ -1,47 +1,24 @@
-From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] turtle-build: add nix-update-script
-Date: Thu, 07 May 2026 11:45:16 +0000
-Message-ID: <517644.patch.e58f166317c1@nixpkgs.nixlore.dev>
-In-Reply-To: <517644@nixpkgs.nixlore.dev>
-References: <517644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.11] nextcloud{32,33}Apps: add oidc, update all
+Date: Thu, 07 May 2026 11:51:15 +0000
+Message-ID: <517585.c4396845373@nixpkgs.nixlore.dev>
+In-Reply-To: <517585@nixpkgs.nixlore.dev>
+References: <517585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517644/commits/e58f166317c16a082434b199f9a1706fece3680b
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517585#issuecomment-4396845373
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/turtle-build/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+I cleared the mess, there is no more diff between 25.11 and master
 
-diff --git a/pkgs/by-name/tu/turtle-build/package.nix b/pkgs/by-name/tu/turtle-build/package.nix
-index 2769e7c46218..03962bdf8073 100644
---- a/pkgs/by-name/tu/turtle-build/package.nix
-+++ b/pkgs/by-name/tu/turtle-build/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -17,9 +19,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-JZU0Xam4NPiOHdXDtJsTBjOQnaDWReSZMD33sQxeUzQ=";
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Ninja-compatible build system for high-level programming languages written in Rust";
-     homepage = "https://github.com/raviqqe/turtle-build";
-+    changelog = "https://github.com/raviqqe/turtle-build/releases/tag/v${finalAttrs.version}";
-     license = with lib.licenses; [
-       asl20
-       mit
+```
+[nixos@nixos:~/nixpkgs]$ git diff origin/master -- pkgs/servers/nextcloud/packages/nextcloud-apps.json
+
+[nixos@nixos:~/nixpkgs]$ git diff origin/master -- pkgs/servers/nextcloud/packages/32.json
+
+[nixos@nixos:~/nixpkgs]$ git diff origin/master -- pkgs/servers/nextcloud/packages/33.json
+
+```
