@@ -1,44 +1,27 @@
-From: "Sebastian August Snoer" <ssnoer@proton.me>
+From: "ssnoer" <ssnoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.run-nvim: fix license
-Date: Thu, 07 May 2026 15:11:27 +0000
-Message-ID: <517720.patch.b9cf1dea501a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.run-nvim: fix incorrect license
+Date: Thu, 07 May 2026 15:13:04 +0000
+Message-ID: <517720.c4398371702@nixpkgs.nixlore.dev>
 In-Reply-To: <517720@nixpkgs.nixlore.dev>
 References: <517720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517720/commits/b9cf1dea501a22f1e09e3bff4634a75bc3c20daa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517720#issuecomment-4398371702
 X-GitHub-Login: ssnoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 84d5eac84a7e..58b4f03611fa 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -3892,7 +3892,7 @@ assertNoAdditions {
-     };
-   });
- 
--  run-nvim = super.run-nvim.overrideAttrs {
-+  run-nvim = super.run-nvim.overrideAttrs (old: {
-     dependencies = [
-       self.telescope-nvim
-     ];
-@@ -3902,7 +3902,11 @@ assertNoAdditions {
-       # Issue: https://github.com/NixOS/nixpkgs/issues/394939
-       self.plenary-nvim
-     ];
--  };
-+
-+    meta = old.meta // {
-+      license = lib.licenses.gpl3Only;
-+    };
-+  });
- 
-   rust-tools-nvim = super.rust-tools-nvim.overrideAttrs {
-     dependencies = [ self.nvim-lspconfig ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517720 --package vimPlugins.run-nvim`
+Commit: `305bfe0c7871c1d0cc9a2035475acde8d202e0f3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.run-nvim
