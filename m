@@ -1,27 +1,20 @@
-From: "rcambrj" <rcambrj@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lmstudio: Fix signing on Darwin
-Date: Thu, 07 May 2026 15:59:03 +0000
-Message-ID: <507139.c4398746437@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 16:20:09 +0000
+Message-ID: <507139.c4398930451@nixpkgs.nixlore.dev>
 In-Reply-To: <507139@nixpkgs.nixlore.dev>
 References: <507139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507139#issuecomment-4398746437
-X-GitHub-Login: rcambrj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507139#issuecomment-4398930451
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Okay @rcambrj @deftdawg assuming I didn't make a total dog's breakfast of the git here, I _think_ we should be set. One last tire kick?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Worked for me, launched and was able to inference: 
+> NIXPKGS_ALLOW_UNFREE=1 nix build "github:nixos/nixpkgs?ref=62a495430046ed6326b8a5ae108eb415b4de3168#lmstudio" --impure
 
-Command: `nixpkgs-review pr 507139`
-Commit: `62a495430046ed6326b8a5ae108eb415b4de3168`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lmstudio
+Merge it! 🚀
