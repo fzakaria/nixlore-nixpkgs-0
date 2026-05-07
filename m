@@ -1,78 +1,45 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] COSMIC stable 1.0.12
-Date: Thu, 07 May 2026 07:52:17 +0000
-Message-ID: <517052.c4395210901@nixpkgs.nixlore.dev>
-In-Reply-To: <517052@nixpkgs.nixlore.dev>
-References: <517052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.tomlua: init at 1.1.5
+Date: Thu, 07 May 2026 08:10:26 +0000
+Message-ID: <516854.rc3199883789@nixpkgs.nixlore.dev>
+In-Reply-To: <516854.rc3198152436@nixpkgs.nixlore.dev>
+References: <516854@nixpkgs.nixlore.dev> <516854.rc3198152436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517052#issuecomment-4395210901
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516854#discussion_r3199883789
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -1240,6 +1240,42 @@ in
+> [...]
+> +      __structuredAttrs = true;
+> +      strictDeps = true;
+> +      src = fetchFromGitHub {
+> +        owner = "BirdeeHub";
+> +        repo = "tomlua";
+> +        tag = "v${finalAttrs.version}";
+> +        hash = "sha256-kdvMDU6pkB/AEmUKlcKyNLMgWbLC6A4454UnA+WlDkM=";
+> +      };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> It would be at least the same amount of code
 
-Command: `nixpkgs-review pr 517052 --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-noxwayland`
-Commit: `3dc7be1fe354f2890b70d0bb3ca592c0e7ba936c`
+The amount of boilerplate is not what increases the maintenance burden. It's the segregation of packages and updates.
 
----
-### `x86_64-linux`
+> but buildLuarocksPackage has several bugs
 
-  :white_check_mark: 4 tests built:
+I do not know of a bug that makes it impossible to use it to package tomlua. We already have luarocks packages that need to be built before the `checkPhase`.
 
-- nixosTests.cosmic
-- nixosTests.cosmic-autologin
-- nixosTests.cosmic-autologin-noxwayland
-- nixosTests.cosmic-noxwayland
+> fixing it has proven to be very difficult to get a change accepted for
 
-  :white_check_mark: 45 packages built:
+We've had that discussion before. I'm not going to engage again here.
 
-- cosmic-applets
-- cosmic-applibrary
-- cosmic-bg
-- cosmic-comp
-- cosmic-comp.debug
-- cosmic-design-demo
-- cosmic-edit
-- cosmic-ext-applet-caffeine
-- cosmic-ext-applet-external-monitor-brightness
-- cosmic-ext-applet-minimon
-- cosmic-ext-applet-privacy-indicator
-- cosmic-ext-applet-sysinfo
-- cosmic-ext-applet-weather
-- cosmic-ext-calculator
-- cosmic-ext-tweaks
-- cosmic-files
-- cosmic-greeter
-- cosmic-icons
-- cosmic-idle
-- cosmic-initial-setup
-- cosmic-launcher
-- cosmic-notifications
-- cosmic-osd
-- cosmic-panel
-- cosmic-player
-- cosmic-randr
-- cosmic-reader
-- cosmic-screenshot
-- cosmic-session
-- cosmic-settings
-- cosmic-settings-daemon
-- cosmic-store
-- cosmic-term
-- cosmic-wallpapers
-- cosmic-workspaces-epoch
-- cosmic-workspaces-epoch.debug
-- examine
-- forecast
-- libcosmicAppHook
-- miro
-- oboete
-- quick-webapps
-- tasks
-- xdg-desktop-portal-cosmic
-- xdg-desktop-portal-cosmic.debug
+> I don't really want to use it.
+
+Again, that's not reason enough. Your contribution has to be maintained by the Lua/Neovim teams, not just you.
+
+> My submission has an auto update script where it is currently which should run as part of the main nixpkgs update. So, auto updates are not a worry.
+
+And those update PRs would be separate from the bulk luaPackages updates, pinging the Lua team (in addition to the bulk update PRs). Why do that if we don't need to?
