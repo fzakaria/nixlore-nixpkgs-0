@@ -1,17 +1,27 @@
-From: "ku1ik" <ku1ik@users.noreply.github.com>
+From: "c6rg0" <c6rg0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciinema-agg: 1.7.0 -> 1.8.1
-Date: Thu, 07 May 2026 13:47:52 +0000
-Message-ID: <517398.c4397679888@nixpkgs.nixlore.dev>
-In-Reply-To: <517398@nixpkgs.nixlore.dev>
-References: <517398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.8.1 -> 2.9.0
+Date: Thu, 07 May 2026 13:48:35 +0000
+Message-ID: <517429.c4397685967@nixpkgs.nixlore.dev>
+In-Reply-To: <517429@nixpkgs.nixlore.dev>
+References: <517429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517398#issuecomment-4397679888
-X-GitHub-Login: ku1ik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517429#issuecomment-4397685967
+X-GitHub-Login: c6rg0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re `meta.description` -  it also supports asciicast v1 and v3 now, so an updated description could be sth like this:
+## `nixpkgs-review` result
 
-"Command-line tool for generating animated GIF files from asciicast files produced by asciinema terminal recorder"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517429`
+Commit: `0f857ff930674beaed29b7c1cba597b1278b209b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
