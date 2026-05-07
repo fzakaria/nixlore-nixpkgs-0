@@ -1,17 +1,16 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krita: font selection menu in krita text tool menu not working
-Date: Thu, 07 May 2026 09:13:49 +0000
-Message-ID: <513984.c4395776567@nixpkgs.nixlore.dev>
-In-Reply-To: <513984@nixpkgs.nixlore.dev>
-References: <513984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gurk-rs: 0.9.1 -> 0.9.3
+Date: Thu, 07 May 2026 15:03:45 +0000
+Message-ID: <513701.c4398296369@nixpkgs.nixlore.dev>
+In-Reply-To: <513701@nixpkgs.nixlore.dev>
+References: <513701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513984#issuecomment-4395776567
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513701#issuecomment-4398296369
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If Krita 6 isn't meant for general use yet, the update should be reverted before NixOS 26.05 branch-off (and possibly moved to a separate `krita_6` package)
-
-Edit: I missed the issue being the drop of KDE framework 5. That is... unfortunate
+Hope you don't mind taking a look. I've seen you around, so I thought I
+might as well try my luck :)
