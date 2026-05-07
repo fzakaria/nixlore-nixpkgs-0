@@ -1,15 +1,17 @@
-From: "s0ssh" <s0ssh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 345.260424.1 -> 348.260506.0
-Date: Thu, 07 May 2026 18:57:01 +0000
-Message-ID: <517716.c4400166037@nixpkgs.nixlore.dev>
-In-Reply-To: <517716@nixpkgs.nixlore.dev>
-References: <517716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astartectl: 24.5.3 -> 26.5.0
+Date: Thu, 07 May 2026 18:57:11 +0000
+Message-ID: <517739.r4246895519@nixpkgs.nixlore.dev>
+In-Reply-To: <517739@nixpkgs.nixlore.dev>
+References: <517739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517716#issuecomment-4400166037
-X-GitHub-Login: s0ssh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517739#pullrequestreview-4246895519
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
