@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliyun-cli: 3.3.11 -> 3.3.12
-Date: Thu, 07 May 2026 18:06:01 +0000
-Message-ID: <517774.patch.05de4c85911e@nixpkgs.nixlore.dev>
-In-Reply-To: <517774@nixpkgs.nixlore.dev>
-References: <517774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-05-07
+Date: Thu, 07 May 2026 18:08:45 +0000
+Message-ID: <517772.r4246571116@nixpkgs.nixlore.dev>
+In-Reply-To: <517772@nixpkgs.nixlore.dev>
+References: <517772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517774/commits/05de4c85911ecd2274af688a6f2e892046641429
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517772#pullrequestreview-4246571116
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/aliyun-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/al/aliyun-cli/package.nix b/pkgs/by-name/al/aliyun-cli/package.nix
-index 50564e8cf69e..aa9d9c885fab 100644
---- a/pkgs/by-name/al/aliyun-cli/package.nix
-+++ b/pkgs/by-name/al/aliyun-cli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "aliyun-cli";
--  version = "3.3.11";
-+  version = "3.3.12";
- 
-   src = fetchFromGitHub {
-     owner = "aliyun";
-     repo = "aliyun-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jksC63DFSbZcBjQvV7BBMSMbPMeSqUQMWN9HcIcFZSU=";
-+    hash = "sha256-U6vEQwlj0jNYnkZyZmmelEf/WJIHmaffJ+Y1NRU0IiI=";
-     fetchSubmodules = true;
-   };
- 
+The PR's base branch is set to `master`, and this PR causes 684 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
