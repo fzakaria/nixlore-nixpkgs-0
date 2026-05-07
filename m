@@ -1,15 +1,21 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] command-not-found: don't require lib.mkForce to set dbPath
-Date: Thu, 07 May 2026 04:33:26 +0000
-Message-ID: <517324.c4394180558@nixpkgs.nixlore.dev>
-In-Reply-To: <517324@nixpkgs.nixlore.dev>
-References: <517324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xla: fix hash
+Date: Thu, 07 May 2026 04:38:26 +0000
+Message-ID: <517119.c4394196292@nixpkgs.nixlore.dev>
+In-Reply-To: <517119@nixpkgs.nixlore.dev>
+References: <517119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517324#issuecomment-4394180558
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517119#issuecomment-4394196292
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, weird, since that's the module not the package. Let's hear from other reviewers. IMO we should follow the documentation, but the history says otherwise.
+> Nope, that looks the same as the one I'm getting; see the diff of this PR.
+
+I believe the PR description is outdated then: "Nix tells me that it should be sha256-aFKCcMgYCz6CzorPQi7OYmmgEhFjnkslAsI/tWHGabU= instead."
+
+> https://mega.nz/file/ypR1WYKT#8gqDLAHiouHwnW3RYvJ_1Ey-QlpILxzRksmwrOKqHtc
+
+looking
