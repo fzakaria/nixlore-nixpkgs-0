@@ -1,57 +1,41 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: fix simdutf build on darwin
-Date: Thu, 07 May 2026 22:00:30 +0000
-Message-ID: <517823.patch.a9080d5fcff1@nixpkgs.nixlore.dev>
-In-Reply-To: <517823@nixpkgs.nixlore.dev>
-References: <517823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] incus: 6.23.0 -> 7.0.0
+Date: Thu, 07 May 2026 22:01:26 +0000
+Message-ID: <517816.c4401509784@nixpkgs.nixlore.dev>
+In-Reply-To: <517816@nixpkgs.nixlore.dev>
+References: <517816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517823/commits/a9080d5fcff18a9c353a0c730db027fb2aa5bd6b
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517816#issuecomment-4401509784
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/nodejs.nix | 28 +++++++++++++++++---------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 9f353ca309b0..cf3f92cec8d6 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -23,16 +23,24 @@
-   simdjson,
-   simdutf,
-   simdutf_6 ? (
--    simdutf.overrideAttrs {
--      version = "6.5.0";
--
--      src = fetchFromGitHub {
--        owner = "simdutf";
--        repo = "simdutf";
--        rev = "v6.5.0";
--        hash = "sha256-bZ4r62GMz2Dkd3fKTJhelitaA8jUBaDjG6jOysEg8Nk=";
--      };
--    }
-+    simdutf.overrideAttrs (
-+      {
-+        version = "6.5.0";
-+
-+        src = fetchFromGitHub {
-+          owner = "simdutf";
-+          repo = "simdutf";
-+          rev = "v6.5.0";
-+          hash = "sha256-bZ4r62GMz2Dkd3fKTJhelitaA8jUBaDjG6jOysEg8Nk=";
-+        };
-+      }
-+      // (lib.optionalAttrs stdenv.buildPlatform.isDarwin {
-+        # Fix build on darwin
-+        postPatch = ''
-+          substituteInPlace tools/CMakeLists.txt --replace-fail '-Wl,--gc-sections' ""
-+        '';
-+      })
-+    )
-   ),
-   sqlite,
-   temporal_capi,
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517816 --additional-package incus-lts --additional-package incus-lts.tests --additional-package incus.client --additional-package incus.tests --additional-package incus-lts.client`
+Commit: `a926a17471650313bd4f6ced9131d7c36cdf749b`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 10 packages built:
+
+- incus
+- incus-lts
+- incus-lts.agent_loader
+- incus-lts.client
+- incus-lts.doc
+- incus-lts.tests
+- incus.agent_loader
+- incus.client
+- incus.doc
+- incus.tests
