@@ -1,50 +1,53 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cue: test improvements
-Date: Thu, 07 May 2026 06:47:01 +0000
-Message-ID: <517565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cue: ensure passthru attrs use final overriden package
+Date: Thu, 07 May 2026 06:47:02 +0000
+Message-ID: <517565.patch.5902512fe653@nixpkgs.nixlore.dev>
+In-Reply-To: <517565@nixpkgs.nixlore.dev>
+References: <517565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517565/commits/5902512fe65333938580cdf5490cac9dcda82230
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-`callPackage` will use the `cue` from the current nixpkgs instance which is not necessarily the same as the overridden package if an overlay isn't used. Hence, forcibly use the current package as arg in tests.
-
-Also, add another test.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517565
-base-commit: bbd7b686c0a378160b95071457292dca92d63724
+ pkgs/by-name/cu/cue/package.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/cu/cue/package.nix b/pkgs/by-name/cu/cue/package.nix
+index d81886fcebcf..934516635f78 100644
+--- a/pkgs/by-name/cu/cue/package.nix
++++ b/pkgs/by-name/cu/cue/package.nix
+@@ -38,17 +38,21 @@ buildGoModule (finalAttrs: {
+       --zsh <($out/bin/cue completion zsh)
+   '';
+ 
+-  passthru = {
+-    writeCueValidator = callPackage ./validator.nix { };
+-    tests = {
+-      test-001-all-good = callPackage ./tests/001-all-good.nix { };
+-      version = testers.testVersion {
+-        package = finalAttrs.finalPackage;
+-        command = "cue version";
+-        version = "v${finalAttrs.version}";
++  passthru =
++    let
++      cue = finalAttrs.finalPackage;
++    in
++    {
++      writeCueValidator = callPackage ./validator.nix { inherit cue; };
++      tests = {
++        test-001-all-good = callPackage ./tests/001-all-good.nix { inherit cue; };
++        version = testers.testVersion {
++          package = cue;
++          command = "cue version";
++          version = "v${finalAttrs.version}";
++        };
+       };
+     };
+-  };
+ 
+   meta = {
+     description = "Data constraint language which aims to simplify tasks involving defining and using data";
