@@ -1,27 +1,32 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ihp: pin to hasql 1.10
-Date: Thu, 07 May 2026 06:31:17 +0000
-Message-ID: <505221.rc3199333619@nixpkgs.nixlore.dev>
-In-Reply-To: <505221.rc3197027704@nixpkgs.nixlore.dev>
-References: <505221@nixpkgs.nixlore.dev> <505221.rc3197027704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.autoskope-client: init at 1.4.1
+Date: Thu, 07 May 2026 07:11:36 +0000
+Message-ID: <505167.c4394935537@nixpkgs.nixlore.dev>
+In-Reply-To: <505167@nixpkgs.nixlore.dev>
+References: <505167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505221#discussion_r3199333619
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505167#issuecomment-4394935537
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -3905,3 +3905,42 @@ with haskellLib;
-> [...]
->    }
->  )
-> +
-> +# 2026-04-01: IHP packages need hasql >= 1.10 (via hasql-mapping).
-> +# hasql-mapping is still broken in broken.yaml; other tweaks for the hasql 1.10 stack
-> +# (dontCheck for tests that need a live PostgreSQL) live in configuration-nix.nix.
-> +// {
-> +  hasql-mapping = unmarkBroken super.hasql-mapping;
+## `nixpkgs-review` result
 
-thanks, moved it to `ihpHasqlScope` 👍 (hasql-mapping requires hasql 1.10, so it only builds in the ihp env and fails on the global haskellPackages)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 505167`
+Commit: [`740445e3ec268e58e1ae9f828cbf8e052f883c70`](https://github.com/NixOS/nixpkgs/commit/740445e3ec268e58e1ae9f828cbf8e052f883c70) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/740445e3ec268e58e1ae9f828cbf8e052f883c70..pull/505167/head))
+Merge: [`28a51a0614c19a4995994bd923cc04362d9e25f0`](https://github.com/NixOS/nixpkgs/commit/28a51a0614c19a4995994bd923cc04362d9e25f0)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/25481316808
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
