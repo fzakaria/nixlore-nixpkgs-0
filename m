@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/harmonia: fix for harmonia 3.1.0
-Date: Thu, 07 May 2026 23:13:56 +0000
-Message-ID: <515949.c4401845028@nixpkgs.nixlore.dev>
-In-Reply-To: <515949@nixpkgs.nixlore.dev>
-References: <515949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: 8.0.2 -> 8.1.5; bump nodejs version from 20 to 24
+Date: Thu, 07 May 2026 23:15:58 +0000
+Message-ID: <515594.c4401853312@nixpkgs.nixlore.dev>
+In-Reply-To: <515594@nixpkgs.nixlore.dev>
+References: <515594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515949#issuecomment-4401845028
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515594#issuecomment-4401853312
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/517845
+nodejs_20 still referenced in `nixos/modules/services/web-apps/peertube.nix`
