@@ -1,60 +1,40 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/sources: remove absolute path literals
-Date: Thu, 07 May 2026 16:26:00 +0000
-Message-ID: <514226.c4398975748@nixpkgs.nixlore.dev>
-In-Reply-To: <514226@nixpkgs.nixlore.dev>
-References: <514226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] various: migrate fetchPnpmDeps from fetcherVersion = 2 to fetcherVersion = 3 (part 1)
+Date: Thu, 07 May 2026 21:51:07 +0000
+Message-ID: <514072.c4401452573@nixpkgs.nixlore.dev>
+In-Reply-To: <514072@nixpkgs.nixlore.dev>
+References: <514072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514226#issuecomment-4398975748
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514072#issuecomment-4401452573
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rebmit 
+## `nixpkgs-review` result
 
-I'm unable to reproduce your issue. Here is how I tried to reproduce it:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```bash
-# Simple Nix Git Repo Setup
-mkdir tmp
-cd tmp
-nix flake init -t github:AmeerTaweel/nix-project-template#no-flakes
-nix shell nixpkgs#npins
-npins update
-exit
-git init
-git add .
-git commit -m "initial commit"
-```
+Command: `nixpkgs-review pr 514072`
+Commit: `6256ee5862f70a6fd5c456575e2a930898c102a5`
 
-Now enter the Nix REPL via `nix repl`:
+---
+### `x86_64-linux`
 
-```
-Nix 2.34.6
-Type :? for help.
-nix-repl> sources = import ./npins/default.nix
+  :white_check_mark: 14 packages built:
 
-nix-repl> pkgs = import sources.nixpkgs-unstable {}
-
-nix-repl> pkgs.lib.commitIdFromGitRepo ./.git
-"0e40585feedacd52055a61c98a5ece62330e8648"
-```
-
-I'm providing the result of `git fast-export --all` on my simple setup for your convenience.
-
-[git-fast-export.zip](https://github.com/user-attachments/files/27488875/git-fast-export.zip)
-
-This is how you would use this export:
-
-```bash
-# Let's say you downloaded `git-fast-export.zip` to the current working directory.
-unzip git-fast-export.zip
-git init tmp
-cd tmp
-cat ../git-fast-export | git fast-import
-git restore --staged --worktree .
-```
-
-I would appreciate it if you could provide such a minimal setup showing the issue your facing.
+- astro-language-server
+- bumpp
+- cdxgen
+- changelogen
+- coc-cmake
+- conventional-changelog-cli
+- cspell
+- deadlock-mod-manager
+- deltachat-desktop
+- dep-scan
+- dep-scan.dist
+- e-search
+- garage-webui
+- vimPlugins.coc-cmake
