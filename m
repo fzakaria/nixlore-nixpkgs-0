@@ -1,17 +1,15 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wahjam: init at 1.3.1-unstable-2023-05-30
-Date: Thu, 07 May 2026 01:42:35 +0000
-Message-ID: <515713.r4240663987@nixpkgs.nixlore.dev>
-In-Reply-To: <515713@nixpkgs.nixlore.dev>
-References: <515713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine{64, Wow}Packages.*: add aarch64 support
+Date: Thu, 07 May 2026 07:44:27 +0000
+Message-ID: <515625.merged.1778139867@nixpkgs.nixlore.dev>
+In-Reply-To: <515625@nixpkgs.nixlore.dev>
+References: <515625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515713#pullrequestreview-4240663987
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515625
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: water-sucks <water-sucks@users.noreply.github.com>
+Merged into master as b8a03f559a719c3564977bf3071235e04e94cf9c.
