@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.foam.foam-vscode: 0.39.0 -> 0.40.3
-Date: Thu, 07 May 2026 18:45:34 +0000
-Message-ID: <517501.merged.1778179534@nixpkgs.nixlore.dev>
-In-Reply-To: <517501@nixpkgs.nixlore.dev>
-References: <517501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nip2: fix build with gcc 15; switch to fetchFromGithub
+Date: Thu, 07 May 2026 18:47:13 +0000
+Message-ID: <517158.r4246838164@nixpkgs.nixlore.dev>
+In-Reply-To: <517158@nixpkgs.nixlore.dev>
+References: <517158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517501
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517158#pullrequestreview-4246838164
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c399c59dfc2cfeccd6a9af30712fdc10e3b6054.
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
