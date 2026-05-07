@@ -1,35 +1,44 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] nixos: unset vm.mmap_rnd_compat_bits on 32-bit architectures
-Date: Thu, 07 May 2026 06:20:38 +0000
-Message-ID: <517555.patch.831b5bd6ca06@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] linux/common-config: leave FOU options to defaults
+Date: Thu, 07 May 2026 06:20:39 +0000
+Message-ID: <517555.patch.933822f2a2fe@nixpkgs.nixlore.dev>
 In-Reply-To: <517555@nixpkgs.nixlore.dev>
 References: <517555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517555/commits/831b5bd6ca06488d6a3f4cc3cd26de337e687b58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517555/commits/933822f2a2fe0808ec5642095eee269afa0512e2
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vm.mmap_rnd_compat_bits is used for 32-bit compatibility on 64-bit
-architectures, therefore it is not present on 32-bit architectures.
----
- nixos/modules/config/sysctl.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Since IPV6_FOU_TUNNEL was set, I get an unexpected ip6tnl device at
+boot.  It was set to y to accomodate Linux 7.1 divergences between
+aacrh64 and x86_64, but by just not setting NET_FOU or
+IPV6_FOU_TUNNEL, I get everything built as modules on both platforms,
+like we presumably want.
 
-diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
-index 4a2ecd11e103..df4165fbbec5 100644
---- a/nixos/modules/config/sysctl.nix
-+++ b/nixos/modules/config/sysctl.nix
-@@ -81,8 +81,8 @@ in
-               fi
-               echo "vm.mmap_rnd_bits=$mmap_rnd_bits_max" >> $out
-             ''
--            # HAVE_ARCH_MMAP_RND_COMPAT_BITS is not defined for LoongArch64
--            + lib.optionalString (!pkgs.stdenv.hostPlatform.isLoongArch64) ''
-+            # HAVE_ARCH_MMAP_RND_COMPAT_BITS is not defined on 32-bit architectures or LoongArch64
-+            + lib.optionalString (with pkgs.stdenv.hostPlatform; (!is32bit && !isLoongArch64)) ''
-               mmap_rnd_compat_bits_max=$(grep "^CONFIG_ARCH_MMAP_RND_COMPAT_BITS_MAX=" $configfile | grep --only-matching "[0-9]*$")
-               if [[ -z "$mmap_rnd_compat_bits_max" ]]; then
-                 echo "Unable to determine mmap_rnd_compat_bits_max. Check your kernel configfile is valid."
+Fixes: be994ce8a873 ("linux/common-config: update for 7.1")
+---
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index b35c04259335..3c7edb9768eb 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -319,14 +319,12 @@ let
+       IPV6_MROUTE = yes;
+       IPV6_MROUTE_MULTIPLE_TABLES = yes;
+       IPV6_PIMSM_V2 = yes;
+-      IPV6_FOU_TUNNEL = yes;
+       IPV6_SEG6_LWTUNNEL = yes;
+       IPV6_SEG6_HMAC = yes;
+       IPV6_SEG6_BPF = yes;
+       NET_CLS_ACT = yes;
+       NET_CLS_BPF = module;
+       NET_ACT_BPF = module;
+-      NET_FOU = yes;
+       NET_SCHED = yes;
+       NET_SCH_BPF = whenAtLeast "6.16" (whenPlatformHasEBPFJit yes);
+       L2TP_V3 = yes;
