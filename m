@@ -1,254 +1,64 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] gwenhywfar: migrate to by-name
-Date: Thu, 07 May 2026 15:13:24 +0000
-Message-ID: <517721.patch.a50d9268ac42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] gwenhywfar: add updateScript
+Date: Thu, 07 May 2026 15:13:25 +0000
+Message-ID: <517721.patch.031c6cc84771@nixpkgs.nixlore.dev>
 In-Reply-To: <517721@nixpkgs.nixlore.dev>
 References: <517721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517721/commits/a50d9268ac42e353b1ff6a165d438edb56e76a04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517721/commits/031c6cc84771e617c5b97a3a462b9f1037bc6adc
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gw/gwenhywfar/package.nix        | 94 ++++++++++++++++++
- .../libraries/aqbanking/gwenhywfar.nix        | 96 -------------------
- .../libraries/aqbanking/sources.nix           |  7 --
- pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 94 insertions(+), 105 deletions(-)
- create mode 100644 pkgs/by-name/gw/gwenhywfar/package.nix
- delete mode 100644 pkgs/development/libraries/aqbanking/gwenhywfar.nix
+ pkgs/by-name/gw/gwenhywfar/package.nix | 28 ++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
 diff --git a/pkgs/by-name/gw/gwenhywfar/package.nix b/pkgs/by-name/gw/gwenhywfar/package.nix
-new file mode 100644
-index 000000000000..36bf33875c1a
---- /dev/null
+index 36bf33875c1a..f43afce3a03f 100644
+--- a/pkgs/by-name/gw/gwenhywfar/package.nix
 +++ b/pkgs/by-name/gw/gwenhywfar/package.nix
-@@ -0,0 +1,94 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  gnutls,
-+  openssl,
-+  libgcrypt,
-+  libgpg-error,
-+  pkg-config,
-+  gettext,
-+  which,
+@@ -9,6 +9,7 @@
+   pkg-config,
+   gettext,
+   which,
++  writeScript,
+ 
+   # GUI support
+   gtk3,
+@@ -30,6 +31,33 @@ stdenv.mkDerivation rec {
+     hash = "sha256-iRb+qpnLlU+WPyy6jdLf/lfKz38oTa8A6rBxqtb+KrM=";
+   };
+ 
++  passthru = {
++    updateScript = writeScript "update-gwenhywfar" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p curl gnugrep gnused coreutils common-updater-scripts
 +
-+  # GUI support
-+  gtk3,
-+  qt5,
++      set -eu -o pipefail
 +
-+  pluginSearchPaths ? [
-+    "/run/current-system/sw/lib/gwenhywfar/plugins"
-+    ".nix-profile/lib/gwenhywfar/plugins"
-+  ],
-+}:
++      url="https://www.aquamaniac.de/rdm/projects/gwenhywfar/files"
 +
-+stdenv.mkDerivation rec {
-+  pname = "gwenhywfar";
-+  version = "5.14.1";
-+  releaseId = "630";
++      # Extract all download paths for the tar.gz archives
++      downloads=$(curl -s "$url" | grep -Po 'attachments/download/\d+/gwenhywfar-\d+\.\d+\.\d+\.tar\.gz')
 +
-+  src = fetchurl {
-+    url = "https://www.aquamaniac.de/rdm/attachments/download/${releaseId}/gwenhywfar-${version}.tar.gz";
-+    hash = "sha256-iRb+qpnLlU+WPyy6jdLf/lfKz38oTa8A6rBxqtb+KrM=";
-+  };
++      # Use version sort (-V) to find the highest version number
++      latest_version=$(echo "$downloads" | grep -Po '\d+\.\d+\.\d+' | sort -V | tail -n 1)
 +
-+  configureFlags = [
-+    "--with-openssl-includes=${openssl.dev}/include"
-+    "--with-openssl-libs=${lib.getLib openssl}/lib"
-+  ];
++      # Grab the exact download path for that specific highest version
++      latest_download=$(echo "$downloads" | grep "gwenhywfar-$latest_version\.tar\.gz" | head -n 1)
++      latest_release_id=$(echo "$latest_download" | cut -d'/' -f3)
 +
-+  preConfigure = ''
-+    configureFlagsArray+=("--with-guis=gtk3 qt5")
-+  '';
++      # Update the releaseId statically inside this nix file
++      sed -i "s/releaseId = \"[0-9]\+\";/releaseId = \"$latest_release_id\";/" pkgs/by-name/gw/gwenhywfar/package.nix
 +
-+  postPatch =
-+    let
-+      isRelative = path: builtins.substring 0 1 path != "/";
-+      mkSearchPath =
-+        path:
-+        ''
-+          p; g; s,\<PLUGINDIR\>,"${path}",g;
-+        ''
-+        + lib.optionalString (isRelative path) ''
-+          s/AddPath(\(.*\));/AddRelPath(\1, GWEN_PathManager_RelModeHome);/g
-+        '';
-+
-+    in
-+    ''
-+      sed -i -e '/GWEN_PathManager_DefinePath.*GWEN_PM_PLUGINDIR/,/^#endif/ {
-+        /^#if/,/^#endif/ {
-+          H; /^#endif/ {
-+            ${lib.concatMapStrings mkSearchPath pluginSearchPaths}
-+          }
-+        }
-+      }' src/gwenhywfar.c
-+
-+      # Strip off the effective SO version from the path so that for example
-+      # "lib/gwenhywfar/plugins/60" becomes just "lib/gwenhywfar/plugins".
-+      sed -i -e '/^gwenhywfar_plugindir=/s,/\''${GWENHYWFAR_SO_EFFECTIVE},,' \
-+        configure
++      # Update the version and hash using the standard Nixpkgs tool
++      update-source-version gwenhywfar "$latest_version"
 +    '';
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    gettext
-+    which
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-+    qt5.qtbase
-+    gnutls
-+    openssl
-+    libgcrypt
-+    libgpg-error
-+  ];
-+
-+  dontWrapQtApps = true;
-+
-+  meta = {
-+    description = "OS abstraction functions used by aqbanking and related tools";
-+    homepage = "https://www.aquamaniac.de/rdm/projects/gwenhywfar";
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = [ ];
-+    platforms = lib.platforms.linux;
 +  };
-+}
-diff --git a/pkgs/development/libraries/aqbanking/gwenhywfar.nix b/pkgs/development/libraries/aqbanking/gwenhywfar.nix
-deleted file mode 100644
-index bbb65fd95ac9..000000000000
---- a/pkgs/development/libraries/aqbanking/gwenhywfar.nix
-+++ /dev/null
-@@ -1,96 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  gnutls,
--  openssl,
--  libgcrypt,
--  libgpg-error,
--  pkg-config,
--  gettext,
--  which,
--
--  # GUI support
--  gtk3,
--  qt5,
--
--  pluginSearchPaths ? [
--    "/run/current-system/sw/lib/gwenhywfar/plugins"
--    ".nix-profile/lib/gwenhywfar/plugins"
--  ],
--}:
--
--let
--  inherit ((import ./sources.nix).gwenhywfar) hash releaseId version;
--in
--stdenv.mkDerivation rec {
--  pname = "gwenhywfar";
--  inherit version;
--
--  src = fetchurl {
--    url = "https://www.aquamaniac.de/rdm/attachments/download/${releaseId}/gwenhywfar-${version}.tar.gz";
--    inherit hash;
--  };
--
--  configureFlags = [
--    "--with-openssl-includes=${openssl.dev}/include"
--    "--with-openssl-libs=${lib.getLib openssl}/lib"
--  ];
--
--  preConfigure = ''
--    configureFlagsArray+=("--with-guis=gtk3 qt5")
--  '';
--
--  postPatch =
--    let
--      isRelative = path: builtins.substring 0 1 path != "/";
--      mkSearchPath =
--        path:
--        ''
--          p; g; s,\<PLUGINDIR\>,"${path}",g;
--        ''
--        + lib.optionalString (isRelative path) ''
--          s/AddPath(\(.*\));/AddRelPath(\1, GWEN_PathManager_RelModeHome);/g
--        '';
--
--    in
--    ''
--      sed -i -e '/GWEN_PathManager_DefinePath.*GWEN_PM_PLUGINDIR/,/^#endif/ {
--        /^#if/,/^#endif/ {
--          H; /^#endif/ {
--            ${lib.concatMapStrings mkSearchPath pluginSearchPaths}
--          }
--        }
--      }' src/gwenhywfar.c
--
--      # Strip off the effective SO version from the path so that for example
--      # "lib/gwenhywfar/plugins/60" becomes just "lib/gwenhywfar/plugins".
--      sed -i -e '/^gwenhywfar_plugindir=/s,/\''${GWENHYWFAR_SO_EFFECTIVE},,' \
--        configure
--    '';
--
--  nativeBuildInputs = [
--    pkg-config
--    gettext
--    which
--  ];
--
--  buildInputs = [
--    gtk3
--    qt5.qtbase
--    gnutls
--    openssl
--    libgcrypt
--    libgpg-error
--  ];
--
--  dontWrapQtApps = true;
--
--  meta = {
--    description = "OS abstraction functions used by aqbanking and related tools";
--    homepage = "https://www.aquamaniac.de/rdm/projects/gwenhywfar";
--    license = lib.licenses.lgpl21Plus;
--    maintainers = [ ];
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/development/libraries/aqbanking/sources.nix b/pkgs/development/libraries/aqbanking/sources.nix
-index 25d2d331fff5..e8d55dc5fbf8 100644
---- a/pkgs/development/libraries/aqbanking/sources.nix
-+++ b/pkgs/development/libraries/aqbanking/sources.nix
-@@ -1,11 +1,4 @@
- {
--  # https://www.aquamaniac.de/rdm/projects/gwenhywfar/files
--  gwenhywfar = {
--    version = "5.14.1";
--    hash = "sha256-iRb+qpnLlU+WPyy6jdLf/lfKz38oTa8A6rBxqtb+KrM=";
--    releaseId = "630";
--  };
--
-   # https://www.aquamaniac.de/rdm/projects/libchipcard/files
-   libchipcard = {
-     version = "5.1.6";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c4ecea237155..da94d5464054 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6364,8 +6364,6 @@ with pkgs;
- 
-   gtksourceview5 = callPackage ../development/libraries/gtksourceview/5.x.nix { };
- 
--  gwenhywfar = callPackage ../development/libraries/aqbanking/gwenhywfar.nix { };
--
-   hamlib = hamlib_3;
- 
-   harfbuzzFull = harfbuzz.override {
++
+   configureFlags = [
+     "--with-openssl-includes=${openssl.dev}/include"
+     "--with-openssl-libs=${lib.getLib openssl}/lib"
