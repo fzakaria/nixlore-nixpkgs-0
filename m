@@ -1,15 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jujutsu: 0.40.0 -> 0.41.0
-Date: Thu, 07 May 2026 21:50:40 +0000
-Message-ID: <517681.merged.1778190640@nixpkgs.nixlore.dev>
-In-Reply-To: <517681@nixpkgs.nixlore.dev>
-References: <517681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rt: fix "Wide character in subroutine entry" crash on every request
+Date: Thu, 07 May 2026 21:53:15 +0000
+Message-ID: <517622.r4247967395@nixpkgs.nixlore.dev>
+In-Reply-To: <517622@nixpkgs.nixlore.dev>
+References: <517622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517681
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517622#pullrequestreview-4247967395
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as beb09c9d3115dd76762c5b61b7550b1d058dcdde.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517622`
+Commit: `c49acd40487f9078cc73ea8e92f58f11046453c7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rt
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
