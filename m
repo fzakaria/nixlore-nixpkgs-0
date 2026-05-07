@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inputplumber: 0.76.1 -> 0.77.0
-Date: Thu, 07 May 2026 21:37:17 +0000
-Message-ID: <517818.patch.1ca3c3ea5652@nixpkgs.nixlore.dev>
-In-Reply-To: <517818@nixpkgs.nixlore.dev>
-References: <517818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openclaw: 2026.4.22 -> 2026.5.6
+Date: Thu, 07 May 2026 21:38:10 +0000
+Message-ID: <517709.c4401363708@nixpkgs.nixlore.dev>
+In-Reply-To: <517709@nixpkgs.nixlore.dev>
+References: <517709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517818/commits/1ca3c3ea56521eeb664976d8c0adce03adc86cf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517709#issuecomment-4401363708
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inputplumber/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#517709](https://github.com/NixOS/nixpkgs/pull/517709)
 
-diff --git a/pkgs/by-name/in/inputplumber/package.nix b/pkgs/by-name/in/inputplumber/package.nix
-index 326f1a95ecf6..7ea762f2c363 100644
---- a/pkgs/by-name/in/inputplumber/package.nix
-+++ b/pkgs/by-name/in/inputplumber/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "inputplumber";
--  version = "0.76.1";
-+  version = "0.77.0";
- 
-   src = fetchFromGitHub {
-     owner = "ShadowBlip";
-     repo = "InputPlumber";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SkW79i1jutVwty18bWXJEUijDunHukF3Sxqm0VwzMz0=";
-+    hash = "sha256-sSLazAjwkTu4Vns8Vs4Gx47WG8fYQYJX6zhk0p139q0=";
-   };
- 
--  cargoHash = "sha256-nHAdU/7JHPveOvUsXqdmUQtzET2Jv6T6PN83S7TwsIM=";
-+  cargoHash = "sha256-OEpv09DipaGtmlUWmvl4+Hm3DyBvSRkZaGePDy14/OU=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517709`
+Commit: [`da445a1e434c385a807d754740168c49584a6f64`](https://github.com/NixOS/nixpkgs/commit/da445a1e434c385a807d754740168c49584a6f64) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da445a1e434c385a807d754740168c49584a6f64..pull/517709/head))
+Merge: [`9b4beddcc479e1d566cb27a23f47cb6c9841ebfe`](https://github.com/NixOS/nixpkgs/commit/9b4beddcc479e1d566cb27a23f47cb6c9841ebfe)
+
+Logs: https://github.com/0xaio/nixpkgs-review-gha/actions/runs/25522036020
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openclaw
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openclaw
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- openclaw
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- openclaw
