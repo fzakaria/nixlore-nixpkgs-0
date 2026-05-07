@@ -1,36 +1,34 @@
 From: "Alan Clucas" <alan@clucas.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add joibel
-Date: Thu, 07 May 2026 20:43:34 +0000
-Message-ID: <517805.patch.61a6f7df26cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] argo-workflows: add joibel as maintainer
+Date: Thu, 07 May 2026 20:43:35 +0000
+Message-ID: <517805.patch.cd2a230462b9@nixpkgs.nixlore.dev>
 In-Reply-To: <517805@nixpkgs.nixlore.dev>
 References: <517805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517805/commits/61a6f7df26ccb9efea49a974ab56b0822ec6e696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517805/commits/cd2a230462b965ff04b05de7dc0536ba6bc37fde
 X-GitHub-Login: Joibel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ar/argo-workflows/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 85a354481d6d..0ef31e993511 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13090,6 +13090,13 @@
-     githubId = 168684553;
-     name = "João Marques";
+diff --git a/pkgs/by-name/ar/argo-workflows/package.nix b/pkgs/by-name/ar/argo-workflows/package.nix
+index ef94087b5dfc..a8f0b6fe331a 100644
+--- a/pkgs/by-name/ar/argo-workflows/package.nix
++++ b/pkgs/by-name/ar/argo-workflows/package.nix
+@@ -58,7 +58,10 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/argoproj/argo-workflows";
+     changelog = "https://github.com/argoproj/argo-workflows/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ groodt ];
++    maintainers = with lib.maintainers; [
++      groodt
++      joibel
++    ];
+     platforms = lib.platforms.unix;
    };
-+  joibel = {
-+    email = "alan@clucas.org";
-+    github = "Joibel";
-+    githubId = 1827156;
-+    name = "Alan Clucas";
-+    keys = [ { fingerprint = "EBE6 85B9 4904 22E1 EC94  7B17 79C7 9CBD BAF6 4C13"; } ];
-+  };
-   joinemm = {
-     email = "joonas@rautiola.co";
-     github = "joinemm";
+ })
