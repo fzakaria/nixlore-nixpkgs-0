@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "cohei" <cohei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mailmanPackages.postorius: backport security fix
-Date: Thu, 07 May 2026 06:38:16 +0000
-Message-ID: <517558.merged.1778135896@nixpkgs.nixlore.dev>
-In-Reply-To: <517558@nixpkgs.nixlore.dev>
-References: <517558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinty: 0.29.0 -> 0.32.2
+Date: Thu, 07 May 2026 06:38:41 +0000
+Message-ID: <517557.c4394698016@nixpkgs.nixlore.dev>
+In-Reply-To: <517557@nixpkgs.nixlore.dev>
+References: <517557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517558
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517557#issuecomment-4394698016
+X-GitHub-Login: cohei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d3121f50d7f59c8b4a3d444a9a8661ad7e45fd76.
+#481740 has been open since January without being merged, and a newer release (0.32.2) has since landed upstream, so I opened this PR to supersede it.
