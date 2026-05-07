@@ -1,15 +1,17 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] LuLu: init at v4.3.1 [objective-see]
-Date: Thu, 07 May 2026 19:35:43 +0000
-Message-ID: <504981.c4400456750@nixpkgs.nixlore.dev>
-In-Reply-To: <504981@nixpkgs.nixlore.dev>
-References: <504981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installFonts: error about woff files being present
+Date: Thu, 07 May 2026 22:04:07 +0000
+Message-ID: <504978.r4248022619@nixpkgs.nixlore.dev>
+In-Reply-To: <504978@nixpkgs.nixlore.dev>
+References: <504978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504981#issuecomment-4400456750
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504978#pullrequestreview-4248022619
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm taking this up!
+Approved.
+
+Reviewed-by: pancaek <pancaek@users.noreply.github.com>
