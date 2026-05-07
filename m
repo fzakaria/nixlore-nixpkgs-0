@@ -1,37 +1,41 @@
-From: "winston" <hey@winston.sh>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_085/100]_adwaita-fonts:_49.0_=E2=86=92_50.0?=
-Date: Thu, 07 May 2026 18:11:46 +0000
-Message-ID: <517776.patch.ae515f45835a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_086/100]_at-spi2-core:_2.58.3_=E2=86=92_2.60.0?=
+Date: Thu, 07 May 2026 18:11:47 +0000
+Message-ID: <517776.patch.4d6728fd227d@nixpkgs.nixlore.dev>
 In-Reply-To: <517776@nixpkgs.nixlore.dev>
 References: <517776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517776/commits/ae515f45835a5cf418124e70e6f52a28a27f739d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517776/commits/4d6728fd227d9f31b8d77071578226e30a3e340c
 X-GitHub-Login: enzuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/adwaita-fonts/-/compare/49.0...50.0
+https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/2.58.3...2.60.0
 ---
- pkgs/by-name/ad/adwaita-fonts/package.nix | 4 ++--
+ pkgs/by-name/at/at-spi2-core/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ad/adwaita-fonts/package.nix b/pkgs/by-name/ad/adwaita-fonts/package.nix
-index 493e04ccefb9..494925b08e6d 100644
---- a/pkgs/by-name/ad/adwaita-fonts/package.nix
-+++ b/pkgs/by-name/ad/adwaita-fonts/package.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
+index 9d352c0b3fe9..e9fb97aa8522 100644
+--- a/pkgs/by-name/at/at-spi2-core/package.nix
++++ b/pkgs/by-name/at/at-spi2-core/package.nix
+@@ -29,7 +29,7 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "adwaita-fonts";
--  version = "49.0";
-+  version = "50.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "at-spi2-core";
+-  version = "2.58.3";
++  version = "2.60.0";
+ 
+   outputs = [
+     "out"
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/adwaita-fonts/${lib.versions.major finalAttrs.version}/adwaita-fonts-${finalAttrs.version}.tar.xz";
--    hash = "sha256-MVfGIOtbcrJasVbRlKpOsiP5hw1Uf+g/298G0+e+yzc=";
-+    hash = "sha256-TJJ/v+7BxQOAG6UQwslOAFTILFIs97oNO+XU1B/PXIY=";
+     url = "mirror://gnome/sources/at-spi2-core/${lib.versions.majorMinor finalAttrs.version}/at-spi2-core-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-sPq+psl0LtqMnGdfm4wdG6u6HagtoD6hEDcQIzcXwbA=";
++    hash = "sha256-gOUMGpfY/WYKP62wLKNYdt+IHCZtPWEI/FtMETYUy5k=";
    };
  
    nativeBuildInputs = [
