@@ -1,18 +1,24 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_26: 1.26.2 -> 1.26.3
-Date: Thu, 07 May 2026 17:29:30 +0000
-Message-ID: <517757.c4399497597@nixpkgs.nixlore.dev>
-In-Reply-To: <517757@nixpkgs.nixlore.dev>
-References: <517757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asciinema: 2.4.0 -> 3.2.0; asciinema_3 -> asciinema
+Date: Thu, 07 May 2026 17:32:54 +0000
+Message-ID: <517748.r4246303349@nixpkgs.nixlore.dev>
+In-Reply-To: <517748@nixpkgs.nixlore.dev>
+References: <517748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517757#issuecomment-4399497597
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517748#pullrequestreview-4246303349
+X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix-build -A go_1_26
-/nix/store/33fw5m31lfcnk4ff2f0df7j2bxnh8lgk-go-1.26.3
-```
+Changes requested.
+
+I see you ticked
+
+> - Nixpkgs Release Notes
+>   - [x] Package update: when the change is major or breaking.
+
+but I don't see any mention of these changes added to  [`rl-2605.section.md`](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2605.section.md).
+
+AFAIK it should be mentioned there.
