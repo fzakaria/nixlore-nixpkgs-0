@@ -1,52 +1,35 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dublin-traceroute: fix build against jsoncpp 1.9.7
-Date: Thu, 07 May 2026 08:17:55 +0000
-Message-ID: <517584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dublin-traceroute: fix build against jsoncpp 1.9.7
+Date: Thu, 07 May 2026 08:17:56 +0000
+Message-ID: <517584.patch.dcf1208d33f5@nixpkgs.nixlore.dev>
+In-Reply-To: <517584@nixpkgs.nixlore.dev>
+References: <517584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517584/commits/dcf1208d33f579cdc9454d2350afb241c0a8f2ab
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump std so this compiles under newer jsoncpp.
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/326970763)](https://hydra.nixos.org/build/326970763)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517584
-base-commit: e6522592129dffe61a010888fff6e0b6b70152a7
+ pkgs/by-name/du/dublin-traceroute/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/du/dublin-traceroute/package.nix b/pkgs/by-name/du/dublin-traceroute/package.nix
+index 1d2159daca60..75410da09849 100644
+--- a/pkgs/by-name/du/dublin-traceroute/package.nix
++++ b/pkgs/by-name/du/dublin-traceroute/package.nix
+@@ -23,10 +23,10 @@ stdenv.mkDerivation {
+     hash = "sha256-UJeFPVi3423Jh72fVk8QbLX1tTNAQ504xYs9HwVCkZc=";
+   };
+ 
+-  # gtest requires C++17, while dublin-traceroute requires C++11
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+-      --replace-fail "ENABLE_TESTING()" ""
++      --replace-fail "ENABLE_TESTING()" "" \
++      --replace-fail "-std=c++11" "-std=c++17"
+   '';
+ 
+   nativeBuildInputs = [
