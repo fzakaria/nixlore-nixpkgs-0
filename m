@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fltrdr: enable darwin support
-Date: Thu, 07 May 2026 07:02:01 +0000
-Message-ID: <517258.merged.1778137321@nixpkgs.nixlore.dev>
-In-Reply-To: <517258@nixpkgs.nixlore.dev>
-References: <517258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.flatten-dict: 0.4.2 -> 0.5.0
+Date: Thu, 07 May 2026 07:03:14 +0000
+Message-ID: <517402.merged.1778137394@nixpkgs.nixlore.dev>
+In-Reply-To: <517402@nixpkgs.nixlore.dev>
+References: <517402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517258
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517402
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84cf8b63b7bbddc6f568b668d190725cf1e8b55f.
+Merged into master as bdb61cf6b28824d143dbf24360dc7e231864b73f.
