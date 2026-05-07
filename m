@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.cmake: fix build
-Date: Thu, 07 May 2026 03:32:28 +0000
-Message-ID: <515179.c4393982546@nixpkgs.nixlore.dev>
-In-Reply-To: <515179@nixpkgs.nixlore.dev>
-References: <515179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add zapp
+Date: Thu, 07 May 2026 07:17:45 +0000
+Message-ID: <515143.rc3199588353@nixpkgs.nixlore.dev>
+In-Reply-To: <515143.patch.11a88ed4561e@nixpkgs.nixlore.dev>
+References: <515143@nixpkgs.nixlore.dev> <515143.patch.11a88ed4561e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515179#issuecomment-4393982546
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515143#discussion_r3199588353
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/za/zapp/package.nix b/pkgs/by-name/za/zapp/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  fetchFromGitHub,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "zapp";
+> +  version = "1.0.0";
+> +
+> +  __structuredAttrs = true;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6865
+```suggestion
+  __structuredAttrs = true;
+  strictDeps = true;
+```
