@@ -1,61 +1,16 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {hister,nixos/hister,nixosTests.hister}: init at 0.17.0
-Date: Thu, 07 May 2026 10:35:38 +0000
-Message-ID: <512162.c4396357768@nixpkgs.nixlore.dev>
-In-Reply-To: <512162@nixpkgs.nixlore.dev>
-References: <512162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: skip failing test on hydra
+Date: Thu, 07 May 2026 13:33:45 +0000
+Message-ID: <512137.c4397570413@nixpkgs.nixlore.dev>
+In-Reply-To: <512137@nixpkgs.nixlore.dev>
+References: <512137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512162#issuecomment-4396357768
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512137#issuecomment-4397570413
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 512162`
-Commit: [`3da516f5175714283dd76ea88814fb29743dfb39`](https://github.com/NixOS/nixpkgs/commit/3da516f5175714283dd76ea88814fb29743dfb39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3da516f5175714283dd76ea88814fb29743dfb39..pull/512162/head))
-Merge: [`5f042fb8bc88e94b6d5a5adf5819a681d4253a0b`](https://github.com/NixOS/nixpkgs/commit/5f042fb8bc88e94b6d5a5adf5819a681d4253a0b)
-
-Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/25490159970
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- hister
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- hister
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- hister
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- hister
+Over the last weeks, I have seen quite some build failures. But most were about memory management/assertions or something like that. Only very infrequently, this specific test or another in `uv_compat::tests` fails.
+With https://github.com/NixOS/nixpkgs/pull/516804/, test failures don't break the build anymore. We don't need this PR in turn.
