@@ -1,18 +1,18 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages: add more vacuum-map-parser-*
-Date: Thu, 07 May 2026 16:24:50 +0000
-Message-ID: <485498.rc3203022268@nixpkgs.nixlore.dev>
-In-Reply-To: <485498.patch.8965f97cb4f7@nixpkgs.nixlore.dev>
-References: <485498@nixpkgs.nixlore.dev> <485498.patch.8965f97cb4f7@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 16:25:08 +0000
+Message-ID: <485498.rc3203024041@nixpkgs.nixlore.dev>
+In-Reply-To: <485498.patch.1f9f81027239@nixpkgs.nixlore.dev>
+References: <485498@nixpkgs.nixlore.dev> <485498.patch.1f9f81027239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485498#discussion_r3203022268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485498#discussion_r3203024041
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vacuum-map-parser-roidmi/default.nix b/pkgs/development/python-modules/vacuum-map-parser-roidmi/default.nix
+> diff --git a/pkgs/development/python-modules/vacuum-map-parser-viomi/default.nix b/pkgs/development/python-modules/vacuum-map-parser-viomi/default.nix
 > @@ -0,0 +1,50 @@
 > [...]
 > +  version = "0.1.3";
@@ -25,5 +25,5 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "Python-package-${pname}";
 
 ```suggestion
-    repo = "Python-package-vacuum-map-parser-roidmi";
+    repo = "Python-package-vacuum-map-parser-viomi";
 ```
