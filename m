@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vespa-cli: 8.679.50 -> 8.685.1
-Date: Thu, 07 May 2026 15:40:56 +0000
-Message-ID: <517523.c4398594388@nixpkgs.nixlore.dev>
-In-Reply-To: <517523@nixpkgs.nixlore.dev>
-References: <517523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lstk: 0.5.8 -> 0.6.0
+Date: Thu, 07 May 2026 15:40:57 +0000
+Message-ID: <517532.c4398594614@nixpkgs.nixlore.dev>
+In-Reply-To: <517532@nixpkgs.nixlore.dev>
+References: <517532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517523#issuecomment-4398594388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517532#issuecomment-4398594614
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 wants to merge this PR.
+@purcell wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ethancedwards8 is a maintainer of all touched packages on the master branch.
+- :white_check_mark: purcell is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: purcell is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
