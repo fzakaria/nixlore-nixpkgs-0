@@ -1,50 +1,67 @@
-From: "enzuru" <enzuru@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gdm: fix greeter
-Date: Thu, 07 May 2026 18:11:59 +0000
-Message-ID: <517777@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_099/100]_gvfs:_1.58.4_=E2=86=92_1.60.0?=
+Date: Thu, 07 May 2026 18:12:00 +0000
+Message-ID: <517776.patch.3333271cf4d5@nixpkgs.nixlore.dev>
+In-Reply-To: <517776@nixpkgs.nixlore.dev>
+References: <517776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517776/commits/3333271cf4d597cf953b47c6c5958f44e457214a
 X-GitHub-Login: enzuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/b96731be-8f1b-42f7-9d38-a56705c48e14
-
-This fixes GDM permissions so that users can login and logout appropriately. GNOME 50 is broken without these permission changes.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://gitlab.gnome.org/GNOME/gvfs/-/compare/1.58.4...1.60.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517777
-base-commit: acae63e1e88cec47a6f5e5443d66147bd7cd8ca8
+ pkgs/by-name/gv/gvfs/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/gv/gvfs/package.nix b/pkgs/by-name/gv/gvfs/package.nix
+index 071c97ad080e..cc87126e8e35 100644
+--- a/pkgs/by-name/gv/gvfs/package.nix
++++ b/pkgs/by-name/gv/gvfs/package.nix
+@@ -39,21 +39,18 @@
+   libnfs,
+   openssh,
+   libsecret,
+-  libgdata,
+   libmsgraph,
+   python3,
+   gsettings-desktop-schemas,
+-  googleSupport ? false, # dependency on vulnerable libsoup versions
+ }:
+ 
+-assert googleSupport -> gnomeSupport;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gvfs";
+-  version = "1.58.4";
++  version = "1.60.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gvfs/${lib.versions.majorMinor finalAttrs.version}/gvfs-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-5xJL7HJOJlrQ7gC6on2NUVzx3dzxAmOL5nueJZybBA0=";
++    hash = "sha256-ZIJz8GnpLH48ATuSFI6CyQHwgETis7FMbPvVImn2tkY=";
+   };
+ 
+   patches = [
+@@ -109,9 +106,6 @@ stdenv.mkDerivation (finalAttrs: {
+     gnome-online-accounts
+     libsecret
+     libmsgraph
+-  ]
+-  ++ lib.optionals googleSupport [
+-    libgdata
+   ];
+ 
+   mesonFlags = [
+@@ -136,9 +130,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dkeyring=false"
+     "-Donedrive=false"
+   ]
+-  ++ lib.optionals (!googleSupport) [
+-    "-Dgoogle=false"
+-  ]
+   ++ lib.optionals (avahi == null) [
+     "-Ddnssd=false"
+   ]
