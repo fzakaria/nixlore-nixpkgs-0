@@ -1,12 +1,12 @@
 From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zwave-js-server-python: 0.69.0 -> 0.71.0
-Date: Thu, 07 May 2026 16:46:11 +0000
-Message-ID: <517143.c4399132056@nixpkgs.nixlore.dev>
-In-Reply-To: <517143@nixpkgs.nixlore.dev>
-References: <517143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bleak: cleanup, adopt
+Date: Thu, 07 May 2026 16:47:18 +0000
+Message-ID: <517078.c4399140119@nixpkgs.nixlore.dev>
+In-Reply-To: <517078@nixpkgs.nixlore.dev>
+References: <517078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517143#issuecomment-4399132056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517078#issuecomment-4399140119
 X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,98 +16,41 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 517143`
-Commit: [`4501f7cd716ea98ba7ab9508660d0cb135a7ffe0`](https://github.com/NixOS/nixpkgs/commit/4501f7cd716ea98ba7ab9508660d0cb135a7ffe0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4501f7cd716ea98ba7ab9508660d0cb135a7ffe0..pull/517143/head))
-Merge: [`5c42bb237361ed9b3ce3f413cffd0e02aab78abb`](https://github.com/NixOS/nixpkgs/commit/5c42bb237361ed9b3ce3f413cffd0e02aab78abb)
+Command: `nixpkgs-review pr 517078 -p home-assistant.tests.components.bluetooth`
+Commit: [`6e3f3a1062c828ec6608e009018cdbff396296a9`](https://github.com/NixOS/nixpkgs/commit/6e3f3a1062c828ec6608e009018cdbff396296a9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e3f3a1062c828ec6608e009018cdbff396296a9..pull/517078/head))
+Merge: [`639b6012e6815066e389592050a435d4df817180`](https://github.com/NixOS/nixpkgs/commit/639b6012e6815066e389592050a435d4df817180)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25509274457
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/25509369182
 
 ---
 ### `x86_64-linux`
 
   :x: 1 package failed to build:
 
-- tests.home-assistant-components.zwave_js
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.zwave-js-server-python
-- python313Packages.zwave-js-server-python.dist
-- python314Packages.zwave-js-server-python
-- python314Packages.zwave-js-server-python.dist
+- home-assistant.tests.components.bluetooth
 
 ---
 
 Error logs: `x86_64-linux`
 
-tests.home-assistant-components.zwave_js
-<pre>=============================== warnings summary ===============================
-homeassistant/runner.py:176
-  /build/source/homeassistant/runner.py:176: DeprecationWarning: &#x27;asyncio.DefaultEventLoopPolicy&#x27; is deprecated and slated for removal in Python 3.16
-    class HassEventLoopPolicy(asyncio.DefaultEventLoopPolicy):  # type: ignore[name-defined,misc]
+home-assistant.tests.components.bluetooth
+<pre>tests/components/bluetooth/test_init.py::test_wrapped_instance_with_service_uuids_with_coro_callback
+  /build/source/tests/components/bluetooth/test_init.py:2709: DeprecationWarning: HaBleakScannerWrapper.register_detection_callback() is deprecated and will be removed in a future release; bleak already removed this method from BleakScanner. Pass detection_callback to the HaBleakScannerWrapper constructor instead.
+    scanner.register_detection_callback(_device_detected)
 
-tests/conftest.py:156
-  /build/source/tests/conftest.py:156: DeprecationWarning: &#x27;asyncio.set_event_loop_policy&#x27; is deprecated and slated for removal in Python 3.16
-    asyncio.set_event_loop_policy(runner.HassEventLoopPolicy(False))
+tests/components/bluetooth/test_init.py::test_wrapped_instance_with_broken_callbacks
+  /build/source/tests/components/bluetooth/test_init.py:2763: DeprecationWarning: HaBleakScannerWrapper.register_detection_callback() is deprecated and will be removed in a future release; bleak already removed this method from BleakScanner. Pass detection_callback to the HaBleakScannerWrapper constructor instead.
+    scanner.register_detection_callback(_device_detected)
 
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-1 snapshot passed.
-=========================== short test summary info ============================
-FAILED tests/components/zwave_js/test_api.py::test_node_alerts - assert False
-FAILED tests/components/zwave_js/test_api.py::test_firmware_upload_view[firmware_data0-expected_data0] - dataclasses.FrozenInstanceError: cannot assign to field &#x27;firmware_target&#x27;
-FAILED tests/components/zwave_js/test_config_flow.py::test_usb_discovery_migration - dataclasses.FrozenInstanceError: cannot assign to field &#x27;home_id&#x27;
-FAILED tests/components/zwave_js/test_config_flow.py::test_reconfigure_migrate_with_addon[form_data0-new_addon_options0-None-3245146787-False-2] - dataclasses.FrozenInstanceError: cannot assign to field &#x27;home_id&#x27;
-FAILED tests/components/zwave_js/test_config_flow.py::test_reconfigure_migrate_with_addon[form_data1-new_addon_options1-restore_server_version_side_effect1-5678-True-4] - dataclasses.FrozenInstanceError: cannot assign to field &#x27;home_id&#x27;
-FAILED tests/components/zwave_js/test_config_flow.py::test_addon_rf_region_migrate_network - dataclasses.FrozenInstanceError: cannot assign to field &#x27;home_id&#x27;
-============ 6 failed, 552 passed, 2 warnings in 121.91s (0:02:01) =============</pre>
+tests/components/bluetooth/test_init.py::test_wrapped_instance_changes_uuids
+  /build/source/tests/components/bluetooth/test_init.py:2814: DeprecationWarning: HaBleakScannerWrapper.register_detection_callback() is deprecated and will be removed in a future release; bleak already removed this method from BleakScanner. Pass detection_callback to the HaBleakScannerWrapper constructor instead.
+    scanner.register_detection_callback(_device_detected)
 
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- tests.home-assistant-components.zwave_js
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.zwave-js-server-python
-- python313Packages.zwave-js-server-python.dist
-- python314Packages.zwave-js-server-python
-- python314Packages.zwave-js-server-python.dist
-
----
-
-Error logs: `aarch64-linux`
-
-tests.home-assistant-components.zwave_js
-<pre>=============================== warnings summary ===============================
-homeassistant/runner.py:176
-  /build/source/homeassistant/runner.py:176: DeprecationWarning: &#x27;asyncio.DefaultEventLoopPolicy&#x27; is deprecated and slated for removal in Python 3.16
-    class HassEventLoopPolicy(asyncio.DefaultEventLoopPolicy):  # type: ignore[name-defined,misc]
-
-tests/conftest.py:156
-  /build/source/tests/conftest.py:156: DeprecationWarning: &#x27;asyncio.set_event_loop_policy&#x27; is deprecated and slated for removal in Python 3.16
-    asyncio.set_event_loop_policy(runner.HassEventLoopPolicy(False))
+tests/components/bluetooth/test_init.py::test_wrapped_instance_changes_filters
+  /build/source/tests/components/bluetooth/test_init.py:2870: DeprecationWarning: HaBleakScannerWrapper.register_detection_callback() is deprecated and will be removed in a future release; bleak already removed this method from BleakScanner. Pass detection_callback to the HaBleakScannerWrapper constructor instead.
+    scanner.register_detection_callback(_device_detected)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-1 snapshot passed.
 =========================== short test summary info ============================
-FAILED tests/components/zwave_js/test_api.py::test_node_alerts - assert False
-FAILED tests/components/zwave_js/test_api.py::test_firmware_upload_view[firmware_data0-expected_data0] - dataclasses.FrozenInstanceError: cannot assign to field &#x27;firmware_target&#x27;
-FAILED tests/components/zwave_js/test_config_flow.py::test_usb_discovery_migration - dataclasses.FrozenInstanceError: cannot assign to field &#x27;home_id&#x27;
-FAILED tests/components/zwave_js/test_config_flow.py::test_reconfigure_migrate_with_addon[form_data0-new_addon_options0-None-3245146787-False-2] - dataclasses.FrozenInstanceError: cannot assign to field &#x27;home_id&#x27;
-FAILED tests/components/zwave_js/test_config_flow.py::test_reconfigure_migrate_with_addon[form_data1-new_addon_options1-restore_server_version_side_effect1-5678-True-4] - dataclasses.FrozenInstanceError: cannot assign to field &#x27;home_id&#x27;
-FAILED tests/components/zwave_js/test_config_flow.py::test_addon_rf_region_migrate_network - dataclasses.FrozenInstanceError: cannot assign to field &#x27;home_id&#x27;
-============= 6 failed, 552 passed, 2 warnings in 99.69s (0:01:39) =============</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.zwave-js-server-python
-- python313Packages.zwave-js-server-python.dist
-- python314Packages.zwave-js-server-python
-- python314Packages.zwave-js-server-python.dist
+FAILED tests/components/bluetooth/test_models.py::test_wrapped_bleak_client_local_adapter_only - TypeError: BleakClientBlueZDBus.__init__() missing 1 required keyword-only ...
+=========== 1 failed, 234 passed, 1 skipped, 202 warnings in 15.55s ============</pre>
