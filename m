@@ -1,39 +1,36 @@
-From: "Joibel" <Joibel@users.noreply.github.com>
+From: "Alan Clucas" <alan@clucas.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maintainers: add joibel as maintainer of argo-workflows
-Date: Thu, 07 May 2026 20:43:33 +0000
-Message-ID: <517805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add joibel
+Date: Thu, 07 May 2026 20:43:34 +0000
+Message-ID: <517805.patch.61a6f7df26cc@nixpkgs.nixlore.dev>
+In-Reply-To: <517805@nixpkgs.nixlore.dev>
+References: <517805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517805/commits/61a6f7df26ccb9efea49a974ab56b0822ec6e696
 X-GitHub-Login: Joibel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [Joibel](https;//github.com/Joibel) to maintainers and as maintainer of argo-workflows.
-
-I am one of the upstream maintainers of argo-workflows.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517805
-base-commit: 49c914304ddcda7974dbda34e0519b1cf8621b93
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 85a354481d6d..0ef31e993511 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13090,6 +13090,13 @@
+     githubId = 168684553;
+     name = "João Marques";
+   };
++  joibel = {
++    email = "alan@clucas.org";
++    github = "Joibel";
++    githubId = 1827156;
++    name = "Alan Clucas";
++    keys = [ { fingerprint = "EBE6 85B9 4904 22E1 EC94  7B17 79C7 9CBD BAF6 4C13"; } ];
++  };
+   joinemm = {
+     email = "joonas@rautiola.co";
+     github = "joinemm";
