@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flutter: add shell completions
-Date: Thu, 07 May 2026 22:00:57 +0000
-Message-ID: <509723.rc3204955248@nixpkgs.nixlore.dev>
-In-Reply-To: <509723.patch.9c3db7cffbc4@nixpkgs.nixlore.dev>
-References: <509723@nixpkgs.nixlore.dev> <509723.patch.9c3db7cffbc4@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 23:57:37 +0000
+Message-ID: <509723.rc3205333563@nixpkgs.nixlore.dev>
+In-Reply-To: <509723.rc3204955248@nixpkgs.nixlore.dev>
+References: <509723@nixpkgs.nixlore.dev> <509723.rc3204955248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509723#discussion_r3204955248
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509723#discussion_r3205333563
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      installShellCompletion --bash "$TMPDIR/flutter.bash"
 > +      installShellCompletion --zsh "$TMPDIR/flutter.bash"
 
-This should not be in installCheckPhase but postInstall probably.
-
-Also the flutter execution should be guarded behind `lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)`
+I think that would always be true so I'm not sure why it would need to be guarded.
