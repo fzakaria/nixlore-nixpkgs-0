@@ -1,40 +1,48 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "jakumule" <jakumule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.plover: reference to `python3Packages.plover_5` instead of `python3Packages.plover_4`
-Date: Thu, 07 May 2026 09:05:51 +0000
-Message-ID: <517601.c4395717947@nixpkgs.nixlore.dev>
-In-Reply-To: <517601@nixpkgs.nixlore.dev>
-References: <517601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwig-studio6: 6.0 -> 6.0.6
+Date: Thu, 07 May 2026 09:07:13 +0000
+Message-ID: <517605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517601#issuecomment-4395717947
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517605
+X-GitHub-Login: jakumule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://www.bitwig.com/dl/Bitwig%20Studio/6.0.6/release_notes/
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 517601`
-Commit: [`5821773664687e3573c24b73dbc1bca8a24c6ca9`](https://github.com/NixOS/nixpkgs/commit/5821773664687e3573c24b73dbc1bca8a24c6ca9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5821773664687e3573c24b73dbc1bca8a24c6ca9..pull/517601/head))
-Merge: [`22b937d98451a22e4b7756ec1ddbf35cc5d98b6c`](https://github.com/NixOS/nixpkgs/commit/22b937d98451a22e4b7756ec1ddbf35cc5d98b6c)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/25486342799
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/517605
+base-commit: f77951fcf0348ac9a4a5fc6c44c104d1387042d4
