@@ -1,57 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyiceberg-core: 0.9.0 -> 0.9.1
-Date: Thu, 07 May 2026 22:54:49 +0000
-Message-ID: <517841.patch.8eaa8a5095cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] exegol: cleanup, relax requests
+Date: Thu, 07 May 2026 22:54:50 +0000
+Message-ID: <517841.patch.c48bb60aab7c@nixpkgs.nixlore.dev>
 In-Reply-To: <517841@nixpkgs.nixlore.dev>
 References: <517841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517841/commits/8eaa8a5095cda509a6d3c0db317e05e2dc848f27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517841/commits/c48bb60aab7c462af17994dbbb222c41c0213cd3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pyiceberg-core/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ex/exegol/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyiceberg-core/default.nix b/pkgs/development/python-modules/pyiceberg-core/default.nix
-index 877ee439f169..593da5b3766c 100644
---- a/pkgs/development/python-modules/pyiceberg-core/default.nix
-+++ b/pkgs/development/python-modules/pyiceberg-core/default.nix
-@@ -8,7 +8,6 @@
-   datafusion,
-   fastavro,
-   pyarrow,
--  pydantic-core,
-   pyiceberg,
-   pytestCheckHook,
- 
-@@ -18,14 +17,15 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyiceberg-core";
--  version = "0.9.0";
-+  version = "0.9.1";
+diff --git a/pkgs/by-name/ex/exegol/package.nix b/pkgs/by-name/ex/exegol/package.nix
+index 5bdca52f8b5f..fa6a966b59be 100644
+--- a/pkgs/by-name/ex/exegol/package.nix
++++ b/pkgs/by-name/ex/exegol/package.nix
+@@ -4,23 +4,25 @@
+   python3Packages,
+   xhost,
+ }:
+-python3Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "exegol";
+   version = "5.1.10";
    pyproject = true;
 +  __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "apache";
-     repo = "iceberg-rust";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-O7Vw31UbnxJxnxrdbORiMyodZFqDwmcA8H/WiIBhwOk=";
-+    hash = "sha256-PE19tUEk3VmJ9h4JiBVYgbAVuQ3EzSngESj+CZc7ODs=";
+     owner = "ThePorgs";
+     repo = "Exegol";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-iyzTBZHOzr6CfZDqHvycdWZply/BXH7kESaO5pDLBMY=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/bindings/python";
-@@ -37,7 +37,7 @@ buildPythonPackage (finalAttrs: {
-       src
-       sourceRoot
-       ;
--    hash = "sha256-AMP58JrlKP16PT43U2pPORWBtITlULTGjQtmuR/hK4U=";
-+    hash = "sha256-aEk+K9dWwgkiE7Wx2J+rF3JLQ5deTqRm2sfFSphyALY=";
-   };
+   build-system = with python3Packages; [ pdm-backend ];
  
-   nativeBuildInputs = [
+   pythonRelaxDeps = [
+-    "rich"
+     "argcomplete"
++    "requests"
++    "rich"
+     "supabase"
+   ];
+ 
+@@ -41,7 +43,9 @@ python3Packages.buildPythonApplication rec {
+     ]
+     ++ pyjwt.optional-dependencies.crypto
+     ++ [ xhost ]
+-    ++ lib.optional (!stdenv.hostPlatform.isLinux) tzlocal;
++    ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
++      tzlocal
++    ];
+ 
+   doCheck = true;
+ 
+@@ -58,7 +62,7 @@ python3Packages.buildPythonApplication rec {
+       stylish macOS users and corporate Windows pros to UNIX-like power users.
+     '';
+     homepage = "https://github.com/ThePorgs/Exegol";
+-    changelog = "https://github.com/ThePorgs/Exegol/releases/tag/${src.tag}";
++    changelog = "https://github.com/ThePorgs/Exegol/releases/tag/${finalAttrs.src.tag}";
+     license = with lib.licenses; [
+       gpl3Only
+       {
+@@ -76,4 +80,4 @@ python3Packages.buildPythonApplication rec {
+       macbucheron
+     ];
+   };
+-}
++})
