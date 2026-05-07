@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] fish: 4.7.0 -> 4.7.1
-Date: Thu, 07 May 2026 21:57:27 +0000
-Message-ID: <517803.closed.1778191047@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 21:57:28 +0000
+Message-ID: <517803.reopened.1778191048@nixpkgs.nixlore.dev>
 In-Reply-To: <517803@nixpkgs.nixlore.dev>
 References: <517803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
