@@ -2,14 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.spotifyaio: 1.0.0 -> 2.0.2
 Date: Thu, 07 May 2026 16:11:17 +0000
-Message-ID: <496381.c4398859737@nixpkgs.nixlore.dev>
+Message-ID: <496381.closed.1778170277@nixpkgs.nixlore.dev>
 In-Reply-To: <496381@nixpkgs.nixlore.dev>
 References: <496381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496381#issuecomment-4398859737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496381
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-old
+Closed without merging.
