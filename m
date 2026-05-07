@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alinnow" <alinnow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] projectdo: init at 1.0.0
-Date: Wed, 06 May 2026 22:35:43 +0000
-Message-ID: <444705.rc3197929978@nixpkgs.nixlore.dev>
-In-Reply-To: <444705.patch.beb52b7f7969@nixpkgs.nixlore.dev>
-References: <444705@nixpkgs.nixlore.dev> <444705.patch.beb52b7f7969@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 04:36:53 +0000
+Message-ID: <444705.rc3198966745@nixpkgs.nixlore.dev>
+In-Reply-To: <444705.rc3197929978@nixpkgs.nixlore.dev>
+References: <444705@nixpkgs.nixlore.dev> <444705.rc3197929978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444705#discussion_r3197929978
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444705#discussion_r3198966745
+X-GitHub-Login: alinnow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    just
 > +    nix
 
-```suggestion
-    ncurses # for `tput`
-```
-The tests do not show a difference in output without those. 😅
+huh. I always had to add them when contributing to upstream. Removed 👍
