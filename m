@@ -1,15 +1,15 @@
-From: "pixel-87" <pixel-87@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torcs: 1.3.8 -> 1.3.9
-Date: Thu, 07 May 2026 14:21:28 +0000
-Message-ID: <517015.c4397948465@nixpkgs.nixlore.dev>
-In-Reply-To: <517015@nixpkgs.nixlore.dev>
-References: <517015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.accelerate: fix tests on darwin
+Date: Thu, 07 May 2026 14:24:29 +0000
+Message-ID: <516680.merged.1778163869@nixpkgs.nixlore.dev>
+In-Reply-To: <516680@nixpkgs.nixlore.dev>
+References: <516680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517015#issuecomment-4397948465
-X-GitHub-Login: pixel-87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516680
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for making the pr :)
+Merged into master as 9ab59433e26ad9d2d89c6c3e2735c3c5de02449d.
