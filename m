@@ -1,15 +1,15 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "remix7531" <remix7531@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfrconv: init at 4.6
-Date: Thu, 07 May 2026 11:34:47 +0000
-Message-ID: <510258.c4396742590@nixpkgs.nixlore.dev>
-In-Reply-To: <510258@nixpkgs.nixlore.dev>
-References: <510258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fastmcp: 3.2.3 -> 3.2.4
+Date: Thu, 07 May 2026 15:58:08 +0000
+Message-ID: <510339.c4398738352@nixpkgs.nixlore.dev>
+In-Reply-To: <510339@nixpkgs.nixlore.dev>
+References: <510339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510258#issuecomment-4396742590
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510339#issuecomment-4398738352
+X-GitHub-Login: remix7531
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the PR to use `finalAttrs` now that it is available for `buildMavenPackage`
+Waiting for this to merge to package [rocq-mcp](https://github.com/LLM4Rocq/rocq-mcp)
