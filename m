@@ -1,19 +1,15 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgit2: 1.9.2 -> 1.9.3
-Date: Thu, 07 May 2026 16:13:56 +0000
-Message-ID: <517329.r4245705442@nixpkgs.nixlore.dev>
-In-Reply-To: <517329@nixpkgs.nixlore.dev>
-References: <517329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexamp: 4.13.1 -> 4.13.2
+Date: Thu, 07 May 2026 16:14:42 +0000
+Message-ID: <517343.c4398889042@nixpkgs.nixlore.dev>
+In-Reply-To: <517343@nixpkgs.nixlore.dev>
+References: <517343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517329#pullrequestreview-4245705442
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517343#issuecomment-4398889042
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-looks fine to me
-
-Reviewed-by: mmlb <mmlb@users.noreply.github.com>
+I'll try to fix it later
