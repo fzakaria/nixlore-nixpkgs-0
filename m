@@ -1,45 +1,31 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitlbee-steam: fix build with GCC 15; refactor
-Date: Thu, 07 May 2026 06:23:19 +0000
-Message-ID: <517550.c4394604519@nixpkgs.nixlore.dev>
-In-Reply-To: <517550@nixpkgs.nixlore.dev>
-References: <517550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] z13ctl: init at 1.1.6
+Date: Thu, 07 May 2026 06:24:24 +0000
+Message-ID: <517531.rc3199297555@nixpkgs.nixlore.dev>
+In-Reply-To: <517531.rc3199270567@nixpkgs.nixlore.dev>
+References: <517531@nixpkgs.nixlore.dev> <517531.rc3199270567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517550#issuecomment-4394604519
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517531#discussion_r3199297555
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/z1/z13ctl/package.nix b/pkgs/by-name/z1/z13ctl/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    rev = "v1.1.6";
+> +    hash = "sha256-21mdAzbw8JISDLG7iSEI4VCephDTtbioN0/RRxvCLR8=";
+> +  };
+> +
+> +  vendorHash = "sha256-ftkcianIR36PNAoMOVuk4lUr7goWUcHhjyNseUraJU0=";
+> +
+> +  subPackages = [ "." ];
+> +
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 517550`
-Commit: [`130969562491ac5395f9b5888aa7457340ad2650`](https://github.com/NixOS/nixpkgs/commit/130969562491ac5395f9b5888aa7457340ad2650) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/130969562491ac5395f9b5888aa7457340ad2650..pull/517550/head))
-Merge: [`b65a27a17ee8237c28e3982ab9812f3b706974be`](https://github.com/NixOS/nixpkgs/commit/b65a27a17ee8237c28e3982ab9812f3b706974be)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25479411266
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bitlbee-steam
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bitlbee-steam
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+And I don't know if it the case here but sometimes, you must add a flag to the compiler to set the version see this example: 
+```
+    "-X main.version=${finalAttrs.version}"
+```
+In https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/sb/sbb-tui/package.nix
