@@ -1,20 +1,20 @@
-From: "b5e596" <b5e596@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lute: init at 1.0.0
-Date: Thu, 07 May 2026 14:09:42 +0000
-Message-ID: <511134.c4397855400@nixpkgs.nixlore.dev>
-In-Reply-To: <511134@nixpkgs.nixlore.dev>
-References: <511134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libplist: fix build on aarch64-darwin
+Date: Thu, 07 May 2026 14:24:26 +0000
+Message-ID: <511536.r4244812513@nixpkgs.nixlore.dev>
+In-Reply-To: <511536@nixpkgs.nixlore.dev>
+References: <511536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511134#issuecomment-4397855400
-X-GitHub-Login: b5e596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511536#pullrequestreview-4244812513
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have patched the build system to link against system libraries now, which thankfully wasn't too insane. The only vendored dependencies now are uSockets, uWebSockets and Luau. A few notes:
+Approved.
 
-- I chose to use OpenSSL instead of BoringSSL. Upstream only uses BoringSSL because it's easier to vendor and build, but since we have OpenSSL there's no reason not to use it instead.
-- `curlFull` pulls in too much for my liking so I used `curlMinimal` and overrode it to support websockets.
+Tried bumping to latest commit and the issue is still present, so I guess this must do for now.
+Has this been reported upstream?
 
-Anyhow, everything builds fine, https works and Lute's very extensive test suite still pass.
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
