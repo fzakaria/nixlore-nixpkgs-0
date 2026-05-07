@@ -1,13 +1,13 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asha-pipewire-sink: 0-unstable-2024-10-22 -> 0-unstable-2025-05-20
-Date: Thu, 07 May 2026 04:55:26 +0000
-Message-ID: <517537.c4394251418@nixpkgs.nixlore.dev>
-In-Reply-To: <517537@nixpkgs.nixlore.dev>
-References: <517537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gen6dns: fix build with gcc15
+Date: Thu, 07 May 2026 05:03:15 +0000
+Message-ID: <517536.c4394276406@nixpkgs.nixlore.dev>
+In-Reply-To: <517536@nixpkgs.nixlore.dev>
+References: <517536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517537#issuecomment-4394251418
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517536#issuecomment-4394276406
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,30 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 517537`
-Commit: [`a6f37ca30c27fc06d4266a79dd95c0515bde54e7`](https://github.com/NixOS/nixpkgs/commit/a6f37ca30c27fc06d4266a79dd95c0515bde54e7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a6f37ca30c27fc06d4266a79dd95c0515bde54e7..pull/517537/head))
-Merge: [`791f89d4cd3b09eb81506134dace97bcc0694a91`](https://github.com/NixOS/nixpkgs/commit/791f89d4cd3b09eb81506134dace97bcc0694a91)
+Command: `nixpkgs-review pr 517536`
+Commit: [`4b11d9e205f800502f64b8ac306fee617be21cd2`](https://github.com/NixOS/nixpkgs/commit/4b11d9e205f800502f64b8ac306fee617be21cd2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4b11d9e205f800502f64b8ac306fee617be21cd2..pull/517536/head))
+Merge: [`6928ad0b9c44ce09539592e463cf4659030efb1b`](https://github.com/NixOS/nixpkgs/commit/6928ad0b9c44ce09539592e463cf4659030efb1b)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25476668795
+Logs: https://github.com/wishstudio/nixpkgs-review-gha/actions/runs/25476530758
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- asha-pipewire-sink
+- gen6dns
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- asha-pipewire-sink
+- gen6dns
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gen6dns
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gen6dns
