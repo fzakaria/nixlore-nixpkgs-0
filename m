@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tembleking" <tembleking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.sankey-chart: 4.1.0 -> 5.0.0
-Date: Thu, 07 May 2026 07:44:32 +0000
-Message-ID: <517577.patch.21c350d0381e@nixpkgs.nixlore.dev>
-In-Reply-To: <517577@nixpkgs.nixlore.dev>
-References: <517577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.sysdiglabs_sysdig: 3.7.2 -> 3.8.1
+Date: Thu, 07 May 2026 07:51:54 +0000
+Message-ID: <517578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517577/commits/21c350d0381e3fca703c8e424a4a580ad52190c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517578
+X-GitHub-Login: tembleking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/sankey-chart/package.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/sysdiglabs/terraform-provider-sysdig/compare/v3.7.2...v3.8.1
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix
-index 2574f5fbd45a..4437e2441b36 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "sankey-chart";
--  version = "4.1.0";
-+  version = "5.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "MindFreeze";
-     repo = "ha-sankey-chart";
-     rev = "v${version}";
--    hash = "sha256-wIYStC0sE+1HKWU4PI1KDEx2n4h/stCW64N9HeHcgCQ=";
-+    hash = "sha256-E7tljTa/DTo5+V6ahc94B+26QfazcItCxYvF3OOvGL0=";
-   };
- 
--  npmDepsHash = "sha256-H2MX7KvCwThODH3b9yaaQQMYbdppuYiTjCSskzRYJL4=";
-+  npmDepsHash = "sha256-cOOq+dYO87LxuerXhLehlpwngj/Ok2+tAqkv8YPVuis=";
- 
-   installPhase = ''
-     runHook preInstall
+Changelog: https://github.com/sysdiglabs/terraform-provider-sysdig/releases/tag/v3.8.1
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+- [x] Ensured that commit messages are [in the correct format](https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-conventions)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517578
+base-commit: dfa952bdac77327a706ebab9e8da9087fff543f7
