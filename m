@@ -1,15 +1,15 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-agent-acp: Actually set CLAUDE_CODE_EXECUTABLE
-Date: Thu, 07 May 2026 06:50:07 +0000
-Message-ID: <517063.c4394769856@nixpkgs.nixlore.dev>
-In-Reply-To: <517063@nixpkgs.nixlore.dev>
-References: <517063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: use jemalloc from Nixpkgs
+Date: Thu, 07 May 2026 06:51:42 +0000
+Message-ID: <517400.c4394778748@nixpkgs.nixlore.dev>
+In-Reply-To: <517400@nixpkgs.nixlore.dev>
+References: <517400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517063#issuecomment-4394769856
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517400#issuecomment-4394778748
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/517480, `set-default` is arguably the better option?
+@bengsparks up to you how you'd like to proceed here then, I think.  We could restrict it to just the platforms upstream uses the dependency on, but that means if they broaden that in future, it'll be easy for subtle jemalloc issues to creep in.  Alternatively, we leave it unconditional, accept an unnecessary build dependency for some platforms, but have less to worry about if they broaden it.  (I would not recommend the middle ground of checking for Linux rather than copying upstream's list of platforms, as that leaves others unfixed and users of less common platforms have enough breakage to deal with.)
