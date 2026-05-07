@@ -1,65 +1,51 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gen6dns: fix build with gcc15
-Date: Thu, 07 May 2026 04:44:23 +0000
-Message-ID: <517536.patch.4b11d9e205f8@nixpkgs.nixlore.dev>
-In-Reply-To: <517536@nixpkgs.nixlore.dev>
-References: <517536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asha-pipewire-sink: 0-unstable-2024-10-22 -> 0-unstable-2025-05-20
+Date: Thu, 07 May 2026 04:49:28 +0000
+Message-ID: <517537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517536/commits/4b11d9e205f800502f64b8ac306fee617be21cd2
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517537
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gen6dns/fix-gcc15.patch | 24 ++++++++++++++++++++++++
- pkgs/by-name/ge/gen6dns/package.nix     |  4 ++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/ge/gen6dns/fix-gcc15.patch
+ZHF: #516381 (Part of)
 
-diff --git a/pkgs/by-name/ge/gen6dns/fix-gcc15.patch b/pkgs/by-name/ge/gen6dns/fix-gcc15.patch
-new file mode 100644
-index 000000000000..971d22213999
---- /dev/null
-+++ b/pkgs/by-name/ge/gen6dns/fix-gcc15.patch
-@@ -0,0 +1,24 @@
-+diff --git a/parse.c b/parse.c
-+index d4bb28b..90a307d 100644
-+--- a/parse.c
-++++ b/parse.c
-+@@ -43,7 +43,7 @@ static	int	parsehostline (const char *line, host_t *h, ip6_t *hid, ip6_t *sid, c
-+ static	int	parseextralines (FILE *fp, int *lnrp, char *extra_rr, size_t len);
-+ static	void	dumphostline (FILE *fp, const host_t *host, const ip6_t *hid, const ip6_t *sid, const char *scope);
-+ 
-+-int	parsefile (const char *fname, FILE *outfp, int (*genfunc)())
-++int	parsefile (const char *fname, FILE *outfp, int (*genfunc)(int type, const ip6_t *prfx, const scope_t *scope, const host_t *host, const ip6_t *hid, ip6_t *sid, const char *extra_rr))
-+ {
-+ 	char	extra_rr[MAXEXTRARR+1];
-+ 	char	line[MAXLINE+1];
-+diff --git a/parse.h b/parse.h
-+index 10e7997..fbb452d 100644
-+--- a/parse.h
-++++ b/parse.h
-+@@ -7,5 +7,5 @@
-+ # define	MAXLINE		511
-+ # define	MAXEXTRARR	(3*MAXLINE)
-+ 
-+-extern	int	parsefile (const char *fname, FILE *outfp, int (*genfunc)());
-++extern	int	parsefile (const char *fname, FILE *outfp, int (*genfunc)(int type, const ip6_t *prfx, const scope_t *scope, const host_t *host, const ip6_t *hid, ip6_t *sid, const char *extra_rr));
-+ #endif
-diff --git a/pkgs/by-name/ge/gen6dns/package.nix b/pkgs/by-name/ge/gen6dns/package.nix
-index 9dc3693e6cc6..20df0d24b116 100644
---- a/pkgs/by-name/ge/gen6dns/package.nix
-+++ b/pkgs/by-name/ge/gen6dns/package.nix
-@@ -14,6 +14,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-MhYfgzbGPmrhPx89EpObrEkxaII7uz4TbWXeEGF7Xws=";
-   };
- 
-+  patches = [
-+    ./fix-gcc15.patch
-+  ];
-+
-   nativeBuildInputs = [ installShellFiles ];
- 
-   preInstall = ''
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/326953359)](https://hydra.nixos.org/build/326953359)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517537
+base-commit: 68a8af93ff4297686cb68880845e61e5e2e41d92
