@@ -1,32 +1,34 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/peertube: use nodejs_24
-Date: Thu, 07 May 2026 23:37:14 +0000
-Message-ID: <517850.rc3205275691@nixpkgs.nixlore.dev>
-In-Reply-To: <517850.patch.e06730ef1e98@nixpkgs.nixlore.dev>
-References: <517850@nixpkgs.nixlore.dev> <517850.patch.e06730ef1e98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.harmonia fix assertion
+Date: Thu, 07 May 2026 23:37:34 +0000
+Message-ID: <517845.c4401939512@nixpkgs.nixlore.dev>
+In-Reply-To: <517845@nixpkgs.nixlore.dev>
+References: <517845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517850#discussion_r3205275691
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517845#issuecomment-4401939512
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-> @@ -525,7 +525,7 @@ in
->        environment = env;
->  
->        path = with pkgs; [
-> -        nodejs_20
-> +        nodejs_24
+## `nixpkgs-review` result
 
-We could pass this in the derivation, so the module is always up to date:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```nix
-# pkgs/by-name/pe/peertube/package.nix
-  passthru.nodejs = nodejs_24; # used in module
-```
+Command: `nixpkgs-review pr 517845 --package harmonia.tests`
+Commit: `d64d7cda9ed48384835688ae1bf30e1157cc3baa`
 
-```suggestion
-        cfg.package.nodejs
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- harmonia.tests.harmonia
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- harmonia.tests.harmonia
