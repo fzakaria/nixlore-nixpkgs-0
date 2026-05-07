@@ -1,15 +1,15 @@
-From: "whitelilis" <whitelilis@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc16, gccgo16, gfortran16, gnat16: init at 16.1.0
-Date: Thu, 07 May 2026 23:33:13 +0000
-Message-ID: <515877.c4401924081@nixpkgs.nixlore.dev>
-In-Reply-To: <515877@nixpkgs.nixlore.dev>
-References: <515877@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llama-cpp-vulkan
+Date: Thu, 07 May 2026 23:40:50 +0000
+Message-ID: <515815.c4401951699@nixpkgs.nixlore.dev>
+In-Reply-To: <515815@nixpkgs.nixlore.dev>
+References: <515815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515877#issuecomment-4401924081
-X-GitHub-Login: whitelilis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515815#issuecomment-4401951699
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there some update?
+Can you see if my PR fixes this issue? I think the previous error is caused by github actions or the lib itself than the package. Do you know how to compile a PR?
