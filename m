@@ -1,12 +1,12 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages.tomlua: init at 1.1.5
-Date: Thu, 07 May 2026 02:43:07 +0000
-Message-ID: <516854.rc3198656220@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 02:56:10 +0000
+Message-ID: <516854.rc3198693963@nixpkgs.nixlore.dev>
 In-Reply-To: <516854.rc3198152436@nixpkgs.nixlore.dev>
 References: <516854@nixpkgs.nixlore.dev> <516854.rc3198152436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516854#discussion_r3198656220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516854#discussion_r3198693963
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,62 +24,39 @@ Content-Transfer-Encoding: 8bit
 > +        hash = "sha256-kdvMDU6pkB/AEmUKlcKyNLMgWbLC6A4454UnA+WlDkM=";
 > +      };
 
-Can I replace that call with
+Ok. So, hopefully that handles auto-updating? Seems to work when I test it.
 
-```nix
-  tomlua = final.callPackage ./tomlua { inherit lua; };
+```bash
+nix run .\#nix-update -- luajit.pkgs.tomlua
+$ nix-instantiate --eval --json --strict /nix/store/rypshmpvj10jz4arcbvd5advfa32d0wq-nix-update-1.15.0/lib/python3.13/site-packages/nix_update/eval.nix --argstr importPath /home/birdee/Projects/nixpkgs --argstr attribute '["luajit", "pkgs", "tomlua"]' --arg isFlake false --arg sanitizePositions true
+warning: unknown setting 'eval-cores'
+warning: unknown setting 'lazy-trees'
+fetch https://github.com/BirdeeHub/tomlua/releases.atom
+$ git diff --color=never --word-diff=porcelain -- /home/birdee/Projects/nixpkgs/pkgs/development/lua-modules/tomlua/default.nix
+Update 1.1.4 -> 1.1.4 in /home/birdee/Projects/nixpkgs/pkgs/development/lua-modules/tomlua/default.nix
+$ nix-build --expr 'let src = (import "/home/birdee/Projects/nixpkgs" (if (builtins.hasAttr "config" (builtins.functionArgs (import "/home/birdee/Projects/nixpkgs"))) then { config.checkMeta = false; overlays = []; } else { }))."luajit"."pkgs"."tomlua".src; in (src.overrideAttrs or (f: src // f src)) (_: { outputHash = ""; outputHashAlgo = "sha256"; })' --extra-experimental-features 'flakes nix-command'
+Package maintainers:
+  - birdee (@BirdeeHub)
+$ git -C /home/birdee/Projects/nixpkgs diff -- /home/birdee/Projects/nixpkgs/pkgs/development/lua-modules/tomlua
+No changes detected, skipping remaining steps
 ```
 
-And add at tomlua/default.nix
+I also tried downgrading it to 1.1.3 and running it to make sure it works correctly.
 
-```nix
-{
-  fetchFromGitHub,
-  lua,
-  nix-update-script,
-  lib,
-  ...
-}:
-lua.pkgs.toLuaModule (
-  lua.stdenv.mkDerivation (finalAttrs: {
-    pname = "tomlua";
-    version = "1.1.4";
-    __structuredAttrs = true;
-    strictDeps = true;
-    src = fetchFromGitHub {
-      owner = "BirdeeHub";
-      repo = "tomlua";
-      tag = "v${finalAttrs.version}";
-      hash = "sha256-kdvMDU6pkB/AEmUKlcKyNLMgWbLC6A4454UnA+WlDkM=";
-    };
-    propagatedBuildInputs = [ (finalAttrs.passthru.luaModule or lua) ];
-    env = {
-      LUA = (finalAttrs.passthru.luaModule or lua).interpreter;
-      LUA_INC = (finalAttrs.passthru.luaModule or lua) + "/include";
-      BINDIR = placeholder "out" + "/bin";
-      LIBDIR = placeholder "out" + "/lib/lua/" + (finalAttrs.passthru.luaModule or lua).luaversion;
-      LUADIR = placeholder "out" + "/share/lua/" + (finalAttrs.passthru.luaModule or lua).luaversion;
-      LIBFLAG =
-        if (finalAttrs.passthru.luaModule or lua).stdenv.isDarwin then
-          "-bundle -undefined dynamic_lookup"
-        else
-          "-shared";
-    };
-    passthru.updateScript = nix-update-script { };
-    meta = {
-      mainProgram = "tomlua";
-      maintainers = [ lib.maintainers.birdee ];
-      homepage = "https://github.com/BirdeeHub/tomlua";
-      changelog = "https://github.com/BirdeeHub/tomlua/releases/tag/${finalAttrs.src.tag}";
-      license = lib.licenses.mit;
-      description = "Speedy toml parsing for lua, implemented in C";
-    };
-  })
-)
+```bash
+nix run .\#nix-update -- luajit.pkgs.tomlua
+warning: Git tree '/home/birdee/Projects/nixpkgs' has uncommitted changes
+$ nix-instantiate --eval --json --strict /nix/store/rypshmpvj10jz4arcbvd5advfa32d0wq-nix-update-1.15.0/lib/python3.13/site-packages/nix_update/eval.nix --argstr importPath /home/birdee/Projects/nixpkgs --argstr attribute '["luajit", "pkgs", "tomlua"]' --arg isFlake false --arg sanitizePositions true
+warning: unknown setting 'eval-cores'
+warning: unknown setting 'lazy-trees'
+fetch https://github.com/BirdeeHub/tomlua/releases.atom
+Update 1.1.3 -> 1.1.4 in /home/birdee/Projects/nixpkgs/pkgs/development/lua-modules/tomlua/default.nix
+$ nix-build --expr 'let src = (import "/home/birdee/Projects/nixpkgs" (if (builtins.hasAttr "config" (builtins.functionArgs (import "/home/birdee/Projects/nixpkgs"))) then { config.checkMeta = false; overlays = []; } else { }))."luajit"."pkgs"."tomlua".src; in (src.overrideAttrs or (f: src // f src)) (_: { outputHash = ""; outputHashAlgo = "sha256"; })' --extra-experimental-features 'flakes nix-command'
+Package maintainers:
+  - birdee (@BirdeeHub)
+$ git -C /home/birdee/Projects/nixpkgs diff -- /home/birdee/Projects/nixpkgs/pkgs/development/lua-modules/tomlua
 ```
 
-instead?
+It gave the above and updated the package back to the version currently shown.
 
----
-
-Edit: ok. Did that. Tested with `nix run .\#nix-update -- luajit.pkgs.tomlua` and it works. So, should be good!
+So, it works.
