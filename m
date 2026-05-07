@@ -1,33 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.saoudrizwan.claude-dev: 3.81.0 -> 3.82.0
-Date: Thu, 07 May 2026 17:52:16 +0000
-Message-ID: <517769.patch.de27133cffb5@nixpkgs.nixlore.dev>
-In-Reply-To: <517769@nixpkgs.nixlore.dev>
-References: <517769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yt-dlp: Better support different JavaScript runtimes
+Date: Thu, 07 May 2026 17:52:32 +0000
+Message-ID: <517770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517769/commits/de27133cffb58d2a4db7e8c14ad11d17b796c883
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517770
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/saoudrizwan.claude-dev/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This was already there, but was made more apparent for people that want it.
+Resolves https://github.com/NixOS/nixpkgs/issues/515927. Helps simplify this: https://www.reddit.com/r/NixOS/comments/1t13tp1/comment/ojdyk01/.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix b/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
-index 582e54e64b17..1c0fe0f5ed3a 100644
---- a/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "claude-dev";
-     publisher = "saoudrizwan";
--    version = "3.81.0";
--    hash = "sha256-gVQmKuyUH+bXpr7X2Z23U2oKFnAV2mxhckjef2uL8KQ=";
-+    version = "3.82.0";
-+    hash = "sha256-+CtWfRGumMTFckmU9Z8TAwrn35WiUrri1x6XL9khOnM=";
-   };
- 
-   meta = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517770
+base-commit: eea243fc349811a1955f7e371c5ad043ffc38a1b
