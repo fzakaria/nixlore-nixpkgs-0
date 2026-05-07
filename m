@@ -1,15 +1,24 @@
-From: "ZachDavies" <ZachDavies@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.openwakeword: init at 0.6.0
-Date: Thu, 07 May 2026 16:24:11 +0000
-Message-ID: <516731.c4398961483@nixpkgs.nixlore.dev>
-In-Reply-To: <516731@nixpkgs.nixlore.dev>
-References: <516731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fakecloud: init at 0.13.3, buildGithubBinary: init
+Date: Thu, 07 May 2026 16:24:17 +0000
+Message-ID: <517036.rc3203019089@nixpkgs.nixlore.dev>
+In-Reply-To: <517036.patch.2c54662decf9@nixpkgs.nixlore.dev>
+References: <517036@nixpkgs.nixlore.dev> <517036.patch.2c54662decf9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516731#issuecomment-4398961483
-X-GitHub-Login: ZachDavies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517036#discussion_r3203019089
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acid-bong can you advise way forward on this PR, Thanks.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4260,6 +4260,8 @@ with pkgs;
+>    openjdk = jdk;
+>    openjdk_headless = jdk_headless;
+>  
+> +  buildGithubBinary = callPackage ../build-support/github-binary { };
+
+```suggestion
+  packagePrebuiltGithubBinary = callPackage ../build-support/github-binary { };
+```
