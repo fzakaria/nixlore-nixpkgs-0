@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailmanPackages.postorius: backport security fix
-Date: Thu, 07 May 2026 09:07:34 +0000
-Message-ID: <517545.c4395730638@nixpkgs.nixlore.dev>
-In-Reply-To: <517545@nixpkgs.nixlore.dev>
-References: <517545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kdePackages: add signon-plugin-oauth2, signon-ui, signond wrapper, nixos/signond module
+Date: Thu, 07 May 2026 09:18:51 +0000
+Message-ID: <517355.c4395814032@nixpkgs.nixlore.dev>
+In-Reply-To: <517355@nixpkgs.nixlore.dev>
+References: <517355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517545#issuecomment-4395730638
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517355#issuecomment-4395814032
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed this through quickly because it's a trivial fix for a vulnerability that I've been told is being actively exploited in the wild.
+Honestly, I don't want to be responsible for maintaining this going forward, especially given upstream's extremely-dead state. Is there a reason you can't use something like rclone instead?
