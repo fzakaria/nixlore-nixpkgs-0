@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] di-tui: 1.13.4 -> 1.14.0
-Date: Thu, 07 May 2026 07:54:22 +0000
-Message-ID: <517579.patch.ff8a2df7cdce@nixpkgs.nixlore.dev>
-In-Reply-To: <517579@nixpkgs.nixlore.dev>
-References: <517579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dragmap: drop
+Date: Thu, 07 May 2026 07:57:23 +0000
+Message-ID: <517580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517579/commits/ff8a2df7cdce10039d9d770e838ee9a9efbbb484
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517580
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/di-tui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Drop dragmap, as this package has been [archived upstream](https://github.com/Illumina/DRAGMAP) and has been broken in nixpkgs since the start of 2026.
+ZHF: #516381 (Part of)
 
-diff --git a/pkgs/by-name/di/di-tui/package.nix b/pkgs/by-name/di/di-tui/package.nix
-index 18541eae9074..52fb0c2c5c73 100644
---- a/pkgs/by-name/di/di-tui/package.nix
-+++ b/pkgs/by-name/di/di-tui/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "di-tui";
--  version = "1.13.4";
-+  version = "1.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "acaloiaro";
-     repo = "di-tui";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-0PIKPprAqGbVFiGFxwzgmS4fYKTHfpdpWWUMuxK67tQ=";
-+    hash = "sha256-P784Tf3XA/28PgKTr89yizKAX1MhAb4877gV7vVHBYE=";
-   };
- 
-   vendorHash = "sha256-b7dG0nSjPQpjWUbOlIxWudPZWKqtq96sQaJxKvsQT9I=";
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/326970491)](https://hydra.nixos.org/build/326970491)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517580
+base-commit: b8a03f559a719c3564977bf3071235e04e94cf9c
