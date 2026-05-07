@@ -1,19 +1,22 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crosvm: enable gfxstream cargo feature
-Date: Thu, 07 May 2026 12:30:05 +0000
-Message-ID: <517528.c4397103692@nixpkgs.nixlore.dev>
-In-Reply-To: <517528@nixpkgs.nixlore.dev>
-References: <517528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.affinegap: Revert "1.12 -> 2"
+Date: Thu, 07 May 2026 12:39:56 +0000
+Message-ID: <517093.rc3201461271@nixpkgs.nixlore.dev>
+In-Reply-To: <517093.patch.75b977b49c1b@nixpkgs.nixlore.dev>
+References: <517093@nixpkgs.nixlore.dev> <517093.patch.75b977b49c1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517528#issuecomment-4397103692
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517093#discussion_r3201461271
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Honest answer: not end-to-end. The PR proves `nix build .#crosvm` succeeds with the `gfxstream` feature on, that cargo's compile-time tests still pass, and that `libgfxstream_backend.so.0` ends up linked into the binary alongside `libvirglrenderer.so.1`. That demonstrates the rutabaga gfxstream backend is *built* into crosvm.
+> diff --git a/pkgs/development/python-modules/affinegap/default.nix b/pkgs/development/python-modules/affinegap/default.nix
+> @@ -41,6 +41,8 @@ buildPythonPackage rec {
+>      "affinegap"
+>    ];
+>  
+> +  passthru.skipBulkUpdate = true;
 
-What it doesn't yet demonstrate is that a guest can actually allocate a `RUTABAGA_CAPSET_GFXSTREAM_VULKAN` context and that `vkCreateInstance` against the rutabaga ICD inside the guest succeeds. That requires running `vulkaninfo` (or equivalent) inside a crosvm VM with virtio-gpu enabled, which I haven't been able to do yet — my dev host hits a separate `KVM_RUN` EFAULT in the vhost-user-gpu path before any guest GPU consumer comes up. I'm tracking that under separate investigation; once it's resolved I'll post the `vulkaninfo` output here.
-
-If "compile + link verified, runtime path tested via the rutabaga test harness" is sufficient to move forward in the meantime, happy to add a `passthru.tests` invocation that loads the gfxstream backend and enumerates capsets without spinning a full guest. Let me know which level of evidence you'd like before merge.
+Please add a comment with the reason.
