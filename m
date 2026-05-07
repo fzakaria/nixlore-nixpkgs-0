@@ -1,49 +1,52 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proftpd: patch CVE-2026-44331
-Date: Thu, 07 May 2026 13:28:25 +0000
-Message-ID: <517683.patch.fe10026d6bad@nixpkgs.nixlore.dev>
-In-Reply-To: <517683@nixpkgs.nixlore.dev>
-References: <517683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jove: fix build with gcc 15
+Date: Thu, 07 May 2026 13:31:32 +0000
+Message-ID: <517684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517683/commits/fe10026d6badd96bdabae23165576c366b33a015
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517684
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/proftpd/proftpd/issues/2057
-https://github.com/advisories/GHSA-jmg2-v72j-gmvc
-(cherry picked from commit 4e7786776748521b1c33566aa18d1d51fd5bcac6)
----
- pkgs/by-name/pr/proftpd/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+GCC 15 Regression Tracking: #475479
+ZHF: #516381 (Part of)
 
-diff --git a/pkgs/by-name/pr/proftpd/package.nix b/pkgs/by-name/pr/proftpd/package.nix
-index bea516a7d088..ac242a4e029e 100644
---- a/pkgs/by-name/pr/proftpd/package.nix
-+++ b/pkgs/by-name/pr/proftpd/package.nix
-@@ -1,6 +1,7 @@
- {
-   stdenv,
-   lib,
-+  fetchpatch,
-   fetchFromGitHub,
-   libcap,
-   libsodium,
-@@ -28,7 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-SNLzIwMF6XU2SAc5B9LIW2Jeh1Fa4CVumQYd2O0XxRY=";
-   };
- 
--  patches = [ ./no-install-user.patch ];
-+  patches = [
-+    ./no-install-user.patch
-+    (fetchpatch {
-+      name = "CVE-2026-44331.patch";
-+      url = "https://github.com/proftpd/proftpd/commit/5e06acc4687046c7bf794b55bd8c44a86a05ae61.patch";
-+      hash = "sha256-1YM9yeiZJwU2CasPhf4g9O8Jf/B01ullFeUkERFe9WY=";
-+    })
-+  ];
- 
-   strictDeps = true;
-   enableParallelBuilding = true;
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/327020967)](https://hydra.nixos.org/build/327020967)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517684
+base-commit: 1021c517a485c3e788ecc56028945b7ea9826ccf
