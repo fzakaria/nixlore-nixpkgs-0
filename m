@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-town: 22.7.1 -> 23.0.0
-Date: Thu, 07 May 2026 18:47:39 +0000
-Message-ID: <517504.merged.1778179659@nixpkgs.nixlore.dev>
-In-Reply-To: <517504@nixpkgs.nixlore.dev>
-References: <517504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npiet: fix build with gcc 15
+Date: Thu, 07 May 2026 18:47:50 +0000
+Message-ID: <517167.r4246842118@nixpkgs.nixlore.dev>
+In-Reply-To: <517167@nixpkgs.nixlore.dev>
+References: <517167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517504
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517167#pullrequestreview-4246842118
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 106b1e8f5088d81e64179cd29e8f01fb8b3cd730.
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
