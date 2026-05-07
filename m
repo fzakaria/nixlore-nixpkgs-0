@@ -1,49 +1,63 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oneMath: init at 0.9
-Date: Thu, 07 May 2026 22:43:32 +0000
-Message-ID: <514640.rc3205105338@nixpkgs.nixlore.dev>
-In-Reply-To: <514640.rc3205071076@nixpkgs.nixlore.dev>
-References: <514640@nixpkgs.nixlore.dev> <514640.rc3205071076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bittorrent-wallet: init at 4.0.1
+Date: Thu, 07 May 2026 22:49:20 +0000
+Message-ID: <514657.c4401727644@nixpkgs.nixlore.dev>
+In-Reply-To: <514657@nixpkgs.nixlore.dev>
+References: <514657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514640#discussion_r3205105338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514657#issuecomment-4401727644
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/oneMath/package.nix b/pkgs/by-name/on/oneMath/package.nix
-> @@ -0,0 +1,162 @@
-> [...]
-> +      libcufft.lib
-> +      libcufft.include
-> +      libcurand
-> +      libcurand.lib
-> +      libcurand.include
-> +      libcusparse
-> +      libcusparse.lib
-> +      libcusparse.include
+## `nixpkgs-review` result
 
-Went with this:
-```nix
-      with cudaPackages;
-      lib.flatten [
-        cuda_cudart
-        cuda_nvcc
-        (map
-          (x: [
-            x
-            x.lib
-            x.include
-          ])
-          [
-            libcublas
-            libcusolver
-            libcufft
-            libcurand
-            libcusparse
-          ]
-        )
-        libcublas.stubs
-      ];
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 514657`
+Commit: [`bcdc6c30e09fb7df63275ec154d916dfa2ff48bb`](https://github.com/NixOS/nixpkgs/commit/bcdc6c30e09fb7df63275ec154d916dfa2ff48bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bcdc6c30e09fb7df63275ec154d916dfa2ff48bb..pull/514657/head))
+Merge: [`7a714e64d37515426c34d3bf71951babece9492c`](https://github.com/NixOS/nixpkgs/commit/7a714e64d37515426c34d3bf71951babece9492c)
+
+Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/25524789951
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.bittensor-wallet
+- python313Packages.bittensor-wallet.dist
+- python314Packages.bittensor-wallet
+- python314Packages.bittensor-wallet.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.bittensor-wallet
+- python313Packages.bittensor-wallet.dist
+- python314Packages.bittensor-wallet
+- python314Packages.bittensor-wallet.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.bittensor-wallet
+- python313Packages.bittensor-wallet.dist
+- python314Packages.bittensor-wallet
+- python314Packages.bittensor-wallet.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.bittensor-wallet
+- python313Packages.bittensor-wallet.dist
+- python314Packages.bittensor-wallet
+- python314Packages.bittensor-wallet.dist
