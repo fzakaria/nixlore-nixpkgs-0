@@ -1,51 +1,29 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asciinema: 2.4.0 -> 3.2.0; asciinema_3 -> asciinema
-Date: Thu, 07 May 2026 17:10:15 +0000
-Message-ID: <517748.c4399315213@nixpkgs.nixlore.dev>
-In-Reply-To: <517748@nixpkgs.nixlore.dev>
-References: <517748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxbox: 3.1.1 -> 3.1.4
+Date: Thu, 07 May 2026 17:11:20 +0000
+Message-ID: <517692.c4399324604@nixpkgs.nixlore.dev>
+In-Reply-To: <517692@nixpkgs.nixlore.dev>
+References: <517692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517748#issuecomment-4399315213
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517692#issuecomment-4399324604
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Compile-Time wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Compile-Time is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Compile-Time is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 517748`
-Commit: [`dcf034901a062eb7ed44e02da50f08592c1cd631`](https://github.com/NixOS/nixpkgs/commit/dcf034901a062eb7ed44e02da50f08592c1cd631) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dcf034901a062eb7ed44e02da50f08592c1cd631..pull/517748/head))
-Merge: [`2fa429ecfbc477c674fabc693cfba8b6a805aa34`](https://github.com/NixOS/nixpkgs/commit/2fa429ecfbc477c674fabc693cfba8b6a805aa34)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/25509846480
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- svg-term
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- svg-term
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- svg-term
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- svg-term
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
