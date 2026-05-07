@@ -1,17 +1,19 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf-oxide: 0.3.38 -> 0.3.43
-Date: Thu, 07 May 2026 20:03:52 +0000
-Message-ID: <516821.r4247336108@nixpkgs.nixlore.dev>
-In-Reply-To: <516821@nixpkgs.nixlore.dev>
-References: <516821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cre2: fix build
+Date: Thu, 07 May 2026 20:11:12 +0000
+Message-ID: <516834.c4400699897@nixpkgs.nixlore.dev>
+In-Reply-To: <516834@nixpkgs.nixlore.dev>
+References: <516834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516821#pullrequestreview-4247336108
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516834#issuecomment-4400699897
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> done!
+> 
+> is that something we usually do when there already is an upstream PR? (in this case by me) I only really show up here twice a year for ZHF, so I'm not up to speed on all the best practices
 
-Reviewed-by: daspk04 <daspk04@users.noreply.github.com>
+See this: https://github.com/NixOS/nixpkgs/issues/476406
