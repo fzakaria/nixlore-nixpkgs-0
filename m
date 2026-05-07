@@ -1,10 +1,12 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-25.11] valkey: 8.1.6 -> 8.1.7
-Date: Thu, 07 May 2026 03:08:18 +0000
-Message-ID: <517516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [release-25.11] valkey: 8.1.6 -> 8.1.7
+Date: Thu, 07 May 2026 03:08:19 +0000
+Message-ID: <517516.patch.a583374c770f@nixpkgs.nixlore.dev>
+In-Reply-To: <517516@nixpkgs.nixlore.dev>
+References: <517516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517516/commits/a583374c770f44c8968451cd8a2f88be8a93e06d
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,37 +17,28 @@ Content-Transfer-Encoding: 8bit
 
 Resolves CVE-2026-23479 CVE-2026-25243 CVE-2026-23631
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: unstable has 9.0.x
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517516
-base-commit: 25b257cc037722030ae920bba7c167d4db554a10
+ pkgs/by-name/va/valkey/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
+index c2c124ed31c7..b2fbb78c7eef 100644
+--- a/pkgs/by-name/va/valkey/package.nix
++++ b/pkgs/by-name/va/valkey/package.nix
+@@ -25,13 +25,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "valkey";
+-  version = "8.1.6";
++  version = "8.1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "valkey-io";
+     repo = "valkey";
+     rev = finalAttrs.version;
+-    hash = "sha256-ZaWACLPcqTVYa8oKfdIFKUq/iqhmivE+4YE5zvUoT7I=";
++    hash = "sha256-3vMO3cSQK+44AT0bw67QOgwfTIoU/9f/FhNXzD99z3M=";
+   };
+ 
+   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
