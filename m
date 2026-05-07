@@ -1,27 +1,51 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sjmcl: init at 1.0.0
-Date: Thu, 07 May 2026 06:53:32 +0000
-Message-ID: <517564.rc3199449332@nixpkgs.nixlore.dev>
-In-Reply-To: <517564.patch.07f2e7cc4afc@nixpkgs.nixlore.dev>
-References: <517564@nixpkgs.nixlore.dev> <517564.patch.07f2e7cc4afc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] castero: skip flaky test_perspective_downloaded_draw_metadata
+Date: Thu, 07 May 2026 06:57:19 +0000
+Message-ID: <517569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517564#discussion_r3199449332
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517569
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sj/sjmcl-unwrapped/package.nix b/pkgs/by-name/sj/sjmcl-unwrapped/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +  meta = {
-> +    description = "A Minecraft launcher from SJTU Minecraft Club";
-> +    homepage = "https://mc.sjtu.cn/sjmcl";
-> +    changelog = "https://github.com/UNIkeEN/SJMCL/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ mx6436 ];
-> +    mainProgram = "SJMCL";
-> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+ZHF: #516381 (Part of)
 
-For Tauri apps, nixpkgs commonly sets `meta.platforms` by inheriting from `cargo-tauri.hook.meta` (keeps platforms in sync with what the hook supports). Using a hardcoded `linux ++ darwin` here can become stale; consider switching to `inherit (cargo-tauri.hook.meta) platforms` (and/or limiting to the platforms you actually support/test).
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/328078856)](https://hydra.nixos.org/build/328078856)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517569
+base-commit: ac9b287b658562f01e7d9a43459004688a5a0dae
