@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.ghostel: 0.18.1-unstable-2026-04-24 -> 0-unstable-2026-05-06
-Date: Thu, 07 May 2026 07:29:01 +0000
-Message-ID: <517574.patch.0bdc42a739c7@nixpkgs.nixlore.dev>
-In-Reply-To: <517574@nixpkgs.nixlore.dev>
-References: <517574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cddl: 0.12.9 -> 0.12.13
+Date: Thu, 07 May 2026 07:34:17 +0000
+Message-ID: <517575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517574/commits/0bdc42a739c7bc234a934ce71417818224edc8b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517575
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../elisp-packages/manual-packages/ghostel/package.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`cddl` is broken on master. Every invocation crashes with `LoadError: cannot load such file -- base64` (Ruby 3.4 dropped it from default gems). Hydra missed it because cddl has no check that runs the binary. This bump fixes it.
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
-index 7d93f45ed037..1593b5d22f04 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
-@@ -13,13 +13,13 @@ let
- 
-   pname = "ghostel";
- 
--  version = "0.18.1-unstable-2026-04-24";
-+  version = "0-unstable-2026-05-06";
- 
-   src = fetchFromGitHub {
-     owner = "dakra";
-     repo = "ghostel";
--    rev = "fdfb68f70ca6f43277ef8a0ba4103631857e4ad4";
--    hash = "sha256-u3zUj5uUHqFEP7mjmADNB6n6n/LmGR6ne0ylalop8WI=";
-+    rev = "5bce751687f3b33978a4244a1611648bbedb7124";
-+    hash = "sha256-MAV3iQeriZhE9SGwVEnKs2rwebbEnPP1LiHuCAjlGE8=";
-   };
- 
-   module = stdenv.mkDerivation (finalAttrs: {
+I came from the failure of `compactor` package and this should also fix those (https://hydra.nixos.org/build/327832368)
+ZHF: #516381 (Part of)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517575
+base-commit: 623d10aa7a4499d63dbf5728c80da82b783c651d
