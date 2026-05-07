@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] repomix: 1.13.1 -> 1.14.0
-Date: Thu, 07 May 2026 06:36:54 +0000
-Message-ID: <516101.merged.1778135814@nixpkgs.nixlore.dev>
-In-Reply-To: <516101@nixpkgs.nixlore.dev>
-References: <516101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoclue2: enable separateDebugInfo
+Date: Thu, 07 May 2026 07:40:36 +0000
+Message-ID: <516269.merged.1778139636@nixpkgs.nixlore.dev>
+In-Reply-To: <516269@nixpkgs.nixlore.dev>
+References: <516269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516101
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516269
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4cba7953efea9ce97754f72d4209dde9fe71d11.
+Merged into staging as 5789d05e99dcae5bc3428a94f13aa9668e7f1931.
