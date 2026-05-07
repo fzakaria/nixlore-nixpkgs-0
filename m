@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] dawarich: 1.6.1 -> 1.7.5
-Date: Thu, 07 May 2026 11:36:37 +0000
-Message-ID: <517451.c4396753737@nixpkgs.nixlore.dev>
-In-Reply-To: <517451@nixpkgs.nixlore.dev>
-References: <517451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm_1_10: 1.10.0 -> 1.10.1
+Date: Thu, 07 May 2026 11:37:59 +0000
+Message-ID: <517539.merged.1778153879@nixpkgs.nixlore.dev>
+In-Reply-To: <517539@nixpkgs.nixlore.dev>
+References: <517539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517451#issuecomment-4396753737
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517539
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as f1bc3769212147d542699232b4080da7a9f9ac6a.
