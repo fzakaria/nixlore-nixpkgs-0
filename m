@@ -1,48 +1,57 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/peertube: use nodejs_24
-Date: Thu, 07 May 2026 23:30:37 +0000
-Message-ID: <517850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/peertube: use nodejs_24
+Date: Thu, 07 May 2026 23:30:38 +0000
+Message-ID: <517850.patch.e06730ef1e98@nixpkgs.nixlore.dev>
+In-Reply-To: <517850@nixpkgs.nixlore.dev>
+References: <517850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517850/commits/e06730ef1e9818d06a08df7333bfc21bc10a9288
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/pull/515594#issuecomment-4401853312.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517850
-base-commit: 70c0b65d7ec66e21ca48e19362a439a03abfb6b1
+ nixos/modules/services/web-apps/peertube.nix | 4 ++--
+ pkgs/by-name/pe/peertube/package.nix         | 5 ++++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+index 24258cdc7a4f..f7cea00a5855 100644
+--- a/nixos/modules/services/web-apps/peertube.nix
++++ b/nixos/modules/services/web-apps/peertube.nix
+@@ -525,7 +525,7 @@ in
+       environment = env;
+ 
+       path = with pkgs; [
+-        nodejs_20
++        cfg.package.nodejs
+         yarn
+         ffmpeg-headless
+         openssl
+@@ -946,7 +946,7 @@ in
+       })
+       (lib.attrsets.setAttrByPath
+         [ cfg.user "packages" ]
+-        [ peertubeEnv pkgs.nodejs_20 pkgs.yarn pkgs.ffmpeg-headless ]
++        [ peertubeEnv cfg.package.nodejs pkgs.yarn pkgs.ffmpeg-headless ]
+       )
+       (lib.mkIf cfg.redis.enableUnixSocket {
+         ${config.services.peertube.user}.extraGroups = [ "redis-peertube" ];
+diff --git a/pkgs/by-name/pe/peertube/package.nix b/pkgs/by-name/pe/peertube/package.nix
+index 10d9da3a894d..eb1285cc4242 100644
+--- a/pkgs/by-name/pe/peertube/package.nix
++++ b/pkgs/by-name/pe/peertube/package.nix
+@@ -145,7 +145,10 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  passthru.tests.peertube = nixosTests.peertube;
++  passthru = {
++    nodejs = nodejs_24;
++    tests.peertube = nixosTests.peertube;
++  };
+ 
+   meta = {
+     description = "Free software to take back control of your videos";
