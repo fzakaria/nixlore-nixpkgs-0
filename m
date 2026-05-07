@@ -1,52 +1,60 @@
-From: "tylerjl" <tylerjl@users.noreply.github.com>
+From: "Tyler Langlois" <tjl@byu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcap: 2.77 -> 2.78
-Date: Thu, 07 May 2026 15:53:08 +0000
-Message-ID: <517737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcap: 2.77 -> 2.78
+Date: Thu, 07 May 2026 15:53:09 +0000
+Message-ID: <517737.patch.a6a281823a9d@nixpkgs.nixlore.dev>
+In-Reply-To: <517737@nixpkgs.nixlore.dev>
+References: <517737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517737/commits/a6a281823a9daf610ca1dd7b4247d2fde394fda2
 X-GitHub-Login: tylerjl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes the manually-applied patch for `Makefile` workaround, which is included in the 2.78 release.
-
-Felt like this was important to get in because of [a CVE (CVE-2026-4878)](https://nvd.nist.gov/vuln/detail/CVE-2026-4878) in the library which [was patched in this release](https://www.openwall.com/lists/oss-security/2026/04/07/4).
-
-I built this on x86-64 and aarch64; but it's a deep dependency that causes a lot of rebuilds so I didn't dig deep into those. [There isn't a changelog but the history between 2.77 and 2.78 is readable and pretty tame](https://git.kernel.org/pub/scm/libs/libcap/libcap.git/).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Removes the manually-applied patch for Makefile workaround, included
+in the 2.78 release.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517737
-base-commit: 9b34c83709d87119cdf1c7ba7be2d61c99759260
+ pkgs/by-name/li/libcap/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/li/libcap/package.nix b/pkgs/by-name/li/libcap/package.nix
+index c9c5813a16c1..19dc58048530 100644
+--- a/pkgs/by-name/li/libcap/package.nix
++++ b/pkgs/by-name/li/libcap/package.nix
+@@ -3,7 +3,6 @@
+   lib,
+   buildPackages,
+   fetchurl,
+-  fetchpatch,
+   runtimeShell,
+   pkgsBuildHost,
+   usePam ? !isStatic,
+@@ -31,11 +30,11 @@ assert usePam -> pam != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "libcap";
+-  version = "2.77";
++  version = "2.78";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/libs/security/linux-privs/libcap2/${pname}-${version}.tar.xz";
+-    hash = "sha256-iXvBi0Svwmxw54zq09uzHhVKzCS+4IWloJB5qI2/b1I=";
++    hash = "sha256-DWIeVi/ZMsz2e5Zg+wGORopoPXuCdUHfJ4EyKMmWuxE=";
+   };
+ 
+   outputs = [
+@@ -76,13 +75,6 @@ stdenv.mkDerivation rec {
+     "LIBCSTATIC=yes"
+   ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://git.kernel.org/pub/scm/libs/libcap/libcap.git/patch/?id=d628b3bfe40338d4efff6b0ae50f250a0eb884c7";
+-      hash = "sha256-Eiv/BOJZkduL+hOEJd8K1LQd9wvOeCKchE2GaLcerVc=";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs ./progs/mkcapshdoc.sh
+ 
