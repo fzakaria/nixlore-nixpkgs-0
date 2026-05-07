@@ -1,44 +1,19 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nuclear: add upstream patch to fix py314 support
-Date: Thu, 07 May 2026 03:24:30 +0000
-Message-ID: <517519.patch.d86a6da17289@nixpkgs.nixlore.dev>
-In-Reply-To: <517519@nixpkgs.nixlore.dev>
-References: <517519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.11] valkey: 8.1.6 -> 8.1.7
+Date: Thu, 07 May 2026 03:24:59 +0000
+Message-ID: <517516.r4241028309@nixpkgs.nixlore.dev>
+In-Reply-To: <517516@nixpkgs.nixlore.dev>
+References: <517516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517519/commits/d86a6da17289e3c771449f6ac8e3bf4b31b7e193
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517516#pullrequestreview-4241028309
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nuclear/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/nuclear/default.nix b/pkgs/development/python-modules/nuclear/default.nix
-index 970a59bd7e80..22a08fdd2974 100644
---- a/pkgs/development/python-modules/nuclear/default.nix
-+++ b/pkgs/development/python-modules/nuclear/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   pytestCheckHook,
-   colorama,
-   mock,
-@@ -23,6 +24,13 @@ buildPythonPackage rec {
-     hash = "sha256-hoOvISKjl5XTxtv8I3BSkOI7oZFSL+yA3NiYceJGcIY=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/igrek51/nuclear/commit/e6930046d1312f92e231ec8e2b435bc184a75823.patch";
-+      hash = "sha256-roE4ZGK1TeVupJL9KQYZtY+lZtRgJ03AQNKrT1F5ajc=";
-+    })
-+  ];
-+
-   build-system = [ setuptools ];
-   dependencies = [
-     colorama
+Also nit: git commit trailer lines should not break. Maybe just let it overflow the line limit, or `Not-cherry-picked-because: Unstable has 9.0.x`
+
+(well theoretically you can prefix line continuations with a space email-style, but the CI script doesn't handle that...)
