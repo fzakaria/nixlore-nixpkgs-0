@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php85: 8.5.5 -> 8.5.6
-Date: Thu, 07 May 2026 23:20:16 +0000
-Message-ID: <517444.c4401873588@nixpkgs.nixlore.dev>
-In-Reply-To: <517444@nixpkgs.nixlore.dev>
-References: <517444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.bittensor: init at 10.5.0
+Date: Thu, 07 May 2026 23:33:49 +0000
+Message-ID: <517497.c4401926203@nixpkgs.nixlore.dev>
+In-Reply-To: <517497@nixpkgs.nixlore.dev>
+References: <517497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517444#issuecomment-4401873588
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517497#issuecomment-4401926203
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,828 +16,258 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 517444`
-Commit: [`ef8d90aa92e67674c9eb4dba65a1b706d8ae9648`](https://github.com/NixOS/nixpkgs/commit/ef8d90aa92e67674c9eb4dba65a1b706d8ae9648) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ef8d90aa92e67674c9eb4dba65a1b706d8ae9648..pull/517444/head))
-Merge: [`65ac3cb2ba333e7ff74d943d0dd53999490b1f4a`](https://github.com/NixOS/nixpkgs/commit/65ac3cb2ba333e7ff74d943d0dd53999490b1f4a)
+Command: `nixpkgs-review pr 517497`
+Commit: [`ee825b320d7a09306b80a55e3ef816bd09f2eda2`](https://github.com/NixOS/nixpkgs/commit/ee825b320d7a09306b80a55e3ef816bd09f2eda2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ee825b320d7a09306b80a55e3ef816bd09f2eda2..pull/517497/head))
+Merge: [`5eff41f18e542fd30ce5b5487a21c2f915630936`](https://github.com/NixOS/nixpkgs/commit/5eff41f18e542fd30ce5b5487a21c2f915630936)
 
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/25520843450
+Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/25525952753
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 173 packages built:
+  :white_check_mark: 32 packages built:
 
-- firefly-iii
-- firefly-iii-data-importer
-- grocy
-- php85
-- php85Extensions.amqp
-- php85Extensions.apcu
-- php85Extensions.apcu.dev
-- php85Extensions.ast
-- php85Extensions.bcmath
-- php85Extensions.bcmath.dev
-- php85Extensions.bz2
-- php85Extensions.bz2.dev
-- php85Extensions.calendar
-- php85Extensions.calendar.dev
-- php85Extensions.ctype
-- php85Extensions.ctype.dev
-- php85Extensions.curl
-- php85Extensions.curl.dev
-- php85Extensions.datadog_trace
-- php85Extensions.dba
-- php85Extensions.dba.dev
-- php85Extensions.decimal
-- php85Extensions.dom
-- php85Extensions.dom.dev
-- php85Extensions.ds
-- php85Extensions.enchant
-- php85Extensions.enchant.dev
-- php85Extensions.event
-- php85Extensions.excimer
-- php85Extensions.exif
-- php85Extensions.exif.dev
-- php85Extensions.ffi
-- php85Extensions.ffi.dev
-- php85Extensions.fileinfo
-- php85Extensions.fileinfo.dev
-- php85Extensions.filter
-- php85Extensions.filter.dev
-- php85Extensions.ftp
-- php85Extensions.ftp.dev
-- php85Extensions.gd
-- php85Extensions.gd.dev
-- php85Extensions.gettext
-- php85Extensions.gettext.dev
-- php85Extensions.gmp
-- php85Extensions.gmp.dev
-- php85Extensions.gnupg
-- php85Extensions.grpc
-- php85Extensions.iconv
-- php85Extensions.iconv.dev
-- php85Extensions.imagick
-- php85Extensions.imap
-- php85Extensions.inotify
-- php85Extensions.intl
-- php85Extensions.intl.dev
-- php85Extensions.ldap
-- php85Extensions.ldap.dev
-- php85Extensions.luasandbox
-- php85Extensions.mailparse
-- php85Extensions.maxminddb
-- php85Extensions.mbstring
-- php85Extensions.mbstring.dev
-- php85Extensions.memcached
-- php85Extensions.meminfo
-- php85Extensions.memprof
-- php85Extensions.mongodb
-- php85Extensions.msgpack
-- php85Extensions.mysqli
-- php85Extensions.mysqli.dev
-- php85Extensions.mysqlnd
-- php85Extensions.mysqlnd.dev
-- php85Extensions.oci8
-- php85Extensions.openssl
-- php85Extensions.openssl.dev
-- php85Extensions.openswoole
-- php85Extensions.opentelemetry
-- php85Extensions.pcntl
-- php85Extensions.pcntl.dev
-- php85Extensions.pcov
-- php85Extensions.pdlib
-- php85Extensions.pdo
-- php85Extensions.pdo.dev
-- php85Extensions.pdo_dblib
-- php85Extensions.pdo_dblib.dev
-- php85Extensions.pdo_mysql
-- php85Extensions.pdo_mysql.dev
-- php85Extensions.pdo_oci
-- php85Extensions.pdo_odbc
-- php85Extensions.pdo_odbc.dev
-- php85Extensions.pdo_pgsql
-- php85Extensions.pdo_pgsql.dev
-- php85Extensions.pdo_sqlite
-- php85Extensions.pdo_sqlite.dev
-- php85Extensions.pgsql
-- php85Extensions.pgsql.dev
-- php85Extensions.pinba
-- php85Extensions.posix
-- php85Extensions.posix.dev
-- php85Extensions.protobuf
-- php85Extensions.pspell
-- php85Extensions.rdkafka
-- php85Extensions.readline
-- php85Extensions.readline.dev
-- php85Extensions.redis
-- php85Extensions.relay
-- php85Extensions.rrd
-- php85Extensions.session
-- php85Extensions.session.dev
-- php85Extensions.shmop
-- php85Extensions.shmop.dev
-- php85Extensions.simplexml
-- php85Extensions.simplexml.dev
-- php85Extensions.smbclient
-- php85Extensions.snmp
-- php85Extensions.snmp.dev
-- php85Extensions.snuffleupagus
-- php85Extensions.soap
-- php85Extensions.soap.dev
-- php85Extensions.sockets
-- php85Extensions.sockets.dev
-- php85Extensions.sodium
-- php85Extensions.sodium.dev
-- php85Extensions.spx
-- php85Extensions.sqlite3
-- php85Extensions.sqlite3.dev
-- php85Extensions.sqlsrv
-- php85Extensions.ssh2
-- php85Extensions.systemd
-- php85Extensions.sysvmsg
-- php85Extensions.sysvmsg.dev
-- php85Extensions.sysvsem
-- php85Extensions.sysvsem.dev
-- php85Extensions.sysvshm
-- php85Extensions.sysvshm.dev
-- php85Extensions.tidy
-- php85Extensions.tidy.dev
-- php85Extensions.tokenizer
-- php85Extensions.tokenizer.dev
-- php85Extensions.uuid
-- php85Extensions.uv
-- php85Extensions.vld
-- php85Extensions.wikidiff2
-- php85Extensions.xdebug
-- php85Extensions.xml
-- php85Extensions.xml.dev
-- php85Extensions.xmlreader
-- php85Extensions.xmlreader.dev
-- php85Extensions.xmlwriter
-- php85Extensions.xmlwriter.dev
-- php85Extensions.xsl
-- php85Extensions.xsl.dev
-- php85Extensions.yaml
-- php85Extensions.zend_test
-- php85Extensions.zend_test.dev
-- php85Extensions.zip
-- php85Extensions.zip.dev
-- php85Extensions.zlib
-- php85Extensions.zlib.dev
-- php85Extensions.zstd
-- php85Packages.castor
-- php85Packages.composer
-- php85Packages.composer-local-repo-plugin
-- php85Packages.cyclonedx-php-composer
-- php85Packages.grumphp
-- php85Packages.phan
-- php85Packages.phing
-- php85Packages.phive
-- php85Packages.php-codesniffer
-- php85Packages.php-cs-fixer
-- php85Packages.php-parallel-lint
-- php85Packages.phpinsights
-- php85Packages.phpmd
-- php85Packages.phpspy
-- php85Packages.psalm
+- btcli (python313Packages.bittensor-cli)
+- btcli.dist (python313Packages.bittensor-cli.dist)
+- python313Packages.async-substrate-interface
+- python313Packages.async-substrate-interface.dist
+- python313Packages.bittensor
+- python313Packages.bittensor-drand
+- python313Packages.bittensor-drand.dist
+- python313Packages.bittensor-wallet
+- python313Packages.bittensor-wallet.dist
+- python313Packages.bittensor.dist
+- python313Packages.cyscale
+- python313Packages.cyscale.dist
+- python313Packages.msgpack-numpy-opentensor
+- python313Packages.msgpack-numpy-opentensor.dist
+- python313Packages.python-statemachine
+- python313Packages.python-statemachine.dist
+- python314Packages.async-substrate-interface
+- python314Packages.async-substrate-interface.dist
+- python314Packages.bittensor
+- python314Packages.bittensor-cli
+- python314Packages.bittensor-cli.dist
+- python314Packages.bittensor-drand
+- python314Packages.bittensor-drand.dist
+- python314Packages.bittensor-wallet
+- python314Packages.bittensor-wallet.dist
+- python314Packages.bittensor.dist
+- python314Packages.cyscale
+- python314Packages.cyscale.dist
+- python314Packages.msgpack-numpy-opentensor
+- python314Packages.msgpack-numpy-opentensor.dist
+- python314Packages.python-statemachine
+- python314Packages.python-statemachine.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 172 packages built:
+  :white_check_mark: 32 packages built:
 
-- firefly-iii
-- firefly-iii-data-importer
-- grocy
-- php85
-- php85Extensions.amqp
-- php85Extensions.apcu
-- php85Extensions.apcu.dev
-- php85Extensions.ast
-- php85Extensions.bcmath
-- php85Extensions.bcmath.dev
-- php85Extensions.bz2
-- php85Extensions.bz2.dev
-- php85Extensions.calendar
-- php85Extensions.calendar.dev
-- php85Extensions.ctype
-- php85Extensions.ctype.dev
-- php85Extensions.curl
-- php85Extensions.curl.dev
-- php85Extensions.datadog_trace
-- php85Extensions.dba
-- php85Extensions.dba.dev
-- php85Extensions.decimal
-- php85Extensions.dom
-- php85Extensions.dom.dev
-- php85Extensions.ds
-- php85Extensions.enchant
-- php85Extensions.enchant.dev
-- php85Extensions.event
-- php85Extensions.excimer
-- php85Extensions.exif
-- php85Extensions.exif.dev
-- php85Extensions.ffi
-- php85Extensions.ffi.dev
-- php85Extensions.fileinfo
-- php85Extensions.fileinfo.dev
-- php85Extensions.filter
-- php85Extensions.filter.dev
-- php85Extensions.ftp
-- php85Extensions.ftp.dev
-- php85Extensions.gd
-- php85Extensions.gd.dev
-- php85Extensions.gettext
-- php85Extensions.gettext.dev
-- php85Extensions.gmp
-- php85Extensions.gmp.dev
-- php85Extensions.gnupg
-- php85Extensions.grpc
-- php85Extensions.iconv
-- php85Extensions.iconv.dev
-- php85Extensions.imagick
-- php85Extensions.imap
-- php85Extensions.inotify
-- php85Extensions.intl
-- php85Extensions.intl.dev
-- php85Extensions.ldap
-- php85Extensions.ldap.dev
-- php85Extensions.luasandbox
-- php85Extensions.mailparse
-- php85Extensions.maxminddb
-- php85Extensions.mbstring
-- php85Extensions.mbstring.dev
-- php85Extensions.memcached
-- php85Extensions.meminfo
-- php85Extensions.memprof
-- php85Extensions.mongodb
-- php85Extensions.msgpack
-- php85Extensions.mysqli
-- php85Extensions.mysqli.dev
-- php85Extensions.mysqlnd
-- php85Extensions.mysqlnd.dev
-- php85Extensions.oci8
-- php85Extensions.openssl
-- php85Extensions.openssl.dev
-- php85Extensions.openswoole
-- php85Extensions.opentelemetry
-- php85Extensions.pcntl
-- php85Extensions.pcntl.dev
-- php85Extensions.pcov
-- php85Extensions.pdlib
-- php85Extensions.pdo
-- php85Extensions.pdo.dev
-- php85Extensions.pdo_dblib
-- php85Extensions.pdo_dblib.dev
-- php85Extensions.pdo_mysql
-- php85Extensions.pdo_mysql.dev
-- php85Extensions.pdo_oci
-- php85Extensions.pdo_odbc
-- php85Extensions.pdo_odbc.dev
-- php85Extensions.pdo_pgsql
-- php85Extensions.pdo_pgsql.dev
-- php85Extensions.pdo_sqlite
-- php85Extensions.pdo_sqlite.dev
-- php85Extensions.pgsql
-- php85Extensions.pgsql.dev
-- php85Extensions.pinba
-- php85Extensions.posix
-- php85Extensions.posix.dev
-- php85Extensions.protobuf
-- php85Extensions.pspell
-- php85Extensions.rdkafka
-- php85Extensions.readline
-- php85Extensions.readline.dev
-- php85Extensions.redis
-- php85Extensions.relay
-- php85Extensions.rrd
-- php85Extensions.session
-- php85Extensions.session.dev
-- php85Extensions.shmop
-- php85Extensions.shmop.dev
-- php85Extensions.simplexml
-- php85Extensions.simplexml.dev
-- php85Extensions.smbclient
-- php85Extensions.snmp
-- php85Extensions.snmp.dev
-- php85Extensions.snuffleupagus
-- php85Extensions.soap
-- php85Extensions.soap.dev
-- php85Extensions.sockets
-- php85Extensions.sockets.dev
-- php85Extensions.sodium
-- php85Extensions.sodium.dev
-- php85Extensions.spx
-- php85Extensions.sqlite3
-- php85Extensions.sqlite3.dev
-- php85Extensions.sqlsrv
-- php85Extensions.ssh2
-- php85Extensions.systemd
-- php85Extensions.sysvmsg
-- php85Extensions.sysvmsg.dev
-- php85Extensions.sysvsem
-- php85Extensions.sysvsem.dev
-- php85Extensions.sysvshm
-- php85Extensions.sysvshm.dev
-- php85Extensions.tidy
-- php85Extensions.tidy.dev
-- php85Extensions.tokenizer
-- php85Extensions.tokenizer.dev
-- php85Extensions.uuid
-- php85Extensions.uv
-- php85Extensions.vld
-- php85Extensions.wikidiff2
-- php85Extensions.xdebug
-- php85Extensions.xml
-- php85Extensions.xml.dev
-- php85Extensions.xmlreader
-- php85Extensions.xmlreader.dev
-- php85Extensions.xmlwriter
-- php85Extensions.xmlwriter.dev
-- php85Extensions.xsl
-- php85Extensions.xsl.dev
-- php85Extensions.yaml
-- php85Extensions.zend_test
-- php85Extensions.zend_test.dev
-- php85Extensions.zip
-- php85Extensions.zip.dev
-- php85Extensions.zlib
-- php85Extensions.zlib.dev
-- php85Extensions.zstd
-- php85Packages.castor
-- php85Packages.composer
-- php85Packages.composer-local-repo-plugin
-- php85Packages.cyclonedx-php-composer
-- php85Packages.grumphp
-- php85Packages.phan
-- php85Packages.phing
-- php85Packages.phive
-- php85Packages.php-codesniffer
-- php85Packages.php-cs-fixer
-- php85Packages.php-parallel-lint
-- php85Packages.phpinsights
-- php85Packages.phpmd
-- php85Packages.psalm
+- btcli (python313Packages.bittensor-cli)
+- btcli.dist (python313Packages.bittensor-cli.dist)
+- python313Packages.async-substrate-interface
+- python313Packages.async-substrate-interface.dist
+- python313Packages.bittensor
+- python313Packages.bittensor-drand
+- python313Packages.bittensor-drand.dist
+- python313Packages.bittensor-wallet
+- python313Packages.bittensor-wallet.dist
+- python313Packages.bittensor.dist
+- python313Packages.cyscale
+- python313Packages.cyscale.dist
+- python313Packages.msgpack-numpy-opentensor
+- python313Packages.msgpack-numpy-opentensor.dist
+- python313Packages.python-statemachine
+- python313Packages.python-statemachine.dist
+- python314Packages.async-substrate-interface
+- python314Packages.async-substrate-interface.dist
+- python314Packages.bittensor
+- python314Packages.bittensor-cli
+- python314Packages.bittensor-cli.dist
+- python314Packages.bittensor-drand
+- python314Packages.bittensor-drand.dist
+- python314Packages.bittensor-wallet
+- python314Packages.bittensor-wallet.dist
+- python314Packages.bittensor.dist
+- python314Packages.cyscale
+- python314Packages.cyscale.dist
+- python314Packages.msgpack-numpy-opentensor
+- python314Packages.msgpack-numpy-opentensor.dist
+- python314Packages.python-statemachine
+- python314Packages.python-statemachine.dist
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :x: 22 packages failed to build:
+  :x: 4 packages failed to build:
 
-- firefly-iii-data-importer
-- grocy
-- php85
-- php85Extensions.apcu
-- php85Extensions.apcu.dev
-- php85Extensions.gnupg
-- php85Extensions.zlib
-- php85Extensions.zlib.dev
-- php85Packages.castor
-- php85Packages.composer
-- php85Packages.composer-local-repo-plugin
-- php85Packages.cyclonedx-php-composer
-- php85Packages.grumphp
-- php85Packages.phan
-- php85Packages.phing
-- php85Packages.phive
-- php85Packages.php-codesniffer
-- php85Packages.php-cs-fixer
-- php85Packages.php-parallel-lint
-- php85Packages.phpinsights
-- php85Packages.phpmd
-- php85Packages.psalm
+- python313Packages.bittensor
+- python313Packages.bittensor.dist
+- python314Packages.bittensor
+- python314Packages.bittensor.dist
 
-  :white_check_mark: 141 packages built:
+  :white_check_mark: 24 packages built:
 
-- php85Extensions.amqp
-- php85Extensions.ast
-- php85Extensions.bcmath
-- php85Extensions.bcmath.dev
-- php85Extensions.bz2
-- php85Extensions.bz2.dev
-- php85Extensions.calendar
-- php85Extensions.calendar.dev
-- php85Extensions.ctype
-- php85Extensions.ctype.dev
-- php85Extensions.curl
-- php85Extensions.curl.dev
-- php85Extensions.datadog_trace
-- php85Extensions.dba
-- php85Extensions.dba.dev
-- php85Extensions.decimal
-- php85Extensions.dom
-- php85Extensions.dom.dev
-- php85Extensions.ds
-- php85Extensions.enchant
-- php85Extensions.enchant.dev
-- php85Extensions.event
-- php85Extensions.excimer
-- php85Extensions.exif
-- php85Extensions.exif.dev
-- php85Extensions.ffi
-- php85Extensions.ffi.dev
-- php85Extensions.fileinfo
-- php85Extensions.fileinfo.dev
-- php85Extensions.filter
-- php85Extensions.filter.dev
-- php85Extensions.ftp
-- php85Extensions.ftp.dev
-- php85Extensions.gd
-- php85Extensions.gd.dev
-- php85Extensions.gettext
-- php85Extensions.gettext.dev
-- php85Extensions.gmp
-- php85Extensions.gmp.dev
-- php85Extensions.grpc
-- php85Extensions.iconv
-- php85Extensions.iconv.dev
-- php85Extensions.imagick
-- php85Extensions.imap
-- php85Extensions.intl
-- php85Extensions.intl.dev
-- php85Extensions.ldap
-- php85Extensions.ldap.dev
-- php85Extensions.mailparse
-- php85Extensions.maxminddb
-- php85Extensions.mbstring
-- php85Extensions.mbstring.dev
-- php85Extensions.memcached
-- php85Extensions.meminfo
-- php85Extensions.memprof
-- php85Extensions.mongodb
-- php85Extensions.msgpack
-- php85Extensions.mysqli
-- php85Extensions.mysqli.dev
-- php85Extensions.mysqlnd
-- php85Extensions.mysqlnd.dev
-- php85Extensions.oci8
-- php85Extensions.openssl
-- php85Extensions.openssl.dev
-- php85Extensions.openswoole
-- php85Extensions.opentelemetry
-- php85Extensions.pcntl
-- php85Extensions.pcntl.dev
-- php85Extensions.pcov
-- php85Extensions.pdlib
-- php85Extensions.pdo
-- php85Extensions.pdo.dev
-- php85Extensions.pdo_mysql
-- php85Extensions.pdo_mysql.dev
-- php85Extensions.pdo_oci
-- php85Extensions.pdo_odbc
-- php85Extensions.pdo_odbc.dev
-- php85Extensions.pdo_pgsql
-- php85Extensions.pdo_pgsql.dev
-- php85Extensions.pdo_sqlite
-- php85Extensions.pdo_sqlite.dev
-- php85Extensions.pgsql
-- php85Extensions.pgsql.dev
-- php85Extensions.pinba
-- php85Extensions.posix
-- php85Extensions.posix.dev
-- php85Extensions.protobuf
-- php85Extensions.pspell
-- php85Extensions.rdkafka
-- php85Extensions.readline
-- php85Extensions.readline.dev
-- php85Extensions.redis
-- php85Extensions.rrd
-- php85Extensions.session
-- php85Extensions.session.dev
-- php85Extensions.shmop
-- php85Extensions.shmop.dev
-- php85Extensions.simplexml
-- php85Extensions.simplexml.dev
-- php85Extensions.smbclient
-- php85Extensions.snmp
-- php85Extensions.snmp.dev
-- php85Extensions.snuffleupagus
-- php85Extensions.soap
-- php85Extensions.soap.dev
-- php85Extensions.sockets
-- php85Extensions.sockets.dev
-- php85Extensions.sodium
-- php85Extensions.sodium.dev
-- php85Extensions.spx
-- php85Extensions.sqlite3
-- php85Extensions.sqlite3.dev
-- php85Extensions.sqlsrv
-- php85Extensions.ssh2
-- php85Extensions.sysvmsg
-- php85Extensions.sysvmsg.dev
-- php85Extensions.sysvsem
-- php85Extensions.sysvsem.dev
-- php85Extensions.sysvshm
-- php85Extensions.sysvshm.dev
-- php85Extensions.tidy
-- php85Extensions.tidy.dev
-- php85Extensions.tokenizer
-- php85Extensions.tokenizer.dev
-- php85Extensions.vld
-- php85Extensions.wikidiff2
-- php85Extensions.xdebug
-- php85Extensions.xml
-- php85Extensions.xml.dev
-- php85Extensions.xmlreader
-- php85Extensions.xmlreader.dev
-- php85Extensions.xmlwriter
-- php85Extensions.xmlwriter.dev
-- php85Extensions.xsl
-- php85Extensions.xsl.dev
-- php85Extensions.yaml
-- php85Extensions.zend_test
-- php85Extensions.zend_test.dev
-- php85Extensions.zip
-- php85Extensions.zip.dev
-- php85Extensions.zstd
+- python313Packages.async-substrate-interface
+- python313Packages.async-substrate-interface.dist
+- python313Packages.bittensor-drand
+- python313Packages.bittensor-drand.dist
+- python313Packages.bittensor-wallet
+- python313Packages.bittensor-wallet.dist
+- python313Packages.cyscale
+- python313Packages.cyscale.dist
+- python313Packages.msgpack-numpy-opentensor
+- python313Packages.msgpack-numpy-opentensor.dist
+- python313Packages.python-statemachine
+- python313Packages.python-statemachine.dist
+- python314Packages.async-substrate-interface
+- python314Packages.async-substrate-interface.dist
+- python314Packages.bittensor-drand
+- python314Packages.bittensor-drand.dist
+- python314Packages.bittensor-wallet
+- python314Packages.bittensor-wallet.dist
+- python314Packages.cyscale
+- python314Packages.cyscale.dist
+- python314Packages.msgpack-numpy-opentensor
+- python314Packages.msgpack-numpy-opentensor.dist
+- python314Packages.python-statemachine
+- python314Packages.python-statemachine.dist
 
 ---
 
 Error logs: `x86_64-darwin`
 
-php85Extensions.apcu
-<pre>Tests failed    :     3 (  3.9%) (  5.1%)
-Tests passed    :    56 ( 73.7%) ( 94.9%)
----------------------------------------------------------------------
-Time taken      : 183.222 seconds
-=====================================================================
+python313Packages.bittensor
+<pre>-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unit_tests/test_dendrite.py::test_dendrite_create_wallet - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+FAILED tests/unit_tests/test_dendrite.py::test_forward_many - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+FAILED tests/unit_tests/test_dendrite.py::test_pre_process_synapse - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_init - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_str - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_repr - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_close - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_garbage_collection - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_async_garbage_collection - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_aclose - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_dendrite__call__success_response - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_dendrite__call__handles_http_error_response - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_process_error_message[ClientConnectorError] - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_process_error_message[TimeoutError] - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_process_error_message[ClientResponseError] - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_process_error_message[GenericException] - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+= 3 failed, 1077 passed, 1 skipped, 5 deselected, 97 warnings, 13 errors in 313.31s (0:05:13) =
+</pre>
 
-=====================================================================
-FAILED TEST SUMMARY
----------------------------------------------------------------------
-APC: Bug #61742 preload_path does not work due to incorrect string length (variant 1) [tests/apc54_014.phpt]
-APC: Bug #59938 APCIterator fails with large user cache [tests/apc54_018.phpt]
-APC: GH Bug #176 preload_path segfaults with bad data [tests/ghbug176.phpt]
-=====================================================================
-
-You may have found a problem in PHP.
-This report can be saved and used to open an issue on the bug tracker at
-https://github.com/php/php-src/issues
-This gives us a better understanding of PHP&#x27;s behavior.
-Do you want to save this report in a file? [Yn]: Report saved to: /nix/build/nix-3908-2353558266/source/php_test_results_20260507_2129.txt
-make: *** [Makefile:135: test] Error 1</pre>
-
-php85Extensions.gnupg
-<pre>---------------------------------------------------------------------
-Exts skipped    :     0
-Exts tested     :    15
----------------------------------------------------------------------
-
-Number of tests :    37                37
-Tests skipped   :     0 (  0.0%) --------
-Tests warned    :     0 (  0.0%) (  0.0%)
-Tests failed    :     1 (  2.7%) (  2.7%)
-Tests passed    :    36 ( 97.3%) ( 97.3%)
----------------------------------------------------------------------
-Time taken      : 1097.863 seconds
-=====================================================================
-
-=====================================================================
-FAILED TEST SUMMARY
----------------------------------------------------------------------
-get engineinfo [tests/gnupg_res_getengineinfo.phpt]
-=====================================================================
-make: *** [Makefile:134: test] Error 1</pre>
-
-php85Extensions.zlib
-<pre>---------------------------------------------------------------------
-Exts skipped    :     0
-Exts tested     :    15
----------------------------------------------------------------------
-
-Number of tests :   150               140
-Tests skipped   :    10 (  6.7%) --------
-Tests warned    :     0 (  0.0%) (  0.0%)
-Tests failed    :     1 (  0.7%) (  0.7%)
-Tests passed    :   139 ( 92.7%) ( 99.3%)
----------------------------------------------------------------------
-Time taken      : 23.285 seconds
-=====================================================================
-
-=====================================================================
-FAILED TEST SUMMARY
----------------------------------------------------------------------
-GH-16883 (gzopen() does not use the default stream context when opening HTTP URLs) [tests/gh16883.phpt]
-=====================================================================
-make: *** [Makefile:134: test] Error 1</pre>
+python314Packages.bittensor
+<pre>-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unit_tests/test_dendrite.py::test_dendrite_create_wallet - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+FAILED tests/unit_tests/test_dendrite.py::test_forward_many - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+FAILED tests/unit_tests/test_dendrite.py::test_pre_process_synapse - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_init - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_str - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_repr - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_close - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_garbage_collection - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_async_garbage_collection - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_aclose - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_dendrite__call__success_response - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_dendrite__call__handles_http_error_response - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_process_error_message[ClientConnectorError] - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_process_error_message[TimeoutError] - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_process_error_message[ClientResponseError] - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_process_error_message[GenericException] - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+= 3 failed, 1077 passed, 1 skipped, 5 deselected, 97 warnings, 13 errors in 104.60s (0:01:44) =
+</pre>
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 22 packages failed to build:
+  :x: 6 packages failed to build:
 
-- firefly-iii-data-importer
-- grocy
-- php85
-- php85Extensions.apcu
-- php85Extensions.apcu.dev
-- php85Extensions.smbclient
-- php85Extensions.zlib
-- php85Extensions.zlib.dev
-- php85Packages.castor
-- php85Packages.composer
-- php85Packages.composer-local-repo-plugin
-- php85Packages.cyclonedx-php-composer
-- php85Packages.grumphp
-- php85Packages.phan
-- php85Packages.phing
-- php85Packages.phive
-- php85Packages.php-codesniffer
-- php85Packages.php-cs-fixer
-- php85Packages.php-parallel-lint
-- php85Packages.phpinsights
-- php85Packages.phpmd
-- php85Packages.psalm
+- python313Packages.bittensor
+- python313Packages.bittensor.dist
+- python314Packages.bittensor
+- python314Packages.bittensor.dist
+- python314Packages.python-statemachine
+- python314Packages.python-statemachine.dist
 
-  :white_check_mark: 142 packages built:
+  :white_check_mark: 26 packages built:
 
-- php85Extensions.amqp
-- php85Extensions.ast
-- php85Extensions.bcmath
-- php85Extensions.bcmath.dev
-- php85Extensions.bz2
-- php85Extensions.bz2.dev
-- php85Extensions.calendar
-- php85Extensions.calendar.dev
-- php85Extensions.ctype
-- php85Extensions.ctype.dev
-- php85Extensions.curl
-- php85Extensions.curl.dev
-- php85Extensions.datadog_trace
-- php85Extensions.dba
-- php85Extensions.dba.dev
-- php85Extensions.decimal
-- php85Extensions.dom
-- php85Extensions.dom.dev
-- php85Extensions.ds
-- php85Extensions.enchant
-- php85Extensions.enchant.dev
-- php85Extensions.event
-- php85Extensions.excimer
-- php85Extensions.exif
-- php85Extensions.exif.dev
-- php85Extensions.ffi
-- php85Extensions.ffi.dev
-- php85Extensions.fileinfo
-- php85Extensions.fileinfo.dev
-- php85Extensions.filter
-- php85Extensions.filter.dev
-- php85Extensions.ftp
-- php85Extensions.ftp.dev
-- php85Extensions.gd
-- php85Extensions.gd.dev
-- php85Extensions.gettext
-- php85Extensions.gettext.dev
-- php85Extensions.gmp
-- php85Extensions.gmp.dev
-- php85Extensions.gnupg
-- php85Extensions.grpc
-- php85Extensions.iconv
-- php85Extensions.iconv.dev
-- php85Extensions.imagick
-- php85Extensions.imap
-- php85Extensions.intl
-- php85Extensions.intl.dev
-- php85Extensions.ldap
-- php85Extensions.ldap.dev
-- php85Extensions.mailparse
-- php85Extensions.maxminddb
-- php85Extensions.mbstring
-- php85Extensions.mbstring.dev
-- php85Extensions.memcached
-- php85Extensions.meminfo
-- php85Extensions.memprof
-- php85Extensions.mongodb
-- php85Extensions.msgpack
-- php85Extensions.mysqli
-- php85Extensions.mysqli.dev
-- php85Extensions.mysqlnd
-- php85Extensions.mysqlnd.dev
-- php85Extensions.oci8
-- php85Extensions.openssl
-- php85Extensions.openssl.dev
-- php85Extensions.openswoole
-- php85Extensions.opentelemetry
-- php85Extensions.pcntl
-- php85Extensions.pcntl.dev
-- php85Extensions.pcov
-- php85Extensions.pdlib
-- php85Extensions.pdo
-- php85Extensions.pdo.dev
-- php85Extensions.pdo_mysql
-- php85Extensions.pdo_mysql.dev
-- php85Extensions.pdo_oci
-- php85Extensions.pdo_odbc
-- php85Extensions.pdo_odbc.dev
-- php85Extensions.pdo_pgsql
-- php85Extensions.pdo_pgsql.dev
-- php85Extensions.pdo_sqlite
-- php85Extensions.pdo_sqlite.dev
-- php85Extensions.pgsql
-- php85Extensions.pgsql.dev
-- php85Extensions.pinba
-- php85Extensions.posix
-- php85Extensions.posix.dev
-- php85Extensions.protobuf
-- php85Extensions.pspell
-- php85Extensions.rdkafka
-- php85Extensions.readline
-- php85Extensions.readline.dev
-- php85Extensions.redis
-- php85Extensions.relay
-- php85Extensions.rrd
-- php85Extensions.session
-- php85Extensions.session.dev
-- php85Extensions.shmop
-- php85Extensions.shmop.dev
-- php85Extensions.simplexml
-- php85Extensions.simplexml.dev
-- php85Extensions.snmp
-- php85Extensions.snmp.dev
-- php85Extensions.snuffleupagus
-- php85Extensions.soap
-- php85Extensions.soap.dev
-- php85Extensions.sockets
-- php85Extensions.sockets.dev
-- php85Extensions.sodium
-- php85Extensions.sodium.dev
-- php85Extensions.spx
-- php85Extensions.sqlite3
-- php85Extensions.sqlite3.dev
-- php85Extensions.sqlsrv
-- php85Extensions.ssh2
-- php85Extensions.sysvmsg
-- php85Extensions.sysvmsg.dev
-- php85Extensions.sysvsem
-- php85Extensions.sysvsem.dev
-- php85Extensions.sysvshm
-- php85Extensions.sysvshm.dev
-- php85Extensions.tidy
-- php85Extensions.tidy.dev
-- php85Extensions.tokenizer
-- php85Extensions.tokenizer.dev
-- php85Extensions.vld
-- php85Extensions.wikidiff2
-- php85Extensions.xdebug
-- php85Extensions.xml
-- php85Extensions.xml.dev
-- php85Extensions.xmlreader
-- php85Extensions.xmlreader.dev
-- php85Extensions.xmlwriter
-- php85Extensions.xmlwriter.dev
-- php85Extensions.xsl
-- php85Extensions.xsl.dev
-- php85Extensions.yaml
-- php85Extensions.zend_test
-- php85Extensions.zend_test.dev
-- php85Extensions.zip
-- php85Extensions.zip.dev
-- php85Extensions.zstd
+- btcli (python313Packages.bittensor-cli)
+- btcli.dist (python313Packages.bittensor-cli.dist)
+- python313Packages.async-substrate-interface
+- python313Packages.async-substrate-interface.dist
+- python313Packages.bittensor-drand
+- python313Packages.bittensor-drand.dist
+- python313Packages.bittensor-wallet
+- python313Packages.bittensor-wallet.dist
+- python313Packages.cyscale
+- python313Packages.cyscale.dist
+- python313Packages.msgpack-numpy-opentensor
+- python313Packages.msgpack-numpy-opentensor.dist
+- python313Packages.python-statemachine
+- python313Packages.python-statemachine.dist
+- python314Packages.async-substrate-interface
+- python314Packages.async-substrate-interface.dist
+- python314Packages.bittensor-cli
+- python314Packages.bittensor-cli.dist
+- python314Packages.bittensor-drand
+- python314Packages.bittensor-drand.dist
+- python314Packages.bittensor-wallet
+- python314Packages.bittensor-wallet.dist
+- python314Packages.cyscale
+- python314Packages.cyscale.dist
+- python314Packages.msgpack-numpy-opentensor
+- python314Packages.msgpack-numpy-opentensor.dist
 
 ---
 
 Error logs: `aarch64-darwin`
 
-php85Extensions.apcu
-<pre>Tests failed    :     3 (  3.9%) (  5.1%)
-Tests passed    :    56 ( 73.7%) ( 94.9%)
----------------------------------------------------------------------
-Time taken      : 174.306 seconds
-=====================================================================
+python313Packages.bittensor
+<pre>-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unit_tests/test_dendrite.py::test_dendrite_create_wallet - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+FAILED tests/unit_tests/test_dendrite.py::test_forward_many - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+FAILED tests/unit_tests/test_dendrite.py::test_pre_process_synapse - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_init - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_str - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_repr - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_close - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_garbage_collection - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_async_garbage_collection - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_aclose - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_dendrite__call__success_response - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_dendrite__call__handles_http_error_response - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_process_error_message[ClientConnectorError] - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_process_error_message[TimeoutError] - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_process_error_message[ClientResponseError] - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+ERROR tests/unit_tests/test_dendrite.py::test_process_error_message[GenericException] - KeyFileError: Generic error: Failed to create directory: Operation not permitted (os error 1)
+= 3 failed, 1077 passed, 1 skipped, 5 deselected, 97 warnings, 13 errors in 131.15s (0:02:11) =
+</pre>
 
-=====================================================================
-FAILED TEST SUMMARY
----------------------------------------------------------------------
-APC: Bug #61742 preload_path does not work due to incorrect string length (variant 1) [tests/apc54_014.phpt]
-APC: Bug #59938 APCIterator fails with large user cache [tests/apc54_018.phpt]
-APC: GH Bug #176 preload_path segfaults with bad data [tests/ghbug176.phpt]
-=====================================================================
-
-You may have found a problem in PHP.
-This report can be saved and used to open an issue on the bug tracker at
-https://github.com/php/php-src/issues
-This gives us a better understanding of PHP&#x27;s behavior.
-Do you want to save this report in a file? [Yn]: Report saved to: /nix/build/nix-3187-2862057284/source/php_test_results_20260507_2115.txt
-make: *** [Makefile:135: test] Error 1</pre>
-
-php85Extensions.zlib
-<pre>---------------------------------------------------------------------
-Exts skipped    :     0
-Exts tested     :    15
----------------------------------------------------------------------
-
-Number of tests :   150               140
-Tests skipped   :    10 (  6.7%) --------
-Tests warned    :     0 (  0.0%) (  0.0%)
-Tests failed    :     1 (  0.7%) (  0.7%)
-Tests passed    :   139 ( 92.7%) ( 99.3%)
----------------------------------------------------------------------
-Time taken      : 3.001 seconds
-=====================================================================
-
-=====================================================================
-FAILED TEST SUMMARY
----------------------------------------------------------------------
-GH-16883 (gzopen() does not use the default stream context when opening HTTP URLs) [tests/gh16883.phpt]
-=====================================================================
-make: *** [Makefile:134: test] Error 1</pre>
+python314Packages.python-statemachine
+<pre>DEBUG    statemachine.engines.base:base.py:128 [ParentMachine] New event &#x27;done.invoke.loading.f53deecb&#x27; put on the &#x27;external&#x27; queue
+DEBUG    statemachine.invoke:invoke.py:403 invoke loading.f53deecb: completed (cancelled=False)
+DEBUG    statemachine.engines.sync:sync.py:133 [ParentMachine] Macrostep 0: external queue
+DEBUG    statemachine.engines.sync:sync.py:150 [ParentMachine] macrostep 1: event=done.invoke.loading.f53deecb
+DEBUG    statemachine.engines.sync:sync.py:161 [ParentMachine] Enabled transitions: {transition done_invoke_loading done.invoke.loading from Loading to Ready}
+DEBUG    statemachine.engines.base:base.py:385 [ParentMachine] macro:1 micro:1 transitions: [Transition(&#x27;Loading&#x27;, &#x27;Ready&#x27;, event=[Event(&#x27;done_invoke_loading&#x27;, delay=0, internal=False), Event(&#x27;done.invoke.loading&#x27;, delay=0, internal=False)], internal=False, initial=False)]
+DEBUG    statemachine.engines.base:base.py:472 [ParentMachine] States to exit: {Loading}
+DEBUG    statemachine.invoke:invoke.py:305 invoke cancel_for_state: loading
+DEBUG    statemachine.invoke:invoke.py:483 invoke cancel: loading.f53deecb
+DEBUG    statemachine.invoke:invoke.py:54 invoke: stopping child machine ChildMachine
+DEBUG    statemachine.invoke:invoke.py:316 invoke cancel_all: 0 active
+DEBUG    statemachine.engines.base:base.py:515 [ParentMachine] Exiting state: Loading
+DEBUG    statemachine.engines.base:base.py:572 [ParentMachine] States to enter: {Ready}
+DEBUG    statemachine.engines.base:base.py:668 [ParentMachine] Entering state: Ready
+DEBUG    statemachine.engines.base:base.py:589 [ParentMachine] Reached final state: Ready
+DEBUG    statemachine.invoke:invoke.py:316 invoke cancel_all: 1 active
+DEBUG    statemachine.engines.sync:sync.py:180 [ParentMachine] Processing loop ended
+=========================== short test summary info ============================
+FAILED docs/invoke.md::invoke.md
+===== 1 failed, 922 passed, 28 skipped, 19 deselected, 2 xfailed in 56.92s =====</pre>
