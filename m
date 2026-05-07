@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monkeys-audio: 12.75 -> 12.84
-Date: Thu, 07 May 2026 15:40:15 +0000
-Message-ID: <517724.merged.1778168415@nixpkgs.nixlore.dev>
-In-Reply-To: <517724@nixpkgs.nixlore.dev>
-References: <517724@nixpkgs.nixlore.dev>
+Subject: Re: Legal status/license compliance of in-tree patch files
+Date: Thu, 07 May 2026 15:40:16 +0000
+Message-ID: <517706.c4398589026@nixpkgs.nixlore.dev>
+In-Reply-To: <517706@nixpkgs.nixlore.dev>
+References: <517706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517724
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517706#issuecomment-4398589026
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9bec3f6994a2703d433c5a7dc5590f28937fcf7.
+There is this quote from the bottom of the readme, which I believe would cover this:
+
+> It(referring to the MIT License) also might not apply to patches included in Nixpkgs, which may be derivative works of the packages to which they apply. The aforementioned artifacts are all covered by the licenses of the respective packages.
