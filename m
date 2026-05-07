@@ -1,15 +1,19 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "flandweber" <flandweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sndpeek: 1.4 -> 1.41; fix build with gcc15
-Date: Thu, 07 May 2026 19:03:46 +0000
-Message-ID: <516646.merged.1778180626@nixpkgs.nixlore.dev>
-In-Reply-To: <516646@nixpkgs.nixlore.dev>
-References: <516646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-borgmatic-exporter: 0.4.0 -> 0.5.0
+Date: Thu, 07 May 2026 19:08:30 +0000
+Message-ID: <516963.r4246986865@nixpkgs.nixlore.dev>
+In-Reply-To: <516963@nixpkgs.nixlore.dev>
+References: <516963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516646
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516963#pullrequestreview-4246986865
+X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31c13a9979c12922b786d7d0d9958865e186e756.
+Approved.
+
+Great, thanks!
+
+Reviewed-by: flandweber <flandweber@users.noreply.github.com>
