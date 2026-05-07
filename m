@@ -1,29 +1,15 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Thu, 07 May 2026 21:08:09 +0000
-Message-ID: <514876.rc3204704524@nixpkgs.nixlore.dev>
-In-Reply-To: <514876.rc3197361275@nixpkgs.nixlore.dev>
-References: <514876@nixpkgs.nixlore.dev> <514876.rc3197361275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.viser: 1.0.20 -> 1.0.27 + clean
+Date: Thu, 07 May 2026 21:12:12 +0000
+Message-ID: <514883.c4401183439@nixpkgs.nixlore.dev>
+In-Reply-To: <514883@nixpkgs.nixlore.dev>
+References: <514883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3204704524
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514883#issuecomment-4401183439
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/topcom/package.nix b/pkgs/by-name/to/topcom/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  preConfigure = "autoconf";
-> +
-> +  configureFlags = [
-> +    "--program-prefix=${programPrefix}"
-> +  ];
-> +
-> +  enableParallelBuilding = true;
-> +
-
-I see, yes this is a bit annoying and may be hard to maintain going forward.
-
-I see that there is a `$out/bin/topcom-check` binary. I'm not familiar with TOPCOM but would running just this be a sensible sanity check to use as the `installCheckPhase`?
+the failing tests may be flaky
