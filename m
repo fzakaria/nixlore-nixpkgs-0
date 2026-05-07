@@ -1,54 +1,79 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mailman: 3.3.9 -> 3.3.10
-Date: Thu, 07 May 2026 06:52:51 +0000
-Message-ID: <517568.patch.1441da331a16@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mailmanPackages.python3.pkgs.django-allauth: 0.63.6 -> 65.16.1
+Date: Thu, 07 May 2026 06:52:52 +0000
+Message-ID: <517568.patch.6e732d98d828@nixpkgs.nixlore.dev>
 In-Reply-To: <517568@nixpkgs.nixlore.dev>
 References: <517568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517568/commits/1441da331a16ef4dc4ca0c2686e96f7f818f38ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517568/commits/6e732d98d828ceefa6435f48fef9ddc8120886cf
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+As far as I can tell, the released version of django-mailman3 is not
+affected by any of the issues that have required further fixes for
+newer allauth, since they're all for the Fedora provider, which in
+this version doesn't use allauth at all.
 ---
- pkgs/servers/mail/mailman/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../python-modules/django-mailman3/default.nix    | 15 +++++++++++++--
+ pkgs/servers/mail/mailman/python.nix              | 13 -------------
+ 2 files changed, 13 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/servers/mail/mailman/package.nix b/pkgs/servers/mail/mailman/package.nix
-index 75cd2331ff87..fac9ea19cf35 100644
---- a/pkgs/servers/mail/mailman/package.nix
-+++ b/pkgs/servers/mail/mailman/package.nix
-@@ -12,16 +12,16 @@ with python3.pkgs;
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mailman";
--  version = "3.3.9";
-+  version = "3.3.10";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-GblXI6IwkLl+V1gEbMAe1baVyZOHMaYaYITXcTkp2Mo=";
-+    hash = "sha256-DeR4/PMm8l2TGTjDdE5hxc1nWWtG5bHjuyq/mdVEVjI=";
-   };
- 
-   build-system = with python3.pkgs; [
--    setuptools
-+    pdm-backend
+diff --git a/pkgs/development/python-modules/django-mailman3/default.nix b/pkgs/development/python-modules/django-mailman3/default.nix
+index 467867a3cead..f6099fb25799 100644
+--- a/pkgs/development/python-modules/django-mailman3/default.nix
++++ b/pkgs/development/python-modules/django-mailman3/default.nix
+@@ -41,6 +41,18 @@ buildPythonPackage rec {
+       ];
+       hash = "sha256-gSFczuNLlMclqixOu6ElS0BewUTGyhP6RXtE/waLzyo=";
+     })
++
++    (fetchpatch {
++      # Only needed so the next one applies.
++      name = "allauth-64-1.patch";
++      url = "https://gitlab.com/mailman/django-mailman3/-/commit/96f3f3bf0c718395ccd1b0d539a40d627522a9c4.patch";
++      hash = "sha256-xgQu70DkbPz+ULRFgKeJTbx/Tq2PLEyGgrncf26ChA4=";
++    })
++    (fetchpatch {
++      name = "allauth-64-2.patch";
++      url = "https://gitlab.com/mailman/django-mailman3/-/commit/cfdacb9195ce266e5ae23307b31304898369f696.patch";
++      hash = "sha256-6mwGSw31Q0+APwdGFe0JE0gBigdo453HZZ6JApqgtTE=";
++    })
    ];
  
-   dependencies = with python3.pkgs; [
-@@ -71,6 +71,11 @@ buildPythonPackage (finalAttrs: {
-       --replace /usr/sbin/postmap ${postfix}/bin/postmap
-     substituteInPlace src/mailman/config/schema.cfg \
-       --replace /usr/bin/lynx ${lynx}/bin/lynx
-+
-+    # Backport of
-+    # https://gitlab.com/mailman/mailman/-/commit/3a22537382d41ab3e46b859054547755963b069d.patch
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '"nntplib;' '"standard-nntplib;'
-   '';
+   pythonRelaxDeps = [ "django-allauth" ];
+@@ -77,7 +89,6 @@ buildPythonPackage rec {
+     homepage = "https://gitlab.com/mailman/django-mailman3";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ qyliss ];
+-    broken =
+-      lib.versionAtLeast django-allauth.version "65.0.0" || lib.versionAtLeast django.version "5.3";
++    broken = lib.versionAtLeast django.version "5.3";
+   };
+ }
+diff --git a/pkgs/servers/mail/mailman/python.nix b/pkgs/servers/mail/mailman/python.nix
+index 9a1b7b094413..c470f72e7f4c 100644
+--- a/pkgs/servers/mail/mailman/python.nix
++++ b/pkgs/servers/mail/mailman/python.nix
+@@ -27,19 +27,6 @@ lib.fix (
+             [2] f931bc81d63f5cfda55ac73d754c87b3fd63b291
+           */
+           django = super.django_5;
+-
+-          django-allauth = super.django-allauth.overrideAttrs (
+-            new:
+-            { src, ... }:
+-            {
+-              version = "0.63.6";
+-              src = src.override {
+-                tag = new.version;
+-                hash = "sha256-13/QbA//wyHE9yMB7Jy/sJEyqPKxiMN+CZwSc4U6okU=";
+-              };
+-              patches = [ ];
+-            }
+-          );
+         })
  
-   # Mailman assumes that those scripts in $out/bin are Python scripts. Wrapping
+         overlay;
