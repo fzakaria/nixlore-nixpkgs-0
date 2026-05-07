@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfenv: 3.2.1 -> 3.2.2
-Date: Thu, 07 May 2026 04:25:05 +0000
-Message-ID: <517534.patch.48bc1b2ec63f@nixpkgs.nixlore.dev>
-In-Reply-To: <517534@nixpkgs.nixlore.dev>
-References: <517534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crosvm: enable gfxstream cargo feature
+Date: Thu, 07 May 2026 04:25:27 +0000
+Message-ID: <517528.c4394155238@nixpkgs.nixlore.dev>
+In-Reply-To: <517528@nixpkgs.nixlore.dev>
+References: <517528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517534/commits/48bc1b2ec63f48b463d9f42a6c53ef2dd3961346
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517528#issuecomment-4394155238
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tf/tfenv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tf/tfenv/package.nix b/pkgs/by-name/tf/tfenv/package.nix
-index 00600179edd9..13293e88a52d 100644
---- a/pkgs/by-name/tf/tfenv/package.nix
-+++ b/pkgs/by-name/tf/tfenv/package.nix
-@@ -16,13 +16,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "tfenv";
--  version = "3.2.1";
-+  version = "3.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "tfutils";
-     repo = "tfenv";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-bwY5QEXugogNrStT859lNOkPoQ+n3BQZGexErxl5nco=";
-+    hash = "sha256-okFPGBZgKgkwxdou9RiERHphzBr5vQQsidoNzEWT7IM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517528`
+Commit: [`0ccecfaccbe7dd8dacc39a6072d8f32b23893da3`](https://github.com/NixOS/nixpkgs/commit/0ccecfaccbe7dd8dacc39a6072d8f32b23893da3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ccecfaccbe7dd8dacc39a6072d8f32b23893da3..pull/517528/head))
+Merge: [`e3c14f73ce602165e66e6e1c461b728c89b6f323`](https://github.com/NixOS/nixpkgs/commit/e3c14f73ce602165e66e6e1c461b728c89b6f323)
+
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/25475636559
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- crosvm
+- crosvm.debug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- crosvm
+- crosvm.debug
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
