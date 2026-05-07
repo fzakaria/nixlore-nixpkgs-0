@@ -1,33 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.foam.foam-vscode: 0.39.0 -> 0.40.3
-Date: Thu, 07 May 2026 01:26:24 +0000
-Message-ID: <517501.patch.740a66297418@nixpkgs.nixlore.dev>
-In-Reply-To: <517501@nixpkgs.nixlore.dev>
-References: <517501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant.python.pkgs.hass-web-proxy-lib: 0.0.7 -> 0.0.8
+Date: Thu, 07 May 2026 01:29:04 +0000
+Message-ID: <517493.rc3198439697@nixpkgs.nixlore.dev>
+In-Reply-To: <517493.patch.8f0b6b5ad1d4@nixpkgs.nixlore.dev>
+References: <517493@nixpkgs.nixlore.dev> <517493.patch.8f0b6b5ad1d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517501/commits/740a662974184dd4ae5435af58d78586128c5da5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517493#discussion_r3198439697
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/home-assistant/custom-components/frigate/llmcontext-user-prompt.patch b/pkgs/servers/home-assistant/custom-components/frigate/llmcontext-user-prompt.patch
+> @@ -0,0 +1,24 @@
+> +From 5178a8f2c6c471e8d8c7d65cac85cce3845715a9 Mon Sep 17 00:00:00 2001
+> +From: Martin Weinelt <hexa@darmstadt.ccc.de>
+> +Date: Thu, 7 May 2026 03:13:53 +0200
+> +Subject: [PATCH] Drop user_prompt from LLMContext invocaction
+> +
+> +Dropped in 2025.5.3.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 9bb18e119758..2507fac2867c 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1760,8 +1760,8 @@ let
-         mktplcRef = {
-           name = "foam-vscode";
-           publisher = "foam";
--          version = "0.39.0";
--          hash = "sha256-kOzr8YjwHdA3Tgo4JeEAWda4tBrXjMQNBITNhmy9cP4=";
-+          version = "0.40.3";
-+          hash = "sha256-NGC6uW1biseqQ04fD3K4mK4D4rcGVqt0LBlGFC1Exu8=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/foam.foam-vscode/changelog";
+Shouldn't that be 2025.7.0?
