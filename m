@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgo: 0.6.3 -> 0.6.4
-Date: Thu, 07 May 2026 18:37:57 +0000
-Message-ID: <517490.r4246783159@nixpkgs.nixlore.dev>
-In-Reply-To: <517490@nixpkgs.nixlore.dev>
-References: <517490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marp-cli: 4.3.1 -> 4.4.0
+Date: Thu, 07 May 2026 18:39:41 +0000
+Message-ID: <517495.r4246792885@nixpkgs.nixlore.dev>
+In-Reply-To: <517495@nixpkgs.nixlore.dev>
+References: <517495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517490#pullrequestreview-4246783159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517495#pullrequestreview-4246792885
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
