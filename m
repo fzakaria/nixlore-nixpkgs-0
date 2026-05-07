@@ -1,15 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installFonts: error about woff files being present
-Date: Thu, 07 May 2026 09:44:36 +0000
-Message-ID: <504978.c4396006485@nixpkgs.nixlore.dev>
-In-Reply-To: <504978@nixpkgs.nixlore.dev>
-References: <504978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-plots: init at 0.8.5
+Date: Thu, 07 May 2026 10:00:37 +0000
+Message-ID: <504949.c4396126250@nixpkgs.nixlore.dev>
+In-Reply-To: <504949@nixpkgs.nixlore.dev>
+References: <504949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504978#issuecomment-4396006485
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504949#issuecomment-4396126250
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's fine to merge this pr, It seems like it ran out of space on the linux builder on my mac.
+@rpmcruz are you still interested in upstreaming this package to nixpkgs? Did you find out which of the proposed changes led to the package not being able to build?
+
+Normally, it should not matter on which OS you are on when building a package from within the git repository. If the repo is checked out to the master branch, it will be built against that, regardless of your own OS or OS version.
