@@ -1,51 +1,35 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svxlink: fix build against jsoncpp
-Date: Thu, 07 May 2026 16:19:48 +0000
-Message-ID: <517747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svxlink: fix build against jsoncpp
+Date: Thu, 07 May 2026 16:19:49 +0000
+Message-ID: <517747.patch.0994edf68cea@nixpkgs.nixlore.dev>
+In-Reply-To: <517747@nixpkgs.nixlore.dev>
+References: <517747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517747/commits/0994edf68cea8ed5a652083fc84c40d968dbcaec
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/327186640)](https://hydra.nixos.org/build/327186640)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517747
-base-commit: 3c76fb7d83cd4e83303a7d48aa4868f8c9d47fb3
+ pkgs/by-name/sv/svxlink/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/sv/svxlink/package.nix b/pkgs/by-name/sv/svxlink/package.nix
+index 1b7a3bb3fd66..a19e96491929 100644
+--- a/pkgs/by-name/sv/svxlink/package.nix
++++ b/pkgs/by-name/sv/svxlink/package.nix
+@@ -40,6 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeFeature "RTLSDR_INCLUDE_DIRS" "${lib.getInclude rtl-sdr}/include")
+   ];
+ 
++  postPatch = ''
++    # match jsoncpp's c++17 ABI (string_view overloads); upstream pins c++11
++    substituteInPlace cmake/Modules/FindSIGC2.cmake \
++      --replace-fail '"--std=c++11"' '"--std=c++17"'
++  '';
++
+   dontWrapQtApps = true;
+ 
+   nativeBuildInputs = [
