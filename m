@@ -1,44 +1,23 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pnpm_11: init at 11.1.0
-Date: Thu, 07 May 2026 13:30:39 +0000
-Message-ID: <505103.rc3201786076@nixpkgs.nixlore.dev>
-In-Reply-To: <505103.patch.7d318dfe3b95@nixpkgs.nixlore.dev>
-References: <505103@nixpkgs.nixlore.dev> <505103.patch.7d318dfe3b95@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 13:45:18 +0000
+Message-ID: <505103.r4244387572@nixpkgs.nixlore.dev>
+In-Reply-To: <505103@nixpkgs.nixlore.dev>
+References: <505103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505103#discussion_r3201786076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505103#pullrequestreview-4244387572
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/pnpm/pnpm-fixup-state-db/index.db b/pkgs/test/pnpm/pnpm-fixup-state-db/index.db
+Thanks for working on it and sorry for the late review, I was quite busy.
 
-I compared this file in its current state and after running it through `pnpm-fixup-state-db`:
+> Should we move the test for pnpm_11 in-tree?
 
-```console
-test/pnpm/pnpm-fixup-state-db ❯ diffoscope index*
---- index.db
-+++ index-fixed.db
-│┄ Format-specific differences are supported for SQLite databases but no file-specific differences were detected; falling back to a binary diff. file(1) reports: SQLite 3.x database, last written using SQLite version 3051002, writer version 2, read version 2, file counter 7, database pages 16, cookie 0x6, schema 4, UTF-8, version-valid-for 7
-@@ -1,13 +1,13 @@
- 00000000: 5351 4c69 7465 2066 6f72 6d61 7420 3300  SQLite format 3.
--00000010: 1000 0202 0040 2020 0000 0007 0000 0010  .....@  ........
--00000020: 0000 0000 0000 0000 0000 0006 0000 0004  ................
-+00000010: 1000 0202 0040 2020 0000 0008 0000 0010  .....@  ........
-+00000020: 0000 0000 0000 0000 0000 0007 0000 0004  ................
- 00000030: 0000 0000 0000 0000 0000 0001 0000 0000  ................
- 00000040: 0000 0000 0000 0000 0000 0000 0000 0000  ................
--00000050: 0000 0000 0000 0000 0000 0000 0000 0007  ................
-+00000050: 0000 0000 0000 0000 0000 0000 0000 0008  ................
- 00000060: 002e 8dfa 0d00 0000 030e e200 0f5e 0f11  .............^..
- 00000070: 0ee2 0000 0000 0000 0000 0000 0000 0000  ................
- 00000080: 0000 0000 0000 0000 0000 0000 0000 0000  ................
- 00000090: 0000 0000 0000 0000 0000 0000 0000 0000  ................
- 000000a0: 0000 0000 0000 0000 0000 0000 0000 0000  ................
- 000000b0: 0000 0000 0000 0000 0000 0000 0000 0000  ................
- 000000c0: 0000 0000 0000 0000 0000 0000 0000 0000  ................
-```
+I think yes, your repo is not too big (largest one is the lockfile with ~200 lines). We have the `pnpm-fixup-state-db` in-tree anyway.
 
-I was expecting some date information to be deleted from the file, but it wasn't there, did you commit the fixed up db?
-Also this database has a table called Foo, is it needed?
+I think commit 9def4c167950a8a93caba9286311dcdeb982496f could be split into a refactor and a pnpm 11 specific commit.
+
+Suggestion: we could assert fetcher version 3 when using pnpm 11, but the current deprecation is also going well so this is not that necessary.
