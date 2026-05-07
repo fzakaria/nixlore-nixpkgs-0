@@ -1,15 +1,15 @@
-From: "eduardofuncao" <eduardofuncao@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dstask: add shell completion support
-Date: Thu, 07 May 2026 14:16:42 +0000
-Message-ID: <498792.c4397909630@nixpkgs.nixlore.dev>
-In-Reply-To: <498792@nixpkgs.nixlore.dev>
-References: <498792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Obs studio darwin
+Date: Thu, 07 May 2026 15:48:35 +0000
+Message-ID: <498663.c4398655530@nixpkgs.nixlore.dev>
+In-Reply-To: <498663@nixpkgs.nixlore.dev>
+References: <498663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498792#issuecomment-4397909630
-X-GitHub-Login: eduardofuncao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498663#issuecomment-4398655530
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@remi-dupre Something that helped me was posting about my PR on this matrix chat: [#review-requests:nixos.org](https://matrix.to/#/#review-requests:nixos.org).
+Yes, I would appreciate that. I'd REALLY like to get most of this complexity upstreamed, this kind of exists as a PoC. If you'd like to help me there as well, I would be flattered.
