@@ -1,42 +1,55 @@
-From: "emilylange" <git@emilylange.de>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chromium,chromedriver: fix building M148 by using newer Rust
-Date: Thu, 07 May 2026 13:05:20 +0000
-Message-ID: <517678.patch.5d83b469e164@nixpkgs.nixlore.dev>
-In-Reply-To: <517678@nixpkgs.nixlore.dev>
-References: <517678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amnezia-vpn-bin: init at 4.8.15.4
+Date: Thu, 07 May 2026 13:13:15 +0000
+Message-ID: <517679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517678/commits/5d83b469e16422c97f9ff8b16c7c46e4c2cad70a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517679
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~~
-[2259/12669] RUST obj/base/logging/librust_logger_5c984a66.rlib [...]
-FAILED: [code=1] obj/base/logging/librust_logger_5c984a66.rlib [...]
-error[E0658]: use of unstable library feature `file_with_nul`
-~~~
----
- .../applications/networking/browsers/chromium/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## Things done
+Added the AmneziaVPN binary release from vendor. Probably this should fix all Amnezia Premium related issues (https://github.com/NixOS/nixpkgs/issues/474746) at least for `x86_64-linux` because original build has `PROD_AGW_PUBLIC_KEY` and `PROD_S3_ENDPOINT` which is needed for premium API interaction.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 3993ae85e0a2..d8079ec98eb2 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -91,6 +91,14 @@ let
-           nodejs = pkgsBuildHost.nodejs_24;
-         };
-       }
-+      // lib.optionalAttrs (lib.versionAtLeast upstream-info.version "148") {
-+        buildPackages = buildPackages // {
-+          rustc = buildPackages.rustPackages_1_94.rustc;
-+        };
-+        pkgsBuildBuild = pkgsBuildBuild // {
-+          rustc = pkgsBuildBuild.rustPackages_1_94.rustc;
-+        };
-+      }
-     );
- 
-     browser = callPackage ./browser.nix {
+Package is fully compatible with `amnezia-vpn`, means it can be used as a replacement in module:
+```nix
+programs.amnezia-vpn = {
+  enable = true;
+  package = pkgs.amnezia-vpn-bin;
+};
+```
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517679
+base-commit: 98ec9aae94344d39b9e555a86b7a5b653b4daa1a
