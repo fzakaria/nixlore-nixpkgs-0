@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.huaweicloud_huaweicloud: 1.90.0 -> 1.91.0
-Date: Thu, 07 May 2026 16:26:27 +0000
-Message-ID: <517749.patch.21ed78462f01@nixpkgs.nixlore.dev>
-In-Reply-To: <517749@nixpkgs.nixlore.dev>
-References: <517749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svxlink: fix build against jsoncpp
+Date: Thu, 07 May 2026 16:28:22 +0000
+Message-ID: <517747.c4398993008@nixpkgs.nixlore.dev>
+In-Reply-To: <517747@nixpkgs.nixlore.dev>
+References: <517747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517749/commits/21ed78462f01f6599c83b8c4b3349f066e3331e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517747#issuecomment-4398993008
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index e429b2638963..99b0594deeeb 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -715,11 +715,11 @@
-     "vendorHash": "sha256-fWnf2l9a7bzXtofA+Aow6F17K+slpMpXEYZPuqDNwfg="
-   },
-   "huaweicloud_huaweicloud": {
--    "hash": "sha256-Eg811AwJwuHZ/270+TNh6JskCGRUt0ikk6yShjtVtcU=",
-+    "hash": "sha256-CtqPtXccE6I+yDj/7XbjbACMwCGMv+pSEIa5DVh+AGo=",
-     "homepage": "https://registry.terraform.io/providers/huaweicloud/huaweicloud",
-     "owner": "huaweicloud",
-     "repo": "terraform-provider-huaweicloud",
--    "rev": "v1.90.0",
-+    "rev": "v1.91.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517747`
+Commit: [`0994edf68cea8ed5a652083fc84c40d968dbcaec`](https://github.com/NixOS/nixpkgs/commit/0994edf68cea8ed5a652083fc84c40d968dbcaec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0994edf68cea8ed5a652083fc84c40d968dbcaec..pull/517747/head))
+Merge: [`63ae6032f359dc4f6a7a8542850e91d3a9ced932`](https://github.com/NixOS/nixpkgs/commit/63ae6032f359dc4f6a7a8542850e91d3a9ced932)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25508206086
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- svxlink
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- svxlink
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
