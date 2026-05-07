@@ -1,43 +1,32 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podofo_0_10: 0.10.5 -> 0.10.6
-Date: Thu, 07 May 2026 12:18:21 +0000
-Message-ID: <517642.c4397024441@nixpkgs.nixlore.dev>
-In-Reply-To: <517642@nixpkgs.nixlore.dev>
-References: <517642@nixpkgs.nixlore.dev>
+Subject: Agent 2 Oracle plugin TNS connection string injection via the 'service' parameter
+Date: Thu, 07 May 2026 12:19:44 +0000
+Message-ID: <517656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517642#issuecomment-4397024441
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517656
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- [CVE-2026-23927](https://nvd.nist.gov/vuln/detail/CVE-2026-23927)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1420)
+- affected package maintainers: cc @aanderse, @bstanderline
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Description
 
-Command: `nixpkgs-review pr 517642`
-Commit: `50c473dad97d579f16ff3dc8898a6fea23dea00e`
+A user able to connect to Agent 2 can inject an Oracle TNS connection string via the 'service' parameter. This can lead to Agent 2 connecting to an attacker-controlled server and leaking Oracle database credentials if they are saved in a named session.
+
+## References
+
+- https://support.zabbix.com/browse/ZBX-27759
+
+Affected packages
+- `zabbix60.agent2` (agent2-6.0.43@nixos-25.11, agent2-6.0.45@nixos-unstable)
+- `zabbix70.agent2` (agent2-7.0.22@nixos-25.11, agent2-7.0.25@nixos-unstable)
+- `zabbix72.agent2` (agent2-7.2.15@nixos-25.11)
+- `zabbix74.agent2` (agent2-7.4.6@nixos-25.11, agent2-7.4.9@nixos-unstable)
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 17 packages built:
-
-- calibre
-- calibre-no-speech
-- cie-middleware-linux
-- convertx
-- gimagereader
-- gimagereader-qt
-- horizon-eda
-- krename
-- podofo_0_10
-- podofo_0_10.dev
-- python313Packages.horizon-eda
-- python314Packages.horizon-eda
-- scribus
-- sla2pdf
-- sla2pdf.dist
-- tests.config-nix-unit
-- unbook
+GitHub: https://github.com/NixOS/nixpkgs/issues/517656
