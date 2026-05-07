@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tidal: init at 2.41.3
-Date: Wed, 06 May 2026 23:42:30 +0000
-Message-ID: <508261.merged.1778110950@nixpkgs.nixlore.dev>
-In-Reply-To: <508261@nixpkgs.nixlore.dev>
-References: <508261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.navbar-card: use finalAttrs, add update script, support aarch64-linux
+Date: Thu, 07 May 2026 16:28:51 +0000
+Message-ID: <508170.c4398996919@nixpkgs.nixlore.dev>
+In-Reply-To: <508170@nixpkgs.nixlore.dev>
+References: <508170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508170#issuecomment-4398996919
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46dfb6c2c2387cf1da1b89ef378fecc2cb9c46ac.
+Please rebase
