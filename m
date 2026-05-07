@@ -1,15 +1,32 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libphonenumber: 9.0.29 -> 9.0.30
-Date: Thu, 07 May 2026 11:35:56 +0000
-Message-ID: <517500.merged.1778153756@nixpkgs.nixlore.dev>
-In-Reply-To: <517500@nixpkgs.nixlore.dev>
-References: <517500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] dawarich: 1.6.1 -> 1.7.5
+Date: Thu, 07 May 2026 11:36:15 +0000
+Message-ID: <517451.r4243608999@nixpkgs.nixlore.dev>
+In-Reply-To: <517451@nixpkgs.nixlore.dev>
+References: <517451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517500
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517451#pullrequestreview-4243608999
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8178685d8974492e77e6fa4a192fa9436cad0ded.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517451 --additional-package dawarich.tests`
+Commit: `09c9277bcba2492c9d9aa4ce37d571e8bf81dda5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dawarich
+- dawarich.tests.dawarich
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
