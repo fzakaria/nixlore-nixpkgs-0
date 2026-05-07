@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pycdlib: 1.15.0 -> 1.16.0
-Date: Thu, 07 May 2026 00:31:24 +0000
-Message-ID: <517486.patch.1c9825f4931b@nixpkgs.nixlore.dev>
-In-Reply-To: <517486@nixpkgs.nixlore.dev>
-References: <517486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 2.6.3 -> 2.6.4
+Date: Thu, 07 May 2026 00:32:54 +0000
+Message-ID: <517483.c4393195087@nixpkgs.nixlore.dev>
+In-Reply-To: <517483@nixpkgs.nixlore.dev>
+References: <517483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517486/commits/1c9825f4931b43a37aafe3e2cd304debf0bdadb9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517483#issuecomment-4393195087
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycdlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pycdlib/default.nix b/pkgs/development/python-modules/pycdlib/default.nix
-index c70487766e36..494f8075f0fa 100644
---- a/pkgs/development/python-modules/pycdlib/default.nix
-+++ b/pkgs/development/python-modules/pycdlib/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "pycdlib";
--  version = "1.15.0";
-+  version = "1.16.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "clalancette";
-     repo = "pycdlib";
-     tag = "v${version}";
--    hash = "sha256-BD33nA60x6YvwkYGXPA0E6s8N/XhWaY/+tTRbFN9ai4=";
-+    hash = "sha256-uJ9rMriRCLXpKekG8vGsIw+s0e6wlfX0soAYs6HGe0Y=";
-   };
- 
-   build-system = [ setuptools ];
+Tried to add iolib to passthru.tests but because of the lispWrapping that happens in all-packages.nix a lisp compiler derivation doesn't have access to its own pkgs. We could add the latest sbclPackages.iolib and stumpwm to every sbcl's passthru, regardless of version, but I guess at that point I'd rather just do it explicitly in a comment on the PR...
