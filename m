@@ -1,17 +1,19 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lasuite-meet{,-frontend}: 0.14.0 -> 0.15.0; lasuite-meet: refactor; nixos/lasuite-meet: refactor; nixos/lasuite-meet: add addons settings
-Date: Thu, 07 May 2026 05:37:57 +0000
-Message-ID: <517396.rc3199114471@nixpkgs.nixlore.dev>
-In-Reply-To: <517396.rc3197106029@nixpkgs.nixlore.dev>
-References: <517396@nixpkgs.nixlore.dev> <517396.rc3197106029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kernel: only link initrd when enabled
+Date: Thu, 07 May 2026 05:39:14 +0000
+Message-ID: <517543.r4241392858@nixpkgs.nixlore.dev>
+In-Reply-To: <517543@nixpkgs.nixlore.dev>
+References: <517543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517396#discussion_r3199114471
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517543#pullrequestreview-4241392858
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lasuite-meet/package-lock.json b/pkgs/by-name/la/lasuite-meet/package-lock.json
+Changes requested.
 
-I was about to do that.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
