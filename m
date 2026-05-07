@@ -1,49 +1,52 @@
-From: "Arsenii Zorin" <me@wrb.bz>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] n8n: uses dart-sass instead of bundled binaries
-Date: Thu, 07 May 2026 08:17:02 +0000
-Message-ID: <517583.patch.15b85e717eac@nixpkgs.nixlore.dev>
-In-Reply-To: <517583@nixpkgs.nixlore.dev>
-References: <517583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dublin-traceroute: fix build against jsoncpp 1.9.7
+Date: Thu, 07 May 2026 08:17:55 +0000
+Message-ID: <517584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517583/commits/15b85e717eacff1a71e926b998173986cb0acedb
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517584
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/n8/n8n/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bump std so this compiles under newer jsoncpp.
+ZHF: #516381 (Part of)
 
-diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
-index ceccd3f2587d..67c7f425725d 100644
---- a/pkgs/by-name/n8/n8n/package.nix
-+++ b/pkgs/by-name/n8/n8n/package.nix
-@@ -14,6 +14,7 @@
-   libkrb5,
-   libmongocrypt,
-   libpq,
-+  dart-sass,
-   makeWrapper,
- }:
- let
-@@ -47,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     python3 # required to build sqlite3 bindings
-     node-gyp # required to build sqlite3 bindings
-     makeWrapper
-+    dart-sass
-   ]
-   ++ lib.optional stdenv.hostPlatform.isDarwin [
-     cctools
-@@ -63,6 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
-   buildPhase = ''
-     runHook preBuild
- 
-+    # Force sass-embedded npm package to use our dart-sass instead of bundled binaries
-+    substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
-+      --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["${lib.getExe dart-sass}"];'
-+
-     pushd node_modules/sqlite3
-     node-gyp rebuild
-     popd
+Hydra Failure (Click the banner to go to Hydra build report):
+[![](https://hydra-banner.harinn.dev/build/326970763)](https://hydra.nixos.org/build/326970763)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517584
+base-commit: e6522592129dffe61a010888fff6e0b6b70152a7
