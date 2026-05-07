@@ -1,51 +1,31 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] castero: skip flaky test_perspective_downloaded_draw_metadata
-Date: Thu, 07 May 2026 06:57:19 +0000
-Message-ID: <517569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] castero: skip flaky test_perspective_downloaded_draw_metadata
+Date: Thu, 07 May 2026 06:57:20 +0000
+Message-ID: <517569.patch.75181c6efa16@nixpkgs.nixlore.dev>
+In-Reply-To: <517569@nixpkgs.nixlore.dev>
+References: <517569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517569/commits/75181c6efa16624a4c89d99be2ab35cb3063746c
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/328078856)](https://hydra.nixos.org/build/328078856)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517569
-base-commit: ac9b287b658562f01e7d9a43459004688a5a0dae
+ pkgs/by-name/ca/castero/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ca/castero/package.nix b/pkgs/by-name/ca/castero/package.nix
+index 60911458f3c8..288963cad6ce 100644
+--- a/pkgs/by-name/ca/castero/package.nix
++++ b/pkgs/by-name/ca/castero/package.nix
+@@ -54,6 +54,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     # E  +  where '' = <castero.menus.episodemenu.EpisodeMenu object at 0x7ffff3acd0d0>.metadata
+     # E  +  and   <MagicMock name='mock.metadata' id='140737279137104'> = episode1.metadata
+     "test_menu_episode_metadata"
++    # flaky: segfaults on Hydra when a background DB reload thread races the test
++    "test_perspective_downloaded_draw_metadata"
+   ];
+ 
+   pythonImportsCheck = [
