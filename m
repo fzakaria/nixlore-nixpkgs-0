@@ -1,18 +1,59 @@
-From: "jemand771" <jemand771@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunk: init at 0.16.0
-Date: Thu, 07 May 2026 11:06:20 +0000
-Message-ID: <517626.c4396550783@nixpkgs.nixlore.dev>
-In-Reply-To: <517626@nixpkgs.nixlore.dev>
-References: <517626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itools: fix build by regenerating config.h.in
+Date: Thu, 07 May 2026 11:06:46 +0000
+Message-ID: <517631.c4396553504@nixpkgs.nixlore.dev>
+In-Reply-To: <517631@nixpkgs.nixlore.dev>
+References: <517631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517626#issuecomment-4396550783
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517631#issuecomment-4396553504
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[doesn't make much sense before you're done, but note for later]
-please reword your commit as `hunk: init at 0.10.0`. also, decide whether the nixpkgs package should be called `hunk` or `hunkdiff` (pname vs. package directory - afaik they don't _have to_ match but things get confusing if they don't)
+## `nixpkgs-review` result
 
-last thing, take a look at the nixpkgs-vet action's output and fix everything it's yelling about
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517631`
+Commit: [`9da333b41fb5aaa107b406036493484e9b597728`](https://github.com/NixOS/nixpkgs/commit/9da333b41fb5aaa107b406036493484e9b597728) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9da333b41fb5aaa107b406036493484e9b597728..pull/517631/head))
+Merge: [`725ac7a149c87d9fbdb60dd6b0a32ac5e08b19d2`](https://github.com/NixOS/nixpkgs/commit/725ac7a149c87d9fbdb60dd6b0a32ac5e08b19d2)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25491674823
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- itools
+- itools.man
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- itools
+- itools.man
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- itools
+- itools.man
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- itools
+- itools.man
+- tests.config-nix-unit
