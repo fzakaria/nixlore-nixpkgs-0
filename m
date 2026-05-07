@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] adslib: 0-unstable-2021-11-07 -> 0-unstable-2026-04-27
-Date: Thu, 07 May 2026 20:17:56 +0000
-Message-ID: <515286.c4400743515@nixpkgs.nixlore.dev>
-In-Reply-To: <515286@nixpkgs.nixlore.dev>
-References: <515286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nbd: 3.25 -> 3.27.1
+Date: Thu, 07 May 2026 20:54:21 +0000
+Message-ID: <515240.merged.1778187261@nixpkgs.nixlore.dev>
+In-Reply-To: <515240@nixpkgs.nixlore.dev>
+References: <515240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515286#issuecomment-4400743515
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515240
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is there reason to believe the flakyness is introduced by this bump? Specifically the segmentation fault, not the port that was already in use.
+Merged into master as 7ed8aa763c49f299329080150fe92ab367d96a87.
