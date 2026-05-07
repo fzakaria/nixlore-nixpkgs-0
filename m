@@ -1,31 +1,82 @@
-From: "kilyanni" <github@nkilian.org>
+From: "raingloom" <raingloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] paperless-ngx{,-beta}: enable __structuredAttrs
-Date: Thu, 07 May 2026 00:03:50 +0000
-Message-ID: <517478.patch.09e3c1c0699d@nixpkgs.nixlore.dev>
-In-Reply-To: <517478@nixpkgs.nixlore.dev>
-References: <517478@nixpkgs.nixlore.dev>
+Subject: kcc: crash when trying to open file picker
+Date: Thu, 07 May 2026 00:11:46 +0000
+Message-ID: <517479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517478/commits/09e3c1c0699dc8f81125e66a001f622333af49d9
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517479
+X-GitHub-Login: raingloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paperless-ngx/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index ad7dad7afa95..34da8d0ec2f9 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -78,6 +78,8 @@ python.pkgs.buildPythonApplication (
- 
-     version = "2.20.15";
- 
-+    __structuredAttrs = true;
-+
-     src = fetchFromGitHub {
-       owner = "paperless-ngx";
-       repo = "paperless-ngx";
+- Unstable (26.05)
+
+### Describe the bug
+
+`kcc` crashes when I try to choose either an input file or an output folder
+
+### Steps to reproduce
+
+```
+$ nix-shell -p kcc
+$ kcc
+```
+click on `Add input file(s)`
+
+### Expected behaviour
+
+Should open a file picker
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+(python3.13:41259): GLib-GIO-ERROR **: 01:57:26.739: Settings schema 'org.gtk.Settings.FileChooser' is not installed
+```
+
+### Additional context
+
+Seems to be a packaging error
+https://discourse.nixos.org/t/org-gtk-settings-filechooser-is-not-installed-when-running-i3/24373/4
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.0.3-zen1, NixOS, 26.05 (Yarara), 26.05.20260505.549bd84`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/h9wn92hv33sizprch7fcp16lfs1k3w5j-source`
+
+
+### Notify maintainers
+
+@dawidsowa @adfaure
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/517479
