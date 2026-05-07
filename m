@@ -1,52 +1,32 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ifm: fix build with gcc 15
-Date: Thu, 07 May 2026 09:51:56 +0000
-Message-ID: <517615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ifm: fix build with gcc 15
+Date: Thu, 07 May 2026 09:51:57 +0000
+Message-ID: <517615.patch.8840e744af55@nixpkgs.nixlore.dev>
+In-Reply-To: <517615@nixpkgs.nixlore.dev>
+References: <517615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517615/commits/8840e744af559a6e9eae3688e60d381c8eed9adf
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC 15 Regression Tracking: #475479
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/327018674)](https://hydra.nixos.org/build/327018674)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517615
-base-commit: 2e3356a580f3cc1b465a04ba9469ba93494cd0ab
+ pkgs/by-name/if/ifm/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/if/ifm/package.nix b/pkgs/by-name/if/ifm/package.nix
+index 29ece74a0bd3..0b8d6e7ccbd9 100644
+--- a/pkgs/by-name/if/ifm/package.nix
++++ b/pkgs/by-name/if/ifm/package.nix
+@@ -38,7 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+   # Workaround build failure on -fno-common toolchains:
+   #   ld: libvars.a(vars-freeze-lex.o):src/libvars/vars-freeze-lex.l:23:
+   #     multiple definition of `line_number'; ifm-main.o:src/ifm-main.c:46: first defined here
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
++  # gnu17: libvars uses K&R-style () prototypes; C23 redefines them as (void).
++  env.NIX_CFLAGS_COMPILE = "-fcommon -std=gnu17";
+ 
+   enableParallelBuilding = false; # ifm-scan.l:16:10: fatal error: ifm-parse.h: No such file or directory
+ 
