@@ -1,45 +1,31 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jove: fix build with gcc 15
-Date: Thu, 07 May 2026 13:38:00 +0000
-Message-ID: <517684.c4397604368@nixpkgs.nixlore.dev>
-In-Reply-To: <517684@nixpkgs.nixlore.dev>
-References: <517684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] kanidm_1_10: 1.10.0 -> 1.10.1
+Date: Thu, 07 May 2026 13:39:12 +0000
+Message-ID: <517643.c4397613302@nixpkgs.nixlore.dev>
+In-Reply-To: <517643@nixpkgs.nixlore.dev>
+References: <517643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517684#issuecomment-4397604368
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517643#issuecomment-4397613302
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 517684`
-Commit: [`0925cab94186be06d8aac8a767275b570c935e9b`](https://github.com/NixOS/nixpkgs/commit/0925cab94186be06d8aac8a767275b570c935e9b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0925cab94186be06d8aac8a767275b570c935e9b..pull/517684/head))
-Merge: [`28ef6119a10f8a71730945e2a1f1f4621e63468f`](https://github.com/NixOS/nixpkgs/commit/28ef6119a10f8a71730945e2a1f1f4621e63468f)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25498987931
+Command: `nixpkgs-review pr 517643 --additional-package kanidm_1_10.tests --additional-package kanidmWithSecretProvisioning_1_10.tests`
+Commit: `b52aac7f375485b539c3371dbb8e5e94f22e2a5d`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- jove
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jove
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- kanidmWithSecretProvisioning_1_10
+- kanidmWithSecretProvisioning_1_10.tests.kanidm
+- kanidm_1_10.tests.kanidm-provisioning (kanidmWithSecretProvisioning_1_10.tests.kanidm-provisioning)
+- kanidm_1_10
+- kanidm_1_10.tests.kanidm
