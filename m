@@ -1,15 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.run-nvim: fix incorrect license
-Date: Thu, 07 May 2026 16:51:00 +0000
-Message-ID: <517720.merged.1778172660@nixpkgs.nixlore.dev>
-In-Reply-To: <517720@nixpkgs.nixlore.dev>
-References: <517720@nixpkgs.nixlore.dev>
+Subject: Re: vimPlugins.run-nvim: license incorrectly identified as "unfree"
+Date: Thu, 07 May 2026 16:51:02 +0000
+Message-ID: <517627.closed.1778172662@nixpkgs.nixlore.dev>
+In-Reply-To: <517627@nixpkgs.nixlore.dev>
+References: <517627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517627
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6d24262ba1f9d637ecbc467a94c6ed6cf685dd7.
+Closed.
