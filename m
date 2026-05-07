@@ -1,13 +1,13 @@
-From: "30350n" <30350n@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] inventree-part-import: init at 1.9.2
-Date: Thu, 07 May 2026 23:24:52 +0000
-Message-ID: <485482.rc3205240210@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 23:36:23 +0000
+Message-ID: <485482.rc3205273500@nixpkgs.nixlore.dev>
 In-Reply-To: <485482.rc2830280115@nixpkgs.nixlore.dev>
 References: <485482@nixpkgs.nixlore.dev> <485482.rc2830280115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485482#discussion_r3205240210
-X-GitHub-Login: 30350n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485482#discussion_r3205273500
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  });
 
-This is resolved in `inventree-part-import` [1.9.2](https://github.com/30350n/inventree-part-import). :raised_hands:
+Nice! Let's update to it then.
