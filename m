@@ -1,15 +1,15 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocqPackages.micromega-plugin: init at 1.0.0
-Date: Thu, 07 May 2026 08:25:12 +0000
-Message-ID: <516906.c4395436512@nixpkgs.nixlore.dev>
-In-Reply-To: <516906@nixpkgs.nixlore.dev>
-References: <516906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "file: 5.45 -> 5.47"
+Date: Thu, 07 May 2026 08:41:38 +0000
+Message-ID: <516656.closed.1778143298@nixpkgs.nixlore.dev>
+In-Reply-To: <516656@nixpkgs.nixlore.dev>
+References: <516656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516906#issuecomment-4395436512
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516656
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+Closed without merging.
