@@ -1,17 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eiskaltdcpp: fix broken brace expansion in postPatch
-Date: Thu, 07 May 2026 18:04:21 +0000
-Message-ID: <517593.c4399789721@nixpkgs.nixlore.dev>
-In-Reply-To: <517593@nixpkgs.nixlore.dev>
-References: <517593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asciinema: 2.4.0 -> 3.2.0; asciinema_3 -> asciinema
+Date: Thu, 07 May 2026 18:04:57 +0000
+Message-ID: <517748.c4399794521@nixpkgs.nixlore.dev>
+In-Reply-To: <517748@nixpkgs.nixlore.dev>
+References: <517748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517593#issuecomment-4399789721
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517748#issuecomment-4399794521
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~i don't see how this patch addresses https://cache.nixos.org/log/j2ja3aja25n27mv1a4spjxn9ycp3s5mv-eiskaltdcpp-2.4.2.drv~~
-
-EDIT: I misread the patch, LGTM
+Thanks for catching this. I was thinking whether to add it or not but I think adding it would be a good idea.
