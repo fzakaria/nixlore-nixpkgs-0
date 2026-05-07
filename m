@@ -1,26 +1,50 @@
-From: "kj" <kj@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: support zfs-mount-generator
-Date: Thu, 07 May 2026 17:03:21 +0000
-Message-ID: <517731.c4399258757@nixpkgs.nixlore.dev>
-In-Reply-To: <517731@nixpkgs.nixlore.dev>
-References: <517731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_1_25: 1.25.9 -> 1.25.10
+Date: Thu, 07 May 2026 17:03:28 +0000
+Message-ID: <517760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517731#issuecomment-4399258757
-X-GitHub-Login: kj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517760
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Interesting. I normally let zfs mount anything besides /, /nix, but I can see how some would prefer using systemd for this.
+Changelog: https://go.dev/doc/devel/release#go1.25.minor
 
-Yeah I was mainly going by the warnings about mount ordering in:
+Announcement: https://groups.google.com/g/golang-announce/c/qcCIEXso47M
 
-- https://wiki.archlinux.org/title/Install_Arch_Linux_on_ZFS#System_datasets
-- https://openzfs.github.io/openzfs-docs/Getting%20Started/Debian/Debian%20Trixie%20Root%20on%20ZFS.html ('Fix filesystem mount ordering')
+## Things done
 
-So I don't know if that's a problem here (although it makes sense to me that it could be), as I haven't tried with just `zfs-mount.service` managing everything. Before zfs-mount-generator I was just using `fileSystems` and disabling `zfs-mount.service` (as recommended in the [NixOS Wiki](https://wiki.nixos.org/wiki/ZFS#ZFS_conflicting_with_systemd)), which lets systemd-fstab-generator handle the ordering of any other ZFS mounts but means I need to specify every dataset explicitly in `fileSystems` or they won't mount at boot. So zfs-mount-generator makes everything feel nice and 'native'.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-> Is it possible to extend or add a nixos test for this capability?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I'll give it a look!
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/517760
+base-commit: 975f8b18d574e6ed3ea1466c15381e616021bcac
