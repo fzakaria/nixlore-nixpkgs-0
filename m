@@ -1,37 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monkeys-audio: 12.75 -> 12.84
-Date: Thu, 07 May 2026 15:16:34 +0000
-Message-ID: <517724.patch.d417ee3b62f8@nixpkgs.nixlore.dev>
-In-Reply-To: <517724@nixpkgs.nixlore.dev>
-References: <517724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: 2.66.2 -> 2.66.3
+Date: Thu, 07 May 2026 15:17:46 +0000
+Message-ID: <517707.c4398409713@nixpkgs.nixlore.dev>
+In-Reply-To: <517707@nixpkgs.nixlore.dev>
+References: <517707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517724/commits/d417ee3b62f8716ab5fde047377258a4eeb85507
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517707#issuecomment-4398409713
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/monkeys-audio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/monkeys-audio/package.nix b/pkgs/by-name/mo/monkeys-audio/package.nix
-index cd254c40c895..7e31a861350c 100644
---- a/pkgs/by-name/mo/monkeys-audio/package.nix
-+++ b/pkgs/by-name/mo/monkeys-audio/package.nix
-@@ -6,12 +6,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "12.75";
-+  version = "12.84";
-   pname = "monkeys-audio";
- 
-   src = fetchzip {
-     url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
--    hash = "sha256-IH72Sjgh4ERkufo1rEHucbpOeMuNeEhfrQBpXvvAvhg=";
-+    hash = "sha256-WYBc59DJM5DVe7hZVXCsMJsShUQf8Ib0OLKISRjg4pY=";
-     stripRoot = false;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517707`
+Commit: `ae26c656a8749b42bdb82a00e07f044ba07cdf99`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyfa
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyfa
