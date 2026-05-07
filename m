@@ -1,15 +1,15 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] botan3: 3.11.1 -> 3.12.0
-Date: Thu, 07 May 2026 15:08:35 +0000
-Message-ID: <517674.c4398335716@nixpkgs.nixlore.dev>
-In-Reply-To: <517674@nixpkgs.nixlore.dev>
-References: <517674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] proftpd: patch CVE-2026-44331
+Date: Thu, 07 May 2026 15:09:33 +0000
+Message-ID: <517683.merged.1778166573@nixpkgs.nixlore.dev>
+In-Reply-To: <517683@nixpkgs.nixlore.dev>
+References: <517683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517674#issuecomment-4398335716
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517683
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mikatammi can you have a look at the haskell botan bindings?
+Merged into release-25.11 as e27786f10cde30df94fdf79147c94dbf6b8dc7d1.
