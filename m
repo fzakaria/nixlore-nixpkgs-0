@@ -2,14 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyliebherrhomeapi: 0.3.0 -> 0.4.1
 Date: Thu, 07 May 2026 15:54:56 +0000
-Message-ID: <505940.c4398707977@nixpkgs.nixlore.dev>
+Message-ID: <505940.closed.1778169296@nixpkgs.nixlore.dev>
 In-Reply-To: <505940@nixpkgs.nixlore.dev>
 References: <505940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505940#issuecomment-4398707977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505940
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-already on master
+Closed without merging.
