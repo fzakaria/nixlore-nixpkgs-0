@@ -1,26 +1,27 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] macaulay2: init at 1.25.11
-Date: Thu, 07 May 2026 16:56:11 +0000
-Message-ID: <514876.r4246014311@nixpkgs.nixlore.dev>
-In-Reply-To: <514876@nixpkgs.nixlore.dev>
-References: <514876@nixpkgs.nixlore.dev>
+Date: Thu, 07 May 2026 17:14:57 +0000
+Message-ID: <514876.rc3203365686@nixpkgs.nixlore.dev>
+In-Reply-To: <514876.rc3197361275@nixpkgs.nixlore.dev>
+References: <514876@nixpkgs.nixlore.dev> <514876.rc3197361275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#pullrequestreview-4246014311
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514876#discussion_r3203365686
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/to/topcom/package.nix b/pkgs/by-name/to/topcom/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  preConfigure = "autoconf";
+> +
+> +  configureFlags = [
+> +    "--program-prefix=${programPrefix}"
+> +  ];
+> +
+> +  enableParallelBuilding = true;
+> +
 
-I just got through all of Macaulay2's dependencies added by this PR.
-
-Lots of suggestions, some more important than others.
-
-Notably:
-- Please try using `autoreconfHook` where appropriate. (Unless I'm missing something this is preferred to running `autogen.sh` and friends manually.)
-- Please specify `mainProgram` where appropriate.
-- We want to be running unit tests if they are included upstream.
-
-I'll have a look at Macaulay2 proper now but I wanted to get these comments in since it's already quite a bit of feedback.
+Yes, I actually had this for all the packages, but I saw some stuff on `nixpkgs` discourse that made it seem like running tests in nixpkgs by default is bad practice.  That's also why `mathic` and `mathicgb` don't use `gtest`.  It's very easy to add back.
