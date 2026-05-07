@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mkdocs-simple-blog: 0.4.1 -> 0.4.2
-Date: Thu, 07 May 2026 23:36:27 +0000
-Message-ID: <517851.patch.2c64f71c93c0@nixpkgs.nixlore.dev>
-In-Reply-To: <517851@nixpkgs.nixlore.dev>
-References: <517851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliamp: 1.39.1 -> 1.49.0
+Date: Thu, 07 May 2026 23:36:52 +0000
+Message-ID: <517824.c4401936938@nixpkgs.nixlore.dev>
+In-Reply-To: <517824@nixpkgs.nixlore.dev>
+References: <517824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517851/commits/2c64f71c93c0976d1c475092f5a7d1afaa7494a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517824#issuecomment-4401936938
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/mkdocs-simple-blog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@supermarin wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/mkdocs-simple-blog/default.nix b/pkgs/development/python-modules/mkdocs-simple-blog/default.nix
-index 95b6d7c5c8ad..941449c4e6bc 100644
---- a/pkgs/development/python-modules/mkdocs-simple-blog/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-simple-blog/default.nix
-@@ -9,14 +9,14 @@
- }:
- buildPythonPackage rec {
-   pname = "mkdocs-simple-blog";
--  version = "0.4.1";
-+  version = "0.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "FernandoCelmer";
-     repo = "mkdocs-simple-blog";
-     tag = "v${version}";
--    hash = "sha256-lp0+mJYyP7Qz/gJCI7+tKh9fZArWs2u1ZusnVUax7A4=";
-+    hash = "sha256-7Gg5/2AHa9clneZtB2YLCT3F3FiAtWQaruSp7cb3nYY=";
-   };
- 
-   build-system = [ poetry-core ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: supermarin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: supermarin is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
