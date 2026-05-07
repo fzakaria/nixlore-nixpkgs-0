@@ -1,15 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] valkey: 8.1.6 -> 8.1.7
-Date: Thu, 07 May 2026 03:52:45 +0000
-Message-ID: <517516.merged.1778125965@nixpkgs.nixlore.dev>
-In-Reply-To: <517516@nixpkgs.nixlore.dev>
-References: <517516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] worktrunk: 0.37.0 -> 0.50.0
+Date: Thu, 07 May 2026 03:53:32 +0000
+Message-ID: <517424.c4394051543@nixpkgs.nixlore.dev>
+In-Reply-To: <517424@nixpkgs.nixlore.dev>
+References: <517424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517516
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517424#issuecomment-4394051543
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 75636a69ad3115ff64d4cb3090e66c8275dda9c2.
+LGTM, update your summary with the project PR template https://github.com/NixOS/nixpkgs/blob/master/.github/PULL_REQUEST_TEMPLATE.md
