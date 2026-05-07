@@ -1,15 +1,15 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libfyaml:_Fix_C11_atomics_detection_and_buggy_m?= =?utf-8?q?acros_for_C++_compatib=E2=80=A6?=
-Date: Thu, 07 May 2026 10:28:05 +0000
-Message-ID: <517279.closed.1778149685@nixpkgs.nixlore.dev>
-In-Reply-To: <517279@nixpkgs.nixlore.dev>
-References: <517279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: avoid running platformMatch if we can help it
+Date: Thu, 07 May 2026 10:28:11 +0000
+Message-ID: <517542.merged.1778149691@nixpkgs.nixlore.dev>
+In-Reply-To: <517542@nixpkgs.nixlore.dev>
+References: <517542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517279
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517542
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 01a2e3e6b54088cb57ab55dbef7cff99f284b324.
