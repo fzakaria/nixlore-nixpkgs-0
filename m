@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine{64, Wow}Packages.*: add aarch64 support
-Date: Thu, 07 May 2026 07:44:27 +0000
-Message-ID: <515625.merged.1778139867@nixpkgs.nixlore.dev>
-In-Reply-To: <515625@nixpkgs.nixlore.dev>
-References: <515625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-7_0: 7.0.31 -> 7.0.32
+Date: Thu, 07 May 2026 08:07:37 +0000
+Message-ID: <515664.r4242194800@nixpkgs.nixlore.dev>
+In-Reply-To: <515664@nixpkgs.nixlore.dev>
+References: <515664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515625
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515664#pullrequestreview-4242194800
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8a03f559a719c3564977bf3071235e04e94cf9c.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
