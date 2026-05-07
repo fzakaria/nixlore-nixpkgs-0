@@ -1,33 +1,18 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "jemand771" <jemand771@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itools: fix build by regenerating config.h.in
-Date: Thu, 07 May 2026 10:57:44 +0000
-Message-ID: <517631.patch.9da333b41fb5@nixpkgs.nixlore.dev>
-In-Reply-To: <517631@nixpkgs.nixlore.dev>
-References: <517631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunk: init at 0.16.0
+Date: Thu, 07 May 2026 11:06:20 +0000
+Message-ID: <517626.c4396550783@nixpkgs.nixlore.dev>
+In-Reply-To: <517626@nixpkgs.nixlore.dev>
+References: <517626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517631/commits/9da333b41fb5aaa107b406036493484e9b597728
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517626#issuecomment-4396550783
+X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/it/itools/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+[doesn't make much sense before you're done, but note for later]
+please reword your commit as `hunk: init at 0.10.0`. also, decide whether the nixpkgs package should be called `hunk` or `hunkdiff` (pname vs. package directory - afaik they don't _have to_ match but things get confusing if they don't)
 
-diff --git a/pkgs/by-name/it/itools/package.nix b/pkgs/by-name/it/itools/package.nix
-index 6a54e031b05c..e56b771274ec 100644
---- a/pkgs/by-name/it/itools/package.nix
-+++ b/pkgs/by-name/it/itools/package.nix
-@@ -33,6 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-DxTZaq2SlEmy9k7iAdjctpPkk+2rIaF+xEcfXj/ERWw=";
-   };
- 
-+  postPatch = ''
-+    rm config.h.in
-+  '';
-+
-   meta = {
-     description = "Islamic command-line tools for prayer times and hijri dates";
-     longDescription = ''
+last thing, take a look at the nixpkgs-vet action's output and fix everything it's yelling about
