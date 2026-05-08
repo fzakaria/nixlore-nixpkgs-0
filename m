@@ -1,37 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_001/100]_decibels:_49.0_=E2=86=92_49.6.1?=
-Date: Fri, 08 May 2026 06:27:53 +0000
-Message-ID: <517946.patch.0eb64a446bff@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_002/100]_eog:_50.0_=E2=86=92_50.1?=
+Date: Fri, 08 May 2026 06:27:54 +0000
+Message-ID: <517946.patch.ef1ab8c86629@nixpkgs.nixlore.dev>
 In-Reply-To: <517946@nixpkgs.nixlore.dev>
 References: <517946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946/commits/0eb64a446bff62a9ecac69056d0cc8691708f8d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946/commits/ef1ab8c86629fc496d3775804734724d543ff2f3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/decibels/-/compare/49.0...49.6.1
+https://gitlab.gnome.org/GNOME/eog/-/compare/50.0...50.1
 ---
- pkgs/by-name/de/decibels/package.nix | 4 ++--
+ pkgs/by-name/eo/eog/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/de/decibels/package.nix b/pkgs/by-name/de/decibels/package.nix
-index 2f629f9d17ff..a0d7d71818a5 100644
---- a/pkgs/by-name/de/decibels/package.nix
-+++ b/pkgs/by-name/de/decibels/package.nix
-@@ -17,11 +17,11 @@
- }:
+diff --git a/pkgs/by-name/eo/eog/package.nix b/pkgs/by-name/eo/eog/package.nix
+index 47aa9f7a77c6..ab6e33a388fd 100644
+--- a/pkgs/by-name/eo/eog/package.nix
++++ b/pkgs/by-name/eo/eog/package.nix
+@@ -33,7 +33,7 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "decibels";
--  version = "49.0";
-+  version = "49.6.1";
+   pname = "eog";
+-  version = "50.0";
++  version = "50.1";
+ 
+   outputs = [
+     "out"
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/decibels/${lib.versions.major finalAttrs.version}/decibels-${finalAttrs.version}.tar.xz";
--    hash = "sha256-KbebouKWfmkUHjnwrSxnfjj+P/ufug+lx1MflNP2c8o=";
-+    hash = "sha256-mme6FN8jUXyEn8/ep2THOiQeWQVSmbEl6YrqsqeAGtU=";
+     url = "mirror://gnome/sources/eog/${lib.versions.major finalAttrs.version}/eog-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-XAIm0Qz6E1aa3iIY8DzmL3m43Fwoji4LEj0u9Rq9ywc=";
++    hash = "sha256-b17m11ZUi4jiWph+DQbavDxsMlmPt99J+wiUXB/pSlU=";
    };
  
-   nativeBuildInputs = [
+   patches = [
