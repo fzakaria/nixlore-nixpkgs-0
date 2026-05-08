@@ -1,23 +1,33 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 2.9.0 -> 2.10.3
-Date: Fri, 08 May 2026 16:51:23 +0000
-Message-ID: <508784.c4408182032@nixpkgs.nixlore.dev>
-In-Reply-To: <508784@nixpkgs.nixlore.dev>
-References: <508784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jj-vine: 0.3.6 -> 0.5.0
+Date: Fri, 08 May 2026 16:55:52 +0000
+Message-ID: <508609.c4408224649@nixpkgs.nixlore.dev>
+In-Reply-To: <508609@nixpkgs.nixlore.dev>
+References: <508609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508784#issuecomment-4408182032
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508609#issuecomment-4408224649
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have 
-```
-~ ❯ nix-prefetch-url --version
-nix-prefetch-url (Nix) 2.31.4
-```
+@lunagl wants to merge this PR.
 
----
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: lunagl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: lunagl is a maintainer of all touched packages on the master branch.
 
-Maybe we could use `fetchzip`, which uses unpacked hash? Which is hopefully, actually stays the same. Then repack it into `tar.gz`, and import from derivation during the build?
+> [!TIP]
+> Maintainers eligible to merge are:
+> - winterqt
+
+:x: Pull Request could not be merged (#305350)
