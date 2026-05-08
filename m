@@ -1,17 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn: rework premium
-Date: Fri, 08 May 2026 18:11:24 +0000
-Message-ID: <518110.r4254368016@nixpkgs.nixlore.dev>
-In-Reply-To: <518110@nixpkgs.nixlore.dev>
-References: <518110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-feature-combinations: init at 0.0.52
+Date: Fri, 08 May 2026 18:13:37 +0000
+Message-ID: <518134.rc3210533111@nixpkgs.nixlore.dev>
+In-Reply-To: <518134.patch.7c92443205f0@nixpkgs.nixlore.dev>
+References: <518134@nixpkgs.nixlore.dev> <518134.patch.7c92443205f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518110#pullrequestreview-4254368016
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518134#discussion_r3210533111
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ca/cargo-feature-combinations/package.nix b/pkgs/by-name/ca/cargo-feature-combinations/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "cargo-feature-combinations";
+> +  version = "0.0.52";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "romnn";
+> +    repo = "cargo-feature-combinations";
+> +    rev = "v${finalAttrs.version}";
 
-Do these keys act as some sort of api key? If so, are they public keys or are they keys you minted on a personal account? What are the security risks involved?
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
