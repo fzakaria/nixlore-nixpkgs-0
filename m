@@ -1,37 +1,19 @@
-From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bombsquad: 1.7.61 -> 1.7.62
-Date: Fri, 08 May 2026 10:39:31 +0000
-Message-ID: <518003.c4405764960@nixpkgs.nixlore.dev>
-In-Reply-To: <518003@nixpkgs.nixlore.dev>
-References: <518003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gwenhywfar,libchipcard,aqbanking: migrate to by-name, add updateScript
+Date: Fri, 08 May 2026 10:40:32 +0000
+Message-ID: <517721.r4251558335@nixpkgs.nixlore.dev>
+In-Reply-To: <517721@nixpkgs.nixlore.dev>
+References: <517721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518003#issuecomment-4405764960
-X-GitHub-Login: Mrmaxmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517721#pullrequestreview-4251558335
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Minor nits about the update script. The script could even be more shortened but I'm stopping here since it's just an updater script after all. Feel free to ignore the nits.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+However could we maybe DRY the updater-scripts to just a single one?
 
-Command: `nixpkgs-review pr 518003`
-Commit: [`f71baabe84389d7f18fb4b23a1674b8bb9adce4c`](https://github.com/NixOS/nixpkgs/commit/f71baabe84389d7f18fb4b23a1674b8bb9adce4c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f71baabe84389d7f18fb4b23a1674b8bb9adce4c..pull/518003/head))
-Merge: [`30fa72da4e8a1b59daed3977dd15e306666da85d`](https://github.com/NixOS/nixpkgs/commit/30fa72da4e8a1b59daed3977dd15e306666da85d)
-
-Logs: https://github.com/Mrmaxmeier/nixpkgs-review-gha/actions/runs/25550723901
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bombsquad
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bombsquad
+Other than that, LGTM.
