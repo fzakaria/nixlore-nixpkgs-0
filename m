@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boulder: 0.20260428.0 -> 0.20260504.0
-Date: Fri, 08 May 2026 04:35:39 +0000
-Message-ID: <517847.merged.1778214939@nixpkgs.nixlore.dev>
-In-Reply-To: <517847@nixpkgs.nixlore.dev>
-References: <517847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlights: 2026.07 -> 2026.08
+Date: Fri, 08 May 2026 04:35:55 +0000
+Message-ID: <517902.merged.1778214955@nixpkgs.nixlore.dev>
+In-Reply-To: <517902@nixpkgs.nixlore.dev>
+References: <517902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517902
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6acc9c8bd65afeee5439d36f9c4ee4351f33e819.
+Merged into master as f28372a5fbada0ec0c0b15a98ad231fb0d4f2def.
