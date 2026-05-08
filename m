@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.htmltools: 0.6.0 -> 0.6.1
-Date: Fri, 08 May 2026 19:57:47 +0000
-Message-ID: <518165.merged.1778270267@nixpkgs.nixlore.dev>
-In-Reply-To: <518165@nixpkgs.nixlore.dev>
-References: <518165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-credential-helpers: 0.9.6 -> 0.9.7
+Date: Fri, 08 May 2026 19:58:20 +0000
+Message-ID: <518106.merged.1778270300@nixpkgs.nixlore.dev>
+In-Reply-To: <518106@nixpkgs.nixlore.dev>
+References: <518106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518106
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04f97ce3bfd759daa66cb94aa2100589b53e7494.
+Merged into master as 7abebfeb1dbcae9dfbeac375ece67d7098e41930.
