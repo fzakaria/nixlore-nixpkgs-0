@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pika-backup: 0.7.6 -> 0.8.2
-Date: Fri, 08 May 2026 20:46:08 +0000
-Message-ID: <507339.merged.1778273168@nixpkgs.nixlore.dev>
-In-Reply-To: <507339@nixpkgs.nixlore.dev>
-References: <507339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbdd: unstable-2021-04-26 -> unstable-2025-08-10
+Date: Fri, 08 May 2026 21:07:25 +0000
+Message-ID: <507164.merged.1778274445@nixpkgs.nixlore.dev>
+In-Reply-To: <507164@nixpkgs.nixlore.dev>
+References: <507164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507339
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507164
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 3fcaea7da96ab66df18f9a819a46e7510ea7595e.
+Merged into master as 515569a134aa8df43ad3e577b5747d3d7927c0a2.
