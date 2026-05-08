@@ -1,37 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_017/100]_gsettings-desktop-schemas:_50.0_=E2=86=92_50.1?=
-Date: Fri, 08 May 2026 06:28:09 +0000
-Message-ID: <517946.patch.8734f118d14a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_018/100]_gtk-frdp:_0-unstable-2026-02-24_=E2=86=92_0-uns?= =?utf-8?q?table-2026-04-24?=
+Date: Fri, 08 May 2026 06:28:10 +0000
+Message-ID: <517946.patch.7844a3fda1af@nixpkgs.nixlore.dev>
 In-Reply-To: <517946@nixpkgs.nixlore.dev>
 References: <517946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946/commits/8734f118d14a1b5b71e9f0a74c6734401ed719fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946/commits/7844a3fda1af8484bc25426b963d78da9dbf59cb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/compare/50.0...50.1
 ---
- pkgs/by-name/gs/gsettings-desktop-schemas/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gt/gtk-frdp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gs/gsettings-desktop-schemas/package.nix b/pkgs/by-name/gs/gsettings-desktop-schemas/package.nix
-index 5d60295a6a83..bcff3cd981a2 100644
---- a/pkgs/by-name/gs/gsettings-desktop-schemas/package.nix
-+++ b/pkgs/by-name/gs/gsettings-desktop-schemas/package.nix
-@@ -17,11 +17,11 @@
+diff --git a/pkgs/by-name/gt/gtk-frdp/package.nix b/pkgs/by-name/gt/gtk-frdp/package.nix
+index 56105152fafb..27a79d56f61b 100644
+--- a/pkgs/by-name/gt/gtk-frdp/package.nix
++++ b/pkgs/by-name/gt/gtk-frdp/package.nix
+@@ -16,14 +16,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "gsettings-desktop-schemas";
--  version = "50.0";
-+  version = "50.1";
+ stdenv.mkDerivation {
+   pname = "gtk-frdp";
+-  version = "0-unstable-2026-02-24";
++  version = "0-unstable-2026-04-24";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gsettings-desktop-schemas/${lib.versions.major version}/gsettings-desktop-schemas-${version}.tar.xz";
--    hash = "sha256-NY8HyyU3J2UOEygF3zxp97+QRIBAvOFxtvbyyxucN+8=";
-+    hash = "sha256-CiqiUIJnJYXRb82rYcew4z8DX7h0dlBceU8pVlr6SFs=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "gtk-frdp";
+-    rev = "5351db944c9df7bac071be8dc7398aed23fc57ca";
+-    hash = "sha256-wcjdV9+kJD7kpZVcWxTImK+xex0SIlydsrfX6mr+asE=";
++    rev = "05919e9958b655252a0e5572c215fc9aee0aa863";
++    hash = "sha256-SGSHsuv/XOLfjESRk9B2GV64zvrG8xGoaBoHO6EeAZw=";
    };
  
-   strictDeps = true;
+   nativeBuildInputs = [
