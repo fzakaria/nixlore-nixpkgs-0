@@ -1,55 +1,38 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pywalfox-native: fix src for version 2.9.0
-Date: Fri, 08 May 2026 00:56:57 +0000
-Message-ID: <517868.c4402306626@nixpkgs.nixlore.dev>
-In-Reply-To: <517868@nixpkgs.nixlore.dev>
-References: <517868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 147.0.7727.137-1 -> 148.0.7778.96-1
+Date: Fri, 08 May 2026 00:57:49 +0000
+Message-ID: <517875.r4248681974@nixpkgs.nixlore.dev>
+In-Reply-To: <517875@nixpkgs.nixlore.dev>
+References: <517875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517868#issuecomment-4402306626
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517875#pullrequestreview-4248681974
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/6xc243q3qz00am73cc23wjrs9kx6pl4f-vm-test-run-chromium-ungoogled
+~~~
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 517868`
-Commit: [`cbf5c3a8359b7d00f78b9ee68d83fada8d3f1609`](https://github.com/NixOS/nixpkgs/commit/cbf5c3a8359b7d00f78b9ee68d83fada8d3f1609) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cbf5c3a8359b7d00f78b9ee68d83fada8d3f1609..pull/517868/head))
-Merge: [`51c4ae4ed30e2e94ea553c3c147696a72f964bb6`](https://github.com/NixOS/nixpkgs/commit/51c4ae4ed30e2e94ea553c3c147696a72f964bb6)
-
-Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/25530352229
+Command: `nixpkgs-review pr 517875`
+Commit: `a1d284fa3e422976b30d552e9df6af33d5843adc`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- pywalfox-native
-- pywalfox-native.dist
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pywalfox-native
-- pywalfox-native.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- pywalfox-native
-- pywalfox-native.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- pywalfox-native
-- pywalfox-native.dist
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
