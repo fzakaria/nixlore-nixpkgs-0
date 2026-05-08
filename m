@@ -1,17 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "Sandesh282" <Sandesh282@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimlangserver: 1.12.0 -> 1.14.0
-Date: Fri, 08 May 2026 22:47:21 +0000
-Message-ID: <518096.r4255862392@nixpkgs.nixlore.dev>
-In-Reply-To: <518096@nixpkgs.nixlore.dev>
-References: <518096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fanwood, aileron, go-font: use installFonts hook
+Date: Fri, 08 May 2026 22:48:07 +0000
+Message-ID: <518127.c4410423202@nixpkgs.nixlore.dev>
+In-Reply-To: <518127@nixpkgs.nixlore.dev>
+References: <518127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518096#pullrequestreview-4255862392
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518127#issuecomment-4410423202
+X-GitHub-Login: Sandesh282
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+cc @minijackson @sternenseemann.
