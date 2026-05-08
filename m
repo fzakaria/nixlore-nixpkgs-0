@@ -1,15 +1,19 @@
-From: "nukdokplex" <nukdokplex@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.rememberwindowpositions: init at 6.0.0
-Date: Fri, 08 May 2026 06:59:16 +0000
-Message-ID: <517939.c4404273582@nixpkgs.nixlore.dev>
-In-Reply-To: <517939@nixpkgs.nixlore.dev>
-References: <517939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenvx: 1.64.0 -> 1.65.0
+Date: Fri, 08 May 2026 07:00:18 +0000
+Message-ID: <517904.r4250213465@nixpkgs.nixlore.dev>
+In-Reply-To: <517904@nixpkgs.nixlore.dev>
+References: <517904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517939#issuecomment-4404273582
-X-GitHub-Login: nukdokplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517904#pullrequestreview-4250213465
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 this is reasonable. Maybe it would be better to make something like `kwinScripts` subset for such packages?
+Approved.
+
+Upstream just added a feature for replacing duplicate keys, with `replace` call.
+
+Reviewed-by: kaynetik <kaynetik@users.noreply.github.com>
