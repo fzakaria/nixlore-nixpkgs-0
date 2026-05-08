@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] various: migrate fetchPnpmDeps from fetcherVersion = 2 to fetcherVersion = 3 (part 4)
-Date: Fri, 08 May 2026 11:16:29 +0000
-Message-ID: <514075.c4405979871@nixpkgs.nixlore.dev>
-In-Reply-To: <514075@nixpkgs.nixlore.dev>
-References: <514075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snouty: 0.3.5 -> 0.4.2
+Date: Fri, 08 May 2026 15:19:22 +0000
+Message-ID: <514205.merged.1778253562@nixpkgs.nixlore.dev>
+In-Reply-To: <514205@nixpkgs.nixlore.dev>
+References: <514205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514075#issuecomment-4405979871
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514205
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please rebase?
+Merged into master as 4fcda7103530b23c5ca44286344912082aad4220.
