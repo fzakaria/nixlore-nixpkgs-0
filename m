@@ -1,15 +1,19 @@
-From: "futile" <futile@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.125.0 -> 0.128.0
-Date: Fri, 08 May 2026 19:04:36 +0000
-Message-ID: <515153.c4409111138@nixpkgs.nixlore.dev>
-In-Reply-To: <515153@nixpkgs.nixlore.dev>
-References: <515153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elinks: build with meson
+Date: Fri, 08 May 2026 19:11:04 +0000
+Message-ID: <515347.c4409147103@nixpkgs.nixlore.dev>
+In-Reply-To: <515347@nixpkgs.nixlore.dev>
+References: <515347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515153#issuecomment-4409111138
-X-GitHub-Login: futile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515347#issuecomment-4409147103
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is an open PR for 0.129.0, maybe best to check there? #517953
+@bjornfor
+
+1. **About `libcss` and `libdom` propagated deps**: these dependencies already appear in the `Requires` field of the generated pkg-config `.pc` files, so putting them into `propagatedBuildInputs` is appropriate. This is also preferable to forcing every consumer package to manually add the same dependencies.
+
+2. **About outputs / license / extra inputs**: splitting outputs was mainly done because it’s straightforward to do so. Regarding the license, I didn’t “change” it; I just documented it more clearly in line with upstream’s own wording (see https://github.com/rkd77/elinks/blob/master/COPYING). As for adding dependencies: some are required for the Meson build to work at all, and some follow other distros’ packaging choices (e.g. Arch Linux) to enable basic functionality such as Lua scripting.
