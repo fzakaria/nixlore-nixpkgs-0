@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: Fix signing on Darwin
-Date: Thu, 07 May 2026 22:32:56 +0000
-Message-ID: <507139.merged.1778193176@nixpkgs.nixlore.dev>
-In-Reply-To: <507139@nixpkgs.nixlore.dev>
-References: <507139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flameshot: 13.3.0 -> 14.0rc1
+Date: Fri, 08 May 2026 19:00:10 +0000
+Message-ID: <507424.c4409085850@nixpkgs.nixlore.dev>
+In-Reply-To: <507424@nixpkgs.nixlore.dev>
+References: <507424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507139
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507424#issuecomment-4409085850
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6a7dbfe794261ddf20b7ef8ef56942f7676bfcc.
+Why this was updated? `rc` is a release candidate.
