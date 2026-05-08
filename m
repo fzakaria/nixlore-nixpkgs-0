@@ -1,27 +1,27 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/44] treewide: almost-drop KF5
-Date: Fri, 08 May 2026 06:33:23 +0000
-Message-ID: <513691.rc3206754287@nixpkgs.nixlore.dev>
-In-Reply-To: <513691.rc3188952056@nixpkgs.nixlore.dev>
-References: <513691@nixpkgs.nixlore.dev> <513691.rc3188952056@nixpkgs.nixlore.dev>
+Date: Fri, 08 May 2026 06:33:41 +0000
+Message-ID: <513691.rc3206755730@nixpkgs.nixlore.dev>
+In-Reply-To: <513691.rc3188902638@nixpkgs.nixlore.dev>
+References: <513691@nixpkgs.nixlore.dev> <513691.rc3188902638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691#discussion_r3206754287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691#discussion_r3206755730
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/calligraplan/package.nix b/pkgs/by-name/ca/calligraplan/package.nix
-> @@ -2,53 +2,57 @@
+> diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+> @@ -226,12 +196,27 @@ makeScopeWithSplicing' {
 > [...]
-> -    libsForQt5.kio
-> -    libsForQt5.knotifications
-> -    libsForQt5.kparts
-> -    libsForQt5.kinit
-> -    libsForQt5.kdiagram
-> -    libsForQt5.qt5.qtx11extras
-> +    qt6.qtbase
-> +    kdePackages.karchive
+>          mapbox-gl-native = throw "libsForQt5.mapbox-gl-native has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
+>          maplibre-gl-native = throw "libsForQt5.maplibre-gl-native has been removed due to being broken and superseded by maplibre-native-qt"; # Added 2026-04-11
+> +        maui-core = throw "libsForQt5.maui-core has been removed"; # Added 2026-05-01
+> +        phonon = throw "libsForQt5.phonon has been removed"; # Added 2026-05-01
+> +        phonon-backend-gstreamer = throw "libsForQt5.phonon-backend-gstreamer has been removed"; # Added 2026-05-01
+> +        phonon-backend-vlc = throw "libsForQt5.phonon-backend-vlc has been removed"; # Added 2026-05-01
+> +        plasma-wayland-protocols = throw "libsForQt5.plasma-wayland-protocols has been removed"; # Added 2026-05-01
+> +        pulseaudio-qt = throw "libsForQt5.pulseaudio-qt has been removed";
 
-Not a big fan of mixing two package sets with `with` like that.
+I would extremely hope that no one uses these directly.
