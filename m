@@ -1,19 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neofetch: drop
-Date: Fri, 08 May 2026 19:50:11 +0000
-Message-ID: <495887.c4409386118@nixpkgs.nixlore.dev>
+Date: Fri, 08 May 2026 21:13:20 +0000
+Message-ID: <495887.c4409902913@nixpkgs.nixlore.dev>
 In-Reply-To: <495887@nixpkgs.nixlore.dev>
 References: <495887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495887#issuecomment-4409386118
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495887#issuecomment-4409902913
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm really frustrated about this pr that cause me to do a bunch of work i didn't wanted to migrate my config over something else. I dont understand why a piece of software that is still widely used was removed like that without a proper notice.
+Neofetch is unmainained, multiple alternatives exist. It was already removed from Arch, Opensuse, Debian, Void, Crux, Homebrew https://repology.org/project/neofetch/history
 
-IMHO we shouldn't have removed this without a time period where it has a deprecation warning. 
+I get that it is frustrating to migrate but users should accept it, we are one of the last big repos that remove it
 
-Can we revert this ??
+We should merge https://github.com/NixOS/nixpkgs/pull/501520 that suggests neowofetch, it is almost a direct replacement
