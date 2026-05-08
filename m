@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cef-binary: 142.0.10 -> 147.0.10
-Date: Fri, 08 May 2026 15:56:18 +0000
-Message-ID: <513755.c4407826119@nixpkgs.nixlore.dev>
-In-Reply-To: <513755@nixpkgs.nixlore.dev>
-References: <513755@nixpkgs.nixlore.dev>
+Subject: Re: github-desktop: marked supported on Darwin but dependency isn't
+Date: Fri, 08 May 2026 16:03:02 +0000
+Message-ID: <513758.closed.1778256182@nixpkgs.nixlore.dev>
+In-Reply-To: <513758@nixpkgs.nixlore.dev>
+References: <513758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513755#issuecomment-4407826119
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513758
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3007
+Closed.
