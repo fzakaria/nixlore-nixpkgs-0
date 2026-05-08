@@ -1,15 +1,19 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlights: 2026.07 -> 2026.08
-Date: Fri, 08 May 2026 04:14:52 +0000
-Message-ID: <517902.c4403287094@nixpkgs.nixlore.dev>
-In-Reply-To: <517902@nixpkgs.nixlore.dev>
-References: <517902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boulder: 0.20260428.0 -> 0.20260504.0
+Date: Fri, 08 May 2026 04:24:52 +0000
+Message-ID: <517847.r4249470333@nixpkgs.nixlore.dev>
+In-Reply-To: <517847@nixpkgs.nixlore.dev>
+References: <517847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517902#issuecomment-4403287094
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517847#pullrequestreview-4249470333
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
 @NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
