@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dparse: 0.6.4 -> 0.6.4.dev42
-Date: Fri, 08 May 2026 06:07:52 +0000
-Message-ID: <517938.patch.c9046d900a0a@nixpkgs.nixlore.dev>
-In-Reply-To: <517938@nixpkgs.nixlore.dev>
-References: <517938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sums: skip broken tests subdir to fix parallel build
+Date: Fri, 08 May 2026 06:08:14 +0000
+Message-ID: <517936.c4403879665@nixpkgs.nixlore.dev>
+In-Reply-To: <517936@nixpkgs.nixlore.dev>
+References: <517936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517938/commits/c9046d900a0a59906083350f7e670fefa319e9b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517936#issuecomment-4403879665
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dparse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/dparse/default.nix b/pkgs/development/python-modules/dparse/default.nix
-index e8f663ebc3af..8a19a47cb4e6 100644
---- a/pkgs/development/python-modules/dparse/default.nix
-+++ b/pkgs/development/python-modules/dparse/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "dparse";
--  version = "0.6.4";
-+  version = "0.6.4.dev42";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pyupio";
-     repo = "dparse";
-     tag = version;
--    hash = "sha256-LnsmJtWLjV3xoSjacfR9sUwPlOjQTRBWirJVtIJSE8A=";
-+    hash = "sha256-9xX9OYIRyDU2d/gk2e4lDwgMbjGd2QMAk3OllhtPw38=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517936`
+Commit: [`4a9e379ff1668216520011f437ba032fd89261c2`](https://github.com/NixOS/nixpkgs/commit/4a9e379ff1668216520011f437ba032fd89261c2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a9e379ff1668216520011f437ba032fd89261c2..pull/517936/head))
+Merge: [`23dcc1d66677aa26dbb7b8b11c1f67f8ee9b30dc`](https://github.com/NixOS/nixpkgs/commit/23dcc1d66677aa26dbb7b8b11c1f67f8ee9b30dc)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25539745137
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sums
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sums
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- sums
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- sums
