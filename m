@@ -1,27 +1,22 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/44] treewide: almost-drop KF5
-Date: Fri, 08 May 2026 06:27:54 +0000
-Message-ID: <513691.rc3206723529@nixpkgs.nixlore.dev>
-In-Reply-To: <513691.rc3188983396@nixpkgs.nixlore.dev>
-References: <513691@nixpkgs.nixlore.dev> <513691.rc3188983396@nixpkgs.nixlore.dev>
+Date: Fri, 08 May 2026 06:32:33 +0000
+Message-ID: <513691.rc3206749866@nixpkgs.nixlore.dev>
+In-Reply-To: <513691.rc3188916816@nixpkgs.nixlore.dev>
+References: <513691@nixpkgs.nixlore.dev> <513691.rc3188916816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691#discussion_r3206723529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513691#discussion_r3206749866
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/misc/kio-extras-kf5/default.nix b/pkgs/kde/misc/kio-extras-kf5/default.nix
-> @@ -25,43 +27,47 @@ stdenv.mkDerivation rec {
-> [...]
-> +      kdnssd
-> +      kdoctools
-> +      kdsoap
-> +      kguiaddons
-> +      ki18n
-> +      kio
-> +      # libkexiv2
-> +      # phonon
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1671,6 +1682,7 @@ mapAliases {
+>    plasma-theme-switcher = throw "'plasma-theme-switcher' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
+>    platformioPackages.platformio-chrootenv = platformio-chrootenv; # Added 2025-09-04
+>    platformioPackages.platformio-core = platformio-core; # Added 2025-09-04
+> +  playbar2 = throw "'playbar2' has been removed, as Plasma 5 has reached end of life."; # Added 2026-05-01
 
-This is intentional, so we know what we're _not_ building.
+Do we care? Plasma 5 is gone, so Plasma 5 plugins go too. Even if it is maintained upstream, there is zero reason to actually keep shipping it.
