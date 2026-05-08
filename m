@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chess-tui: 2.5.1 -> 2.6.2
-Date: Fri, 08 May 2026 18:50:42 +0000
-Message-ID: <518156.patch.876cf187b9e3@nixpkgs.nixlore.dev>
-In-Reply-To: <518156@nixpkgs.nixlore.dev>
-References: <518156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] botan3: 3.11.1 -> 3.12.0; haskellPackages.botan-low: 0.1.0.0 -> 0.2.0.1; haskellPackages.botan-bindings: 0.2.0.0 -> 0.3.0.0
+Date: Fri, 08 May 2026 18:52:04 +0000
+Message-ID: <518140.rc3210711308@nixpkgs.nixlore.dev>
+In-Reply-To: <518140@nixpkgs.nixlore.dev>
+References: <518140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518156/commits/876cf187b9e335cf6b97f20bb8ad6bfbf43bb7dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518140#discussion_r3210711308
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chess-tui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -2248,7 +2248,19 @@ builtins.intersectAttrs super {
+> [...]
+> +
+> +  # Remove version bump again, when hackage bump is recent enough
+> +  botan-bindings =
+> +    (overrideCabal {
+> +      version = "0.3.0.0";
+> +      sha256 = "sha256-tsarIc3LcUKPgSWZ+xcGPWGO2f9OF6SWHB6nmX/vJYw=";
+> +    } super.botan-bindings).override
+> +      { botan = pkgs.botan3; };
 
-diff --git a/pkgs/by-name/ch/chess-tui/package.nix b/pkgs/by-name/ch/chess-tui/package.nix
-index 11ee29dec0ab..0058e1f30bd0 100644
---- a/pkgs/by-name/ch/chess-tui/package.nix
-+++ b/pkgs/by-name/ch/chess-tui/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "chess-tui";
--  version = "2.5.1";
-+  version = "2.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "thomas-mauran";
-     repo = "chess-tui";
-     tag = finalAttrs.version;
--    hash = "sha256-jO3pa4N7XNyKQCbPjFByYmLlOtrrdpzS5lkxU9giE+w=";
-+    hash = "sha256-wTGEu3RbxZysftXNmCSdhdviMMuFiFMxoA1w5Lfp4HA=";
-   };
- 
--  cargoHash = "sha256-9LXg4zX/irLt2MCq7V0dQA3o1QRqGgfRcX4HneNGAns=";
-+  cargoHash = "sha256-LNaAJ10e94uy1GacQTzXH4TSxeXiN4gmvoyMCjKYnEU=";
- 
-   checkFlags = [
-     # assertion failed: result.is_ok()
+These changes need to be in `configuration-common.nix`, not `configuration-nix.nix`.
+
+In that file you can then also make use of `warnAfterVersion`, which reminds us of the "remove again" part.
