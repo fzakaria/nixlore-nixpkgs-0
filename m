@@ -1,65 +1,57 @@
-From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bombsquad: 1.7.61 -> 1.7.62
-Date: Fri, 08 May 2026 10:14:43 +0000
-Message-ID: <518003.patch.f71baabe8438@nixpkgs.nixlore.dev>
-In-Reply-To: <518003@nixpkgs.nixlore.dev>
-References: <518003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: fix option_from_config to use yes/no values
+Date: Fri, 08 May 2026 10:15:01 +0000
+Message-ID: <517900.c4405610580@nixpkgs.nixlore.dev>
+In-Reply-To: <517900@nixpkgs.nixlore.dev>
+References: <517900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518003/commits/f71baabe84389d7f18fb4b23a1674b8bb9adce4c
-X-GitHub-Login: Mrmaxmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517900#issuecomment-4405610580
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The game now ships with a libdiscord_partner_sdk.so
----
- pkgs/by-name/bo/bombsquad/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bo/bombsquad/package.nix b/pkgs/by-name/bo/bombsquad/package.nix
-index 6eb61c0f9647..6ac0065809ab 100644
---- a/pkgs/by-name/bo/bombsquad/package.nix
-+++ b/pkgs/by-name/bo/bombsquad/package.nix
-@@ -25,11 +25,11 @@ let
-     {
-       x86_64-linux = {
-         name = "BombSquad_Linux_x86_64";
--        hash = "sha256-VHhDRzB7sSvb3Ou/Sg+PjTKFDG9sKsXueu2qLNfC06k=";
-+        hash = "sha256-Su7xEVzgFBl+Q2iFWdIRbyO8lRs8Xd4KabFhycZUVjs=";
-       };
-       aarch64-linux = {
-         name = "BombSquad_Linux_Arm64";
--        hash = "sha256-usrhPOsXkJZk0HCSBIGnc4qdIu2SW7STp6Y/e6RmZlM=";
-+        hash = "sha256-Q87KbQqwEOaMiJ4uSgZ3eD8AYKQCoJWPzq7rt9Nu9Co=";
-       };
-     }
-     .${stdenv.targetPlatform.system} or (throw "${stdenv.targetPlatform.system} is unsupported.");
-@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # Note: This version trails behind the latest version by one since the latest
-   # version sometimes gets replaced for minor updates. The builds in /old/ are
-   # stable.
--  version = "1.7.61";
-+  version = "1.7.62";
- 
-   src = fetchurl {
-     url = "https://files.ballistica.net/bombsquad/builds/old/${archive.name}_${finalAttrs.version}.tar.gz";
-@@ -89,13 +89,17 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir -p $out/bin $out/libexec $out/share/bombsquad/ba_data
- 
-     install -Dm555 -t $out/libexec ${finalAttrs.meta.mainProgram}
-+    # x86_64 bundles Discord partner SDK; aarch64 currently does not.
-+    if [ -e libdiscord_partner_sdk.so ]; then
-+      install -Dm555 -t $out/libexec libdiscord_partner_sdk.so
-+    fi
-     cp -r ba_data $out/share/bombsquad
- 
-     makeWrapper "$out/libexec/${finalAttrs.meta.mainProgram}" "$out/bin/${finalAttrs.meta.mainProgram}" \
-       --add-flags ${lib.escapeShellArg commandLineArgs} \
-       --add-flags "-d $out/share/bombsquad"
- 
--    install -Dm755 ${bombsquadIcon} $out/share/icons/bombsquad.png
-+    install -Dm444 ${bombsquadIcon} $out/share/icons/bombsquad.png
- 
-     runHook postInstall
-   '';
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 517900 -p limine -p limine.passthru.tests`
+Commit: [`94a009f821ea0440435e0bc1fc560e9c5acac2ff`](https://github.com/NixOS/nixpkgs/commit/94a009f821ea0440435e0bc1fc560e9c5acac2ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94a009f821ea0440435e0bc1fc560e9c5acac2ff..pull/517900/head))
+Merge: [`f9e3c974036813582a39f03bc1a48d18959f1c90`](https://github.com/NixOS/nixpkgs/commit/f9e3c974036813582a39f03bc1a48d18959f1c90)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/25549725499
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
+- limine.passthru.tests.bios
+- limine.passthru.tests.checksum
+- limine.passthru.tests.distroName
+- limine.passthru.tests.secureBoot
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
+
+---
+### `aarch64-linux`
+
+  :x: 5 packages failed to build:
+
+- limine.passthru.tests.checksum
+- limine.passthru.tests.distroName
+- limine.passthru.tests.secureBoot
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
+
+  :white_check_mark: 4 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
