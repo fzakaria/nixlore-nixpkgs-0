@@ -1,15 +1,24 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libfyaml: fixed building issues
-Date: Fri, 08 May 2026 05:54:08 +0000
-Message-ID: <515614.c4403779254@nixpkgs.nixlore.dev>
-In-Reply-To: <515614@nixpkgs.nixlore.dev>
-References: <515614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elmPackages.elm-watch: init at 1.2.6
+Date: Fri, 08 May 2026 07:03:06 +0000
+Message-ID: <515825.rc3206918186@nixpkgs.nixlore.dev>
+In-Reply-To: <515825.patch.faf8f7063a91@nixpkgs.nixlore.dev>
+References: <515825@nixpkgs.nixlore.dev> <515825.patch.faf8f7063a91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515614#issuecomment-4403779254
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515825#discussion_r3206918186
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: [`?full_index=1` is only needed with `fetchpatch2`](https://github.com/NixOS/nixpkgs/commit/7c7fa82b6c27c8d9562f7e9d099845b47e91b7ee) so it's not needed here. I'm not sure why you needed to change the hash.
+> diff --git a/pkgs/development/compilers/elm/packages/elm-watch/default.nix b/pkgs/development/compilers/elm/packages/elm-watch/default.nix
+> @@ -0,0 +1,57 @@
+> +{
+> +  lib,
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +  makeBinaryWrapper,
+> +  nodejs,
+
+`makeBinaryWrapper` makes `makeWrapper` produce a compiled binary wrapper. For a Node.js entrypoint this is usually unnecessary build-time work; consider depending on `makeWrapper` instead (or relying on the default `npmInstallHook` wrapping) so the wrapper is a simple shell script and doesn’t require compiling C code during the build.
