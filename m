@@ -1,53 +1,78 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/39] awslogs: switch to python3Packages set from python3.pkgs
-Date: Fri, 08 May 2026 15:50:12 +0000
-Message-ID: <518115.patch.1e92d3e780a7@nixpkgs.nixlore.dev>
-In-Reply-To: <518115@nixpkgs.nixlore.dev>
-References: <518115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine-staging: 11.7 -> 11.8
+Date: Fri, 08 May 2026 15:50:16 +0000
+Message-ID: <518088.c4407785958@nixpkgs.nixlore.dev>
+In-Reply-To: <518088@nixpkgs.nixlore.dev>
+References: <518088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518115/commits/1e92d3e780a76d897974e979789a11f2abeaa23a
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518088#issuecomment-4407785958
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/awslogs/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/aw/awslogs/package.nix b/pkgs/by-name/aw/awslogs/package.nix
-index a44cfd52444d..4507308eafdb 100644
---- a/pkgs/by-name/aw/awslogs/package.nix
-+++ b/pkgs/by-name/aw/awslogs/package.nix
-@@ -1,10 +1,10 @@
- {
-   lib,
-   fetchFromGitHub,
--  python3,
-+  python3Packages,
- }:
- 
--python3.pkgs.buildPythonApplication (finalAttrs: {
-+python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "awslogs";
-   version = "0.15.0";
-   pyproject = true;
-@@ -16,7 +16,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     sha256 = "sha256-o6xZqwlqAy01P+TZ0rB5rpEddWNUBzzHp7/cycpcwes=";
-   };
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  propagatedBuildInputs = with python3Packages; [
-     boto3
-     termcolor
-     python-dateutil
-@@ -30,7 +30,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-       --replace "boto3>=1.34.75" "boto3>=1.34.58"
-   '';
- 
--  nativeCheckInputs = with python3.pkgs; [
-+  nativeCheckInputs = with python3Packages; [
-     pytestCheckHook
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518088`
+Commit: `88dc2a2cf3a69719f8bfa8176d3c194fc5820fb3`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- ankama-launcher
+
+  :white_check_mark: 48 packages built:
+
+- exactaudiocopy
+- iscc
+- lmms-full
+- ltspice
+- opentrack
+- pipelight
+- playonlinux
+- q4wine
+- slushload
+- synthesia
+- vinegar
+- vkd3d
+- vkd3d-proton
+- vkd3d-proton.dev
+- vkd3d.dev
+- vkd3d.lib
+- vtfedit
+- winbox3
+- wine (winePackages.full, winePackages.stableFull)
+- wine-staging (winePackages.stagingFull)
+- wine-wayland (winePackages.waylandFull)
+- wine64 (wine64Packages.full, wine64Packages.stableFull)
+- wine64Packages.base (wine64Packages.stable)
+- wine64Packages.minimal
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- wine64Packages.unstable
+- wine64Packages.unstableFull
+- wine64Packages.wayland
+- wine64Packages.waylandFull
+- winePackages.base (winePackages.stable)
+- winePackages.minimal
+- winePackages.staging
+- winePackages.unstable
+- winePackages.unstableFull
+- winePackages.wayland
+- wineWow64Packages.base (wineWow64Packages.stable)
+- wineWow64Packages.full (wineWow64Packages.stableFull)
+- wineWow64Packages.minimal
+- wineWow64Packages.staging
+- wineWow64Packages.stagingFull
+- wineWow64Packages.unstable
+- wineWow64Packages.unstableFull
+- wineWow64Packages.wayland
+- wineWow64Packages.waylandFull
+- wineasio
+- yabridge
+- yabridgectl
