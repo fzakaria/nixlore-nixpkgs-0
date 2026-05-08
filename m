@@ -1,32 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] nixos/avahi: improve option description a bit
-Date: Fri, 08 May 2026 06:29:13 +0000
-Message-ID: <517946.patch.a466737f299c@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] avahi: Handle 5 security findings + 1 NixOS mitigation (#508012)
+Date: Fri, 08 May 2026 06:29:14 +0000
+Message-ID: <517946.patch.ffb793ddc80c@nixpkgs.nixlore.dev>
 In-Reply-To: <517946@nixpkgs.nixlore.dev>
 References: <517946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946/commits/a466737f299ca031f0a64f75d256483d057f8452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517946/commits/ffb793ddc80ca9588c9e41dc2b7e1e342a5cd9a1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- nixos/modules/services/networking/avahi-daemon.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
-index b01b4b3b0eb8..6ff86daf6a9e 100644
---- a/nixos/modules/services/networking/avahi-daemon.nix
-+++ b/nixos/modules/services/networking/avahi-daemon.nix
-@@ -159,7 +159,7 @@ in
-       description = ''
-         Whether to enable wide-area service discovery.
- 
--        This is currently disabled by default as a mitigation for `CVE-2024-52615`/`GHSA-x6vp-f33h-h32g`.
-+        It is recommended to keep this options disabled as it exposes the system to `CVE-2024-52615`/`GHSA-x6vp-f33h-h32g`.
-       '';
-     };
- 
+[nixlore: commit ffb793ddc80ca9588c9e41dc2b7e1e342a5cd9a1 is a merge and has no patch of its own.]
