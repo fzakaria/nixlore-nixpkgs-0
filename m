@@ -1,47 +1,47 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] lib.modules: avoid filtering disabled modules if they're empty
-Date: Fri, 08 May 2026 01:08:25 +0000
-Message-ID: <517881.patch.91da5d6b41d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] lib.modules: inline mapAttrsRecursiveCond call with more axioms
+Date: Fri, 08 May 2026 01:08:26 +0000
+Message-ID: <517881.patch.23c973c4c1f1@nixpkgs.nixlore.dev>
 In-Reply-To: <517881@nixpkgs.nixlore.dev>
 References: <517881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517881/commits/91da5d6b41d27aaa681591fc2a8ccc8152a21bc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517881/commits/23c973c4c1f16a4f29793fc51d1cbfa44eb3dd03
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+mapAttrsRecursiveCond generates an attribute path while iterating, but
+we completely ignore it. We also don't need to run the isAttrs check,
+since isOption will check if `v._type == "option"`, and ? runs a
+typecheck internally. These combined justify the inlining in my opinion.
 ---
- lib/modules.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ lib/modules.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 474040c270df..b04feac1348e 100644
+index b04feac1348e..9b8a547adaae 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -567,10 +567,20 @@ let
-           isDisabledModule = isDisabled modulesPath disabled;
-           keyFilter = filter (attrs: !isDisabledModule attrs);
-         in
--        catAttrs "module" (genericClosure {
--          startSet = keyFilter modules;
--          operator = attrs: keyFilter attrs.modules;
--        });
-+        catAttrs "module" (
-+          genericClosure (
-+            if disabled == [ ] then
-+              {
-+                startSet = modules;
-+                operator = attrs: attrs.modules;
-+              }
-+            else
-+              {
-+                startSet = keyFilter modules;
-+                operator = attrs: keyFilter attrs.modules;
-+              }
-+          )
-+        );
+@@ -31,7 +31,6 @@ let
+     length
+     mapAttrs
+     mapAttrsToList
+-    mapAttrsRecursiveCond
+     min
+     optional
+     optionalAttrs
+@@ -279,7 +278,11 @@ let
+         let
  
-       toGraph =
-         modulesPath:
+           # For definitions that have an associated option
+-          declaredConfig = mapAttrsRecursiveCond (v: !isOption v) (_: v: v.value) options;
++          declaredConfig =
++            let
++              recurse = mapAttrs (n: v: if isOption v then v.value else recurse v);
++            in
++            recurse options;
+ 
+           # If freeformType is set, this is for definitions that don't have an associated option
+           freeformConfig =
