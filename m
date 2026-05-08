@@ -1,27 +1,55 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] om: init at 0.1.6
-Date: Fri, 08 May 2026 18:39:44 +0000
-Message-ID: <518126.rc3210651950@nixpkgs.nixlore.dev>
-In-Reply-To: <518126.patch.e96c431da623@nixpkgs.nixlore.dev>
-References: <518126@nixpkgs.nixlore.dev> <518126.patch.e96c431da623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] botan3: 3.11.1 -> 3.12.0; haskellPackages.botan-low: 0.1.0.0 -> 0.2.0.1; haskellPackages.botan-bindings: 0.2.0.0 -> 0.3.0.0
+Date: Fri, 08 May 2026 18:41:08 +0000
+Message-ID: <518140.c4408972840@nixpkgs.nixlore.dev>
+In-Reply-To: <518140@nixpkgs.nixlore.dev>
+References: <518140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518126#discussion_r3210651950
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518140#issuecomment-4408972840
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/om/om/package.nix b/pkgs/by-name/om/om/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  cargoHash = "sha256-pO139mVjFAi0NgiUqpJM+hG99uxGFBD6rU+X8kflrh4=";
-> +
-> +  passthru = {
-> +    updateScript = nix-update-script { };
-> +    tests.version = testers.testVersion { package = om; };
-> +  };
-> +
-> +  __structuredAttrs = true;
+## `nixpkgs-review` result
 
-squash this commit to the init one, new packages must be added in one commmit each
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518140`
+Commit: `c601b05f7f36115d3d26adf3595296f75795c08d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- biboumi
+- botan3
+- botan3.bin
+- botan3.dev
+- botan3.doc
+- botan3.man
+- botanEsdm
+- botanEsdm.bin
+- botanEsdm.dev
+- botanEsdm.doc
+- botanEsdm.man
+- corectrl
+- emiluaPlugins.botan
+- esdm
+- haskell.package-list
+- haskellPackages.botan-bindings
+- haskellPackages.botan-bindings.doc
+- haskellPackages.botan-low
+- haskellPackages.botan-low.doc
+- keepassxc
+- python313Packages.botan3
+- python313Packages.botan3.dist
+- python314Packages.botan3
+- python314Packages.botan3.dist
+- qownnotes
+- rehex
+- rnp
+- rnp.dev
+- rnp.lib
