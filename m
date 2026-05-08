@@ -1,17 +1,21 @@
-From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] traccar: 6.15.2 -> 6.15.3
-Date: Fri, 08 May 2026 18:48:53 +0000
-Message-ID: <516776.r4254531594@nixpkgs.nixlore.dev>
-In-Reply-To: <516776@nixpkgs.nixlore.dev>
-References: <516776@nixpkgs.nixlore.dev>
+Subject: Re: nixos/qbittorrent: nonempty `serverConfig` silently triggers legacy default mode
+Date: Fri, 08 May 2026 19:24:13 +0000
+Message-ID: <516998.c4409227314@nixpkgs.nixlore.dev>
+In-Reply-To: <516998@nixpkgs.nixlore.dev>
+References: <516998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516776#pullrequestreview-4254531594
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516998#issuecomment-4409227314
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks, looks reasonable!
+Good point about non-`serverConfig` users, I hadn't thought about that. But I think it could still work with something like this:
+```nix
+config = lib.mkIf (cfg.serverConfig != { }) {
+  services.qbittorrent.serverConfig.BitTorrent.Session.QueueingSystemEnabled = lib.mkDefault false;
+};
+```
+Up to you all if a doc fix is still preferable though. I'm happy to write a PR either way.
