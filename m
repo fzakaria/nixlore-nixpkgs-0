@@ -1,15 +1,15 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] andcli: 2.6.1 -> 2.6.2
-Date: Fri, 08 May 2026 21:00:08 +0000
-Message-ID: <518180.closed.1778274008@nixpkgs.nixlore.dev>
-In-Reply-To: <518180@nixpkgs.nixlore.dev>
-References: <518180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lufus: repository moved
+Date: Fri, 08 May 2026 21:00:33 +0000
+Message-ID: <518104.merged.1778274033@nixpkgs.nixlore.dev>
+In-Reply-To: <518104@nixpkgs.nixlore.dev>
+References: <518104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518180
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518104
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d22a1bdd86a93c78b67a129f9c9cf96a4c47ac3f.
