@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] .github: Bump cachix/install-nix-action from 31.10.5 to 31.10.6
-Date: Fri, 08 May 2026 18:21:42 +0000
-Message-ID: <518143.merged.1778264502@nixpkgs.nixlore.dev>
-In-Reply-To: <518143@nixpkgs.nixlore.dev>
-References: <518143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] .github: Bump korthout/backport-action from 4.5.0 to 4.5.1
+Date: Fri, 08 May 2026 18:24:19 +0000
+Message-ID: <518147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518143
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518147
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as b2bf837c806e969f9070e8bd44c8c47646b1a68b.
+Bot-based backport to `release-25.11`, triggered by a label in #518034.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518147
+base-commit: b2bf837c806e969f9070e8bd44c8c47646b1a68b
