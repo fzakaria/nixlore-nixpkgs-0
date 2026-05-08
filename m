@@ -1,13 +1,13 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pragtical: 3.8.3 -> 3.8.7
-Date: Fri, 08 May 2026 07:55:42 +0000
-Message-ID: <507587.closed.1778226942@nixpkgs.nixlore.dev>
-In-Reply-To: <507587@nixpkgs.nixlore.dev>
-References: <507587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] avahi: Handle 5 security findings + 1 NixOS mitigation
+Date: Fri, 08 May 2026 08:37:08 +0000
+Message-ID: <508012.closed.1778229428@nixpkgs.nixlore.dev>
+In-Reply-To: <508012@nixpkgs.nixlore.dev>
+References: <508012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507587
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508012
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
