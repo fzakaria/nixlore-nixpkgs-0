@@ -1,50 +1,50 @@
-From: "Sandesh282" <Sandesh282@users.noreply.github.com>
+From: "Sandesh" <sandeshraj0410@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fanwood, aileron, go-font: use installFonts hook
-Date: Fri, 08 May 2026 16:34:33 +0000
-Message-ID: <518127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fanwood: use installFonts hook
+Date: Fri, 08 May 2026 16:34:34 +0000
+Message-ID: <518127.patch.54b1986d4e2d@nixpkgs.nixlore.dev>
+In-Reply-To: <518127@nixpkgs.nixlore.dev>
+References: <518127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518127/commits/54b1986d4e2dab61a01311b8b3a2df0e96e10831
 X-GitHub-Login: Sandesh282
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of #495640
-
-Migrates 5 font packages from manual `installPhase` font copying to the standardized `installFonts` setup hook.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518127
-base-commit: b866acac6587008f3f0b1cc5b1128f1b7cb1919b
+ pkgs/by-name/fa/fanwood/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/fa/fanwood/package.nix b/pkgs/by-name/fa/fanwood/package.nix
+index 0b0c7274148b..7dda66cccf6b 100644
+--- a/pkgs/by-name/fa/fanwood/package.nix
++++ b/pkgs/by-name/fa/fanwood/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   stdenvNoCC,
++  installFonts,
+ }:
+ 
+ stdenvNoCC.mkDerivation {
+@@ -15,13 +16,12 @@ stdenvNoCC.mkDerivation {
+     hash = "sha256-OroFhhb4RxPHkx+/8PtFnxs1GQVXMPiYTd+2vnRbIjg=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
++  outputs = [
++    "out"
++    "webfont"
++  ];
+ 
+-    install -D -m444 -t $out/share/fonts/opentype $src/*.otf
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = {
+     description = "Serif based on the work of a famous Czech-American type designer of yesteryear";
