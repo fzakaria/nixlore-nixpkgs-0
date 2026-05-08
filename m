@@ -1,15 +1,17 @@
-From: "KiKoS0" <KiKoS0@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inngest: init at 1.34.0
-Date: Fri, 08 May 2026 15:14:49 +0000
-Message-ID: <513849.c4407531395@nixpkgs.nixlore.dev>
-In-Reply-To: <513849@nixpkgs.nixlore.dev>
-References: <513849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cef-binary: 142.0.10 -> 147.0.10
+Date: Fri, 08 May 2026 15:56:18 +0000
+Message-ID: <513755.c4407826119@nixpkgs.nixlore.dev>
+In-Reply-To: <513755@nixpkgs.nixlore.dev>
+References: <513755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513849#issuecomment-4407531395
-X-GitHub-Login: KiKoS0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513755#issuecomment-4407826119
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sotormd done, thanks!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3007
