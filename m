@@ -1,42 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "LRFLEW" <LRFLEW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odp-dpdk: fix build with intel-ipsec-mb and gcc 15
-Date: Fri, 08 May 2026 11:48:34 +0000
-Message-ID: <518036.c4406167832@nixpkgs.nixlore.dev>
-In-Reply-To: <518036@nixpkgs.nixlore.dev>
-References: <518036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/zswap: Address multiple issues with zswap configuration
+Date: Fri, 08 May 2026 11:51:30 +0000
+Message-ID: <517915.rc3208450528@nixpkgs.nixlore.dev>
+In-Reply-To: <517915.rc3207312812@nixpkgs.nixlore.dev>
+References: <517915@nixpkgs.nixlore.dev> <517915.rc3207312812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518036#issuecomment-4406167832
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517915#discussion_r3208450528
+X-GitHub-Login: LRFLEW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/system/boot/zswap.nix b/nixos/modules/system/boot/zswap.nix
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 518036`
-Commit: [`e40cbdf7b6526e66914c5ecc658ace565dd64de0`](https://github.com/NixOS/nixpkgs/commit/e40cbdf7b6526e66914c5ecc658ace565dd64de0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e40cbdf7b6526e66914c5ecc658ace565dd64de0..pull/518036/head))
-Merge: [`7dd7fc45b02b669f813232df668803eec8e1c4f5`](https://github.com/NixOS/nixpkgs/commit/7dd7fc45b02b669f813232df668803eec8e1c4f5)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/25553602270
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- odp-dpdk (linuxPackages.odp-dpdk)
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+From what I can tell, I don't think so. In the case that `zpoolSupported == false`, then we know that `cfg.zpool == "zsmalloc"` (since otherwise the new assert would fail), and it look like zsmalloc *can* be compiled as a module, in which case adding it to the kernel modules here makes sense. I'm not all too familiar with the modules system in the kernel, though, so I can't say for certain whether this is correct or not. If you want, I *can* make it conditional, but I don't think at the very least it's causing any harm to leave it here.
