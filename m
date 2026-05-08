@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.gitpython: 3.1.46 -> 3.1.50
-Date: Fri, 08 May 2026 15:10:04 +0000
-Message-ID: <518027.closed.1778253004@nixpkgs.nixlore.dev>
+Date: Fri, 08 May 2026 15:10:07 +0000
+Message-ID: <518027.reopened.1778253007@nixpkgs.nixlore.dev>
 In-Reply-To: <518027@nixpkgs.nixlore.dev>
 References: <518027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
