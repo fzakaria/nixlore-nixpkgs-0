@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.kagglesdk: 0.1.22 -> 0.1.23
-Date: Fri, 08 May 2026 10:36:41 +0000
-Message-ID: <518013.patch.1a2db43049a8@nixpkgs.nixlore.dev>
-In-Reply-To: <518013@nixpkgs.nixlore.dev>
-References: <518013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gwenhywfar,libchipcard,aqbanking: migrate to by-name, add updateScript
+Date: Fri, 08 May 2026 10:36:48 +0000
+Message-ID: <517721.rc3208093066@nixpkgs.nixlore.dev>
+In-Reply-To: <517721.patch.7eed9ff15da6@nixpkgs.nixlore.dev>
+References: <517721@nixpkgs.nixlore.dev> <517721.patch.7eed9ff15da6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518013/commits/1a2db43049a88644c2c3f9530c50f61de8172bb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517721#discussion_r3208093066
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kagglesdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/aq/aqbanking/package.nix b/pkgs/by-name/aq/aqbanking/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +
+> +      url="https://www.aquamaniac.de/rdm/projects/aqbanking/files"
+> +
+> +      # Extract all download paths for the tar.gz archives
+> +      downloads=$(curl -s "$url" | pcre2grep -o 'attachments/download/\d+/aqbanking-\d+\.\d+\.\d+\.tar\.gz')
+> +
+> +      # Use version sort (-V) to find the highest version number
+> +      latest_version=$(echo "$downloads" | pcre2grep -o '\d+\.\d+\.\d+' | sort -V | tail -n 1)
 
-diff --git a/pkgs/development/python-modules/kagglesdk/default.nix b/pkgs/development/python-modules/kagglesdk/default.nix
-index 49ccb2e72a76..097b96bd8e7d 100644
---- a/pkgs/development/python-modules/kagglesdk/default.nix
-+++ b/pkgs/development/python-modules/kagglesdk/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "kagglesdk";
--  version = "0.1.22";
-+  version = "0.1.23";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Kaggle";
-     repo = "kagglesdk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tQWkISdaTn/gC5+qxI3rCMRo+4QYE7XPi9mcVgKz3qM=";
-+    hash = "sha256-0KzZy7Hghkljdbbp4AnafBmZL+jw/3q44+caSZ1S1mU=";
-   };
- 
-   build-system = [
+```suggestion
+      latest_version=$(echo "$downloads" | grep -Po '\d+\.\d+\.\d+' | sort -V | tail -n 1)
+```
