@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyiceberg-core: 0.9.0 -> 0.9.1
-Date: Fri, 08 May 2026 00:14:34 +0000
-Message-ID: <517841.merged.1778199274@nixpkgs.nixlore.dev>
-In-Reply-To: <517841@nixpkgs.nixlore.dev>
-References: <517841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-25.11] kernel updates
+Date: Fri, 08 May 2026 00:18:19 +0000
+Message-ID: <517864.r4248497752@nixpkgs.nixlore.dev>
+In-Reply-To: <517864@nixpkgs.nixlore.dev>
+References: <517864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517841
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517864#pullrequestreview-4248497752
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75fd6ffd0c0fb1c0cf2c8cdc5430920da218b9c4.
+The PR's base branch is set to `release-25.11`, but this PR causes 2271 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-25.11`).
