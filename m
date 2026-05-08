@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] berglas: 2.0.11 -> 2.0.12
-Date: Fri, 08 May 2026 18:04:55 +0000
-Message-ID: <513624.merged.1778263495@nixpkgs.nixlore.dev>
-In-Reply-To: <513624@nixpkgs.nixlore.dev>
-References: <513624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keyscope: 1.4.0 -> 1.4.2
+Date: Fri, 08 May 2026 18:06:13 +0000
+Message-ID: <513767.merged.1778263573@nixpkgs.nixlore.dev>
+In-Reply-To: <513767@nixpkgs.nixlore.dev>
+References: <513767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513767
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38991e157a0618d6bdf94b7c8e499ea4a01b6bee.
+Merged into master as 3182fdb0dcf03a756ecffbb4872dfb9c0c6d9d9b.
