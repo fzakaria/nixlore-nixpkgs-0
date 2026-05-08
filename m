@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reflex: 0.9.1 -> 0.9.2
-Date: Fri, 08 May 2026 19:43:26 +0000
-Message-ID: <517883.c4409350268@nixpkgs.nixlore.dev>
-In-Reply-To: <517883@nixpkgs.nixlore.dev>
-References: <517883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-newt: 1.12.3 -> 1.12.4
+Date: Fri, 08 May 2026 19:43:33 +0000
+Message-ID: <518029.merged.1778269413@nixpkgs.nixlore.dev>
+In-Reply-To: <518029@nixpkgs.nixlore.dev>
+References: <518029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517883#issuecomment-4409350268
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518029
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to expand mk_workspace.sh to acccount for packages where the dirname and package name mismatch
+Merged into master as d6c0be1c99a4feffcaf9fd8ab68960f75a7fb040.
