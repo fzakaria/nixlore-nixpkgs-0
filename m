@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circleci-cli: 0.1.35800 -> 0.1.36202
-Date: Fri, 08 May 2026 19:21:45 +0000
-Message-ID: <517927.merged.1778268105@nixpkgs.nixlore.dev>
-In-Reply-To: <517927@nixpkgs.nixlore.dev>
-References: <517927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-kiosk: 1.0.11 -> 1.0.12
+Date: Fri, 08 May 2026 19:21:59 +0000
+Message-ID: <517791.r4254748687@nixpkgs.nixlore.dev>
+In-Reply-To: <517791@nixpkgs.nixlore.dev>
+References: <517791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517791#pullrequestreview-4254748687
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2c29cf49b29c7773b11e9dd30c52109c75582f5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
