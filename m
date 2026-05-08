@@ -1,27 +1,17 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.128.0 -> 0.130.0
-Date: Fri, 08 May 2026 06:44:50 +0000
-Message-ID: <517953.c4404151020@nixpkgs.nixlore.dev>
-In-Reply-To: <517953@nixpkgs.nixlore.dev>
-References: <517953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxfs: 6.19.0 -> 7.0.1
+Date: Fri, 08 May 2026 06:48:13 +0000
+Message-ID: <517893.c4404173999@nixpkgs.nixlore.dev>
+In-Reply-To: <517893@nixpkgs.nixlore.dev>
+References: <517893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517953#issuecomment-4404151020
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517893#issuecomment-4404173999
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> 	mkfs: enable online repair if all backrefs are enabled (Darrick J. Wong)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 517953`
-Commit: `9c8e071bbd44a1263fd4ed3e0189af5546c6e976`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- codex
+from https://git.kernel.org/pub/scm/fs/xfs/xfsprogs-dev.git/tree/doc/CHANGES. I guess that could be labeled as a breaking change, so lets hold off until after branch-off.
