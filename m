@@ -1,24 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.qhs: fix dependency bounds and tests
-Date: Fri, 08 May 2026 08:11:16 +0000
-Message-ID: <517630.rc3207321158@nixpkgs.nixlore.dev>
-In-Reply-To: <517630@nixpkgs.nixlore.dev>
-References: <517630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/zswap: Address multiple issues with zswap configuration
+Date: Fri, 08 May 2026 08:11:29 +0000
+Message-ID: <517915.rc3207322219@nixpkgs.nixlore.dev>
+In-Reply-To: <517915.patch.1113d0cb1d4c@nixpkgs.nixlore.dev>
+References: <517915@nixpkgs.nixlore.dev> <517915.patch.1113d0cb1d4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517630#discussion_r3207321158
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517915#discussion_r3207322219
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-> @@ -129,6 +129,10 @@ in
->      assert super.haddock-library.version == "1.11.0";
->      doJailbreak super.haddock-library;
->    tree-sitter = doJailbreak super.tree-sitter; # containers <0.7, filepath <1.5
-> +  # containers <0.7, extra <1.8, and test scripts need the built executable on PATH.
-> +  qhs = warnAfterVersion "0.4.1" (
-> +    unmarkBroken (appendPatch ./patches/qhs-0.4.1-ghc-9.10.patch super.qhs)
+> diff --git a/nixos/modules/system/boot/zswap.nix b/nixos/modules/system/boot/zswap.nix
+> @@ -108,18 +115,33 @@ in
+> [...]
+> +      defaultText = literalExpression "config.services.swapspace.enable";
+> +      description = ''
+> +        Zswap requires a swap device to work properly. By default, the zswap
+> +        module checks for an entry in 'swapDevices' to ensure this condition
+> +        is met. However, some setups add swap devices dynamically, such as with
+> +        GPT partition auto discovery or 'services.swapspace'.
+> +
+> +        Set this value to true to assert that a swap device will be added
 
-To remove the broken marker, please remove this package from `configuration-hackage2nix/broken.yaml` and then run `maintainers/scripts/haskell/regenerate-hackage-packages.sh`. No need for `unmarkBroken`.
+Maybe replacing assertion with a warning to reduce the requirement of `dynamicSwap` option could be a simpler solution?
