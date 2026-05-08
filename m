@@ -1,21 +1,15 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 25.09.2 -> 25.09.3
-Date: Fri, 08 May 2026 15:01:56 +0000
-Message-ID: <517686.r4253179614@nixpkgs.nixlore.dev>
-In-Reply-To: <517686@nixpkgs.nixlore.dev>
-References: <517686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap: 2.77 -> 2.78
+Date: Fri, 08 May 2026 15:04:42 +0000
+Message-ID: <517737.merged.1778252682@nixpkgs.nixlore.dev>
+In-Reply-To: <517737@nixpkgs.nixlore.dev>
+References: <517737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517686#pullrequestreview-4253179614
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517737
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approving again with the flask-cors removal, thanks!
-
-This is a security update, so we should merge this sooner rather than later (per the upstream release notes) imo.
-
-Reviewed-by: euank <euank@users.noreply.github.com>
+Merged into staging as aa90f52c517a478e1a2cdf0f67bc3569ba018bc9.
