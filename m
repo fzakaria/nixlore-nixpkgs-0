@@ -1,31 +1,29 @@
-From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] lib.modules: avoid merging when type is already specified
-Date: Fri, 08 May 2026 01:08:29 +0000
-Message-ID: <517881.patch.89a82e0ec77d@nixpkgs.nixlore.dev>
-In-Reply-To: <517881@nixpkgs.nixlore.dev>
-References: <517881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliamp: 1.39.1 -> 1.49.0
+Date: Fri, 08 May 2026 01:09:03 +0000
+Message-ID: <517824.c4402405252@nixpkgs.nixlore.dev>
+In-Reply-To: <517824@nixpkgs.nixlore.dev>
+References: <517824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517881/commits/89a82e0ec77dea3db803ef35248660c85b16a24e
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517824#issuecomment-4402405252
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/modules.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@supermarin wants to merge this PR.
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index aade6cd7b454..32012302c631 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -1508,7 +1508,7 @@ let
-   fixupOptionType =
-     loc: opt:
-     if opt.type.getSubModules or null == null then
--      opt // { type = opt.type or types.unspecified; }
-+      if opt ? type then opt else opt // { type = types.unspecified; }
-     else
-       opt
-       // {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: supermarin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: supermarin is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
