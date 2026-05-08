@@ -1,35 +1,45 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.license: add JSON
-Date: Fri, 08 May 2026 10:51:52 +0000
-Message-ID: <518023.patch.1a3f63b09c8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins.barbar-nvim: set license
+Date: Fri, 08 May 2026 10:51:53 +0000
+Message-ID: <518023.patch.f38f299750d1@nixpkgs.nixlore.dev>
 In-Reply-To: <518023@nixpkgs.nixlore.dev>
 References: <518023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518023/commits/1a3f63b09c8d976835be6f3a8ebfcab0e4798530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518023/commits/f38f299750d1a39a7a7698a28e3198d6d5d408cb
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ref. https://github.com/romgrk/barbar.nvim/#license
 ---
- lib/licenses/licenses.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
-index 8e40dacdbeb3..b15de0251abb 100644
---- a/lib/licenses/licenses.nix
-+++ b/lib/licenses/licenses.nix
-@@ -865,6 +865,12 @@ lib.mapAttrs mkLicense (
-       fullName = "ISC License";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 84d5eac84a7e..be651038a183 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -314,7 +314,7 @@ assertNoAdditions {
      };
+   });
  
-+    json = {
-+      spdxId = "JSON";
-+      fullName = "JSON License";
-+      free = false;
-+    };
+-  barbar-nvim = super.barbar-nvim.overrideAttrs {
++  barbar-nvim = super.barbar-nvim.overrideAttrs (old: {
+     # Optional integrations
+     checkInputs = with self; [
+       bufferline-nvim
+@@ -322,7 +322,11 @@ assertNoAdditions {
+     ];
+     # E5108: Error executing lua ...implugin-barbar.nvim-2025-04-28/lua/bufferline/utils.lua:10: module 'barbar.utils.hl' not found:
+     nvimSkipModules = [ "bufferline.utils" ];
+-  };
 +
-     databricks = {
-       fullName = "Databricks License";
-       url = "https://www.databricks.com/legal/db-license";
++    meta = old.meta // {
++      license = lib.licenses.json;
++    };
++  });
+ 
+   barbecue-nvim = super.barbecue-nvim.overrideAttrs (old: {
+     dependencies = with self; [
