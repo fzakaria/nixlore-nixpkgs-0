@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fauxmight" <fauxmight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: 7.67 -> 7.71
-Date: Fri, 08 May 2026 02:06:10 +0000
-Message-ID: <509253.merged.1778205970@nixpkgs.nixlore.dev>
-In-Reply-To: <509253@nixpkgs.nixlore.dev>
-References: <509253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webull-desktop: 8.9.0 -> 9.3.0
+Date: Fri, 08 May 2026 02:42:23 +0000
+Message-ID: <509428.c4402880364@nixpkgs.nixlore.dev>
+In-Reply-To: <509428@nixpkgs.nixlore.dev>
+References: <509428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509253
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509428#issuecomment-4402880364
+X-GitHub-Login: fauxmight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce23bee158db1b884a5e093f01d3b309f3d93c78.
+@pbsds or @JohnRTitor When either of you have available time, would you please review this PR?
