@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Amronos" <Amronos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensrc: init at 0.7.2
-Date: Fri, 08 May 2026 12:54:27 +0000
-Message-ID: <512080.c4406558366@nixpkgs.nixlore.dev>
-In-Reply-To: <512080@nixpkgs.nixlore.dev>
-References: <512080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitbutler: 0.19.7 -> 0.19.9
+Date: Fri, 08 May 2026 13:19:24 +0000
+Message-ID: <512457.r4252510838@nixpkgs.nixlore.dev>
+In-Reply-To: <512457@nixpkgs.nixlore.dev>
+References: <512457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512080#issuecomment-4406558366
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512457#pullrequestreview-4252510838
+X-GitHub-Login: Amronos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6872
+Reviewed-by: Amronos <Amronos@users.noreply.github.com>
