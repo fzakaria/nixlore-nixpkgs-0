@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "cappuccinocosmico" <cappuccinocosmico@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impression: 3.6.0 -> 3.7.0
-Date: Fri, 08 May 2026 19:53:34 +0000
-Message-ID: <509637.c4409404806@nixpkgs.nixlore.dev>
-In-Reply-To: <509637@nixpkgs.nixlore.dev>
-References: <509637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] emissary: include necessary dynamic library guis, and 0.3.1 -> 0.4.0
+Date: Fri, 08 May 2026 23:06:54 +0000
+Message-ID: <510027.c4410494503@nixpkgs.nixlore.dev>
+In-Reply-To: <510027@nixpkgs.nixlore.dev>
+References: <510027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509637#issuecomment-4409404806
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510027#issuecomment-4410494503
+X-GitHub-Login: cappuccinocosmico
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Requested 'glib-2.0 >= 2.87' but version of GLib is 2.86.3
-
-@NixOS/gnome Should https://github.com/NixOS/nixpkgs/pull/501286 have included a glib bump?
+Oh yeah sorry, I was able to get a PR merged into emissary that lets us have a single binary with both webui and the native UI installed. However, that fix probably won't be availible until the next 0.4.1 or 0.5.0 release, So I was planning on waiting for that to drop then add the nixos modules after that. Although one alternative would just be to disable the Native UI, add the options now, and enable it after the patch drops
