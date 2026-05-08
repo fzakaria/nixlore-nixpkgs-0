@@ -1,21 +1,27 @@
 From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pymupdf: 1.27.2.2 -> 1.27.2.3
-Date: Fri, 08 May 2026 20:05:25 +0000
-Message-ID: <514261.rc3211047204@nixpkgs.nixlore.dev>
-In-Reply-To: <514261.patch.6db41eb77fdf@nixpkgs.nixlore.dev>
-References: <514261@nixpkgs.nixlore.dev> <514261.patch.6db41eb77fdf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapv: 0.2.1.2 -> 0.2.1.3
+Date: Fri, 08 May 2026 20:20:10 +0000
+Message-ID: <514552.rc3211111314@nixpkgs.nixlore.dev>
+In-Reply-To: <514552.rc3210781369@nixpkgs.nixlore.dev>
+References: <514552@nixpkgs.nixlore.dev> <514552.rc3210781369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514261#discussion_r3211047204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514552#discussion_r3211111314
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
+> diff --git a/pkgs/by-name/op/openapv/package.nix b/pkgs/by-name/op/openapv/package.nix
+> @@ -12,13 +12,13 @@ let
+> [...]
+>    pname = "openapv";
+> -  version = "0.2.1.2";
+> +  version = "0.2.1.3-fix";
+>  
+>    src = fetchFromGitHub {
+>      owner = "AcademySoftwareFoundation";
+>      repo = "openapv";
+>      tag = "v${finalAttrs.version}";
 
-I see that you edited pymupdf/PyMuPDF#4988 to say this:
-
-> P.S. Also fails on Linux in the same way.
-
-Given that, should we be disabling SWIG tests for all platforms, not just Darwin?
+Thanks! Oh @Hythera could you also edit the PR title as well?
