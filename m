@@ -1,15 +1,15 @@
-From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] composia: init at 0.4.0
-Date: Fri, 08 May 2026 02:29:23 +0000
-Message-ID: <515061.r4249057352@nixpkgs.nixlore.dev>
-In-Reply-To: <515061@nixpkgs.nixlore.dev>
-References: <515061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entire: add iamanaws as maintainer
+Date: Fri, 08 May 2026 17:17:56 +0000
+Message-ID: <515080.merged.1778260676@nixpkgs.nixlore.dev>
+In-Reply-To: <515080@nixpkgs.nixlore.dev>
+References: <515080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515061#pullrequestreview-4249057352
-X-GitHub-Login: MysteryBlokHed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515080
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The three latest commits should be squashed into a single `composia: init at 0.2.1`
+Merged into master as 74a39a92c49c3f6fa6dbd7bc11428dfa923dd08a.
