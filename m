@@ -1,39 +1,47 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/39] antimony: switch to python3Packages set from python3.pkgs
-Date: Fri, 08 May 2026 15:49:51 +0000
-Message-ID: <518115.patch.12137714ae57@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/39] apachetomcatscanner: switch to python3Packages set from python3.pkgs
+Date: Fri, 08 May 2026 15:49:52 +0000
+Message-ID: <518115.patch.c265efc88a02@nixpkgs.nixlore.dev>
 In-Reply-To: <518115@nixpkgs.nixlore.dev>
 References: <518115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518115/commits/12137714ae57fb2e92f9e032c6c8a1a0202d260e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518115/commits/c265efc88a0277ca35386f2b550b9e6c528ea824
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/antimony/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/ap/apachetomcatscanner/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/an/antimony/package.nix b/pkgs/by-name/an/antimony/package.nix
-index 2e9a10ff08d8..023961337138 100644
---- a/pkgs/by-name/an/antimony/package.nix
-+++ b/pkgs/by-name/an/antimony/package.nix
-@@ -4,6 +4,7 @@
+diff --git a/pkgs/by-name/ap/apachetomcatscanner/package.nix b/pkgs/by-name/ap/apachetomcatscanner/package.nix
+index 68987cf028f1..ebba62704687 100644
+--- a/pkgs/by-name/ap/apachetomcatscanner/package.nix
++++ b/pkgs/by-name/ap/apachetomcatscanner/package.nix
+@@ -1,10 +1,10 @@
+ {
+   lib,
    fetchFromGitHub,
-   libpng,
-   python3,
+-  python3,
 +  python3Packages,
-   libGLU,
-   libGL,
-   libsForQt5,
-@@ -47,7 +48,7 @@ stdenv.mkDerivation {
-   buildInputs = [
-     libpng
-     python3
--    python3.pkgs.boost
-+    python3Packages.boost
-     libGLU
-     libGL
-     libsForQt5.qtbase
+ }:
+ 
+-python3.pkgs.buildPythonApplication (finalAttrs: {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "apachetomcatscanner";
+   version = "3.8.2";
+   pyproject = true;
+@@ -27,9 +27,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     "urllib3"
+   ];
+ 
+-  build-system = with python3.pkgs; [ setuptools ];
++  build-system = with python3Packages; [ setuptools ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  propagatedBuildInputs = with python3Packages; [
+     requests
+     sectools
+     urllib3
