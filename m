@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rafaelrc7" <contact@rafaelrc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] irpf: 2026-1.1 -> 2026-1.2
-Date: Fri, 08 May 2026 07:08:10 +0000
-Message-ID: <517958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] irpf: 2026-1.1 -> 2026-1.2
+Date: Fri, 08 May 2026 07:08:11 +0000
+Message-ID: <517958.patch.ac1959449244@nixpkgs.nixlore.dev>
+In-Reply-To: <517958@nixpkgs.nixlore.dev>
+References: <517958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517958/commits/ac1959449244ccf734532c856c10c4508b608a83
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #517908.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cc526950dbdbc00f38fa01b0ada6d19368a16f96)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/517958
-base-commit: 81cd4aabdfc57dfc7ea2ea42c9f504d656d5a558
+ pkgs/by-name/ir/irpf/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ir/irpf/package.nix b/pkgs/by-name/ir/irpf/package.nix
+index e76ea4fc4e66..433ab34bb53b 100644
+--- a/pkgs/by-name/ir/irpf/package.nix
++++ b/pkgs/by-name/ir/irpf/package.nix
+@@ -17,7 +17,7 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "irpf";
+-  version = "2026-1.1";
++  version = "2026-1.2";
+ 
+   # https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf
+   # Para outros sistemas operacionais -> Multi
+@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     in
+     fetchzip {
+       url = "https://downloadirpf.receita.fazenda.gov.br/irpf/${year}/irpf/arquivos/IRPF${finalAttrs.version}.zip";
+-      hash = "sha256-/UB8mWB3yaT+mDa3mqGm2ULqDdNcmQu+cHKNdKQa/ug=";
++      hash = "sha256-Zw/QtmbINCV1VPz52KCxam+WFgkh8Kjz1v0e7oVeZCs=";
+     };
+ 
+   nativeBuildInputs = [
