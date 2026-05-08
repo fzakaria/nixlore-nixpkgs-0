@@ -1,23 +1,15 @@
-From: "koffydrop" <koffydrop@users.noreply.github.com>
+From: "djmaxus" <djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: add Krisp patcher
-Date: Fri, 08 May 2026 13:43:32 +0000
-Message-ID: <506089.rc3209049825@nixpkgs.nixlore.dev>
-In-Reply-To: <506089.patch.90cdc6283e79@nixpkgs.nixlore.dev>
-References: <506089@nixpkgs.nixlore.dev> <506089.patch.90cdc6283e79@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mpm: init at 2026.3
+Date: Fri, 08 May 2026 16:17:39 +0000
+Message-ID: <506150.c4407962274@nixpkgs.nixlore.dev>
+In-Reply-To: <506150@nixpkgs.nixlore.dev>
+References: <506150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506089#discussion_r3209049825
-X-GitHub-Login: koffydrop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506150#issuecomment-4407962274
+X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-> @@ -23,6 +23,10 @@
->    withMoonlight ? false,
->    moonlight,
->    commandLineArgs ? "",
-> +  krispSrc ? null,
-> +  withKrisp ? withVencord || withEquicord || withMoonlight,
-
-It would make sense to me to have `|| withOpenASAR` as well since all the other client mods are covered
+Hi @dtomvan, would you be interested in having another look at my PR, please?
