@@ -1,55 +1,23 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] paperless-ngx: refactor for easier overriding
-Date: Fri, 08 May 2026 17:54:20 +0000
-Message-ID: <517473.c4408687543@nixpkgs.nixlore.dev>
-In-Reply-To: <517473@nixpkgs.nixlore.dev>
-References: <517473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] karabiner-{dk,elements}: update both
+Date: Fri, 08 May 2026 18:00:42 +0000
+Message-ID: <517113.c4408725705@nixpkgs.nixlore.dev>
+In-Reply-To: <517113@nixpkgs.nixlore.dev>
+References: <517113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517473#issuecomment-4408687543
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517113#issuecomment-4408725705
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I tried this now, and while it seems to work, there seem to be a few rough edges:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- While the app shows version 16.0.0, the update checker still finds 16.0.0 as an "update"
+- In Setup, I can't get past "Please enable background services", even though they are enabled, other components still say "Please configure Background Services first"
+- After I restarted my macbook, I can't open "Settings" from the Karabiner menu icon any more, but opening it from spotlight search or directly from app still works
 
-Command: `nixpkgs-review pr 517473`
-Commit: [`f06eeda6361bfefbd7e25a4c53238314a87595b4`](https://github.com/NixOS/nixpkgs/commit/f06eeda6361bfefbd7e25a4c53238314a87595b4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f06eeda6361bfefbd7e25a4c53238314a87595b4..pull/517473/head))
-Merge: [`b513c4a6052009826db382f3c5365e820857a711`](https://github.com/NixOS/nixpkgs/commit/b513c4a6052009826db382f3c5365e820857a711)
+That said, all my previous key mappings continued to work. I tried a full uninstall from the UI, then uninstall via `environment.systemPackages`, then reinstall via `environment.systemPackages`, and the problem was not solved…
 
-Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/25569838445
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- paperless-ngx
-- paperless-ngx.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- paperless-ngx
-- paperless-ngx.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- paperless-ngx
-- paperless-ngx.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- paperless-ngx
-- paperless-ngx.dist
+However maybe I messed up my state with previous brew-based installations. I ended up removing this version (with a heavy sigh), and adding it to the brew list of casks.
