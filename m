@@ -1,17 +1,30 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/installation-cd-graphical-calamares-plasm?= =?utf-8?q?a6:_disable_qt5_integr=E2=80=A6?=
-Date: Fri, 08 May 2026 18:25:31 +0000
-Message-ID: <518138.c4408878104@nixpkgs.nixlore.dev>
-In-Reply-To: <518138@nixpkgs.nixlore.dev>
-References: <518138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-feature-combinations: init at 0.0.52
+Date: Fri, 08 May 2026 18:29:27 +0000
+Message-ID: <518134.rc3210604753@nixpkgs.nixlore.dev>
+In-Reply-To: <518134.patch.7c92443205f0@nixpkgs.nixlore.dev>
+References: <518134@nixpkgs.nixlore.dev> <518134.patch.7c92443205f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518138#issuecomment-4408878104
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518134#discussion_r3210604753
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/3c3ba000-e1a3-471c-9800-6ec821d79d0d
+> diff --git a/pkgs/by-name/ca/cargo-feature-combinations/package.nix b/pkgs/by-name/ca/cargo-feature-combinations/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Cargo plugin to run commands against all combinations of features";
+> +    homepage = "https://github.com/romnn/cargo-feature-combinations";
+> +    license = lib.licenses.mit;
+> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
 
-no more qt5 :partying_face:
+already an implicit default
+```suggestion
+
+```
