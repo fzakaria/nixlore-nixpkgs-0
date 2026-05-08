@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "s9gf4ult" <s9gf4ult@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapserver: 8.6.2 -> 8.6.3
-Date: Fri, 08 May 2026 16:17:44 +0000
-Message-ID: <517876.merged.1778257064@nixpkgs.nixlore.dev>
-In-Reply-To: <517876@nixpkgs.nixlore.dev>
-References: <517876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: 25.09.2 -> 25.09.3
+Date: Fri, 08 May 2026 16:18:07 +0000
+Message-ID: <517686.c4407965126@nixpkgs.nixlore.dev>
+In-Reply-To: <517686@nixpkgs.nixlore.dev>
+References: <517686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517876
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517686#issuecomment-4407965126
+X-GitHub-Login: s9gf4ult
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8488ed8214076180a2649b230071dcf06f72bee.
+Works fine in nix shell.
