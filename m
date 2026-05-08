@@ -1,86 +1,21 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pymupdf: 1.27.2.2 -> 1.27.2.3
-Date: Fri, 08 May 2026 19:11:03 +0000
-Message-ID: <514261.c4409147006@nixpkgs.nixlore.dev>
-In-Reply-To: <514261@nixpkgs.nixlore.dev>
-References: <514261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapv: 0.2.1.2 -> 0.2.1.3
+Date: Fri, 08 May 2026 19:13:06 +0000
+Message-ID: <514552.c4409158589@nixpkgs.nixlore.dev>
+In-Reply-To: <514552@nixpkgs.nixlore.dev>
+References: <514552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514261#issuecomment-4409147006
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514552#issuecomment-4409158589
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This fixes the current build failure for the following packages on `aarch64-darwin`:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- `python313Packages.av`
+- `python314Packages.av`
+- `chromaprint`
 
-Command: `nixpkgs-review pr 514261`
-Commit: `9a5c7d5e0d39a96c5a2a012cff75a491e0b1459a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 60 packages built:
-
-- babeldoc
-- babeldoc.dist
-- browsr
-- browsr.dist
-- cardimpose (python313Packages.cardimpose)
-- cardimpose.dist (python313Packages.cardimpose.dist)
-- censor
-- kcc
-- kcc.dist
-- libretranslate (python313Packages.libretranslate)
-- libretranslate.dist (python313Packages.libretranslate.dist)
-- lue
-- lue.dist
-- mcomix
-- mcomix.dist
-- newelle
-- plakativ
-- plakativ.dist
-- python313Packages.argos-translate-files
-- python313Packages.argos-translate-files.dist
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-file.dist
-- python313Packages.llama-index-readers-s3
-- python313Packages.llama-index-readers-s3.dist
-- python313Packages.llm-pdf-to-images
-- python313Packages.llm-pdf-to-images.dist
-- python313Packages.paddleocr
-- python313Packages.paddleocr.dist
-- python313Packages.pdf2docx
-- python313Packages.pdf2docx.dist
-- python313Packages.pipcl
-- python313Packages.pipcl.dist
-- python313Packages.pymupdf
-- python313Packages.pymupdf.dist
-- python313Packages.pymupdf4llm
-- python313Packages.pymupdf4llm.dist
-- python313Packages.pytikz-allefeld
-- python313Packages.pytikz-allefeld.dist
-- python313Packages.svgdigitizer
-- python313Packages.svgdigitizer.dist
-- python314Packages.cardimpose
-- python314Packages.cardimpose.dist
-- python314Packages.llm-pdf-to-images
-- python314Packages.llm-pdf-to-images.dist
-- python314Packages.pdf2docx
-- python314Packages.pdf2docx.dist
-- python314Packages.pipcl
-- python314Packages.pipcl.dist
-- python314Packages.pymupdf
-- python314Packages.pymupdf.dist
-- python314Packages.pymupdf4llm
-- python314Packages.pymupdf4llm.dist
-- python314Packages.pytikz-allefeld
-- python314Packages.pytikz-allefeld.dist
-- python314Packages.svgdigitizer
-- python314Packages.svgdigitizer.dist
-- termpdfpy
-- termpdfpy.dist
-- typ2docx
-- typ2docx.dist
+ZHF: #516381
