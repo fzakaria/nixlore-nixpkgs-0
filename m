@@ -1,52 +1,32 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncview: fix build with gcc 15
-Date: Fri, 08 May 2026 12:43:13 +0000
-Message-ID: <518046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncview: fix build with gcc 15
+Date: Fri, 08 May 2026 12:43:14 +0000
+Message-ID: <518046.patch.e802d1b86aa1@nixpkgs.nixlore.dev>
+In-Reply-To: <518046@nixpkgs.nixlore.dev>
+References: <518046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518046/commits/e802d1b86aa1f96e9726736ec63f1f4be5388acd
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC 15 Regression Tracking: #475479
-ZHF: #516381 (Part of)
-
-Hydra Failure (Click the banner to go to Hydra build report):
-[![](https://hydra-banner.harinn.dev/build/327835364)](https://hydra.nixos.org/build/327835364)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518046
-base-commit: 76827427c5d8be43e2eafc7777b73e6688e2b4c2
+ pkgs/by-name/nc/ncview/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/nc/ncview/package.nix b/pkgs/by-name/nc/ncview/package.nix
+index 5259aa000d99..50dd95c20453 100644
+--- a/pkgs/by-name/nc/ncview/package.nix
++++ b/pkgs/by-name/nc/ncview/package.nix
+@@ -40,6 +40,9 @@ stdenv.mkDerivation (finalAttrs: {
+     libxt
+   ];
+ 
++  # K&R-style declarations break under gcc 15's C23 default.
++  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
++
+   meta = {
+     description = "Visual browser for netCDF format files";
+     homepage = "http://meteora.ucsd.edu/~pierce/ncview_home_page.html";
