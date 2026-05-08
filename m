@@ -1,27 +1,15 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn-bin: init at 4.8.15.4
-Date: Fri, 08 May 2026 19:22:49 +0000
-Message-ID: <517679.rc3210850199@nixpkgs.nixlore.dev>
-In-Reply-To: <517679.rc3210809979@nixpkgs.nixlore.dev>
-References: <517679@nixpkgs.nixlore.dev> <517679.rc3210809979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coc-markdownlint: 0-unstable-2026-04-01 -> 0-unstable-2026-05-01
+Date: Fri, 08 May 2026 19:23:12 +0000
+Message-ID: <517835.merged.1778268192@nixpkgs.nixlore.dev>
+In-Reply-To: <517835@nixpkgs.nixlore.dev>
+References: <517835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517679#discussion_r3210850199
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517835
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amnezia-vpn-bin/package.nix b/pkgs/by-name/am/amnezia-vpn-bin/package.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +      --set QML2_IMPORT_PATH "$out/share/amnezia-vpn/service/qml" \
-> +      --set QT_PLUGIN_PATH "$out/share/amnezia-vpn/service/plugins" \
-> +      --set QT_QPA_PLATFORM_PLUGIN_PATH "$out/share/amnezia-vpn/service/plugins/platforms" \
-> +      --set QTDIR "$out/share/amnezia-vpn/service" \
-> +      --set CQT_PKG_ROOT "$out/share/amnezia-vpn/service"
-> +
-> +    substituteInPlace $out/share/amnezia-vpn/AmneziaVPN.service \
-> +      --replace-fail "ExecStart=/opt/AmneziaVPN/service/AmneziaVPN-service.sh" "ExecStart=$out/bin/AmneziaVPN-service" \
-
-Done
+Merged into master as 8af01c7949faf9b6ee960b68a06faf3816ced897.
