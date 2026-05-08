@@ -1,31 +1,26 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipenv-poetry-migrate: relax typer bound to fix build
-Date: Fri, 08 May 2026 11:20:08 +0000
-Message-ID: <518031.patch.1f0e7ee29f96@nixpkgs.nixlore.dev>
-In-Reply-To: <518031@nixpkgs.nixlore.dev>
-References: <518031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.license: add JSON, vimPlugins.barbar-nvim: set license
+Date: Fri, 08 May 2026 11:21:49 +0000
+Message-ID: <518023.rc3208306726@nixpkgs.nixlore.dev>
+In-Reply-To: <518023.rc3208243647@nixpkgs.nixlore.dev>
+References: <518023@nixpkgs.nixlore.dev> <518023.rc3208243647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518031/commits/1f0e7ee29f965704cd8a09229c622209acbcf4a1
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518023#discussion_r3208306726
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pipenv-poetry-migrate/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+> @@ -865,6 +865,12 @@ lib.mapAttrs mkLicense (
+>        fullName = "ISC License";
+>      };
+>  
+> +    json = {
+> +      spdxId = "JSON";
+> +      fullName = "JSON License";
+> +      free = false;
+> +    };
 
-diff --git a/pkgs/by-name/pi/pipenv-poetry-migrate/package.nix b/pkgs/by-name/pi/pipenv-poetry-migrate/package.nix
-index e91edb7f3326..5eede3ded518 100644
---- a/pkgs/by-name/pi/pipenv-poetry-migrate/package.nix
-+++ b/pkgs/by-name/pi/pipenv-poetry-migrate/package.nix
-@@ -18,6 +18,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   build-system = [ python3Packages.poetry-core ];
- 
-+  pythonRelaxDeps = [ "typer" ];
-+
-   dependencies = with python3Packages; [
-     setuptools # for pkg_resources
-     tomlkit
+json license is not a free/open license, but json format is not covered by json license
