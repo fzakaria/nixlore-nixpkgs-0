@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jared Biel" <jbiel@bushelpowered.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] php85: 8.5.5 -> 8.5.6
-Date: Fri, 08 May 2026 13:04:50 +0000
-Message-ID: <518052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php85: 8.5.5 -> 8.5.6
+Date: Fri, 08 May 2026 13:04:51 +0000
+Message-ID: <518052.patch.361c5a575261@nixpkgs.nixlore.dev>
+In-Reply-To: <518052@nixpkgs.nixlore.dev>
+References: <518052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518052/commits/361c5a575261fad79abb7032280b6617c31f3c76
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #517444.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ef8d90aa92e67674c9eb4dba65a1b706d8ae9648)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/518052
-base-commit: 4e1eb8c14e33d362825959a7845d6bcfaf1e73f8
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 2f33ad4c168d..1ba5fb6976fb 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -81,7 +81,7 @@ in
+     hash = "sha256-ziXSYQpflSKsj1P7t7goC1wCGZHpvZE3BoycYp2f+1Y=";
+   };
+   php85 = mkPhp {
+-    version = "8.5.5";
+-    hash = "sha256-7iYr7/YcQxll0flxkoVLNiCK3qw4mDw0mLs1AK6HKDw=";
++    version = "8.5.6";
++    hash = "sha256-RFckD2XwxZpiCSDWbNqxsSEApDHgOtn+vjixOhsllX8=";
+   };
+ }
