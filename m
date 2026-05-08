@@ -1,21 +1,27 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 2.9.0 -> 2.10.3
-Date: Fri, 08 May 2026 15:37:45 +0000
-Message-ID: <508784.c4407698864@nixpkgs.nixlore.dev>
-In-Reply-To: <508784@nixpkgs.nixlore.dev>
-References: <508784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] your_spotify: 1.16.0 -> 1.19.0
+Date: Fri, 08 May 2026 15:43:42 +0000
+Message-ID: <508734.c4407738151@nixpkgs.nixlore.dev>
+In-Reply-To: <508734@nixpkgs.nixlore.dev>
+References: <508734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508784#issuecomment-4407698864
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508734#issuecomment-4407738151
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I download through the browser, I end up with an additional layer of `gzip` around the file. This also happens for the `id_` or `if_` direct links. Looks like a browser bug (firefox), though. Also doesn't explain at least 3 different hashes.
-```
-❯ file agent.tar.gz 
-agent.tar.gz: gzip compressed data, original size modulo 2^32 16549441 <== note the expected download size
-❯ file agent.tar 
-agent.tar: gzip compressed data, from Unix, original size modulo 2^32 36116480
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508734`
+Commit: `2ca0abd7eccc13d25e8aa26a96e0148128c63c0e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- your_spotify
