@@ -1,15 +1,15 @@
-From: "LuckShiba" <LuckShiba@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/dms-greeter:_added_mango_and_miracle-wm_a?= =?utf-8?q?s_supported_compositor=E2=80=A6?=
-Date: Fri, 08 May 2026 03:19:56 +0000
-Message-ID: <517703.r4249266902@nixpkgs.nixlore.dev>
-In-Reply-To: <517703@nixpkgs.nixlore.dev>
-References: <517703@nixpkgs.nixlore.dev>
+Subject: Re: espanso: re-sign with stable identifier so macOS Accessibility persists across rebuilds
+Date: Fri, 08 May 2026 03:20:26 +0000
+Message-ID: <517790.c4403037484@nixpkgs.nixlore.dev>
+In-Reply-To: <517790@nixpkgs.nixlore.dev>
+References: <517790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517703#pullrequestreview-4249266902
-X-GitHub-Login: LuckShiba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517790#issuecomment-4403037484
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+If not `codesign` from sigtools then `rcodesign`, which has better support for dealing with app bundles IIRC.
