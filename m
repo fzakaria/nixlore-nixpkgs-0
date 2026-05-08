@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpac-unstable: 26.07.0-unstable-2026-08-04 -> 26.07.0-unstable-2026-11-06
-Date: Fri, 08 May 2026 18:41:27 +0000
-Message-ID: <518151.patch.440d7a4e5013@nixpkgs.nixlore.dev>
-In-Reply-To: <518151@nixpkgs.nixlore.dev>
-References: <518151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nomachine-client: 9.4.14 -> 9.5.7
+Date: Fri, 08 May 2026 18:42:48 +0000
+Message-ID: <518152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518151/commits/440d7a4e50133dcfb91a844486e13e784b4c04f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518152
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpac/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The 9.4.14 source tarball is no longer hosted at `download.nomachine.com`; the old URL now redirects to the vendor homepage, breaking `fetchurl` for `nomachine-client`. Bump to the current upstream release `9.5.7` (build suffix `_2` for both `x86_64` and `i686`).
 
-diff --git a/pkgs/by-name/gp/gpac/package.nix b/pkgs/by-name/gp/gpac/package.nix
-index f4ca21c8cd54..1c024506368e 100644
---- a/pkgs/by-name/gp/gpac/package.nix
-+++ b/pkgs/by-name/gp/gpac/package.nix
-@@ -53,12 +53,12 @@ let
-     };
-   };
-   unstable = {
--    version = "26.07.0-unstable-2026-08-04";
-+    version = "26.07.0-unstable-2026-11-06";
-     src = fetchFromGitHub {
-       owner = "gpac";
-       repo = "gpac";
--      rev = "014bb6de5136e9466f6339486901db4d46570784";
--      hash = "sha256-Uj3+CH2xkw504A2LUmruQ5vdQXhGqKY7Lx1Yp5263J0=";
-+      rev = "1b47f9e82a7cad2de292f5ce1e9517fa8c1fc5e2";
-+      hash = "sha256-vBdDUI7/d32E55LFw8rKlNcY6bVOYIMGpF7yNQsCCzI=";
-     };
-     updateScript = unstableGitUpdater {
-       tagFormat = "v*";
+Hashes recomputed via `nix-prefetch-url` against `https://download.nomachine.com/download/9.5/Linux/`.
+
+Release listing: https://kb.nomachine.com/
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests).
+  - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
+  - [ ] Tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage).
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/518152
+base-commit: 3cdf3aad7237df3bbe7dadf4d82cb28ba42e6b5b
