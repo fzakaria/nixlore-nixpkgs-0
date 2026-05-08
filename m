@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_androidenv.ndk-bundle:_use_`${package.path}`_in?= =?utf-8?q?stead_of_`ndk/${packag=E2=80=A6?=
-Date: Fri, 08 May 2026 15:33:40 +0000
-Message-ID: <518103.merged.1778254420@nixpkgs.nixlore.dev>
-In-Reply-To: <518103@nixpkgs.nixlore.dev>
-References: <518103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grass: 8.4.2 -> 8.5.0
+Date: Fri, 08 May 2026 15:34:30 +0000
+Message-ID: <518093.r4253388540@nixpkgs.nixlore.dev>
+In-Reply-To: <518093@nixpkgs.nixlore.dev>
+References: <518093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518103
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518093#pullrequestreview-4253388540
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 795642ef4753cd29ae16221fbb5993200fae2a50.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
